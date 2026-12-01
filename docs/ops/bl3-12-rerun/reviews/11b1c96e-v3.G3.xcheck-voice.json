@@ -1,0 +1,46 @@
+{
+  "violations": [
+    {
+      "sentence_or_section": "section: So what",
+      "rule": "structure: template section list (Profile §2: Header, Identity card, What the record shows, Dated Signals, Sources & method)",
+      "note": "A 'So what' section is not in the Profile section list. It holds one sourced fact (the Lumentum deal [S2]), so it carries no opinion, but it is an extra section between the Header and the Identity card."
+    },
+    {
+      "sentence_or_section": "section: Signals to watch",
+      "rule": "structure: template section list; Profile rule 'no forecast'",
+      "note": "This section is not in the Profile section list. It is a forward-looking watch table that repeats sentences already printed in Dated Signals and So what. A Profile is sourced facts only, with no forecast, and the template gives no forward-watch section."
+    },
+    {
+      "sentence_or_section": "section: Identity card",
+      "rule": "section budget / required part: Identity card needs 6–7 label/value pairs, each cited",
+      "note": "Only 4 pairs are printed (Ownership, Legal structure, Size band, Data-center supply-chain role). The template lists the fields to print (company type, ticker, headquarters, website, Theater/Sector from the Briefing record), and none of them appear."
+    },
+    {
+      "sentence_or_section": "section: What the record shows",
+      "rule": "section budget: 'Two or three sentences restating the most material sourced facts'",
+      "note": "The section has one sentence ('Penguin Solutions unveiled the MemoryAI Photonic Appliance at SC26, …'), copied word for word from the first Dated Signal. That is under the 2–3 sentence guidance, and it leaves out the facts the manuscript itself treats as most material (the Lumentum acquisition, the revenue forecast)."
+    },
+    {
+      "sentence_or_section": "section: Dated Signals",
+      "rule": "page budget rule: 'If fewer than 6 sourced Signals exist for the entity, flag the Profile as thin rather than padding it'",
+      "note": "Only 5 dated Signals are in scope (S2–S6), and 4 are printed under Dated Signals. The manuscript never flags the Profile as thin. Instead it pads page 1 with the extra So what and Signals to watch sections, which repeat the same items."
+    }
+  ],
+  "cleared": [
+    "section: Header (cover) — eyebrow 'Library · Company Briefing', entity name, tier/status/record line present",
+    "section: Dated Signals — newest first (Nov 18, Nov 2, Oct 13, Oct 9), within the 8-entry cap, each entry date · publisher · headline · sourced sentences",
+    "section: Sources & method — present as the final section with method note, limits, status and numbered source list",
+    "Faraday's Take rule — no Take present, as required on a Profile",
+    "No call-to-action, no rating present",
+    "Marvell Technology agreed to acquire Lumentum in an all-stock deal valued at approximately $115 billion, with closing expected in H1 2028. [S2]",
+    "Penguin Solutions unveiled the MemoryAI Photonic Appliance at SC26, targeting 57.6 Tbps aggregate bandwidth using Marvell's silicon photonics-based Photonic Fabric to enable shared memory pools across racks for CPUs and GPUs. [S3]",
+    "The appliance supports up to 16 TB DDR5 and 576 GB HBM3E with sampling planned for select customers in H2 2027. [S3]",
+    "Marvell Technology announced acquisition of Lumentum for $115B in one of tech's largest deals. Both companies share Nvidia as a strategic investor, signaling consolidation in semiconductor and optical networking infrastructure. [S4]",
+    "Marvell announced the Teralynx T100, a 102.4 Tbps AI switch supporting both Ethernet and UALink protocols at OCP Global Summit 2026. The switch represents a vendor-neutral alternative to NVIDIA's proprietary NVLink fabric, emphasizing open standards in AI infrastructure connectivity. [S5]",
+    "Marvell Technology raised its 2028 revenue forecast to $20 billion, driven by anticipated sustained demand for data center connectivity, optical components, and custom silicon from AI infrastructure buildout. [S6]",
+    "Voice — every factual sentence carries an [Sn] citation; no 'experts predict' / 'industry observers note'; no hedge-padding",
+    "Public vocabulary — 'Signal' used; no internal labels such as 'Major Player' or 'Key Player' printed in the body",
+    "Hypothesis-led opening — the lead is a cited fact rather than context, which suits a Profile that carries no thesis or Take"
+  ],
+  "summary": "FAIL on 5 template violations. Two sections are not in the Profile template (So what, Signals to watch), and Signals to watch is forward-looking. The Identity card has 4 pairs, not 6–7. What the record shows is one duplicated sentence, not 2–3. With fewer than 6 Signals, the Profile should be flagged thin, and it is not. Voice is compliant: every claim is cited, there is no Take, CTA or rating, there is no hedge-padding, and the public vocabulary is used. Sources & method is the final section."
+}

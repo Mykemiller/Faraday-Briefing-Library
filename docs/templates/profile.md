@@ -11,6 +11,9 @@ A Profile is an entity overview made of **sourced facts only**.
 - **No Faraday's Take, no forecast, no rating.** Brand Bible §06 puts a Take on every Briefing;
   the Profile rule (sourced facts only) overrides it. **Flag for Myke:** confirm that Profiles are
   exempt from the §06 Take, or say where a Take would go.
+- "No forecast" means Faraday makes none. The dated *Signals to watch* rows (§2) are events a cited
+  source names with a date or window, restated in the source's words; they are not a Faraday forecast
+  (BL3-16 / FDY-566, merged in PR #54; aligned for FDY-340 so G2 and G3 grade the same section list).
 - The `companies.faraday_read` field is internal analysis, not a sourced fact, and is not printed.
 
 Public vocabulary: **Theater** › **Sector** › **Thread**, **Signal**. Internal classification labels are never printed: the
@@ -36,9 +39,11 @@ printed value has a numbered source.
 | Page | Section | Content |
 |---|---|---|
 | 1 | **Header** | Eyebrow (Library · Company Briefing), entity name, tier/status/record line, double rule |
-| 1 | **Identity card** (left column) | 6–7 label/value pairs, each cited |
-| 1 | **What the record shows** (right column) | Two or three sentences restating the most material sourced facts, cited. No adjectives the sources do not use. |
-| 1 | **Dated Signals** (right column) | **Up to 8** entries, newest first: date · publisher · short headline · one or two sourced sentences |
+| 1 | **So what** (full width, BL3-16) | One dated, cited sentence from the record in which the entity is the subject: why it matters to a data-center buyer now. Required. |
+| 1 | **Identity card** (left column) | The cited label/value pairs the companies/institutions row holds (target 6–7; print only populated fields, never pad) |
+| 1 | **What the record shows** (left column) | One to three cited sentences that add to the So what and do not repeat a Dated Signal. Omitted when page 1 would otherwise overflow. |
+| 1 | **Signals to watch** (left column, BL3-16) | At least 2 forward-dated rows a cited source names (date or window · event · marker); fewer than 2 ⇒ omitted and G1 reports `watch_empty`. |
+| 1 | **Dated Signals** (right column) | **Up to 8** entries that name the entity, newest first: date · publisher · short headline · one or two sourced sentences. The So what record is not repeated here. |
 | 2 | **Sources & method** | Method note (source rule, limits, status), then the numbered source list (publisher · date · title · URL · Faraday record id), two columns. Final page, always. |
 
 ## 3. Page budget rules
