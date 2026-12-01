@@ -88,7 +88,7 @@ export const EVIDENCE_FIXTURES_DIR = join(HERE, 'fixtures', 'evidence');
 // ---------------------------------------------------------------------------------------------
 
 export function parseArgs(argv) {
-  const out = { lane: undefined, quota: undefined, dryRun: false, census: false, tier: undefined, fixtures: undefined, evidence: undefined, emit: null, width: DEFAULT_WIDTH, render: true, llm: true, flushEvery: DEFAULT_FLUSH_EVERY };
+  const out = { lane: undefined, quota: undefined, dryRun: false, census: false, tier: undefined, requeue: false, ids: undefined, fixtures: undefined, evidence: undefined, emit: null, width: DEFAULT_WIDTH, render: true, llm: true, flushEvery: DEFAULT_FLUSH_EVERY };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--lane') out.lane = argv[++i];
@@ -99,6 +99,8 @@ export function parseArgs(argv) {
       out.dryRun = true; // a census never writes
     } else if (a === '--fixtures') out.fixtures = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : FIXTURES_DIR;
     else if (a === '--tier') out.tier = argv[++i];
+    else if (a === '--requeue') out.requeue = true;
+    else if (a === '--ids') out.ids = String(argv[++i] ?? '').split(',').map((x) => x.trim()).filter(Boolean);
     else if (a === '--evidence') out.evidence = argv[++i];
     else if (a === '--emit') out.emit = argv[++i];
     else if (a === '--width') out.width = Number(argv[++i]);
@@ -112,6 +114,8 @@ export function parseArgs(argv) {
   if (out.quota !== undefined && !(Number.isInteger(out.quota) && out.quota > 0)) throw new Error('--quota must be a positive integer');
   if (!(Number.isInteger(out.width) && out.width > 0)) throw new Error('--width must be a positive integer');
   if (out.census && !isProfileLane(out.lane)) throw new Error('--census applies to the companies and institutions lanes only');
+  if (out.requeue && !isProfileLane(out.lane)) throw new Error('--requeue applies to the companies and institutions lanes only');
+  if (out.requeue && out.census) throw new Error('--requeue and --census are exclusive');
   return out;
 }
 
@@ -553,7 +557,7 @@ export async function closeGenerator(g) {
  * `census`: measure every eligible Profile of the lane and draft/write nothing.
  * @param {{lane: string, quota?: number, dryRun?: boolean, census?: boolean, db: any, statuslog: any, generate?: any, fetchPack?: any, now?: () => Date, flushEvery?: number, width?: number, out?: (s: string) => void}} opts
  */
-export async function runLane({ lane, quota = undefined, dryRun = false, census = false, tier = undefined, db, statuslog, generate, fetchPack = undefined, now = () => new Date(), flushEvery = DEFAULT_FLUSH_EVERY, width = DEFAULT_WIDTH, out = (s) => console.log(s) }) {
+export async function runLane({ lane, quota = undefined, dryRun = false, census = false, tier = undefined, redraftRequeued = false, ids = undefined, db, statuslog, generate, fetchPack = undefined, now = () => new Date(), flushEvery = DEFAULT_FLUSH_EVERY, width = DEFAULT_WIDTH, out = (s) => console.log(s) }) {
   if (!LANES.includes(lane)) throw new Error(`unknown lane "${lane}"`);
   if (typeof generate !== 'function') throw new Error('runLane needs a generate() function (see buildGenerator)');
   const profileMode = isProfileLane(lane);
@@ -780,6 +784,27 @@ export async function runLane({ lane, quota = undefined, dryRun = false, census 
     const requeued = new Set(requeue.map((e) => String(e?.briefing_id)));
     candidates = candidates.filter((b) => !requeued.has(String(b.id)));
 
+    // FDY-340 re-run: --requeue redrafts the review chain's requeue entries at their next_version
+    // (e.g. v3 after a G2 FAIL on v2). Parked entries, thin briefs and already-staged versions are
+    // skipped; --ids narrows to id prefixes. The requeue entry itself is left for the review chain.
+    if (redraftRequeued) {
+      const pending = new Set(summary.requeue_pending.map(String));
+      const wanted = (b) => !ids || ids.some((p) => String(b.id).startsWith(p));
+      const picks = [];
+      for (const entry of requeue) {
+        if (entry?.parked === true || entry?.parked === 'true') continue;
+        const brief = ranked.find((b) => String(b.id) === String(entry?.briefing_id));
+        if (!brief || !wanted(brief) || (tier && brief.tier !== tier) || !pending.has(String(brief.id))) continue;
+        const nv = Number(entry?.next_version);
+        if (!Number.isInteger(nv) || nv < 2) continue;
+        picks.push({ ...brief, version: nv - 1 });
+      }
+      const stagedNext = await db.stagedDraftIds(picks);
+      candidates = picks.filter((b) => !stagedNext.has(b.id));
+      summary.requeue_redraft = candidates.map((b) => ({ briefing_id: b.id, version: Number(b.version) + 1 }));
+      out(`[lane-runner] --requeue: redrafting ${candidates.length} requeued brief(s) at next_version (${picks.length - candidates.length} already staged)`);
+    }
+
     // The pre-draft gate, run inside draftOne() before generate().
     if (probe && isGatedLane(lane)) {
       gate = async (brief) => {
@@ -844,7 +869,7 @@ export async function runLane({ lane, quota = undefined, dryRun = false, census 
         if (!dryRun) await db.insertReview(review);
         else out(`[lane-runner dry-run] would write briefing_reviews ${JSON.stringify(review)}`);
       }
-      summary.drafts.push({ briefing_id: brief.id, title: brief.title, tier: brief.tier, version: row.version, pages: gen.pages, in_range: gen.in_range, sources: gen.source_count, thin: gen.thin, polished: gen.polished, emitted: gen.emitted ?? null });
+      summary.drafts.push({ briefing_id: brief.id, title: brief.title, tier: brief.tier, version: row.version, pages: gen.pages, in_range: gen.in_range, sources: gen.source_count, thin: gen.thin, polished: gen.polished, emitted: gen.emitted ?? null, fit: gen.fit ?? null });
       return { outcome: 'staged' };
     } catch (e) {
       if (e?.code === 'no_thesis') {
@@ -917,7 +942,7 @@ async function main(argv) {
   const generator = await buildGenerator({ client, evidenceDir: args.evidence ?? (db.kind === 'fixture' ? EVIDENCE_FIXTURES_DIR : null), render: args.render, llm: args.llm, emit: args.emit, dryRun: args.dryRun });
   try {
     const statuslog = createStatusLog({ dryRun: args.dryRun });
-    const summary = await runLane({ lane: args.lane, quota: args.quota, dryRun: args.dryRun, census: args.census, tier: args.tier, db, statuslog, generate: generator.generate, flushEvery: args.flushEvery, width: args.width });
+    const summary = await runLane({ lane: args.lane, quota: args.quota, dryRun: args.dryRun, census: args.census, tier: args.tier, redraftRequeued: args.requeue, ids: args.ids, db, statuslog, generate: generator.generate, flushEvery: args.flushEvery, width: args.width });
     if (db.kind === 'fixture' && !args.dryRun) {
       console.log(`[lane-runner] fixture writes: ${db.writes.versions.length} version rows, ${db.writes.reviews.length} review rows, ${db.writes.cursors.length} cursor updates, ${db.writes.health.length} health rows (in memory only)`);
     }
