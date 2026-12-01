@@ -222,7 +222,11 @@ describe("generator — fit loop and contract", () => {
     expect(nextBudget({ perSection: 6, sentences: 3, maxSections: 5, minSections: 3 }, 6, "standard", { meta: { sections } }).perSection).toBeGreaterThan(6);
     expect(nextBudget({ perSection: 6, sentences: 4, maxSections: 5, minSections: 3 }, 6, "standard", { meta: { sections: [{ total: 6, items: 6 }] } })).toBeNull();
     expect(nextBudget({ perSection: 8, sentences: 2, lead: 2 }, 3, "profile", {})).toMatchObject({ lead: 1 });
-    expect(nextBudget({ perSection: 4, sentences: 1, lead: 1 }, 3, "profile", {})).toBeNull();
+    expect(nextBudget({ perSection: 4, sentences: 1, lead: 1 }, 3, "profile", {})).toMatchObject({ lead: 0 }); // BL3-16 last resort
+    expect(nextBudget({ perSection: 4, sentences: 1, lead: 0, watch: 2 }, 3, "profile", {})).toMatchObject({ watch: 0 });
+    expect(nextBudget({ perSection: 4, sentences: 1, lead: 0 }, 3, "profile", {})).toBeNull();
+    expect(nextBudget({ perSection: 6, sentences: 1, lead: 1, watch: 4 }, 3, "profile", {})).toMatchObject({ watch: 2, perSection: 6 });
+    expect(nextBudget({ perSection: 6, sentences: 1, lead: 1, watch: 2 }, 3, "profile", { meta: { signal_count: 6 } })).toMatchObject({ perSection: 4 }); // skips no-op caps
     expect(nextBudget({ perSection: 8, sentences: 2, lead: 2 }, 1, "profile", {})).toBeNull();
   });
   it("generate() without a page counter returns the full contract from fixture evidence", async () => {

@@ -198,3 +198,31 @@ describe("ANTHROPIC_WORKSPACE_ID header", () => {
     expect(anthropicClientOptions({ workspaceId: "ws_2" })).toEqual({ defaultHeaders: { "anthropic-workspace-id": "ws_2" } });
   });
 });
+
+// Follow-up (claude/fdy-566-fit-measured): measured on the 8 BL3-12 drafts, PR #54 put 4 of 8 at 3 pp and
+// led Tesla with DensityAI, SK hynix with Samsung. These pin the fixes.
+import { subjectLead } from "../../scripts/lanes/compose.mjs";
+import { nextBudget } from "../../scripts/lanes/generate.mjs";
+
+describe("subject-first lead + Profile fit (BL3-16 follow-up)", () => {
+  const re = /(?<![A-Za-z0-9])(?:Tesla)(?![A-Za-z0-9])/i;
+  const it1 = { date: "2026-11-30", text: ["DensityAI, a chip startup founded by former Tesla Dojo executives, reached a $10 billion valuation."], figures: ["$10 billion"] };
+  const it2 = { date: "2026-11-17", text: ["Tesla unveiled Powercore at RE+ 2026, a medium-voltage platform delivering 800 VDC."], figures: [] };
+  it("prefers a sentence whose subject is the entity over a denser one that mentions it in passing", () => {
+    expect(subjectLead([it1, it2], re)?.item).toBe(it2);
+  });
+  it("returns null when no sentence names the entity", () => {
+    expect(subjectLead([{ date: "2026-11-01", text: ["Nothing relevant here at all."] }], re)).toBeNull();
+  });
+  it("fit order: lead → sentences → watch (2) → entries (skipping no-op caps) → What the record shows → watch block", () => {
+    let b: any = { perSection: 6, sentences: 2, lead: 2, watch: 4 };
+    const seen: any[] = [];
+    for (let i = 0; i < 10 && b; i += 1) {
+      b = nextBudget(b, 3, "profile", { meta: { signal_count: 6 } });
+      if (b) seen.push({ ...b });
+    }
+    expect(seen.map((x) => [x.lead, x.sentences, x.watch, x.perSection])).toEqual([
+      [1, 2, 4, 6], [1, 1, 4, 6], [1, 1, 2, 6], [1, 1, 2, 4], [0, 1, 2, 4], [0, 1, 0, 4],
+    ]);
+  });
+});

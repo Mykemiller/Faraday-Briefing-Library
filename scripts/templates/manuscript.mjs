@@ -273,7 +273,8 @@ h2,h3,.eyebrow,.intro{break-after:avoid}
 .take .sig-line{font-style:normal;font-family:var(--sans);font-size:8.5pt;letter-spacing:.04em;color:var(--forest);margin-top:6pt}
 .identity dl{margin:0;display:grid;gap:6pt}
 .profile-grid h2{font-size:12pt}
-.lede .deck{font-size:10.5pt;line-height:1.4;margin:6pt 0 8pt}
+.lede .deck{font-size:10pt;line-height:1.4;margin:6pt 0 8pt}
+.profile .watch{margin-top:8pt}.profile .watch h2{font-size:12pt}.profile .watch .tbl{font-size:8.4pt}
 .compact .sig p{font-size:8.8pt;line-height:1.35}
 .identity .shows p{font-size:8.6pt;line-height:1.4;margin:3pt 0 0}
 .compact .sig h3{font-size:9.2pt;line-height:1.25}
@@ -342,14 +343,14 @@ function renderProfile(doc) {
 ${soWhat ? `<div class="lede">${soWhat.blocks.map((b) => (b.type === 'p' ? `<p class="deck">${inline(b.text)}</p>` : blockHtml(b))).join('\n')}</div>` : ''}
 <div class="profile-grid">
 <aside class="idcard identity"><dl class="kv">${idItems.join('\n')}</dl>
-<div class="eyebrow" style="margin-top:10pt">What the record shows</div>
-<div class="shows">${(shows?.blocks ?? []).map((b) => blockHtml(b)).join('\n')}</div></aside>
+${shows ? `<div class="eyebrow" style="margin-top:10pt">What the record shows</div>
+<div class="shows">${shows.blocks.map((b) => blockHtml(b)).join('\n')}</div>` : ''}</aside>
 <div class="compact">
 <h2>Dated Signals</h2>
 ${(dated?.blocks ?? []).map((b) => blockHtml(b)).join('\n')}
-${watch ? `<h2>Signals to watch</h2>\n${watch.blocks.map((b) => blockHtml(b)).join('\n')}` : ''}
 </div>
 </div>
+${watch ? `<div class="watch"><h2>Signals to watch</h2>\n${watch.blocks.map((b) => blockHtml(b)).join('\n')}</div>` : ''}
 </section>`);
   if (sources) out.push(sourcesHtml(sources, { page: true, eyebrow: kicker }));
   out.push('</div>');
