@@ -88,7 +88,7 @@ export const EVIDENCE_FIXTURES_DIR = join(HERE, 'fixtures', 'evidence');
 // ---------------------------------------------------------------------------------------------
 
 export function parseArgs(argv) {
-  const out = { lane: undefined, quota: undefined, dryRun: false, census: false, fixtures: undefined, evidence: undefined, emit: null, width: DEFAULT_WIDTH, render: true, llm: true, flushEvery: DEFAULT_FLUSH_EVERY };
+  const out = { lane: undefined, quota: undefined, dryRun: false, census: false, tier: undefined, fixtures: undefined, evidence: undefined, emit: null, width: DEFAULT_WIDTH, render: true, llm: true, flushEvery: DEFAULT_FLUSH_EVERY };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--lane') out.lane = argv[++i];
@@ -98,6 +98,7 @@ export function parseArgs(argv) {
       out.census = true;
       out.dryRun = true; // a census never writes
     } else if (a === '--fixtures') out.fixtures = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : FIXTURES_DIR;
+    else if (a === '--tier') out.tier = argv[++i];
     else if (a === '--evidence') out.evidence = argv[++i];
     else if (a === '--emit') out.emit = argv[++i];
     else if (a === '--width') out.width = Number(argv[++i]);
@@ -552,7 +553,7 @@ export async function closeGenerator(g) {
  * `census`: measure every eligible Profile of the lane and draft/write nothing.
  * @param {{lane: string, quota?: number, dryRun?: boolean, census?: boolean, db: any, statuslog: any, generate?: any, fetchPack?: any, now?: () => Date, flushEvery?: number, width?: number, out?: (s: string) => void}} opts
  */
-export async function runLane({ lane, quota = undefined, dryRun = false, census = false, db, statuslog, generate, fetchPack = undefined, now = () => new Date(), flushEvery = DEFAULT_FLUSH_EVERY, width = DEFAULT_WIDTH, out = (s) => console.log(s) }) {
+export async function runLane({ lane, quota = undefined, dryRun = false, census = false, tier = undefined, db, statuslog, generate, fetchPack = undefined, now = () => new Date(), flushEvery = DEFAULT_FLUSH_EVERY, width = DEFAULT_WIDTH, out = (s) => console.log(s) }) {
   if (!LANES.includes(lane)) throw new Error(`unknown lane "${lane}"`);
   if (typeof generate !== 'function') throw new Error('runLane needs a generate() function (see buildGenerator)');
   const profileMode = isProfileLane(lane);
@@ -661,6 +662,7 @@ export async function runLane({ lane, quota = undefined, dryRun = false, census 
   if (!profileMode) {
     const afterId = laneRow?.cursor?.last_id ?? null;
     candidates = await db.listCandidates({ lane, afterId, limit: summary.quota });
+    if (tier) candidates = candidates.filter((b) => b.tier === tier); // BL3-12: --tier restricts the lane to one tier
     summary.found = candidates.length;
 
     if (!candidates.length && afterId) {
@@ -699,6 +701,7 @@ export async function runLane({ lane, quota = undefined, dryRun = false, census 
     const { ranked } = await db.listProfileCandidates({ lane, now: now() });
     const staged = census ? new Set() : await db.stagedDraftIds(ranked);
     candidates = census ? ranked : ranked.filter((b) => !staged.has(b.id) && !fresh.has(String(b.id)));
+    if (tier) candidates = candidates.filter((b) => b.tier === tier); // BL3-12: --tier restricts the lane to one tier
     summary.found = candidates.length;
     summary.already_staged = staged.size;
     summary.recently_skipped = ranked.filter((b) => fresh.has(String(b.id))).length;
@@ -914,7 +917,7 @@ async function main(argv) {
   const generator = await buildGenerator({ client, evidenceDir: args.evidence ?? (db.kind === 'fixture' ? EVIDENCE_FIXTURES_DIR : null), render: args.render, llm: args.llm, emit: args.emit, dryRun: args.dryRun });
   try {
     const statuslog = createStatusLog({ dryRun: args.dryRun });
-    const summary = await runLane({ lane: args.lane, quota: args.quota, dryRun: args.dryRun, census: args.census, db, statuslog, generate: generator.generate, flushEvery: args.flushEvery, width: args.width });
+    const summary = await runLane({ lane: args.lane, quota: args.quota, dryRun: args.dryRun, census: args.census, tier: args.tier, db, statuslog, generate: generator.generate, flushEvery: args.flushEvery, width: args.width });
     if (db.kind === 'fixture' && !args.dryRun) {
       console.log(`[lane-runner] fixture writes: ${db.writes.versions.length} version rows, ${db.writes.reviews.length} review rows, ${db.writes.cursors.length} cursor updates, ${db.writes.health.length} health rows (in memory only)`);
     }

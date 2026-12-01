@@ -181,6 +181,16 @@ describe("lane runner — a run", () => {
     expect(s.cursor_out.last_id).toBe("fx000400-0004-4000-8000-000000000004"); // cursor moves past the failure
   });
 
+  it("--tier restricts the lane to one tier (BL3-12)", async () => {
+    expect(parseArgs(["--lane", "companies", "--tier", "profile"])).toMatchObject({ lane: "companies", tier: "profile" });
+    const { db, run } = harness();
+    const s = await run({ lane: "domains", tier: "standard" });
+    expect(s.found).toBe(1);
+    expect(s.drafted).toBe(1);
+    expect(s.failed).toBe(0);
+    expect(db.writes.versions.map((v: any) => v.tier)).toEqual(["standard"]);
+  });
+
   it("a second run resumes from the cursor; when the lane is exhausted it wraps", async () => {
     const { db, run } = harness();
     await run({ lane: "theaters", quota: 1 });
