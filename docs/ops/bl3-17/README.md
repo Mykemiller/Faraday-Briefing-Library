@@ -47,3 +47,35 @@ node scripts/companies/disclosures.mjs --limit 200 --apply --since-cursor   # af
 ```
 
 Env: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (service_role JWT), optional `SEC_USER_AGENT`.
+
+## Dry run — first 200 companies (2026-12-01 16:41 CT)
+
+Three passes; the committed CSVs are the third. Nothing written to Supabase (migration not applied).
+
+| Measure (top 200 by mentions_30d) | Before | Proposed after | Target (FDY-567) |
+|---|---|---|---|
+| `website_url` filled | 86 (43%) | 139 (69.5%) — 53 new, all verified 200 + page names company | 90% |
+| `company_cik` | 101 | 116 (+15 unambiguous) | every SEC filer |
+| Public with an IR page | — | 63 of 142 | — |
+| Public with a latest investor presentation | 0 | 34 of 142 (24%) | 70% |
+| Non-SEC Public with an IR annual report | 0 | 16 | 80% |
+| Review rows (never written) | — | 76 (37 website, 23 Wikidata ambiguity, 9 ticker disagreement, 7 CIK) | — |
+
+Pass 1 → 2 → 3 changes: a URL in the User-Agent tripped CDN bot rules (equinix.com 403) → plain UA;
+same-named Wikidata entities are disambiguated only by which entity's own site verifies; Wikidata
+candidates must carry an organisation property (pass 2 matched "Snowflake" to snowflake.torproject.org);
+Wikidata ticker strings cleaned ("AVGO — NASDAQ" → "AVGO"); a ticker hit whose SEC title is an expansion
+(IBM) is accepted only when Wikidata P5531 agrees.
+
+Why the targets are not reachable with this design (honest read, not a tuning gap):
+- **Bot walls.** ~31 of 200 have no candidate that returns 200 (oracle.com, vertiv.com, dell, blackstone, abc.xyz
+  403 every non-browser client). The rule "200 + page names the company" cannot pass them without
+  impersonating a browser, which this script will not do.
+- **No search fallback.** Decision 5's "web search for `<name> official site`" needs a search API; none is
+  provisioned. Wikidata covers large companies well and long-tail private companies poorly.
+- **JS-rendered IR sites.** Presentations and annual reports on Q4/Notified/EQS-hosted IR pages are injected
+  by script; static HTML shows no links. That caps presentations near ~25% of Public companies.
+- **SEC `website` field** needs `SEC_USER_AGENT` (unset → 116 SEC calls skipped and counted `sec_blocked`).
+  SEC filings themselves are unaffected: they are already in `sec_filings` (daily cron).
+
+Run time: ~60 minutes per 200 companies at concurrency 8 (IR crawling dominates).
