@@ -278,6 +278,8 @@ h2,h3,.eyebrow,.intro{break-after:avoid}
 .identity .shows p{font-size:8.6pt;line-height:1.4;margin:3pt 0 0}
 .compact .sig h3{font-size:9.2pt;line-height:1.25}
 .tbl-wrap{margin:6pt 0 8pt}
+ul.watch{list-style:none;padding:0;margin:3pt 0 0;font-size:8.2pt;line-height:1.35}
+ul.watch li{padding:2pt 0;border-bottom:1px solid var(--hair)}ul.watch .w{font-family:var(--sans);font-weight:600;color:var(--forest);margin-right:3pt}
 </style>`;
 
 function renderStandard(doc) {
@@ -319,6 +321,14 @@ ${deck ? `<p class="thesis">${inline(deck.text)}</p>` : ''}
   return out.join('\n');
 }
 
+/** FDY-340: the Profile watch block as a compact dated list in the identity column (it fits page 1 there). */
+function watchListHtml(part) {
+  const t = part.blocks.find((b) => b.type === 'table');
+  if (!t) return part.blocks.map((b) => blockHtml(b)).join('\n');
+  const items = t.rows.map((r) => `<li><span class="w">${inline(r[0] ?? '')}</span> ${inline(r[1] ?? '')} ${inline(r[2] ?? '')}</li>`).join('');
+  return `<ul class="watch">${items}</ul>`;
+}
+
 function renderProfile(doc) {
   const meta = coverMeta(doc.cover ?? { blocks: [] });
   const get = (k) => meta.find((m) => m.label.toLowerCase() === k)?.value ?? '';
@@ -342,12 +352,13 @@ function renderProfile(doc) {
 ${soWhat ? `<div class="lede">${soWhat.blocks.map((b) => (b.type === 'p' ? `<p class="deck">${inline(b.text)}</p>` : blockHtml(b))).join('\n')}</div>` : ''}
 <div class="profile-grid">
 <aside class="idcard identity"><dl class="kv">${idItems.join('\n')}</dl>
-<div class="eyebrow" style="margin-top:10pt">What the record shows</div>
-<div class="shows">${(shows?.blocks ?? []).map((b) => blockHtml(b)).join('\n')}</div></aside>
+${shows ? `<div class="eyebrow" style="margin-top:10pt">What the record shows</div>
+<div class="shows">${shows.blocks.map((b) => blockHtml(b)).join('\n')}</div>` : ''}
+${watch ? `<div class="eyebrow" style="margin-top:10pt">Signals to watch</div>
+${watchListHtml(watch)}` : ''}</aside>
 <div class="compact">
 <h2>Dated Signals</h2>
 ${(dated?.blocks ?? []).map((b) => blockHtml(b)).join('\n')}
-${watch ? `<h2>Signals to watch</h2>\n${watch.blocks.map((b) => blockHtml(b)).join('\n')}` : ''}
 </div>
 </div>
 </section>`);

@@ -676,7 +676,7 @@ export function entityRecord(raw) {
     if (c.hq_location_raw || c.hq_country) identity.push({ label: 'Headquarters', value: c.hq_location_raw ?? c.hq_country });
     if (c.legal_structure) identity.push({ label: 'Legal structure', value: c.legal_structure });
     if (c.size_band) identity.push({ label: 'Size band', value: c.size_band });
-    if (c.business_role) identity.push({ label: 'Business role', value: c.business_role });
+    if (c.business_role) identity.push({ label: 'Data-center supply-chain role', value: c.business_role }); // FDY-340: a supply-chain bucket, not a company description
     if (c.website_url) identity.push({ label: 'Website', value: c.website_url });
     if (c.nvidia_dsx_partner === true) identity.push({ label: 'NVIDIA DSX partner', value: 'Yes' });
   }

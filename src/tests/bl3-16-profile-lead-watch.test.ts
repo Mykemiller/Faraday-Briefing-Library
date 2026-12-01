@@ -132,7 +132,7 @@ describe("Signals to watch (decision 2: ≥ 2 dated rows, else omitted + watch_e
     for (const r of rows) expect(r).toMatch(/\[S\d+\] \|$/);
     expect(sec.body).toMatch(/Q2 2027|January 2027|after 2032|2032/);
     const html = renderManuscript(d.manuscript_md, "profile");
-    expect(html).toMatch(/<h2>Signals to watch<\/h2>/);
+    expect(html).toMatch(/Signals to watch<\/div>\s*<ul class="watch">/);
   });
   it("with fewer than 2 dated rows the block is omitted and G1 raises watch_empty (warning, not blocker)", () => {
     const noForward = SIGNALS.filter((s) => !["s4", "s5"].includes(s.id));

@@ -20,7 +20,7 @@
 //     signal_count, source_count, items_in_scope, fit[], polished, polish_reason, stub: false }
 
 import { buildPack, evidenceWindow as evidenceWindowFor, EVIDENCE_MONTHS } from './evidence.mjs';
-import { compose, DEFAULT_BUDGET, BYLINES, TIERS, PAGE_RANGE, PROFILE_THIN_BELOW, splitSections, validate } from './compose.mjs';
+import { compose, DEFAULT_BUDGET, BYLINES, TIERS, PAGE_RANGE, PROFILE_THIN_BELOW, PROFILE_MAX_SIGNALS, PROFILE_WATCH_MAX, MIN_WATCH_ROWS, splitSections, validate } from './compose.mjs';
 import { renderManuscript, inRange } from '../templates/manuscript.mjs';
 import { NoThesisError, applyThesis } from './thesis.mjs';
 
@@ -42,9 +42,14 @@ export function nextBudget(budget, pages, tier, draft) {
       // Lead sentences, then sentences per entry, then entries (never below 4). `thin` is a property
       // of the record (fewer than 6 sourced Signals EXIST), never of this page budget; a Profile that
       // still overflows at 4 × 1 is staged out of range and logged G1-AUTO FAIL.
+      // FDY-340: BL3-16 added a lead + watch block, so the fit loop also trims watch rows (to the 2-row
+      // minimum) and starts entry cuts from the entries actually printed (a cap above them moves nothing).
+      const printed = Math.min(PROFILE_MAX_SIGNALS, Number(draft?.meta?.signal_count ?? PROFILE_MAX_SIGNALS));
       if (b.lead > 1) b.lead -= 1;
       else if (b.sentences > 1) b.sentences -= 1;
-      else if (b.perSection > 4) b.perSection -= 1;
+      else if ((b.watch ?? PROFILE_WATCH_MAX) > MIN_WATCH_ROWS) b.watch = MIN_WATCH_ROWS;
+      else if (b.lead > 0) b.lead = 0; // omit "What the record shows" (the so-what lead carries the page)
+      else if (b.perSection > 4) b.perSection = Math.max(4, Math.min(b.perSection, printed) - 1);
       else return null;
       return b;
     }
@@ -112,6 +117,8 @@ export async function generate(brief, { evidence, now = new Date(), counter = nu
   let pages = null;
   let fontsLoaded = null;
 
+  // FDY-340: a Profile has more fit steps since BL3-16 (watch rows, lead = 0), so it gets a few more passes.
+  if (tier === 'profile' && maxIterations === MAX_FIT_ITERATIONS) maxIterations = MAX_FIT_ITERATIONS + 3;
   for (let i = 0; i < Math.max(1, maxIterations); i += 1) {
     draft = compose(brief, pack, { budget, now: at });
     if (!counter) break;
