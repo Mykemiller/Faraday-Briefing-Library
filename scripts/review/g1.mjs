@@ -442,9 +442,17 @@ export function checkQualifierChanged(parsed, resolved, push) {
 
 export const NO_TRIGGERS_LINE = /^No dated triggers in the record\.?$/m;
 
-/** watch_empty (warning): the "Signals to watch" section prints "No dated triggers in the record". */
-export function checkWatchEmpty(parsed, push) {
+/**
+ * watch_empty (warning): the "Signals to watch" section prints "No dated triggers in the record", or (BL3-16)
+ * a Profile omits the block because fewer than 2 dated rows exist.
+ * @param {any} parsed parseManuscript() result
+ * @param {(code: string, message: string, extra?: any) => void} push
+ * @param {string|null} [tier]
+ */
+export function checkWatchEmpty(parsed, push, tier = null) {
   const s = parsed.sections.find((x) => /^signals to watch\b/i.test(x.heading));
+  // BL3-16: a Profile omits the block when fewer than 2 dated rows exist; the omission is the signal.
+  if (!s && tier === 'profile') push('watch_empty', 'Profile carries no Signals to watch block: fewer than 2 dated forward-looking rows name the subject.', { section: 'Signals to watch', severity: 'warn' });
   if (s && NO_TRIGGERS_LINE.test(s.body)) push('watch_empty', 'Signals to watch carries no dated trigger: the record names no forward-dated event after the preparation date.', { section: s.heading, severity: 'warn' });
 }
 
@@ -532,7 +540,7 @@ export function runG1({ draft, briefing, pages, resolve, manuscript, renderNote,
 
   checkHousekeepingMarkers(parsed, push); // 6b. BL3-06
   checkFutureDated(parsed, refs, preparationDate(md, now), push); // 6c. BL3-07
-  checkWatchEmpty(parsed, push); // 6d. BL3-08
+  checkWatchEmpty(parsed, push, tier); // 6d. BL3-08 (+ BL3-16 Profile omission)
   if (requireThesis) checkThesisMissing(String(draft?.manuscript_md ?? (Array.isArray(draft?.contents) ? draft.contents.join('\n') : '')), tier, push); // 6e. BL3-08
 
   // 7. numbers vs cited source text

@@ -432,7 +432,8 @@ let anthropicClient = null;
 async function anthropic() {
   if (anthropicClient) return anthropicClient;
   const { default: Anthropic } = await import('@anthropic-ai/sdk');
-  anthropicClient = new Anthropic();
+  const { anthropicClientOptions } = await import('../lanes/llm.mjs');
+  anthropicClient = new Anthropic(anthropicClientOptions());
   return anthropicClient;
 }
 

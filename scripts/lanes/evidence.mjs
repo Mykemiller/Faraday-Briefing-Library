@@ -703,6 +703,58 @@ export function entityRecord(raw) {
   };
 }
 
+// ---------------------------------------------------------------------------------------------
+// Profile subject filter (BL3-16, FDY-566)
+// ---------------------------------------------------------------------------------------------
+
+/** Generic trailing words a company name carries that news copy usually drops ("Marvell Technology" → "Marvell"). */
+const NAME_DESCRIPTORS = /\s+(?:inc\.?|incorporated|corp\.?|corporation|co\.?|company|ltd\.?|limited|llc|plc|ag|sa|nv|se|holdings?|group|technology|technologies|electronics|energy|systems|networks|semiconductors?|platforms|motors)$/i;
+const MIN_ALIAS_CHARS = 3;
+
+/**
+ * Every name a Profile subject is known by: canonical name, approved aliases (tickers excluded: "MS" or
+ * "NOK" match ordinary words case-insensitively), institution aliases, and the canonical name with
+ * generic trailing descriptors removed. Case-insensitive de-duplication; names under 3 characters dropped.
+ */
+export function subjectNames(raw) {
+  const c = raw?.company ?? null;
+  const i = raw?.institution ?? null;
+  const out = new Map();
+  const add = (n) => {
+    const t = decodeEntities(String(n ?? '')).replace(/\s+/g, ' ').trim();
+    if (t.length >= MIN_ALIAS_CHARS && !out.has(t.toLowerCase())) out.set(t.toLowerCase(), t);
+  };
+  for (const base of [i?.canonical_name, c?.canonical_name]) {
+    if (!base) continue;
+    add(base);
+    let stripped = String(base);
+    while (NAME_DESCRIPTORS.test(stripped)) stripped = stripped.replace(NAME_DESCRIPTORS, '');
+    if (stripped !== base && stripped.length >= 4) add(stripped);
+  }
+  if (Array.isArray(i?.aliases)) i.aliases.forEach(add);
+  for (const a of raw?.company_aliases ?? []) {
+    if (typeof a === 'string') add(a);
+    else if (a && a.alias_kind !== 'ticker' && a.approved !== false) add(a.alias_raw);
+  }
+  return [...out.values()];
+}
+
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Case-insensitive whole-word matcher for any of `names` (null when there are none). */
+export function subjectMatcher(names) {
+  if (!names?.length) return null;
+  const alts = [...names].sort((a, b) => b.length - a.length).map(escRe).join('|');
+  return new RegExp(`(?<![A-Za-z0-9])(?:${alts})(?![A-Za-z0-9])`, 'i');
+}
+
+/** True when the item's headline or summary text names the subject. */
+export function namesSubject(item, matcher) {
+  if (!matcher) return true;
+  const blob = decodeEntities(`${item?.headline ?? ''} ${item?.title ?? ''} ${(item?.text ?? []).join(' ')}`);
+  return matcher.test(blob);
+}
+
 const inWindow = (date, window) => {
   if (!date) return false;
   const d = new Date(`${date}T00:00:00Z`).getTime();
@@ -756,7 +808,10 @@ export function buildPack(raw, brief, window, { log = console.log } = {}) {
 
   // Window first, then citability (BEFORE composition: a sentence is never composed from an item that is
   // later removed), then de-duplication by URL and headline.
-  const hygiene = { items_in: 0, dropped: 0, by_reason: { redirect: 0, index_page: 0, shared_url: 0, no_source_name: 0 }, dropped_share: 0, warning: false, future_dated_dropped: 0 };
+  const hygiene = { items_in: 0, dropped: 0, by_reason: { redirect: 0, index_page: 0, shared_url: 0, no_source_name: 0 }, dropped_share: 0, warning: false, future_dated_dropped: 0, off_subject: 0 };
+  // BL3-16: a Profile cites only items whose headline or summary names the subject (or an alias).
+  const isProfileSubject = ['company', 'institution'].includes(raw?.subject?.kind) || Boolean(entity && !jurisdiction && brief?.tier === 'profile');
+  const subjectRe = isProfileSubject && entity ? subjectMatcher(subjectNames(raw)) : null;
   let futureDropped = 0;
   const seenUrl = new Set();
   const seenHead = new Set();
@@ -774,6 +829,10 @@ export function buildPack(raw, brief, window, { log = console.log } = {}) {
       hygiene.by_reason[why] += 1;
       continue;
     }
+    if (subjectRe && !namesSubject(it, subjectRe)) {
+      hygiene.off_subject += 1;
+      continue;
+    }
     const u = normUrl(it.url);
     const h = it.headline.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     if (seenUrl.has(u) || (h && seenHead.has(h))) continue;
@@ -788,6 +847,7 @@ export function buildPack(raw, brief, window, { log = console.log } = {}) {
     const id8 = String(brief?.id ?? '').slice(0, 8);
     const r = hygiene.by_reason;
     log(`[evidence] ${id8} "${brief?.title ?? ''}": items in ${hygiene.items_in}, dropped ${hygiene.dropped} (${Math.round(hygiene.dropped_share * 100)}%) — redirect ${r.redirect} · index_page ${r.index_page} · shared_url ${r.shared_url} · no_source_name ${r.no_source_name}`);
+    if (hygiene.off_subject) log(`[evidence] ${id8}: ${hygiene.off_subject} item(s) that do not name the subject were dropped (off_subject).`);
     if (futureDropped) log(`[evidence] ${id8}: ${futureDropped} item(s) dated after the preparation date ${isoDate(window.to)} were dropped (future_dated).`);
     if (hygiene.warning) log(`[evidence] WARNING ${id8}: ${Math.round(hygiene.dropped_share * 100)}% of the in-window evidence was dropped as non-citable (threshold ${Math.round(DROP_WARN_SHARE * 100)}%).`);
   }
@@ -803,6 +863,7 @@ export function buildPack(raw, brief, window, { log = console.log } = {}) {
     jurisdiction_record: jrec && jrec.text.length ? jrec : null,
     items,
     hygiene,
+    subject_names: subjectRe ? subjectNames(raw) : [],
   };
 }
 
@@ -942,6 +1003,7 @@ export function createSupabaseEvidence(client, limits = LIMITS) {
         if (companyUid) {
           raw.company = await client.from('companies').select('company_uid, canonical_name, company_type, ownership_public_private, hq_location_raw, hq_country, ticker, website_url, nvidia_dsx_partner, legal_structure, size_band, business_role, status, updated_at').eq('company_uid', companyUid).maybeSingle().then(must);
           raw.signals = await base(window, limits.profile).contains('company_tags', JSON.stringify([companyUid])).then(must);
+          raw.company_aliases = await client.from('company_aliases').select('alias_raw, alias_kind, approved').eq('company_uid', companyUid).eq('approved', true).then(must);
         }
         raw.subject = { kind: brief.institution_id && !brief.company_id ? 'institution' : 'company', code: brief.institution_id ?? companyUid };
       } else if (type === 'jurisdiction') {

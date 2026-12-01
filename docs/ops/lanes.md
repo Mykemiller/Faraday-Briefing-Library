@@ -271,7 +271,7 @@ appears outside the Sources page.
 | Deep (Theater) | Cover · Summary (thesis, 4–6 findings, what to watch) · 4–7 Sector sections (claim deck, dated entries, figure table) · Signals to watch (only sentences naming a forward date) · Faraday's Take · Sources & methodology | Faraday Editorial | Take argues only over cited facts; opinion sentences start "Faraday's reading" / "Our view". |
 | Standard (Sector / Thread) | Cover · The argument (+ At a glance) · 3–5 Thread sections · Signal register (named parties with the `companies` role) · Faraday's Take · Sources | Gilbert Faraday | Thread briefs add the Threads most co-tagged in the same Signals. |
 | Standard (Jurisdiction) | Cover (posture record first) · The argument · **Legislation & rules · Permitting & siting · Power & utility regulation · Incentives & tax · Water/environment · Signals to watch** · Signal register · Take · Sources | Gilbert Faraday | "Informational, not legal advice." in the method note; an empty heading is omitted, never padded (BL3-08); only items naming the jurisdiction plus up to 2 labelled Federal/EU context items; **Signals to watch** = forward-dated triggers only, else "No dated triggers in the record." (G1 warning `watch_empty`); a posture score older than the newest conflicting items is flagged and reconciled in one fixed sentence; CC-BY attribution printed whenever a Moratorium Nation record is cited. |
-| Profile (Company / Institution) | Header · Identity card (each value cited to the companies/institutions record) · What the record shows · Dated Signals (≤ 8, newest first) · Sources & method | none | No Take, no CTA, no rating. **Thin** when < 6 sourced Signals exist in the window (a `briefing_reviews` G1 blocker; still staged). |
+| Profile (Company / Institution) | Header · **So what** (one cited line from the densest dated Signal, with its record date; BL3-16) · Identity card (each value cited to the companies/institutions record) · What the record shows · Dated Signals (≤ 8, newest first) · **Signals to watch** (`watchList()`, ≤ 4 rows, only when ≥ 2 dated rows exist) · Sources & method | none | No Take, no CTA, no rating. Evidence is only items whose headline or summary names the subject or an approved non-ticker alias (case-insensitive; dropped items counted as `off_subject`). A source title's hedge ("reportedly", "plans", "after 2032") is printed verbatim: when a sentence drops it, the title is printed instead. Watch block omitted ⇒ G1 warning `watch_empty`. **Thin** when < 6 sourced Signals exist in the window (a `briefing_reviews` G1 blocker; still staged). |
 
 ### 7.3 Render check and fit loop — `scripts/templates/manuscript.mjs`, `scripts/lanes/generate.mjs`
 
@@ -291,7 +291,9 @@ draft, each tagged with its marker. The reply is accepted only if every marker e
 factual sentence carries a marker, every digit-bearing token appears in the cited evidence, the
 vocabulary rules hold and the re-measured page count stays in range; otherwise the deterministic
 text stands and the reason is recorded (`polish_reason`). Model calls across all lanes share one
-semaphore of 12 (`BL2_MODEL_CONCURRENCY`). Profiles are never polished.
+semaphore of 12 (`BL2_MODEL_CONCURRENCY`). Profiles are never polished; their lead and watch block are
+deterministic (BL3-16). `ANTHROPIC_WORKSPACE_ID`, when set, is sent as the `anthropic-workspace-id`
+header by the polisher, the thesis writer and the G2 panel (for keys that are not workspace-scoped).
 
 ### 7.5 Migration — `supabase/migrations/20261109150000_bl2_05_manuscript_md.sql`
 
