@@ -25,7 +25,7 @@ export const PAGE_RANGE = Object.freeze({ deep: [10, 15], standard: [8, 10], pro
 export const PROFILE_MAX_SIGNALS = 8;
 export const PROFILE_THIN_BELOW = 6;
 export const PROFILE_WATCH_MAX = 4;
-export const DEFAULT_BUDGET = Object.freeze({ deep: { maxEntries: 40, perSection: 7, maxSections: 7, minSections: 4, sentences: 3, glance: 6, headline: 110 }, standard: { maxEntries: 24, perSection: 6, maxSections: 5, minSections: 3, sentences: 3, glance: 6, headline: 100 }, profile: { perSection: 8, sentences: 2, lead: 2, headline: 56 } });
+export const DEFAULT_BUDGET = Object.freeze({ deep: { maxEntries: 40, perSection: 7, maxSections: 7, minSections: 4, sentences: 3, glance: 6, headline: 110 }, standard: { maxEntries: 24, perSection: 6, maxSections: 5, minSections: 3, sentences: 3, glance: 6, headline: 100 }, profile: { perSection: 6, sentences: 2, lead: 2, headline: 56, watch: 4 } });
 
 export const KICKER = Object.freeze({ theater: 'Theater Briefing', sector: 'Sector Briefing', thread: 'Thread Briefing', company: 'Company Briefing', institution: 'Institution Briefing', jurisdiction: 'Jurisdiction Briefing' });
 
@@ -82,6 +82,27 @@ export function densestSignal(items) {
     }
   }
   return best;
+}
+
+/**
+ * Subject-first lead (BL3-16 follow-up, measured on the 8 BL3-12 drafts): rank every short sentence that
+ * names the subject by WHERE the name appears (sentence subject 0, within 40 chars 1, in passing 2), then
+ * by stated figures, then newest. "DensityAI, founded by former Tesla executives …" is about DensityAI;
+ * "Samsung achieves … with SK Hynix ramping …" is about Samsung. Falls back to densestSignal().
+ */
+export function subjectLead(items, nameRe) {
+  const cands = [];
+  for (const it of items) {
+    if (!it?.date) continue;
+    for (const x of it.text ?? []) {
+      if (x.length > ENTRY_MAX_SENTENCE_CHARS || BOILERPLATE.test(x)) continue;
+      const at = decodeEntities(x).search(nameRe);
+      if (at < 0) continue;
+      cands.push({ item: it, sentence: x.trim(), place: at === 0 ? 0 : at <= 40 ? 1 : 2, figs: extractFigures(x).length });
+    }
+  }
+  cands.sort((a, b) => a.place - b.place || b.figs - a.figs || String(b.item.date).localeCompare(String(a.item.date)));
+  return cands[0] ?? null;
 }
 
 const md = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim();
@@ -223,6 +244,8 @@ export function forwardEnd(phrase, now) {
   const year = now.getUTCFullYear();
   let m = phrase.match(/^Q([1-4])\s?(\d{4})$/);
   if (m) return endOfMonth(Number(m[2]), Number(m[1]) * 3 - 1);
+  m = phrase.match(/^H([12])\s?(\d{4})$/);
+  if (m) return endOfMonth(Number(m[2]), Number(m[1]) * 6 - 1);
   m = phrase.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (m) return phrase;
   m = phrase.match(new RegExp(`^(${MONTH_WORDS})\\.?\\s(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s(\\d{4}))?$`, 'i'));
@@ -241,7 +264,7 @@ export function forwardEnd(phrase, now) {
 export function forwardMentions(items, now) {
   const year = now.getUTCFullYear();
   const today = now.toISOString().slice(0, 10);
-  const re = new RegExp(`\\b(?:Q[1-4]\\s?(?:${year}|${year + 1}|${year + 2})|(?:${MONTH_WORDS})\\.?\\s\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s(?:${year}|${year + 1}|${year + 2}))?|\\d{4}-\\d{2}-\\d{2}|(?:${MONTH_WORDS})\\.?\\s(?:${year}|${year + 1}|${year + 2})|(?:early|mid|late|first half of|second half of|by|before|through|until|in)\\s(?:${year + 1}|${year + 2})|(?:${year + 1}|${year + 2}|${year + 3}))\\b`, 'g');
+  const re = new RegExp(`\\b(?:(?:Q[1-4]|H[12])\\s?(?:${year}|${year + 1}|${year + 2})|(?:${MONTH_WORDS})\\.?\\s\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s(?:${year}|${year + 1}|${year + 2}))?|\\d{4}-\\d{2}-\\d{2}|(?:${MONTH_WORDS})\\.?\\s(?:${year}|${year + 1}|${year + 2})|(?:early|mid|late|first half of|second half of|by|before|through|until|in)\\s(?:${year + 1}|${year + 2})|(?:${year + 1}|${year + 2}|${year + 3}))\\b`, 'g');
   const out = [];
   for (const it of items) {
     for (const s of it.text) {
@@ -656,7 +679,12 @@ export function composeProfile(brief, pack, budget, now) {
   const ent = pack.entity;
   if (!ent) throw new Error(`profile brief ${brief.id} has no companies/institutions record`);
   const available = pack.items.filter((it) => it.ref_kind !== 'record');
-  const signals = available.slice(0, Math.min(budget.perSection, PROFILE_MAX_SIGNALS));
+  const names = pack.subject_names?.length ? pack.subject_names : [ent.name];
+  const nameRe = new RegExp(`(?<![A-Za-z0-9])(?:${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-z0-9])`, 'i');
+  const top = subjectLead(available, nameRe);
+  const leadItem = top?.item ?? densestSignal(available);
+  // The lead's record is printed once, as the lead; Dated Signals carries the others (saves page-1 height).
+  const signals = available.filter((it) => it !== leadItem).slice(0, Math.min(budget.perSection, PROFILE_MAX_SIGNALS));
   const thin = available.length < PROFILE_THIN_BELOW; // a property of the record, never of the page budget
   const kicker = brief.institution_id && !brief.company_id ? KICKER.institution : KICKER.company;
   const idCite = reg.cite(ent, 'identity');
@@ -665,23 +693,21 @@ export function composeProfile(brief, pack, budget, now) {
 
   // BL3-16: a one-line so-what lead from the densest dated on-subject Signal, restated verbatim (hedge kept)
   // and dated by the record. Deterministic: no model call, so it works without an API key.
-  const names = pack.subject_names?.length ? pack.subject_names : [ent.name];
-  const nameRe = new RegExp(`(?<![A-Za-z0-9])(?:${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-z0-9])`, 'i');
-  const leadItem = densestSignal(signals);
   let soWhat = null;
   let leadSentence = null;
   let soWhatDate = null;
   if (leadItem) {
     const usable = leadItem.text.filter((x) => x.length <= ENTRY_MAX_SENTENCE_CHARS && !BOILERPLATE.test(x));
-    const pick = usable.find((x) => nameRe.test(x)) ?? usable[0] ?? leadItem.text[0];
+    const pick = top?.sentence ?? usable.find((x) => nameRe.test(x)) ?? usable[0] ?? leadItem.text[0];
     leadSentence = hedgeSafeSentence(leadItem, pick.trim());
     soWhat = `${leadSentence} ${reg.cite(leadItem, 'lead')}`;
     soWhatDate = `*${fmtDate(leadItem.date)} · ${md(clip(leadItem.publisher, 40))}*`;
   }
   // "What the record shows" adds information rather than repeating the entries: it prefers records
   // the Dated Signals list did not have room for, then a printed record's SECOND sentence.
-  const leadN = Math.max(1, budget.lead ?? 2);
-  const unprinted = available.slice(signals.length).filter((it) => it.figures?.length).concat(available.slice(signals.length).filter((it) => !it.figures?.length));
+  const leadN = Math.max(0, budget.lead ?? 2); // 0 = the fit loop's last resort: section omitted
+  const rest = available.filter((it) => it !== leadItem && !signals.includes(it));
+  const unprinted = rest.filter((it) => it.figures?.length).concat(rest.filter((it) => !it.figures?.length));
   const leadParts = [];
   const notLead = (it, t) => !(it === leadItem && (t.trim() === leadSentence || hedgeSafeSentence(it, t.trim()) === leadSentence));
   for (const it of unprinted) {
@@ -694,16 +720,18 @@ export function composeProfile(brief, pack, budget, now) {
     const second = it.text.slice(1).find((x) => x.length <= ENTRY_MAX_SENTENCE_CHARS && !BOILERPLATE.test(x) && notLead(it, x));
     if (second) leadParts.push(`${hedgeSafeSentence(it, second)} ${reg.cite(it, 'lead')}`);
   }
-  if (!leadParts.length && signals[0] && notLead(signals[0], signals[0].text[0])) leadParts.push(`${hedgeSafeSentence(signals[0], signals[0].text[0])} ${reg.cite(signals[0], 'lead')}`);
+  if (leadN && !leadParts.length && signals[0] && notLead(signals[0], signals[0].text[0])) leadParts.push(`${hedgeSafeSentence(signals[0], signals[0].text[0])} ${reg.cite(signals[0], 'lead')}`);
   const lead = leadParts;
-  const shows = ['## What the record shows', '', lead.length ? lead.join(' ') : `The record holds no dated Signal for ${md(ent.name)} in the window.`];
+  const shows = leadN ? ['## What the record shows', '', lead.length ? lead.join(' ') : `The record holds no dated Signal for ${md(ent.name)} in the window.`] : null;
   // A hedge-bearing title is never clipped (the hedge may sit past the clip point).
   const headFor = (it) => (hedgesIn(it.headline).length ? Math.max(budget.headline, 200) : budget.headline);
   const dated = ['## Dated Signals', '', ...(signals.length ? signals.map((it) => entry(it, reg, 'signals', budget.sentences, headFor(it))) : ['The record holds no dated Signal in the window.'])];
 
   // BL3-16: dated "Signals to watch" (watchList), at least MIN_WATCH_ROWS rows or the block is omitted and
   // G1 raises watch_empty. Rows come from on-subject items only (buildPack's subject filter).
-  const watchRows = watchList(available, now, PROFILE_WATCH_MAX);
+  // A row that restates the lead sentence repeats the top of the page; it is not a second trigger.
+  const leadRaw = leadItem ? (top?.sentence ?? null) : null;
+  const watchRows = watchList(available, now, PROFILE_WATCH_MAX + 1).filter((r) => !(r.item === leadItem && (r.sentence.trim() === leadRaw || r.sentence.trim() === leadSentence))).slice(0, budget.watch === 0 ? 0 : Math.min(PROFILE_WATCH_MAX, Math.max(MIN_WATCH_ROWS, budget.watch ?? PROFILE_WATCH_MAX)));
   const watch = watchRows.length >= MIN_WATCH_ROWS ? watchBlock(reg, watchRows, 'watch') : null;
 
   const extra = [
@@ -729,7 +757,7 @@ export function composeProfile(brief, pack, budget, now) {
 
   // The date line is the record's date (event date when the Signal carries one, else its publication date).
   const lede = soWhat ? ['## So what', '', soWhatDate, '', soWhat].join('\n') : null;
-  const blocks = [cover, ...(lede ? [lede] : []), identity.join('\n'), shows.join('\n'), dated.join('\n\n'), ...(watch ? [watch] : []), sources];
+  const blocks = [cover, ...(lede ? [lede] : []), identity.join('\n'), ...(shows ? [shows.join('\n')] : []), dated.join('\n\n'), ...(watch ? [watch] : []), sources];
   const hypothesis = soWhat ? soWhat : lead.length ? lead[0] : `The record holds no dated Signal for ${md(ent.name)} in the window.`;
   return finish(brief, pack, reg, blocks, { hypothesis, byline: null, kind: 'profile', thin, signal_count: available.length, title: ent.name, watch: { rows: watchRows.length, empty: watchRows.length < MIN_WATCH_ROWS } });
 }

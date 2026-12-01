@@ -26,6 +26,8 @@ import { NoThesisError, applyThesis } from './thesis.mjs';
 
 export { EVIDENCE_MONTHS, BYLINES, TIERS, PAGE_RANGE };
 export const MAX_FIT_ITERATIONS = 6;
+/** Profiles have more shrink steps (lead, sentences, watch, entries, What the record shows): BL3-16. */
+export const PROFILE_FIT_ITERATIONS = 8;
 
 /** Kept for callers that import the BL2-04 name; the window now follows briefing_type too. */
 export function evidenceWindow(tier, now = new Date(), briefingType = null) {
@@ -39,12 +41,17 @@ export function nextBudget(budget, pages, tier, draft) {
   const b = { ...budget };
   if (pages > hi) {
     if (tier === 'profile') {
-      // Lead sentences, then sentences per entry, then entries (never below 4). `thin` is a property
+      // Lead sentences, then sentences per entry, then watch rows (to 2), then entries (never below 4), then "What the record shows", then the watch block. `thin` is a property
       // of the record (fewer than 6 sourced Signals EXIST), never of this page budget; a Profile that
       // still overflows at 4 × 1 is staged out of range and logged G1-AUTO FAIL.
+      // An entry cap above the entries the record can fill moves nothing: cut from what is printed.
+      const printed = Math.max(0, Number(draft?.meta?.signal_count ?? Infinity) - 1); // the lead's record is not an entry (BL3-16)
       if (b.lead > 1) b.lead -= 1;
       else if (b.sentences > 1) b.sentences -= 1;
-      else if (b.perSection > 4) b.perSection -= 1;
+      else if ((b.watch ?? 0) > 2) b.watch = 2; // BL3-16: keep the watch block at its two-row minimum
+      else if (b.perSection > 4) b.perSection = Math.max(4, Math.min(b.perSection, printed) - 1);
+      else if (b.lead > 0) b.lead = 0; // last resort: the lead line stays, "What the record shows" goes
+      else if ((b.watch ?? 0) > 0) b.watch = 0; // then the watch block (G1 watch_empty is a warning; pages_out_of_range blocks)
       else return null;
       return b;
     }
@@ -112,6 +119,7 @@ export async function generate(brief, { evidence, now = new Date(), counter = nu
   let pages = null;
   let fontsLoaded = null;
 
+  if (tier === 'profile' && maxIterations === MAX_FIT_ITERATIONS) maxIterations = PROFILE_FIT_ITERATIONS;
   for (let i = 0; i < Math.max(1, maxIterations); i += 1) {
     draft = compose(brief, pack, { budget, now: at });
     if (!counter) break;
