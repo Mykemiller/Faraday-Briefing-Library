@@ -273,6 +273,7 @@ h2,h3,.eyebrow,.intro{break-after:avoid}
 .take .sig-line{font-style:normal;font-family:var(--sans);font-size:8.5pt;letter-spacing:.04em;color:var(--forest);margin-top:6pt}
 .identity dl{margin:0;display:grid;gap:6pt}
 .profile-grid h2{font-size:12pt}
+.lede .deck{font-size:10.5pt;line-height:1.4;margin:6pt 0 8pt}
 .compact .sig p{font-size:8.8pt;line-height:1.35}
 .identity .shows p{font-size:8.6pt;line-height:1.4;margin:3pt 0 0}
 .compact .sig h3{font-size:9.2pt;line-height:1.25}
@@ -326,6 +327,8 @@ function renderProfile(doc) {
   const shows = doc.parts.find((p) => /^What the record shows/.test(p.heading));
   const dated = doc.parts.find((p) => /^Dated Signals/.test(p.heading));
   const sources = doc.parts.find((p) => /^Sources & method/.test(p.heading));
+  const soWhat = doc.parts.find((p) => /^So what/.test(p.heading));
+  const watch = doc.parts.find((p) => /^Signals to watch/.test(p.heading));
   const idItems = (identity?.blocks.find((b) => b.type === 'ul')?.items ?? []).map((x) => {
     const m = x.match(/^\*\*([^*]+):\*\*\s*(.*)$/);
     return m ? `<div><dt>${esc(m[1])}</dt><dd>${inline(m[2])}</dd></div>` : `<div><dd>${inline(x)}</dd></div>`;
@@ -336,6 +339,7 @@ function renderProfile(doc) {
 <h1 style="margin-top:4pt">${inline(doc.cover?.title ?? '')}</h1>
 <p class="meta" style="margin-top:4pt">Tier: ${inline(get('tier'))} · Status: ${inline(get('status'))} · ${inline(get('record'))} · Evidence window ${inline(get('evidence window'))}</p>
 <hr class="dbl">
+${soWhat ? `<div class="lede">${soWhat.blocks.map((b) => (b.type === 'p' ? `<p class="deck">${inline(b.text)}</p>` : blockHtml(b))).join('\n')}</div>` : ''}
 <div class="profile-grid">
 <aside class="idcard identity"><dl class="kv">${idItems.join('\n')}</dl>
 <div class="eyebrow" style="margin-top:10pt">What the record shows</div>
@@ -343,6 +347,7 @@ function renderProfile(doc) {
 <div class="compact">
 <h2>Dated Signals</h2>
 ${(dated?.blocks ?? []).map((b) => blockHtml(b)).join('\n')}
+${watch ? `<h2>Signals to watch</h2>\n${watch.blocks.map((b) => blockHtml(b)).join('\n')}` : ''}
 </div>
 </div>
 </section>`);

@@ -24,6 +24,7 @@ export const BYLINES = Object.freeze({ deep: 'Faraday Editorial', standard: 'Gil
 export const PAGE_RANGE = Object.freeze({ deep: [10, 15], standard: [8, 10], profile: [2, 2] });
 export const PROFILE_MAX_SIGNALS = 8;
 export const PROFILE_THIN_BELOW = 6;
+export const PROFILE_WATCH_MAX = 4;
 export const DEFAULT_BUDGET = Object.freeze({ deep: { maxEntries: 40, perSection: 7, maxSections: 7, minSections: 4, sentences: 3, glance: 6, headline: 110 }, standard: { maxEntries: 24, perSection: 6, maxSections: 5, minSections: 3, sentences: 3, glance: 6, headline: 100 }, profile: { perSection: 8, sentences: 2, lead: 2, headline: 56 } });
 
 export const KICKER = Object.freeze({ theater: 'Theater Briefing', sector: 'Sector Briefing', thread: 'Thread Briefing', company: 'Company Briefing', institution: 'Institution Briefing', jurisdiction: 'Jurisdiction Briefing' });
@@ -64,6 +65,24 @@ export const UNCITED_OK = [
   /^Informational, not legal advice\.$/,
   /^_?Only facts/,
 ];
+
+/**
+ * The densest dated Signal (BL3-16): most stated figures, then most sentences; ties go to the newest
+ * (items arrive newest first). Undated items never lead.
+ */
+export function densestSignal(items) {
+  let best = null;
+  let bestScore = -1;
+  for (const it of items) {
+    if (!it?.date) continue;
+    const score = (it.figures?.length ?? 0) * 2 + Math.min(it.text?.length ?? 0, 3);
+    if (score > bestScore) {
+      best = it;
+      bestScore = score;
+    }
+  }
+  return best;
+}
 
 const md = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim();
 const fmtDate = (d) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'undated');
@@ -163,6 +182,33 @@ export function groupBy(items, keyFn) {
     m.get(k).push(it);
   }
   return [...m.entries()].sort((a, b) => b[1].length - a[1].length || String(a[0]).localeCompare(String(b[0])));
+}
+
+// ---------------------------------------------------------------------------------------------
+// Hedges in source titles (BL3-16, extends BL3-07): copied verbatim, never dropped
+// ---------------------------------------------------------------------------------------------
+
+const HEDGE_CI = /\b(?:reportedly|reports?|reported|plans?|planned|planning|propos(?:ed|es|al)|expects?|expected|rumou?r(?:s|ed)?|consider(?:s|ing)|in talks|weighs?|weighing|seeks?|seeking|aims?|aiming|said to|according to|unconfirmed|potential(?:ly)?|(?:after|by|before|as early as)\s(?:19|20)\d\d)\b/gi;
+const HEDGE_CS = /\b(?:may|might|could|would)\b/g; // lowercase only: "May 2026" is a date, not a hedge
+
+/** Hedge tokens in a text, lower-cased, de-duplicated. */
+export function hedgesIn(text) {
+  const t = decodeEntities(String(text ?? ''));
+  return [...new Set([...t.matchAll(HEDGE_CI), ...t.matchAll(HEDGE_CS)].map((m) => m[0].toLowerCase().replace(/\s+/g, ' ')))];
+}
+
+/**
+ * The sentence to print for an item without losing its title's hedge. When the source title carries a hedge
+ * ("reportedly", "plans", "after 2032") that the chosen sentence lacks, the title is printed verbatim instead,
+ * so a reported or planned item is never stated as fact.
+ */
+export function hedgeSafeSentence(item, sentence) {
+  const head = decodeEntities(String(item?.headline ?? '')).trim();
+  const need = hedgesIn(head);
+  if (!need.length) return sentence;
+  const have = new Set(hedgesIn(sentence));
+  if (need.every((h) => have.has(h))) return sentence;
+  return /[.!?]$/.test(head) ? head : `${head}.`;
 }
 
 export const NO_TRIGGERS = 'No dated triggers in the record.';
@@ -312,6 +358,7 @@ function methodNote(pack, brief, extra = []) {
     `**Coverage (internal codes, Sources page only):** ${brief.tier} · ${brief.briefing_type}${brief.sector_id ? ` · ${brief.sector_id}` : ''}${brief.thread_id ? ` · ${brief.thread_id}` : ''}${brief.theme_tags?.length ? ` · ${brief.theme_tags.join(', ')}` : ''}${brief.jurisdiction_id ? ` · ${brief.jurisdiction_id}` : ''}${brief.company_id ? ` · ${brief.company_id}` : ''}${brief.institution_id ? ` · ${brief.institution_id}` : ''} · record ${brief.airtable_record_id ?? brief.id} v${Number(brief.version ?? 1) + 1} · draft, not signed off.`,
   ];
   const hy = pack.hygiene;
+  if (hy?.off_subject) base.push(`**Subject filter.** ${hy.off_subject} in-window records that do not name the subject in their headline or summary were not cited.`);
   if (hy?.dropped) base.push(`**Source hygiene.** ${hy.dropped} of ${hy.items_in} in-window records were not cited: ${hy.by_reason.redirect} news items recorded only at a news.google.com redirect, ${hy.by_reason.index_page + hy.by_reason.shared_url} index or listing pages, ${hy.by_reason.no_source_name} with no nameable publisher. Sources marked (vendor/sponsored) are the issuer's own release or paid content.`);
   return [...base, ...extra];
 }
@@ -615,25 +662,49 @@ export function composeProfile(brief, pack, budget, now) {
   const idCite = reg.cite(ent, 'identity');
 
   const identity = ['## Identity card', '', ...ent.identity.map((kv) => `- **${md(kv.label)}:** ${md(kv.value)} ${idCite}`)];
+
+  // BL3-16: a one-line so-what lead from the densest dated on-subject Signal, restated verbatim (hedge kept)
+  // and dated by the record. Deterministic: no model call, so it works without an API key.
+  const names = pack.subject_names?.length ? pack.subject_names : [ent.name];
+  const nameRe = new RegExp(`(?<![A-Za-z0-9])(?:${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-z0-9])`, 'i');
+  const leadItem = densestSignal(signals);
+  let soWhat = null;
+  let leadSentence = null;
+  let soWhatDate = null;
+  if (leadItem) {
+    const usable = leadItem.text.filter((x) => x.length <= ENTRY_MAX_SENTENCE_CHARS && !BOILERPLATE.test(x));
+    const pick = usable.find((x) => nameRe.test(x)) ?? usable[0] ?? leadItem.text[0];
+    leadSentence = hedgeSafeSentence(leadItem, pick.trim());
+    soWhat = `${leadSentence} ${reg.cite(leadItem, 'lead')}`;
+    soWhatDate = `*${fmtDate(leadItem.date)} · ${md(clip(leadItem.publisher, 40))}*`;
+  }
   // "What the record shows" adds information rather than repeating the entries: it prefers records
   // the Dated Signals list did not have room for, then a printed record's SECOND sentence.
   const leadN = Math.max(1, budget.lead ?? 2);
   const unprinted = available.slice(signals.length).filter((it) => it.figures?.length).concat(available.slice(signals.length).filter((it) => !it.figures?.length));
   const leadParts = [];
+  const notLead = (it, t) => !(it === leadItem && (t.trim() === leadSentence || hedgeSafeSentence(it, t.trim()) === leadSentence));
   for (const it of unprinted) {
     if (leadParts.length >= leadN) break;
     const t = it.text.find((x) => x.length <= ENTRY_MAX_SENTENCE_CHARS) ?? it.text[0];
-    leadParts.push(`${t} ${reg.cite(it, 'lead')}`);
+    leadParts.push(`${hedgeSafeSentence(it, t)} ${reg.cite(it, 'lead')}`);
   }
   for (const it of signals) {
     if (leadParts.length >= leadN) break;
-    const second = it.text.slice(1).find((x) => x.length <= ENTRY_MAX_SENTENCE_CHARS && !BOILERPLATE.test(x));
-    if (second) leadParts.push(`${second} ${reg.cite(it, 'lead')}`);
+    const second = it.text.slice(1).find((x) => x.length <= ENTRY_MAX_SENTENCE_CHARS && !BOILERPLATE.test(x) && notLead(it, x));
+    if (second) leadParts.push(`${hedgeSafeSentence(it, second)} ${reg.cite(it, 'lead')}`);
   }
-  if (!leadParts.length && signals[0]) leadParts.push(`${signals[0].text[0]} ${reg.cite(signals[0], 'lead')}`);
+  if (!leadParts.length && signals[0] && notLead(signals[0], signals[0].text[0])) leadParts.push(`${hedgeSafeSentence(signals[0], signals[0].text[0])} ${reg.cite(signals[0], 'lead')}`);
   const lead = leadParts;
   const shows = ['## What the record shows', '', lead.length ? lead.join(' ') : `The record holds no dated Signal for ${md(ent.name)} in the window.`];
-  const dated = ['## Dated Signals', '', ...(signals.length ? signals.map((it) => entry(it, reg, 'signals', budget.sentences, budget.headline)) : ['The record holds no dated Signal in the window.'])];
+  // A hedge-bearing title is never clipped (the hedge may sit past the clip point).
+  const headFor = (it) => (hedgesIn(it.headline).length ? Math.max(budget.headline, 200) : budget.headline);
+  const dated = ['## Dated Signals', '', ...(signals.length ? signals.map((it) => entry(it, reg, 'signals', budget.sentences, headFor(it))) : ['The record holds no dated Signal in the window.'])];
+
+  // BL3-16: dated "Signals to watch" (watchList), at least MIN_WATCH_ROWS rows or the block is omitted and
+  // G1 raises watch_empty. Rows come from on-subject items only (buildPack's subject filter).
+  const watchRows = watchList(available, now, PROFILE_WATCH_MAX);
+  const watch = watchRows.length >= MIN_WATCH_ROWS ? watchBlock(reg, watchRows, 'watch') : null;
 
   const extra = [
     `_Only facts recorded in Faraday's tables are printed: no Take, no forecast, no rating. Reported, planned or unconfirmed items say so in the source's own words._`,
@@ -656,9 +727,11 @@ export function composeProfile(brief, pack, budget, now) {
     ':::',
   ].join('\n');
 
-  const blocks = [cover, identity.join('\n'), shows.join('\n'), dated.join('\n\n'), sources];
-  const hypothesis = lead.length ? lead[0] : `The record holds no dated Signal for ${md(ent.name)} in the window.`;
-  return finish(brief, pack, reg, blocks, { hypothesis, byline: null, kind: 'profile', thin, signal_count: available.length, title: ent.name });
+  // The date line is the record's date (event date when the Signal carries one, else its publication date).
+  const lede = soWhat ? ['## So what', '', soWhatDate, '', soWhat].join('\n') : null;
+  const blocks = [cover, ...(lede ? [lede] : []), identity.join('\n'), shows.join('\n'), dated.join('\n\n'), ...(watch ? [watch] : []), sources];
+  const hypothesis = soWhat ? soWhat : lead.length ? lead[0] : `The record holds no dated Signal for ${md(ent.name)} in the window.`;
+  return finish(brief, pack, reg, blocks, { hypothesis, byline: null, kind: 'profile', thin, signal_count: available.length, title: ent.name, watch: { rows: watchRows.length, empty: watchRows.length < MIN_WATCH_ROWS } });
 }
 
 // ---------------------------------------------------------------------------------------------

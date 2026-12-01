@@ -7,7 +7,8 @@
 // marker, and must reason over them. Its output is validated before it replaces anything —
 // every marker must exist in the draft, every factual sentence must carry a marker, every
 // digit-bearing token must appear in the cited evidence, the vocabulary rules hold — and on any
-// failure the deterministic text stands. Profiles are never polished (no Take, sourced facts only).
+// failure the deterministic text stands. Profiles are never polished (no Take, sourced facts only): their
+// so-what lead and Signals to watch block are composed deterministically (BL3-16, compose.mjs).
 
 import { numbersSupported } from './compose.mjs';
 
@@ -44,6 +45,22 @@ export class Semaphore {
 }
 
 export const GLOBAL_MODEL_SEMAPHORE = new Semaphore(GLOBAL_MODEL_CONCURRENCY);
+
+/**
+ * Anthropic client options (BL3-16). A key that is not workspace-scoped needs an `anthropic-workspace-id`
+ * header (the BL3-12 run env answered 400 without one); ANTHROPIC_WORKSPACE_ID supplies it. The value is
+ * read from the environment only, never logged.
+ * @param {{ apiKey?: string, workspaceId?: string }} [opts]
+ * @returns {{ apiKey?: string, defaultHeaders?: Record<string, string> }}
+ */
+export function anthropicClientOptions({ apiKey, workspaceId = process.env.ANTHROPIC_WORKSPACE_ID } = {}) {
+  /** @type {{ apiKey?: string, defaultHeaders?: Record<string, string> }} */
+  const opts = {};
+  if (apiKey) opts.apiKey = apiKey;
+  const ws = String(workspaceId ?? '').trim();
+  if (ws) opts.defaultHeaders = { 'anthropic-workspace-id': ws };
+  return opts;
+}
 
 const SYSTEM = `You are the Faraday Briefing Library's editor. You rewrite two passages of a draft briefing — the thesis paragraph and "Faraday's Take" — in Faraday's editorial-authoritative register (The Economist meets a private intelligence firm).
 
@@ -112,7 +129,7 @@ export function createPolisher({ client = null, apiKey = process.env.ANTHROPIC_A
   let clientPromise = client ? Promise.resolve(client) : null;
   if (!clientPromise) {
     if (!apiKey) return null;
-    clientPromise = import('@anthropic-ai/sdk').then(({ default: Anthropic }) => new Anthropic({ apiKey }));
+    clientPromise = import('@anthropic-ai/sdk').then(({ default: Anthropic }) => new Anthropic(anthropicClientOptions({ apiKey })));
   }
   return {
     model,

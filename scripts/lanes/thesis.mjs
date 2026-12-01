@@ -8,7 +8,7 @@
 //
 // Temperature 0, one retry (the retry carries the first attempt's problems). Tests use a stub client only.
 
-import { DEFAULT_MODEL, GLOBAL_MODEL_SEMAPHORE, validatePolish, applyPolish } from './llm.mjs';
+import { DEFAULT_MODEL, GLOBAL_MODEL_SEMAPHORE, validatePolish, applyPolish, anthropicClientOptions } from './llm.mjs';
 import { decodeEntities, verifyQualifiers } from './evidence.mjs';
 
 export class NoThesisError extends Error {
@@ -179,7 +179,7 @@ export function createThesisWriter({ client = null, apiKey = process.env.ANTHROP
   let clientPromise = client ? Promise.resolve(client) : null;
   if (!clientPromise) {
     if (!apiKey) return null;
-    clientPromise = import('@anthropic-ai/sdk').then(({ default: Anthropic }) => new Anthropic({ apiKey }));
+    clientPromise = import('@anthropic-ai/sdk').then(({ default: Anthropic }) => new Anthropic(anthropicClientOptions({ apiKey })));
   }
   const ask = async (user) => {
     const release = await semaphore.acquire();

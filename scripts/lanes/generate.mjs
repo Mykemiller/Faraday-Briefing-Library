@@ -91,7 +91,7 @@ export function nextBudget(budget, pages, tier, draft) {
  * @param {object} [opts.counter] createPageCounter() instance (shared across briefs); null ⇒ no render check
  * @param {object} [opts.polisher] createPolisher() instance; null ⇒ deterministic text only
  * @param {object} [opts.thesisWriter] createThesisWriter() instance (BL3-08)
- * @param {boolean} [opts.requireThesis] BL3-08 gate: a Deep/Standard draft needs a verified thesis + Take, else NoThesisError (not staged). Profiles are exempt.
+ * @param {boolean} [opts.requireThesis] BL3-08 gate: a Deep/Standard draft needs a verified thesis + Take, else NoThesisError (not staged). Profiles are exempt: they carry no Take, and their so-what lead + Signals to watch are composed deterministically (BL3-16).
  */
 export async function generate(brief, { evidence, now = new Date(), counter = null, polisher = null, thesisWriter = null, requireThesis = false, maxIterations = MAX_FIT_ITERATIONS, budget: budgetOverride = null } = {}) {
   const tier = brief?.tier;

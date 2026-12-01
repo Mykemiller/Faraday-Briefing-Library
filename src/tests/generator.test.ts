@@ -173,7 +173,10 @@ describe("composer — every tier, every rule", () => {
       expect(d.byline).toBeNull();
       expect(d.manuscript_md).not.toMatch(/Faraday's Take/);
       expect(d.manuscript_md).not.toMatch(/subscribe|contact us|book a|buy now/i);
-      expect(d.manuscript_md.match(/^## .*$/gm)).toEqual(["## Identity card", "## What the record shows", "## Dated Signals", "## Sources & method"]); // no Take, no rating, no forecast section
+      // BL3-16: a so-what lead opens the Profile; "Signals to watch" appears only with ≥ 2 dated rows. No Take, no rating.
+      const heads = d.manuscript_md.match(/^## .*$/gm);
+      const expected = ["## So what", "## Identity card", "## What the record shows", "## Dated Signals", ...(d.meta.watch?.empty ? [] : ["## Signals to watch"]), "## Sources & method"];
+      expect(heads).toEqual(expected);
       expect((d.manuscript_md.match(/^### /gm) ?? []).length).toBeLessThanOrEqual(PROFILE_MAX_SIGNALS);
       expect(d.manuscript_md).toMatch(/- \*\*Company type:\*\* .* \[S1\]/);
       expect(d.source_refs[0].kind).toBe("record");
