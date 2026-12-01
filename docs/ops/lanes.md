@@ -63,7 +63,7 @@ CLI for one-off lines: `node scripts/statuslog.mjs log --briefing-id … --lane 
 ## 3. Lane runner — `scripts/lanes/run.mjs`
 
 ```
-node scripts/lanes/run.mjs --lane <lane> [--quota N] [--dry-run] [--fixtures <dir>] [--evidence <dir>]
+node scripts/lanes/run.mjs --lane <lane> [--quota N] [--tier <t>] [--dry-run] [--fixtures <dir>] [--evidence <dir>]
                            [--emit <dir>] [--width 3] [--no-render] [--no-llm] [--flush-every N]
 node scripts/lanes/run-all.mjs [--dry-run] [--emit <dir>] [--lanes a,b] [--quota N] [--width 3] [--fixtures] [--no-render] [--no-llm]
 ```
@@ -80,6 +80,7 @@ node scripts/lanes/run-all.mjs [--dry-run] [--emit <dir>] [--lanes a,b] [--quota
 | `--width N` | Briefs drafted concurrently per lane (default 3). |
 | `--no-render` | Skip the Playwright page-count check (drafts stage with pages unmeasured). |
 | `--no-llm` | Force deterministic composition even when `ANTHROPIC_API_KEY` is set. |
+| `--tier <t>` | Only briefs whose `tier` is `<t>` (e.g. `profile`). Added for BL3-12, where the densest company rows are Deep tier but the baseline is Profile only. |
 
 ### 3.1 Selection
 
