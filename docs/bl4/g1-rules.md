@@ -31,7 +31,7 @@ Tracking Dashboard counts. If the company has no `briefings` row yet, the SQL fi
 | `internal_code_in_body` | The thesis, a section heading, kicker or paragraph, the Take or a watch item contains `cmp_`, `FDY-C-`, or an Airtable record id (`rec` plus 14 letters and digits, at least one a capital or digit). |
 | `figures_short` | A standard-tier spec has fewer than 4 figures, any spec has no `signal_velocity` figure, or a figure has fewer than 3 rows. |
 | `length_range` | The body is under 1,800 or over 3,200 words for the standard tier, or under 450 or over 800 for the profile tier. The body is the thesis, every section paragraph, the Take's position and basis, the Take's persona implications, the unit economics verdict, and the change-view texts. |
-| `future_dated` | A full date (ISO, or "Month D, YYYY") after `as_of` appears anywhere except the watch list. |
+| `future_dated` | A full date (ISO, or "Month D, YYYY") after `as_of` appears anywhere except the watch list, the `start`/`end` of an `agreements_timeline` row (a contracted term runs into the future), and `change_log`. |
 | `punchline_missing` | The cover punchline is empty, shorter than 12 words or longer than 40, or the same as the subtitle (ignoring case). |
 | `persona_take_missing` | Standard tier only. The Take does not have exactly three personas, one each for hyperscale procurement, institutional investors and competing vendors, or any persona's implication is shorter than 25 words. A profile may leave `personas` empty. |
 | `unit_economics_missing` | Standard tier only. `unit_economics` is null, or its metrics have no `incremental_margin`, no `capex_to_sales` or no `incremental_roic`, or it has fewer than 2 absorption scenarios. A profile may set it to null. |
@@ -92,7 +92,7 @@ watch list, sources); BL4-03 aligns the renderer to the template. The fixture wa
 `8ee4d2e2-f7ff-4f19-8831-73e792c13591` and eight cited artifacts, quoted verbatim in the evidence
 file. It passed with a 2,218-word body. For template v2 (FDY-577) the fixture gained the punchline, a unit
 economics section and block, Take personas, layered peers (the template's seven), weighted velocity rows and a
-profit pool figure; it now passes with a 2,984-word body and 6 figures. The new numbers come from S10–S20,
+profit pool figure; it now passes with a 2,987-word body and 7 figures (BL4-03 added the unit economics bridge figure and put the agreements, financials and where-they-play rows in the renderer's contract, `render.md`). The new numbers come from S10–S20,
 whose evidence text is compiled from the releases and reports the template cites (not verbatim; the evidence
 file's `_note` says so), and from 19 new `derived` entries. The Converge Digest CEO article (29 July 2026) the
 content calls S23 is already the fixture's S6, so it is reused rather than duplicated. Fixture source ids do not
