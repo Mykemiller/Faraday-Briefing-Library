@@ -11,6 +11,9 @@
 //   2. inserts one, status 'planned', tier from the spec, title = companies.canonical_name, if none exists;
 //   3. inserts one briefing_reviews row: gate 'G1-AUTO', reviewer 'bl4-g1', result 'PASS'|'FAIL',
 //      blockers [{code, message}], version = the briefing row's version.
+// A profile spec (BL4-08) matches only a tier 'profile' row and creates one if none exists, so a Profile never
+// lands on its Standard's row (one sign-off per briefing version). Standard specs keep the matching above
+// (proposal P8 in g1-rules.md is still awaiting Myke's ruling).
 // The BL Tracking Dashboard counts these rows, so 'G1-AUTO' and 'PASS'/'FAIL' are spelled exactly as the
 // briefing_reviews CHECK constraints require.
 
@@ -31,7 +34,8 @@ export function buildRecordSql(spec, verdict) {
   if (!/^cmp_[0-9a-f]{16}$/.test(spec?.company_uid ?? "")) throw new Error("spec.company_uid is not a company_uid");
   if (verdict.result !== "PASS" && verdict.result !== "FAIL") throw new Error(`bad result ${verdict.result}`);
   const uid = sqlLiteral(spec.company_uid);
-  const tier = sqlLiteral(spec.tier === "profile" ? "profile" : "standard");
+  const profile = spec.tier === "profile";
+  const tier = sqlLiteral(profile ? "profile" : "standard");
   const blockers = sqlLiteral(JSON.stringify(verdict.blockers.map(({ code, message }) => ({ code, message }))));
   const notes = sqlLiteral(
     `bl4 G1 · company_uid=${spec.company_uid} · as_of=${spec.as_of} · tier=${spec.tier}` +
@@ -40,7 +44,7 @@ export function buildRecordSql(spec, verdict) {
   return `with existing as (
   select b.id, b.version
   from public.briefings b
-  where b.briefing_type = 'company' and b.company_id = ${uid}
+  where b.briefing_type = 'company' and b.company_id = ${uid}${profile ? " and b.tier = 'profile'" : ""}
   order by (b.tier = 'standard') desc, b.updated_at desc, b.id
   limit 1
 ),
