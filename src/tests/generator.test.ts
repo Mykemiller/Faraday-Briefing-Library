@@ -160,7 +160,8 @@ describe("composer — every tier, every rule", () => {
     const wide = compose(b, { ...pk, items: pk.items.filter((i: any) => i.ref_kind === "moratorium" || i.ref_kind === "record").concat(pk.items.filter((i: any) => i.ref_kind === "signal").slice(0, 10)) }, { now });
     expect(wide.manuscript_md).toMatch(/Moratorium Nation \(CC-BY-4\.0\)\*/);
     expect(wide.manuscript_md).toMatch(/Data: Moratorium Nation \(mjbommar\) — CC-BY-4\.0/);
-    expect(/Moratorium Nation \(CC-BY-4\.0\)\*/.test(d.manuscript_md)).toBe(/Data: Moratorium Nation \(mjbommar\)/.test(d.manuscript_md));
+    // FDY-340: a moratorium can be cited in the watch table only, so test the rule on the cited sources, not on a body dateline.
+    expect(d.source_refs.some((r: any) => /Moratorium Nation/.test(r.publisher ?? ""))).toBe(/Data: Moratorium Nation \(mjbommar\)/.test(d.manuscript_md));
     expect(d.byline).toBe("Gilbert Faraday");
     const { b: de, now: n2, pack: dePack } = await pack("fx000900");
     const g = compose(de, dePack, { now: n2 });

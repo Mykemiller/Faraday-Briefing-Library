@@ -2,7 +2,7 @@
 //
 //   node scripts/review/run.mjs --gate G1|G2|G3|all [--lane <lane>] [--quota N] [--dry-run]
 //        [--fixtures <dir>] [--all-gates] [--panel api|import|emit] [--import <dir>]
-//        [--emit-prompts <dir>] [--out <dir>] [--emit-reviews <file>]
+//        [--emit-prompts <dir>] [--out <dir>] [--emit-reviews <file>] [--ids <id-prefix,…>]
 //
 // Reads briefings_versions drafts (kind='draft') that have no briefing_reviews row for the current
 // version at the gate in question (and, for G2/G3, whose previous gate PASSed). Writes briefing_reviews
@@ -42,7 +42,7 @@ export const FIXTURES_DIR = join(HERE, 'fixtures');
 // ---------------------------------------------------------------------------------------------
 
 export function parseArgs(argv) {
-  const out = { gate: undefined, lane: undefined, quota: undefined, dryRun: false, fixtures: undefined, allGates: false, panel: undefined, importDir: undefined, emitPrompts: undefined, out: undefined, emitReviews: undefined };
+  const out = { gate: undefined, lane: undefined, quota: undefined, dryRun: false, fixtures: undefined, allGates: false, panel: undefined, importDir: undefined, emitPrompts: undefined, out: undefined, emitReviews: undefined, ids: undefined };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--gate') out.gate = argv[++i];
@@ -56,6 +56,7 @@ export function parseArgs(argv) {
     else if (a === '--emit-prompts') out.emitPrompts = argv[++i];
     else if (a === '--out') out.out = argv[++i];
     else if (a === '--emit-reviews') out.emitReviews = argv[++i];
+    else if (a === '--ids') out.ids = String(argv[++i] ?? '').split(',').map((x) => x.trim()).filter(Boolean); // FDY-340: briefing id prefixes
     else throw new Error(`unknown argument ${a}`);
   }
   if (!out.gate) throw new Error('--gate G1|G2|G3|all is required');
@@ -313,6 +314,23 @@ export function createSupabaseDb(client, { briefingResolve = true } = {}) {
     return { resolved: true, kind: 'moratorium', id: m.moratorium_id, text: parts.join('\n'), title: `Moratorium Nation inventory — ${m.jurisdiction_name} (${m.moratorium_id})`, published_at: m.date_enacted_iso ?? null, dates: [m.date_enacted_iso].filter(Boolean) };
   }
 
+  /** FDY-340: a PUC docket filing cited by its puc_signals id (the lane's `puc` source). Text mirrors the evidence builder. */
+  async function resolvePuc(ref) {
+    const g = await maybe(client.from('puc_signals').select('id, filing_id, signal_text, magnitude_mw, extracted_at').eq('id', ref.id).maybeSingle());
+    if (!g?.filing_id) return { resolved: false };
+    const f = await maybe(client.from('puc_filings').select('id, docket_id, filed_date, doc_title, filing_party, source_url').eq('id', g.filing_id).maybeSingle());
+    if (!f) return { resolved: false };
+    const d = f.docket_id ? await maybe(client.from('puc_dockets').select('id, docket_number, docket_title, utility_name, source_url, hearing_date, comment_deadline, decision_due_date').eq('id', f.docket_id).maybeSingle()) : null;
+    const parts = [];
+    if (d?.docket_title) parts.push(`Docket ${d.docket_number}: ${decodeEntities(d.docket_title)}.`);
+    if (f.doc_title) parts.push(`Filing of ${f.filed_date ?? 'undated'}${f.filing_party ? ` by ${decodeEntities(f.filing_party)}` : ''}: ${decodeEntities(f.doc_title).replace(/[.]$/, '')}.`);
+    if (g.magnitude_mw) parts.push(`Recorded magnitude: ${g.magnitude_mw} MW.`);
+    const cal = [['hearing', d?.hearing_date], ['comment deadline', d?.comment_deadline], ['decision due', d?.decision_due_date]].filter(([, v]) => v);
+    if (cal.length) parts.push(`Docket ${d.docket_number} calendar: ${cal.map(([k, v]) => `${k} ${String(v).slice(0, 10)}`).join('; ')}.`);
+    if (g.signal_text) parts.push(String(g.signal_text));
+    return { resolved: true, kind: 'puc', id: g.id, text: parts.join('\n'), title: `${d?.docket_number ?? ''} · ${decodeEntities(f.doc_title ?? d?.docket_title ?? '')}`.trim(), published_at: f.filed_date ?? null, dates: [f.filed_date, ...cal.map(([, v]) => v)].filter(Boolean) };
+  }
+
   async function resolveLive(url, ref = null) {
     const cacheKey = `${ref?.kind ?? ''}:${ref?.id ?? ''}:${url}`;
     if (cache.has(cacheKey)) return cache.get(cacheKey);
@@ -321,6 +339,7 @@ export function createSupabaseDb(client, { briefingResolve = true } = {}) {
     if (jw) res = await resolveJw(jw[1], jw[2] ?? null);
     else if (ref?.kind === 'record' && ref.id && /^https?:\/\/faraday\.ai\/records\//i.test(url)) res = await resolveEntity(ref);
     else if (ref?.kind === 'moratorium' && ref.id) res = await resolveMoratorium(ref);
+    else if (ref?.kind === 'puc' && ref.id) res = await resolvePuc(ref);
     else if (/^https?:\/\//i.test(normaliseUrl(url))) {
       res = await resolveHttp(url, ref);
       if (!res.resolved && ref?.kind === 'record' && ref.id) res = await resolveEntity(ref); // a company cited by its website url
@@ -478,12 +497,13 @@ export async function gateG3({ draft, resolve, mode, importDir, castDir, model, 
  * Run the chain over the due drafts. Returns a summary; throws only for configuration errors.
  * @param {{gate: string, lane?: string|null, quota?: number, dryRun?: boolean, allGates?: boolean, panel?: string, importDir?: string, emitPrompts?: string, outDir?: string, castDir?: string, model?: string, db: any, statuslog: any, now?: () => Date, out?: (s: string) => void}} opts
  */
-export async function runChain({ gate, lane, quota, dryRun = false, allGates = false, panel = 'api', importDir, emitPrompts, outDir, castDir = DEFAULT_CAST_DIR, model, db, statuslog, now = () => new Date(), out = (s) => console.log(s) }) {
+export async function runChain({ gate, lane, quota, ids, dryRun = false, allGates = false, panel = 'api', importDir, emitPrompts, outDir, castDir = DEFAULT_CAST_DIR, model, db, statuslog, now = () => new Date(), out = (s) => console.log(s) }) {
   const startedAt = now();
   const gates = gatesToRun(gate);
   const summary = { gate, lane: lane ?? null, dry_run: dryRun, panel_mode: panel, considered: 0, reviewed: 0, passed: 0, failed: 0, parked: 0, queued: 0, skipped: 0, rows: [], errors: [], prompts_emitted: 0 };
   const rows = await db.listReviews();
   let drafts = await db.listDrafts({ lane });
+  if (ids?.length) drafts = drafts.filter((d) => ids.some((p) => String(d.briefing_id).startsWith(p)));
   if (quota) drafts = drafts.slice(0, quota);
   summary.considered = drafts.length;
   {
@@ -611,7 +631,7 @@ async function main(argv) {
     console.warn('[review-chain] no ANTHROPIC_API_KEY: G2/G3 need --panel import <dir> or --panel emit --emit-prompts <dir>');
   }
   const statuslog = createStatusLog({ dryRun: args.dryRun });
-  const summary = await runChain({ gate: args.gate, lane: args.lane, quota: args.quota, dryRun: args.dryRun, allGates: args.allGates, panel: args.panel, importDir: args.importDir, emitPrompts: args.emitPrompts, outDir: args.out, db, statuslog });
+  const summary = await runChain({ gate: args.gate, lane: args.lane, quota: args.quota, ids: args.ids, dryRun: args.dryRun, allGates: args.allGates, panel: args.panel, importDir: args.importDir, emitPrompts: args.emitPrompts, outDir: args.out, db, statuslog });
   if (args.emitReviews) {
     mkdirSync(dirname(args.emitReviews), { recursive: true });
     writeFileSync(args.emitReviews, JSON.stringify(summary.rows, null, 1));

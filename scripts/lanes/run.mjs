@@ -114,7 +114,7 @@ export function parseArgs(argv) {
   if (out.quota !== undefined && !(Number.isInteger(out.quota) && out.quota > 0)) throw new Error('--quota must be a positive integer');
   if (!(Number.isInteger(out.width) && out.width > 0)) throw new Error('--width must be a positive integer');
   if (out.census && !isProfileLane(out.lane)) throw new Error('--census applies to the companies and institutions lanes only');
-  if (out.requeue && !isProfileLane(out.lane)) throw new Error('--requeue applies to the companies and institutions lanes only');
+  if (out.requeue && !out.lane) throw new Error('--requeue needs --lane');
   if (out.requeue && out.census) throw new Error('--requeue and --census are exclusive');
   return out;
 }
@@ -251,6 +251,11 @@ export function createFixtureDb({ lanes = [], briefings = [], rollup = [], insti
     async listCandidates({ lane, afterId, limit }) {
       return selectCandidates(briefings, { lane, afterId, limit });
     },
+    /** FDY-340: the briefs a lane's requeue entries name (any status the lane can draft). */
+    async getBriefsByIds(ids) {
+      const want = new Set(ids.map(String));
+      return briefings.filter((b) => want.has(String(b.id)));
+    },
     /** BL3-05: every eligible Profile of the lane, ranked (see gates.mjs). */
     async listProfileCandidates({ lane, now = new Date() }) {
       const rows = briefings.filter((b) => isEligible(b) && matchesLane(b, lane));
@@ -326,6 +331,16 @@ export function createSupabaseDb(client) {
         throw error;
       }
       return data ?? null;
+    },
+    /** FDY-340: the briefs a lane's requeue entries name. */
+    async getBriefsByIds(ids) {
+      const out = [];
+      for (let i = 0; i < ids.length; i += 100) {
+        const { data, error } = await client.from('briefings').select('*').in('id', ids.slice(i, i + 100));
+        if (error) throw error;
+        out.push(...(data ?? []));
+      }
+      return out;
     },
     async listCandidates({ lane, afterId, limit }) {
       // Over-fetch on the indexed predicates, then apply the lane's sub-filter in JS.
@@ -663,7 +678,37 @@ export async function runLane({ lane, quota = undefined, dryRun = false, census 
     if (sentence) statuslog.log({ briefing_id: brief.id, lane, tier: brief.tier, gate: 'DRAFTED', result: 'FAIL', sentence });
   };
 
-  if (!profileMode) {
+  if (!profileMode && redraftRequeued) {
+    // FDY-340: --requeue on a Standard/Deep lane redrafts the review chain's non-parked requeue entries at
+    // their next_version. The id-order cursor is never moved; the requeue entries are left for the review chain.
+    const requeue = Array.isArray(laneRow?.cursor?.requeue) ? laneRow.cursor.requeue : [];
+    // One pick per brief: a brief can carry several entries (v2→3 at G2, then v3→4 at G1); the highest next_version wins.
+    const liveAll = requeue.filter((e) => !(e?.parked === true || e?.parked === 'true') && Number.isInteger(Number(e?.next_version)) && Number(e?.next_version) >= 2);
+    const top = new Map();
+    for (const e of liveAll) if (!top.has(String(e.briefing_id)) || Number(e.next_version) > Number(top.get(String(e.briefing_id)).next_version)) top.set(String(e.briefing_id), e);
+    const live = [...top.values()];
+    const wanted = (id) => !ids || ids.some((p) => String(id).startsWith(p));
+    const rows = await db.getBriefsByIds(live.map((e) => String(e.briefing_id)).filter(wanted));
+    const byId = new Map(rows.map((b) => [String(b.id), b]));
+    const picks = [];
+    for (const e of live) {
+      const b = byId.get(String(e.briefing_id));
+      if (!b || (tier && b.tier !== tier)) continue;
+      picks.push({ ...b, version: Number(e.next_version) - 1 });
+    }
+    const stagedNext = await db.stagedDraftIds(picks);
+    candidates = picks.filter((b) => !stagedNext.has(b.id));
+    summary.found = candidates.length;
+    summary.requeue_redraft = candidates.map((b) => ({ briefing_id: b.id, version: Number(b.version) + 1 }));
+    out(`[lane-runner] --requeue: redrafting ${candidates.length} requeued brief(s) at next_version (${picks.length - candidates.length} already staged)`);
+    onDone = async () => {};
+    if (probe && isGatedLane(lane)) {
+      gate = async (brief) => {
+        const v = preDraftGate(lane, await probe(brief, { now: now(), lane }), { tier: brief.tier });
+        return v.ok ? null : v;
+      };
+    }
+  } else if (!profileMode) {
     const afterId = laneRow?.cursor?.last_id ?? null;
     candidates = await db.listCandidates({ lane, afterId, limit: summary.quota });
     if (tier) candidates = candidates.filter((b) => b.tier === tier); // BL3-12: --tier restricts the lane to one tier
