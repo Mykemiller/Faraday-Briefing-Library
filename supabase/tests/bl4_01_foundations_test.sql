@@ -32,7 +32,7 @@ begin
   from jsonb_array_elements(v_pack->'velocity') v;
   -- Issue said >= 300 (355 measured 1 Dec 2026), but that count included english-stemming noise
   -- ("Corning" -> "corn", "Cornelis"). With the literal-name re-check the honest count was 261 on
-  -- 2026-12-01 21:30 CT, so the floor is 250.
+  -- 2026-12-01 21:05 CT, so the floor is 250.
   if v_year < 250 then
     raise exception 'FAIL: % distinct current-year headlines, expected >= 250', v_year;
   end if;

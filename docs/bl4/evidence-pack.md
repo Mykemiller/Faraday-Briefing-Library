@@ -33,7 +33,7 @@ item `date` is the group's earliest date.
 `thin` when (no primary row **and** no item from the issuer's own domain) **or** distinct headlines < 25;
 else `ok`. Own domain = host of `companies.website_url` (or a subdomain of it).
 
-## Shape (trimmed Corning example, rolled-back run 2026-12-01 21:35 CT)
+## Shape (trimmed Corning example, rolled-back run 2026-12-01 21:05 CT)
 
 ```json
 {
