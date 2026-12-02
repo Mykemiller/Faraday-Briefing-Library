@@ -1,0 +1,30 @@
+{
+  "_note": "bl4_build_pack('cmp_5f532a3fc4f1ea40') run 2026-12-02 13:42 CT. The full pack is 3,018,812 characters (4,592 items) and is stored in public.bl4_evidence_packs (id below); it is too large to pass through the SQL connector into this file, so this file keeps every top-level key except the item list, which is summarised (items_count) and was aggregated in SQL for the weighted velocity table (velocity_weighted). primary = [] as returned.",
+  "pack_id": "6ae2417d-1c77-4e4d-95da-3defb74352f6",
+  "status": "ok",
+  "window": {"from": "2025-12-02", "to": "2026-12-02", "months": 12},
+  "company": {"uid": "cmp_5f532a3fc4f1ea40", "name": "Microsoft", "domain": "microsoft.com",
+    "aliases_used": ["Microsoft", "Microsoft 365", "Microsoft Copilot Studio", "Microsoft Corp.", "Microsoft Corporation", "Microsoft Fabric", "Microsoft Maia 300", "Microsoft Power Platform", "Microsoft Research", "Microsoft Thailand", "Microsoft UAE", "Microsoft Windows", "Windows"],
+    "entity_ids_count": 12},
+  "counts": {"fts_artifacts": 7710, "raw_artifacts": 7886, "by_source_type": {"social": 146, "academic": 50, "web_news": 6815, "financial": 600, "regulatory": 232, "sec_filing": 4, "permit_utility": 36, "vendor_technical": 3}, "linked_artifacts": 6693, "own_domain_items": 104, "primary_documents": 0, "distinct_headlines": 4592, "distinct_headlines_current_year": 4532},
+  "primary": [],
+  "velocity": [{"month":"2026-01","distinct_headlines":120},{"month":"2026-02","distinct_headlines":121},{"month":"2026-03","distinct_headlines":156},{"month":"2026-04","distinct_headlines":287},{"month":"2026-05","distinct_headlines":280},{"month":"2026-06","distinct_headlines":375},{"month":"2026-07","distinct_headlines":593},{"month":"2026-08","distinct_headlines":410},{"month":"2026-09","distinct_headlines":502},{"month":"2026-10","distinct_headlines":832},{"month":"2026-11","distinct_headlines":832},{"month":"2026-12","distinct_headlines":24}],
+  "co_mentions_top10": [{"name":"Meta","shared_artifacts":1782},{"name":"Google","shared_artifacts":1597},{"name":"Amazon","shared_artifacts":912},{"name":"NVIDIA","shared_artifacts":630},{"name":"Microsoft Azure","shared_artifacts":541},{"name":"OpenAI","shared_artifacts":481},{"name":"Oracle","shared_artifacts":425},{"name":"Anthropic","shared_artifacts":277},{"name":"Nscale","shared_artifacts":252},{"name":"Broadcom","shared_artifacts":237}],
+  "items_count": 4592,
+  "velocity_weighted": {
+    "method": "Per item: tier 1.0 if publisher/host is Microsoft (any microsoft.com host), sec.gov, a press-release wire (Business Wire, GlobeNewswire, PR Newswire), or a partner newsroom (NVIDIA newsroom/blog, chevron.com, openai.com, anthropic.com); 0.25 if social source_type or an aggregator/stock-commentary site (Yahoo Finance, TradingView, 24/7 Wall St., Motley Fool, Benzinga, Seeking Alpha, Stock Titan, Simply Wall St, MarketBeat, Investing.com, MarketScreener, Finimize, BigGo, newmarketpitch, MLQ.ai, Zacks, TipRanks, InvestorPlace, Nasdaq, GuruFocus, AInvest, Insider Monkey, Barchart, Crypto Briefing, LinkedIn, Wikipedia, valueaddvc, Mordor Intelligence, MarketsandMarkets, Stocktwits, MSN); otherwise 0.6. Publisher = item publisher, else the ' - Publisher' suffix of a Google News title, else the URL host. Theme from the headline (publisher suffix removed): market if it names stock/shares/price target/rating/upgrade/downgrade/analyst/valuation/market cap/investor/buy/sell/dividend/offering/bond/selloff/rally/Nasdaq/S&P/MSFT/Wall Street/trillion; else operating if it names contract/deal/agreement/partner/capacity/data center/campus/MW/GW/power/nuclear/energy/build/invest/billion/results/revenue/quarter/earnings/acquisition/expansion/plant/chip/Maia/Cobalt/GPU/Azure/OpenAI/Anthropic/supercomputer/Fairwater/lease/construction/facility/region/cloud; else other. Window 2026-01-01 to 2026-11-30 (December has two days and is excluded).",
+    "rows": [
+      {"month":"2026-01","raw":120,"weighted":77.15,"operating":56.65,"market":2.05,"other":18.45,"tier1_items":19,"tier025_items":7},
+      {"month":"2026-02","raw":121,"weighted":78.45,"operating":50.60,"market":2.40,"other":25.45,"tier1_items":19,"tier025_items":5},
+      {"month":"2026-03","raw":156,"weighted":95.65,"operating":67.70,"market":5.25,"other":22.70,"tier1_items":20,"tier025_items":17},
+      {"month":"2026-04","raw":287,"weighted":174.90,"operating":108.90,"market":10.95,"other":55.05,"tier1_items":33,"tier025_items":30},
+      {"month":"2026-05","raw":280,"weighted":163.75,"operating":109.20,"market":3.90,"other":50.65,"tier1_items":27,"tier025_items":43},
+      {"month":"2026-06","raw":375,"weighted":216.85,"operating":154.70,"market":3.80,"other":58.35,"tier1_items":47,"tier025_items":77},
+      {"month":"2026-07","raw":593,"weighted":345.00,"operating":191.95,"market":21.05,"other":132.00,"tier1_items":50,"tier025_items":88},
+      {"month":"2026-08","raw":410,"weighted":229.75,"operating":122.65,"market":17.45,"other":89.65,"tier1_items":25,"tier025_items":75},
+      {"month":"2026-09","raw":502,"weighted":300.90,"operating":121.50,"market":8.85,"other":170.55,"tier1_items":29,"tier025_items":34},
+      {"month":"2026-10","raw":832,"weighted":477.95,"operating":227.65,"market":13.20,"other":237.10,"tier1_items":30,"tier025_items":95},
+      {"month":"2026-11","raw":832,"weighted":474.55,"operating":199.90,"market":22.60,"other":252.05,"tier1_items":25,"tier025_items":99}
+    ]
+  }
+}

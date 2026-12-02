@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Web Services: the backlog is bought, the build is the bet · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Amazon Web Services: the backlog is bought, the build is the bet</h1>
+    <p class="csub">The AI cloud with the deepest order book, partly financed by Amazon itself</p>
+    <p class="punch">Two AI labs that Amazon helps finance hold at least a third of AWS&#39;s $578 billion backlog. <b>Buyers should expect Trainium capacity to be allocated into 2027; investors are paying for a build absorbing more capital than AWS earns.</b></p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>2 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-02</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Amazon Web Services</p>
+  <p class="thesis">AWS has turned the AI build into contracted demand: $578 billion of customer commitments, at least a third of it from two AI labs that Amazon also finances. New revenue is highly profitable, but capital now runs ahead of sales and free cash flow has turned negative. For 2027 the question is whether Trainium capacity, nuclear power and leased halls arrive on time, not whether the demand exists.</p>
+  <p class="byline">Faraday Intelligence desk · Faraday Intelligence · Evidence cut-off 2026-12-02 · 18 sources: 12 primary, 6 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$578B</b><span>Customer commitments not yet recognised, primarily AWS, at 30 September 2026 <sup class="c"><a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>39%</b><span>AWS segment sales growth in the third quarter, to $46.0 billion <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>48.8%</b><span>AWS incremental operating margin, third quarter year over year <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$220B</b><span>Expected 2026 cash capital expenditures, approximately <sup class="c"><a href="#s1">S1</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book</span>AWS customers have committed $578 billion, and two AI labs hold at least a third of it.</h2>
+  <p>Amazon&#39;s quarterly report for the period to 30 September 2026 puts a number on demand that the market had only inferred. Commitments in customer contracts with original terms of more than one year, primarily related to AWS and not yet recognised, were estimated at approximately $578 billion, with a weighted-average remaining life of 6.1 years. Revenue will follow usage, so the figure is a commitment rather than a delivery schedule, but it is the strongest single piece of evidence that AWS demand is contracted rather than hoped for. <sup class="c"><a href="#s5">S5</a></sup></p>
+  <p>Two agreements explain much of it. In the first quarter OpenAI expanded its existing $38 billion multi-year agreement with AWS by $100 billion over 8 years, including a commitment to consume approximately 2 gigawatts of Trainium capacity. In the second quarter Anthropic expanded its commitment by more than $100 billion over 10 years. Both contracts include obligations tied to the performance of AWS chips, which makes Trainium delivery, not merchant GPU supply, the binding term. Together the two expansions are at least 34.6% of the backlog. <sup class="c"><a href="#s5">S5</a> <a href="#s6">S6</a></sup></p>
+  <p>The labs are not the only buyers. Since the July results AWS has signed new agreements with Meta, NVIDIA, OpenAI, Salesforce, Oracle and others, and Fortune 500 companies spent nearly 7x more on Bedrock, AWS&#39;s inference service, than a year earlier, while total Bedrock token volume grew nearly 17x. OpenAI&#39;s Trainium capacity begins ramping in 2027, so a large share of the contracted growth has yet to reach the income statement. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+  <p>The uncomfortable detail is who funds whom. Amazon agreed to invest $50 billion in OpenAI and completed the commitment in the third quarter: $15.0 billion at signing, $13.7 billion in the second quarter and $21.3 billion in the third. It put $5.0 billion into Anthropic&#39;s Series G and $5.0 billion into its Series H, and a further $15.0 billion remains available to Anthropic under a facility that opens as AWS reaches compute delivery milestones. That is $60 billion of Amazon cash this year into the two AI labs behind its largest Trainium commitments. Read it as customer funding in reverse: AWS is not being prepaid for capacity; it is helping its buyers pay for it. <sup class="c"><a href="#s5">S5</a> <a href="#s6">S6</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Amazon">
+  <div class="fig-head">
+    <div><h3>Figure 1. AWS commitments: customers, power, shells and financing</h3>
+    <p>Each row starts at the announcement. Solid bars show a disclosed term; end years for the OpenAI, Anthropic, Constellation and Blackstone rows are Faraday arithmetic on the stated length. Values marked &#39;up to&#39; are ceilings, not minimum purchases.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>OpenAI (original)</td><td>2025</td><td>$38 billion</td><td></td><td></td><td>Existing multi-year agreement, expanded in 2026</td></tr><tr><td>OpenAI (expansion)</td><td>2026-02-27</td><td>$100 billion over 8 years</td><td>2026-02</td><td>2034</td><td>About 2 gigawatts of Trainium capacity; ramp begins 2027</td></tr><tr><td>Anthropic (expansion)</td><td>2026-Q2</td><td>more than $100 billion over 10 years</td><td>2026-Q2</td><td>2036</td><td>Up to five gigawatts of Trainium; obligations tied to chip performance</td></tr><tr><td>Talen, Susquehanna</td><td>2026-04</td><td>up to 1,920 MW</td><td>2026-04</td><td>2042</td><td>Front of the meter; ceiling reached in steps</td></tr><tr><td>NVIDIA</td><td>2026-08</td><td>2 million GPUs</td><td>2026-08</td><td>2028</td><td>Additional GPUs through 2028 (reported)</td></tr><tr><td>Constellation, Calvert Cliffs</td><td>2026-09</td><td>690 MW, 20 years</td><td>2026-09</td><td>2046</td><td>Plant expansion and upgrade</td></tr><tr><td>Blackstone leaseback</td><td>2026-11</td><td>about $5 billion</td><td>2026-Q4</td><td>2038</td><td>13 powered shells; 12-year initial lease</td></tr><tr><td>Supplier loan facility</td><td>2026-Q3</td><td>up to $80.0 billion</td><td>2027-Q1</td><td>2028-Q3</td><td>Borrowing window for infrastructure purchases</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S5, S6, S13, S14, S17, S18.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>AWS growth accelerated for four straight quarters while its margin widened.</h2>
+  <p>AWS segment sales grew 24% in the fourth quarter of 2025, 28% in the first quarter of 2026, 37% in the second and 39% in the third, when they reached $46.0 billion. Segment operating income rose from $12.5 billion to $17.8 billion over the same four quarters. In the third quarter AWS earned $17.8 billion of Amazon&#39;s $28.1 billion operating income, 63.3% of the total, on 22.8% of company net sales. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>Management now projects AWS revenue growth rates of over 40% both in 2027 and in 2028 and puts the annualized run rate at $184 billion. Set against the backlog, the run rate is revealing. Spread over the 6.1-year average remaining life, $578 billion is roughly $94.8 billion a year, about 51.5% of the current run rate, so a large part of AWS revenue is still bought as it is used rather than drawn from contracts. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Cash tells the other half of the story. Purchases of property and equipment were $39.5 billion in the fourth quarter of 2025, $44.2 billion in the first quarter of 2026, $54.2 billion in the second and $77.3 billion in the third. Free cash flow over the trailing twelve months swung from an inflow of $14.8 billion to an outflow of $42.4 billion, and Amazon still expects 2026 cash capital expenditures of approximately $220 billion, above the roughly $200 billion it guided in February. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>Reported net income flatters the picture. Second-quarter net income of $62.6 billion included $53.4 billion of non-operating pre-tax income, primarily from the Anthropic investments, and upward adjustments to the Anthropic preferred stock reached $62.8 billion over nine months. Those gains are marks on a customer&#39;s equity, not cash from operations, which is why this briefing measures AWS on segment operating income. <sup class="c"><a href="#s2">S2</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Amazon">
+  <div class="fig-head">
+    <div><h3>Figure 2. AWS segment net sales and operating income, by quarter</h3>
+    <p>$ millions. The inner bar is AWS segment operating income (drawn in the net income position; Amazon does not report segment net income); the figure under each quarter is operating margin, Faraday arithmetic on the reported figures.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Net sales</th><th class="num">Net income</th><th class="num">Net income margin</th></tr></thead><tbody><tr><td>Q4 2024</td><td class="num">28786</td><td class="num">10632</td><td class="num">36.9%</td></tr><tr><td>Q1 2025</td><td class="num">29267</td><td class="num">11547</td><td class="num">39.5%</td></tr><tr><td>Q2 2025</td><td class="num">30873</td><td class="num">10160</td><td class="num">32.9%</td></tr><tr><td>Q3 2025</td><td class="num">33006</td><td class="num">11434</td><td class="num">34.6%</td></tr><tr><td>Q4 2025</td><td class="num">35579</td><td class="num">12465</td><td class="num">35.0%</td></tr><tr><td>Q1 2026</td><td class="num">37587</td><td class="num">14161</td><td class="num">37.7%</td></tr><tr><td>Q2 2026</td><td class="num">42232</td><td class="num">16621</td><td class="num">39.4%</td></tr><tr><td>Q3 2026</td><td class="num">45984</td><td class="num">17773</td><td class="num">38.7%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: strong increments, capital far ahead</span>Each new AWS dollar earns nearly half its value in operating income; new assets now exceed sales.</h2>
+  <p>On the increment AWS is very profitable. Third-quarter segment sales rose by $12,978 million year over year and segment operating income by $6,339 million, an incremental operating margin of 48.8% against a base margin of 34.6% a year earlier. The blended margin rose to 38.7%. Over nine months the increment was 47.2%, so the third quarter is not an outlier. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Capital intensity is the problem. AWS net additions to property and equipment were $57.1 billion in the third quarter, 124.2% of segment sales, against 85.7% a year earlier; over nine months they were $147.2 billion, or 117.0% of sales. AWS net property and equipment rose from $190.1 billion at the end of 2025 to $313.0 billion at 30 September 2026. At company level, cash purchases of property and equipment were 38.3% of third-quarter net sales. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>A rough incremental return on that capital: annualize the nine-month gain in AWS operating income, $15,414 million, by four-thirds and divide by the nine-month additions. The result is about 14.0% before tax, an estimate. The method understates the eventual return, because assets added this year carry contracts that begin ramping in 2027, and overstates it, because it ignores depreciation still to come on the enlarged base. The sources give no cost of capital, so this briefing makes no accretion claim. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Customers are not prepaying for the build at scale. Unearned revenue, which Amazon says relates primarily to AWS prepayments and Prime memberships, rose by $3.36 billion in nine months. The outside capital comes from elsewhere: a supplier-financed loan facility of up to approximately $80.0 billion for technology infrastructure, available from the first quarter of 2027 through the third quarter of 2028; Blackstone&#39;s purchase of a 75 percent stake in 13 newly constructed powered shells, valued at about $5 billion with a 12-year leaseback at an initial 7.0 percent capitalization rate; and, as the Financial Times reported via SiliconANGLE, a plan to move about $8 billion of NVIDIA accelerators into a special purpose vehicle and lease them back. Each adds capacity without adding reported capital spending, and each adds a fixed payment. <sup class="c"><a href="#s5">S5</a> <a href="#s13">S13</a> <a href="#s14">S14</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Amazon">
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the AWS unit economics bridge</h3>
+    <p>Left: AWS segment operating margin on the base and on the increment, third quarter. Centre: nine-month AWS net additions to property and equipment against the customer prepayment inflow (unearned revenue, AWS and Prime combined); the centre panel&#39;s &#39;customer cash&#39; label means prepayments, not capital contributions. Right: AWS operating margin if revenue falls or costs keep rising (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>AWS incremental operating margin, third quarter 2026 year over year <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">48.8%</td><td>(17,773 - 11,434) / (45,984 - 33,006)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>AWS incremental operating margin, nine months 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">47.2%</td><td>(48,555 - 33,141) / (125,803 - 93,146)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>AWS net additions to property and equipment to AWS sales, third quarter 2026 (a year earlier: 85.7%) <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">124.2%</td><td>57,116 / 45,984; a year earlier 28,301 / 33,006</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>AWS net additions to AWS sales, nine months 2026 <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">117.0%</td><td>147,236 / 125,803</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Company cash purchases of property and equipment to net sales, third quarter 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">38.3%</td><td>77,259 / 201,944</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return on AWS capital, nine months 2026, annualized <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">~14.0% est.</td><td>(48,555 - 33,141) x 4/3 / 147,236; ignores depreciation still to come and contracts not yet ramped</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Customer prepayments: increase in unearned revenue (AWS and Prime), nine months 2026 <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">$3.36 billion</td><td>3,355 / 1,000 ($ millions to $ billions)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Amazon cash invested in OpenAI and Anthropic in 2026 (customer funding in reverse) <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">$60 billion</td><td>50.0 + 5.0 + 5.0</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Supplier loan facility for infrastructure purchases, 2027 to 2028 (ceiling) <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">up to $80.0 billion</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Q3 2025, base</td><td class="num">34.6%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Q3 2026, increment</td><td class="num">48.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Q3 2026, blended</td><td class="num">38.7%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>AWS net additions to property and equipment, nine months 2026</td><td class="num">$147.2 billion</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Increase in unearned revenue (AWS and Prime prepayments), nine months 2026</td><td class="num">$3.36 billion</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Third quarter 2026, actual</td><td class="num">38.7%</td><td class="num">$46.0 billion</td><td class="num">$17.8 billion</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>AWS revenue -10% against the third quarter of 2026, costs held fixed</td><td class="num">31.8% (est.)</td><td class="num">$41,386 million</td><td class="num">$13,175 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>AWS revenue -25% against the third quarter of 2026, costs held fixed</td><td class="num">18.2% (est.)</td><td class="num">$34,488 million</td><td class="num">$6,277 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>AWS revenue flat for a year while operating expenses keep their latest year-over-year growth</td><td class="num">19.8% (est.)</td><td class="num">$46.0 billion</td><td class="num">$9,091 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5. Method: Margins are AWS segment operating income over AWS segment net sales. Additions include finance leases and assets acquired but not yet paid. Absorption scenarios hold the third-quarter cost base fixed, or grow it at its latest 30.8% year-over-year pace; they exclude new leaseback and loan payments.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>The build earns its margin but has not yet shown that it earns its capital.</b> Each extra dollar of AWS revenue brought 48.8 cents of operating income in the third quarter, yet new AWS assets ran at 117.0% of sales over nine months and the rough pre-tax return is about 14.0%, an estimate. The sources give no cost of capital, so no accretion claim is made; the proof would be capital intensity falling back toward the 85.7% of a year earlier while the $578 billion backlog converts to revenue. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Amazon owns the chip, the hall and increasingly the power contract.</h2>
+  <p>Amazon&#39;s differentiator is silicon. By the fourth-quarter 2025 results Trainium2 was fully subscribed with 1.4 million chips landed, and Project Rainier, which Anthropic uses to train Claude, runs on more than 500,000 Trainium2 chips. The chips business passed a $20 billion annual revenue run rate in the first quarter and $25 billion in the second, growing at triple-digit rates. On 1 December 2026 AWS added Trainium3SR, which pairs Trainium3 with a new SRAM chip for faster inference, and said Trainium4 has exceeded its performance goals ahead of a 2027 launch. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a> <a href="#s15">S15</a></sup></p>
+  <p>Two moves this autumn show where Amazon wants to take that edge. It agreed to pay $7.5 billion, according to Bloomberg as reported by TechCrunch, for Decart&#39;s optimisation technology and team as it prepares to sell Trainium chips to customers in competition with Nvidia. And in August it agreed to buy 2 million additional NVIDIA GPUs through 2028, so the merchant GPU remains a large part of the fleet. AWS is building a two-supplier compute layer in which it is itself one of the suppliers. <sup class="c"><a href="#s14">S14</a> <a href="#s16">S16</a></sup></p>
+  <p>Power is being contracted the same way demand is. Talen&#39;s Susquehanna agreement now runs up to 1,920 MW through 2042, a ceiling reached in steps, on a front-of-the-meter structure that took effect in April 2026; Amazon signed a 20-year, 690-MW agreement with Constellation to expand Calvert Cliffs; and it is exploring a 960-MW project with AEP and X-energy in Indiana built from 12 small modular reactors of 80 MW each, under which Amazon would buy the power on terms that cover the plant&#39;s costs. Buildings follow the same pattern: leases not yet commenced totalled $164.9 billion at 30 September 2026. <sup class="c"><a href="#s5">S5</a> <a href="#s17">S17</a> <a href="#s18">S18</a></sup></p>
+</section>
+<section class="col">
+  <h3>Where Amazon plays</h3>
+  <p>On an AI campus Amazon plays in five places: the accelerator, the server and network platform built on Nitro, the hall itself, the power contract and the cloud services on top. It is adjacent to cooling plant and long-haul fiber, which it buys from others. The Blackstone transaction shows that the shell is the layer Amazon is most willing to share: it keeps 25 percent of the joint ventures and leases the whole portfolio back. <sup class="c"><a href="#s13">S13</a> <a href="#s15">S15</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Amazon">
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Amazon plays on an AI campus</h3>
+    <p>Amazon designs the accelerator, owns or leases the hall and contracts the power; it buys cooling and long-haul network from others.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Amazon Web Services plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Amazon Web Services plays</h4><ol><li><span class="tag c">1</span><span><b>Trainium and GPU fleet.</b> 1.4 million Trainium2 chips landed; 2 million additional NVIDIA GPUs agreed through 2028.</span></li><li><span class="tag c">2</span><span><b>Nitro servers and networking.</b> Every EC2 instance runs on Nitro; Trainium3SR adds an SRAM inference chip.</span></li><li><span class="tag c">3</span><span><b>AWS cloud services.</b> Bedrock, AgentCore and the wider AWS platform run in Amazon&#39;s own regions.</span></li><li><span class="tag c">4</span><span><b>Owned and leased halls.</b> $164.9 billion of leases not yet commenced; 25 percent kept in the Blackstone shells.</span></li><li><span class="tag c">5</span><span><b>Contracted nuclear power.</b> Up to 1,920 MW from Susquehanna; 690 MW from Calvert Cliffs; 960 MW explored in Indiana.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Cooling plant.</b> Bought from equipment vendors; not covered by the sources.</span></li><li><span class="tag e">B</span><span><b>Long-haul network.</b> Carrier and fiber partners; not covered by the sources.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Trainium and GPU fleet</td><td>plays</td><td>1.4 million Trainium2 chips landed; 2 million additional NVIDIA GPUs agreed through 2028.</td></tr><tr><td>Nitro servers and networking</td><td>plays</td><td>Every EC2 instance runs on Nitro; Trainium3SR adds an SRAM inference chip.</td></tr><tr><td>AWS cloud services</td><td>plays</td><td>Bedrock, AgentCore and the wider AWS platform run in Amazon&#39;s own regions.</td></tr><tr><td>Owned and leased halls</td><td>plays</td><td>$164.9 billion of leases not yet commenced; 25 percent kept in the Blackstone shells.</td></tr><tr><td>Contracted nuclear power</td><td>plays</td><td>Up to 1,920 MW from Susquehanna; 690 MW from Calvert Cliffs; 960 MW explored in Indiana.</td></tr><tr><td>Cooling plant</td><td>adjacent</td><td>Bought from equipment vendors; not covered by the sources.</td></tr><tr><td>Long-haul network</td><td>adjacent</td><td>Carrier and fiber partners; not covered by the sources.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S4, S5, S13, S14, S15, S17, S18.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet AWS captures</h3>
+  <p>Measured by quarterly revenue in the named set, AWS remains the largest pool: $46.0 billion in the third quarter against $30.7 billion for Google Cloud, $7.4 billion for Oracle&#39;s cloud infrastructure in the quarter to 31 August 2026, $3,661 million for CoreWeave and $980.8 million for Nebius. Contracted backlog tells a different story. On each company&#39;s own definition, Microsoft reports a commercial remaining performance obligation of $677 billion and Oracle remaining performance obligations of $664 billion, both above the $578 billion AWS-led figure, and CoreWeave a revenue backlog of $132.5 billion. AWS is the largest earner but no longer the largest holder of future commitments. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a></sup></p>
+  <p>No source gives AWS&#39;s capital cost or revenue per megawatt, so the dollar content per megawatt of AWS capacity is left unsized in the figure. The architecture shift that matters here is not co-packaged optics but custom silicon: every inference workload that moves from a merchant GPU to Trainium shifts wallet from the accelerator vendor to Amazon&#39;s own chips business. <sup class="c"><a href="#s2">S2</a> <a href="#s15">S15</a> <a href="#s16">S16</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Amazon" data-pool-left="0,1,2,3,4" data-pool-right="5,6,7,8">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the AI cloud dollars sit, and what custom silicon does to them</h3>
+    <p>Left: quarterly revenue in the named set, USD, latest reported quarter; not a market size. Right: contracted backlog on each company&#39;s own definition. In this briefing the passive layer is the GPU clouds that rent dedicated accelerator capacity, active/system is the full-stack clouds and compute is the accelerator layer. The architecture-shift column describes custom silicon, not co-packaged optics. Dollar content per MW of AWS capacity is not sized: no source gives its capital cost or revenue per megawatt.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind r">Reported</span><b>more than $25 billion</b><span class="it">Amazon chips business, annual revenue run rate · Compute</span><span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">Co-packaged optics:</b> Grows as Trainium takes inference from merchant accelerators</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Dollar content per MW, AWS capacity: not sized</span></div></div><ul class="cpo-key"><li><b>CoreWeave, quarter revenue.</b> Co-packaged optics: GPU rental competes with AWS&#39;s own chips for the same lab workloads</li><li><b>AWS, quarter revenue.</b> Co-packaged optics: Trainium and Trainium3SR move AWS inference from merchant GPUs onto Amazon silicon</li><li><b>Google Cloud, quarter revenue.</b> Co-packaged optics: TPU systems sales also contribute to Google Cloud growth</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Co-packaged optics effect</th></tr></thead><tbody><tr><td>Passive</td><td>CoreWeave, quarter revenue</td><td class="num">$3,661 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>GPU rental competes with AWS&#39;s own chips for the same lab workloads</td></tr><tr><td>Passive</td><td>Nebius, quarter revenue</td><td class="num">$980.8 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>AWS, quarter revenue</td><td class="num">$46.0 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Trainium and Trainium3SR move AWS inference from merchant GPUs onto Amazon silicon</td></tr><tr><td>Active / system</td><td>Google Cloud, quarter revenue</td><td class="num">$30.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>TPU systems sales also contribute to Google Cloud growth</td></tr><tr><td>Active / system</td><td>Oracle cloud infrastructure, quarter revenue</td><td class="num">$7.4 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Amazon, commitments not yet recognised</td><td class="num">$578 billion</td><td>USD contracted backlog</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Microsoft, commercial remaining performance obligation</td><td class="num">$677 billion</td><td>USD contracted backlog</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Oracle, remaining performance obligations</td><td class="num">$664 billion</td><td>USD contracted backlog</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>CoreWeave, revenue backlog</td><td class="num">$132.5 billion</td><td>USD contracted backlog</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Amazon chips business, annual revenue run rate</td><td class="num">more than $25 billion</td><td>USD run rate</td><td><span class="kind r">Reported</span></td><td>Grows as Trainium takes inference from merchant accelerators</td></tr><tr><td>Compute</td><td>Dollar content per MW, AWS capacity</td><td class="num">not sized</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S5, S7, S8, S9, S10, S11, S15. Method: Revenue as reported in each company&#39;s release; Oracle&#39;s quarter ends 31 August 2026. Microsoft&#39;s figure is commercial remaining performance obligation; Amazon&#39;s is commitments not yet recognised, primarily AWS; CoreWeave&#39;s is revenue backlog.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Against the other full-stack clouds AWS is now the slowest grower in the set, at 39% against 48% for Azure, 103% for Google Cloud and 121% for Oracle&#39;s cloud infrastructure, though on by far the largest base. The GPU clouds grow faster again, CoreWeave by 168.2% and Nebius by 571%, from much smaller revenue. The peer figure keeps the two groups apart because they are not substitutes: the GPU clouds rent dedicated accelerator capacity, often to the same labs and hyperscalers that buy from AWS. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Amazon" data-medians='{&quot;passive&quot;:369.6,&quot;active_system&quot;:75.5}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter. Layers: passive here means GPU clouds that rent dedicated accelerator capacity; active/system means full-stack hyperscale clouds. Growth is year over year in each company&#39;s reporting currency, as reported; revenue is not converted and the layers are not ranked against each other.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Amazon Web Services</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 369.6% · Active / system 75.5%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Active / system</td><td>Amazon</td><td>AWS</td><td>$46.0 billion</td><td>USD</td><td class="num">39%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Microsoft</td><td>Azure</td><td></td><td>USD</td><td class="num">48%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Alphabet</td><td>Google Cloud</td><td>$30.7 billion</td><td>USD</td><td class="num">103%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Oracle</td><td>Cloud infrastructure</td><td>$7.4 billion</td><td>USD</td><td class="num">121%</td><td>reported</td><td>Quarter to 31 August 2026</td></tr><tr><td>Passive</td><td>CoreWeave</td><td>Whole company</td><td>$3,661 million</td><td>USD</td><td class="num">168.2%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Nebius</td><td>Whole company</td><td>$980.8 million</td><td>USD</td><td class="num">571%</td><td>reported</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S7, S8, S9, S10, S11. Method: Layer medians use reported growth; none of these companies gives organic growth for the segment shown. CoreWeave growth is Faraday arithmetic on its reported revenue. Microsoft does not state Azure revenue in its release, so no revenue is shown for it.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage of Amazon has moved from retail and stock calls to capacity, chips and power.</h2>
+  <p>Faraday&#39;s evidence pack holds 5,006 distinct headlines on Amazon in the twelve months to 2 December 2026. Weighted by source tier, the monthly signal rose from 64.15 in January to 736.8 in November, and operating news on contracts, capacity, chips, power and results outweighed market commentary in every month: 327.05 against 39.9 in November. The steepest steps came in July, around the second-quarter results, and in October, when the nuclear agreements arrived; November added the Blackstone transaction. <sup class="c"><a href="#s12">S12</a></sup></p>
+  <p>One caution belongs beside the chart. From July the pack holds many more items from Amazon&#39;s own sites, largely AWS blog and product posts, which carry the top weight, so part of the late-year rise reflects the company&#39;s own publishing cadence rather than outside attention. Market-theme signal stays small throughout, never above 39.9 weighted items a month, which fits a market that has largely priced the AWS acceleration; the open debate is the trailing twelve-month free cash flow outflow of $42.4 billion. <sup class="c"><a href="#s12">S12</a> <a href="#s1">S1</a></sup></p>
+  <p>The financing structures are where the market&#39;s read and the operating record meet. Blackstone priced the shells at an initial 7.0 percent capitalization rate on a 12-year lease, and the reported chip vehicle would issue debt and a 10% equity stake to outside investors, removing both the chips and the debt from Amazon&#39;s balance sheet. Investors are increasingly being offered AWS credit, not AWS equity, as the way into the build. <sup class="c"><a href="#s13">S13</a> <a href="#s14">S14</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Amazon">
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. From July more items come from Amazon&#39;s own sites (AWS blog and product posts), which lifts the weighted line.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">103</td><td class="num">64.15</td><td class="num">39.8</td><td class="num">1.1</td><td class="num">23.25</td><td></td></tr><tr><td>2026-02</td><td class="num">122</td><td class="num">74.4</td><td class="num">60.65</td><td class="num">3.9</td><td class="num">9.85</td><td>OpenAI partnership</td></tr><tr><td>2026-03</td><td class="num">178</td><td class="num">110.15</td><td class="num">75.6</td><td class="num">2.85</td><td class="num">31.7</td><td></td></tr><tr><td>2026-04</td><td class="num">233</td><td class="num">136.15</td><td class="num">87.35</td><td class="num">13.05</td><td class="num">35.75</td><td></td></tr><tr><td>2026-05</td><td class="num">202</td><td class="num">116.8</td><td class="num">72.7</td><td class="num">11.7</td><td class="num">32.4</td><td></td></tr><tr><td>2026-06</td><td class="num">281</td><td class="num">160.05</td><td class="num">109.3</td><td class="num">6.3</td><td class="num">44.45</td><td></td></tr><tr><td>2026-07</td><td class="num">464</td><td class="num">326.15</td><td class="num">175.15</td><td class="num">13.75</td><td class="num">137.25</td><td></td></tr><tr><td>2026-08</td><td class="num">580</td><td class="num">410.1</td><td class="num">226.1</td><td class="num">22.8</td><td class="num">161.2</td><td></td></tr><tr><td>2026-09</td><td class="num">719</td><td class="num">511.65</td><td class="num">250.45</td><td class="num">36.85</td><td class="num">224.35</td><td></td></tr><tr><td>2026-10</td><td class="num">950</td><td class="num">639.2</td><td class="num">324.15</td><td class="num">38.05</td><td class="num">277</td><td>Nuclear agreements</td></tr><tr><td>2026-11</td><td class="num">999</td><td class="num">736.8</td><td class="num">327.05</td><td class="num">39.9</td><td class="num">369.85</td><td>Blackstone leaseback</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S12. Method: Weights: 1.0 for Amazon or AWS sites, SEC filings, press-release wires and partner newsrooms; 0.6 for named trade or business publishers; 0.25 for aggregators, stock-commentary sites and social posts. Theme from the headline: market (stock, rating, analyst, offering, bonds), operating (contracts, capacity, data centres, power, chips, AWS, results, leases) or other. December is excluded (two days).</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Trainium deliveries slip.</b> The OpenAI and Anthropic expansions include obligations tied to the performance of AWS chips. If Trainium3SR or Trainium4 arrives late or underperforms, the backlog converts more slowly while new assets already run above sales, and the gap between capital and revenue widens.</p>
+  <p><b>AI lab funding tightens.</b> At least a third of the backlog sits with two customers Amazon has helped finance with $60 billion this year. A funding setback at either lab would hit AWS revenue, the marks behind $62.8 billion of nine-month gains and the remaining $15.0 billion facility at the same time.</p>
+  <p><b>Fixed payments outrun flat revenue.</b> If AWS revenue stalls while operating expenses keep their latest 30.8% year-over-year pace, the segment margin falls to about 19.8% within a year (estimate), and leasebacks and the supplier loan facility add payments that do not flex with usage.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">AWS has the deepest contracted order book of any AI cloud by revenue and earns well on each new dollar, but in 2026 it is buying growth with capital and with equity in its own customers. Treat the backlog as real, the timing as the risk, and the leasebacks and vendor financing as the price of speed.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Expect Trainium capacity to be allocated before it is sold: OpenAI&#39;s approximately 2 gigawatts begins ramping in 2027 and Anthropic holds an expansion of more than $100 billion, both tied to chip performance. Buyers without a commitment should negotiate access to Trainium3SR and Trainium4 now and treat GPU capacity as the fallback rather than the default. <sup class="c"><a href="#s5">S5</a> <a href="#s6">S6</a> <a href="#s15">S15</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>The revenue case is contracted; the return case is not yet shown. AWS earns 48.8% on incremental sales, but new assets run at 117.0% of nine-month sales and the rough pre-tax return is about 14.0% (estimate), with no cost of capital disclosed. Watch the conversion of the $578 billion backlog, the $42.4 billion free cash flow outflow, and how much of the $62.8 billion of Anthropic marks ever reaches cash. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>For rival clouds and merchant chip vendors the opening is speed. AWS grew 39% against 103% at Google Cloud and 121% at Oracle&#39;s cloud infrastructure, and it is moving inference onto its own silicon, buying Decart&#39;s optimisation stack for $7.5 billion to sell Trainium against Nvidia. GPU clouds such as CoreWeave, with $132.5 billion of backlog, compete for the labs&#39; overflow while the Trainium ramp is still ahead. <sup class="c"><a href="#s1">S1</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s16">S16</a></sup></p></div>
+  </div>
+  <p class="basis col">Commitments of $578 billion with a 6.1-year average life; AWS growth up four quarters running to 39%; incremental operating margin 48.8%; AWS net additions at 117.0% of nine-month sales; $60 billion invested in OpenAI and Anthropic this year; 2026 cash capital expenditures of approximately $220 billion. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">By 31 December 2026 (est.)</span><div>Blackstone&#39;s purchase of the 13-shell AWS portfolio is expected to close in the fourth quarter of 2026, setting the first public price for AWS leasebacks. <sup class="c"><a href="#s13">S13</a></sup></div></li>
+    <li><span class="when">Early February 2027, fourth-quarter results (est.)</span><div>Operating income against guidance of $28.5 billion to $33.5 billion, AWS growth against the over-40% path management projects for 2027, and the first 2027 capital expenditure outlook after approximately $220 billion in 2026. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">First quarter 2027 (est.)</span><div>The supplier loan facility of up to approximately $80.0 billion opens for borrowing; draws will show how much of the 2027 equipment build vendors finance. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">During 2027 (est.)</span><div>OpenAI&#39;s approximately 2 gigawatts of Trainium capacity begins ramping and Trainium4 is due to launch; delivery against both tests the chip-linked contract terms. <sup class="c"><a href="#s6">S6</a> <a href="#s15">S15</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm">Amazon third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>September 2026 quarter: AWS and company results, guidance, cash flow, capital spending outlook</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm">Amazon second quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-30</td><td><span class="tier v">VRF</span></td><td>June 2026 quarter: AWS results, chips run rate, Anthropic gain, cash flow</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000012/amzn-20260331xex991.htm">Amazon first quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-04-29</td><td><span class="tier v">VRF</span></td><td>March 2026 quarter: AWS results, OpenAI and Anthropic Trainium commitments, cash flow</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000002/amzn-20251231xex991.htm">Amazon fourth quarter 2025 results release (Form 8-K exhibit 99.1)</a></td><td>2026-02-05</td><td><span class="tier v">VRF</span></td><td>December 2025 quarter: AWS results, 2026 capital spending outlook, Trainium deployment</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm">Amazon quarterly report on Form 10-Q, quarter ended 30 September 2026</a></td><td>2026-10-30</td><td><span class="tier v">VRF</span></td><td>Customer commitments, OpenAI and Anthropic agreements and investments, segment property additions, leases, supplier loan facility</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000110465926021050/tm267374d1_ex99-1.htm">OpenAI and Amazon announce strategic partnership (Form 8-K exhibit 99.1)</a></td><td>2026-02-27</td><td><span class="tier v">VRF</span></td><td>OpenAI agreement expansion, Trainium capacity, investment</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm">Microsoft first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Azure growth, commercial remaining performance obligation</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm">Alphabet third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Google Cloud revenue and growth</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm">Oracle first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-10</td><td><span class="tier v">VRF</span></td><td>Oracle cloud infrastructure revenue, growth and remaining performance obligations</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm">CoreWeave third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-10</td><td><span class="tier v">VRF</span></td><td>CoreWeave revenue and backlog</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm">Nebius third quarter 2026 results release (Form 6-K exhibit 99.1)</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>Nebius revenue and growth</td></tr>
+    <tr id="s12"><td>S12</td><td>Faraday evidence pack: Amazon, distinct headlines per month, tier-weighted</td><td>2026-12-02</td><td><span class="tier v">VRF</span></td><td>signal velocity</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://w.media/blackstone-to-acquire-75-percent-stake-in-us-5-billion-aws-data-center-portfolio/">Blackstone to acquire 75 percent stake in US$ 5 billion AWS data center portfolio (w.media)</a></td><td>2026-11-17</td><td><span class="tier">SRC</span></td><td>Powered-shell sale and leaseback terms</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://siliconangle.com/2026/10/02/report-amazon-to-offload-8b-worth-of-ai-chips-lease-them-back/">Report: Amazon to offload $8B worth of AI chips, lease them back (SiliconANGLE)</a></td><td>2026-10-02</td><td><span class="tier">SRC</span></td><td>Reported chip sale and leaseback vehicle; NVIDIA GPU purchase agreement</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://siliconangle.com/2026/12/01/amazon-unveils-trainium3sr-to-bring-faster-inference-and-introduces-advances-across-infra-suite/">AWS unveils Trainium3SR to bring faster inference and introduces advances across infra suite (SiliconANGLE)</a></td><td>2026-12-01</td><td><span class="tier">SRC</span></td><td>Trainium3SR and Trainium4 status</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://techcrunch.com/2026/11/23/amazon-snaps-up-decarts-ai-optimization-tech-for-7-5b-as-it-prepares-to-sell-trainium-chips/">Amazon snaps up Decart&#39;s AI optimization tech for $7.5B as it prepares to sell Trainium chips (TechCrunch)</a></td><td>2026-11-23</td><td><span class="tier">SRC</span></td><td>Decart acquisition; plan to sell Trainium</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.utilitydive.com/news/aep-signs-advanced-960-mw-nuclear-amazon-x-energy/833341/">AEP signs 960-MW Indiana nuclear pact with Amazon, X-energy (Utility Dive)</a></td><td>2026-10-19</td><td><span class="tier">SRC</span></td><td>Indiana nuclear project; Calvert Cliffs agreement</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://voltgridnews.com/story/talen-amazon-ppa-susquehanna-nuclear-supply-up-to-1-920-mw-through">Talen Amazon PPA: Susquehanna Nuclear Supply Up to 1,920 MW Through 2042 (Voltgrid News)</a></td><td>2026-10-28</td><td><span class="tier">SRC</span></td><td>Susquehanna power agreement terms</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>18</b><span>sources cited</span></div>
+    <div><b>12</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>4831</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">34.6% = (100 + 100) / 578 (inputs: $100 billion S5, $578 billion S5); $60 billion = 50.0 + 5.0 + 5.0 (inputs: $50.0 billion S5, $5.0 billion S5); 63.3% = 17773 / 28076 (inputs: 17,773 S1, 28,076 S1); 22.8% = 45984 / 201944 (inputs: 45,984 S1, 201,944 S1); $94.8 billion = 578 / 6.1 (inputs: $578 billion S5, 6.1 S5); 51.5% = 578 / 6.1 / 184 (inputs: $578 billion S5, 6.1 S5, $184 billion S1); $39.5 billion = 39522 / 1000 (inputs: 39,522 S4); $44.2 billion = 44203 / 1000 (inputs: 44,203 S3); $54.2 billion = 54208 / 1000 (inputs: 54,208 S2); $77.3 billion = 77259 / 1000 (inputs: 77,259 S1); $12,978 million = 45984 - 33006 (inputs: 45,984 S1, 33,006 S1); $6,339 million = 17773 - 11434 (inputs: 17,773 S1, 11,434 S1); 48.8% = (17773 - 11434) / (45984 - 33006) (inputs: 17,773 S1, 11,434 S1, 45,984 S1, 33,006 S1); 34.6% = 11434 / 33006 (inputs: 11,434 S1, 33,006 S1); 38.7% = 17773 / 45984 (inputs: 17,773 S1, 45,984 S1); 47.2% = (48555 - 33141) / (125803 - 93146) (inputs: 48,555 S1, 33,141 S1, 125,803 S1, 93,146 S1); $57.1 billion = 57116 / 1000 (inputs: 57,116 S5); 124.2% = 57116 / 45984 (inputs: 57,116 S5, 45,984 S1); 85.7% = 28301 / 33006 (inputs: 28,301 S5, 33,006 S1); $147.2 billion = 147236 / 1000 (inputs: 147,236 S5); 117.0% = 147236 / 125803 (inputs: 147,236 S5, 125,803 S1); $190.1 billion = 190055 / 1000 (inputs: 190,055 S5); $313.0 billion = 313009 / 1000 (inputs: 313,009 S5); 38.3% = 77259 / 201944 (inputs: 77,259 S1, 201,944 S1); $15,414 million = 48555 - 33141 (inputs: 48,555 S1, 33,141 S1); 14.0% = (48555 - 33141) * 4 / 3 / 147236 (inputs: 48,555 S1, 33,141 S1, 147,236 S5); $3.36 billion = 3355 / 1000 (inputs: 3,355 S5); $164.9 billion = 164922 / 1000 (inputs: 164,922 S5); $3,661 million = 3661 (inputs: 3,661 S10); $980.8 million = 980.8 (inputs: 980.8 S11); 168.2% = (3661 - 1365) / 1365 (inputs: 3,661 S10, 1,365 S10); $41,386 million = 45984 * 0.9 (inputs: 45,984 S1); $13,175 million = 45984 * 0.9 - 28211 (inputs: 45,984 S1, 28,211 S1); 31.8% = (45984 * 0.9 - 28211) / (45984 * 0.9) (inputs: 45,984 S1, 28,211 S1); $34,488 million = 45984 * 0.75 (inputs: 45,984 S1); $6,277 million = 45984 * 0.75 - 28211 (inputs: 45,984 S1, 28,211 S1); 18.2% = (45984 * 0.75 - 28211) / (45984 * 0.75) (inputs: 45,984 S1, 28,211 S1); $9,091 million = 45984 - 28211 * 28211 / 21572 (inputs: 45,984 S1, 28,211 S1, 21,572 S1); 19.8% = (45984 - 28211 * 28211 / 21572) / 45984 (inputs: 45,984 S1, 28,211 S1, 21,572 S1); 30.8% = (28211 - 21572) / 21572 (inputs: 28,211 S1, 21,572 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_471d41bfea8b0180","title":"Amazon Web Services: the backlog is bought, the build is the bet","subtitle":"The AI cloud with the deepest order book, partly financed by Amazon itself","punchline":"Two AI labs that Amazon helps finance hold at least a third of AWS's $578 billion backlog. Buyers should expect Trainium capacity to be allocated into 2027; investors are paying for a build absorbing more capital than AWS earns.","tier":"standard","as_of":"2026-12-02","byline":"Faraday Intelligence","thesis":"AWS has turned the AI build into contracted demand: $578 billion of customer commitments, at least a third of it from two AI labs that Amazon also finances. New revenue is highly profitable, but capital now runs ahead of sales and free cash flow has turned negative. For 2027 the question is whether Trainium capacity, nuclear power and leased halls arrive on time, not whether the demand exists.","tiles":[{"value":"$578B","label":"Customer commitments not yet recognised, primarily AWS, at 30 September 2026","cites":["S5"]},{"value":"39%","label":"AWS segment sales growth in the third quarter, to $46.0 billion","cites":["S1"]},{"value":"48.8%","label":"AWS incremental operating margin, third quarter year over year","cites":["S1"]},{"value":"$220B","label":"Expected 2026 cash capital expenditures, approximately","cites":["S1"]}],"sections":[{"heading":"The order book","kicker":"AWS customers have committed $578 billion, and two AI labs hold at least a third of it.","paragraphs":[{"text":"Amazon's quarterly report for the period to 30 September 2026 puts a number on demand that the market had only inferred. Commitments in customer contracts with original terms of more than one year, primarily related to AWS and not yet recognised, were estimated at approximately $578 billion, with a weighted-average remaining life of 6.1 years. Revenue will follow usage, so the figure is a commitment rather than a delivery schedule, but it is the strongest single piece of evidence that AWS demand is contracted rather than hoped for.","cites":["S5"]},{"text":"Two agreements explain much of it. In the first quarter OpenAI expanded its existing $38 billion multi-year agreement with AWS by $100 billion over 8 years, including a commitment to consume approximately 2 gigawatts of Trainium capacity. In the second quarter Anthropic expanded its commitment by more than $100 billion over 10 years. Both contracts include obligations tied to the performance of AWS chips, which makes Trainium delivery, not merchant GPU supply, the binding term. Together the two expansions are at least 34.6% of the backlog.","cites":["S5","S6"]},{"text":"The labs are not the only buyers. Since the July results AWS has signed new agreements with Meta, NVIDIA, OpenAI, Salesforce, Oracle and others, and Fortune 500 companies spent nearly 7x more on Bedrock, AWS's inference service, than a year earlier, while total Bedrock token volume grew nearly 17x. OpenAI's Trainium capacity begins ramping in 2027, so a large share of the contracted growth has yet to reach the income statement.","cites":["S1","S3"]},{"text":"The uncomfortable detail is who funds whom. Amazon agreed to invest $50 billion in OpenAI and completed the commitment in the third quarter: $15.0 billion at signing, $13.7 billion in the second quarter and $21.3 billion in the third. It put $5.0 billion into Anthropic's Series G and $5.0 billion into its Series H, and a further $15.0 billion remains available to Anthropic under a facility that opens as AWS reaches compute delivery milestones. That is $60 billion of Amazon cash this year into the two AI labs behind its largest Trainium commitments. Read it as customer funding in reverse: AWS is not being prepaid for capacity; it is helping its buyers pay for it.","cites":["S5","S6"]}]},{"heading":"The numbers","kicker":"AWS growth accelerated for four straight quarters while its margin widened.","paragraphs":[{"text":"AWS segment sales grew 24% in the fourth quarter of 2025, 28% in the first quarter of 2026, 37% in the second and 39% in the third, when they reached $46.0 billion. Segment operating income rose from $12.5 billion to $17.8 billion over the same four quarters. In the third quarter AWS earned $17.8 billion of Amazon's $28.1 billion operating income, 63.3% of the total, on 22.8% of company net sales.","cites":["S1","S2","S3","S4"]},{"text":"Management now projects AWS revenue growth rates of over 40% both in 2027 and in 2028 and puts the annualized run rate at $184 billion. Set against the backlog, the run rate is revealing. Spread over the 6.1-year average remaining life, $578 billion is roughly $94.8 billion a year, about 51.5% of the current run rate, so a large part of AWS revenue is still bought as it is used rather than drawn from contracts.","cites":["S1","S5"]},{"text":"Cash tells the other half of the story. Purchases of property and equipment were $39.5 billion in the fourth quarter of 2025, $44.2 billion in the first quarter of 2026, $54.2 billion in the second and $77.3 billion in the third. Free cash flow over the trailing twelve months swung from an inflow of $14.8 billion to an outflow of $42.4 billion, and Amazon still expects 2026 cash capital expenditures of approximately $220 billion, above the roughly $200 billion it guided in February.","cites":["S1","S2","S3","S4"]},{"text":"Reported net income flatters the picture. Second-quarter net income of $62.6 billion included $53.4 billion of non-operating pre-tax income, primarily from the Anthropic investments, and upward adjustments to the Anthropic preferred stock reached $62.8 billion over nine months. Those gains are marks on a customer's equity, not cash from operations, which is why this briefing measures AWS on segment operating income.","cites":["S2","S5"]}]},{"heading":"Unit economics: strong increments, capital far ahead","kicker":"Each new AWS dollar earns nearly half its value in operating income; new assets now exceed sales.","paragraphs":[{"text":"On the increment AWS is very profitable. Third-quarter segment sales rose by $12,978 million year over year and segment operating income by $6,339 million, an incremental operating margin of 48.8% against a base margin of 34.6% a year earlier. The blended margin rose to 38.7%. Over nine months the increment was 47.2%, so the third quarter is not an outlier.","cites":["S1"]},{"text":"Capital intensity is the problem. AWS net additions to property and equipment were $57.1 billion in the third quarter, 124.2% of segment sales, against 85.7% a year earlier; over nine months they were $147.2 billion, or 117.0% of sales. AWS net property and equipment rose from $190.1 billion at the end of 2025 to $313.0 billion at 30 September 2026. At company level, cash purchases of property and equipment were 38.3% of third-quarter net sales.","cites":["S1","S5"]},{"text":"A rough incremental return on that capital: annualize the nine-month gain in AWS operating income, $15,414 million, by four-thirds and divide by the nine-month additions. The result is about 14.0% before tax, an estimate. The method understates the eventual return, because assets added this year carry contracts that begin ramping in 2027, and overstates it, because it ignores depreciation still to come on the enlarged base. The sources give no cost of capital, so this briefing makes no accretion claim.","cites":["S1","S5"]},{"text":"Customers are not prepaying for the build at scale. Unearned revenue, which Amazon says relates primarily to AWS prepayments and Prime memberships, rose by $3.36 billion in nine months. The outside capital comes from elsewhere: a supplier-financed loan facility of up to approximately $80.0 billion for technology infrastructure, available from the first quarter of 2027 through the third quarter of 2028; Blackstone's purchase of a 75 percent stake in 13 newly constructed powered shells, valued at about $5 billion with a 12-year leaseback at an initial 7.0 percent capitalization rate; and, as the Financial Times reported via SiliconANGLE, a plan to move about $8 billion of NVIDIA accelerators into a special purpose vehicle and lease them back. Each adds capacity without adding reported capital spending, and each adds a fixed payment.","cites":["S5","S13","S14"]}]},{"heading":"Capacity and the value chain","kicker":"Amazon owns the chip, the hall and increasingly the power contract.","paragraphs":[{"text":"Amazon's differentiator is silicon. By the fourth-quarter 2025 results Trainium2 was fully subscribed with 1.4 million chips landed, and Project Rainier, which Anthropic uses to train Claude, runs on more than 500,000 Trainium2 chips. The chips business passed a $20 billion annual revenue run rate in the first quarter and $25 billion in the second, growing at triple-digit rates. On 1 December 2026 AWS added Trainium3SR, which pairs Trainium3 with a new SRAM chip for faster inference, and said Trainium4 has exceeded its performance goals ahead of a 2027 launch.","cites":["S2","S3","S4","S15"]},{"text":"Two moves this autumn show where Amazon wants to take that edge. It agreed to pay $7.5 billion, according to Bloomberg as reported by TechCrunch, for Decart's optimisation technology and team as it prepares to sell Trainium chips to customers in competition with Nvidia. And in August it agreed to buy 2 million additional NVIDIA GPUs through 2028, so the merchant GPU remains a large part of the fleet. AWS is building a two-supplier compute layer in which it is itself one of the suppliers.","cites":["S14","S16"]},{"text":"Power is being contracted the same way demand is. Talen's Susquehanna agreement now runs up to 1,920 MW through 2042, a ceiling reached in steps, on a front-of-the-meter structure that took effect in April 2026; Amazon signed a 20-year, 690-MW agreement with Constellation to expand Calvert Cliffs; and it is exploring a 960-MW project with AEP and X-energy in Indiana built from 12 small modular reactors of 80 MW each, under which Amazon would buy the power on terms that cover the plant's costs. Buildings follow the same pattern: leases not yet commenced totalled $164.9 billion at 30 September 2026.","cites":["S5","S17","S18"]}]},{"heading":"Where Amazon plays","kicker":"","paragraphs":[{"text":"On an AI campus Amazon plays in five places: the accelerator, the server and network platform built on Nitro, the hall itself, the power contract and the cloud services on top. It is adjacent to cooling plant and long-haul fiber, which it buys from others. The Blackstone transaction shows that the shell is the layer Amazon is most willing to share: it keeps 25 percent of the joint ventures and leases the whole portfolio back.","cites":["S13","S15"]}]},{"heading":"The wallet AWS captures","kicker":"","paragraphs":[{"text":"Measured by quarterly revenue in the named set, AWS remains the largest pool: $46.0 billion in the third quarter against $30.7 billion for Google Cloud, $7.4 billion for Oracle's cloud infrastructure in the quarter to 31 August 2026, $3,661 million for CoreWeave and $980.8 million for Nebius. Contracted backlog tells a different story. On each company's own definition, Microsoft reports a commercial remaining performance obligation of $677 billion and Oracle remaining performance obligations of $664 billion, both above the $578 billion AWS-led figure, and CoreWeave a revenue backlog of $132.5 billion. AWS is the largest earner but no longer the largest holder of future commitments.","cites":["S1","S5","S7","S8","S9","S10","S11"]},{"text":"No source gives AWS's capital cost or revenue per megawatt, so the dollar content per megawatt of AWS capacity is left unsized in the figure. The architecture shift that matters here is not co-packaged optics but custom silicon: every inference workload that moves from a merchant GPU to Trainium shifts wallet from the accelerator vendor to Amazon's own chips business.","cites":["S2","S15","S16"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"Against the other full-stack clouds AWS is now the slowest grower in the set, at 39% against 48% for Azure, 103% for Google Cloud and 121% for Oracle's cloud infrastructure, though on by far the largest base. The GPU clouds grow faster again, CoreWeave by 168.2% and Nebius by 571%, from much smaller revenue. The peer figure keeps the two groups apart because they are not substitutes: the GPU clouds rent dedicated accelerator capacity, often to the same labs and hyperscalers that buy from AWS.","cites":["S1","S7","S8","S9","S10","S11"]}]},{"heading":"Market dynamics","kicker":"Coverage of Amazon has moved from retail and stock calls to capacity, chips and power.","paragraphs":[{"text":"Faraday's evidence pack holds 5,006 distinct headlines on Amazon in the twelve months to 2 December 2026. Weighted by source tier, the monthly signal rose from 64.15 in January to 736.8 in November, and operating news on contracts, capacity, chips, power and results outweighed market commentary in every month: 327.05 against 39.9 in November. The steepest steps came in July, around the second-quarter results, and in October, when the nuclear agreements arrived; November added the Blackstone transaction.","cites":["S12"]},{"text":"One caution belongs beside the chart. From July the pack holds many more items from Amazon's own sites, largely AWS blog and product posts, which carry the top weight, so part of the late-year rise reflects the company's own publishing cadence rather than outside attention. Market-theme signal stays small throughout, never above 39.9 weighted items a month, which fits a market that has largely priced the AWS acceleration; the open debate is the trailing twelve-month free cash flow outflow of $42.4 billion.","cites":["S12","S1"]},{"text":"The financing structures are where the market's read and the operating record meet. Blackstone priced the shells at an initial 7.0 percent capitalization rate on a 12-year lease, and the reported chip vehicle would issue debt and a 10% equity stake to outside investors, removing both the chips and the debt from Amazon's balance sheet. Investors are increasingly being offered AWS credit, not AWS equity, as the way into the build.","cites":["S13","S14"]}]}],"figures":[{"type":"agreements_timeline","title":"AWS commitments: customers, power, shells and financing","caption":"Each row starts at the announcement. Solid bars show a disclosed term; end years for the OpenAI, Anthropic, Constellation and Blackstone rows are Faraday arithmetic on the stated length. Values marked 'up to' are ceilings, not minimum purchases.","rows":[{"who":"OpenAI (original)","date":"2025","value":"$38 billion","note":"Existing multi-year agreement, expanded in 2026","start":null,"end":null,"kind":"customer"},{"who":"OpenAI (expansion)","date":"2026-02-27","value":"$100 billion over 8 years","note":"About 2 gigawatts of Trainium capacity; ramp begins 2027","start":"2026-02","end":"2034","kind":"customer"},{"who":"Anthropic (expansion)","date":"2026-Q2","value":"more than $100 billion over 10 years","note":"Up to five gigawatts of Trainium; obligations tied to chip performance","start":"2026-Q2","end":"2036","kind":"customer"},{"who":"Talen, Susquehanna","date":"2026-04","value":"up to 1,920 MW","note":"Front of the meter; ceiling reached in steps","start":"2026-04","end":"2042","kind":"supplier"},{"who":"NVIDIA","date":"2026-08","value":"2 million GPUs","note":"Additional GPUs through 2028 (reported)","start":"2026-08","end":"2028","kind":"supplier"},{"who":"Constellation, Calvert Cliffs","date":"2026-09","value":"690 MW, 20 years","note":"Plant expansion and upgrade","start":"2026-09","end":"2046","kind":"supplier"},{"who":"Blackstone leaseback","date":"2026-11","value":"about $5 billion","note":"13 powered shells; 12-year initial lease","start":"2026-Q4","end":"2038","kind":"financing"},{"who":"Supplier loan facility","date":"2026-Q3","value":"up to $80.0 billion","note":"Borrowing window for infrastructure purchases","start":"2027-Q1","end":"2028-Q3","kind":"financing"}],"cites":["S5","S6","S13","S14","S17","S18"]},{"type":"financials","title":"AWS segment net sales and operating income, by quarter","caption":"$ millions. The inner bar is AWS segment operating income (drawn in the net income position; Amazon does not report segment net income); the figure under each quarter is operating margin, Faraday arithmetic on the reported figures.","rows":[{"period":"Q4 2024","sales":28786,"net_income":10632},{"period":"Q1 2025","sales":29267,"net_income":11547},{"period":"Q2 2025","sales":30873,"net_income":10160},{"period":"Q3 2025","sales":33006,"net_income":11434},{"period":"Q4 2025","sales":35579,"net_income":12465},{"period":"Q1 2026","sales":37587,"net_income":14161},{"period":"Q2 2026","sales":42232,"net_income":16621},{"period":"Q3 2026","sales":45984,"net_income":17773}],"cites":["S1","S2","S3","S4"]},{"type":"unit_economics_bridge","title":"From margin to capital: the AWS unit economics bridge","caption":"Left: AWS segment operating margin on the base and on the increment, third quarter. Centre: nine-month AWS net additions to property and equipment against the customer prepayment inflow (unearned revenue, AWS and Prime combined); the centre panel's 'customer cash' label means prepayments, not capital contributions. Right: AWS operating margin if revenue falls or costs keep rising (estimates).","method":"Margins are AWS segment operating income over AWS segment net sales. Additions include finance leases and assets acquired but not yet paid. Absorption scenarios hold the third-quarter cost base fixed, or grow it at its latest 30.8% year-over-year pace; they exclude new leaseback and loan payments.","rows":[{"panel":"margin","label":"Q3 2025, base","value":"34.6%","kind":"derived"},{"panel":"margin","label":"Q3 2026, increment","value":"48.8%","kind":"derived"},{"panel":"margin","label":"Q3 2026, blended","value":"38.7%","kind":"derived"},{"panel":"capital","role":"capex","label":"AWS net additions to property and equipment, nine months 2026","value":"$147.2 billion","kind":"derived"},{"panel":"capital","role":"funding","label":"Increase in unearned revenue (AWS and Prime prepayments), nine months 2026","value":"$3.36 billion","kind":"derived"},{"panel":"absorption","label":"Third quarter 2026, actual","sales":"$46.0 billion","net_income":"$17.8 billion","margin":"38.7%","kind":"reported"}],"cites":["S1","S5"]},{"type":"where_they_play","title":"Where Amazon plays on an AI campus","caption":"Amazon designs the accelerator, owns or leases the hall and contracts the power; it buys cooling and long-haul network from others.","rows":[{"area":"compute","role":"plays","label":"Trainium and GPU fleet","note":"1.4 million Trainium2 chips landed; 2 million additional NVIDIA GPUs agreed through 2028."},{"area":"rack_row","role":"plays","label":"Nitro servers and networking","note":"Every EC2 instance runs on Nitro; Trainium3SR adds an SRAM inference chip."},{"area":"storage","role":"plays","label":"AWS cloud services","note":"Bedrock, AgentCore and the wider AWS platform run in Amazon's own regions."},{"area":"building_shell","role":"plays","label":"Owned and leased halls","note":"$164.9 billion of leases not yet commenced; 25 percent kept in the Blackstone shells."},{"area":"power_train","role":"plays","label":"Contracted nuclear power","note":"Up to 1,920 MW from Susquehanna; 690 MW from Calvert Cliffs; 960 MW explored in Indiana."},{"area":"cooling","role":"adjacent","label":"Cooling plant","note":"Bought from equipment vendors; not covered by the sources."},{"area":"carrier_longhaul","role":"adjacent","label":"Long-haul network","note":"Carrier and fiber partners; not covered by the sources."}],"cites":["S1","S4","S5","S13","S14","S15","S17","S18"]},{"type":"profit_pool","title":"Where the AI cloud dollars sit, and what custom silicon does to them","caption":"Left: quarterly revenue in the named set, USD, latest reported quarter; not a market size. Right: contracted backlog on each company's own definition. In this briefing the passive layer is the GPU clouds that rent dedicated accelerator capacity, active/system is the full-stack clouds and compute is the accelerator layer. The architecture-shift column describes custom silicon, not co-packaged optics. Dollar content per MW of AWS capacity is not sized: no source gives its capital cost or revenue per megawatt.","method":"Revenue as reported in each company's release; Oracle's quarter ends 31 August 2026. Microsoft's figure is commercial remaining performance obligation; Amazon's is commitments not yet recognised, primarily AWS; CoreWeave's is revenue backlog.","rows":[{"layer":"passive","item":"CoreWeave, quarter revenue","value":"$3,661 million","unit":"USD","kind":"reported","cpo_effect":"GPU rental competes with AWS's own chips for the same lab workloads"},{"layer":"passive","item":"Nebius, quarter revenue","value":"$980.8 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"AWS, quarter revenue","value":"$46.0 billion","unit":"USD","kind":"reported","cpo_effect":"Trainium and Trainium3SR move AWS inference from merchant GPUs onto Amazon silicon"},{"layer":"active_system","item":"Google Cloud, quarter revenue","value":"$30.7 billion","unit":"USD","kind":"reported","cpo_effect":"TPU systems sales also contribute to Google Cloud growth"},{"layer":"active_system","item":"Oracle cloud infrastructure, quarter revenue","value":"$7.4 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Amazon, commitments not yet recognised","value":"$578 billion","unit":"USD contracted backlog","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Microsoft, commercial remaining performance obligation","value":"$677 billion","unit":"USD contracted backlog","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Oracle, remaining performance obligations","value":"$664 billion","unit":"USD contracted backlog","kind":"reported","cpo_effect":""},{"layer":"passive","item":"CoreWeave, revenue backlog","value":"$132.5 billion","unit":"USD contracted backlog","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Amazon chips business, annual revenue run rate","value":"more than $25 billion","unit":"USD run rate","kind":"reported","cpo_effect":"Grows as Trainium takes inference from merchant accelerators"},{"layer":"compute","item":"Dollar content per MW, AWS capacity","value":"not sized","unit":"USD per MW","kind":"unsized","cpo_effect":""}],"cites":["S1","S2","S5","S7","S8","S9","S10","S11","S15"]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter. Layers: passive here means GPU clouds that rent dedicated accelerator capacity; active/system means full-stack hyperscale clouds. Growth is year over year in each company's reporting currency, as reported; revenue is not converted and the layers are not ranked against each other.","method":"Layer medians use reported growth; none of these companies gives organic growth for the segment shown. CoreWeave growth is Faraday arithmetic on its reported revenue. Microsoft does not state Azure revenue in its release, so no revenue is shown for it.","rows":[{"company":"Amazon","segment":"AWS","layer":"active_system","currency":"USD","growth":39,"growth_basis":"reported","revenue":"$46.0 billion"},{"company":"Microsoft","segment":"Azure","layer":"active_system","currency":"USD","growth":48,"growth_basis":"reported"},{"company":"Alphabet","segment":"Google Cloud","layer":"active_system","currency":"USD","growth":103,"growth_basis":"reported","revenue":"$30.7 billion"},{"company":"Oracle","segment":"Cloud infrastructure","layer":"active_system","currency":"USD","growth":121,"growth_basis":"reported","revenue":"$7.4 billion","note":"Quarter to 31 August 2026"},{"company":"CoreWeave","segment":"Whole company","layer":"passive","currency":"USD","growth":168.2,"growth_basis":"reported","revenue":"$3,661 million"},{"company":"Nebius","segment":"Whole company","layer":"passive","currency":"USD","growth":571,"growth_basis":"reported","revenue":"$980.8 million"}],"cites":["S1","S7","S8","S9","S10","S11"]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. From July more items come from Amazon's own sites (AWS blog and product posts), which lifts the weighted line.","method":"Weights: 1.0 for Amazon or AWS sites, SEC filings, press-release wires and partner newsrooms; 0.6 for named trade or business publishers; 0.25 for aggregators, stock-commentary sites and social posts. Theme from the headline: market (stock, rating, analyst, offering, bonds), operating (contracts, capacity, data centres, power, chips, AWS, results, leases) or other. December is excluded (two days).","rows":[{"month":"2026-01","raw":103,"weighted":64.15,"by_theme":{"operating":39.8,"market":1.1,"other":23.25}},{"month":"2026-02","raw":122,"weighted":74.4,"by_theme":{"operating":60.65,"market":3.9,"other":9.85},"event":"OpenAI partnership"},{"month":"2026-03","raw":178,"weighted":110.15,"by_theme":{"operating":75.6,"market":2.85,"other":31.7}},{"month":"2026-04","raw":233,"weighted":136.15,"by_theme":{"operating":87.35,"market":13.05,"other":35.75}},{"month":"2026-05","raw":202,"weighted":116.8,"by_theme":{"operating":72.7,"market":11.7,"other":32.4}},{"month":"2026-06","raw":281,"weighted":160.05,"by_theme":{"operating":109.3,"market":6.3,"other":44.45}},{"month":"2026-07","raw":464,"weighted":326.15,"by_theme":{"operating":175.15,"market":13.75,"other":137.25}},{"month":"2026-08","raw":580,"weighted":410.1,"by_theme":{"operating":226.1,"market":22.8,"other":161.2}},{"month":"2026-09","raw":719,"weighted":511.65,"by_theme":{"operating":250.45,"market":36.85,"other":224.35}},{"month":"2026-10","raw":950,"weighted":639.2,"by_theme":{"operating":324.15,"market":38.05,"other":277},"event":"Nuclear agreements"},{"month":"2026-11","raw":999,"weighted":736.8,"by_theme":{"operating":327.05,"market":39.9,"other":369.85},"event":"Blackstone leaseback"}],"cites":["S12"]}],"take":{"position":"AWS has the deepest contracted order book of any AI cloud by revenue and earns well on each new dollar, but in 2026 it is buying growth with capital and with equity in its own customers. Treat the backlog as real, the timing as the risk, and the leasebacks and vendor financing as the price of speed.","basis":"Commitments of $578 billion with a 6.1-year average life; AWS growth up four quarters running to 39%; incremental operating margin 48.8%; AWS net additions at 117.0% of nine-month sales; $60 billion invested in OpenAI and Anthropic this year; 2026 cash capital expenditures of approximately $220 billion.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Expect Trainium capacity to be allocated before it is sold: OpenAI's approximately 2 gigawatts begins ramping in 2027 and Anthropic holds an expansion of more than $100 billion, both tied to chip performance. Buyers without a commitment should negotiate access to Trainium3SR and Trainium4 now and treat GPU capacity as the fallback rather than the default.","cites":["S5","S6","S15"]},{"persona":"institutional_investors","implication":"The revenue case is contracted; the return case is not yet shown. AWS earns 48.8% on incremental sales, but new assets run at 117.0% of nine-month sales and the rough pre-tax return is about 14.0% (estimate), with no cost of capital disclosed. Watch the conversion of the $578 billion backlog, the $42.4 billion free cash flow outflow, and how much of the $62.8 billion of Anthropic marks ever reaches cash.","cites":["S1","S5"]},{"persona":"competing_vendors","implication":"For rival clouds and merchant chip vendors the opening is speed. AWS grew 39% against 103% at Google Cloud and 121% at Oracle's cloud infrastructure, and it is moving inference onto its own silicon, buying Decart's optimisation stack for $7.5 billion to sell Trainium against Nvidia. GPU clouds such as CoreWeave, with $132.5 billion of backlog, compete for the labs' overflow while the Trainium ramp is still ahead.","cites":["S1","S8","S9","S10","S16"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"AWS incremental operating margin, third quarter 2026 year over year","value":"48.8%","kind":"derived","formula":"(17,773 - 11,434) / (45,984 - 33,006)","cites":["S1"]},{"key":"incremental_margin","label":"AWS incremental operating margin, nine months 2026","value":"47.2%","kind":"derived","formula":"(48,555 - 33,141) / (125,803 - 93,146)","cites":["S1"]},{"key":"capex_to_sales","label":"AWS net additions to property and equipment to AWS sales, third quarter 2026 (a year earlier: 85.7%)","value":"124.2%","kind":"derived","formula":"57,116 / 45,984; a year earlier 28,301 / 33,006","cites":["S1","S5"]},{"key":"capex_to_sales","label":"AWS net additions to AWS sales, nine months 2026","value":"117.0%","kind":"derived","formula":"147,236 / 125,803","cites":["S1","S5"]},{"key":"capex_to_sales","label":"Company cash purchases of property and equipment to net sales, third quarter 2026","value":"38.3%","kind":"derived","formula":"77,259 / 201,944","cites":["S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return on AWS capital, nine months 2026, annualized","value":"~14.0%","kind":"estimate","formula":"(48,555 - 33,141) x 4/3 / 147,236; ignores depreciation still to come and contracts not yet ramped","cites":["S1","S5"]},{"key":"customer_funding","label":"Customer prepayments: increase in unearned revenue (AWS and Prime), nine months 2026","value":"$3.36 billion","kind":"derived","formula":"3,355 / 1,000 ($ millions to $ billions)","cites":["S5"]},{"key":"other","label":"Amazon cash invested in OpenAI and Anthropic in 2026 (customer funding in reverse)","value":"$60 billion","kind":"derived","formula":"50.0 + 5.0 + 5.0","cites":["S5"]},{"key":"other","label":"Supplier loan facility for infrastructure purchases, 2027 to 2028 (ceiling)","value":"up to $80.0 billion","kind":"reported","formula":"","cites":["S5"]}],"absorption":[{"scenario":"AWS revenue -10% against the third quarter of 2026, costs held fixed","sales":"$41,386 million","net_income":"$13,175 million","margin":"31.8% (est.)","kind":"estimate"},{"scenario":"AWS revenue -25% against the third quarter of 2026, costs held fixed","sales":"$34,488 million","net_income":"$6,277 million","margin":"18.2% (est.)","kind":"estimate"},{"scenario":"AWS revenue flat for a year while operating expenses keep their latest year-over-year growth","sales":"$46.0 billion","net_income":"$9,091 million","margin":"19.8% (est.)","kind":"estimate"}],"verdict":"The build earns its margin but has not yet shown that it earns its capital. Each extra dollar of AWS revenue brought 48.8 cents of operating income in the third quarter, yet new AWS assets ran at 117.0% of sales over nine months and the rough pre-tax return is about 14.0%, an estimate. The sources give no cost of capital, so no accretion claim is made; the proof would be capital intensity falling back toward the 85.7% of a year earlier while the $578 billion backlog converts to revenue.","cites":["S1","S5"]},"change_view":[{"title":"Trainium deliveries slip","text":"The OpenAI and Anthropic expansions include obligations tied to the performance of AWS chips. If Trainium3SR or Trainium4 arrives late or underperforms, the backlog converts more slowly while new assets already run above sales, and the gap between capital and revenue widens."},{"title":"AI lab funding tightens","text":"At least a third of the backlog sits with two customers Amazon has helped finance with $60 billion this year. A funding setback at either lab would hit AWS revenue, the marks behind $62.8 billion of nine-month gains and the remaining $15.0 billion facility at the same time."},{"title":"Fixed payments outrun flat revenue","text":"If AWS revenue stalls while operating expenses keep their latest 30.8% year-over-year pace, the segment margin falls to about 19.8% within a year (estimate), and leasebacks and the supplier loan facility add payments that do not flex with usage."}],"watch":[{"when":"By 31 December 2026","date":"2026-12-31","estimated":true,"trigger":"Blackstone's purchase of the 13-shell AWS portfolio is expected to close in the fourth quarter of 2026, setting the first public price for AWS leasebacks.","cites":["S13"]},{"when":"Early February 2027, fourth-quarter results","date":"2027-02-05","estimated":true,"trigger":"Operating income against guidance of $28.5 billion to $33.5 billion, AWS growth against the over-40% path management projects for 2027, and the first 2027 capital expenditure outlook after approximately $220 billion in 2026.","cites":["S1"]},{"when":"First quarter 2027","date":"2027-03-31","estimated":true,"trigger":"The supplier loan facility of up to approximately $80.0 billion opens for borrowing; draws will show how much of the 2027 equipment build vendors finance.","cites":["S5"]},{"when":"During 2027","date":"2027-06-30","estimated":true,"trigger":"OpenAI's approximately 2 gigawatts of Trainium capacity begins ramping and Trainium4 is due to launch; delivery against both tests the chip-linked contract terms.","cites":["S6","S15"]}],"sources":[{"id":"S1","title":"Amazon third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm","date":"2026-10-29","tier":"VRF","used_for":"September 2026 quarter: AWS and company results, guidance, cash flow, capital spending outlook"},{"id":"S2","title":"Amazon second quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm","date":"2026-07-30","tier":"VRF","used_for":"June 2026 quarter: AWS results, chips run rate, Anthropic gain, cash flow"},{"id":"S3","title":"Amazon first quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000012/amzn-20260331xex991.htm","date":"2026-04-29","tier":"VRF","used_for":"March 2026 quarter: AWS results, OpenAI and Anthropic Trainium commitments, cash flow"},{"id":"S4","title":"Amazon fourth quarter 2025 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000002/amzn-20251231xex991.htm","date":"2026-02-05","tier":"VRF","used_for":"December 2025 quarter: AWS results, 2026 capital spending outlook, Trainium deployment"},{"id":"S5","title":"Amazon quarterly report on Form 10-Q, quarter ended 30 September 2026","url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm","date":"2026-10-30","tier":"VRF","used_for":"Customer commitments, OpenAI and Anthropic agreements and investments, segment property additions, leases, supplier loan facility"},{"id":"S6","title":"OpenAI and Amazon announce strategic partnership (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1018724/000110465926021050/tm267374d1_ex99-1.htm","date":"2026-02-27","tier":"VRF","used_for":"OpenAI agreement expansion, Trainium capacity, investment"},{"id":"S7","title":"Microsoft first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm","date":"2026-10-28","tier":"VRF","used_for":"Azure growth, commercial remaining performance obligation"},{"id":"S8","title":"Alphabet third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm","date":"2026-10-28","tier":"VRF","used_for":"Google Cloud revenue and growth"},{"id":"S9","title":"Oracle first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm","date":"2026-09-10","tier":"VRF","used_for":"Oracle cloud infrastructure revenue, growth and remaining performance obligations"},{"id":"S10","title":"CoreWeave third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm","date":"2026-11-10","tier":"VRF","used_for":"CoreWeave revenue and backlog"},{"id":"S11","title":"Nebius third quarter 2026 results release (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm","date":"2026-11-12","tier":"VRF","used_for":"Nebius revenue and growth"},{"id":"S12","title":"Faraday evidence pack: Amazon, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/ba36e9f7-f435-49e2-a3e9-eb437b39eb51","date":"2026-12-02","tier":"VRF","used_for":"signal velocity"},{"id":"S13","title":"Blackstone to acquire 75 percent stake in US$ 5 billion AWS data center portfolio (w.media)","url":"https://w.media/blackstone-to-acquire-75-percent-stake-in-us-5-billion-aws-data-center-portfolio/","date":"2026-11-17","tier":"SRC","used_for":"Powered-shell sale and leaseback terms"},{"id":"S14","title":"Report: Amazon to offload $8B worth of AI chips, lease them back (SiliconANGLE)","url":"https://siliconangle.com/2026/10/02/report-amazon-to-offload-8b-worth-of-ai-chips-lease-them-back/","date":"2026-10-02","tier":"SRC","used_for":"Reported chip sale and leaseback vehicle; NVIDIA GPU purchase agreement"},{"id":"S15","title":"AWS unveils Trainium3SR to bring faster inference and introduces advances across infra suite (SiliconANGLE)","url":"https://siliconangle.com/2026/12/01/amazon-unveils-trainium3sr-to-bring-faster-inference-and-introduces-advances-across-infra-suite/","date":"2026-12-01","tier":"SRC","used_for":"Trainium3SR and Trainium4 status"},{"id":"S16","title":"Amazon snaps up Decart's AI optimization tech for $7.5B as it prepares to sell Trainium chips (TechCrunch)","url":"https://techcrunch.com/2026/11/23/amazon-snaps-up-decarts-ai-optimization-tech-for-7-5b-as-it-prepares-to-sell-trainium-chips/","date":"2026-11-23","tier":"SRC","used_for":"Decart acquisition; plan to sell Trainium"},{"id":"S17","title":"AEP signs 960-MW Indiana nuclear pact with Amazon, X-energy (Utility Dive)","url":"https://www.utilitydive.com/news/aep-signs-advanced-960-mw-nuclear-amazon-x-energy/833341/","date":"2026-10-19","tier":"SRC","used_for":"Indiana nuclear project; Calvert Cliffs agreement"},{"id":"S18","title":"Talen Amazon PPA: Susquehanna Nuclear Supply Up to 1,920 MW Through 2042 (Voltgrid News)","url":"https://voltgridnews.com/story/talen-amazon-ppa-susquehanna-nuclear-supply-up-to-1-920-mw-through","date":"2026-10-28","tier":"SRC","used_for":"Susquehanna power agreement terms"}],"derived":[{"value":"34.6%","formula":"(100 + 100) / 578","inputs":[{"value":"$100 billion","source":"S5"},{"value":"$578 billion","source":"S5"}]},{"value":"$60 billion","formula":"50.0 + 5.0 + 5.0","inputs":[{"value":"$50.0 billion","source":"S5"},{"value":"$5.0 billion","source":"S5"}]},{"value":"63.3%","formula":"17773 / 28076","inputs":[{"value":"17,773","source":"S1"},{"value":"28,076","source":"S1"}]},{"value":"22.8%","formula":"45984 / 201944","inputs":[{"value":"45,984","source":"S1"},{"value":"201,944","source":"S1"}]},{"value":"$94.8 billion","formula":"578 / 6.1","inputs":[{"value":"$578 billion","source":"S5"},{"value":"6.1","source":"S5"}]},{"value":"51.5%","formula":"578 / 6.1 / 184","inputs":[{"value":"$578 billion","source":"S5"},{"value":"6.1","source":"S5"},{"value":"$184 billion","source":"S1"}]},{"value":"$39.5 billion","formula":"39522 / 1000","inputs":[{"value":"39,522","source":"S4"}]},{"value":"$44.2 billion","formula":"44203 / 1000","inputs":[{"value":"44,203","source":"S3"}]},{"value":"$54.2 billion","formula":"54208 / 1000","inputs":[{"value":"54,208","source":"S2"}]},{"value":"$77.3 billion","formula":"77259 / 1000","inputs":[{"value":"77,259","source":"S1"}]},{"value":"$12,978 million","formula":"45984 - 33006","inputs":[{"value":"45,984","source":"S1"},{"value":"33,006","source":"S1"}]},{"value":"$6,339 million","formula":"17773 - 11434","inputs":[{"value":"17,773","source":"S1"},{"value":"11,434","source":"S1"}]},{"value":"48.8%","formula":"(17773 - 11434) / (45984 - 33006)","inputs":[{"value":"17,773","source":"S1"},{"value":"11,434","source":"S1"},{"value":"45,984","source":"S1"},{"value":"33,006","source":"S1"}]},{"value":"34.6%","formula":"11434 / 33006","inputs":[{"value":"11,434","source":"S1"},{"value":"33,006","source":"S1"}]},{"value":"38.7%","formula":"17773 / 45984","inputs":[{"value":"17,773","source":"S1"},{"value":"45,984","source":"S1"}]},{"value":"47.2%","formula":"(48555 - 33141) / (125803 - 93146)","inputs":[{"value":"48,555","source":"S1"},{"value":"33,141","source":"S1"},{"value":"125,803","source":"S1"},{"value":"93,146","source":"S1"}]},{"value":"$57.1 billion","formula":"57116 / 1000","inputs":[{"value":"57,116","source":"S5"}]},{"value":"124.2%","formula":"57116 / 45984","inputs":[{"value":"57,116","source":"S5"},{"value":"45,984","source":"S1"}]},{"value":"85.7%","formula":"28301 / 33006","inputs":[{"value":"28,301","source":"S5"},{"value":"33,006","source":"S1"}]},{"value":"$147.2 billion","formula":"147236 / 1000","inputs":[{"value":"147,236","source":"S5"}]},{"value":"117.0%","formula":"147236 / 125803","inputs":[{"value":"147,236","source":"S5"},{"value":"125,803","source":"S1"}]},{"value":"$190.1 billion","formula":"190055 / 1000","inputs":[{"value":"190,055","source":"S5"}]},{"value":"$313.0 billion","formula":"313009 / 1000","inputs":[{"value":"313,009","source":"S5"}]},{"value":"38.3%","formula":"77259 / 201944","inputs":[{"value":"77,259","source":"S1"},{"value":"201,944","source":"S1"}]},{"value":"$15,414 million","formula":"48555 - 33141","inputs":[{"value":"48,555","source":"S1"},{"value":"33,141","source":"S1"}]},{"value":"14.0%","formula":"(48555 - 33141) * 4 / 3 / 147236","inputs":[{"value":"48,555","source":"S1"},{"value":"33,141","source":"S1"},{"value":"147,236","source":"S5"}]},{"value":"$3.36 billion","formula":"3355 / 1000","inputs":[{"value":"3,355","source":"S5"}]},{"value":"$164.9 billion","formula":"164922 / 1000","inputs":[{"value":"164,922","source":"S5"}]},{"value":"$3,661 million","formula":"3661","inputs":[{"value":"3,661","source":"S10"}]},{"value":"$980.8 million","formula":"980.8","inputs":[{"value":"980.8","source":"S11"}]},{"value":"168.2%","formula":"(3661 - 1365) / 1365","inputs":[{"value":"3,661","source":"S10"},{"value":"1,365","source":"S10"}]},{"value":"$41,386 million","formula":"45984 * 0.9","inputs":[{"value":"45,984","source":"S1"}]},{"value":"$13,175 million","formula":"45984 * 0.9 - 28211","inputs":[{"value":"45,984","source":"S1"},{"value":"28,211","source":"S1"}]},{"value":"31.8%","formula":"(45984 * 0.9 - 28211) / (45984 * 0.9)","inputs":[{"value":"45,984","source":"S1"},{"value":"28,211","source":"S1"}]},{"value":"$34,488 million","formula":"45984 * 0.75","inputs":[{"value":"45,984","source":"S1"}]},{"value":"$6,277 million","formula":"45984 * 0.75 - 28211","inputs":[{"value":"45,984","source":"S1"},{"value":"28,211","source":"S1"}]},{"value":"18.2%","formula":"(45984 * 0.75 - 28211) / (45984 * 0.75)","inputs":[{"value":"45,984","source":"S1"},{"value":"28,211","source":"S1"}]},{"value":"$9,091 million","formula":"45984 - 28211 * 28211 / 21572","inputs":[{"value":"45,984","source":"S1"},{"value":"28,211","source":"S1"},{"value":"21,572","source":"S1"}]},{"value":"19.8%","formula":"(45984 - 28211 * 28211 / 21572) / 45984","inputs":[{"value":"45,984","source":"S1"},{"value":"28,211","source":"S1"},{"value":"21,572","source":"S1"}]},{"value":"30.8%","formula":"(28211 - 21572) / 21572","inputs":[{"value":"28,211","source":"S1"},{"value":"21,572","source":"S1"}]}],"logo":null,"change_log":"v1, 2026-12-02: BL4-05 pilot briefing written from BL4 evidence pack ba36e9f7-f435-49e2-a3e9-eb437b39eb51, Amazon's SEC filings, peer releases on SEC EDGAR and the cited articles; peers and profit pool mapped to cloud layers."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f) {
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, L = 52, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>Net sales $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>Net income $${fmt(Math.round(d.n))}M<br>Net income margin ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    el('text', { x: L - 8, y: base + 36, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, 'margin');
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const LAYERS = [['passive', 'Passive layer: fiber, cable, connectivity'], ['active_system', 'Active / system layer: transceivers, lasers, optical systems']];
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const groups = LAYERS.filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f) {
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, 'Capital: capex vs customer cash'); head(2, 'Absorption: margin if draws lag');
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% segment net income margin${r.ni ? `<br>Net income ${esc(r.ni)} on sales ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Customer cash');
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(r.layer)}${r.cpo_effect ? '<br>Co-packaged optics: ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `${unit.charAt(0).toUpperCase() + unit.slice(1)} per unit (company estimates)`.replace('Fibers per unit', 'Fibers per GPU'));
+      const vmax = Math.max(...right.map((r) => num(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = num(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, String(v));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

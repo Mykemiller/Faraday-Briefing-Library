@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft: the buyer turns selective · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Microsoft: the buyer turns selective</h1>
+    <p class="csub">The largest AI capacity buyer is choosing its own builds, power and chips over rented GPUs</p>
+    <p class="punch">Microsoft&#39;s backlog has stopped growing while its capital bill keeps rising. Sellers of GPU capacity lose leverage; investors should watch whether rising depreciation erodes a 51.8% incremental margin.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>2 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-02</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Microsoft</p>
+  <p class="thesis">Microsoft has stopped buying AI capacity at any price. Its commercial backlog was flat at about $677 billion between June and September while quarterly capital spending reached $39.4 billion, and it has walked away from rented capacity at Nscale and Oracle. The extra revenue still earns more than half its value as operating profit, so the 2027 question is whether that margin survives the depreciation already contracted, not whether demand exists.</p>
+  <p class="byline">Gilbert desk · Faraday Intelligence · Evidence cut-off 2026-12-02 · 20 sources: 14 primary, 6 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$677B</b><span>Commercial remaining performance obligation at 30 September 2026, up 73%; it was $678 billion at the end of June <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></span></div>
+  <div class="tile"><b>$39.4B</b><span>Cash capital spending in the September quarter, 42.7% of revenue and 103% above a year earlier <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>51.8%</b><span>Incremental operating margin in Agents and Infra, September quarter year over year <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$364.6B</b><span>Datacenter leases signed but not yet commenced, starting between fiscal 2027 and fiscal 2034 <sup class="c"><a href="#s5">S5</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book</span>The backlog is enormous, but it stopped growing in the September quarter, and Microsoft has started to say no to rented capacity.</h2>
+  <p>Microsoft&#39;s demand evidence is its commercial remaining performance obligation, the contracted revenue it has yet to recognise. It stood at $625 billion at the end of December 2025, up 110%, then $627 billion in March, $678 billion in June and $677 billion at the end of September, up 73%. The growth rate has fallen in every quarter and the balance was flat between June and September. The quarterly report puts the weighted average duration at approximately 2.3 years and says about 30% of it will be recognised over the next 12 months, which is roughly $203 billion of revenue already contracted for the year ahead. That is a very large floor under Azure, but it is no longer a backlog that is outrunning the build. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a> <a href="#s5">S5</a></sup></p>
+  <p>A large share of that demand comes from two AI laboratories. Microsoft holds an equity-method interest of approximately 24% in OpenAI on an as-converted basis and recorded $10.0 billion of revenue from commercial arrangements with OpenAI in the September quarter, inclusive of revenue-sharing payments, about 10.8% of total revenue. Receivables from OpenAI rose to $7.2 billion from $6.0 billion in June, and Microsoft has funded $12.0 billion of $13.0 billion of committed investment. The second laboratory is Anthropic: Microsoft booked a $3.2 billion gain on its Anthropic investment in the June quarter, and Anthropic has since signed a further $4.3bn of compute agreements with Microsoft, according to Data Center Dynamics. <sup class="c"><a href="#s2">S2</a> <a href="#s5">S5</a> <a href="#s20">S20</a> <a href="#s1">S1</a></sup></p>
+  <p>At the same time Microsoft has become choosier about capacity it rents from others. It withdrew from Nscale&#39;s planned £2 billion ($2.6 billion) AI data centre at Loughton, Essex, after delays to the site&#39;s power supply. It reportedly decided not to exercise an option to more than double its existing Nscale agreement in Texas and West Virginia, and it is ending an agreement to rent AI computing capacity from Oracle, Bloomberg reported. These are press reports rather than Microsoft disclosures, and none of them cancels capacity that is already running. IREN, a GPU cloud that reports its own numbers, says its Horizon 1 site went into service for Microsoft this quarter, while its wider target of more than $4 billion of contracted annual revenue slipped to January 2027 after a customer-requested design change. <sup class="c"><a href="#s8">S8</a> <a href="#s16">S16</a> <a href="#s17">S17</a> <a href="#s18">S18</a></sup></p>
+  <p>Microsoft&#39;s own filing explains the behaviour. The quarterly report says that as it manages infrastructure capacity constraints it may modify capacity allocations, deployment priorities, pricing, or other commercial arrangements, and that expected consumption may be delayed or reduced. Read with the Essex withdrawal, the constraint is power and delivery timing, not the appetite of buyers. The commercial message is that Microsoft is now allocating scarce capacity rather than buying every megawatt on offer, and that third parties selling capacity to it are being held to delivery dates. <sup class="c"><a href="#s5">S5</a> <a href="#s17">S17</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Microsoft">
+  <div class="fig-head">
+    <div><h3>Figure 1. Capacity and power agreements, 2026</h3>
+    <p>Each row starts at the announcement or disclosure. Rows from press reports are labelled in the note; Microsoft has not disclosed the terms of the Nscale, Oracle or Anthropic arrangements.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Chevron</td><td>2026-06</td><td>2.67 gigawatts</td><td></td><td></td><td>20-year behind-the-meter power purchase agreement, West Texas; start date not disclosed</td></tr><tr><td>Datacenter lessors (unnamed)</td><td>2026-09</td><td>$364.6 billion</td><td>2026-07</td><td>2034-06</td><td>Leases not yet commenced; terms of 1 to 20 years</td></tr><tr><td>IREN</td><td>2026-Q3</td><td>Horizon 1 in service</td><td></td><td></td><td>First site delivered to Microsoft, per IREN</td></tr><tr><td>Nscale (Essex)</td><td>2026-10</td><td>£2 billion project</td><td></td><td></td><td>Microsoft withdrew after power-supply delays (press report)</td></tr><tr><td>Nscale (Texas option)</td><td>2026-11</td><td>option not exercised</td><td></td><td></td><td>Would have more than doubled the existing agreement (press report)</td></tr><tr><td>Oracle</td><td>2026-11</td><td>rental ending</td><td></td><td></td><td>Agreement to rent AI computing capacity (press report)</td></tr><tr><td>Anthropic</td><td>2026-11</td><td>$4.3bn</td><td></td><td></td><td>Further compute agreements with Microsoft (press report)</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S5, S7, S8, S16, S17, S18, S20.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Revenue growth is accelerating, and Azure is now more than a third of the company.</h2>
+  <p>In the September 2026 quarter, the first of fiscal 2027, revenue was $92.3 billion, up 19%, and operating income was $45.9 billion, up 21%. Net income was $36.6 billion, up 32% on a GAAP basis, flattered by a $207 million gain from investments in OpenAI against a $3.1 billion loss a year earlier; on a non-GAAP basis it was $36.4 billion, up 18%. Microsoft Cloud revenue was $63.9 billion, up 30%, and Azure revenue grew 48% to $33.2 billion, 35.9% of company revenue. Management said results exceeded expectations across revenue, operating income and earnings per share. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The trajectory is steady acceleration. Revenue was $81.3 billion in the December 2025 quarter, $82.9 billion in March, $90.0 billion in June and $92.3 billion in September. Azure and other cloud services revenue grew 39% in December, 40% in March and 43% in June; the 48% in September is the new, narrower Azure metric under the recast segments, so the last step is not strictly like for like. Microsoft also said in April that its AI business had passed an annual revenue run rate of $37 billion, up 123% year over year. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>From fiscal 2027 Microsoft reports two segments. Agents and Infra, which holds Azure, Microsoft 365 cloud and the server and consulting businesses, had revenue of $76.8 billion, up 25% and 83.2% of the company, and operating income of $40.6 billion, a 52.8% margin. Devices and Consumer had revenue of $15.5 billion, down 3%, with Windows OEM and devices down 22% and search and advertising excluding traffic acquisition costs up 12%. The growth and almost all of the profit now sit in one segment, which is also where the capital goes. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Net income is a noisy guide because of the equity accounting for AI investments. In the December 2025 quarter GAAP net income was $38.5 billion, up 60%, against $30.9 billion on a non-GAAP basis, up 23%. Operating income is the cleaner read of the business and is the basis for the unit economics below. One cost of the mix is already visible: Microsoft Cloud gross margin percentage decreased to 66%, driven by the shift towards Azure, offset in part by efficiency gains in Azure itself. <sup class="c"><a href="#s4">S4</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Microsoft">
+  <div class="fig-head">
+    <div><h3>Figure 2. Microsoft revenue and net income, by quarter</h3>
+    <p>$ millions, GAAP. Net income includes gains and losses on AI investments (for example the OpenAI and Anthropic stakes), which is why it moves more than operating income.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Net sales</th><th class="num">Net income</th><th class="num">Net income margin</th></tr></thead><tbody><tr><td>Dec 2024 qtr</td><td class="num">69632</td><td class="num">24108</td><td class="num">34.6%</td></tr><tr><td>Mar 2025 qtr</td><td class="num">70066</td><td class="num">25824</td><td class="num">36.9%</td></tr><tr><td>Jun 2025 qtr</td><td class="num">76441</td><td class="num">27233</td><td class="num">35.6%</td></tr><tr><td>Sep 2025 qtr</td><td class="num">77673</td><td class="num">27747</td><td class="num">35.7%</td></tr><tr><td>Dec 2025 qtr</td><td class="num">81273</td><td class="num">38458</td><td class="num">47.3%</td></tr><tr><td>Mar 2026 qtr</td><td class="num">82886</td><td class="num">31778</td><td class="num">38.3%</td></tr><tr><td>Jun 2026 qtr</td><td class="num">90007</td><td class="num">35766</td><td class="num">39.7%</td></tr><tr><td>Sep 2026 qtr</td><td class="num">92279</td><td class="num">36629</td><td class="num">39.7%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: the build earns its margin, but capital intensity has doubled</span>Each extra dollar of revenue still brings more than half a dollar of operating profit; the question is what the next wave of depreciation does to that.</h2>
+  <p>The incremental business is about as profitable as the base, not more so. Company operating income rose from $38.0 billion to $45.9 billion between the September quarters of 2025 and 2026 while revenue rose from $77.7 billion to $92.3 billion, so each extra dollar of revenue carried 54.5 cents of operating income. In Agents and Infra, operating income rose from $32.7 billion to $40.6 billion on revenue up from $61.7 billion to $76.8 billion, an incremental margin of 51.8%, slightly below the segment&#39;s 53.1% margin a year earlier; the blended margin was 52.8%. Over the fiscal year to June 2026 the company&#39;s incremental operating margin was 53.3%. AI-led growth is holding margin, not widening it. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>Capital intensity has roughly doubled in a year. Cash spending on property and equipment was $39.4 billion in the September quarter, 42.7% of revenue and 103% above the $19.4 billion of a year earlier. For fiscal 2026 it was $115.9 billion, 34.9% of revenue, against 22.9% in fiscal 2025. Cash spending understates the commitment: Microsoft also obtained $5.2 billion of finance-lease assets in the quarter, 13.2% on top of cash spending, and $26.5 billion of equipment purchases were still in accounts payable at the end of September. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a></sup></p>
+  <p>Customers are not visibly funding the build. Microsoft discloses no customer deposits or prepayments against capacity, unlike some GPU clouds. Cash from operations was $58.0 billion in the quarter, which covered capital spending and left $18.6 billion; Microsoft returned $10.2 billion to shareholders. On October 29, 2026 it agreed to sell $25.0 billion of notes in ten tranches maturing from 2028 to 2066, and the quarterly report lists capital expenditures among the possible uses of debt proceeds. The build is still self-funded, but the balance sheet has started to carry part of it. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s6">S6</a></sup></p>
+  <p>Returns look healthy but are estimates. Dividing the $26.7 billion gain in fiscal 2026 operating income by the year&#39;s $115.9 billion of capital spending gives an incremental pre-tax return of about 23%; on the September quarter alone, the gain in operating income over the quarter&#39;s capital spending gives about 20.2%. Both overstate the return on the new capacity: depreciation was $11.1 billion in the quarter against $7.1 billion a year earlier, up 56% while revenue grew 19%, and much of the spending is for sites that are not yet producing. No cost of capital appears in the sources, so this briefing does not claim the build is accretive; it names the hurdle the next disclosures must clear. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a></sup></p>
+  <p>The risk is fixed-cost absorption. Holding Agents and Infra costs at their September-quarter level, a 10% shortfall in segment revenue would leave $69,116 million of revenue and $32,879 million of operating income, a 47.6% margin, and a 25% shortfall would leave $57,596 million and $21,359 million, a 37.1% margin. A second test keeps company revenue flat at $92.3 billion and lets depreciation repeat its year-over-year step: operating income would fall to $42,318 million, a 45.9% margin. All three are estimates; they bound the downside rather than forecast it, because some costs would flex. <sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Microsoft">
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Left: Agents and Infra operating margin on the base and on the increment, September quarters. Centre: September-quarter cash capital spending and finance-lease assets against cash from operations. Right: Agents and Infra operating income (shown in the net income column) if revenue falls with costs held fixed (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating margin, company, September quarter year over year <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">54.5%</td><td>(45,915 - 37,961) / (92,279 - 77,673) = 7,954 / 14,606</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental operating margin, Agents and Infra, September quarter year over year <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">51.8%</td><td>(40,558 - 32,718) / (76,795 - 61,672) = 7,840 / 15,123</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental operating margin, company, fiscal year to June 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">53.3%</td><td>(155,237 - 128,528) / (331,839 - 281,724)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Cash capital spending to revenue, September 2026 quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">42.7%</td><td>39,367 / 92,279</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Cash capital spending to revenue, fiscal 2026 (fiscal 2025: 22.9%) <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">34.9%</td><td>115,948 / 331,839; fiscal 2025 64,551 / 281,724</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return on capital, fiscal 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">~23% est.</td><td>gain in operating income (155,237 - 128,528) / fiscal 2026 capital spending 115,948; excludes finance leases and taxes</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Incremental pre-tax return on capital, September 2026 quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~20.2% est.</td><td>(45,915 - 37,961) / 39,367, same-quarter basis</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Customer funding of capital spending <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">Not disclosed</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Finance-lease assets obtained on top of cash capital spending, September 2026 quarter <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">13.2%</td><td>5,192 / 39,367</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Sep 2025 quarter, base</td><td class="num">53.1%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">51.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Sep 2026 quarter, blended</td><td class="num">52.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Cash capital spending, Sep 2026 quarter</td><td class="num">$39.4 billion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Finance-lease assets obtained</td><td class="num">$5.2 billion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Cash from operations</td><td class="num">$58.0 billion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Agents and Infra, Sep 2026 quarter, actual</td><td class="num">52.8%</td><td class="num">$76.8 billion</td><td class="num">$40.6 billion</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Agents and Infra revenue -10% against the September 2026 quarter, costs held fixed</td><td class="num">47.6% (est.)</td><td class="num">$69,116 million</td><td class="num">$32,879 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Agents and Infra revenue -25% against the September 2026 quarter, costs held fixed</td><td class="num">37.1% (est.)</td><td class="num">$57,596 million</td><td class="num">$21,359 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Company revenue flat, depreciation repeats its year-over-year step</td><td class="num">45.9% (est.)</td><td class="num">$92.3 billion</td><td class="num">$42,318 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5. Method: Margins are segment operating income over segment revenue from the September 2026 release, prior year recast by Microsoft. Capital spending is company-wide and not split by segment. Absorption scenarios hold segment cost of revenue and operating expenses at their September-quarter level.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>The build is earning its margin today: each extra dollar of revenue still brings more than half a dollar of operating income.</b> It is not yet shown to be value-accretive: capital spending has risen to 42.7% of revenue, depreciation is up 56% and $364.6 billion of leases have not started. No cost of capital appears in the sources, so this briefing makes no accretion claim; the proof would be an Agents and Infra incremental margin that holds near 51.8% while depreciation keeps stepping up. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Microsoft is moving down the stack: its own chips, its own power, and leases that start years from now.</h2>
+  <p>The forward build is mostly signed and not yet started. At the end of September Microsoft had $364.6 billion of additional leases, primarily for datacenters, that had not yet commenced, some subject to contractual conditions. They commence between fiscal 2027 and fiscal 2034 with terms of 1 to 20 years. That is 105% of the $346.8 billion of net property and equipment on the balance sheet, which itself rose $33.8 billion in the quarter. The lease pipeline, not the quarterly capital spending line, is the real measure of how much capacity Microsoft has already bought. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Power is being secured directly. Chevron, in its own second-quarter results, disclosed a 20-year power purchase agreement to provide approximately 2.67 gigawatts of behind-the-meter power for a Microsoft data center in West Texas, from a power facility Chevron will develop. Behind-the-meter supply sidesteps the grid-connection delays that cost the Essex project its anchor tenant, which is why it matters more than its size suggests. <sup class="c"><a href="#s7">S7</a> <a href="#s17">S17</a></sup></p>
+  <p>Silicon is moving in-house for inference. Microsoft announced on October 12, 2026 that it will scale Azure Maia accelerators to multi-gigawatt deployments starting in 2027 and named Maia the primary AI inference system for its own products and services. The third-generation Maia 300 claims 40% more tokens per megawatt than leading GPU-based systems, a company claim reported by Moor Insights and not an independent measurement. If it holds, the same power buys more output, which is the lever on the margin pressure described above. <sup class="c"><a href="#s19">S19</a></sup></p>
+  <p>Rented GPU capacity remains part of the mix and has a visible price. Microsoft spent $11.1 billion on data center leases in the first calendar quarter of 2026, 31.8% of its $34.9 billion of total capital spending that quarter, according to Data Center Dynamics. IREN says it has since signed a five-year contract at about $22 million per megawatt with 90% of the GPU capital expenditure prepaid by the customer, and a short-term contract at $40 million per megawatt; it does not name the customers. Those are the economics Microsoft is weighing when it chooses between leasing and building. <sup class="c"><a href="#s8">S8</a> <a href="#s15">S15</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Microsoft">
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Microsoft plays on an AI campus</h3>
+    <p>Microsoft owns the compute layer, contracts the shell and the power, and rents GPU racks from others at the margin.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Microsoft plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Microsoft plays</h4><ol><li><span class="tag c">1</span><span><b>Accelerators.</b> Maia accelerators scaling to multi-gigawatt deployments from 2027, alongside GPU fleets.</span></li><li><span class="tag c">2</span><span><b>Azure platform.</b> Azure consumption services run on Microsoft&#39;s own regions.</span></li><li><span class="tag c">3</span><span><b>Owned and leased datacenters.</b> $364.6 billion of leases, primarily datacenters, not yet commenced.</span></li><li><span class="tag c">4</span><span><b>Contracted power.</b> About 2.67 gigawatts of behind-the-meter power in West Texas under a 20-year agreement with Chevron.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Rented GPU capacity.</b> GPU clouds such as IREN, whose Horizon 1 site went into service for Microsoft.</span></li><li><span class="tag e">B</span><span><b>Cooling plant.</b> Supplied by equipment vendors; not covered by the sources.</span></li><li><span class="tag e">C</span><span><b>Long-haul network.</b> Carrier and fiber partners; not covered by the sources.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Accelerators</td><td>plays</td><td>Maia accelerators scaling to multi-gigawatt deployments from 2027, alongside GPU fleets.</td></tr><tr><td>Azure platform</td><td>plays</td><td>Azure consumption services run on Microsoft&#39;s own regions.</td></tr><tr><td>Owned and leased datacenters</td><td>plays</td><td>$364.6 billion of leases, primarily datacenters, not yet commenced.</td></tr><tr><td>Contracted power</td><td>plays</td><td>About 2.67 gigawatts of behind-the-meter power in West Texas under a 20-year agreement with Chevron.</td></tr><tr><td>Rented GPU capacity</td><td>adjacent</td><td>GPU clouds such as IREN, whose Horizon 1 site went into service for Microsoft.</td></tr><tr><td>Cooling plant</td><td>adjacent</td><td>Supplied by equipment vendors; not covered by the sources.</td></tr><tr><td>Long-haul network</td><td>adjacent</td><td>Carrier and fiber partners; not covered by the sources.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S5, S7, S8, S19.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: where the AI cloud dollars sit</h3>
+  <p>In the latest reported quarter Azure revenue was $33.2 billion, against $46.0 billion for AWS, $30.7 billion for Google Cloud and $7.4 billion for Oracle&#39;s cloud infrastructure. The GPU clouds are an order of magnitude smaller in revenue but carry long contracted books: CoreWeave reported $3,661 million of quarterly revenue and a revenue backlog of approximately $132.5 billion, Nebius $980.8 million and IREN $200 million of AI cloud revenue. Dollar content per megawatt is not sized for Microsoft&#39;s own capacity, because no source gives its capital cost or revenue per megawatt; the IREN contract prices are the only per-megawatt figures in the sources. The architecture shift that moves this wallet is custom silicon and owned capacity: every Maia-served token and every self-built site is spend that does not reach a GPU cloud or a merchant accelerator vendor. <sup class="c"><a href="#s1">S1</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s13">S13</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Microsoft" data-pool-left="0,1,2,4,5,6,7" data-pool-right="3">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the AI cloud dollars sit, and what custom silicon does to them</h3>
+    <p>Revenue in the named peer set, latest reported quarter, USD; not a market size. In this briefing the passive layer is the GPU clouds that rent capacity, active/system is the full-stack hyperscale clouds and compute is the accelerator layer. Dollar content per MW for Microsoft is not sized: no source gives its capital cost or revenue per megawatt.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind e">Company estimate</span><b>40% more (company claim, est.)</b><span class="it">Maia 300 tokens per megawatt against leading GPU systems · Compute</span><span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">Co-packaged optics:</b> If it holds, the same power yields more tokens</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Dollar content per MW, Microsoft capacity: not sized</span></div></div><ul class="cpo-key"><li><b>CoreWeave, quarter revenue.</b> Co-packaged optics: Owned capacity and custom silicon reduce hyperscaler overflow leasing from GPU clouds</li><li><b>Microsoft Azure, quarter revenue.</b> Co-packaged optics: Maia moves inference spend from merchant accelerators onto Microsoft&#39;s own chips</li><li><b>IREN five-year GPU cloud contract price.</b> Co-packaged optics: Sets the rent Microsoft avoids by building</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Co-packaged optics effect</th></tr></thead><tbody><tr><td>Passive</td><td>CoreWeave, quarter revenue</td><td class="num">$3,661 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Owned capacity and custom silicon reduce hyperscaler overflow leasing from GPU clouds</td></tr><tr><td>Passive</td><td>Nebius, quarter revenue</td><td class="num">$980.8 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>IREN, AI cloud quarter revenue</td><td class="num">$200 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>IREN five-year GPU cloud contract price</td><td class="num">about $22 million</td><td>USD per MW</td><td><span class="kind r">Reported</span></td><td>Sets the rent Microsoft avoids by building</td></tr><tr><td>Active / system</td><td>Microsoft Azure, quarter revenue</td><td class="num">$33,165 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Maia moves inference spend from merchant accelerators onto Microsoft&#39;s own chips</td></tr><tr><td>Active / system</td><td>AWS, quarter revenue</td><td class="num">$46.0 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Google Cloud, quarter revenue</td><td class="num">$30.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Oracle cloud infrastructure, quarter revenue</td><td class="num">$7.4 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Maia 300 tokens per megawatt against leading GPU systems</td><td class="num">40% more (company claim, est.)</td><td>relative output per MW</td><td><span class="kind e">Company estimate</span></td><td>If it holds, the same power yields more tokens</td></tr><tr><td>Compute</td><td>Dollar content per MW, Microsoft capacity</td><td class="num">not sized</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S8, S9, S10, S11, S12, S13, S19. Method: Reported quarter revenue from each company&#39;s release; Oracle&#39;s quarter ends 31 August 2026. Per-megawatt contract prices are IREN&#39;s, customers unnamed. The Maia figure is Microsoft&#39;s claim as reported by Moor Insights.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>The peers split into two layers that are not substitutes. Full-stack hyperscale clouds sell compute, storage and software from their own regions; GPU clouds sell dedicated accelerator capacity, often to the hyperscalers themselves. Among the full-stack clouds, Azure&#39;s 48% growth is faster than AWS at 39% but slower than Google Cloud at 103% and Oracle&#39;s cloud infrastructure at 121%, both from smaller bases or with large one-off contracts. The GPU clouds grow fastest of all, CoreWeave by 168.2% and Nebius by 571%, because they start small and sell to the same few buyers; Microsoft&#39;s decisions on options such as Nscale&#39;s matter more to them than to any hyperscaler. <sup class="c"><a href="#s1">S1</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s16">S16</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Microsoft" data-medians='{&quot;passive&quot;:369.6,&quot;active_system&quot;:75.5}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter. Layers: passive here means GPU clouds that rent dedicated accelerator capacity; active/system means full-stack hyperscale clouds. Growth is year over year in each company&#39;s reporting currency, as reported; revenue is not converted and the layers are not ranked against each other.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Microsoft</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 369.6% · Active / system 75.5%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Active / system</td><td>Microsoft</td><td>Azure</td><td>$33,165 million</td><td>USD</td><td class="num">48%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Amazon</td><td>AWS</td><td>$46.0 billion</td><td>USD</td><td class="num">39%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Alphabet</td><td>Google Cloud</td><td>$30.7 billion</td><td>USD</td><td class="num">103%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Oracle</td><td>Cloud infrastructure</td><td>$7.4 billion</td><td>USD</td><td class="num">121%</td><td>reported</td><td>Quarter to 31 August 2026</td></tr><tr><td>Passive</td><td>CoreWeave</td><td>Whole company</td><td>$3,661 million</td><td>USD</td><td class="num">168.2%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Nebius</td><td>Whole company</td><td>$980.8 million</td><td>USD</td><td class="num">571%</td><td>reported</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S9, S10, S11, S12, S13. Method: Layer medians use reported growth; none of these companies gives organic growth for the segment shown. Microsoft&#39;s Azure growth is on the recast fiscal 2027 metric. CoreWeave growth is Faraday arithmetic on its reported revenue.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage of Microsoft&#39;s infrastructure has multiplied through the year, and very little of it is about the share price.</h2>
+  <p>Faraday&#39;s weighted signal for Microsoft rose from 77.15 in January to 477.95 in October and 474.55 in November, as distinct headlines went from 120 a month to 832. The operating theme, contracts, capacity and results, grew from 56.65 to a peak of 227.65 in October. Market commentary never exceeded 22.60 in any month. The &#39;other&#39; theme, mostly product and security news, grew fastest in the autumn, to 252.05 in November. <sup class="c"><a href="#s14">S14</a></sup></p>
+  <p>The market&#39;s read and the operating record diverge in tone more than in substance. The October and November coverage is dominated by Microsoft as a buyer reallocating capacity, with the Nscale and Oracle reports framed as a pullback, while the operating record shows a company whose results exceeded its own expectations and whose backlog still covers a year of Azure growth. The tension worth tracking is not demand but discipline: whether the market rewards Microsoft for declining marginal capacity or reads each decision as a warning about AI demand. <sup class="c"><a href="#s1">S1</a> <a href="#s14">S14</a> <a href="#s16">S16</a> <a href="#s18">S18</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Microsoft">
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds two days of it.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">120</td><td class="num">77.15</td><td class="num">56.65</td><td class="num">2.05</td><td class="num">18.45</td><td></td></tr><tr><td>2026-02</td><td class="num">121</td><td class="num">78.45</td><td class="num">50.6</td><td class="num">2.4</td><td class="num">25.45</td><td></td></tr><tr><td>2026-03</td><td class="num">156</td><td class="num">95.65</td><td class="num">67.7</td><td class="num">5.25</td><td class="num">22.7</td><td></td></tr><tr><td>2026-04</td><td class="num">287</td><td class="num">174.9</td><td class="num">108.9</td><td class="num">10.95</td><td class="num">55.05</td><td></td></tr><tr><td>2026-05</td><td class="num">280</td><td class="num">163.75</td><td class="num">109.2</td><td class="num">3.9</td><td class="num">50.65</td><td></td></tr><tr><td>2026-06</td><td class="num">375</td><td class="num">216.85</td><td class="num">154.7</td><td class="num">3.8</td><td class="num">58.35</td><td>Chevron power agreement</td></tr><tr><td>2026-07</td><td class="num">593</td><td class="num">345</td><td class="num">191.95</td><td class="num">21.05</td><td class="num">132</td><td></td></tr><tr><td>2026-08</td><td class="num">410</td><td class="num">229.75</td><td class="num">122.65</td><td class="num">17.45</td><td class="num">89.65</td><td></td></tr><tr><td>2026-09</td><td class="num">502</td><td class="num">300.9</td><td class="num">121.5</td><td class="num">8.85</td><td class="num">170.55</td><td></td></tr><tr><td>2026-10</td><td class="num">832</td><td class="num">477.95</td><td class="num">227.65</td><td class="num">13.2</td><td class="num">237.1</td><td>Nscale Essex withdrawal; fiscal first-quarter results</td></tr><tr><td>2026-11</td><td class="num">832</td><td class="num">474.55</td><td class="num">199.9</td><td class="num">22.6</td><td class="num">252.05</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S14. Method: Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, results), market commentary (share price, ratings, offering) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Depreciation outruns revenue.</b> If depreciation keeps growing more than twice as fast as revenue as the leased sites commence, the flat-revenue scenario stops being a stress test and becomes the base case, and the margin argument for the build fails.</p>
+  <p><b>One customer slows.</b> OpenAI was about a tenth of revenue in the September quarter. A slowdown in its consumption, or a renegotiation of its commitments, would hit Azure growth and the backlog at once, and the backlog has already stopped growing.</p>
+  <p><b>Power, not demand, caps growth.</b> The Essex withdrawal shows grid delays can strand a project. If the Chevron power facility or the first Maia deployments slip, contracted backlog converts to revenue more slowly while the lease costs still arrive on schedule.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Microsoft has moved from capacity scarcity to capital discipline. The backlog is large enough to fill what it is building and the new business still earns more than half of each extra revenue dollar as operating profit, but the stock of unstarted leases and rising depreciation make fiscal 2027 margins, not demand, the test.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Third-party GPU capacity is turning into a buyer&#39;s market at the margin: Microsoft has walked away from Nscale in Essex, declined a Texas expansion option and is ending an Oracle rental. Procurement teams can push for shorter terms and delivery penalties on rented capacity, while capacity with its own power, such as the 2.67 gigawatts Chevron is developing behind the meter, stays scarce. <sup class="c"><a href="#s7">S7</a> <a href="#s16">S16</a> <a href="#s17">S17</a> <a href="#s18">S18</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>The demand case is contracted; the debate is returns. The extra business earns a 54.5% incremental operating margin, but capital spending is 42.7% of revenue, depreciation is up 56% and $364.6 billion of leases have not started. Watch whether the Agents and Infra incremental margin holds near 51.8% as depreciation steps up; a 10% revenue shortfall with fixed costs would take segment margin to about 47.6% (estimate). <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>GPU clouds depend on a few hyperscale buyers, and Microsoft is becoming choosier: CoreWeave carries a $132.5 billion backlog and Nebius grew 571%, but both sell into the overflow that Microsoft&#39;s own builds and Maia chips are designed to shrink. Merchant accelerator vendors face the same shift if Maia&#39;s claimed 40% tokens-per-megawatt advantage holds at multi-gigawatt scale from 2027. <sup class="c"><a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s16">S16</a> <a href="#s19">S19</a></sup></p></div>
+  </div>
+  <p class="basis col">Commercial remaining performance obligation of $677 billion with about 30% due within 12 months; incremental operating margin of 54.5% for the company and 51.8% in Agents and Infra; capital spending at 42.7% of revenue; $364.6 billion of leases not yet commenced; depreciation up 56% year over year. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Late January 2027, fiscal second-quarter results (est.)</span><div>Whether commercial remaining performance obligation grows again from $677 billion, and whether capital spending rises above the $39.4 billion of the September quarter. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">January 2027, IREN delivery target</span><div>IREN&#39;s more than $4 billion contracted annual revenue target is due by the end of January and may extend to February; further slippage would confirm that delivery, not demand, paces rented capacity. <sup class="c"><a href="#s8">S8</a></sup></div></li>
+    <li><span class="when">2027, first multi-gigawatt Maia deployments (est.)</span><div>Whether Microsoft discloses deployed Maia capacity, and whether the claimed 40% tokens-per-megawatt advantage shows up in Microsoft Cloud gross margin. <sup class="c"><a href="#s19">S19</a></sup></div></li>
+    <li><span class="when">Fiscal 2027, first lease commencements (est.)</span><div>The first of the $364.6 billion of leases not yet commenced begin; watch operating and finance lease assets in each quarterly report as lease cost and depreciation step up. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm">Microsoft first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>September 2026 quarter results, segments, capital spending, cash flow, backlog</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm">Microsoft fourth quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-29</td><td><span class="tier v">VRF</span></td><td>June 2026 quarter and fiscal 2026 results, capital spending, backlog, Anthropic gain</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526191457/msft-ex99_1.htm">Microsoft third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-04-29</td><td><span class="tier v">VRF</span></td><td>March 2026 quarter results, backlog, AI run rate</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526027198/msft-ex99_1.htm">Microsoft second quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-01-28</td><td><span class="tier v">VRF</span></td><td>December 2025 quarter results, backlog</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm">Microsoft quarterly report on Form 10-Q, quarter ended 30 September 2026</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>OpenAI relationship, depreciation, backlog duration, leases not yet commenced, capacity risk</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm">Microsoft Form 8-K, notes offering</a></td><td>2026-11-04</td><td><span class="tier v">VRF</span></td><td>October 2026 notes offering</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/0000093410/000009341026000162/a06302026ex9918-k.htm">Chevron second quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-31</td><td><span class="tier v">VRF</span></td><td>power purchase agreement with Microsoft</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm">IREN first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-05</td><td><span class="tier v">VRF</span></td><td>Horizon 1 delivery to Microsoft, delivery timing, per-megawatt contract prices</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm">Amazon third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>AWS revenue and growth</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm">Alphabet third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Google Cloud revenue and growth</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm">Oracle first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-10</td><td><span class="tier v">VRF</span></td><td>Oracle cloud infrastructure revenue and growth</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm">CoreWeave third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-10</td><td><span class="tier v">VRF</span></td><td>CoreWeave revenue, growth and backlog</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm">Nebius third quarter 2026 results release (Form 6-K exhibit 99.1)</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>Nebius revenue and growth</td></tr>
+    <tr id="s14"><td>S14</td><td>Faraday evidence pack: Microsoft, distinct headlines per month, tier-weighted</td><td>2026-12-02</td><td><span class="tier v">VRF</span></td><td>signal velocity</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.datacenterdynamics.com/en/news/microsoft-spent-111bn-on-data-center-leases-alone-in-q1-2026/">Microsoft spent $11.1bn on data center leases alone in Q1 2026 (Data Center Dynamics)</a></td><td>2026-04-30</td><td><span class="tier">SRC</span></td><td>lease spending, first calendar quarter 2026</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://w.media/microsoft-reportedly-reconsidering-ai-computing-expansion-deal-with-nscale/">Microsoft reportedly reconsidering AI computing expansion deal with Nscale (W.Media)</a></td><td>2026-11-10</td><td><span class="tier">SRC</span></td><td>Nscale Texas and West Virginia option</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.techerati.com/news-hub/microsoft-exits-nscales-2bn-essex-ai-data-centre-project-amid-power-concerns/">Microsoft exits Nscale&#39;s £2bn Essex AI data centre project amid power concerns (Techerati)</a></td><td>2026-10-20</td><td><span class="tier">SRC</span></td><td>Essex withdrawal</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://www.mobileworldlive.com/microsoft/microsoft-walks-away-from-oracle-ai-rental-deal/">Microsoft walks away from Oracle AI rental deal (Mobile World Live)</a></td><td>2026-11-09</td><td><span class="tier">SRC</span></td><td>Oracle rental agreement</td></tr>
+    <tr id="s19"><td>S19</td><td><a href="https://moorinsightsstrategy.com/field-notes/microsoft-commits-to-maia-at-gigawatt-scale-and-as-its-future-primary-inference-platform/">Microsoft Commits to Maia at Gigawatt Scale and as Its Future Primary Inference Platform (Moor Insights &amp; Strategy)</a></td><td>2026-10-14</td><td><span class="tier">SRC</span></td><td>Maia deployment plan and performance claim</td></tr>
+    <tr id="s20"><td>S20</td><td><a href="https://www.datacenterdynamics.com/en/news/anthropic-signs-another-43bn-in-compute-agreements-with-microsoft/">Anthropic signs another $4.3bn in compute agreements with Microsoft (Data Center Dynamics)</a></td><td>2026-11-11</td><td><span class="tier">SRC</span></td><td>Anthropic compute agreements</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>20</b><span>sources cited</span></div>
+    <div><b>14</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>4508</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">$39.4 billion = 39367 / 1000 (inputs: 39,367 S1); $38.0 billion = 37961 / 1000 (inputs: 37,961 S1); $77.7 billion = 77673 / 1000 (inputs: 77,673 S1); $61.7 billion = 61672 / 1000 (inputs: 61,672 S1); $32.7 billion = 32718 / 1000 (inputs: 32,718 S1); $40.6 billion = 40558 / 1000 (inputs: 40,558 S1); $19.4 billion = 19394 / 1000 (inputs: 19,394 S1); $115.9 billion = 115948 / 1000 (inputs: 115,948 S2); $5.2 billion = 5192 / 1000 (inputs: 5,192 S5); $58.0 billion = 58000 / 1000 (inputs: 58,000 S1); $18.6 billion = (58000 - 39367) / 1000 (inputs: 58,000 S1, 39,367 S1); $26.7 billion = (155237 - 128528) / 1000 (inputs: 155,237 S2, 128,528 S2); $346.8 billion = 346844 / 1000 (inputs: 346,844 S1); $33.8 billion = (346844 - 313076) / 1000 (inputs: 346,844 S1, 313,076 S1); $33.2 billion = 33165 / 1000 (inputs: 33,165 S1); $33,165 million = 33165 (inputs: 33,165 S1); $3,661 million = 3661 (inputs: 3,661 S12); $980.8 million = 980.8 (inputs: 980.8 S13); 42.7% = 39367 / 92279 (inputs: 39,367 S1, 92,279 S1); 103% = (39367 - 19394) / 19394 (inputs: 39,367 S1, 19,394 S1); 34.9% = 115948 / 331839 (inputs: 115,948 S2, 331,839 S2); 22.9% = 64551 / 281724 (inputs: 64,551 S2, 281,724 S2); 54.5% = (45915 - 37961) / (92279 - 77673) (inputs: 45,915 S1, 37,961 S1, 92,279 S1, 77,673 S1); 51.8% = (40558 - 32718) / (76795 - 61672) (inputs: 40,558 S1, 32,718 S1, 76,795 S1, 61,672 S1); 53.3% = (155237 - 128528) / (331839 - 281724) (inputs: 155,237 S2, 128,528 S2, 331,839 S2, 281,724 S2); 53.1% = 32718 / 61672 (inputs: 32,718 S1, 61,672 S1); 52.8% = 40558 / 76795 (inputs: 40,558 S1, 76,795 S1); ~23% = (155237 - 128528) / 115948 (inputs: 155,237 S2, 128,528 S2, 115,948 S2); ~20.2% = (45915 - 37961) / 39367 (inputs: 45,915 S1, 37,961 S1, 39,367 S1); 13.2% = 5192 / 39367 (inputs: 5,192 S5, 39,367 S1); 56% = (11.1 - 7.1) / 7.1 (inputs: $ 11.1 billion S5, $ 7.1 billion S5); 10.8% = 10.0 / 92.3 (inputs: $ 10.0 billion S5, $92.3 billion S1); $25.0 billion = 1 + 2 + 1 + 3.25 + 3.25 + 2.5 + 4 + 2 + 4 + 2 (inputs: $1,000,000,000 S6, $2,000,000,000 S6, $3,250,000,000 S6, $2,500,000,000 S6, $4,000,000,000 S6); 105% = 364.6 / 346.844 (inputs: $ 364.6 billion S5, 346,844 S1); $203 billion = 677 * 0.30 (inputs: $ 677 billion S5, 30 % S5); 35.9% = 33165 / 92279 (inputs: 33,165 S1, 92,279 S1); 83.2% = 76795 / 92279 (inputs: 76,795 S1, 92,279 S1); 31.8% = 11.1 / 34.9 (inputs: $11.1 billion S15, $34.9 billion S15); 168.2% = (3661 - 1365) / 1365 * 100 (inputs: 3,661 S12, 1,365 S12); $69,116 million = 76795 * 0.9 (inputs: 76,795 S1); $32,879 million = 76795 * 0.9 - 23887 - 12350 (inputs: 76,795 S1, 23,887 S1, 12,350 S1); 47.6% = (76795 * 0.9 - 23887 - 12350) / (76795 * 0.9) (inputs: 76,795 S1, 23,887 S1, 12,350 S1); $57,596 million = 76795 * 0.75 (inputs: 76,795 S1); $21,359 million = 76795 * 0.75 - 23887 - 12350 (inputs: 76,795 S1, 23,887 S1, 12,350 S1); 37.1% = (76795 * 0.75 - 23887 - 12350) / (76795 * 0.75) (inputs: 76,795 S1, 23,887 S1, 12,350 S1); $42,318 million = 45915 - (11744 - 8147) (inputs: 45,915 S1, 11,744 S1, 8,147 S1); 45.9% = (45915 - (11744 - 8147)) / 92279 (inputs: 45,915 S1, 11,744 S1, 8,147 S1, 92,279 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_5f532a3fc4f1ea40","title":"Microsoft: the buyer turns selective","subtitle":"The largest AI capacity buyer is choosing its own builds, power and chips over rented GPUs","punchline":"Microsoft's backlog has stopped growing while its capital bill keeps rising. Sellers of GPU capacity lose leverage; investors should watch whether rising depreciation erodes a 51.8% incremental margin.","tier":"standard","as_of":"2026-12-02","byline":"Gilbert","thesis":"Microsoft has stopped buying AI capacity at any price. Its commercial backlog was flat at about $677 billion between June and September while quarterly capital spending reached $39.4 billion, and it has walked away from rented capacity at Nscale and Oracle. The extra revenue still earns more than half its value as operating profit, so the 2027 question is whether that margin survives the depreciation already contracted, not whether demand exists.","tiles":[{"value":"$677B","label":"Commercial remaining performance obligation at 30 September 2026, up 73%; it was $678 billion at the end of June","cites":["S1","S2"]},{"value":"$39.4B","label":"Cash capital spending in the September quarter, 42.7% of revenue and 103% above a year earlier","cites":["S1"]},{"value":"51.8%","label":"Incremental operating margin in Agents and Infra, September quarter year over year","cites":["S1"]},{"value":"$364.6B","label":"Datacenter leases signed but not yet commenced, starting between fiscal 2027 and fiscal 2034","cites":["S5"]}],"sections":[{"heading":"The order book","kicker":"The backlog is enormous, but it stopped growing in the September quarter, and Microsoft has started to say no to rented capacity.","paragraphs":[{"text":"Microsoft's demand evidence is its commercial remaining performance obligation, the contracted revenue it has yet to recognise. It stood at $625 billion at the end of December 2025, up 110%, then $627 billion in March, $678 billion in June and $677 billion at the end of September, up 73%. The growth rate has fallen in every quarter and the balance was flat between June and September. The quarterly report puts the weighted average duration at approximately 2.3 years and says about 30% of it will be recognised over the next 12 months, which is roughly $203 billion of revenue already contracted for the year ahead. That is a very large floor under Azure, but it is no longer a backlog that is outrunning the build.","cites":["S1","S2","S3","S4","S5"]},{"text":"A large share of that demand comes from two AI laboratories. Microsoft holds an equity-method interest of approximately 24% in OpenAI on an as-converted basis and recorded $10.0 billion of revenue from commercial arrangements with OpenAI in the September quarter, inclusive of revenue-sharing payments, about 10.8% of total revenue. Receivables from OpenAI rose to $7.2 billion from $6.0 billion in June, and Microsoft has funded $12.0 billion of $13.0 billion of committed investment. The second laboratory is Anthropic: Microsoft booked a $3.2 billion gain on its Anthropic investment in the June quarter, and Anthropic has since signed a further $4.3bn of compute agreements with Microsoft, according to Data Center Dynamics.","cites":["S2","S5","S20","S1"]},{"text":"At the same time Microsoft has become choosier about capacity it rents from others. It withdrew from Nscale's planned £2 billion ($2.6 billion) AI data centre at Loughton, Essex, after delays to the site's power supply. It reportedly decided not to exercise an option to more than double its existing Nscale agreement in Texas and West Virginia, and it is ending an agreement to rent AI computing capacity from Oracle, Bloomberg reported. These are press reports rather than Microsoft disclosures, and none of them cancels capacity that is already running. IREN, a GPU cloud that reports its own numbers, says its Horizon 1 site went into service for Microsoft this quarter, while its wider target of more than $4 billion of contracted annual revenue slipped to January 2027 after a customer-requested design change.","cites":["S8","S16","S17","S18"]},{"text":"Microsoft's own filing explains the behaviour. The quarterly report says that as it manages infrastructure capacity constraints it may modify capacity allocations, deployment priorities, pricing, or other commercial arrangements, and that expected consumption may be delayed or reduced. Read with the Essex withdrawal, the constraint is power and delivery timing, not the appetite of buyers. The commercial message is that Microsoft is now allocating scarce capacity rather than buying every megawatt on offer, and that third parties selling capacity to it are being held to delivery dates.","cites":["S5","S17"]}]},{"heading":"The numbers","kicker":"Revenue growth is accelerating, and Azure is now more than a third of the company.","paragraphs":[{"text":"In the September 2026 quarter, the first of fiscal 2027, revenue was $92.3 billion, up 19%, and operating income was $45.9 billion, up 21%. Net income was $36.6 billion, up 32% on a GAAP basis, flattered by a $207 million gain from investments in OpenAI against a $3.1 billion loss a year earlier; on a non-GAAP basis it was $36.4 billion, up 18%. Microsoft Cloud revenue was $63.9 billion, up 30%, and Azure revenue grew 48% to $33.2 billion, 35.9% of company revenue. Management said results exceeded expectations across revenue, operating income and earnings per share.","cites":["S1"]},{"text":"The trajectory is steady acceleration. Revenue was $81.3 billion in the December 2025 quarter, $82.9 billion in March, $90.0 billion in June and $92.3 billion in September. Azure and other cloud services revenue grew 39% in December, 40% in March and 43% in June; the 48% in September is the new, narrower Azure metric under the recast segments, so the last step is not strictly like for like. Microsoft also said in April that its AI business had passed an annual revenue run rate of $37 billion, up 123% year over year.","cites":["S1","S2","S3","S4"]},{"text":"From fiscal 2027 Microsoft reports two segments. Agents and Infra, which holds Azure, Microsoft 365 cloud and the server and consulting businesses, had revenue of $76.8 billion, up 25% and 83.2% of the company, and operating income of $40.6 billion, a 52.8% margin. Devices and Consumer had revenue of $15.5 billion, down 3%, with Windows OEM and devices down 22% and search and advertising excluding traffic acquisition costs up 12%. The growth and almost all of the profit now sit in one segment, which is also where the capital goes.","cites":["S1"]},{"text":"Net income is a noisy guide because of the equity accounting for AI investments. In the December 2025 quarter GAAP net income was $38.5 billion, up 60%, against $30.9 billion on a non-GAAP basis, up 23%. Operating income is the cleaner read of the business and is the basis for the unit economics below. One cost of the mix is already visible: Microsoft Cloud gross margin percentage decreased to 66%, driven by the shift towards Azure, offset in part by efficiency gains in Azure itself.","cites":["S4","S5"]}]},{"heading":"Unit economics: the build earns its margin, but capital intensity has doubled","kicker":"Each extra dollar of revenue still brings more than half a dollar of operating profit; the question is what the next wave of depreciation does to that.","paragraphs":[{"text":"The incremental business is about as profitable as the base, not more so. Company operating income rose from $38.0 billion to $45.9 billion between the September quarters of 2025 and 2026 while revenue rose from $77.7 billion to $92.3 billion, so each extra dollar of revenue carried 54.5 cents of operating income. In Agents and Infra, operating income rose from $32.7 billion to $40.6 billion on revenue up from $61.7 billion to $76.8 billion, an incremental margin of 51.8%, slightly below the segment's 53.1% margin a year earlier; the blended margin was 52.8%. Over the fiscal year to June 2026 the company's incremental operating margin was 53.3%. AI-led growth is holding margin, not widening it.","cites":["S1","S2"]},{"text":"Capital intensity has roughly doubled in a year. Cash spending on property and equipment was $39.4 billion in the September quarter, 42.7% of revenue and 103% above the $19.4 billion of a year earlier. For fiscal 2026 it was $115.9 billion, 34.9% of revenue, against 22.9% in fiscal 2025. Cash spending understates the commitment: Microsoft also obtained $5.2 billion of finance-lease assets in the quarter, 13.2% on top of cash spending, and $26.5 billion of equipment purchases were still in accounts payable at the end of September.","cites":["S1","S2","S5"]},{"text":"Customers are not visibly funding the build. Microsoft discloses no customer deposits or prepayments against capacity, unlike some GPU clouds. Cash from operations was $58.0 billion in the quarter, which covered capital spending and left $18.6 billion; Microsoft returned $10.2 billion to shareholders. On October 29, 2026 it agreed to sell $25.0 billion of notes in ten tranches maturing from 2028 to 2066, and the quarterly report lists capital expenditures among the possible uses of debt proceeds. The build is still self-funded, but the balance sheet has started to carry part of it.","cites":["S1","S5","S6"]},{"text":"Returns look healthy but are estimates. Dividing the $26.7 billion gain in fiscal 2026 operating income by the year's $115.9 billion of capital spending gives an incremental pre-tax return of about 23%; on the September quarter alone, the gain in operating income over the quarter's capital spending gives about 20.2%. Both overstate the return on the new capacity: depreciation was $11.1 billion in the quarter against $7.1 billion a year earlier, up 56% while revenue grew 19%, and much of the spending is for sites that are not yet producing. No cost of capital appears in the sources, so this briefing does not claim the build is accretive; it names the hurdle the next disclosures must clear.","cites":["S1","S2","S5"]},{"text":"The risk is fixed-cost absorption. Holding Agents and Infra costs at their September-quarter level, a 10% shortfall in segment revenue would leave $69,116 million of revenue and $32,879 million of operating income, a 47.6% margin, and a 25% shortfall would leave $57,596 million and $21,359 million, a 37.1% margin. A second test keeps company revenue flat at $92.3 billion and lets depreciation repeat its year-over-year step: operating income would fall to $42,318 million, a 45.9% margin. All three are estimates; they bound the downside rather than forecast it, because some costs would flex.","cites":["S1"]}]},{"heading":"Capacity and the value chain","kicker":"Microsoft is moving down the stack: its own chips, its own power, and leases that start years from now.","paragraphs":[{"text":"The forward build is mostly signed and not yet started. At the end of September Microsoft had $364.6 billion of additional leases, primarily for datacenters, that had not yet commenced, some subject to contractual conditions. They commence between fiscal 2027 and fiscal 2034 with terms of 1 to 20 years. That is 105% of the $346.8 billion of net property and equipment on the balance sheet, which itself rose $33.8 billion in the quarter. The lease pipeline, not the quarterly capital spending line, is the real measure of how much capacity Microsoft has already bought.","cites":["S1","S5"]},{"text":"Power is being secured directly. Chevron, in its own second-quarter results, disclosed a 20-year power purchase agreement to provide approximately 2.67 gigawatts of behind-the-meter power for a Microsoft data center in West Texas, from a power facility Chevron will develop. Behind-the-meter supply sidesteps the grid-connection delays that cost the Essex project its anchor tenant, which is why it matters more than its size suggests.","cites":["S7","S17"]},{"text":"Silicon is moving in-house for inference. Microsoft announced on October 12, 2026 that it will scale Azure Maia accelerators to multi-gigawatt deployments starting in 2027 and named Maia the primary AI inference system for its own products and services. The third-generation Maia 300 claims 40% more tokens per megawatt than leading GPU-based systems, a company claim reported by Moor Insights and not an independent measurement. If it holds, the same power buys more output, which is the lever on the margin pressure described above.","cites":["S19"]},{"text":"Rented GPU capacity remains part of the mix and has a visible price. Microsoft spent $11.1 billion on data center leases in the first calendar quarter of 2026, 31.8% of its $34.9 billion of total capital spending that quarter, according to Data Center Dynamics. IREN says it has since signed a five-year contract at about $22 million per megawatt with 90% of the GPU capital expenditure prepaid by the customer, and a short-term contract at $40 million per megawatt; it does not name the customers. Those are the economics Microsoft is weighing when it chooses between leasing and building.","cites":["S8","S15"]}]},{"heading":"The wallet: where the AI cloud dollars sit","kicker":"","paragraphs":[{"text":"In the latest reported quarter Azure revenue was $33.2 billion, against $46.0 billion for AWS, $30.7 billion for Google Cloud and $7.4 billion for Oracle's cloud infrastructure. The GPU clouds are an order of magnitude smaller in revenue but carry long contracted books: CoreWeave reported $3,661 million of quarterly revenue and a revenue backlog of approximately $132.5 billion, Nebius $980.8 million and IREN $200 million of AI cloud revenue. Dollar content per megawatt is not sized for Microsoft's own capacity, because no source gives its capital cost or revenue per megawatt; the IREN contract prices are the only per-megawatt figures in the sources. The architecture shift that moves this wallet is custom silicon and owned capacity: every Maia-served token and every self-built site is spend that does not reach a GPU cloud or a merchant accelerator vendor.","cites":["S1","S8","S9","S10","S11","S12","S13"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"The peers split into two layers that are not substitutes. Full-stack hyperscale clouds sell compute, storage and software from their own regions; GPU clouds sell dedicated accelerator capacity, often to the hyperscalers themselves. Among the full-stack clouds, Azure's 48% growth is faster than AWS at 39% but slower than Google Cloud at 103% and Oracle's cloud infrastructure at 121%, both from smaller bases or with large one-off contracts. The GPU clouds grow fastest of all, CoreWeave by 168.2% and Nebius by 571%, because they start small and sell to the same few buyers; Microsoft's decisions on options such as Nscale's matter more to them than to any hyperscaler.","cites":["S1","S9","S10","S11","S12","S13","S16"]}]},{"heading":"Market dynamics","kicker":"Coverage of Microsoft's infrastructure has multiplied through the year, and very little of it is about the share price.","paragraphs":[{"text":"Faraday's weighted signal for Microsoft rose from 77.15 in January to 477.95 in October and 474.55 in November, as distinct headlines went from 120 a month to 832. The operating theme, contracts, capacity and results, grew from 56.65 to a peak of 227.65 in October. Market commentary never exceeded 22.60 in any month. The 'other' theme, mostly product and security news, grew fastest in the autumn, to 252.05 in November.","cites":["S14"]},{"text":"The market's read and the operating record diverge in tone more than in substance. The October and November coverage is dominated by Microsoft as a buyer reallocating capacity, with the Nscale and Oracle reports framed as a pullback, while the operating record shows a company whose results exceeded its own expectations and whose backlog still covers a year of Azure growth. The tension worth tracking is not demand but discipline: whether the market rewards Microsoft for declining marginal capacity or reads each decision as a warning about AI demand.","cites":["S1","S14","S16","S18"]}]}],"figures":[{"type":"agreements_timeline","title":"Capacity and power agreements, 2026","caption":"Each row starts at the announcement or disclosure. Rows from press reports are labelled in the note; Microsoft has not disclosed the terms of the Nscale, Oracle or Anthropic arrangements.","rows":[{"who":"Chevron","date":"2026-06","value":"2.67 gigawatts","note":"20-year behind-the-meter power purchase agreement, West Texas; start date not disclosed","start":null,"end":null,"kind":"supplier"},{"who":"Datacenter lessors (unnamed)","date":"2026-09","value":"$364.6 billion","note":"Leases not yet commenced; terms of 1 to 20 years","start":"2026-07","end":"2034-06","kind":"capex"},{"who":"IREN","date":"2026-Q3","value":"Horizon 1 in service","note":"First site delivered to Microsoft, per IREN","start":null,"end":null,"kind":"supplier"},{"who":"Nscale (Essex)","date":"2026-10","value":"£2 billion project","note":"Microsoft withdrew after power-supply delays (press report)","start":null,"end":null,"kind":"supplier"},{"who":"Nscale (Texas option)","date":"2026-11","value":"option not exercised","note":"Would have more than doubled the existing agreement (press report)","start":null,"end":null,"kind":"supplier"},{"who":"Oracle","date":"2026-11","value":"rental ending","note":"Agreement to rent AI computing capacity (press report)","start":null,"end":null,"kind":"supplier"},{"who":"Anthropic","date":"2026-11","value":"$4.3bn","note":"Further compute agreements with Microsoft (press report)","start":null,"end":null,"kind":"customer"}],"cites":["S5","S7","S8","S16","S17","S18","S20"]},{"type":"financials","title":"Microsoft revenue and net income, by quarter","caption":"$ millions, GAAP. Net income includes gains and losses on AI investments (for example the OpenAI and Anthropic stakes), which is why it moves more than operating income.","rows":[{"period":"Dec 2024 qtr","sales":69632,"net_income":24108},{"period":"Mar 2025 qtr","sales":70066,"net_income":25824},{"period":"Jun 2025 qtr","sales":76441,"net_income":27233},{"period":"Sep 2025 qtr","sales":77673,"net_income":27747},{"period":"Dec 2025 qtr","sales":81273,"net_income":38458},{"period":"Mar 2026 qtr","sales":82886,"net_income":31778},{"period":"Jun 2026 qtr","sales":90007,"net_income":35766},{"period":"Sep 2026 qtr","sales":92279,"net_income":36629}],"cites":["S1","S2","S3","S4"]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: Agents and Infra operating margin on the base and on the increment, September quarters. Centre: September-quarter cash capital spending and finance-lease assets against cash from operations. Right: Agents and Infra operating income (shown in the net income column) if revenue falls with costs held fixed (estimates).","method":"Margins are segment operating income over segment revenue from the September 2026 release, prior year recast by Microsoft. Capital spending is company-wide and not split by segment. Absorption scenarios hold segment cost of revenue and operating expenses at their September-quarter level.","rows":[{"panel":"margin","label":"Sep 2025 quarter, base","value":"53.1%","kind":"derived"},{"panel":"margin","label":"Year-over-year increment","value":"51.8%","kind":"derived"},{"panel":"margin","label":"Sep 2026 quarter, blended","value":"52.8%","kind":"derived"},{"panel":"capital","role":"capex","label":"Cash capital spending, Sep 2026 quarter","value":"$39.4 billion","kind":"reported"},{"panel":"capital","role":"capex","label":"Finance-lease assets obtained","value":"$5.2 billion","kind":"reported"},{"panel":"capital","role":"funding","label":"Cash from operations","value":"$58.0 billion","kind":"reported"},{"panel":"absorption","label":"Agents and Infra, Sep 2026 quarter, actual","sales":"$76.8 billion","net_income":"$40.6 billion","margin":"52.8%","kind":"reported"}],"cites":["S1","S5"]},{"type":"where_they_play","title":"Where Microsoft plays on an AI campus","caption":"Microsoft owns the compute layer, contracts the shell and the power, and rents GPU racks from others at the margin.","rows":[{"area":"compute","role":"plays","label":"Accelerators","note":"Maia accelerators scaling to multi-gigawatt deployments from 2027, alongside GPU fleets."},{"area":"storage","role":"plays","label":"Azure platform","note":"Azure consumption services run on Microsoft's own regions."},{"area":"building_shell","role":"plays","label":"Owned and leased datacenters","note":"$364.6 billion of leases, primarily datacenters, not yet commenced."},{"area":"power_train","role":"plays","label":"Contracted power","note":"About 2.67 gigawatts of behind-the-meter power in West Texas under a 20-year agreement with Chevron."},{"area":"rack_row","role":"adjacent","label":"Rented GPU capacity","note":"GPU clouds such as IREN, whose Horizon 1 site went into service for Microsoft."},{"area":"cooling","role":"adjacent","label":"Cooling plant","note":"Supplied by equipment vendors; not covered by the sources."},{"area":"carrier_longhaul","role":"adjacent","label":"Long-haul network","note":"Carrier and fiber partners; not covered by the sources."}],"cites":["S5","S7","S8","S19"]},{"type":"profit_pool","title":"Where the AI cloud dollars sit, and what custom silicon does to them","caption":"Revenue in the named peer set, latest reported quarter, USD; not a market size. In this briefing the passive layer is the GPU clouds that rent capacity, active/system is the full-stack hyperscale clouds and compute is the accelerator layer. Dollar content per MW for Microsoft is not sized: no source gives its capital cost or revenue per megawatt.","method":"Reported quarter revenue from each company's release; Oracle's quarter ends 31 August 2026. Per-megawatt contract prices are IREN's, customers unnamed. The Maia figure is Microsoft's claim as reported by Moor Insights.","rows":[{"layer":"passive","item":"CoreWeave, quarter revenue","value":"$3,661 million","unit":"USD","kind":"reported","cpo_effect":"Owned capacity and custom silicon reduce hyperscaler overflow leasing from GPU clouds"},{"layer":"passive","item":"Nebius, quarter revenue","value":"$980.8 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"IREN, AI cloud quarter revenue","value":"$200 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"IREN five-year GPU cloud contract price","value":"about $22 million","unit":"USD per MW","kind":"reported","cpo_effect":"Sets the rent Microsoft avoids by building"},{"layer":"active_system","item":"Microsoft Azure, quarter revenue","value":"$33,165 million","unit":"USD","kind":"reported","cpo_effect":"Maia moves inference spend from merchant accelerators onto Microsoft's own chips"},{"layer":"active_system","item":"AWS, quarter revenue","value":"$46.0 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Google Cloud, quarter revenue","value":"$30.7 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Oracle cloud infrastructure, quarter revenue","value":"$7.4 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Maia 300 tokens per megawatt against leading GPU systems","value":"40% more (company claim, est.)","unit":"relative output per MW","kind":"company_estimate","cpo_effect":"If it holds, the same power yields more tokens"},{"layer":"compute","item":"Dollar content per MW, Microsoft capacity","value":"not sized","unit":"USD per MW","kind":"unsized","cpo_effect":""}],"cites":["S1","S8","S9","S10","S11","S12","S13","S19"]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter. Layers: passive here means GPU clouds that rent dedicated accelerator capacity; active/system means full-stack hyperscale clouds. Growth is year over year in each company's reporting currency, as reported; revenue is not converted and the layers are not ranked against each other.","method":"Layer medians use reported growth; none of these companies gives organic growth for the segment shown. Microsoft's Azure growth is on the recast fiscal 2027 metric. CoreWeave growth is Faraday arithmetic on its reported revenue.","rows":[{"company":"Microsoft","segment":"Azure","layer":"active_system","currency":"USD","growth":48,"growth_basis":"reported","revenue":"$33,165 million"},{"company":"Amazon","segment":"AWS","layer":"active_system","currency":"USD","growth":39,"growth_basis":"reported","revenue":"$46.0 billion"},{"company":"Alphabet","segment":"Google Cloud","layer":"active_system","currency":"USD","growth":103,"growth_basis":"reported","revenue":"$30.7 billion"},{"company":"Oracle","segment":"Cloud infrastructure","layer":"active_system","currency":"USD","growth":121,"growth_basis":"reported","revenue":"$7.4 billion","note":"Quarter to 31 August 2026"},{"company":"CoreWeave","segment":"Whole company","layer":"passive","currency":"USD","growth":168.2,"growth_basis":"reported","revenue":"$3,661 million"},{"company":"Nebius","segment":"Whole company","layer":"passive","currency":"USD","growth":571,"growth_basis":"reported","revenue":"$980.8 million"}],"cites":["S1","S9","S10","S11","S12","S13"]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds two days of it.","method":"Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, results), market commentary (share price, ratings, offering) or other.","rows":[{"month":"2026-01","raw":120,"weighted":77.15,"by_theme":{"operating":56.65,"market":2.05,"other":18.45}},{"month":"2026-02","raw":121,"weighted":78.45,"by_theme":{"operating":50.6,"market":2.4,"other":25.45}},{"month":"2026-03","raw":156,"weighted":95.65,"by_theme":{"operating":67.7,"market":5.25,"other":22.7}},{"month":"2026-04","raw":287,"weighted":174.9,"by_theme":{"operating":108.9,"market":10.95,"other":55.05}},{"month":"2026-05","raw":280,"weighted":163.75,"by_theme":{"operating":109.2,"market":3.9,"other":50.65}},{"month":"2026-06","raw":375,"weighted":216.85,"by_theme":{"operating":154.7,"market":3.8,"other":58.35},"event":"Chevron power agreement"},{"month":"2026-07","raw":593,"weighted":345,"by_theme":{"operating":191.95,"market":21.05,"other":132}},{"month":"2026-08","raw":410,"weighted":229.75,"by_theme":{"operating":122.65,"market":17.45,"other":89.65}},{"month":"2026-09","raw":502,"weighted":300.9,"by_theme":{"operating":121.5,"market":8.85,"other":170.55}},{"month":"2026-10","raw":832,"weighted":477.95,"by_theme":{"operating":227.65,"market":13.2,"other":237.1},"event":"Nscale Essex withdrawal; fiscal first-quarter results"},{"month":"2026-11","raw":832,"weighted":474.55,"by_theme":{"operating":199.9,"market":22.6,"other":252.05}}],"cites":["S14"]}],"take":{"position":"We think Microsoft has moved from capacity scarcity to capital discipline. The backlog is large enough to fill what it is building and the new business still earns more than half of each extra revenue dollar as operating profit, but the stock of unstarted leases and rising depreciation make fiscal 2027 margins, not demand, the test.","basis":"Commercial remaining performance obligation of $677 billion with about 30% due within 12 months; incremental operating margin of 54.5% for the company and 51.8% in Agents and Infra; capital spending at 42.7% of revenue; $364.6 billion of leases not yet commenced; depreciation up 56% year over year.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Third-party GPU capacity is turning into a buyer's market at the margin: Microsoft has walked away from Nscale in Essex, declined a Texas expansion option and is ending an Oracle rental. Procurement teams can push for shorter terms and delivery penalties on rented capacity, while capacity with its own power, such as the 2.67 gigawatts Chevron is developing behind the meter, stays scarce.","cites":["S7","S16","S17","S18"]},{"persona":"institutional_investors","implication":"The demand case is contracted; the debate is returns. The extra business earns a 54.5% incremental operating margin, but capital spending is 42.7% of revenue, depreciation is up 56% and $364.6 billion of leases have not started. Watch whether the Agents and Infra incremental margin holds near 51.8% as depreciation steps up; a 10% revenue shortfall with fixed costs would take segment margin to about 47.6% (estimate).","cites":["S1","S5"]},{"persona":"competing_vendors","implication":"GPU clouds depend on a few hyperscale buyers, and Microsoft is becoming choosier: CoreWeave carries a $132.5 billion backlog and Nebius grew 571%, but both sell into the overflow that Microsoft's own builds and Maia chips are designed to shrink. Merchant accelerator vendors face the same shift if Maia's claimed 40% tokens-per-megawatt advantage holds at multi-gigawatt scale from 2027.","cites":["S12","S13","S16","S19"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating margin, company, September quarter year over year","value":"54.5%","kind":"derived","formula":"(45,915 - 37,961) / (92,279 - 77,673) = 7,954 / 14,606","cites":["S1"]},{"key":"incremental_margin","label":"Incremental operating margin, Agents and Infra, September quarter year over year","value":"51.8%","kind":"derived","formula":"(40,558 - 32,718) / (76,795 - 61,672) = 7,840 / 15,123","cites":["S1"]},{"key":"incremental_margin","label":"Incremental operating margin, company, fiscal year to June 2026","value":"53.3%","kind":"derived","formula":"(155,237 - 128,528) / (331,839 - 281,724)","cites":["S2"]},{"key":"capex_to_sales","label":"Cash capital spending to revenue, September 2026 quarter","value":"42.7%","kind":"derived","formula":"39,367 / 92,279","cites":["S1"]},{"key":"capex_to_sales","label":"Cash capital spending to revenue, fiscal 2026 (fiscal 2025: 22.9%)","value":"34.9%","kind":"derived","formula":"115,948 / 331,839; fiscal 2025 64,551 / 281,724","cites":["S2"]},{"key":"incremental_roic","label":"Incremental pre-tax return on capital, fiscal 2026","value":"~23%","kind":"estimate","formula":"gain in operating income (155,237 - 128,528) / fiscal 2026 capital spending 115,948; excludes finance leases and taxes","cites":["S2"]},{"key":"incremental_roic","label":"Incremental pre-tax return on capital, September 2026 quarter","value":"~20.2%","kind":"estimate","formula":"(45,915 - 37,961) / 39,367, same-quarter basis","cites":["S1"]},{"key":"customer_funding","label":"Customer funding of capital spending","value":"Not disclosed","kind":"reported","formula":"","cites":["S1","S5"]},{"key":"other","label":"Finance-lease assets obtained on top of cash capital spending, September 2026 quarter","value":"13.2%","kind":"derived","formula":"5,192 / 39,367","cites":["S1","S5"]}],"absorption":[{"scenario":"Agents and Infra revenue -10% against the September 2026 quarter, costs held fixed","sales":"$69,116 million","net_income":"$32,879 million","margin":"47.6% (est.)","kind":"estimate"},{"scenario":"Agents and Infra revenue -25% against the September 2026 quarter, costs held fixed","sales":"$57,596 million","net_income":"$21,359 million","margin":"37.1% (est.)","kind":"estimate"},{"scenario":"Company revenue flat, depreciation repeats its year-over-year step","sales":"$92.3 billion","net_income":"$42,318 million","margin":"45.9% (est.)","kind":"estimate"}],"verdict":"The build is earning its margin today: each extra dollar of revenue still brings more than half a dollar of operating income. It is not yet shown to be value-accretive: capital spending has risen to 42.7% of revenue, depreciation is up 56% and $364.6 billion of leases have not started. No cost of capital appears in the sources, so this briefing makes no accretion claim; the proof would be an Agents and Infra incremental margin that holds near 51.8% while depreciation keeps stepping up.","cites":["S1","S2","S5"]},"change_view":[{"title":"Depreciation outruns revenue","text":"If depreciation keeps growing more than twice as fast as revenue as the leased sites commence, the flat-revenue scenario stops being a stress test and becomes the base case, and the margin argument for the build fails."},{"title":"One customer slows","text":"OpenAI was about a tenth of revenue in the September quarter. A slowdown in its consumption, or a renegotiation of its commitments, would hit Azure growth and the backlog at once, and the backlog has already stopped growing."},{"title":"Power, not demand, caps growth","text":"The Essex withdrawal shows grid delays can strand a project. If the Chevron power facility or the first Maia deployments slip, contracted backlog converts to revenue more slowly while the lease costs still arrive on schedule."}],"watch":[{"when":"Late January 2027, fiscal second-quarter results","date":"2027-01-28","estimated":true,"trigger":"Whether commercial remaining performance obligation grows again from $677 billion, and whether capital spending rises above the $39.4 billion of the September quarter.","cites":["S1"]},{"when":"January 2027, IREN delivery target","date":"2027-01-31","estimated":false,"trigger":"IREN's more than $4 billion contracted annual revenue target is due by the end of January and may extend to February; further slippage would confirm that delivery, not demand, paces rented capacity.","cites":["S8"]},{"when":"2027, first multi-gigawatt Maia deployments","date":"2027-06-30","estimated":true,"trigger":"Whether Microsoft discloses deployed Maia capacity, and whether the claimed 40% tokens-per-megawatt advantage shows up in Microsoft Cloud gross margin.","cites":["S19"]},{"when":"Fiscal 2027, first lease commencements","date":"2027-06-30","estimated":true,"trigger":"The first of the $364.6 billion of leases not yet commenced begin; watch operating and finance lease assets in each quarterly report as lease cost and depreciation step up.","cites":["S5"]}],"sources":[{"id":"S1","title":"Microsoft first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm","date":"2026-10-28","tier":"VRF","used_for":"September 2026 quarter results, segments, capital spending, cash flow, backlog"},{"id":"S2","title":"Microsoft fourth quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm","date":"2026-07-29","tier":"VRF","used_for":"June 2026 quarter and fiscal 2026 results, capital spending, backlog, Anthropic gain"},{"id":"S3","title":"Microsoft third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526191457/msft-ex99_1.htm","date":"2026-04-29","tier":"VRF","used_for":"March 2026 quarter results, backlog, AI run rate"},{"id":"S4","title":"Microsoft second quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526027198/msft-ex99_1.htm","date":"2026-01-28","tier":"VRF","used_for":"December 2025 quarter results, backlog"},{"id":"S5","title":"Microsoft quarterly report on Form 10-Q, quarter ended 30 September 2026","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm","date":"2026-10-28","tier":"VRF","used_for":"OpenAI relationship, depreciation, backlog duration, leases not yet commenced, capacity risk"},{"id":"S6","title":"Microsoft Form 8-K, notes offering","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm","date":"2026-11-04","tier":"VRF","used_for":"October 2026 notes offering"},{"id":"S7","title":"Chevron second quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/0000093410/000009341026000162/a06302026ex9918-k.htm","date":"2026-07-31","tier":"VRF","used_for":"power purchase agreement with Microsoft"},{"id":"S8","title":"IREN first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm","date":"2026-11-05","tier":"VRF","used_for":"Horizon 1 delivery to Microsoft, delivery timing, per-megawatt contract prices"},{"id":"S9","title":"Amazon third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm","date":"2026-10-29","tier":"VRF","used_for":"AWS revenue and growth"},{"id":"S10","title":"Alphabet third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm","date":"2026-10-28","tier":"VRF","used_for":"Google Cloud revenue and growth"},{"id":"S11","title":"Oracle first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm","date":"2026-09-10","tier":"VRF","used_for":"Oracle cloud infrastructure revenue and growth"},{"id":"S12","title":"CoreWeave third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm","date":"2026-11-10","tier":"VRF","used_for":"CoreWeave revenue, growth and backlog"},{"id":"S13","title":"Nebius third quarter 2026 results release (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm","date":"2026-11-12","tier":"VRF","used_for":"Nebius revenue and growth"},{"id":"S14","title":"Faraday evidence pack: Microsoft, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/6ae2417d-1c77-4e4d-95da-3defb74352f6","date":"2026-12-02","tier":"VRF","used_for":"signal velocity"},{"id":"S15","title":"Microsoft spent $11.1bn on data center leases alone in Q1 2026 (Data Center Dynamics)","url":"https://www.datacenterdynamics.com/en/news/microsoft-spent-111bn-on-data-center-leases-alone-in-q1-2026/","date":"2026-04-30","tier":"SRC","used_for":"lease spending, first calendar quarter 2026"},{"id":"S16","title":"Microsoft reportedly reconsidering AI computing expansion deal with Nscale (W.Media)","url":"https://w.media/microsoft-reportedly-reconsidering-ai-computing-expansion-deal-with-nscale/","date":"2026-11-10","tier":"SRC","used_for":"Nscale Texas and West Virginia option"},{"id":"S17","title":"Microsoft exits Nscale's £2bn Essex AI data centre project amid power concerns (Techerati)","url":"https://www.techerati.com/news-hub/microsoft-exits-nscales-2bn-essex-ai-data-centre-project-amid-power-concerns/","date":"2026-10-20","tier":"SRC","used_for":"Essex withdrawal"},{"id":"S18","title":"Microsoft walks away from Oracle AI rental deal (Mobile World Live)","url":"https://www.mobileworldlive.com/microsoft/microsoft-walks-away-from-oracle-ai-rental-deal/","date":"2026-11-09","tier":"SRC","used_for":"Oracle rental agreement"},{"id":"S19","title":"Microsoft Commits to Maia at Gigawatt Scale and as Its Future Primary Inference Platform (Moor Insights & Strategy)","url":"https://moorinsightsstrategy.com/field-notes/microsoft-commits-to-maia-at-gigawatt-scale-and-as-its-future-primary-inference-platform/","date":"2026-10-14","tier":"SRC","used_for":"Maia deployment plan and performance claim"},{"id":"S20","title":"Anthropic signs another $4.3bn in compute agreements with Microsoft (Data Center Dynamics)","url":"https://www.datacenterdynamics.com/en/news/anthropic-signs-another-43bn-in-compute-agreements-with-microsoft/","date":"2026-11-11","tier":"SRC","used_for":"Anthropic compute agreements"}],"derived":[{"value":"$39.4 billion","formula":"39367 / 1000","inputs":[{"value":"39,367","source":"S1"}]},{"value":"$38.0 billion","formula":"37961 / 1000","inputs":[{"value":"37,961","source":"S1"}]},{"value":"$77.7 billion","formula":"77673 / 1000","inputs":[{"value":"77,673","source":"S1"}]},{"value":"$61.7 billion","formula":"61672 / 1000","inputs":[{"value":"61,672","source":"S1"}]},{"value":"$32.7 billion","formula":"32718 / 1000","inputs":[{"value":"32,718","source":"S1"}]},{"value":"$40.6 billion","formula":"40558 / 1000","inputs":[{"value":"40,558","source":"S1"}]},{"value":"$19.4 billion","formula":"19394 / 1000","inputs":[{"value":"19,394","source":"S1"}]},{"value":"$115.9 billion","formula":"115948 / 1000","inputs":[{"value":"115,948","source":"S2"}]},{"value":"$5.2 billion","formula":"5192 / 1000","inputs":[{"value":"5,192","source":"S5"}]},{"value":"$58.0 billion","formula":"58000 / 1000","inputs":[{"value":"58,000","source":"S1"}]},{"value":"$18.6 billion","formula":"(58000 - 39367) / 1000","inputs":[{"value":"58,000","source":"S1"},{"value":"39,367","source":"S1"}]},{"value":"$26.7 billion","formula":"(155237 - 128528) / 1000","inputs":[{"value":"155,237","source":"S2"},{"value":"128,528","source":"S2"}]},{"value":"$346.8 billion","formula":"346844 / 1000","inputs":[{"value":"346,844","source":"S1"}]},{"value":"$33.8 billion","formula":"(346844 - 313076) / 1000","inputs":[{"value":"346,844","source":"S1"},{"value":"313,076","source":"S1"}]},{"value":"$33.2 billion","formula":"33165 / 1000","inputs":[{"value":"33,165","source":"S1"}]},{"value":"$33,165 million","formula":"33165","inputs":[{"value":"33,165","source":"S1"}]},{"value":"$3,661 million","formula":"3661","inputs":[{"value":"3,661","source":"S12"}]},{"value":"$980.8 million","formula":"980.8","inputs":[{"value":"980.8","source":"S13"}]},{"value":"42.7%","formula":"39367 / 92279","inputs":[{"value":"39,367","source":"S1"},{"value":"92,279","source":"S1"}]},{"value":"103%","formula":"(39367 - 19394) / 19394","inputs":[{"value":"39,367","source":"S1"},{"value":"19,394","source":"S1"}]},{"value":"34.9%","formula":"115948 / 331839","inputs":[{"value":"115,948","source":"S2"},{"value":"331,839","source":"S2"}]},{"value":"22.9%","formula":"64551 / 281724","inputs":[{"value":"64,551","source":"S2"},{"value":"281,724","source":"S2"}]},{"value":"54.5%","formula":"(45915 - 37961) / (92279 - 77673)","inputs":[{"value":"45,915","source":"S1"},{"value":"37,961","source":"S1"},{"value":"92,279","source":"S1"},{"value":"77,673","source":"S1"}]},{"value":"51.8%","formula":"(40558 - 32718) / (76795 - 61672)","inputs":[{"value":"40,558","source":"S1"},{"value":"32,718","source":"S1"},{"value":"76,795","source":"S1"},{"value":"61,672","source":"S1"}]},{"value":"53.3%","formula":"(155237 - 128528) / (331839 - 281724)","inputs":[{"value":"155,237","source":"S2"},{"value":"128,528","source":"S2"},{"value":"331,839","source":"S2"},{"value":"281,724","source":"S2"}]},{"value":"53.1%","formula":"32718 / 61672","inputs":[{"value":"32,718","source":"S1"},{"value":"61,672","source":"S1"}]},{"value":"52.8%","formula":"40558 / 76795","inputs":[{"value":"40,558","source":"S1"},{"value":"76,795","source":"S1"}]},{"value":"~23%","formula":"(155237 - 128528) / 115948","inputs":[{"value":"155,237","source":"S2"},{"value":"128,528","source":"S2"},{"value":"115,948","source":"S2"}]},{"value":"~20.2%","formula":"(45915 - 37961) / 39367","inputs":[{"value":"45,915","source":"S1"},{"value":"37,961","source":"S1"},{"value":"39,367","source":"S1"}]},{"value":"13.2%","formula":"5192 / 39367","inputs":[{"value":"5,192","source":"S5"},{"value":"39,367","source":"S1"}]},{"value":"56%","formula":"(11.1 - 7.1) / 7.1","inputs":[{"value":"$ 11.1 billion","source":"S5"},{"value":"$ 7.1 billion","source":"S5"}]},{"value":"10.8%","formula":"10.0 / 92.3","inputs":[{"value":"$ 10.0 billion","source":"S5"},{"value":"$92.3 billion","source":"S1"}]},{"value":"$25.0 billion","formula":"1 + 2 + 1 + 3.25 + 3.25 + 2.5 + 4 + 2 + 4 + 2","inputs":[{"value":"$1,000,000,000","source":"S6"},{"value":"$2,000,000,000","source":"S6"},{"value":"$3,250,000,000","source":"S6"},{"value":"$2,500,000,000","source":"S6"},{"value":"$4,000,000,000","source":"S6"}]},{"value":"105%","formula":"364.6 / 346.844","inputs":[{"value":"$ 364.6 billion","source":"S5"},{"value":"346,844","source":"S1"}]},{"value":"$203 billion","formula":"677 * 0.30","inputs":[{"value":"$ 677 billion","source":"S5"},{"value":"30 %","source":"S5"}]},{"value":"35.9%","formula":"33165 / 92279","inputs":[{"value":"33,165","source":"S1"},{"value":"92,279","source":"S1"}]},{"value":"83.2%","formula":"76795 / 92279","inputs":[{"value":"76,795","source":"S1"},{"value":"92,279","source":"S1"}]},{"value":"31.8%","formula":"11.1 / 34.9","inputs":[{"value":"$11.1 billion","source":"S15"},{"value":"$34.9 billion","source":"S15"}]},{"value":"168.2%","formula":"(3661 - 1365) / 1365 * 100","inputs":[{"value":"3,661","source":"S12"},{"value":"1,365","source":"S12"}]},{"value":"$69,116 million","formula":"76795 * 0.9","inputs":[{"value":"76,795","source":"S1"}]},{"value":"$32,879 million","formula":"76795 * 0.9 - 23887 - 12350","inputs":[{"value":"76,795","source":"S1"},{"value":"23,887","source":"S1"},{"value":"12,350","source":"S1"}]},{"value":"47.6%","formula":"(76795 * 0.9 - 23887 - 12350) / (76795 * 0.9)","inputs":[{"value":"76,795","source":"S1"},{"value":"23,887","source":"S1"},{"value":"12,350","source":"S1"}]},{"value":"$57,596 million","formula":"76795 * 0.75","inputs":[{"value":"76,795","source":"S1"}]},{"value":"$21,359 million","formula":"76795 * 0.75 - 23887 - 12350","inputs":[{"value":"76,795","source":"S1"},{"value":"23,887","source":"S1"},{"value":"12,350","source":"S1"}]},{"value":"37.1%","formula":"(76795 * 0.75 - 23887 - 12350) / (76795 * 0.75)","inputs":[{"value":"76,795","source":"S1"},{"value":"23,887","source":"S1"},{"value":"12,350","source":"S1"}]},{"value":"$42,318 million","formula":"45915 - (11744 - 8147)","inputs":[{"value":"45,915","source":"S1"},{"value":"11,744","source":"S1"},{"value":"8,147","source":"S1"}]},{"value":"45.9%","formula":"(45915 - (11744 - 8147)) / 92279","inputs":[{"value":"45,915","source":"S1"},{"value":"11,744","source":"S1"},{"value":"8,147","source":"S1"},{"value":"92,279","source":"S1"}]}],"logo":null,"change_log":"v1, 2026-12-02: BL4-05 pilot spec written from BL4 evidence pack 6ae2417d and SEC EDGAR primary documents."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f) {
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, L = 52, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>Net sales $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>Net income $${fmt(Math.round(d.n))}M<br>Net income margin ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    el('text', { x: L - 8, y: base + 36, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, 'margin');
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const LAYERS = [['passive', 'Passive layer: fiber, cable, connectivity'], ['active_system', 'Active / system layer: transceivers, lasers, optical systems']];
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const groups = LAYERS.filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f) {
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, 'Capital: capex vs customer cash'); head(2, 'Absorption: margin if draws lag');
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% segment net income margin${r.ni ? `<br>Net income ${esc(r.ni)} on sales ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Customer cash');
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(r.layer)}${r.cpo_effect ? '<br>Co-packaged optics: ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `${unit.charAt(0).toUpperCase() + unit.slice(1)} per unit (company estimates)`.replace('Fibers per unit', 'Fibers per GPU'));
+      const vmax = Math.max(...right.map((r) => num(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = num(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, String(v));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>
