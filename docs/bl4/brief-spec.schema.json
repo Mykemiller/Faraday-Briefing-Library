@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://library.faraday-intelligence.ai/schemas/bl4/brief-spec.schema.json",
+  "title": "BL4 brief spec",
+  "description": "The one structured document a BL4 company briefing is generated as. G1 (scripts/bl4/validate-spec.mjs) checks it before any page is rendered. Rules: docs/bl4/g1-rules.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "company_uid", "title", "subtitle", "tier", "as_of", "byline", "thesis", "tiles", "sections",
+    "figures", "take", "change_view", "watch", "sources", "derived", "logo", "change_log"
+  ],
+  "properties": {
+    "company_uid": { "type": "string", "pattern": "^cmp_[0-9a-f]{16}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "subtitle": { "type": "string" },
+    "tier": { "type": "string", "enum": ["standard", "profile"] },
+    "as_of": { "type": "string", "format": "date" },
+    "byline": { "type": "string", "minLength": 1 },
+    "thesis": { "type": "string" },
+    "tiles": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value", "label", "cites"],
+        "properties": {
+          "value": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "cites": { "$ref": "#/$defs/cites" }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["heading", "kicker", "paragraphs"],
+        "properties": {
+          "heading": { "type": "string", "minLength": 1 },
+          "kicker": { "type": "string" },
+          "paragraphs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "cites"],
+              "properties": {
+                "text": { "type": "string", "minLength": 1 },
+                "cites": { "$ref": "#/$defs/cites" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "title", "caption", "rows", "cites"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["where_they_play", "agreements_timeline", "financials", "peers", "signal_velocity"]
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "caption": { "type": "string" },
+          "rows": { "type": "array", "items": { "type": "object" } },
+          "cites": { "$ref": "#/$defs/cites" }
+        }
+      }
+    },
+    "take": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "basis", "confidence"],
+      "properties": {
+        "position": { "type": "string" },
+        "basis": { "type": "string" },
+        "confidence": { "type": "string", "enum": ["low", "moderate", "high"] }
+      }
+    },
+    "change_view": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "text"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "text": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "watch": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["when", "date", "estimated", "trigger", "cites"],
+        "properties": {
+          "when": { "type": "string", "minLength": 1 },
+          "date": { "type": ["string", "null"], "format": "date" },
+          "estimated": { "type": "boolean" },
+          "trigger": { "type": "string", "minLength": 1 },
+          "cites": { "$ref": "#/$defs/cites" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "url", "date", "tier", "used_for"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^S[1-9][0-9]*$" },
+          "title": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "minLength": 1 },
+          "date": { "type": "string", "format": "date" },
+          "tier": { "type": "string", "enum": ["VRF", "SRC"] },
+          "used_for": { "type": "string" }
+        }
+      }
+    },
+    "derived": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value", "formula", "inputs"],
+        "properties": {
+          "value": { "type": "string", "minLength": 1 },
+          "formula": { "type": "string", "minLength": 1 },
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["value", "source"],
+              "properties": {
+                "value": { "type": "string", "minLength": 1 },
+                "source": { "type": "string", "pattern": "^S[1-9][0-9]*$" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "logo": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["src", "alt"],
+      "properties": {
+        "src": { "type": "string", "pattern": "^data:image/" },
+        "alt": { "type": "string" }
+      }
+    },
+    "change_log": { "type": "string" }
+  },
+  "$defs": {
+    "cites": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^S[1-9][0-9]*$" }
+    }
+  }
+}
