@@ -2,7 +2,7 @@
 //
 //   node scripts/review/run.mjs --gate G1|G2|G3|all [--lane <lane>] [--quota N] [--dry-run]
 //        [--fixtures <dir>] [--all-gates] [--panel api|import|emit] [--import <dir>]
-//        [--emit-prompts <dir>] [--out <dir>] [--emit-reviews <file>]
+//        [--emit-prompts <dir>] [--out <dir>] [--emit-reviews <file>] [--ids <id-prefix,…>]
 //
 // Reads briefings_versions drafts (kind='draft') that have no briefing_reviews row for the current
 // version at the gate in question (and, for G2/G3, whose previous gate PASSed). Writes briefing_reviews
@@ -42,7 +42,7 @@ export const FIXTURES_DIR = join(HERE, 'fixtures');
 // ---------------------------------------------------------------------------------------------
 
 export function parseArgs(argv) {
-  const out = { gate: undefined, lane: undefined, quota: undefined, dryRun: false, fixtures: undefined, allGates: false, panel: undefined, importDir: undefined, emitPrompts: undefined, out: undefined, emitReviews: undefined };
+  const out = { gate: undefined, lane: undefined, quota: undefined, dryRun: false, fixtures: undefined, allGates: false, panel: undefined, importDir: undefined, emitPrompts: undefined, out: undefined, emitReviews: undefined, ids: undefined };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--gate') out.gate = argv[++i];
@@ -56,6 +56,7 @@ export function parseArgs(argv) {
     else if (a === '--emit-prompts') out.emitPrompts = argv[++i];
     else if (a === '--out') out.out = argv[++i];
     else if (a === '--emit-reviews') out.emitReviews = argv[++i];
+    else if (a === '--ids') out.ids = String(argv[++i] ?? '').split(',').map((x) => x.trim()).filter(Boolean); // FDY-340: briefing id prefixes
     else throw new Error(`unknown argument ${a}`);
   }
   if (!out.gate) throw new Error('--gate G1|G2|G3|all is required');
@@ -478,12 +479,13 @@ export async function gateG3({ draft, resolve, mode, importDir, castDir, model, 
  * Run the chain over the due drafts. Returns a summary; throws only for configuration errors.
  * @param {{gate: string, lane?: string|null, quota?: number, dryRun?: boolean, allGates?: boolean, panel?: string, importDir?: string, emitPrompts?: string, outDir?: string, castDir?: string, model?: string, db: any, statuslog: any, now?: () => Date, out?: (s: string) => void}} opts
  */
-export async function runChain({ gate, lane, quota, dryRun = false, allGates = false, panel = 'api', importDir, emitPrompts, outDir, castDir = DEFAULT_CAST_DIR, model, db, statuslog, now = () => new Date(), out = (s) => console.log(s) }) {
+export async function runChain({ gate, lane, quota, ids, dryRun = false, allGates = false, panel = 'api', importDir, emitPrompts, outDir, castDir = DEFAULT_CAST_DIR, model, db, statuslog, now = () => new Date(), out = (s) => console.log(s) }) {
   const startedAt = now();
   const gates = gatesToRun(gate);
   const summary = { gate, lane: lane ?? null, dry_run: dryRun, panel_mode: panel, considered: 0, reviewed: 0, passed: 0, failed: 0, parked: 0, queued: 0, skipped: 0, rows: [], errors: [], prompts_emitted: 0 };
   const rows = await db.listReviews();
   let drafts = await db.listDrafts({ lane });
+  if (ids?.length) drafts = drafts.filter((d) => ids.some((p) => String(d.briefing_id).startsWith(p)));
   if (quota) drafts = drafts.slice(0, quota);
   summary.considered = drafts.length;
   {
@@ -611,7 +613,7 @@ async function main(argv) {
     console.warn('[review-chain] no ANTHROPIC_API_KEY: G2/G3 need --panel import <dir> or --panel emit --emit-prompts <dir>');
   }
   const statuslog = createStatusLog({ dryRun: args.dryRun });
-  const summary = await runChain({ gate: args.gate, lane: args.lane, quota: args.quota, dryRun: args.dryRun, allGates: args.allGates, panel: args.panel, importDir: args.importDir, emitPrompts: args.emitPrompts, outDir: args.out, db, statuslog });
+  const summary = await runChain({ gate: args.gate, lane: args.lane, quota: args.quota, ids: args.ids, dryRun: args.dryRun, allGates: args.allGates, panel: args.panel, importDir: args.importDir, emitPrompts: args.emitPrompts, outDir: args.out, db, statuslog });
   if (args.emitReviews) {
     mkdirSync(dirname(args.emitReviews), { recursive: true });
     writeFileSync(args.emitReviews, JSON.stringify(summary.rows, null, 1));

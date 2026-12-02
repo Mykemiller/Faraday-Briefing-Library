@@ -45,6 +45,10 @@ describe("verifyThesis — each rule on its own (synthetic)", () => {
     expect(verifyThesis("Expect Duke Energy to spend 99 GW on grid upgrades. [S1]", GOOD_TAKE, draft, pack).join()).toMatch(/unsupported number/);
     expect(verifyThesis("Expect Dominion Energy to lead grid upgrades. [S1]", GOOD_TAKE, draft, pack).join()).toMatch(/names "Dominion Energy"/);
   });
+  it("FDY-340: a possessive matches its bare name; an absent name still fails in the possessive", () => {
+    expect(verifyThesis("Expect Duke Energy's grid upgrades to continue. [S1]", GOOD_TAKE, draft, pack)).toEqual([]);
+    expect(verifyThesis("Expect Dominion Energy's grid upgrades to lead. [S1]", GOOD_TAKE, draft, pack).join()).toMatch(/names "Dominion Energy's"/);
+  });
   it("rejects a dropped hedge (up to $600M → $600M)", () => {
     expect(verifyThesis("Expect Duke Energy to deploy $600M on grid upgrades. [S1]", GOOD_TAKE, draft, pack).join()).toMatch(/qualifier_changed/);
     expect(verifyThesis("Expect Duke Energy to deploy up to $600M on grid upgrades. [S1]", GOOD_TAKE, draft, pack)).toEqual([]);
@@ -76,12 +80,13 @@ describe("createThesisWriter (stub client)", () => {
     expect(createThesisWriter({ apiKey: "" })).toBeNull();
     expect(createThesisWriter({ enabled: false, client: {} as any })).toBeNull();
   });
-  it("calls the model at temperature 0 and returns the verified thesis + Take with the model id", async () => {
+  it("calls the model (no temperature: Claude 5 rejects it) and returns the verified thesis + Take with the model id", async () => {
     const { client, create } = stubClient([reply(GOOD_THESIS)]);
     const w = createThesisWriter({ client, model: "stub-model" })!;
     const r: any = await w.write(draft, pack);
     expect(r).toMatchObject({ ok: true, thesis: GOOD_THESIS, label: TAKE_LABEL, model: "stub-model", attempts: 1 });
-    expect(create.mock.calls[0][0]).toMatchObject({ temperature: 0, model: "stub-model" });
+    expect(create.mock.calls[0][0]).toMatchObject({ model: "stub-model" });
+    expect(create.mock.calls[0][0]).not.toHaveProperty("temperature");
   });
   it("retries ONCE with the problems fed back, then accepts", async () => {
     const { client, create } = stubClient([reply("Expect Dominion Energy to lead. [S1]"), reply(GOOD_THESIS)]);

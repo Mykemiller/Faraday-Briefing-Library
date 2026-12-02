@@ -129,7 +129,7 @@ export function verifyThesis(thesis, take, draft, pack) {
       if (!items.length) continue;
       const pool = decodeEntities(`${items.map((it) => `${it.headline} ${it.publisher ?? ''} ${(it.text ?? []).join(' ')}`).join(' ')} ${draft.title ?? ''} ${pack.jurisdiction?.name ?? ''}`).toLowerCase();
       for (const e of entitiesIn(s)) {
-        const low = e.toLowerCase();
+        const low = e.toLowerCase().replace(/['\u2019]s?(?=\s|$)/g, ''); // FDY-340: "MISO's" is "MISO", per word
         if (pool.includes(low) || low.split(/\s+/).every((w) => pool.includes(w))) continue;
         problems.push(`${label} names "${e}", which no cited item states`);
       }
@@ -185,7 +185,7 @@ export function createThesisWriter({ client = null, apiKey = process.env.ANTHROP
     const release = await semaphore.acquire();
     try {
       const c = await clientPromise;
-      const res = await c.messages.create({ model, max_tokens: maxTokens, temperature: 0, system: SYSTEM, messages: [{ role: 'user', content: user }] });
+      const res = await c.messages.create({ model, max_tokens: maxTokens, system: SYSTEM, messages: [{ role: 'user', content: user }] });
       if (res.stop_reason === 'refusal') throw new Error(`model refusal (${res.stop_details?.category ?? 'unspecified'})`);
       return res.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n');
     } finally {

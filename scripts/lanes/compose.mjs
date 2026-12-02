@@ -16,7 +16,7 @@
 // The composer takes a `budget` (entries per section) so the generator can fit the rendered PDF to
 // the tier's page range by re-composing, never by shrinking type.
 
-import { filterJurisdictionItems, postureStale, subjectOf, RECONCILIATION_SENTENCE } from './jurisdiction.mjs';
+import { filterJurisdictionItems, postureStale, strongLocal, subjectOf, RECONCILIATION_SENTENCE } from './jurisdiction.mjs';
 import { JURISDICTION_SECTIONS, MORATORIUM_NATION_ATTRIBUTION, clip, clipSentence, decodeEntities, extractFigures } from './evidence.mjs';
 
 export const TIERS = Object.freeze(['deep', 'standard', 'profile']);
@@ -336,13 +336,17 @@ export function register(items, pack) {
 }
 
 /** Items whose first sentences state figures, for the "At a glance" table. */
+export const GLANCE_QUALIFIER = /\b(more than|less than|fewer than|up to|at least|at most|nearly|almost|about|around|approximately|roughly|over|under|some|an estimated|as much as|as many as|as little as|close to)\s*$/i;
 export function glanceRows(items, max = 8) {
   const rows = [];
   for (const it of items) {
     if (!it.figures?.length) continue;
     const fig = it.figures[0];
     const sentence = it.text.find((s) => s.includes(fig.replace(/\s/g, ' '))) ?? it.text[0];
-    rows.push({ figure: fig, sentence, item: it });
+    // FDY-340: the Figure column keeps the source's qualifier ("more than $6 billion", not "$6 billion").
+    const at = sentence.indexOf(fig.replace(/\s/g, ' '));
+    const q = at > 0 ? sentence.slice(0, at).match(GLANCE_QUALIFIER) : null;
+    rows.push({ figure: q ? `${q[1]} ${fig}` : fig, sentence, item: it });
     if (rows.length >= max) break;
   }
   return rows;
@@ -529,7 +533,7 @@ const JURISDICTION_HINT = (it) => {
  * fullest section (ties: the later section) until the total fits; a section never drops below one entry.
  * Items are already newest first, so what is dropped is the least current evidence.
  */
-export function applyEntryBudget(sections, max) {
+export function applyEntryBudget(sections, max, keep = null) {
   if (!Number.isFinite(max)) return sections;
   const total = () => sections.reduce((n, s) => n + s.items.length, 0);
   while (total() > max) {
@@ -538,7 +542,11 @@ export function applyEntryBudget(sections, max) {
       if (s.items.length > 1 && (pick < 0 || s.items.length >= sections[pick].items.length)) pick = i;
     });
     if (pick < 0) break;
-    sections[pick] = { ...sections[pick], items: sections[pick].items.slice(0, -1) };
+    // FDY-340: within the chosen section drop the oldest item `keep` does not protect (else the oldest).
+    const its = sections[pick].items;
+    let drop = its.length - 1;
+    if (keep) for (let j = its.length - 1; j >= 0; j -= 1) if (!keep(its[j])) { drop = j; break; }
+    sections[pick] = { ...sections[pick], items: its.filter((_, j) => j !== drop) };
   }
   return sections;
 }
@@ -553,10 +561,13 @@ export function composeStandard(brief, pack, budget, now) {
 
   let sections;
   let jurFilter = null;
+  let strong = null; // FDY-340: jurisdiction items whose headline names the subject outrank passing mentions
   if (isJur) {
     // BL3-08: only items that name this jurisdiction (plus up to two explicitly federal / EU items under a
     // labelled heading). Off-jurisdiction items are dropped and counted; empty headings are omitted.
-    const filt = filterJurisdictionItems(pack.items, subjectOf(pack.jurisdiction));
+    const subject = subjectOf(pack.jurisdiction);
+    strong = (it) => strongLocal(it, subject);
+    const filt = filterJurisdictionItems(pack.items, subject);
     jurFilter = { by_class: filt.by_class, dropped: filt.dropped, context_heading: filt.context_heading };
     const topical = JURISDICTION_SECTIONS.filter((h) => h !== 'Signals to watch');
     const grouped = new Map([...topical, OTHER_ACTIVITY].map((h) => [h, []]));
@@ -569,7 +580,7 @@ export function composeStandard(brief, pack, budget, now) {
     const PROSE_KINDS = new Set(['signal', 'artifact', 'moratorium', 'puc']);
     const pick = (its) => {
       const derived = its.filter((it) => !PROSE_KINDS.has(it.ref_kind)).slice(0, 2);
-      const prose = its.filter((it) => PROSE_KINDS.has(it.ref_kind)).slice(0, Math.max(0, budget.perSection - derived.length));
+      const prose = its.filter((it) => PROSE_KINDS.has(it.ref_kind)).sort((a, b) => Number(strong(b)) - Number(strong(a)) || String(b.date).localeCompare(String(a.date))).slice(0, Math.max(0, budget.perSection - derived.length));
       return [...prose, ...derived].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, budget.perSection);
     };
     sections = [...grouped.entries()].map(([h, its]) => ({ code: h, name: h, items: pick(its), total: its.length })).filter((x) => x.items.length);
@@ -593,7 +604,7 @@ export function composeStandard(brief, pack, budget, now) {
       fresh.slice(0, budget.perSection).forEach((it) => ownIds.add(it.id));
     }
   }
-  applyEntryBudget(sections, budget.maxEntries);
+  applyEntryBudget(sections, budget.maxEntries, strong);
   sections.forEach((s, i) => {
     s.key = `t${i + 1}`;
   });
@@ -680,7 +691,9 @@ export function composeStandard(brief, pack, budget, now) {
   ].join('\n');
 
   // Jurisdiction Briefings carry the forward watch list (decision 2): forward-dated triggers only.
-  const watchRows = isJur ? watchList(used, now) : [];
+  const allWatch = isJur ? watchList(used, now) : [];
+  const strongWatch = isJur ? allWatch.filter((r) => strong(r.item)) : [];
+  const watchRows = strongWatch.length >= MIN_WATCH_ROWS ? strongWatch : allWatch; // FDY-340: prefer triggers about the jurisdiction
   const watch = isJur ? watchBlock(reg, watchRows) : null;
   const blocks = [cover, argument, ...body, ...(watch ? [watch] : []), regLines.join('\n'), take, sources];
   return finish(brief, pack, reg, blocks, { hypothesis: thesisLead, byline: BYLINES.standard, kind: isJur ? 'jurisdiction' : 'standard', jurisdiction_filter: jurFilter, posture_stale: isJur ? stale : null, watch: isJur ? { rows: watchRows.length, empty: watchRows.length < MIN_WATCH_ROWS } : null, sections: sections.map((s) => ({ code: s.code, name: s.name, items: s.items.length, total: s.total })) });

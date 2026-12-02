@@ -28,9 +28,9 @@ function setup(requeue: any[], versions: any[] = []) {
 const entry = (id: string, o: Record<string, unknown> = {}) => ({ briefing_id: id, version: 2, next_version: 3, gate: "G2-PANEL", blockers: [], required_edits: [], parked: false, ...o });
 
 describe("FDY-340 --requeue", () => {
-  it("parses --requeue and --ids; rejects non-Profile lanes and --census", () => {
+  it("parses --requeue and --ids on any lane; rejects --census", () => {
     expect(parseArgs(["--lane", "companies", "--requeue", "--ids", "aaaa,bbbb"])).toMatchObject({ requeue: true, ids: ["aaaa", "bbbb"] });
-    expect(() => parseArgs(["--lane", "theaters", "--requeue"])).toThrow(/Profile|companies/);
+    expect(parseArgs(["--lane", "states", "--requeue"])).toMatchObject({ requeue: true, lane: "states" });
     expect(() => parseArgs(["--lane", "companies", "--requeue", "--census"])).toThrow(/exclusive/);
   });
 
@@ -53,5 +53,22 @@ describe("FDY-340 --requeue", () => {
     const h2 = setup([entry(ids[0]), entry(ids[1])]);
     await h2.run();
     expect(h2.drafted.map((b) => b.key)).not.toContain("alpha");
+  });
+
+  it("states lane: redrafts non-parked requeue entries at next_version without moving the id cursor", async () => {
+    const st = (id: string, j: string) => ({ id, title: j, tier: "standard", status: "draft", briefing_type: "jurisdiction", version: 1, page_target: 6, company_id: null, institution_id: null, jurisdiction_id: j, key: j });
+    const ids = ["0f7921e2-0000-4000-8000-000000000001", "1a3ac7e1-0000-4000-8000-000000000002", "262e7f05-0000-4000-8000-000000000003"];
+    const briefs = [st(ids[0], "US-TX"), st(ids[1], "US-TN"), st(ids[2], "US-IN")];
+    const requeue = [entry(ids[0]), entry(ids[1], { parked: true }), entry(ids[2])];
+    const db = createFixtureDb({ lanes: [{ lane: "states", daily_quota: 8, cursor: { last_id: ids[2], requeue }, blocked_reason: null }] as any, briefings: briefs, versions: [{ briefing_id: ids[2], version: 3, kind: "draft" }] } as any);
+    const drafted: any[] = [];
+    const s = await runLane({ lane: "states", quota: 8, redraftRequeued: true, db, statuslog: createStatusLog({ token: undefined, now: NOW, out: () => {} }), now: NOW, out: () => {},
+      generate: async (b: any) => { drafted.push(b); return gen(b); } } as any);
+    expect(drafted.map((b) => b.key)).toEqual(["US-TX"]);
+    expect(db.writes.versions.map((v: any) => [v.briefing_id, v.version])).toEqual([[ids[0], 3]]);
+    expect(s.requeue_redraft).toEqual([{ briefing_id: ids[0], version: 3 }]);
+    const lane = await db.getLane("states");
+    expect(lane.cursor.last_id).toBe(ids[2]);
+    expect(lane.cursor.requeue).toEqual(requeue);
   });
 });
