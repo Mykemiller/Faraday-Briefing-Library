@@ -175,6 +175,9 @@
           },
           "cites": {
             "$ref": "#/$defs/cites"
+          },
+          "labels": {
+            "$ref": "#/$defs/figure_labels"
           }
         }
       }
@@ -523,6 +526,28 @@
     }
   },
   "$defs": {
+    "figure_labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional figure wording (FDY-571). The renderer uses these in headings, legends, cells, tables and tooltips; every key falls back to a company-neutral default (docs/bl4/render.md).",
+      "properties": {
+        "layers": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Layer headings (peers groups, profit pool tooltips). Defaults: Passive layer / Active / system layer / Compute.",
+          "properties": {
+            "passive": { "type": "string", "minLength": 1 },
+            "active_system": { "type": "string", "minLength": 1 },
+            "compute": { "type": "string", "minLength": 1 }
+          }
+        },
+        "shift": { "type": "string", "minLength": 1, "description": "Name of the architecture shift that profit_pool cpo_effect describes, e.g. \"Co-packaged optics\". Default: Architecture shift." },
+        "funding": { "type": "string", "minLength": 1, "description": "Label of the unit_economics_bridge funding bar, e.g. \"Customer cash\". Default: Funding." },
+        "capital_head": { "type": "string", "minLength": 1, "description": "Bridge capital panel heading. Default: Capital: capex vs funding." },
+        "absorption_head": { "type": "string", "minLength": 1, "description": "Bridge absorption panel heading. Default: Absorption: margin if demand lags." },
+        "per_unit_head": { "type": "string", "minLength": 1, "description": "Profit pool per-unit panel heading. Default: <Unit> per unit." }
+      }
+    },
     "cites": {
       "type": "array",
       "items": {
