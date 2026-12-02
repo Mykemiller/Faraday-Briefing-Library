@@ -1,17 +1,13 @@
 #!/usr/bin/env node
-// BL4-03 (FDY-571) — render a BL4 brief spec into one self-contained web briefing.
+// BL4-03 (FDY-571) — render a BL4 brief spec into one self-contained web briefing (template v2).
 //
 //   node scripts/bl4/render.mjs --spec <spec.json> [--tier standard|profile] [--final] --out <file.html>
 //
-// No model call and no network call. The page reuses the approved Corning Optical template's stylesheet
-// and Google Fonts link (docs/bl4/template/corning-optical.index.html: the look Myke approved), draws
-// its five figure types in the browser from the embedded spec (scripts/bl4/figures.client.js), and
-// prints every number in static HTML (tiles, prose, data tables behind each figure) so the text reads
-// without JavaScript and in print.
-//
-// Figure placement: figure k follows section k (spec order). A figure type with fewer than 3 rows is
-// skipped with a warning. Profile tier: cover, thesis, tiles, one figure (signal_velocity unless the
-// spec has none, then the first), Take, three watch items, sources.
+// No model call and no network call. The page reuses the approved template's stylesheet and Google Fonts
+// link (docs/bl4/template/corning-optical.index.html, template v2, FDY-577), draws its seven figure types
+// in the browser from the embedded spec (scripts/bl4/figures.client.js), and prints every number in static
+// HTML (tiles, prose, the unit economics table, a data table behind every figure) so the page reads
+// without JavaScript and in print. Page structure and row contract: docs/bl4/render.md.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -33,12 +29,27 @@ export function templateAssets(html = readFileSync(TEMPLATE_PATH, "utf8")) {
   return { css: style[1], fontsLink: fonts[0] };
 }
 
-// Additions for elements the template has no rule for (profile tier, empty figure note).
+// Additions for elements the template has no rule for. `.logo-slot[hidden]` is needed because the
+// template's `.logo-slot{display:grid}` would otherwise override the hidden attribute and keep a 3.5 in box.
 const EXTRA_CSS = `
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
 .profile .tiles{margin-top:22px}
 .thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
 .fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
-@media print{.profile main{padding-bottom:0}}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
 `;
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -53,32 +64,124 @@ export function cites(list) {
   return ` <sup class="c">${ids.map((id) => `<a href="#${esc(id.toLowerCase())}">${esc(id)}</a>`).join(" ")}</sup>`;
 }
 
-const TYPE_LABEL = {
-  agreements_timeline: "agreements", financials: "financials", peers: "peers",
-  signal_velocity: "signal velocity", where_they_play: "where they play",
-};
+/* ---------- value parsing ---------- */
+export function num(v) {
+  if (v == null || v === "") return null;
+  if (typeof v === "number") return v;
+  const m = String(v).replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) : null;
+}
+/** Money in millions: "$2.38 billion" -> 2380, "$532 million" -> 532, "$6.58B" -> 6580. */
+export function money(v) {
+  if (v == null || v === "") return null;
+  if (typeof v === "number") return v;
+  const s = String(v).toLowerCase(), n = num(s);
+  if (n == null) return null;
+  if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+  if (/thousand|\dk\b/.test(s)) return n / 1000;
+  return n;
+}
+const median = (xs) => { const a = xs.filter((x) => typeof x === "number").sort((p, q) => p - q); if (!a.length) return null; const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+const round1 = (x) => Math.round(x * 10) / 10;
+
+/* ---------- labels ---------- */
+export const KIND_LABEL = { reported: ["r", "Reported"], derived: ["d", "Derived"], estimate: ["e", "Estimate"], company_estimate: ["e", "Company estimate"], unsized: ["u", "Not sized"] };
+export const kindBadge = (k) => { const [c, t] = KIND_LABEL[k] ?? ["u", k ?? ""]; return `<span class="kind ${c}">${esc(t)}</span>`; };
+export const LAYER_LABEL = { passive: "Passive", active_system: "Active / system", compute: "Compute" };
+export const LAYER_HEADING = { passive: "Passive layer: fiber, cable, connectivity", active_system: "Active / system layer: transceivers, lasers, optical systems" };
+export const PERSONAS = [
+  ["hyperscale_procurement", "take-procurement", "Hyperscale procurement"],
+  ["institutional_investors", "take-investors", "Institutional investors"],
+  ["competing_vendors", "take-vendors", "Competing equipment and cable vendors"],
+];
 
 const LEGENDS = {
-  agreements_timeline: `<span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span>`,
-  financials: `<span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span>`,
-  peers: (name) => `<span><i style="background:var(--series-b)"></i>${esc(name)}</span><span><i style="background:var(--series-a)"></i>Peers</span>`,
+  agreements_timeline: () => `<span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span>`,
+  financials: () => `<span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span>`,
+  unit_economics_bridge: () => `<span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span>`,
   where_they_play: (name) => `<span><i style="background:var(--series-b)"></i>${esc(name)} plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span>`,
-  signal_velocity: "",
+  profit_pool: () => `<span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span>`,
+  peers: (name) => `<span><i style="background:var(--series-b)"></i>${esc(name)}</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span>`,
+  signal_velocity: () => `<span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span>`,
 };
 
+/* ---------- peers: reported growth recoverable from the note ("99% reported") for the organic tick ---------- */
+export function peerReported(r) {
+  if (r.growth_basis !== "organic") return r.growth;
+  const m = String(r.note ?? "").match(/(-?\d+(?:\.\d+)?)%\s*reported/i);
+  return m ? Number(m[1]) : null;
+}
+/** Layer medians of the row growth, which is organic where the company gives it (growth_basis). */
+export function layerMedians(rows) {
+  const out = {};
+  for (const layer of ["passive", "active_system"]) {
+    const g = rows.filter((r) => r.layer === layer).map((r) => num(r.growth));
+    const m = median(g);
+    if (m != null) out[layer] = round1(m);
+  }
+  return out;
+}
+
+/* ---------- profit pool partition: left = reported currency pools; right = the largest same-unit count group ---------- */
+export function poolPartition(rows) {
+  const isCur = (u) => /^[A-Z]{3}$/.test(u ?? "");
+  const left = [], right = [], cells = [];
+  rows.forEach((r, i) => { if (r.kind === "reported" && isCur(r.unit) && money(r.value) != null) left.push(i); });
+  const groups = {};
+  rows.forEach((r, i) => { if (!left.includes(i) && r.kind !== "unsized" && !isCur(r.unit) && r.unit && num(r.value) != null) (groups[r.unit] = groups[r.unit] || []).push(i); });
+  const best = Object.values(groups).sort((a, b) => b.length - a.length)[0] ?? [];
+  right.push(...best);
+  rows.forEach((r, i) => { if (!left.includes(i) && !right.includes(i)) cells.push(i); });
+  return { left, right, cells };
+}
+
 /** Static data table behind each figure: every row value as written in the spec. */
-export function dataTable(f) {
-  const cols = {
-    agreements_timeline: [["who", "Counterparty"], ["date", "Announced"], ["value", "Headline value"], ["start", "Term start"], ["end", "Term end"], ["note", "Note"]],
-    financials: [["period", "Period"], ["sales", "Net sales", 1], ["net_income", "Net income", 1]],
-    peers: [["company", "Company"], ["business", "Business compared"], ["period", "Period"], ["revenue", "Revenue", 1], ["growth", "Growth YoY", 1], ["note", "Note"]],
-    signal_velocity: [["month", "Month"], ["n", "Distinct headlines", 1], ["event", "Event"]],
-    where_they_play: [["label", "Area"], ["role", "Role"], ["note", "Note"]],
-  }[f.type];
-  const val = (r, k) => (k === "n" && r.n == null ? r.distinct_headlines : k === "role" ? (r.role === "plays" ? "plays" : "adjacent") : r[k]);
-  const head = cols.map(([, t, n]) => `<th${n ? ' class="num"' : ""}>${esc(t)}</th>`).join("");
-  const body = f.rows.map((r) => `<tr>${cols.map(([k, , n]) => `<td${n ? ' class="num"' : ""}>${esc(val(r, k) ?? "")}</td>`).join("")}</tr>`).join("");
-  return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+export function dataTable(f, spec) {
+  const t = (cols, rows) => {
+    const head = cols.map(([, h, n]) => `<th${n ? ' class="num"' : ""}>${esc(h)}</th>`).join("");
+    const body = rows.map((r) => `<tr>${cols.map(([k, , n]) => `<td${n ? ' class="num"' : ""}>${r[k] ?? ""}</td>`).join("")}</tr>`).join("");
+    return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+  };
+  const E = (r, keys) => Object.fromEntries(keys.map((k) => [k, esc(r[k] ?? "")]));
+  switch (f.type) {
+    case "agreements_timeline":
+      return t([["who", "Counterparty"], ["date", "Announced"], ["value", "Headline value"], ["start", "Term start"], ["end", "Term end"], ["note", "Note"]],
+        f.rows.map((r) => E(r, ["who", "date", "value", "start", "end", "note"])));
+    case "financials":
+      return t([["period", "Period"], ["sales", "Net sales", 1], ["net_income", "Net income", 1], ["margin", "Net income margin", 1]],
+        f.rows.map((r) => { const s = money(r.sales), n = money(r.net_income); return { ...E(r, ["period", "sales", "net_income"]), margin: s && n != null ? `${(n / s * 100).toFixed(1)}%` : "" }; }));
+    case "where_they_play":
+      return t([["label", "Area"], ["role", "Role"], ["note", "Note"]], f.rows.map((r) => ({ label: esc(r.label), role: r.role === "plays" ? "plays" : "adjacent", note: esc(r.note) })));
+    case "peers": {
+      const tab = t([["layer", "Layer"], ["company", "Company"], ["segment", "Business compared"], ["revenue", "Revenue"], ["currency", "Currency"], ["growth", "Growth YoY", 1], ["growth_basis", "Basis"], ["note", "Note"]],
+        f.rows.map((r) => ({ ...E(r, ["company", "segment", "revenue", "currency", "growth_basis", "note"]), layer: esc(LAYER_LABEL[r.layer] ?? r.layer), growth: `${esc(r.growth)}%` })));
+      return tab;
+    }
+    case "signal_velocity":
+      return t([["month", "Month"], ["raw", "Raw headlines", 1], ["weighted", "Weighted total", 1], ["operating", "Operating, weighted", 1], ["market", "Market, weighted", 1], ["other", "Other, weighted", 1], ["event", "Event"]],
+        f.rows.map((r) => ({ month: esc(r.month), raw: esc(r.raw ?? r.n), weighted: esc(r.weighted), operating: esc(r.by_theme?.operating), market: esc(r.by_theme?.market), other: esc(r.by_theme?.other), event: esc(r.event) })));
+    case "profit_pool":
+      return t([["layer", "Layer"], ["item", "Item"], ["value", "Value", 1], ["unit", "Unit"], ["kind", "Kind"], ["cpo_effect", "Co-packaged optics effect"]],
+        f.rows.map((r) => ({ ...E(r, ["item", "value", "unit", "cpo_effect"]), layer: esc(LAYER_LABEL[r.layer] ?? r.layer), kind: kindBadge(r.kind) })));
+    case "unit_economics_bridge": {
+      const PANEL = { margin: "Margin", capital: "Capital", absorption: "Absorption" };
+      const rows = f.rows.map((r) => ({ panel: PANEL[r.panel] ?? esc(r.panel), item: esc(r.label), value: esc(r.value ?? r.margin), sales: esc(r.sales), ni: esc(r.net_income), kind: kindBadge(r.kind) }))
+        .concat((spec.unit_economics?.absorption ?? []).map((a) => ({ panel: "Absorption", item: esc(a.scenario), value: esc(a.margin), sales: esc(a.sales), ni: esc(a.net_income), kind: kindBadge(a.kind) })));
+      return t([["panel", "Panel"], ["item", "Item"], ["value", "Value", 1], ["sales", "Sales", 1], ["ni", "Net income", 1], ["kind", "Kind"]], rows);
+    }
+    default:
+      return "";
+  }
+}
+
+/** Unit economics metrics table with kind badges (template `.ue`). */
+export function ueTable(ue) {
+  return `<div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+${(ue.metrics ?? []).map((m) => `    <tr><td>${esc(m.label)}${cites(m.cites)}</td><td class="num">${esc(m.value)}${m.kind === "estimate" && !/est/i.test(m.value) ? " est." : ""}</td><td>${esc(m.formula || "As reported")}</td><td>${kindBadge(m.kind)}</td></tr>`).join("\n")}
+    </tbody>
+  </table></div>`;
 }
 
 /** Numbered key under the campus figure (template's "Where X plays / What sits around it"). */
@@ -90,10 +193,31 @@ function campusKey(f, name) {
   return `<div class="key">${plays ? `<div><h4>Where ${esc(name)} plays</h4><ol>${plays}</ol></div>` : ""}${adj ? `<div><h4>What sits around it</h4><ol>${adj}</ol></div>` : ""}</div>`;
 }
 
-export function figureHtml(f, index, number, name) {
-  const legend = typeof LEGENDS[f.type] === "function" ? LEGENDS[f.type](name) : LEGENDS[f.type];
+/** Static cells under the profit pool chart: rows not drawn as bars (unsized rows dashed), and the CPO key. */
+function poolExtras(f) {
+  const { left, right, cells } = poolPartition(f.rows);
+  const cell = (r) => r.kind === "unsized"
+    ? `<div class="cell unsized">${kindBadge(r.kind)}<b>Not sized</b><span class="it">${esc(r.item)}: ${esc(r.value)}</span>${r.cpo_effect ? `<span class="cpo">${esc(r.cpo_effect)}</span>` : ""}</div>`
+    : `<div class="cell">${kindBadge(r.kind)}<b>${esc(r.value)}</b><span class="it">${esc(r.item)} · ${esc(LAYER_LABEL[r.layer] ?? r.layer)}</span>${r.cpo_effect ? `<span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">Co-packaged optics:</b> ${esc(r.cpo_effect)}</span>` : ""}</div>`;
+  const key = [...left, ...right].map((i) => f.rows[i]).filter((r) => r.cpo_effect);
+  return `${cells.length ? `<div class="cells">${cells.map((i) => cell(f.rows[i])).join("")}</div>` : ""}${key.length ? `<ul class="cpo-key">${key.map((r) => `<li><b>${esc(r.item)}.</b> Co-packaged optics: ${esc(r.cpo_effect)}</li>`).join("")}</ul>` : ""}`;
+}
+
+export function figureHtml(f, index, number, name, spec) {
+  const legend = LEGENDS[f.type] ? LEGENDS[f.type](name) : "";
+  const self = name.split(/\s+/)[0];
+  let extra = "", attrs = "";
+  if (f.type === "where_they_play") extra = campusKey(f, name);
+  if (f.type === "unit_economics_bridge" && spec.unit_economics) extra = ueTable(spec.unit_economics);
+  if (f.type === "profit_pool") { const p = poolPartition(f.rows); attrs = ` data-pool-left="${p.left.join(",")}" data-pool-right="${p.right.join(",")}"`; extra = poolExtras(f); }
+  if (f.type === "peers") {
+    const m = layerMedians(f.rows);
+    attrs = ` data-medians='${esc(JSON.stringify(m))}'`;
+    extra = `<p class="medians">Layer medians, organic growth where given: ${Object.entries(m).map(([k, v]) => `${esc(LAYER_LABEL[k])} ${v}%`).join(" · ")}</p>`;
+  }
+  const caption = `Sources: ${(f.cites ?? []).map(esc).join(", ")}.${f.method ? ` Method: ${esc(f.method)}` : ""}`;
   return `
-<figure id="fig-${index}" data-fig-index="${index}" data-fig-type="${esc(f.type)}">
+<figure id="fig-${index}" data-fig-index="${index}" data-fig-type="${esc(f.type)}" data-self="${esc(self)}"${attrs}>
   <div class="fig-head">
     <div><h3>Figure ${number}. ${esc(f.title)}</h3>
     ${f.caption ? `<p>${esc(f.caption)}</p>` : ""}</div>
@@ -101,9 +225,9 @@ export function figureHtml(f, index, number, name) {
   </div>
   ${legend ? `<div class="legend">${legend}</div>` : ""}
   <div class="plot" id="plot-${index}"></div>
-  ${f.type === "where_they_play" ? campusKey(f, name) : ""}
-  <details><summary>View data table</summary><div class="tw">${dataTable(f)}</div></details>
-  <figcaption>Sources: ${(f.cites ?? []).map(esc).join(", ")}.</figcaption>
+  ${extra}
+  <details><summary>View data table</summary><div class="tw">${dataTable(f, spec)}</div></details>
+  <figcaption>${caption}</figcaption>
 </figure>`;
 }
 
@@ -121,7 +245,37 @@ export function selectFigures(spec, tier) {
   return { figures: figs, warnings };
 }
 
+/* Figure placement: each figure follows the first section whose heading (then kicker) matches its
+   type, trying the patterns in priority order; a figure with no match follows the last section. */
+export const AFFINITY = {
+  agreements_timeline: [/order book|agreement|contract|demand/i],
+  financials: [/numbers|financ|results|engine/i],
+  unit_economics_bridge: [/unit economics/i],
+  where_they_play: [/\bwhere\b.*\bplays?\b/i, /value chain|capacity|campus/i],
+  profit_pool: [/wallet|profit pool/i, /co-packaged|photonics|value chain/i],
+  peers: [/peer|compet/i],
+  signal_velocity: [/market dynamics|signal/i, /market|share price/i],
+};
+export function placeFigures(sections, figures) {
+  const at = new Map();
+  for (const fig of figures) {
+    let idx = -1;
+    for (const re of AFFINITY[fig.f.type] ?? []) {
+      idx = sections.findIndex((s) => re.test(s.heading ?? ""));
+      if (idx < 0) idx = sections.findIndex((s) => re.test(s.kicker ?? ""));
+      if (idx >= 0) break;
+    }
+    if (idx < 0) idx = sections.length - 1;
+    if (!at.has(idx)) at.set(idx, []);
+    at.get(idx).push(fig);
+  }
+  return at;
+}
+
+const isContinuation = (s, k) => k > 0 && (s.kicker ?? "") === "";
 const companyName = (spec) => String(spec.title ?? "").split(/[:,]/)[0].trim() || "the company";
+const firstSentenceBold = (t) => { const m = String(t ?? "").match(/^(.+?[.!?])(\s+[\s\S]*)?$/); return m ? `<b>${esc(m[1])}</b>${esc(m[2] ?? "")}` : esc(t); };
+const lastSentenceBold = (t) => { const m = String(t ?? "").match(/^([\s\S]*[.!?])\s+([^.!?]+[.!?])$/); return m ? `${esc(m[1])} <b>${esc(m[2])}</b>` : esc(t); };
 
 export function renderBriefing(spec, { tier = spec.tier || "standard", draft = true, assets = templateAssets(), client = readFileSync(CLIENT_PATH, "utf8") } = {}) {
   const name = companyName(spec);
@@ -132,9 +286,12 @@ export function renderBriefing(spec, { tier = spec.tier || "standard", draft = t
   const tierLabel = profile ? "Profile" : "Standard tier";
   const dateLong = longDate(spec.as_of);
 
+  // Logo: shown only with a data-URI logo; otherwise an empty, hidden container (no box, no text).
   const logo = spec.logo && /^data:image\//.test(spec.logo.src ?? "")
-    ? `<div class="logo-slot filled" id="cover-logo" data-logo-slot="company"><img src="${esc(spec.logo.src)}" alt="${esc(spec.logo.alt ?? name)}"></div>`
-    : `<div class="logo-slot" id="cover-logo" data-logo-slot="company" role="img" aria-label="${esc(name)} logo, 3.5 inches wide"><span>${esc(name)}</span></div>`;
+    ? `<div class="logo-slot" id="cover-logo"><img src="${esc(spec.logo.src)}" alt="${esc(spec.logo.alt ?? name)}"></div>`
+    : `<div class="logo-slot" id="cover-logo" hidden></div>`;
+  const punch = spec.punchline || "";
+  const deck = spec.subtitle && spec.subtitle.trim().toLowerCase() !== punch.trim().toLowerCase() ? `<p class="csub">${esc(spec.subtitle)}</p>` : "";
 
   const cover = `
 <section class="cover" aria-label="Cover">
@@ -144,7 +301,8 @@ export function renderBriefing(spec, { tier = spec.tier || "standard", draft = t
    <div>
     <p class="ctype">Company Briefing · ${esc(tierLabel)}</p>
     <h1>${esc(spec.title)}</h1>
-    ${spec.subtitle ? `<p class="csub">${esc(spec.subtitle)}</p>` : ""}
+    ${deck}
+    ${punch ? `<p class="punch">${lastSentenceBold(punch)}</p>` : ""}
    </div>
    ${logo}
   </div>
@@ -156,7 +314,7 @@ export function renderBriefing(spec, { tier = spec.tier || "standard", draft = t
 <header class="lead col">
   <p class="kicker">Company Briefing · ${esc(name)}</p>
   <p class="thesis">${esc(spec.thesis)}</p>
-  <p class="byline">${esc(spec.byline)} desk · Faraday Intelligence · Evidence cut-off ${esc(spec.as_of)} · ${src} sources: ${vrf} primary, ${src - vrf} secondary</p>
+  <p class="byline">${esc(spec.byline)} desk · Faraday Intelligence · Evidence cut-off ${esc(spec.as_of)} · ${src} sources: ${vrf} primary, ${src - vrf} secondary · Estimates are labelled</p>
 </header>`;
 
   const tiles = `
@@ -164,52 +322,94 @@ export function renderBriefing(spec, { tier = spec.tier || "standard", draft = t
 ${(spec.tiles ?? []).map((t) => `  <div class="tile"><b>${esc(t.value)}</b><span>${esc(t.label)}${cites(t.cites)}</span></div>`).join("\n")}
 </section>`;
 
-  const figByAfter = new Map();
-  figures.forEach(({ f, i }, k) => figByAfter.set(k, { f, i, number: k + 1 }));
   let body = "";
+  let figNo = 0;
+  let mainCount = 0;
+  const pageFigures = [];
+  const ue = !profile ? spec.unit_economics : null;
   if (!profile) {
-    (spec.sections ?? []).forEach((s, k) => {
-      const n = String(k + 1).padStart(2, "0");
-      body += `
+    const sections = (spec.sections ?? []).map((s) => ({ ...s }));
+    // Unit economics: the section whose heading names it, or a generated one after the second section.
+    let ueIdx = sections.findIndex((s) => /unit economics/i.test(s.heading ?? ""));
+    if (ue && ueIdx < 0) {
+      ueIdx = Math.min(2, sections.length);
+      sections.splice(ueIdx, 0, { heading: "Unit economics", kicker: "Is the build paying for itself?", paragraphs: [], generated: true });
+    }
+    let ueEnd = ueIdx;
+    while (ueIdx >= 0 && ueEnd + 1 < sections.length && isContinuation(sections[ueEnd + 1], ueEnd + 1)) ueEnd++;
+    const placed = placeFigures(sections, figures);
+    const hasBridge = figures.some(({ f }) => f.type === "unit_economics_bridge");
+    sections.forEach((s, k) => {
+      const paras = (s.paragraphs ?? []).map((p) => `  <p>${esc(p.text)}${cites(p.cites)}</p>`).join("\n");
+      if (isContinuation(s, k)) {
+        body += `
+<section class="col">
+  <h3>${esc(s.heading)}</h3>
+${paras}
+</section>`;
+      } else {
+        mainCount++;
+        body += `
 <div class="dbl"></div>
 <section class="col">
-  <h2><span class="n">${n} · ${esc(s.heading)}</span>${esc(s.kicker || s.heading)}</h2>
-${(s.paragraphs ?? []).map((p) => `  <p>${esc(p.text)}${cites(p.cites)}</p>`).join("\n")}
+  <h2><span class="n">${String(mainCount).padStart(2, "0")} · ${esc(s.heading)}</span>${esc(s.kicker || s.heading)}</h2>
+${paras}
 </section>`;
-      const fig = figByAfter.get(k);
-      if (fig) body += figureHtml(fig.f, fig.i, fig.number, name);
+      }
+      for (const fig of placed.get(k) ?? []) { figNo++; pageFigures.push(fig.f.type); body += figureHtml(fig.f, fig.i, figNo, name, spec); }
+      if (ue && k === ueEnd) {
+        if (!hasBridge) body += `\n<section class="col"><h3>Unit economics at a glance</h3></section>\n${ueTable(ue)}`;
+        body += `\n<section class="col">\n  <p class="verdict">${firstSentenceBold(ue.verdict)}${cites(ue.cites)}</p>\n</section>`;
+      }
     });
-    // figures beyond the section count follow the last section
-    for (let k = (spec.sections ?? []).length; k < figures.length; k++) { const fig = figByAfter.get(k); body += figureHtml(fig.f, fig.i, fig.number, name); }
   } else if (figures[0]) {
-    body += figureHtml(figures[0].f, figures[0].i, 1, name);
+    figNo = 1; pageFigures.push(figures[0].f.type);
+    body += figureHtml(figures[0].f, figures[0].i, 1, name, spec);
   }
 
   const changeView = profile ? "" : `
 <div class="dbl"></div>
 <section class="col">
-  <h2><span class="n">${String((spec.sections ?? []).length + 1).padStart(2, "0")} · What would change this view</span>${(spec.change_view ?? []).length === 3 ? "Three ways the thesis fails" : "Ways the thesis fails"}</h2>
+  <h2><span class="n">${String(mainCount + 1).padStart(2, "0")} · What would change this view</span>${(spec.change_view ?? []).length === 3 ? "Three ways the thesis fails" : "Ways the thesis fails"}</h2>
 ${(spec.change_view ?? []).map((c) => `  <p><b>${esc(c.title)}.</b> ${esc(c.text)}</p>`).join("\n")}
 </section>`;
 
+  const personas = PERSONAS.map(([key, id, label]) => {
+    const p = (spec.take?.personas ?? []).find((x) => x.persona === key);
+    return p ? `    <div class="persona" id="${id}" data-persona="${key}"><h3>${esc(label)}</h3><p>${esc(p.implication)}${cites(p.cites)}</p></div>` : "";
+  }).filter(Boolean);
   const take = `
 <div class="dbl"></div>
-<section class="take col">
+<section class="take">
   <h2>Faraday's Take</h2>
-  <p>${esc(spec.take?.position)}</p>
-  <p class="basis">${esc(spec.take?.basis)} Confidence: ${esc(spec.take?.confidence)}. This is market intelligence, not investment advice.</p>
+  <p class="col">${esc(spec.take?.position)}</p>
+${personas.length ? `  <div class="personas">\n${personas.join("\n")}\n  </div>` : ""}
+  <p class="basis col">${esc(spec.take?.basis)} Confidence: ${esc(spec.take?.confidence)}. This is market intelligence, not investment advice.</p>
 </section>`;
 
   const watchItems = profile ? (spec.watch ?? []).slice(0, 3) : (spec.watch ?? []);
-  const watchNo = profile ? "" : `${String((spec.sections ?? []).length + 2).padStart(2, "0")} · `;
+  const watchNo = profile ? "" : `${String(mainCount + 2).padStart(2, "0")} · `;
   const watch = `
 <div class="dbl"></div>
 <section>
   <h2 class="col"><span class="n">${watchNo}What to watch</span>Dated triggers</h2>
   <ul class="watch">
-${watchItems.map((w) => `    <li><span class="when">${esc(w.when)}${w.estimated ? " (est.)" : ""}</span><div>${esc(w.trigger)}${cites(w.cites)}</div></li>`).join("\n")}
+${watchItems.map((w) => `    <li><span class="when">${esc(w.when)}${w.estimated && !/\best\b/i.test(w.when) ? " (est.)" : ""}</span><div>${/[.!?]\s+\S/.test(w.trigger) ? firstSentenceBold(w.trigger) : esc(w.trigger)}${cites(w.cites)}</div></li>`).join("\n")}
   </ul>
 </section>`;
+
+  const vel = (spec.figures ?? []).find((f) => f.type === "signal_velocity" && (f.rows ?? []).length);
+  const velRaw = vel ? vel.rows.reduce((a, r) => a + (num(r.raw ?? r.n) ?? 0), 0) : null;
+  const method = profile ? "" : `
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>${src}</b><span>sources cited</span></div>
+    <div><b>${vrf}</b><span>primary releases and filings (VRF)</span></div>
+    ${velRaw != null ? `<div><b>${velRaw}</b><span>distinct headlines, ${esc(vel.rows[0].month)} to ${esc(vel.rows[vel.rows.length - 1].month)}, weighted by source tier</span></div>` : `<div><b>${src - vrf}</b><span>secondary publishers (SRC)</span></div>`}
+    <div><b>${figNo}</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked ${kindBadge("derived")} are Faraday arithmetic on reported numbers, with the formula shown. Figures marked ${kindBadge("estimate")} rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  ${(spec.derived ?? []).length ? `<details class="col"><summary>Calculated figures</summary><p class="thin">${spec.derived.map((d) => `${esc(d.value)} = ${esc(d.formula)} (inputs: ${(d.inputs ?? []).map((x) => `${esc(x.value)} ${esc(x.source)}`).join(", ")})`).join("; ")}.</p></details>` : ""}`;
 
   const sources = `
 <div class="dbl"></div>
@@ -225,15 +425,7 @@ ${(spec.sources ?? []).map((s) => {
   }).join("\n")}
     </tbody>
   </table></div>
-${profile ? "" : `
-  <h3>How this briefing was built</h3>
-  <div class="built">
-    <div><b>${src}</b><span>sources cited</span></div>
-    <div><b>${vrf}</b><span>primary filings and releases (VRF)</span></div>
-    <div><b>${src - vrf}</b><span>secondary publishers (SRC)</span></div>
-    <div><b>${figures.length}</b><span>figures drawn by code from the data in this page</span></div>
-  </div>`}
-  ${(spec.derived ?? []).length ? `<p class="col thin">Calculated figures: ${spec.derived.map((d) => `${esc(d.value)} = ${esc(d.formula)}`).join("; ")}.</p>` : ""}
+${method}
 </section>`;
 
   const json = JSON.stringify(spec).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
@@ -243,7 +435,7 @@ ${profile ? "" : `
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(spec.title)} · Faraday Company Briefing</title>
+<title>${esc(spec.title)} · Faraday Briefing Library</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${assets.fontsLink}
@@ -251,7 +443,7 @@ ${assets.fontsLink}
 </head>
 <body class="${profile ? "profile" : "standard"}">
 ${cover}
-${draft ? `<div class="draft"><div>Draft · not signed off · not for distribution</div></div>` : ""}
+${draft ? `<div class="signoff"><div>Not yet signed off · not for distribution</div></div>` : ""}
 <main>
 ${lead}
 ${tiles}
@@ -270,7 +462,7 @@ ${client}
 </body>
 </html>
 `;
-  return { html, warnings, figures: figures.map(({ f }) => f.type) };
+  return { html, warnings, figures: pageFigures };
 }
 
 function parseArgs(argv) {

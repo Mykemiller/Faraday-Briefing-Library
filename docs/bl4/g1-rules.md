@@ -92,7 +92,7 @@ watch list, sources); BL4-03 aligns the renderer to the template. The fixture wa
 `8ee4d2e2-f7ff-4f19-8831-73e792c13591` and eight cited artifacts, quoted verbatim in the evidence
 file. It passed with a 2,218-word body. For template v2 (FDY-577) the fixture gained the punchline, a unit
 economics section and block, Take personas, layered peers (the template's seven), weighted velocity rows and a
-profit pool figure; it now passes with a 2,984-word body and 6 figures. The new numbers come from S10–S20,
+profit pool figure; it now passes with a 2,987-word body and 7 figures (BL4-03 added the unit economics bridge figure and put the agreements, financials and where-they-play rows in the renderer's contract, `render.md`). The new numbers come from S10–S20,
 whose evidence text is compiled from the releases and reports the template cites (not verbatim; the evidence
 file's `_note` says so), and from 19 new `derived` entries. The Converge Digest CEO article (29 July 2026) the
 content calls S23 is already the fixture's S6, so it is reused rather than duplicated. Fixture source ids do not
