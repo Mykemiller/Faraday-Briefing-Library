@@ -52,20 +52,22 @@ Env: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (service_role JWT), optional `S
 
 Three passes; the committed CSVs are the third. Nothing written to Supabase (migration not applied).
 
-| Measure (top 200 by mentions_30d) | Before | Proposed after | Target (FDY-567) |
-|---|---|---|---|
-| `website_url` filled | 86 (43%) | 139 (69.5%) — 53 new, all verified 200 + page names company | 90% |
-| `company_cik` | 101 | 116 (+15 unambiguous) | every SEC filer |
-| Public with an IR page | — | 63 of 142 | — |
-| Public with a latest investor presentation | 0 | 34 of 142 (24%) | 70% |
-| Non-SEC Public with an IR annual report | 0 | 16 | 80% |
-| Review rows (never written) | — | 76 (37 website, 23 Wikidata ambiguity, 9 ticker disagreement, 7 CIK) | — |
+| Measure (top 200 by mentions_30d) | Before | Proposed after | Original target | Amended target (2026-12-01) |
+|---|---|---|---|---|
+| `website_url` filled | 86 (43%) | 139 (69.5%) — 53 new, all verified 200 + page names company | 90% | ≥ 65% |
+| `company_cik` | 101 | 116 (+15 unambiguous) | every SEC filer | every unambiguous SEC filer |
+| Public with an IR page | — | 63 of 142 | — | — |
+| Public with a latest investor presentation | 0 | 34 of 142 (24%) | 70% | ≥ 20% |
+| Non-SEC Public with an IR annual report | 0 | 12 of 29 (41%; 16 rows) | 80% | ≥ 35% |
+| Review rows (never written) | — | 76 (37 website, 23 Wikidata ambiguity, 9 ticker disagreement, 7 CIK) | — | — |
 
 Pass 1 → 2 → 3 changes: a URL in the User-Agent tripped CDN bot rules (equinix.com 403) → plain UA;
 same-named Wikidata entities are disambiguated only by which entity's own site verifies; Wikidata
 candidates must carry an organisation property (pass 2 matched "Snowflake" to snowflake.torproject.org);
 Wikidata ticker strings cleaned ("AVGO — NASDAQ" → "AVGO"); a ticker hit whose SEC title is an expansion
 (IBM) is accepted only when Wikidata P5531 agrees.
+
+**Targets amended 2026-12-01 19:59 CT (Myke: "Lower to measured").** Amended targets are floors set just under the measured dry run, so a regression fails them; raising them needs a search API or a browser-rendering fetcher (new vendor + secret).
 
 Why the targets are not reachable with this design (honest read, not a tuning gap):
 - **Bot walls.** ~31 of 200 have no candidate that returns 200 (oracle.com, vertiv.com, dell, blackstone, abc.xyz
