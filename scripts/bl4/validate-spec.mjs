@@ -22,6 +22,9 @@ export const CODES = [
   "schema_invalid", "thesis_missing", "take_no_position", "watch_backward", "number_mismatch",
   "cite_missing", "no_primary", "source_unusable", "internal_code_in_body", "figures_short",
   "length_range", "future_dated",
+  // Template v2 (FDY-577)
+  "punchline_missing", "persona_take_missing", "unit_economics_missing", "estimate_unlabeled",
+  "peers_ungrouped", "velocity_unweighted", "profit_pool_missing", "scaffolding_in_body",
 ];
 
 export const LIMITS = {
@@ -31,7 +34,16 @@ export const LIMITS = {
   figures_min_standard: 4,
   figure_rows_min: 3,
   words: { standard: { min: 1800, max: 3200 }, profile: { min: 450, max: 800 } },
+  punchline: { min: 12, max: 40 },
+  persona_implication_min: 25,
+  personas: ["hyperscale_procurement", "institutional_investors", "competing_vendors"],
+  unit_economics_keys: ["incremental_margin", "capex_to_sales", "incremental_roic"],
+  absorption_rows_min: 2,
 };
+
+// Template scaffolding that must never reach a published page (FDY-577 critique 8).
+export const SCAFFOLDING_RE =
+  /\b(IDF placement|estate query|proof of concept|placeholder|stand-?ins? for|lorem ipsum|TODO|TBD)\b|Tiempos|Söhne|\bDRAFT\b/i;
 
 // ------------------------------------------------------------------------------------------ helpers
 
@@ -180,6 +192,8 @@ function bodyText(spec) {
   const parts = [spec.thesis];
   for (const s of spec.sections ?? []) for (const p of s.paragraphs ?? []) parts.push(p.text);
   parts.push(spec.take?.position, spec.take?.basis);
+  for (const p of spec.take?.personas ?? []) parts.push(p.implication);
+  parts.push(spec.unit_economics?.verdict);
   for (const c of spec.change_view ?? []) parts.push(c.text);
   return parts.filter(Boolean).join(" ");
 }
@@ -244,6 +258,13 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
     ...needCites,
     ...spec.watch.map((w, i) => [`watch[${i}]`, w.cites]),
     ...spec.derived.flatMap((d, i) => d.inputs.map((x, j) => [`derived[${i}].inputs[${j}]`, [x.source]])),
+    ...spec.take.personas.map((p, i) => [`take.personas[${i}]`, p.cites]),
+    ...(spec.unit_economics
+      ? [
+          ["unit_economics", spec.unit_economics.cites],
+          ...spec.unit_economics.metrics.map((m, i) => [`unit_economics.metrics[${i}]`, m.cites]),
+        ]
+      : []),
   ];
   for (const [where, cites] of allCites) {
     for (const c of cites) if (!sourceIds.has(c)) add("cite_missing", `${where} cites ${c}, which is not in sources`);
@@ -302,6 +323,21 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
   spec.figures.forEach((f, i) =>
     f.rows.forEach((r, j) => checkNumbers(`figures[${i}].rows[${j}]`, flattenStrings(r).join(" "), f.cites)),
   );
+  spec.take.personas.forEach((p, i) =>
+    checkNumbers(`take.personas[${i}]`, p.implication, p.cites.length ? p.cites : null),
+  );
+  if (spec.unit_economics) {
+    const ue = spec.unit_economics;
+    const ueCites = ue.cites.length ? ue.cites : null;
+    ue.metrics.forEach((m, i) =>
+      checkNumbers(`unit_economics.metrics[${i}]`, `${m.label} ${m.value}`, m.cites.length ? m.cites : ueCites),
+    );
+    // A scenario's name states its assumption ("sales -10%"); only its outputs are checked.
+    ue.absorption.forEach((r, i) =>
+      checkNumbers(`unit_economics.absorption[${i}]`, `${r.sales} ${r.net_income} ${r.margin}`, ueCites),
+    );
+    checkNumbers("unit_economics.verdict", ue.verdict, ueCites);
+  }
   spec.watch.forEach((w, i) =>
     checkNumbers(`watch[${i}]`, `${w.when} ${w.trigger}`, w.cites.length ? w.cites : null),
   );
@@ -350,10 +386,126 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
   };
   scan(rest, "$");
 
+  // ---------------------------------------------------------------- Template v2 rules (FDY-577)
+  const standard = spec.tier === "standard";
+  const rowErrs = (def, row) => schemaErrors(schema.$defs[def], row, schema);
+
+  // punchline_missing
+  const punch = String(spec.punchline ?? "").trim();
+  const pnw = wordCount(punch);
+  if (!punch) add("punchline_missing", "no punchline");
+  else if (pnw < LIMITS.punchline.min || pnw > LIMITS.punchline.max) {
+    add("punchline_missing", `punchline is ${pnw} words; needs ${LIMITS.punchline.min}–${LIMITS.punchline.max}`);
+  } else if (punch.toLowerCase() === String(spec.subtitle ?? "").trim().toLowerCase()) {
+    add("punchline_missing", "punchline repeats the subtitle");
+  }
+
+  // persona_take_missing (standard)
+  if (standard) {
+    const ps = spec.take.personas;
+    const names = new Set(ps.map((p) => p.persona));
+    if (ps.length !== 3 || names.size !== 3 || !LIMITS.personas.every((n) => names.has(n))) {
+      add("persona_take_missing", `take.personas has ${ps.length} entries (${[...names].join(", ") || "none"}); needs one each of ${LIMITS.personas.join(", ")}`);
+    }
+    ps.forEach((p, i) => {
+      const n = wordCount(p.implication);
+      if (n < LIMITS.persona_implication_min) add("persona_take_missing", `take.personas[${i}] implication is ${n} words (min ${LIMITS.persona_implication_min})`);
+    });
+  }
+
+  // unit_economics_missing (standard)
+  const ue = spec.unit_economics;
+  if (standard) {
+    if (!ue) add("unit_economics_missing", "unit_economics is null");
+    else {
+      const keys = new Set(ue.metrics.map((m) => m.key));
+      const missing = LIMITS.unit_economics_keys.filter((k) => !keys.has(k));
+      if (missing.length) add("unit_economics_missing", `unit_economics.metrics lacks ${missing.join(", ")}`);
+      if (ue.absorption.length < LIMITS.absorption_rows_min) {
+        add("unit_economics_missing", `unit_economics.absorption has ${ue.absorption.length} rows; needs ${LIMITS.absorption_rows_min}`);
+      }
+    }
+  }
+
+  // estimate_unlabeled
+  if (ue) {
+    ue.metrics.forEach((m, i) => {
+      if (m.kind !== "reported" && !m.formula.trim()) add("estimate_unlabeled", `unit_economics.metrics[${i}] is ${m.kind} with no formula`);
+    });
+    ue.absorption.forEach((r, i) => {
+      if (r.kind !== "estimate") add("estimate_unlabeled", `unit_economics.absorption[${i}] is ${r.kind}, not estimate`);
+    });
+  }
+  spec.figures.forEach((f, i) => {
+    if (f.type !== "profit_pool") return;
+    f.rows.forEach((r, j) => {
+      if ((r?.kind === "estimate" || r?.kind === "company_estimate") && !/est/i.test(String(r.value ?? ""))) {
+        add("estimate_unlabeled", `figures[${i}].rows[${j}] is ${r.kind} but its value "${r.value}" does not say est.`);
+      }
+    });
+  });
+
+  // peers_ungrouped
+  spec.figures.forEach((f, i) => {
+    if (f.type !== "peers") return;
+    f.rows.forEach((r, j) => {
+      const e = rowErrs("peers_row", r);
+      if (e.length) add("peers_ungrouped", `figures[${i}].rows[${j}]: ${e.slice(0, 3).join("; ")}`);
+    });
+    const layers = new Set(f.rows.map((r) => r?.layer));
+    if (!layers.has("passive") || !layers.has("active_system")) {
+      add("peers_ungrouped", `figures[${i}] needs both passive and active_system rows; has ${[...layers].join(", ") || "none"}`);
+    }
+  });
+
+  // velocity_unweighted
+  spec.figures.forEach((f, i) => {
+    if (f.type !== "signal_velocity") return;
+    if (!String(f.method ?? "").trim()) add("velocity_unweighted", `figures[${i}] has no method describing the weights`);
+    f.rows.forEach((r, j) => {
+      const e = rowErrs("signal_velocity_row", r);
+      if (e.length) add("velocity_unweighted", `figures[${i}].rows[${j}]: ${e.slice(0, 3).join("; ")}`);
+    });
+  });
+
+  // profit_pool_missing (row shape is checked on every tier; presence only on standard)
+  const pools = spec.figures.map((f, i) => [f, i]).filter(([f]) => f.type === "profit_pool");
+  for (const [f, i] of pools) {
+    f.rows.forEach((r, j) => {
+      const e = rowErrs("profit_pool_row", r);
+      if (e.length) add("profit_pool_missing", `figures[${i}].rows[${j}]: ${e.slice(0, 3).join("; ")}`);
+    });
+  }
+  if (standard) {
+    if (!pools.length) add("profit_pool_missing", "no profit_pool figure");
+    for (const [f, i] of pools) {
+      if (!f.rows.some((r) => r?.layer === "passive")) add("profit_pool_missing", `figures[${i}] has no passive row`);
+      if (!f.rows.some((r) => String(r?.cpo_effect ?? "").trim())) add("profit_pool_missing", `figures[${i}] has no row with a cpo_effect`);
+    }
+  }
+
+  // scaffolding_in_body (every string except sources[].url and sources[].title)
+  const scanScaffold = (v, path) => {
+    if (typeof v === "string") {
+      const m = v.match(SCAFFOLDING_RE);
+      if (m) add("scaffolding_in_body", `${path}: "${m[0]}"`);
+    } else if (Array.isArray(v)) v.forEach((x, i) => scanScaffold(x, `${path}[${i}]`));
+    else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => scanScaffold(x, `${path}.${k}`));
+  };
+  const { sources: srcs, ...notSources } = spec;
+  scanScaffold(notSources, "$");
+  srcs.forEach((s, i) => {
+    const { url, title, ...restSrc } = s;
+    scanScaffold(restSrc, `$.sources[${i}]`);
+  });
+
   return {
     result: blockers.length ? "FAIL" : "PASS",
     blockers,
-    stats: { thesis_words: tw, take_position_words: pw, watch_forward: forward, body_words: words, figures: spec.figures.length },
+    stats: {
+      thesis_words: tw, take_position_words: pw, watch_forward: forward, body_words: words, figures: spec.figures.length,
+      punchline_words: pnw, personas: spec.take.personas.length,
+    },
   };
 }
 

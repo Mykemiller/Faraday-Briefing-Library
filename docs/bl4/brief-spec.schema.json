@@ -2,21 +2,64 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://library.faraday-intelligence.ai/schemas/bl4/brief-spec.schema.json",
   "title": "BL4 brief spec",
-  "description": "The one structured document a BL4 company briefing is generated as. G1 (scripts/bl4/validate-spec.mjs) checks it before any page is rendered. Rules: docs/bl4/g1-rules.md.",
+  "description": "The one structured document a BL4 company briefing is generated as. G1 (scripts/bl4/validate-spec.mjs) checks it before any page is rendered. Rules: docs/bl4/g1-rules.md. Figure rows are typed per figure type in $defs (peers_row, signal_velocity_row, profit_pool_row); G1 checks rows against those defs inside the matching rule, so a bad row fails with that rule's code rather than schema_invalid.",
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "company_uid", "title", "subtitle", "tier", "as_of", "byline", "thesis", "tiles", "sections",
-    "figures", "take", "change_view", "watch", "sources", "derived", "logo", "change_log"
+    "company_uid",
+    "title",
+    "subtitle",
+    "punchline",
+    "tier",
+    "as_of",
+    "byline",
+    "thesis",
+    "tiles",
+    "sections",
+    "figures",
+    "take",
+    "unit_economics",
+    "change_view",
+    "watch",
+    "sources",
+    "derived",
+    "logo",
+    "change_log"
   ],
   "properties": {
-    "company_uid": { "type": "string", "pattern": "^cmp_[0-9a-f]{16}$" },
-    "title": { "type": "string", "minLength": 1 },
-    "subtitle": { "type": "string" },
-    "tier": { "type": "string", "enum": ["standard", "profile"] },
-    "as_of": { "type": "string", "format": "date" },
-    "byline": { "type": "string", "minLength": 1 },
-    "thesis": { "type": "string" },
+    "company_uid": {
+      "type": "string",
+      "pattern": "^cmp_[0-9a-f]{16}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "punchline": {
+      "type": "string",
+      "description": "Cover line carrying the commercial implication; 12 to 40 words and not the subtitle (G1 punchline_missing)."
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "profile"
+      ]
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "byline": {
+      "type": "string",
+      "minLength": 1
+    },
+    "thesis": {
+      "type": "string"
+    },
     "tiles": {
       "type": "array",
       "minItems": 4,
@@ -24,11 +67,23 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["value", "label", "cites"],
+        "required": [
+          "value",
+          "label",
+          "cites"
+        ],
         "properties": {
-          "value": { "type": "string", "minLength": 1 },
-          "label": { "type": "string", "minLength": 1 },
-          "cites": { "$ref": "#/$defs/cites" }
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cites": {
+            "$ref": "#/$defs/cites"
+          }
         }
       }
     },
@@ -38,20 +93,37 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["heading", "kicker", "paragraphs"],
+        "required": [
+          "heading",
+          "kicker",
+          "paragraphs"
+        ],
         "properties": {
-          "heading": { "type": "string", "minLength": 1 },
-          "kicker": { "type": "string" },
+          "heading": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kicker": {
+            "type": "string"
+          },
           "paragraphs": {
             "type": "array",
             "minItems": 1,
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["text", "cites"],
+              "required": [
+                "text",
+                "cites"
+              ],
               "properties": {
-                "text": { "type": "string", "minLength": 1 },
-                "cites": { "$ref": "#/$defs/cites" }
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cites": {
+                  "$ref": "#/$defs/cites"
+                }
               }
             }
           }
@@ -63,27 +135,219 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["type", "title", "caption", "rows", "cites"],
+        "required": [
+          "type",
+          "title",
+          "caption",
+          "rows",
+          "cites"
+        ],
         "properties": {
           "type": {
             "type": "string",
-            "enum": ["where_they_play", "agreements_timeline", "financials", "peers", "signal_velocity"]
+            "enum": [
+              "where_they_play",
+              "agreements_timeline",
+              "financials",
+              "peers",
+              "signal_velocity",
+              "unit_economics_bridge",
+              "profit_pool"
+            ]
           },
-          "title": { "type": "string", "minLength": 1 },
-          "caption": { "type": "string" },
-          "rows": { "type": "array", "items": { "type": "object" } },
-          "cites": { "$ref": "#/$defs/cites" }
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "caption": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string",
+            "description": "How the figure was computed. Required non-empty on signal_velocity (the weights)."
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Row shape depends on type: peers -> $defs/peers_row, signal_velocity -> $defs/signal_velocity_row, profit_pool -> $defs/profit_pool_row. Other types are free-form."
+          },
+          "cites": {
+            "$ref": "#/$defs/cites"
+          }
         }
       }
     },
     "take": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["position", "basis", "confidence"],
+      "required": [
+        "position",
+        "basis",
+        "confidence",
+        "personas"
+      ],
       "properties": {
-        "position": { "type": "string" },
-        "basis": { "type": "string" },
-        "confidence": { "type": "string", "enum": ["low", "moderate", "high"] }
+        "position": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "low",
+            "moderate",
+            "high"
+          ]
+        },
+        "personas": {
+          "type": "array",
+          "maxItems": 3,
+          "description": "Exactly 3 on standard tier (G1 persona_take_missing); may be [] on profile tier.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "persona",
+              "implication",
+              "cites"
+            ],
+            "properties": {
+              "persona": {
+                "type": "string",
+                "enum": [
+                  "hyperscale_procurement",
+                  "institutional_investors",
+                  "competing_vendors"
+                ]
+              },
+              "implication": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cites": {
+                "$ref": "#/$defs/cites"
+              }
+            }
+          }
+        }
+      }
+    },
+    "unit_economics": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Unit economics and capital-intensity bridge. Required (non-null) on standard tier (G1 unit_economics_missing); null allowed on profile tier.",
+      "additionalProperties": false,
+      "required": [
+        "metrics",
+        "absorption",
+        "verdict",
+        "cites"
+      ],
+      "properties": {
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "label",
+              "value",
+              "kind",
+              "formula",
+              "cites"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "enum": [
+                  "incremental_margin",
+                  "capex_to_sales",
+                  "incremental_roic",
+                  "customer_funding",
+                  "other"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "reported",
+                  "derived",
+                  "estimate"
+                ]
+              },
+              "formula": {
+                "type": "string",
+                "description": "Required non-empty when kind is not reported (G1 estimate_unlabeled); may be empty when reported."
+              },
+              "cites": {
+                "$ref": "#/$defs/cites"
+              }
+            }
+          }
+        },
+        "absorption": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "scenario",
+              "sales",
+              "net_income",
+              "margin",
+              "kind"
+            ],
+            "properties": {
+              "scenario": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sales": {
+                "type": "string",
+                "minLength": 1
+              },
+              "net_income": {
+                "type": "string",
+                "minLength": 1
+              },
+              "margin": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "reported",
+                  "derived",
+                  "estimate"
+                ],
+                "description": "Must be \"estimate\" (G1 estimate_unlabeled). An enum, not a const, so a wrong value fails with that rule's code rather than schema_invalid."
+              }
+            }
+          }
+        },
+        "verdict": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cites": {
+          "$ref": "#/$defs/cites"
+        }
       }
     },
     "change_view": {
@@ -93,10 +357,19 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["title", "text"],
+        "required": [
+          "title",
+          "text"
+        ],
         "properties": {
-          "title": { "type": "string", "minLength": 1 },
-          "text": { "type": "string", "minLength": 1 }
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
@@ -105,13 +378,35 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["when", "date", "estimated", "trigger", "cites"],
+        "required": [
+          "when",
+          "date",
+          "estimated",
+          "trigger",
+          "cites"
+        ],
         "properties": {
-          "when": { "type": "string", "minLength": 1 },
-          "date": { "type": ["string", "null"], "format": "date" },
-          "estimated": { "type": "boolean" },
-          "trigger": { "type": "string", "minLength": 1 },
-          "cites": { "$ref": "#/$defs/cites" }
+          "when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "estimated": {
+            "type": "boolean"
+          },
+          "trigger": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cites": {
+            "$ref": "#/$defs/cites"
+          }
         }
       }
     },
@@ -121,14 +416,41 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "title", "url", "date", "tier", "used_for"],
+        "required": [
+          "id",
+          "title",
+          "url",
+          "date",
+          "tier",
+          "used_for"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^S[1-9][0-9]*$" },
-          "title": { "type": "string", "minLength": 1 },
-          "url": { "type": "string", "minLength": 1 },
-          "date": { "type": "string", "format": "date" },
-          "tier": { "type": "string", "enum": ["VRF", "SRC"] },
-          "used_for": { "type": "string" }
+          "id": {
+            "type": "string",
+            "pattern": "^S[1-9][0-9]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "VRF",
+              "SRC"
+            ]
+          },
+          "used_for": {
+            "type": "string"
+          }
         }
       }
     },
@@ -137,20 +459,39 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["value", "formula", "inputs"],
+        "required": [
+          "value",
+          "formula",
+          "inputs"
+        ],
         "properties": {
-          "value": { "type": "string", "minLength": 1 },
-          "formula": { "type": "string", "minLength": 1 },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 1
+          },
           "inputs": {
             "type": "array",
             "minItems": 1,
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["value", "source"],
+              "required": [
+                "value",
+                "source"
+              ],
               "properties": {
-                "value": { "type": "string", "minLength": 1 },
-                "source": { "type": "string", "pattern": "^S[1-9][0-9]*$" }
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "pattern": "^S[1-9][0-9]*$"
+                }
               }
             }
           }
@@ -158,20 +499,174 @@
       }
     },
     "logo": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
-      "required": ["src", "alt"],
+      "required": [
+        "src",
+        "alt"
+      ],
       "properties": {
-        "src": { "type": "string", "pattern": "^data:image/" },
-        "alt": { "type": "string" }
+        "src": {
+          "type": "string",
+          "pattern": "^data:image/"
+        },
+        "alt": {
+          "type": "string"
+        }
       }
     },
-    "change_log": { "type": "string" }
+    "change_log": {
+      "type": "string"
+    }
   },
   "$defs": {
     "cites": {
       "type": "array",
-      "items": { "type": "string", "pattern": "^S[1-9][0-9]*$" }
+      "items": {
+        "type": "string",
+        "pattern": "^S[1-9][0-9]*$"
+      }
+    },
+    "peers_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "company",
+        "layer",
+        "currency",
+        "growth",
+        "growth_basis"
+      ],
+      "properties": {
+        "company": {
+          "type": "string",
+          "minLength": 1
+        },
+        "segment": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string",
+          "enum": [
+            "passive",
+            "active_system"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "growth": {
+          "type": "number"
+        },
+        "growth_basis": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "organic"
+          ]
+        },
+        "revenue": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "signal_velocity_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "month",
+        "raw",
+        "weighted",
+        "by_theme"
+      ],
+      "properties": {
+        "month": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw": {
+          "type": "number"
+        },
+        "weighted": {
+          "type": "number"
+        },
+        "by_theme": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operating",
+            "market",
+            "other"
+          ],
+          "properties": {
+            "operating": {
+              "type": "number"
+            },
+            "market": {
+              "type": "number"
+            },
+            "other": {
+              "type": "number"
+            }
+          }
+        },
+        "event": {
+          "type": "string"
+        }
+      }
+    },
+    "profit_pool_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layer",
+        "item",
+        "value",
+        "unit",
+        "kind",
+        "cpo_effect"
+      ],
+      "properties": {
+        "layer": {
+          "type": "string",
+          "enum": [
+            "passive",
+            "active_system",
+            "compute"
+          ]
+        },
+        "item": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "derived",
+            "estimate",
+            "company_estimate",
+            "unsized"
+          ]
+        },
+        "cpo_effect": {
+          "type": "string"
+        }
+      }
     }
   }
 }
