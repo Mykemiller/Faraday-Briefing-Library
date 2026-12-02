@@ -314,6 +314,23 @@ export function createSupabaseDb(client, { briefingResolve = true } = {}) {
     return { resolved: true, kind: 'moratorium', id: m.moratorium_id, text: parts.join('\n'), title: `Moratorium Nation inventory — ${m.jurisdiction_name} (${m.moratorium_id})`, published_at: m.date_enacted_iso ?? null, dates: [m.date_enacted_iso].filter(Boolean) };
   }
 
+  /** FDY-340: a PUC docket filing cited by its puc_signals id (the lane's `puc` source). Text mirrors the evidence builder. */
+  async function resolvePuc(ref) {
+    const g = await maybe(client.from('puc_signals').select('id, filing_id, signal_text, magnitude_mw, extracted_at').eq('id', ref.id).maybeSingle());
+    if (!g?.filing_id) return { resolved: false };
+    const f = await maybe(client.from('puc_filings').select('id, docket_id, filed_date, doc_title, filing_party, source_url').eq('id', g.filing_id).maybeSingle());
+    if (!f) return { resolved: false };
+    const d = f.docket_id ? await maybe(client.from('puc_dockets').select('id, docket_number, docket_title, utility_name, source_url, hearing_date, comment_deadline, decision_due_date').eq('id', f.docket_id).maybeSingle()) : null;
+    const parts = [];
+    if (d?.docket_title) parts.push(`Docket ${d.docket_number}: ${decodeEntities(d.docket_title)}.`);
+    if (f.doc_title) parts.push(`Filing of ${f.filed_date ?? 'undated'}${f.filing_party ? ` by ${decodeEntities(f.filing_party)}` : ''}: ${decodeEntities(f.doc_title).replace(/[.]$/, '')}.`);
+    if (g.magnitude_mw) parts.push(`Recorded magnitude: ${g.magnitude_mw} MW.`);
+    const cal = [['hearing', d?.hearing_date], ['comment deadline', d?.comment_deadline], ['decision due', d?.decision_due_date]].filter(([, v]) => v);
+    if (cal.length) parts.push(`Docket ${d.docket_number} calendar: ${cal.map(([k, v]) => `${k} ${String(v).slice(0, 10)}`).join('; ')}.`);
+    if (g.signal_text) parts.push(String(g.signal_text));
+    return { resolved: true, kind: 'puc', id: g.id, text: parts.join('\n'), title: `${d?.docket_number ?? ''} · ${decodeEntities(f.doc_title ?? d?.docket_title ?? '')}`.trim(), published_at: f.filed_date ?? null, dates: [f.filed_date, ...cal.map(([, v]) => v)].filter(Boolean) };
+  }
+
   async function resolveLive(url, ref = null) {
     const cacheKey = `${ref?.kind ?? ''}:${ref?.id ?? ''}:${url}`;
     if (cache.has(cacheKey)) return cache.get(cacheKey);
@@ -322,6 +339,7 @@ export function createSupabaseDb(client, { briefingResolve = true } = {}) {
     if (jw) res = await resolveJw(jw[1], jw[2] ?? null);
     else if (ref?.kind === 'record' && ref.id && /^https?:\/\/faraday\.ai\/records\//i.test(url)) res = await resolveEntity(ref);
     else if (ref?.kind === 'moratorium' && ref.id) res = await resolveMoratorium(ref);
+    else if (ref?.kind === 'puc' && ref.id) res = await resolvePuc(ref);
     else if (/^https?:\/\//i.test(normaliseUrl(url))) {
       res = await resolveHttp(url, ref);
       if (!res.resolved && ref?.kind === 'record' && ref.id) res = await resolveEntity(ref); // a company cited by its website url

@@ -682,7 +682,11 @@ export async function runLane({ lane, quota = undefined, dryRun = false, census 
     // FDY-340: --requeue on a Standard/Deep lane redrafts the review chain's non-parked requeue entries at
     // their next_version. The id-order cursor is never moved; the requeue entries are left for the review chain.
     const requeue = Array.isArray(laneRow?.cursor?.requeue) ? laneRow.cursor.requeue : [];
-    const live = requeue.filter((e) => !(e?.parked === true || e?.parked === 'true') && Number.isInteger(Number(e?.next_version)) && Number(e?.next_version) >= 2);
+    // One pick per brief: a brief can carry several entries (v2→3 at G2, then v3→4 at G1); the highest next_version wins.
+    const liveAll = requeue.filter((e) => !(e?.parked === true || e?.parked === 'true') && Number.isInteger(Number(e?.next_version)) && Number(e?.next_version) >= 2);
+    const top = new Map();
+    for (const e of liveAll) if (!top.has(String(e.briefing_id)) || Number(e.next_version) > Number(top.get(String(e.briefing_id)).next_version)) top.set(String(e.briefing_id), e);
+    const live = [...top.values()];
     const wanted = (id) => !ids || ids.some((p) => String(id).startsWith(p));
     const rows = await db.getBriefsByIds(live.map((e) => String(e.briefing_id)).filter(wanted));
     const byId = new Map(rows.map((b) => [String(b.id), b]));

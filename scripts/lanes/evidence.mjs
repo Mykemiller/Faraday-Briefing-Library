@@ -487,10 +487,17 @@ function jwItems(raw, jurisdiction) {
     if (!parts.length && m.legal_basis) parts.push(`${decodeEntities(m.legal_basis)}.`);
     if (m.trigger_text) parts.push(`Recorded trigger: ${decodeEntities(m.trigger_text).replace(/[.]$/, '')}.`);
     if (!parts.length) continue;
+    // FDY-340: the recorded term feeds dated watch rows (moratorium expiry); printed verbatim, never computed.
+    // Editorial markers the inventory carries ("[VERIFY: …]", possibly unterminated) are never printed.
+    const dur = m.duration ? decodeEntities(m.duration).replace(/\[(?:VERIFY|TODO|CHECK|NOTE)\b[^\]]*(?:\]|$)/gi, '').replace(/\s+/g, ' ').trim().replace(/[.;,]\s*$/, '') : '';
+    if (dur) parts.push(`Recorded duration: ${dur}.`);
     items.push({
       ref_kind: 'moratorium',
       id: m.moratorium_id,
       date: m.date_enacted_iso ?? null,
+      duration_days: m.duration_days ?? null,
+      duration_kind: m.duration_kind ?? null,
+      enacted_status: m.enacted_status ?? null,
       publisher: 'Moratorium Nation (CC-BY-4.0)',
       headline: `${m.jurisdiction_name}${m.jurisdiction_type ? ` (${m.jurisdiction_type})` : ''}: data center moratorium ${m.enacted_status ? `— ${m.enacted_status}` : ''}`.trim(),
       text: parts,
@@ -513,10 +520,14 @@ function jwItems(raw, jurisdiction) {
     if (p.docket_title) text.push(`Docket ${p.docket_number}: ${decodeEntities(p.docket_title)}.`);
     if (p.doc_title) text.push(`Filing of ${p.filed_date ?? 'undated'}${p.filing_party ? ` by ${decodeEntities(p.filing_party)}` : ''}: ${decodeEntities(p.doc_title).replace(/[.]$/, '')}.`);
     if (p.magnitude_mw) text.push(`Recorded magnitude: ${p.magnitude_mw} MW.`);
+    // FDY-340: docket calendar (puc_dockets hearing / comment / decision dates) feeds dated watch rows.
+    const calendar = [['hearing', p.hearing_date], ['comment deadline', p.comment_deadline], ['decision due', p.decision_due_date]].filter(([, d]) => d).map(([kind, date]) => ({ kind, date: isoDate(date) }));
+    if (calendar.length) text.push(`Docket ${p.docket_number} calendar: ${calendar.map((c) => `${c.kind} ${c.date}`).join('; ')}.`);
     if (!text.length) continue;
     items.push({
       ref_kind: 'puc',
       id: p.id,
+      calendar,
       date: p.filed_date ?? isoDate(p.extracted_at),
       publisher: 'State utility commission docket',
       headline: `Docket ${p.docket_number} — ${clip(p.doc_title || p.docket_title, 90)}`,
@@ -1033,13 +1044,13 @@ export function createSupabaseEvidence(client, limits = LIMITS) {
         const jw = { moratoria: [], puc: [], permit_events: [], facilities: [], incentives: [] };
         if (isState) {
           const st = j.state_abbr;
-          jw.moratoria = (await client.from('moratorium_nation_inventory').select('moratorium_id, jurisdiction_name, jurisdiction_type, date_enacted_iso, duration, legal_basis, trigger_text, current_status, activity_level, enacted_status, raw, release_tag').eq('state_abbr', st).order('date_enacted_iso', { ascending: false }).then(must)).map((m) => ({ ...m, source_url: m.raw?.source_url ?? null, raw: undefined }));
+          jw.moratoria = (await client.from('moratorium_nation_inventory').select('moratorium_id, jurisdiction_name, jurisdiction_type, date_enacted_iso, duration, duration_days, duration_kind, legal_basis, trigger_text, current_status, activity_level, enacted_status, raw, release_tag').eq('state_abbr', st).order('date_enacted_iso', { ascending: false }).then(must)).map((m) => ({ ...m, source_url: m.raw?.source_url ?? null, raw: undefined }));
           if (j.fips_code) {
             const sigs = await client.from('puc_signals').select('id, filing_id, signal_type, keyword, signal_text, jps_dimension, magnitude_mw, extracted_at').eq('state_fips', j.fips_code).gte('extracted_at', window.from.toISOString()).order('extracted_at', { ascending: false }).limit(80).then(must);
             const fids = [...new Set(sigs.map((s) => s.filing_id).filter(Boolean))];
             const filings = fids.length ? await client.from('puc_filings').select('id, docket_id, filed_date, doc_title, filing_party, source_url, dc_relevant').in('id', fids).then(must) : [];
             const dids = [...new Set(filings.map((f) => f.docket_id).filter(Boolean))];
-            const dockets = dids.length ? await client.from('puc_dockets').select('id, docket_number, docket_title, utility_name, source_url, dc_relevant').in('id', dids).then(must) : [];
+            const dockets = dids.length ? await client.from('puc_dockets').select('id, docket_number, docket_title, utility_name, source_url, dc_relevant, hearing_date, comment_deadline, decision_due_date').in('id', dids).then(must) : [];
             const fm = new Map(filings.map((f) => [f.id, f]));
             const dm = new Map(dockets.map((d) => [d.id, d]));
             jw.puc = sigs
@@ -1047,7 +1058,7 @@ export function createSupabaseEvidence(client, limits = LIMITS) {
                 const f = fm.get(s.filing_id);
                 const d = f ? dm.get(f.docket_id) : null;
                 if (!f || !d || !d.dc_relevant) return null;
-                return { id: s.id, signal_type: s.signal_type, keyword: s.keyword, signal_text: String(s.signal_text ?? '').slice(0, 600), jps_dimension: s.jps_dimension, magnitude_mw: s.magnitude_mw, extracted_at: s.extracted_at, filed_date: f.filed_date, doc_title: f.doc_title, filing_party: f.filing_party, source_url: f.source_url ?? d.source_url, docket_number: d.docket_number, docket_title: d.docket_title, utility_name: d.utility_name };
+                return { id: s.id, signal_type: s.signal_type, keyword: s.keyword, signal_text: String(s.signal_text ?? '').slice(0, 600), jps_dimension: s.jps_dimension, magnitude_mw: s.magnitude_mw, extracted_at: s.extracted_at, filed_date: f.filed_date, doc_title: f.doc_title, filing_party: f.filing_party, source_url: f.source_url ?? d.source_url, docket_number: d.docket_number, docket_title: d.docket_title, utility_name: d.utility_name, hearing_date: d.hearing_date ?? null, comment_deadline: d.comment_deadline ?? null, decision_due_date: d.decision_due_date ?? null };
               })
               .filter(Boolean)
               .slice(0, 40);

@@ -259,7 +259,7 @@ export function forwardEnd(phrase, now) {
   let m = phrase.match(/^Q([1-4])\s?(\d{4})$/);
   if (m) return endOfMonth(Number(m[2]), Number(m[1]) * 3 - 1);
   m = phrase.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (m) return phrase;
+  if (m) return Number(m[2]) >= 1 && Number(m[2]) <= 12 && Number(m[3]) >= 1 && Number(m[3]) <= 31 ? phrase : null; // FDY-340: "2026-85-08" is an ordinance number
   m = phrase.match(new RegExp(`^(${MONTH_WORDS})\\.?\\s(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s(\\d{4}))?$`, 'i'));
   if (m) return iso(Number(m[3] ?? year), monthIdx(m[1]), Number(m[2]));
   m = phrase.match(new RegExp(`^(${MONTH_WORDS})\\.?\\s(\\d{4})$`, 'i'));
@@ -292,21 +292,110 @@ export function forwardMentions(items, now) {
   return out;
 }
 
+/**
+ * FDY-340: dated triggers from scoped records.
+ *  - Moratorium (active / extended only): an explicit end date in the recorded duration ("through Dec 31, 2027",
+ *    "to August 27, 2027"), else `duration_days` or a stated term ("One year", "Six calendar months") counted
+ *    from the enactment date. The When cell only ever prints what the record says (the end date it names, or
+ *    "<term> from <enacted>"); the computed end date is used to sort and to drop terms that already ran out.
+ *  - PUC docket calendar: hearing / comment deadline / decision due dates after the preparation date.
+ * The row's sentence is the record's own "Recorded duration: …" / "Docket … calendar: …" sentence.
+ */
+export const MORATORIUM_LIVE = new Set(['active', 'extended']);
+const NUM_WORDS = { one: 1, two: 2, three: 3, four: 4, six: 6, nine: 9, twelve: 12, eighteen: 18, 'twenty-four': 24 };
+const addDays = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+const addMonths = (d, n) => {
+  const t = new Date(`${d}T00:00:00Z`);
+  t.setUTCMonth(t.getUTCMonth() + n);
+  return t.toISOString().slice(0, 10);
+};
+const END_RE = new RegExp(`\\b(?:through|until|to|ends?|expires?|expiring)\\s+(?:on\\s+)?(approx\\.?\\s+|approximately\\s+|no later than\\s+)?((?:${MONTH_WORDS})\\.?\\s\\d{1,2},?\\s\\d{4}|\\d{4}-\\d{2}-\\d{2})`, 'gi');
+const TERM_RE = /\b(up to\s+)?(one|two|three|four|six|nine|twelve|eighteen|twenty-four|\d{1,3})[\s-]+(?:calendar\s+)?(year|month|day)s?\b/i;
+
+export const TRIGGER_CLAUSE_MAX = 140;
+/** The place a moratorium record covers ("Gary (City)"), from its headline. */
+const placeOf = (it) => String(it.headline ?? '').split(':')[0].trim();
+/** "Gary (City) moratorium. Recorded duration: <the clause holding `needle`>." — the row names the place and shows its date. */
+function triggerSentence(it, body, needle) {
+  const clauses = body.split(/;\s+|\.\s+(?=[A-Z])/);
+  const i = Math.max(0, clauses.findIndex((c) => c.includes(needle)));
+  let clause = clauses[i].replace(/[.;,]\s*$/, '');
+  let lead = i > 0;
+  let tail = false;
+  // Long clauses: a window around the date, cut on word boundaries, so the printed row always shows it.
+  const at = clause.indexOf(needle);
+  if (clause.length > TRIGGER_CLAUSE_MAX && at >= 0) {
+    const from = Math.max(0, clause.lastIndexOf(' ', Math.max(0, at - 70)));
+    const toSpace = clause.indexOf(' ', Math.min(clause.length, at + needle.length + 30));
+    const to = toSpace < 0 ? clause.length : toSpace;
+    lead = lead || from > 0;
+    tail = to < clause.length;
+    clause = clause.slice(from, to).trim().replace(/[.;,]$/, '');
+  }
+  return `${placeOf(it)} moratorium. Recorded duration: ${lead ? '… ' : ''}${clause}${tail ? ' …' : '.'}`;
+}
+
+export function moratoriumTrigger(it, now) {
+  if (it.ref_kind !== 'moratorium' || !MORATORIUM_LIVE.has(String(it.enacted_status ?? '').toLowerCase())) return null;
+  const today = now.toISOString().slice(0, 10);
+  const sentence = (it.text ?? []).find((t) => t.startsWith('Recorded duration: '));
+  if (!sentence) return null;
+  const body = sentence.slice('Recorded duration: '.length);
+  // 1. An end date the record names (the latest one wins: extensions are written after the original term).
+  let best = null;
+  for (const m of body.matchAll(END_RE)) {
+    const end = forwardEnd(m[2].replace(/,/g, '').replace(/\.(?=\s)/, ''), now) ?? forwardEnd(m[2], now);
+    if (end && (!best || end > best.end)) best = { end, approx: Boolean(m[1]?.match(/approx/i)), phrase: m[2] };
+  }
+  if (best) return best.end > today ? { when: `Through ${fmtDate(best.end)}${best.approx ? ' (approx.)' : ''}`, sentence: triggerSentence(it, body, best.phrase), item: it, date: best.end, derived: 'moratorium_end' } : null;
+  if (!it.date) return null;
+  // 2. A term counted from enactment.
+  if (Number.isInteger(it.duration_days) && it.duration_days > 0 && it.duration_kind === 'fixed_days') {
+    const end = addDays(it.date, it.duration_days);
+    return end > today ? { when: `${it.duration_days} days from ${fmtDate(it.date)}`, sentence: triggerSentence(it, body, String(it.duration_days)), item: it, date: end, derived: 'moratorium_term' } : null;
+  }
+  const t = body.match(TERM_RE);
+  if (!t) return null;
+  const n = NUM_WORDS[t[2].toLowerCase()] ?? Number(t[2]);
+  const unit = t[3].toLowerCase();
+  const end = unit === 'year' ? addMonths(it.date, 12 * n) : unit === 'month' ? addMonths(it.date, n) : addDays(it.date, n);
+  if (end <= today) return null;
+  const term = `${t[1] ? 'Up to ' : ''}${t[2]} ${unit}${n === 1 ? '' : 's'}`;
+  return { when: `${term.charAt(0).toUpperCase()}${term.slice(1)} from ${fmtDate(it.date)}`, sentence: triggerSentence(it, body, t[0]), item: it, date: end, derived: 'moratorium_term' };
+}
+
+export function pucCalendarTriggers(it, now) {
+  if (it.ref_kind !== 'puc' || !Array.isArray(it.calendar)) return [];
+  const today = now.toISOString().slice(0, 10);
+  const sentence = (it.text ?? []).find((t) => / calendar: /.test(t));
+  if (!sentence) return [];
+  return it.calendar.filter((c) => c.date && c.date > today).map((c) => ({ when: `${c.kind.charAt(0).toUpperCase()}${c.kind.slice(1)} ${fmtDate(c.date)}`, sentence, item: it, date: c.date, derived: 'puc_calendar' }));
+}
+
+/** At most this many moratorium-expiry rows, soonest first, so the watch list is not one table of moratoria. */
+export const MORATORIUM_WATCH_MAX = 5;
+
+export function scopedTriggers(items, now) {
+  const mor = items.map((it) => moratoriumTrigger(it, now)).filter(Boolean).sort((a, b) => a.date.localeCompare(b.date)).slice(0, MORATORIUM_WATCH_MAX);
+  return [...mor, ...items.flatMap((it) => pucCalendarTriggers(it, now))];
+}
+
 /** Derived JW rows are reporting-period buckets (month/week deltas), not triggers: their period_end never feeds the watch list. */
 export const BUCKETED_JW_TYPES = /(?:_delta|^permit_velocity_)/;
 
 /** Forward-dated triggers: forwardMentions() plus JW events whose forward_date is after the preparation date (bucketed types excluded). Dated rows first, earliest first. */
-export function watchList(items, now, max = 10) {
+export function watchList(items, now, max = 10, scoped = []) {
   const today = now.toISOString().slice(0, 10);
-  const rows = forwardMentions(items, now);
+  const rows = [...scopedTriggers(scoped, now), ...forwardMentions(items, now)]; // derived first: they win the sentence dedupe
   for (const it of items) {
     if (it.ref_kind !== 'jw_event' || !it.forward_date || it.forward_date <= today) continue;
     if (BUCKETED_JW_TYPES.test(it.signal_type ?? '')) continue;
     rows.push({ when: `Period ends ${fmtDate(it.forward_date)}`, sentence: it.text[0], item: it, date: it.forward_date });
   }
   const seen = new Set();
+  const keyOf = (r) => `${r.item?.url ?? r.item?.id ?? ''}|${r.date}`; // FDY-340: one row per record per date
   return rows
-    .filter((r) => (seen.has(r.sentence) ? false : (seen.add(r.sentence), true)))
+    .filter((r) => (seen.has(r.sentence) || seen.has(keyOf(r)) ? false : (seen.add(r.sentence), seen.add(keyOf(r)), true)))
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(0, max);
 }
@@ -315,7 +404,7 @@ function watchBlock(reg, rows, key = 'signals') {
   const lines = ['## Signals to watch', ''];
   if (rows.length >= MIN_WATCH_ROWS) {
     lines.push('Each row is an event a source names with a date or window.', '', '| When | Signal | Source |', '|---|---|---|');
-    for (const f of rows) lines.push(`| ${md(f.when)} | ${md(clipSentence(f.sentence, 160))} | ${reg.cite(f.item, key)} |`);
+    for (const f of rows) lines.push(`| ${md(f.when)} | ${md(f.derived ? f.sentence : clipSentence(f.sentence, 160))} | ${reg.cite(f.item, key)} |`); // FDY-340: derived rows are pre-bounded
   } else lines.push(NO_TRIGGERS);
   return lines.join('\n');
 }
@@ -667,9 +756,15 @@ export function composeStandard(brief, pack, budget, now) {
     ':::',
   ].join('\n');
 
+  // FDY-340: the watch block may cite scoped records outside the body, so it registers before the Sources page.
+  const scopedPool = isJur ? pack.items.filter((it) => (it.ref_kind === 'moratorium' || it.ref_kind === 'puc') && strong(it)) : [];
+  const allWatch = isJur ? watchList(used, now, 10, scopedPool) : [];
+  const strongWatch = isJur ? allWatch.filter((r) => strong(r.item)) : [];
+  const watchRows = strongWatch.length >= MIN_WATCH_ROWS ? strongWatch : allWatch; // FDY-340: prefer triggers about the jurisdiction
+  const watch = isJur ? watchBlock(reg, watchRows) : null;
   const extraMethod = [];
   if (isJur) extraMethod.push('Informational, not legal advice.');
-  if (used.some((it) => it.attribution)) extraMethod.push(`${MORATORIUM_NATION_ATTRIBUTION}.`);
+  if ([...used, ...watchRows.map((r) => r.item)].some((it) => it.attribution)) extraMethod.push(`${MORATORIUM_NATION_ATTRIBUTION}.`);
   pack.items_used = reg.size();
   const sources = sourcesPage(reg, pack, brief, methodNote(pack, brief, extraMethod));
 
@@ -692,10 +787,6 @@ export function composeStandard(brief, pack, budget, now) {
   ].join('\n');
 
   // Jurisdiction Briefings carry the forward watch list (decision 2): forward-dated triggers only.
-  const allWatch = isJur ? watchList(used, now) : [];
-  const strongWatch = isJur ? allWatch.filter((r) => strong(r.item)) : [];
-  const watchRows = strongWatch.length >= MIN_WATCH_ROWS ? strongWatch : allWatch; // FDY-340: prefer triggers about the jurisdiction
-  const watch = isJur ? watchBlock(reg, watchRows) : null;
   const blocks = [cover, argument, ...body, ...(watch ? [watch] : []), regLines.join('\n'), take, sources];
   return finish(brief, pack, reg, blocks, { hypothesis: thesisLead, byline: BYLINES.standard, kind: isJur ? 'jurisdiction' : 'standard', jurisdiction_filter: jurFilter, posture_stale: isJur ? stale : null, watch: isJur ? { rows: watchRows.length, empty: watchRows.length < MIN_WATCH_ROWS } : null, sections: sections.map((s) => ({ code: s.code, name: s.name, items: s.items.length, total: s.total })) });
 }

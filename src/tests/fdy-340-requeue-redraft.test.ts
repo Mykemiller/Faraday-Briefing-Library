@@ -69,6 +69,10 @@ describe("FDY-340 --requeue", () => {
     expect(s.requeue_redraft).toEqual([{ briefing_id: ids[0], version: 3 }]);
     const lane = await db.getLane("states");
     expect(lane.cursor.last_id).toBe(ids[2]);
+    // two entries for one brief (v2→3 then v3→4): only the highest next_version is drafted
+    const db2 = createFixtureDb({ lanes: [{ lane: "states", daily_quota: 8, cursor: { requeue: [entry(ids[0]), entry(ids[0], { version: 3, next_version: 4, gate: "G1-AUTO" })] }, blocked_reason: null }] as any, briefings: briefs, versions: [{ briefing_id: ids[0], version: 3, kind: "draft" }] } as any);
+    const s2 = await runLane({ lane: "states", quota: 8, redraftRequeued: true, db: db2, statuslog: createStatusLog({ token: undefined, now: NOW, out: () => {} }), now: NOW, out: () => {}, generate: gen } as any);
+    expect(s2.requeue_redraft).toEqual([{ briefing_id: ids[0], version: 4 }]);
     expect(lane.cursor.requeue).toEqual(requeue);
   });
 });
