@@ -533,6 +533,7 @@ const JURISDICTION_HINT = (it) => {
  * fullest section (ties: the later section) until the total fits; a section never drops below one entry.
  * Items are already newest first, so what is dropped is the least current evidence.
  */
+/** @param {any[]} sections @param {number} max @param {((item: any) => boolean) | null} [keep] */
 export function applyEntryBudget(sections, max, keep = null) {
   if (!Number.isFinite(max)) return sections;
   const total = () => sections.reduce((n, s) => n + s.items.length, 0);
