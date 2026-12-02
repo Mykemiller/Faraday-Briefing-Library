@@ -15,6 +15,8 @@ const evidence = JSON.parse(readFileSync(resolve(FIX, "corning.evidence.json"), 
 
 type Spec = typeof base;
 const clone = (): Spec => JSON.parse(JSON.stringify(base));
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const figure = (s: Spec, type: string): any => s.figures.find((f: { type: string }) => f.type === type)!;
 const codes = (spec: unknown) => [...new Set(validateSpec(spec, evidence).blockers.map((b: { code: string }) => b.code))];
 
 describe("BL4-02 G1 validator — Corning fixture", () => {
@@ -48,7 +50,7 @@ const MUTATIONS: Record<string, (s: Spec) => void> = {
     s.sections[0].paragraphs[0].cites = [];
   },
   no_primary: (s) => {
-    s.sources[0].tier = "SRC";
+    s.sources.forEach((x: { tier: string }) => (x.tier = "SRC"));
   },
   source_unusable: (s) => {
     s.sources[6].url = "https://news.google.com/rss/articles/CBMiAbc123";
@@ -64,6 +66,31 @@ const MUTATIONS: Record<string, (s: Spec) => void> = {
   },
   future_dated: (s) => {
     s.sources[2].date = "2027-01-15";
+  },
+  // Template v2 (FDY-577)
+  punchline_missing: (s) => {
+    s.punchline = s.subtitle;
+  },
+  persona_take_missing: (s) => {
+    s.take.personas = s.take.personas.slice(0, 2);
+  },
+  unit_economics_missing: (s) => {
+    (s as { unit_economics: unknown }).unit_economics = null;
+  },
+  estimate_unlabeled: (s) => {
+    s.unit_economics.metrics.find((m: { kind: string }) => m.kind === "estimate")!.formula = "";
+  },
+  peers_ungrouped: (s) => {
+    figure(s, "peers").rows.forEach((r: { layer: string }) => (r.layer = "passive"));
+  },
+  velocity_unweighted: (s) => {
+    delete (figure(s, "signal_velocity") as { method?: string }).method;
+  },
+  profit_pool_missing: (s) => {
+    s.figures = s.figures.filter((f: { type: string }) => f.type !== "profit_pool");
+  },
+  scaffolding_in_body: (s) => {
+    s.sections[0].kicker += " (placeholder)";
   },
 };
 
@@ -117,6 +144,81 @@ describe("BL4-02 G1 validator — rule details", () => {
     const s = clone();
     s.tier = "profile";
     expect(codes(s)).toEqual(["length_range"]);
+  });
+  it("profile tier is exempt from personas, unit economics and the profit pool", () => {
+    const s = clone();
+    s.tier = "profile";
+    s.take.personas = [];
+    (s as { unit_economics: unknown }).unit_economics = null;
+    s.figures = s.figures.filter((f: { type: string }) => f.type !== "profit_pool");
+    expect(codes(s)).toEqual(["length_range"]);
+  });
+  it("a short punchline fails", () => {
+    const s = clone();
+    s.punchline = "The fiber is spoken for.";
+    expect(codes(s)).toEqual(["punchline_missing"]);
+  });
+  it("a persona implication under 25 words fails, as do duplicate personas", () => {
+    const s = clone();
+    s.take.personas[0].implication = "Sign an agreement now.";
+    expect(codes(s)).toEqual(["persona_take_missing"]);
+    const t = clone();
+    t.take.personas[2].persona = t.take.personas[0].persona;
+    expect(codes(t)).toEqual(["persona_take_missing"]);
+  });
+  it("unit economics without an incremental_roic metric or with one absorption row fails", () => {
+    const s = clone();
+    s.unit_economics.metrics = s.unit_economics.metrics.filter((m: { key: string }) => m.key !== "incremental_roic");
+    expect(codes(s)).toEqual(["unit_economics_missing"]);
+    const t = clone();
+    t.unit_economics.absorption = t.unit_economics.absorption.slice(0, 1);
+    expect(codes(t)).toEqual(["unit_economics_missing"]);
+  });
+  it("an absorption row not marked estimate, or a company estimate without 'est', fails", () => {
+    const s = clone();
+    s.unit_economics.absorption[0].kind = "derived";
+    expect(codes(s)).toEqual(["estimate_unlabeled"]);
+    const t = clone();
+    const row = figure(t, "profit_pool").rows.find((r: { kind: string }) => r.kind === "company_estimate");
+    row.value = row.value.replace(/\s*\(company est\.\)/, "");
+    expect(codes(t)).toEqual(["estimate_unlabeled"]);
+  });
+  it("a peers row without a currency fails", () => {
+    const s = clone();
+    delete figure(s, "peers").rows[0].currency;
+    expect(codes(s)).toEqual(["peers_ungrouped"]);
+  });
+  it("a velocity row without weights fails", () => {
+    const s = clone();
+    delete figure(s, "signal_velocity").rows[0].by_theme;
+    expect(codes(s)).toEqual(["velocity_unweighted"]);
+  });
+  it("a profit pool without a CPO effect fails", () => {
+    const s = clone();
+    figure(s, "profit_pool").rows.forEach((r: { cpo_effect: string }) => (r.cpo_effect = ""));
+    expect(codes(s)).toEqual(["profit_pool_missing"]);
+  });
+  it("numbers in velocity, peers, profit-pool rows and unit economics must be sourced or derived", () => {
+    const muts: ((s: Spec) => void)[] = [
+      (s) => (figure(s, "signal_velocity").rows[0].weighted = 4.45),
+      (s) => (figure(s, "peers").rows[4].growth = 85.9),
+      (s) => (figure(s, "profit_pool").rows[2].value = "$1,672 million"),
+      (s) => (s.unit_economics.metrics[0].value = "33.6%"),
+      (s) => (s.unit_economics.absorption[0].sales = "$2,151 million"),
+    ];
+    for (const m of muts) {
+      const s = clone();
+      m(s);
+      expect(codes(s)).toEqual(["number_mismatch"]);
+    }
+  });
+  it("scaffolding is caught anywhere but source titles and URLs", () => {
+    const s = clone();
+    s.change_log += " DRAFT";
+    expect(codes(s)).toEqual(["scaffolding_in_body"]);
+    const t = clone();
+    t.sources[0].title += " (proof of concept)";
+    expect(codes(t)).toEqual([]);
   });
   it("an English word shaped like rec+14 letters is not an internal code", () => {
     const s = clone();
