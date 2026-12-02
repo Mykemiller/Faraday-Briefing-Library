@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { renderBriefing, selectFigures, templateAssets, esc, layerMedians, poolPartition } from "../../scripts/bl4/render.mjs";
+import { renderBriefing, selectFigures, templateAssets, esc, layerMedians, poolPartition, figureLabels, scaled, unitLabel, DEFAULT_LABELS, CLIENT_PATH } from "../../scripts/bl4/render.mjs";
 import { extractNumbers, validateSpec, schemaErrors, loadSchema } from "../../scripts/bl4/validate-spec.mjs";
 
 const FIX = resolve(__dirname, "fixtures/bl4");
@@ -277,5 +277,209 @@ describe("G1 future_dated exemptions (BL4-03)", () => {
     expect(validateSpec(s, evidence).blockers.filter((b: { code: string }) => b.code === "future_dated")).toEqual([]);
     s.sections[0].paragraphs[0].text += " Deliveries end on 2032-12-31.";
     expect(validateSpec(s, evidence).blockers.map((b: { code: string }) => b.code)).toContain("future_dated");
+  });
+});
+
+/* ---------- FDY-571 follow-up: company-neutral, spec-driven figure labels ---------- */
+
+const unesc = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+
+/** Runs figures.client.js against a minimal SVG stub DOM and returns every text it draws, per figure type. */
+function runClient(html: string) {
+  type Node = { tag: string; attrs: Record<string, string>; children: Node[]; textContent: string; style: Record<string, string>;
+    classList: { add: () => void }; setAttribute: (k: string, v: unknown) => void; getAttribute: (k: string) => string | null;
+    appendChild: (c: Node) => Node; addEventListener: (ev: string, h: () => void) => void; getTotalLength: () => number; querySelector: (s: string) => Node | null;
+    focus?: () => void; getBoundingClientRect: () => { left: number; top: number; width: number }; innerHTML?: string; offsetHeight: number };
+  const mk = (tag: string): Node => {
+    const n: Node = { tag, attrs: {}, children: [], textContent: "", style: {}, classList: { add: () => {} },
+      setAttribute: (k, v) => { n.attrs[k] = String(v); }, getAttribute: (k) => n.attrs[k] ?? null,
+      appendChild: (c) => { n.children.push(c); return c; }, addEventListener: (ev, h) => { if (ev === "focus") n.focus = h; }, getTotalLength: () => 100,
+      getBoundingClientRect: () => ({ left: 0, top: 0, width: 0 }), offsetHeight: 0,
+      querySelector: (sel) => (sel === ".plot" ? n.children[0] ?? null : null) };
+    return n;
+  };
+  const json = html.match(/<script type="application\/json" id="brief-spec">([\s\S]*?)<\/script>/)![1];
+  const client = readFileSync(CLIENT_PATH, "utf8");
+  const figs: Node[] = [];
+  for (const m of html.matchAll(/<figure ([^>]*)>/g)) {
+    const node = mk("figure");
+    for (const a of m[1].matchAll(/([\w-]+)=(?:"([^"]*)"|'([^']*)')/g)) node.attrs[a[1]] = unesc(a[2] ?? a[3]);
+    node.appendChild(mk("div"));
+    figs.push(node);
+  }
+  const warns: string[] = [];
+  const tip = mk("div");
+  const document = {
+    getElementById: (id: string) => (id === "brief-spec" ? { textContent: json } : id === "tip" ? tip : null),
+    createElementNS: (_ns: string, t: string) => mk(t),
+    documentElement: {},
+    querySelectorAll: (sel: string) => (sel.startsWith("figure") ? figs : []),
+  };
+  new Function("document", "getComputedStyle", "matchMedia", "innerWidth", "window", "console", client)(
+    document, () => ({ getPropertyValue: () => "#000" }), () => ({ matches: true }), 1000, {}, { warn: (m: string) => warns.push(m) });
+  const texts = (n: Node): string[] => [n.textContent, ...n.children.flatMap(texts)].filter(Boolean);
+  const tips = (n: Node): string[] => [...(n.focus ? (n.focus(), [String(tip.innerHTML)]) : []), ...n.children.flatMap(tips)];
+  return {
+    warns,
+    byType: Object.fromEntries(figs.map((f) => [f.attrs["data-fig-type"], texts(f.children[0])])) as Record<string, string[]>,
+    tipsByType: Object.fromEntries(figs.map((f) => [f.attrs["data-fig-type"], tips(f.children[0])])) as Record<string, string[]>,
+  };
+}
+
+const OPTICAL = ["fiber, cable", "transceivers, lasers", "Co-packaged optics", "Customer cash", "draws lag"];
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const stripLabels = (spec: any) => { const s = clone(spec); s.figures.forEach((f: { labels?: unknown }) => delete f.labels); return s; };
+
+describe("FDY-571 figure labels", () => {
+  it("the client library hard-codes none of the optical wording", () => {
+    const client = readFileSync(CLIENT_PATH, "utf8");
+    for (const o of [...OPTICAL, "Fibers per GPU"]) expect(client).not.toContain(o);
+  });
+
+  it("a spec with no labels renders the neutral defaults and none of the optical strings it does not itself contain", () => {
+    const s = stripLabels(corning);
+    const { html } = renderBriefing(s);
+    const page = visible(html);
+    const specText = JSON.stringify(s);
+    for (const o of OPTICAL.filter((x) => !specText.includes(x))) expect(page).not.toContain(o);
+    const pool = page.match(/<figure[^>]*data-fig-type="profit_pool"[\s\S]*?<\/figure>/)![0];
+    expect(pool).toContain("<th>Architecture shift effect</th>");
+    expect(pool).toContain("Architecture shift:");
+    expect(pool).not.toContain("Co-packaged optics:");
+    expect(pool).not.toContain("Co-packaged optics effect");
+    const { warns, byType } = runClient(html);
+    expect(warns).toEqual([]);
+    expect(byType.peers).toContain("PASSIVE LAYER");
+    expect(byType.peers).toContain("ACTIVE / SYSTEM LAYER");
+    expect(byType.unit_economics_bridge).toEqual(expect.arrayContaining(["Capital: capex vs funding", "Absorption: margin if demand lags", "Funding"]));
+    expect(byType.profit_pool).toContain("Fibers per unit");
+    const drawn = Object.values(byType).flat().join(" | ");
+    for (const o of OPTICAL.filter((x) => !specText.includes(x))) expect(drawn).not.toContain(o);
+    // the label-bearing texts themselves are the defaults
+    expect(byType.unit_economics_bridge).not.toContain("Customer cash");
+    expect(byType.profit_pool).not.toContain("Fibers per GPU (company estimates)");
+  });
+
+  it("defaults are resolved per figure, with <Unit> per unit from the pool's count group", () => {
+    const s = stripLabels(template);
+    const pool = s.figures.find((f: { type: string }) => f.type === "profit_pool");
+    expect(figureLabels(pool)).toEqual({ ...DEFAULT_LABELS, layers: { ...DEFAULT_LABELS.layers }, per_unit_head: "Fibers per unit" });
+    expect(figureLabels({ type: "peers", rows: [] }).per_unit_head).toBeNull();
+  });
+
+  it("spec labels override the defaults (the Corning fixtures keep the template wording)", () => {
+    for (const spec of [corning, template]) {
+      const { html } = renderBriefing(spec);
+      const pool = visible(html).match(/<figure[^>]*data-fig-type="profit_pool"[\s\S]*?<\/figure>/)![0];
+      expect(pool).toContain("<th>Co-packaged optics effect</th>");
+      const { warns, byType } = runClient(html);
+      expect(warns).toEqual([]);
+      expect(byType.peers).toContain("PASSIVE LAYER: FIBER, CABLE, CONNECTIVITY");
+      expect(byType.peers).toContain("ACTIVE / SYSTEM LAYER: TRANSCEIVERS, LASERS, OPTICAL SYSTEMS");
+      expect(byType.unit_economics_bridge).toEqual(expect.arrayContaining(["Capital: capex vs customer cash", "Absorption: margin if draws lag", "Customer cash"]));
+      expect(byType.profit_pool).toContain("Fibers per GPU (company estimates)");
+    }
+    const s = clone(corning);
+    s.figures.find((f: { type: string }) => f.type === "unit_economics_bridge").labels = { funding: "Operating cash flow" };
+    const { byType } = runClient(renderBriefing(s).html);
+    expect(byType.unit_economics_bridge).toContain("Operating cash flow");
+    expect(byType.unit_economics_bridge).toContain("Capital: capex vs funding");
+  });
+
+  it("labels are schema-valid; an unknown label key is not", () => {
+    expect(schemaErrors(loadSchema(), corning)).toEqual([]);
+    const s = clone(corning);
+    s.figures[0].labels = { colour: "red" };
+    expect(schemaErrors(loadSchema(), s).join(" ")).toMatch(/unexpected property colour/);
+  });
+
+  it("prints the not-advice line exactly once, whether or not the basis already ends with it", () => {
+    const once = (spec: typeof corning) => {
+      const basis = visible(renderBriefing(spec).html).match(/<p class="basis col">([\s\S]*?)<\/p>/)![1];
+      return (basis.match(/not investment advice/gi) ?? []).length;
+    };
+    expect(once(corning)).toBe(1);
+    const s = clone(corning);
+    s.take.basis += " This is market intelligence, not investment advice.";
+    expect(once(s)).toBe(1);
+    s.take.basis = s.take.basis.replace("This is market", "this is MARKET");
+    expect(once(s)).toBe(1);
+  });
+
+  it("the byline adds the publisher only when missing and never adds \"desk\"", () => {
+    const byline = (b: string) => { const s = clone(corning); s.byline = b; return visible(renderBriefing(s).html).match(/<p class="byline">([^<]*)<\/p>/)![1]; };
+    expect(byline("Gilbert")).toMatch(/^Gilbert · Faraday Intelligence · Evidence cut-off/);
+    const own = byline("Faraday Intelligence desk");
+    expect(own).toMatch(/^Faraday Intelligence desk · Evidence cut-off/);
+    expect((own.match(/Faraday Intelligence/g) ?? []).length).toBe(1);
+    expect(byline("Gilbert")).not.toContain("desk");
+  });
+
+  it("per-unit values keep their scale: \"~1 million\" plots as 1,000,000 and is labelled as written", () => {
+    expect(scaled("~1 million (company est.)")).toBe(1_000_000);
+    expect(scaled("2.5k")).toBe(2500);
+    expect(scaled("1.2bn")).toBe(1.2e9);
+    expect(scaled("about 16 (company est.)")).toBe(16);
+    expect(scaled("200G")).toBe(200);
+    expect(unitLabel("~1 million (company est.)")).toBe("~1 million");
+    const s = clone(template);
+    const pool = s.figures.find((f: { type: string }) => f.type === "profit_pool");
+    pool.rows[5].value = "~1 million (company est.)";
+    pool.rows[6].value = "250,000 (company est.)";
+    const { warns, byType } = runClient(renderBriefing(s).html);
+    expect(warns).toEqual([]);
+    expect(byType.profit_pool).toContain("~1 million");
+    expect(byType.profit_pool).toContain("250,000");
+    expect(byType.profit_pool).not.toContain("1");
+  });
+});
+
+describe("FDY-571 financials series labels", () => {
+  const figOf = (page: string, t: string) => page.match(new RegExp(`<figure[^>]*data-fig-type="${t}"[\\s\\S]*?<\\/figure>`))![0];
+
+  it("defaults: Net sales / Net income / net income margin in legend, table, tooltips and margin row", () => {
+    const s = clone(corning);
+    s.figures.forEach((f: { labels?: unknown }) => delete f.labels);
+    const { html } = renderBriefing(s);
+    const fin = figOf(visible(html), "financials");
+    expect(fin).toContain("</i>Net sales</span>");
+    expect(fin).toContain("</i>Net income</span>");
+    expect(fin).toContain('<th class="num">Net sales</th><th class="num">Net income</th><th class="num">Net income margin</th>');
+    const { warns, byType } = runClient(html);
+    expect(warns).toEqual([]);
+    expect(byType.financials).toEqual(expect.arrayContaining(["net income", "margin"]));
+    const { tipsByType } = runClient(html);
+    expect(tipsByType.financials.join(" ")).toMatch(/Net sales \$[\d,]+M<br>Net income \$[\d,]+M<br>Net income margin /);
+    expect(tipsByType.unit_economics_bridge.join(" ")).toContain("% net income margin");
+    expect(tipsByType.unit_economics_bridge.join(" ")).not.toContain("segment net income margin");
+    const client = readFileSync(CLIENT_PATH, "utf8");
+    expect(client).not.toContain("segment net income margin");
+  });
+
+  it("labels.series and labels.margin override the financials and bridge wording", () => {
+    const s = clone(corning);
+    const fin = s.figures.find((f: { type: string }) => f.type === "financials");
+    fin.labels = { series: { net_income: "Google Cloud operating income" }, margin: "operating margin" };
+    const br = s.figures.find((f: { type: string }) => f.type === "unit_economics_bridge");
+    br.labels = { ...br.labels, series: { net_income: "Segment net income", sales: "Segment sales" } };
+    expect(schemaErrors(loadSchema(), s)).toEqual([]);
+    const { html } = renderBriefing(s);
+    const page = visible(html);
+    const f = figOf(page, "financials");
+    expect(f).toContain("</i>Google Cloud operating income</span>");
+    expect(f).toContain("</i>Net sales</span>");
+    expect(f).toContain('<th class="num">Google Cloud operating income</th><th class="num">Operating margin</th>');
+    expect(f).not.toMatch(/>Net income</);
+    expect(f).not.toContain("Net income margin");
+    expect(figOf(page, "unit_economics_bridge")).toContain('<th class="num">Segment sales</th><th class="num">Segment net income</th>');
+    const { warns, byType } = runClient(html);
+    expect(warns).toEqual([]);
+    expect(byType.financials).toEqual(expect.arrayContaining(["operating", "margin"]));
+    expect(byType.financials).not.toContain("net income");
+    const { tipsByType } = runClient(html);
+    const ft = tipsByType.financials.join(" ");
+    expect(ft).toMatch(/Google Cloud operating income \$[\d,]+M<br>Operating margin /);
+    expect(ft).not.toContain("Net income");
+    expect(tipsByType.unit_economics_bridge.join(" ")).toMatch(/Segment net income .* on segment sales /);
   });
 });

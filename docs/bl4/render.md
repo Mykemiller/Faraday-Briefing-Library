@@ -73,13 +73,45 @@ data table prints them exactly as written, which is what G1 checks. `peers`, `si
 |---|---|---|
 | `agreements_timeline` | `who, date, value, note, start, end, kind` | `date`/`start`/`end` take `YYYY-MM-DD`, `YYYY-MM`, `YYYY-Qn` or `YYYY`. With `end`: solid bar; without: fading bar "term not disclosed". `kind: "capex"` gold (own capital), else green. |
 | `financials` | `period, sales, net_income` | $ millions or money strings. Net income inside the sales bar on one axis; margin printed under each period and in the table. |
-| `unit_economics_bridge` | `panel` (`margin` \| `capital` \| `absorption`), `label`, `kind`; `margin`: `value` (%); `capital`: `value` (money), `role` (`capex` or funding); `absorption`: `sales, net_income, margin` | Three panels: margin bars (base vs increment); capex bar against the stacked customer/partner cash, labelled with funding ÷ capex; absorption bars = the figure's `absorption` rows (e.g. the reported actual) followed by `unit_economics.absorption`. Estimates are amber and dashed. The `.ue` metrics table sits under the chart. |
+| `unit_economics_bridge` | `panel` (`margin` \| `capital` \| `absorption`), `label`, `kind`; `margin`: `value` (%); `capital`: `value` (money), `role` (`capex` or funding); `absorption`: `sales, net_income, margin` | Three panels: margin bars (base vs increment); capex bar against the stacked funding (label: `labels.funding`), labelled with funding ÷ capex; absorption bars = the figure's `absorption` rows (e.g. the reported actual) followed by `unit_economics.absorption`. Estimates are amber and dashed. The `.ue` metrics table sits under the chart. |
 | `where_they_play` | `area, role, label, note` | Isometric campus. `role` `plays` (gold, numbered) or `adjacent` (grey, lettered). Areas: `rack_row`, `indoor_trunks`, `meet_me`, `campus_backbone`, `carrier_longhaul`, `compute`, `main_distribution`, `storage`, `power_train`, `cooling`, `building_shell`. Numbered key under the drawing. |
-| `profit_pool` | `layer, item, value, unit, kind, cpo_effect` | Left: `reported` rows whose `unit` is a currency code, bars by layer (passive gold, active/system green, compute grey). Right: the largest group of rows sharing a non-currency count unit (e.g. `fibers`), as bars. Every other row is a static cell with its kind badge; a row of kind `unsized` is a **dashed empty cell** reading "Not sized" with its `value` text as the note (and a dashed box in the chart). `cpo_effect` texts are listed under the chart and in the table. |
+| `profit_pool` | `layer, item, value, unit, kind, cpo_effect` | Left: `reported` rows whose `unit` is a currency code, bars by layer (passive gold, active/system green, compute grey). Right: the largest group of rows sharing a non-currency count unit (e.g. `fibers`), as bars labelled with the value as written. Every other row is a static cell with its kind badge; a row of kind `unsized` is a **dashed empty cell** reading "Not sized" with its `value` text as the note (and a dashed box in the chart). `cpo_effect` texts are listed under the chart and in the table. |
 | `peers` | `company, layer, currency, growth, growth_basis`, optional `segment, revenue, note` | Grouped by layer (Passive, then Active / system), sorted by `growth` within each. A dashed **median per layer** of `growth` (organic where `growth_basis` is `organic`), also printed under the chart. Where the basis is organic and the note carries "NN% reported", the bar is the reported growth with an **organic tick**; revenue is printed with its currency code, never converted. The company's own row (first word of the title) is gold. |
 | `signal_velocity` | `month, raw, weighted, by_theme{operating, market, other}`, optional `event` | Two lines: operating (green) and market commentary (amber), weighted. Raw counts, the weighted total and "other" go in the table only. The figure's `method` (the weights) is printed in the caption. |
 
 Every figure's caption reads "Sources: …" followed by "Method: …" when the figure has a `method`.
+
+## Figure labels (spec `figures[].labels`, optional)
+
+The renderer hard-codes no company- or industry-specific wording. A figure may carry a `labels` object
+(schema `$defs/figure_labels`, `additionalProperties: false`); every key is optional and falls back to a
+neutral default. Labels are resolved server-side (`figureLabels()` in `render.mjs`) and passed to the
+client on each figure as `data-labels`, so the static HTML and the SVG use the same words.
+
+| Key | Used in | Default |
+|---|---|---|
+| `layers.passive` / `layers.active_system` / `layers.compute` | peers group headings, profit pool tooltips | `Passive layer` / `Active / system layer` / `Compute` |
+| `shift` | profit pool: table header "`<shift>` effect", cell and key prefixes "`<shift>:`", tooltips (it names what `cpo_effect` describes) | `Architecture shift` |
+| `funding` | unit_economics_bridge: label under the funding bar | `Funding` |
+| `capital_head` | unit_economics_bridge: capital panel heading | `Capital: capex vs funding` |
+| `absorption_head` | unit_economics_bridge: absorption panel heading | `Absorption: margin if demand lags` |
+| `per_unit_head` | profit pool: per-unit (right) panel heading | `<Unit> per unit` (the count group's `unit`, capitalised) |
+| `series.sales` / `series.net_income` | financials: legend, table headers, tooltips; unit_economics_bridge: table headers and margin tooltip (set `net_income` to e.g. "Google Cloud operating income" when that field carries operating income) | `Net sales` / `Net income` |
+| `margin` | financials: margin row label under the axis, table header and tooltip (capitalised there); bridge margin tooltip | `net income margin` |
+
+The Corning fixtures set the template wording explicitly (`Co-packaged optics`, `Customer cash`,
+`Fibers per GPU (company estimates)`, the optical layer headings), so their render is unchanged.
+
+Other spec-driven text rules:
+
+- **Byline:** `byline`, then ` · Faraday Intelligence` only when the byline does not already contain
+  "Faraday Intelligence". No suffix is added; a spec that wants "desk" writes it.
+- **Take basis:** basis, `Confidence: …`, then "This is market intelligence, not investment advice." exactly
+  once: if the basis already contains that sentence (any case), it is moved to the end rather than repeated.
+- **Per-unit values** keep their scale words (`thousand`/`million`/`billion`/`trillion`, `k`/`m`/`mn`/`bn`/`b`/`t`/`tn`):
+  `"~1 million (company est.)"` plots as 1,000,000 and its bar is labelled `~1 million` (the value as
+  written, minus a trailing parenthetical).
+- The financials axis widens its left margin to fit its longest tick label (e.g. `100,000`).
 
 ## Storage
 

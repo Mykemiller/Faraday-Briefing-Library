@@ -81,6 +81,19 @@ export function money(v) {
   if (/thousand|\dk\b/.test(s)) return n / 1000;
   return n;
 }
+/** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500, "about 16" -> 16. */
+export function scaled(v) {
+  if (v == null || v === "") return null;
+  if (typeof v === "number") return v;
+  const s = String(v).replace(/,/g, "");
+  const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+  if (!m) return num(s);
+  const k = m[2].toLowerCase();
+  const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[k];
+  return Number(m[1]) * f;
+}
+/** The per-unit bar label: the value as written, without a trailing parenthetical ("~1 million (company est.)" -> "~1 million"). */
+export const unitLabel = (v) => String(v ?? "").replace(/\s*\([^)]*\)\s*$/, "").trim() || String(v ?? "");
 const median = (xs) => { const a = xs.filter((x) => typeof x === "number").sort((p, q) => p - q); if (!a.length) return null; const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
 const round1 = (x) => Math.round(x * 10) / 10;
 
@@ -88,7 +101,42 @@ const round1 = (x) => Math.round(x * 10) / 10;
 export const KIND_LABEL = { reported: ["r", "Reported"], derived: ["d", "Derived"], estimate: ["e", "Estimate"], company_estimate: ["e", "Company estimate"], unsized: ["u", "Not sized"] };
 export const kindBadge = (k) => { const [c, t] = KIND_LABEL[k] ?? ["u", k ?? ""]; return `<span class="kind ${c}">${esc(t)}</span>`; };
 export const LAYER_LABEL = { passive: "Passive", active_system: "Active / system", compute: "Compute" };
-export const LAYER_HEADING = { passive: "Passive layer: fiber, cable, connectivity", active_system: "Active / system layer: transceivers, lasers, optical systems" };
+/* Figure wording comes from the spec (figures[].labels, FDY-571); these are the company-neutral defaults. */
+export const DEFAULT_LABELS = Object.freeze({
+  layers: Object.freeze({ passive: "Passive layer", active_system: "Active / system layer", compute: "Compute" }),
+  shift: "Architecture shift",
+  funding: "Funding",
+  capital_head: "Capital: capex vs funding",
+  absorption_head: "Absorption: margin if demand lags",
+  series: Object.freeze({ sales: "Net sales", net_income: "Net income" }),
+  margin: "net income margin",
+});
+export const cap1 = (s) => { const t = String(s ?? ""); return t.charAt(0).toUpperCase() + t.slice(1); };
+const str = (v) => (typeof v === "string" && v.trim() ? v.trim() : null);
+export const perUnitHead = (unit) => { const u = String(unit ?? "").trim(); return u ? `${u.charAt(0).toUpperCase()}${u.slice(1)} per unit` : "Per unit"; };
+/** Resolved labels for one figure: spec `labels` over the neutral defaults. `per_unit_head` defaults to "<Unit> per unit"
+ *  from the profit pool's right-hand (count) group, or null when the figure has none. */
+export function figureLabels(f) {
+  const l = (f && typeof f.labels === "object" && f.labels) || {};
+  const ly = (typeof l.layers === "object" && l.layers) || {};
+  const se = (typeof l.series === "object" && l.series) || {};
+  const D = DEFAULT_LABELS;
+  let perUnit = str(l.per_unit_head);
+  if (!perUnit && f?.type === "profit_pool") {
+    const { right } = poolPartition(f.rows ?? []);
+    if (right.length) perUnit = perUnitHead(f.rows[right[0]].unit);
+  }
+  return {
+    layers: { passive: str(ly.passive) ?? D.layers.passive, active_system: str(ly.active_system) ?? D.layers.active_system, compute: str(ly.compute) ?? D.layers.compute },
+    shift: str(l.shift) ?? D.shift,
+    funding: str(l.funding) ?? D.funding,
+    capital_head: str(l.capital_head) ?? D.capital_head,
+    absorption_head: str(l.absorption_head) ?? D.absorption_head,
+    series: { sales: str(se.sales) ?? D.series.sales, net_income: str(se.net_income) ?? D.series.net_income },
+    margin: str(l.margin) ?? D.margin,
+    per_unit_head: perUnit ?? null,
+  };
+}
 export const PERSONAS = [
   ["hyperscale_procurement", "take-procurement", "Hyperscale procurement"],
   ["institutional_investors", "take-investors", "Institutional investors"],
@@ -97,10 +145,10 @@ export const PERSONAS = [
 
 const LEGENDS = {
   agreements_timeline: () => `<span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span>`,
-  financials: () => `<span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span>`,
+  financials: (_n, lab = DEFAULT_LABELS) => `<span><i style="background:var(--series-a)"></i>${esc(lab.series.sales)}</span><span><i style="background:var(--series-b)"></i>${esc(lab.series.net_income)}</span>`,
   unit_economics_bridge: () => `<span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span>`,
   where_they_play: (name) => `<span><i style="background:var(--series-b)"></i>${esc(name)} plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span>`,
-  profit_pool: () => `<span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span>`,
+  profit_pool: () => `<span><i style="background:var(--series-b)"></i>${esc(DEFAULT_LABELS.layers.passive)}</span><span><i style="background:var(--series-a)"></i>${esc(DEFAULT_LABELS.layers.active_system)}</span><span><i style="background:#C3C9BC"></i>${esc(DEFAULT_LABELS.layers.compute)}</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span>`,
   peers: (name) => `<span><i style="background:var(--series-b)"></i>${esc(name)}</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span>`,
   signal_velocity: () => `<span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span>`,
 };
@@ -148,8 +196,11 @@ export function dataTable(f, spec) {
       return t([["who", "Counterparty"], ["date", "Announced"], ["value", "Headline value"], ["start", "Term start"], ["end", "Term end"], ["note", "Note"]],
         f.rows.map((r) => E(r, ["who", "date", "value", "start", "end", "note"])));
     case "financials":
-      return t([["period", "Period"], ["sales", "Net sales", 1], ["net_income", "Net income", 1], ["margin", "Net income margin", 1]],
+    {
+      const lab = figureLabels(f);
+      return t([["period", "Period"], ["sales", lab.series.sales, 1], ["net_income", lab.series.net_income, 1], ["margin", cap1(lab.margin), 1]],
         f.rows.map((r) => { const s = money(r.sales), n = money(r.net_income); return { ...E(r, ["period", "sales", "net_income"]), margin: s && n != null ? `${(n / s * 100).toFixed(1)}%` : "" }; }));
+    }
     case "where_they_play":
       return t([["label", "Area"], ["role", "Role"], ["note", "Note"]], f.rows.map((r) => ({ label: esc(r.label), role: r.role === "plays" ? "plays" : "adjacent", note: esc(r.note) })));
     case "peers": {
@@ -161,13 +212,14 @@ export function dataTable(f, spec) {
       return t([["month", "Month"], ["raw", "Raw headlines", 1], ["weighted", "Weighted total", 1], ["operating", "Operating, weighted", 1], ["market", "Market, weighted", 1], ["other", "Other, weighted", 1], ["event", "Event"]],
         f.rows.map((r) => ({ month: esc(r.month), raw: esc(r.raw ?? r.n), weighted: esc(r.weighted), operating: esc(r.by_theme?.operating), market: esc(r.by_theme?.market), other: esc(r.by_theme?.other), event: esc(r.event) })));
     case "profit_pool":
-      return t([["layer", "Layer"], ["item", "Item"], ["value", "Value", 1], ["unit", "Unit"], ["kind", "Kind"], ["cpo_effect", "Co-packaged optics effect"]],
+      return t([["layer", "Layer"], ["item", "Item"], ["value", "Value", 1], ["unit", "Unit"], ["kind", "Kind"], ["cpo_effect", `${figureLabels(f).shift} effect`]],
         f.rows.map((r) => ({ ...E(r, ["item", "value", "unit", "cpo_effect"]), layer: esc(LAYER_LABEL[r.layer] ?? r.layer), kind: kindBadge(r.kind) })));
     case "unit_economics_bridge": {
       const PANEL = { margin: "Margin", capital: "Capital", absorption: "Absorption" };
       const rows = f.rows.map((r) => ({ panel: PANEL[r.panel] ?? esc(r.panel), item: esc(r.label), value: esc(r.value ?? r.margin), sales: esc(r.sales), ni: esc(r.net_income), kind: kindBadge(r.kind) }))
         .concat((spec.unit_economics?.absorption ?? []).map((a) => ({ panel: "Absorption", item: esc(a.scenario), value: esc(a.margin), sales: esc(a.sales), ni: esc(a.net_income), kind: kindBadge(a.kind) })));
-      return t([["panel", "Panel"], ["item", "Item"], ["value", "Value", 1], ["sales", "Sales", 1], ["ni", "Net income", 1], ["kind", "Kind"]], rows);
+      const lab = figureLabels(f);
+      return t([["panel", "Panel"], ["item", "Item"], ["value", "Value", 1], ["sales", lab.series.sales, 1], ["ni", lab.series.net_income, 1], ["kind", "Kind"]], rows);
     }
     default:
       return "";
@@ -193,26 +245,28 @@ function campusKey(f, name) {
   return `<div class="key">${plays ? `<div><h4>Where ${esc(name)} plays</h4><ol>${plays}</ol></div>` : ""}${adj ? `<div><h4>What sits around it</h4><ol>${adj}</ol></div>` : ""}</div>`;
 }
 
-/** Static cells under the profit pool chart: rows not drawn as bars (unsized rows dashed), and the CPO key. */
+/** Static cells under the profit pool chart: rows not drawn as bars (unsized rows dashed), and the architecture-shift key. */
 function poolExtras(f) {
   const { left, right, cells } = poolPartition(f.rows);
+  const shift = esc(figureLabels(f).shift);
   const cell = (r) => r.kind === "unsized"
     ? `<div class="cell unsized">${kindBadge(r.kind)}<b>Not sized</b><span class="it">${esc(r.item)}: ${esc(r.value)}</span>${r.cpo_effect ? `<span class="cpo">${esc(r.cpo_effect)}</span>` : ""}</div>`
-    : `<div class="cell">${kindBadge(r.kind)}<b>${esc(r.value)}</b><span class="it">${esc(r.item)} · ${esc(LAYER_LABEL[r.layer] ?? r.layer)}</span>${r.cpo_effect ? `<span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">Co-packaged optics:</b> ${esc(r.cpo_effect)}</span>` : ""}</div>`;
+    : `<div class="cell">${kindBadge(r.kind)}<b>${esc(r.value)}</b><span class="it">${esc(r.item)} · ${esc(LAYER_LABEL[r.layer] ?? r.layer)}</span>${r.cpo_effect ? `<span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">${shift}:</b> ${esc(r.cpo_effect)}</span>` : ""}</div>`;
   const key = [...left, ...right].map((i) => f.rows[i]).filter((r) => r.cpo_effect);
-  return `${cells.length ? `<div class="cells">${cells.map((i) => cell(f.rows[i])).join("")}</div>` : ""}${key.length ? `<ul class="cpo-key">${key.map((r) => `<li><b>${esc(r.item)}.</b> Co-packaged optics: ${esc(r.cpo_effect)}</li>`).join("")}</ul>` : ""}`;
+  return `${cells.length ? `<div class="cells">${cells.map((i) => cell(f.rows[i])).join("")}</div>` : ""}${key.length ? `<ul class="cpo-key">${key.map((r) => `<li><b>${esc(r.item)}.</b> ${shift}: ${esc(r.cpo_effect)}</li>`).join("")}</ul>` : ""}`;
 }
 
 export function figureHtml(f, index, number, name, spec) {
-  const legend = LEGENDS[f.type] ? LEGENDS[f.type](name) : "";
+  const legend = LEGENDS[f.type] ? LEGENDS[f.type](name, figureLabels(f)) : "";
   const self = name.split(/\s+/)[0];
-  let extra = "", attrs = "";
+  const labels = figureLabels(f);
+  let extra = "", attrs = ` data-labels='${esc(JSON.stringify(labels))}'`;
   if (f.type === "where_they_play") extra = campusKey(f, name);
   if (f.type === "unit_economics_bridge" && spec.unit_economics) extra = ueTable(spec.unit_economics);
-  if (f.type === "profit_pool") { const p = poolPartition(f.rows); attrs = ` data-pool-left="${p.left.join(",")}" data-pool-right="${p.right.join(",")}"`; extra = poolExtras(f); }
+  if (f.type === "profit_pool") { const p = poolPartition(f.rows); attrs += ` data-pool-left="${p.left.join(",")}" data-pool-right="${p.right.join(",")}"`; extra = poolExtras(f); }
   if (f.type === "peers") {
     const m = layerMedians(f.rows);
-    attrs = ` data-medians='${esc(JSON.stringify(m))}'`;
+    attrs += ` data-medians='${esc(JSON.stringify(m))}'`;
     extra = `<p class="medians">Layer medians, organic growth where given: ${Object.entries(m).map(([k, v]) => `${esc(LAYER_LABEL[k])} ${v}%`).join(" · ")}</p>`;
   }
   const caption = `Sources: ${(f.cites ?? []).map(esc).join(", ")}.${f.method ? ` Method: ${esc(f.method)}` : ""}`;
@@ -272,6 +326,20 @@ export function placeFigures(sections, figures) {
   return at;
 }
 
+/** The byline, then " · Faraday Intelligence" unless it already names the publisher. No suffix is added ("desk" is the spec's to write). */
+export function bylineText(byline) {
+  const b = String(byline ?? "").trim();
+  if (/faraday intelligence/i.test(b)) return b;
+  return b ? `${b} · Faraday Intelligence` : "Faraday Intelligence";
+}
+export const NOT_ADVICE = "This is market intelligence, not investment advice.";
+/** Take basis + confidence + the not-advice line, which appears exactly once. */
+export function basisText(take) {
+  const basis = String(take?.basis ?? "").trim();
+  const has = basis.toLowerCase().includes(NOT_ADVICE.toLowerCase());
+  const body = has ? basis.replace(new RegExp(`\\s*${NOT_ADVICE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i"), "").trim() : basis;
+  return `${body} Confidence: ${String(take?.confidence ?? "")}. ${NOT_ADVICE}`.trim();
+}
 const isContinuation = (s, k) => k > 0 && (s.kicker ?? "") === "";
 const companyName = (spec) => String(spec.title ?? "").split(/[:,]/)[0].trim() || "the company";
 const firstSentenceBold = (t) => { const m = String(t ?? "").match(/^(.+?[.!?])(\s+[\s\S]*)?$/); return m ? `<b>${esc(m[1])}</b>${esc(m[2] ?? "")}` : esc(t); };
@@ -314,7 +382,7 @@ export function renderBriefing(spec, { tier = spec.tier || "standard", draft = t
 <header class="lead col">
   <p class="kicker">Company Briefing · ${esc(name)}</p>
   <p class="thesis">${esc(spec.thesis)}</p>
-  <p class="byline">${esc(spec.byline)} desk · Faraday Intelligence · Evidence cut-off ${esc(spec.as_of)} · ${src} sources: ${vrf} primary, ${src - vrf} secondary · Estimates are labelled</p>
+  <p class="byline">${esc(bylineText(spec.byline))} · Evidence cut-off ${esc(spec.as_of)} · ${src} sources: ${vrf} primary, ${src - vrf} secondary · Estimates are labelled</p>
 </header>`;
 
   const tiles = `
@@ -384,7 +452,7 @@ ${(spec.change_view ?? []).map((c) => `  <p><b>${esc(c.title)}.</b> ${esc(c.text
   <h2>Faraday's Take</h2>
   <p class="col">${esc(spec.take?.position)}</p>
 ${personas.length ? `  <div class="personas">\n${personas.join("\n")}\n  </div>` : ""}
-  <p class="basis col">${esc(spec.take?.basis)} Confidence: ${esc(spec.take?.confidence)}. This is market intelligence, not investment advice.</p>
+  <p class="basis col">${esc(basisText(spec.take))}</p>
 </section>`;
 
   const watchItems = profile ? (spec.watch ?? []).slice(0, 3) : (spec.watch ?? []);

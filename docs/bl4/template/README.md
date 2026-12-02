@@ -66,6 +66,9 @@ spec (`scaffolding_in_body`, `internal_code_in_body`); the renderer must not add
 5. Render `take.personas` as three cards in a fixed order: procurement, investors, vendors.
 6. Draw `profit_pool` rows by layer; a row of kind `unsized` renders as a dashed empty cell with its note.
 7. Keep: data tables, replay buttons, reduced-motion handling, print styles, source tiers.
+8. Take figure wording from the spec (`figures[].labels`: layer headings, the architecture-shift name for
+   `cpo_effect`, the bridge funding label and panel heads, the per-unit head) with company-neutral defaults
+   when absent; never hard-code one company's or industry's wording (contract: `docs/bl4/render.md`).
 
 ## Change log
 
