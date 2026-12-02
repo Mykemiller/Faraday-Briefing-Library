@@ -47,8 +47,11 @@ Tracking Dashboard counts. If the company has no `briefings` row yet, the SQL fi
 ## Test fixture
 
 `src/tests/fixtures/bl4/corning.spec.json` and `corning.evidence.json`. The Corning Optical template
-(`docs/bl4/template/corning-optical.index.html`) was not in the repo, attached to FDY-571, or anywhere
-on disk on 2026-12-02. The fixture was therefore written from BL4 evidence pack
+was not available when the fixture was written; Myke supplied it at 2026-12-02 11:58 CT and it is now
+`docs/bl4/template/corning-optical.index.html` (sha256 `20198554…c988`, 61,446 bytes). The template
+and the fixture use the same five figure types (agreements timeline, financials, where-they-play,
+peers, signal velocity). Their section structure differs (template: six numbered sections, Take,
+watch list, sources); BL4-03 aligns the renderer to the template. The fixture was written from BL4 evidence pack
 `8ee4d2e2-f7ff-4f19-8831-73e792c13591` and eight cited artifacts, quoted verbatim in the evidence
 file. It passes with a 2,218-word body. `src/tests/bl4-02-validate-spec.test.ts` mutates one copy per
 rule and checks that each fails with exactly that rule's code.
