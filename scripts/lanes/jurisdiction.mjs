@@ -52,6 +52,24 @@ export function classifyJurisdictionItem(item, subject) {
   return 'off';
 }
 
+/**
+ * FDY-340: an item is *about* the jurisdiction (not a passing mention) when its headline names it (or its
+ * single-state grid), or it is a scoped moratorium / PUC record. Passing mentions ("…in Texas and Taiwan")
+ * still count as local, but rank below these within a heading.
+ */
+const STRONG_KINDS = new Set(['moratorium', 'puc']);
+export function strongLocal(item, subject) {
+  if (!subject) return false;
+  if (STRONG_KINDS.has(item.ref_kind)) return true;
+  const head = decodeEntities(String(item.headline ?? ''));
+  if (subject.names.some((n) => wordRe(n).test(head))) return true;
+  if (subject.state_abbr) {
+    if (new RegExp(`,\\s${subject.state_abbr}\\b`).test(head)) return true;
+    for (const [grid, st] of Object.entries(SINGLE_STATE_GRID)) if (st === subject.state_abbr && wordRe(grid).test(head)) return true;
+  }
+  return false;
+}
+
 export const CONTEXT_CAP = 2;
 
 /**

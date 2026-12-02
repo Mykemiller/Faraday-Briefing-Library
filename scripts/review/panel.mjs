@@ -46,9 +46,9 @@ export const PRESETS = Object.freeze({
   capital: { label: 'Capital', chair: CHAIR, members: [FACT_CHECKER, PRESS_LEAD, 'victoria-stroud'] },
   'hyperscale-cloud': { label: 'Hyperscale & Cloud', chair: CHAIR, members: [FACT_CHECKER, PRESS_LEAD, 'victoria-stroud', 'margo-brandt'] },
   thermal: { label: 'Thermal', chair: CHAIR, members: [FACT_CHECKER, PRESS_LEAD, 'ingrid-halverson', 'mach-eigen'] },
-  'site-build': { label: 'Site & Build', chair: CHAIR, members: [FACT_CHECKER, PRESS_LEAD, 'margo-brandt', 'hartford-nakamura'] },
-  'community-policy': { label: 'Community & Policy', chair: CHAIR, members: [FACT_CHECKER, PRESS_LEAD, 'rosalind-ferraro', 'hartford-nakamura'] },
-  jurisdiction: { label: 'Jurisdiction', chair: CHAIR, members: [FACT_CHECKER, 'albert-thorne', 'hartford-nakamura', 'rosalind-ferraro'] },
+  'site-build': { label: 'Site & Build', chair: CHAIR, members: [FACT_CHECKER, PRESS_LEAD, 'margo-brandt', 'hartford-caldwell'] },
+  'community-policy': { label: 'Community & Policy', chair: CHAIR, members: [FACT_CHECKER, PRESS_LEAD, 'rosalind-ferraro', 'hartford-caldwell'] },
+  jurisdiction: { label: 'Jurisdiction', chair: CHAIR, members: [FACT_CHECKER, 'albert-thorne', 'hartford-caldwell', 'rosalind-ferraro'] },
   'profile-light': { label: 'Profile Light', chair: null, members: [] }, // one expert, chosen by sector (PROFILE_EXPERT)
 });
 
@@ -63,7 +63,7 @@ export const SECTOR_PRESET = Object.freeze({
 export const PROFILE_EXPERT = Object.freeze({
   D1: 'ingrid-halverson', D2: 'mach-eigen', D3: 'albert-thorne', D4: 'victoria-stroud', D5: 'victoria-stroud', D6: 'victoria-stroud',
   D7: 'ingrid-halverson', D9: 'mach-eigen', D10: 'margo-brandt', D13: 'rosalind-ferraro', D14: 'margo-brandt', D18: 'rosalind-ferraro',
-  D19: 'hartford-nakamura', D20: 'margo-brandt',
+  D19: 'hartford-caldwell', D20: 'margo-brandt',
 });
 
 export function pickPreset(draft) {
@@ -438,6 +438,17 @@ async function anthropic() {
 }
 
 /** One structured review call. JSON-schema output; streaming so long manuscripts do not time out. */
+/**
+ * FDY-340: structured outputs reject numeric range keywords ("For 'integer' type, properties maximum, minimum
+ * are not supported"). The API gets the schema without them; ranges are enforced after parsing (clamp()).
+ */
+const API_UNSUPPORTED = new Set(['minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum', 'multipleOf']);
+export function apiSchema(schema) {
+  if (Array.isArray(schema)) return schema.map(apiSchema);
+  if (!schema || typeof schema !== 'object') return schema;
+  return Object.fromEntries(Object.entries(schema).filter(([k]) => !API_UNSUPPORTED.has(k)).map(([k, v]) => [k, apiSchema(v)]));
+}
+
 export async function callReviewer(prompt, { model = DEFAULT_MODEL, effort = 'medium' } = {}) {
   const client = await anthropic();
   const stream = client.messages.stream({
@@ -445,7 +456,7 @@ export async function callReviewer(prompt, { model = DEFAULT_MODEL, effort = 'me
     max_tokens: 16000,
     system: prompt.system,
     messages: [{ role: 'user', content: prompt.user }],
-    output_config: { effort, format: { type: 'json_schema', schema: prompt.schema } },
+    output_config: { effort, format: { type: 'json_schema', schema: apiSchema(prompt.schema) } },
   });
   const msg = await stream.finalMessage();
   if (msg.stop_reason === 'refusal') throw new Error(`reviewer ${prompt.slug} refused (${msg.stop_details?.category ?? 'unknown'})`);

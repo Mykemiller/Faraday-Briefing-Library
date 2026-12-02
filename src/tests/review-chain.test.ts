@@ -211,6 +211,7 @@ describe("flow", () => {
   it("parses arguments", () => {
     expect(parseArgs(["--gate", "G1", "--dry-run"])).toMatchObject({ gate: "G1-AUTO", dryRun: true });
     expect(parseArgs(["--gate", "all", "--lane", "states", "--quota", "2", "--import", "/x"])).toMatchObject({ gate: "all", lane: "states", quota: 2, panel: "import" });
+    expect(parseArgs(["--gate", "G2", "--ids", "0f13,262e"])).toMatchObject({ gate: "G2-PANEL", ids: ["0f13", "262e"] }); // FDY-340
     expect(() => parseArgs([])).toThrow(/--gate/);
     expect(() => parseArgs(["--gate", "G9"])).toThrow(/one of/);
     expect(() => parseArgs(["--gate", "G2", "--panel", "import"])).toThrow(/--import/);
