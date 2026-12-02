@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corning Optical Briefing Draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .csub{font:400 20px/1.45 var(--serif);color:#E4EADF;margin:0;max-width:34ch}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.logo-slot.filled{border:0;background:none;place-items:center start}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;border:1.5px dashed var(--gold-light);border-radius:4px;display:grid;place-items:center;text-align:center;font:500 11.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-light);background:rgba(248,245,240,.04)}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+.draft{background:var(--cream);border-bottom:1px solid var(--hair);font:500 12.5px/1.5 var(--mono);color:var(--ink-2)}
+.draft div{max-width:1000px;margin:0 auto;padding:8px 20px}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast,.draft{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Corning Optical: the fiber is spoken for</h1>
+    <p class="csub">Where Corning Optical Communications stands in the AI data center buildout, and what to watch next.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" data-logo-slot="company" role="img" aria-label="Placeholder for the Corning logo, 3.5 inches wide"><span>Corning logo<br>placeholder · 3.5 in wide</span></div>
+  </div>
+  <div class="cover-foot"><span><b>1 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-01 CT</span></div>
+ </div>
+</section>
+<div class="draft"><div>DRAFT v0.2 · proof of concept · not signed off, not for distribution</div></div>
+
+<main>
+<header class="lead col">
+  <p class="kicker">Company Briefing · Corning Optical Communications · segment of Corning Inc. (NYSE: GLW) · IDF placement D1</p>
+  <p class="thesis">Corning's optical business has sold its way out of the demand question. Five named customers signed long-term supply agreements in 2026, one of them running to 2032, and they are helping pay for the plants. What remains unproven is execution: how fast new US capacity comes on line, and how firm the headline commitments turn out to be.</p>
+  <p class="byline">Gilbert desk (empirical) · Faraday Intelligence · Last refreshed 1 Dec 2026 · 22 sources: 10 primary, 11 secondary, 1 Faraday estate query</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$2.38B</b><span>Optical Communications net sales, Q3 2026, up 44% year over year <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>22.4%</b><span>Segment net income margin in Q3 2026, against 17.9% a year earlier <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>47%</b><span>Optical's share of Corning's $5.08B core sales in the quarter <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>2032</b><span>Last contracted delivery year disclosed so far (Verizon) <sup class="c"><a href="#s8">S8</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+
+<section class="col">
+  <h2><span class="n">01 · The order book</span>Five named customers, one year</h2>
+  <p>The sequence matters more than any single deal. Meta opened the year on 27 January with a multiyear agreement worth up to $6 billion for fiber, cable and connectivity.<sup class="c"><a href="#s4">S4</a></sup> By the first-quarter report Corning said two more hyperscale customers had signed agreements of similar size and length, without naming them.<sup class="c"><a href="#s3">S3</a></sup></p>
+  <p>NVIDIA followed on 6 May. Corning committed to build three plants in North Carolina and Texas, raise US optical connectivity capacity tenfold and lift US fiber output by more than half.<sup class="c"><a href="#s5">S5</a></sup> NVIDIA took warrants that brought Corning about $500 million, with a further tranche of up to 15 million shares exercisable at $180.<sup class="c"><a href="#s6">S6</a></sup> Amazon signed a multibillion-dollar agreement on 8 June for its US data centers.<sup class="c"><a href="#s7">S7</a></sup></p>
+  <p>September brought the carriers. Verizon contracted more than 80 million miles of fiber for delivery from 2027 through 2032,<sup class="c"><a href="#s8">S8</a></sup> and AT&amp;T signed a multiyear agreement worth more than $3 billion, tripling a $1 billion commitment made in October 2024.<sup class="c"><a href="#s9">S9</a></sup> Corning counted four long-term, multibillion-dollar agreements in the third quarter alone and named only those two.<sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+
+<figure id="fig1">
+  <div class="fig-head">
+    <div><h3>Figure 1. The 2026 agreements and how far they run</h3>
+    <p>Each row starts at the announcement date. Solid bars show a disclosed term; fading bars mark agreements whose length has not been published.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Corning's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot1"></div>
+  <details><summary>View data table</summary><div class="tw" id="table1"></div></details>
+  <figcaption>Sources: S3, S4, S5, S6, S7, S8, S9, S10. Headline values are ceilings ("up to") or undisclosed; none of the agreements publishes minimum volumes.</figcaption>
+</figure>
+
+<section class="col">
+  <p>Two cautions belong beside the chart. The Meta figure is a ceiling, and the Amazon and Verizon values are undisclosed. No agreement publishes a minimum purchase. What Corning has said is that the agreements "share the cost and risk" of expansion,<sup class="c"><a href="#s1">S1</a></sup> and its cash flow statement bears that out: nine-month operating cash flow includes a $639 million inflow on the customer deposits and government incentives line, and financing shows $500 million of warrant proceeds.<sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+
+<div class="dbl"></div>
+
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Seven quarters of acceleration</h2>
+  <p>Optical Communications net sales rose from $1,355 million in the first quarter of 2025 to $2,379 million in the third quarter of 2026, a 76% increase in six quarters.<sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup> Sequential growth has quickened through 2026: 9%, then 12%, then 15%. The last four quarters sum to $8.0 billion.</p>
+  <p>Profit has grown faster than sales. Segment net income reached $532 million in the third quarter, 2.6 times the figure seven quarters earlier, and the segment's net income margin widened from 14.8% to 22.4%. Enterprise Networks, the line that carries hyperscale data center demand, grew 84% in the quarter, and Corning said Gen AI product sales more than doubled.<sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+
+<figure id="fig2">
+  <div class="fig-head">
+    <div><h3>Figure 2. Optical Communications net sales and net income, by quarter</h3>
+    <p>$ millions. Net income is drawn inside each sales bar on the same scale; the figure under each quarter is net income margin.</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span></div>
+  <div class="plot" id="plot2"></div>
+  <details><summary>View data table</summary><div class="tw" id="table2"></div></details>
+  <figcaption>Sources: Corning quarterly results releases (S1, S2, S3). Margins and growth rates are Faraday arithmetic on reported figures.</figcaption>
+</figure>
+
+<section class="col">
+  <p>Management guided fourth-quarter core sales to $5.2–5.3 billion for the whole company.<sup class="c"><a href="#s1">S1</a></sup> Multiplied by four, that is $20.8–21.2 billion, above the $20 billion annualized run rate the Springboard plan set for the end of 2026. The plan's later marks are $30 billion by the end of 2028 and $40 billion by the end of 2030.<sup class="c"><a href="#s2">S2</a></sup></p>
+</section>
+
+<div class="dbl"></div>
+
+<section class="col">
+  <h2><span class="n">03 · Capacity</span>Where the glass gets made</h2>
+  <p>The order book now outruns the factories, so the build programme is the story for 2027. Three pieces are public. The NVIDIA partnership funds three new plants in North Carolina and Texas and more than 3,000 jobs.<sup class="c"><a href="#s5">S5</a></sup> The Amazon agreement adds 1,000 manufacturing jobs at Corning's North Carolina sites.<sup class="c"><a href="#s7">S7</a></sup> And on 21 October Corning confirmed a $585 million expansion of its Wilmington, North Carolina fiber plant, adding 414 jobs over five years after the city and county approved $5 million in incentives.<sup class="c"><a href="#s10">S10</a></sup></p>
+  <p>Capital spending has stepped up to match: $545 million in the third quarter and $1,299 million over nine months.<sup class="c"><a href="#s1">S1</a></sup> On 11 September Corning also opened an at-the-market programme to sell up to $2 billion of stock through Goldman Sachs; the shares fell about 12% the next trading day.<sup class="c"><a href="#s11">S11</a></sup></p>
+  <p>None of the three new plants has a published start date. Verizon's deliveries begin in 2027, which puts a hard date on at least part of the ramp.</p>
+  <h3>Where Corning plays</h3>
+  <p>Corning's products follow the light path from the server rack to the long-haul network. On a data center campus that path has five stretches, and Corning sells into each of them. It does not sell the equipment at either end.</p>
+</section>
+
+<figure id="figArch">
+  <div class="fig-head">
+    <div><h3>Figure 3. Corning supplies the light path, from the rack to the long-haul network</h3>
+    <p>A campus of four data halls with one cut away. Gold marks fiber, cable and connectivity; grey marks equipment Corning does not make.</p></div>
+    <button class="play" type="button" data-fig="arch">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Corning: fiber, cable, connectivity</span><span><i style="background:#C3C9BC"></i>Other vendors: compute, switching, storage, transceivers</span></div>
+  <div class="plot" id="plotArch"></div>
+  <div class="key">
+    <div><h4>Where Corning plays</h4><ol>
+      <li><span class="tag c">1</span><span><b>Rack and row.</b> High-density connectors and jumpers between servers and switches. AI clusters multiply these links, which is why Enterprise Networks sales grew 84% in the third quarter. <sup class="c"><a href="#s1">S1</a> <a href="#s16">S16</a></sup></span></li>
+      <li><span class="tag c">2</span><span><b>Indoor trunks.</b> Cable from the main distribution area out to the compute rows and storage. <sup class="c"><a href="#s7">S7</a></sup></span></li>
+      <li><span class="tag c">3</span><span><b>Meet-me room.</b> Splice enclosures that join outdoor cable to indoor cable. <sup class="c"><a href="#s16">S16</a></sup></span></li>
+      <li><span class="tag c">4</span><span><b>Campus backbone.</b> Indoor/outdoor trunks that link the halls. <sup class="c"><a href="#s7">S7</a></sup></span></li>
+      <li><span class="tag c">5</span><span><b>Carrier and long-haul.</b> Fiber for the networks between campuses. The Verizon and AT&amp;T agreements sit here. <sup class="c"><a href="#s8">S8</a> <a href="#s9">S9</a></sup></span></li>
+    </ol></div>
+    <div><h4>What sits around it</h4><ol>
+      <li><span class="tag e">A</span><span><b>Compute rows</b> (equipment distribution area): servers and accelerators.</span></li>
+      <li><span class="tag e">B</span><span><b>Main distribution area:</b> core switches and routers.</span></li>
+      <li><span class="tag e">C</span><span><b>Storage.</b></span></li>
+      <li><span class="tag e">D</span><span><b>Meet-me room:</b> carrier and interconnection equipment.</span></li>
+      <li><span class="tag e">+</span><span><b>Transceivers</b> at each end of every fiber link, the active optics covered below. <sup class="c"><a href="#s12">S12</a></sup></span></li>
+    </ol></div>
+  </div>
+  <figcaption>Original Faraday drawing, illustrative and not to scale. Area names follow common data center cabling practice. Sources: S1, S5, S7, S8, S9, S16.</figcaption>
+</figure>
+
+<section class="col">
+  <h3>What Corning does not make</h3>
+  <p>Corning supplies the passive layer: fiber, cable and connectivity. The active optics that light it come largely from elsewhere, and Chinese vendors hold roughly two-thirds of the global transceiver market by Counterpoint's estimate.<sup class="c"><a href="#s12">S12</a></sup> That is why the 17 November report of planned US restrictions on new Chinese transceivers lifted Coherent by as much as 10% and Corning by about 2%. No final rule has been published.<sup class="c"><a href="#s12">S12</a></sup></p>
+  <p>Corning is edging toward the active side. Its first-quarter report introduced a Photonics platform aimed at Gen AI equipment makers,<sup class="c"><a href="#s3">S3</a></sup> and at the OCP Global Summit in October it showed PCIe running over optical links with Lumentum and Astera Labs.<sup class="c"><a href="#s14">S14</a></sup></p>
+</section>
+
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Set beside six companies that sell into the same optical buildout, Corning's segment is large and growing more slowly than most. Among the peers reporting in dollars, only Amphenol's much broader Communications Solutions segment is bigger, and half of its 99% growth came from buying CommScope's connectivity business.<sup class="c"><a href="#s18">S18</a></sup> The fastest growers, Lumentum and Coherent, make the active optics.<sup class="c"><a href="#s17">S17</a> <a href="#s19">S19</a></sup> Fujikura, the closest fiber and connector rival, grew its communications business 84% in the June quarter.<sup class="c"><a href="#s21">S21</a></sup> Corning outgrew the two more traditional names, Ciena and Prysmian.<sup class="c"><a href="#s20">S20</a> <a href="#s22">S22</a></sup></p>
+</section>
+
+<figure id="figPeers">
+  <div class="fig-head">
+    <div><h3>Figure 4. Corning's optical segment is big, and mid-pack on growth</h3>
+    <p>Year-over-year revenue growth of each company's optical or connectivity business in its latest reported quarter, with that quarter's revenue alongside.</p></div>
+    <button class="play" type="button" data-fig="peers">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Corning</span><span><i style="background:var(--series-a)"></i>Peers</span></div>
+  <div class="plot" id="plotPeers"></div>
+  <details><summary>View data table</summary><div class="tw" id="tablePeers"></div></details>
+  <figcaption>Sources: S1, S17 to S22. Not like for like: segments differ in scope, quarters end between June and September 2026, Lumentum and Ciena are whole-company figures, and revenue is shown in each company's reporting currency. Growth is as reported; organic growth is noted where the company gives it.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+
+<section class="col">
+  <h2><span class="n">04 · Market dynamics</span>The share price and the order book parted ways</h2>
+  <p>November was rough for the stock. Corning fell 12.9% on 5 November to $103.43, leaving it down 35.1% over the prior month, in a sell-off that hit suppliers across the AI buildout; Benzinga tied the move to worries about AI capital spending and to closer scrutiny of data center expansion after Democrats won Congress.<sup class="c"><a href="#s13">S13</a></sup> On 25 November it dropped a further 7.58% to $94.15.<sup class="c"><a href="#s13">S13</a></sup></p>
+  <p>Nothing in the operating record moved with it. The quarter reported on 27 October beat guidance, fourth-quarter guidance pointed higher again, and Faraday's record holds no report of a customer amending an agreement. Faraday's own record shows the same split: coverage of Corning in our source estate peaked in September, when the Verizon, AT&amp;T and share-sale stories landed together, and November's flow is dominated by valuation commentary instead of operating news.</p>
+</section>
+
+<figure id="fig3">
+  <div class="fig-head">
+    <div><h3>Figure 5. Signal velocity: Corning in the Faraday record, 2026</h3>
+    <p>Distinct headlines mentioning Corning each month in Faraday's artifact store, with the events behind each rise.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="plot" id="plot3"></div>
+  <details><summary>View data table</summary><div class="tw" id="table3"></div></details>
+  <figcaption>Source: S15, Faraday artifact store queried 1 Dec 2026. 481 artifacts reduced to 355 after removing syndicated duplicates by headline; "Owens Corning" excluded; passing mentions included. November is a full month but the week of 2 Nov holds a single item, which may reflect an ingestion gap.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+
+<section class="col">
+  <h2><span class="n">05 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>The commitments prove soft.</b> If a hyperscaler cuts capital spending and an "up to" agreement is drawn well below its ceiling, Corning carries plants built for volume that does not arrive. The cost-sharing language limits that exposure but its terms are not public.</p>
+  <p><b>The ramp slips.</b> Tenfold connectivity capacity across three new plants is a large construction and hiring task. A delay would push revenue right and hand share to rivals such as Prysmian and CommScope, both present in the Faraday record.</p>
+  <p><b>The architecture shifts.</b> Co-packaged optics and hollow-core fiber both appear in the Faraday record (315 and 36 artifacts since June). Either could change how much conventional fiber and connectivity a rack needs. Corning's Photonics platform and its OCP demonstration suggest it means to follow the shift, which makes this a mix risk more than a displacement risk.</p>
+</section>
+
+<div class="dbl"></div>
+
+<section class="take col">
+  <h2>Faraday's Take</h2>
+  <p>Treat US-made fiber and connectivity as allocated for the rest of the decade. The buyers with the most information, the hyperscalers and two of the largest US carriers, chose to lock in supply and help fund the plants. Anyone building AI capacity without a supply agreement should plan for longer lead times through 2027 and 2028, and should read November's share-price fall as a verdict on AI sentiment, not on Corning's order book.</p>
+  <p class="basis">Faraday's read, an inference from S1, S5 and S8. Confidence: moderate. It rests on disclosed agreements and cash flows, and would weaken on any evidence of a drawn-down or renegotiated commitment. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+
+<section>
+  <h2 class="col"><span class="n">06 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">31 Dec 2026</span><div><b>Springboard checkpoint.</b> The plan calls for a $20 billion annualized sales run rate by year end. Fourth-quarter guidance implies $20.8–21.2 billion. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></div></li>
+    <li><span class="when">Late Jan 2027 (est.)</span><div><b>Fourth-quarter results.</b> Marker: Optical Communications net sales above the third quarter's $2,379 million with segment margin holding above 21%. Date estimated from the 28 January 2026 report. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">Feb 2027 (est.)</span><div><b>Annual report.</b> First look at how much of the $2 billion share programme was used and at the year-end customer deposits balance. <sup class="c"><a href="#s11">S11</a></sup></div></li>
+    <li><span class="when">During 2027</span><div><b>Verizon deliveries begin.</b> The first contracted volumes that depend on the new capacity. Watch for start dates on the three NVIDIA-linked plants, none yet published. <sup class="c"><a href="#s5">S5</a> <a href="#s8">S8</a></sup></div></li>
+    <li><span class="when">No date set</span><div><b>FCC action on Chinese transceivers.</b> A final rule would reshape the active-optics supply chain that sits on top of Corning's fiber. <sup class="c"><a href="#s12">S12</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/0000024741/000002474126000273/glw-20261027xex99xq32026.htm">Corning Q3 2026 results release (Form 8-K exhibit)</a></td><td>27 Oct 2026</td><td><span class="tier v">VRF</span></td><td>Q3 segment sales and net income, Q4 outlook, capex, cash flow lines, cost-sharing statement</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/0000024741/000002474126000253/glw-20260728xex99xq22026.htm">Corning Q2 2026 results release (Form 8-K exhibit)</a></td><td>28 Jul 2026</td><td><span class="tier v">VRF</span></td><td>Q2 and Q1 2026, Q2 2025 segment figures; Springboard targets</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.businesswire.com/news/home/20260427020032/en/">Corning Q1 2026 results release</a></td><td>28 Apr 2026</td><td><span class="tier v">VRF</span></td><td>Q1 2026, Q4 2025, Q1 2025 segment figures; two further hyperscale agreements; Photonics platform</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://finance.yahoo.com/news/corning-glw-q4-2025-earnings-151238681.html">Corning Q4 2025 earnings call transcript</a></td><td>28 Jan 2026</td><td><span class="tier">SRC</span></td><td>Meta agreement, up to $6 billion, announced the day before</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://nvidianews.nvidia.com/news/nvidia-and-corning-announce-long-term-partnership-to-strengthen-us-manufacturing-for-ai-infrastructure">NVIDIA and Corning partnership release</a></td><td>6 May 2026</td><td><span class="tier v">VRF</span></td><td>Tenfold connectivity capacity, 50%+ fiber, three plants, 3,000 jobs</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://thenextweb.com/news/nvidia-corning-500m-warrant-fiber-optics-partnership">The Next Web, citing Corning's 8-K</a></td><td>6 May 2026</td><td><span class="tier">SRC</span></td><td>Warrant structure and $500 million proceeds</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.corning.com/worldwide/en/about-us/news-events/news-releases/2026/06/amazon-announces-agreement-with-corning-to-boost-us-fiber-optics-manufacturing-creating-1000-advanced-manufacturing-jobs-in-north-carolina.html">Amazon and Corning agreement release</a></td><td>8 Jun 2026</td><td><span class="tier v">VRF</span></td><td>Multibillion-dollar agreement, 1,000 jobs</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.verizon.com/about/news/verizon-corning-broadband-ai-fiber-agreement">Verizon and Corning agreement release</a></td><td>8 Sep 2026</td><td><span class="tier v">VRF</span></td><td>80 million+ fiber miles, 2027 to 2032</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://convergedigest.com/att-corning-3-billion-fiber-agreement/">Converge Digest, AT&amp;T and Corning</a> (Faraday artifact)</td><td>29 Sep 2026</td><td><span class="tier">SRC</span></td><td>More than $3 billion; prior $1 billion commitment</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.wect.com/2026/10/21/corning-invest-585m-add-414-jobs-wilmington-expansion/">WECT</a> and <a href="https://www.wwaytv3.com/corning-announces-585-million-wilmington-expansion-adding-414-jobs/">WWAY</a>, Wilmington expansion</td><td>21 Oct 2026</td><td><span class="tier">SRC</span></td><td>$585 million, 414 jobs, $5 million incentives</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://longbridge.com/en/news/298766524">Summary of Corning 8-K, equity distribution agreement</a>; <a href="https://247wallst.com/investing/2026/09/14/corning-tumbles-12-on-2b-at-the-market-equity-offering-coherent-sinks-11-lumentum-drops-9-fabrinet-slides-6/">24/7 Wall St.</a></td><td>11–14 Sep 2026</td><td><span class="tier">SRC</span></td><td>$2 billion at-the-market programme; share reaction</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://finance.yahoo.com/markets/stocks/article/optical-related-stocks-surge-on-import-restrictions-of-chinese-data-center-equipment-150444937.html">Yahoo Finance</a>; <a href="https://www.investing.com/news/stock-market-news/coherent-lumentum-jump-as-us-presses-ahead-with-china-equipment-curbs-5032701">Investing.com</a>; <a href="https://www.sec.gov/Archives/edgar/data/0001633978/000162828026069615/lite-20260926.htm">Lumentum 10-Q</a></td><td>17 Nov 2026</td><td><span class="tier">SRC</span></td><td>Proposed transceiver restrictions, market share, share moves, no final rule</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.benzinga.com/trading-ideas/movers/26/11/63092189/corning-to-caterpillar-the-ai-picks-and-shovels-trade-caves-in">Benzinga</a>; <a href="https://www.tradingview.com/news/gurufocus:d47d4934f094b:0-corning-stocks-tumble-7-58-as-ai-fiber-trade-unwinds/">TradingView/GuruFocus</a> (Faraday artifact)</td><td>Nov 2026</td><td><span class="tier">SRC</span></td><td>Share-price moves on 5 and 25 November</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://convergedigest.com/lumentum-astera-corning-pcie-over-optics-ocp-2026/">Converge Digest, PCIe over optics</a> (Faraday artifact)</td><td>14 Oct 2026</td><td><span class="tier">SRC</span></td><td>OCP demonstration with Lumentum and Astera Labs</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://siliconangle.com/2026/06/08/amazon-inks-multibillion-dollar-optical-manufacturing-deal-corning/">SiliconANGLE, Amazon and Corning</a></td><td>8 Jun 2026</td><td><span class="tier">SRC</span></td><td>Splice enclosures joining indoor and outdoor cable; jumper management in the data hall</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://investor.lumentum.com/financial-news-releases/news-details/2026/Lumentum-Announces-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx">Lumentum fiscal Q1 2027 results release</a></td><td>2 Nov 2026</td><td><span class="tier v">VRF</span></td><td>Net revenue $1,262.6M, up 136.5%</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://www.sec.gov/Archives/edgar/data/0000820313/000110465926120646/aph-20260930x10q.htm">Amphenol Q3 2026 Form 10-Q</a>; <a href="https://www.fool.com/earnings/call-transcripts/2026/10/28/amphenol-aph-q3-2026-earnings-call-transcript/">earnings call</a></td><td>28 Oct 2026</td><td><span class="tier v">VRF</span></td><td>Communications Solutions $6.6B, up 99%, 51% organic</td></tr>
+    <tr id="s19"><td>S19</td><td><a href="https://www.sec.gov/Archives/edgar/data/0000820318/000119312526447200/d176836dex991.htm">Coherent fiscal Q1 2027 release</a>; <a href="https://www.webull.com/news/15872418242206720">earnings call transcript</a></td><td>Nov 2026</td><td><span class="tier">SRC</span></td><td>Datacenter and Communications $1.95B, up 79% (segment figure from the call)</td></tr>
+    <tr id="s20"><td>S20</td><td><a href="https://www.sec.gov/Archives/edgar/data/0000936395/000162828026060245/ex9912026q3earningspressre.htm">Ciena fiscal Q3 2026 results release</a></td><td>3 Sep 2026</td><td><span class="tier v">VRF</span></td><td>Revenue $1.67B, up 37%</td></tr>
+    <tr id="s21"><td>S21</td><td><a href="https://note.com/rich_knot4432/n/na4cdd84c8bae?hl=en">Analysis of Fujikura April to June 2026 results</a></td><td>Aug 2026</td><td><span class="tier">SRC</span></td><td>Information and communications sales ¥264.4B, up 83.9%</td></tr>
+    <tr id="s22"><td>S22</td><td><a href="https://www.prysmian.com/en/media/press-releases/prysmian-to-exceed-2028-financial-targets-two-years-early-raises-2026-guidance-again-after-its-best-quarter-to-date">Prysmian Q3 2026 results release</a></td><td>29 Oct 2026</td><td><span class="tier v">VRF</span></td><td>Digital Solutions €566M against €466M; 17.3% organic</td></tr>
+    <tr id="s15"><td>S15</td><td>Faraday estate: <code>public.artifacts</code>, <code>public.signals</code>, <code>public.entities</code></td><td>1 Dec 2026</td><td><span class="tier v">VRF</span></td><td>Coverage counts, signal velocity, co-mention data</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>How this draft was built</h3>
+  <div class="built">
+    <div><b>595</b><span>Faraday artifacts mentioning Corning, all years</span></div>
+    <div><b>355</b><span>distinct 2026 headlines after de-duplication</span></div>
+    <div><b>10</b><span>primary releases and filings cited</span></div>
+    <div><b>5</b><span>figures drawn by code in this page, four of them from its embedded data spec</span></div>
+    <div><b>4</b><span>human inputs, all scoping choices</span></div>
+  </div>
+  <p class="col" style="font-size:13.5px;color:var(--ink-2)">Display and body faces are stand-ins for the Brand Bible's Tiempos and Söhne. Byline assignment and Sector code follow the registry as read on 1 Dec 2026 and should be confirmed at sign-off.</p>
+</section>
+
+<footer>Faraday Intelligence, LLC. Draft produced to illustrate the proposed briefing engine. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+
+<script type="application/json" id="brief-spec">
+{
+ "asOf":"2026-12-01",
+ "logo":null,
+ "deals":[
+  {"who":"Meta","date":"2026-01-27","value":"up to $6B","note":"Multiyear; fiber, cable, connectivity","end":null,"kind":"customer","src":"S4"},
+  {"who":"NVIDIA","date":"2026-05-06","value":"$0.5B warrants","note":"Three new plants; 10x US connectivity capacity","end":null,"kind":"customer","src":"S5, S6"},
+  {"who":"Amazon","date":"2026-06-08","value":"multibillion, undisclosed","note":"US data centers; 1,000 jobs in North Carolina","end":null,"kind":"customer","src":"S7"},
+  {"who":"Verizon","date":"2026-09-08","value":"80M+ fiber miles","note":"Deliveries 2027 through 2032","start":"2027-01-01","end":"2032-12-31","kind":"customer","src":"S8"},
+  {"who":"AT&T","date":"2026-09-29","value":"more than $3B","note":"Multiyear; fiber and cable","end":null,"kind":"customer","src":"S9"},
+  {"who":"Wilmington plant","date":"2026-10-21","value":"$585M","note":"Corning expansion over five years; 414 jobs","start":"2026-10-21","end":"2031-10-21","kind":"capex","src":"S10"}
+ ],
+ "quarters":[
+  {"q":"Q1 2025","sales":1355,"ni":201},
+  {"q":"Q2 2025","sales":1566,"ni":247},
+  {"q":"Q3 2025","sales":1652,"ni":295},
+  {"q":"Q4 2025","sales":1701,"ni":305},
+  {"q":"Q1 2026","sales":1846,"ni":387},
+  {"q":"Q2 2026","sales":2072,"ni":438},
+  {"q":"Q3 2026","sales":2379,"ni":532}
+ ],
+ "peers":[
+  {"co":"Lumentum","seg":"Whole company, active optics","growth":136.5,"rev":"$1.26B","period":"Quarter to 26 Sep 2026","note":"","src":"S17"},
+  {"co":"Amphenol","seg":"Communications Solutions","growth":99,"rev":"$6.58B","period":"Quarter to 30 Sep 2026","note":"51% organic; includes CommScope connectivity","src":"S18"},
+  {"co":"Fujikura","seg":"Information and communications","growth":83.9,"rev":"¥264.4B","period":"Quarter to 30 Jun 2026","note":"","src":"S21"},
+  {"co":"Coherent","seg":"Datacenter and Communications","growth":79,"rev":"$1.95B","period":"Quarter to 30 Sep 2026","note":"","src":"S19"},
+  {"co":"Corning","seg":"Optical Communications","growth":44,"rev":"$2.38B","period":"Quarter to 30 Sep 2026","note":"","src":"S1","self":true},
+  {"co":"Ciena","seg":"Whole company, optical systems","growth":37,"rev":"$1.67B","period":"Quarter to 1 Aug 2026","note":"","src":"S20"},
+  {"co":"Prysmian","seg":"Digital Solutions","growth":21.5,"rev":"€566M","period":"Quarter to 30 Sep 2026","note":"17.3% organic","src":"S22"}
+ ],
+ "velocity":[
+  {"m":"Jan","n":16,"ev":"Meta agreement"},
+  {"m":"Feb","n":9},
+  {"m":"Mar","n":25},
+  {"m":"Apr","n":11},
+  {"m":"May","n":24,"ev":"NVIDIA partnership"},
+  {"m":"Jun","n":34,"ev":"Amazon agreement"},
+  {"m":"Jul","n":41,"ev":"Q2 results"},
+  {"m":"Aug","n":41},
+  {"m":"Sep","n":76,"ev":"76 · Verizon, AT&T, share programme"},
+  {"m":"Oct","n":55,"ev":"Q3 results, Wilmington"},
+  {"m":"Nov","n":23,"ev":"Sell-off"}
+ ]
+}
+</script>
+<script>
+(function(){
+const spec=JSON.parse(document.getElementById('brief-spec').textContent);
+const NS='http://www.w3.org/2000/svg';
+/* Cover logo: set "logo" in the spec to {"src":"data:image/svg+xml;base64,...","alt":"Corning"}. Remote image URLs do not load in an artifact, so the image must be a data URI. */
+if(spec.logo&&/^data:image\//.test(spec.logo.src||'')){const slot=document.getElementById('cover-logo');const im=new Image();im.src=spec.logo.src;im.alt=spec.logo.alt||'';slot.textContent='';slot.appendChild(im);slot.classList.add('filled');slot.removeAttribute('role');slot.removeAttribute('aria-label')}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const A=css('--series-a'),B=css('--series-b'),INK=css('--ink'),INK2=css('--ink-2'),HAIR=css('--hair'),SURF='#FCFAF6',FOREST=css('--forest');
+const RULEC=css('--rule');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+const tip=document.getElementById('tip');
+function hover(node,html){node.classList.add('hit');node.setAttribute('tabindex','0');
+  const show=ev=>{tip.innerHTML=html;tip.style.opacity=1;const r=node.getBoundingClientRect();const x=(ev&&ev.clientX)||r.left+r.width/2,y=(ev&&ev.clientY)||r.top;tip.style.left=Math.max(8,Math.min(innerWidth-290,x+12))+'px';tip.style.top=Math.max(8,y-tip.offsetHeight-12)+'px'};
+  const hide=()=>{tip.style.opacity=0};
+  node.addEventListener('mousemove',show);node.addEventListener('mouseleave',hide);node.addEventListener('focus',()=>show());node.addEventListener('blur',hide)}
+function table(id,head,rows){const t=document.createElement('table');t.innerHTML='<thead><tr>'+head.map(h=>'<th'+(h.num?' class="num"':'')+'>'+h.t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(head[i].num?' class="num"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>';document.getElementById(id).appendChild(t)}
+const fmt=n=>n.toLocaleString('en-US');
+const yr=s=>{const d=new Date(s+'T00:00:00Z');const y=d.getUTCFullYear();const a=Date.UTC(y,0,1),b=Date.UTC(y+1,0,1);return y+(d-a)/(b-a)};
+const anims={1:[],2:[],3:[],arch:[],peers:[]};
+function anim(fig,node,frames,opts){anims[fig].push({node,frames,opts})}
+function play(fig){if(reduce)return;anims[fig].forEach(a=>{if(a.node.animate)a.node.animate(a.frames,Object.assign({easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'},a.opts))})}
+
+/* Figure 1: agreements timeline */
+(function(){
+ const W=940,L=150,R=24,T=34,rowH=46,rows=spec.deals.length,H=T+rows*rowH+16;
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Timeline of Corning long-term agreements announced in 2026 and their disclosed terms'},document.getElementById('plot1'));
+ const defs=el('defs',{},svg);
+ const g1=el('linearGradient',{id:'fadeA',x1:0,x2:1,y1:0,y2:0},defs);el('stop',{offset:'0','stop-color':A,'stop-opacity':.9},g1);el('stop',{offset:'1','stop-color':A,'stop-opacity':0},g1);
+ const x0=2026,x1=2033,x=v=>L+(v-x0)/(x1-x0)*(W-L-R);
+ for(let y=2026;y<=2033;y++){el('line',{x1:x(y),x2:x(y),y1:T-6,y2:H-12,stroke:HAIR,'stroke-width':1},svg);if(y<2033)el('text',{x:x(y)+4,y:T-12,'font-size':11.5,fill:INK2,'font-family':'IBM Plex Mono, monospace'},svg,String(y))}
+ const today=yr(spec.asOf);
+ el('line',{x1:x(today),x2:x(today),y1:T-6,y2:H-12,stroke:FOREST,'stroke-width':1.5},svg);
+ el('text',{x:x(today)+5,y:H-2,'font-size':11,fill:INK2},svg,'Evidence cut-off');
+ spec.deals.forEach((d,i)=>{
+  const cy=T+i*rowH+rowH/2-4, a=yr(d.date), col=d.kind==='capex'?B:A;
+  el('text',{x:0,y:cy-2,'font-size':14,'font-weight':600,fill:INK},svg,d.who);
+  el('text',{x:0,y:cy+14,'font-size':11.5,fill:INK2},svg,d.value);
+  const s=d.start?yr(d.start):a, known=!!d.end, e=known?yr(d.end):Math.min(a+2.2,x1);
+  if(d.start&&s>a) el('line',{x1:x(a),x2:x(s),y1:cy,y2:cy,stroke:col,'stroke-width':2},svg);
+  const bar=el('rect',{x:x(s),y:cy-7,width:Math.max(2,x(e)-x(s)),height:14,rx:4,fill:known?col:'url(#fadeA)'},svg);
+  bar.style.transformOrigin=x(s)+'px '+cy+'px';
+  const dot=el('circle',{cx:x(a),cy:cy,r:6,fill:col,stroke:SURF,'stroke-width':2},svg);
+  dot.style.transformOrigin=x(a)+'px '+cy+'px';
+  const lab=el('text',{x:x(e)+(known&&e>2032.5?-8:8),y:cy+4,'font-size':11.5,fill:known&&e>2032.5?'#fff':INK2,'text-anchor':known&&e>2032.5?'end':'start'},svg,known?(d.kind==='capex'?'five-year programme':'through 2032'):'term not disclosed');
+  const hit=el('rect',{x:L-4,y:cy-20,width:W-L-R+8,height:40,fill:'transparent'},svg);
+  const dt=new Date(d.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  hover(hit,`<b>${d.who}</b> · announced ${dt}<br>${d.value}<br>${d.note}<br><span style="opacity:.75">${d.src}</span>`);
+  const delay=250+i*380;
+  anim(1,dot,[{transform:'scale(0)'},{transform:'scale(1)'}],{duration:350,delay});
+  anim(1,bar,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:900,delay:delay+150});
+  anim(1,lab,[{opacity:0},{opacity:1}],{duration:300,delay:delay+800});
+ });
+ table('table1',[{t:'Counterparty'},{t:'Announced'},{t:'Headline value'},{t:'Disclosed term'},{t:'Source'}],spec.deals.map(d=>[d.who,d.date,d.value,d.end?(d.kind==='capex'?'Five years from announcement':'2027 to 2032'):'Not disclosed',d.src]));
+})();
+
+/* Figure 2: quarterly sales and net income */
+(function(){
+ const W=940,H=380,L=52,R=16,T=26,Bm=64,q=spec.quarters,max=2500;
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Column chart of Optical Communications quarterly net sales and net income, Q1 2025 to Q3 2026'},document.getElementById('plot2'));
+ const y=v=>T+(1-v/max)*(H-T-Bm), base=y(0), band=(W-L-R)/q.length;
+ [0,500,1000,1500,2000,2500].forEach(t=>{el('line',{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:HAIR,'stroke-width':1},svg);el('text',{x:L-8,y:y(t)+4,'font-size':11.5,fill:INK2,'text-anchor':'end','font-family':'IBM Plex Mono, monospace'},svg,fmt(t))});
+ q.forEach((d,i)=>{
+  const cx=L+band*i+band/2, w=24, m=(d.ni/d.sales*100).toFixed(1);
+  const path=(v,ww)=>{const top=y(v),x0=cx-ww/2,r=4;return `M${x0},${base}V${top+r}Q${x0},${top} ${x0+r},${top}H${x0+ww-r}Q${x0+ww},${top} ${x0+ww},${top+r}V${base}Z`};
+  const s=el('path',{d:path(d.sales,w),fill:A},svg), n=el('path',{d:path(d.ni,w-10),fill:B,stroke:SURF,'stroke-width':2},svg);
+  [s,n].forEach(p=>p.style.transformOrigin=cx+'px '+base+'px');
+  const last=i===q.length-1, first=i===0;
+  const val=el('text',{x:cx,y:y(d.sales)-8,'font-size':12.5,'font-weight':(first||last)?600:400,fill:INK,'text-anchor':'middle','font-family':'IBM Plex Mono, monospace'},svg,fmt(d.sales));
+  el('text',{x:cx,y:base+18,'font-size':12,fill:INK,'text-anchor':'middle'},svg,d.q);
+  el('text',{x:cx,y:base+36,'font-size':11.5,fill:INK2,'text-anchor':'middle','font-family':'IBM Plex Mono, monospace'},svg,m+'%');
+  const hit=el('rect',{x:cx-band/2+4,y:T,width:band-8,height:H-T-Bm+40,fill:'transparent'},svg);
+  const yoy=i>=4?` · sales ${Math.round((d.sales/q[i-4].sales-1)*100)>0?'+':''}${Math.round((d.sales/q[i-4].sales-1)*100)}% YoY`:'';
+  hover(hit,`<b>${d.q}</b><br>Net sales $${fmt(d.sales)}M${yoy}<br>Net income $${fmt(d.ni)}M<br>Net income margin ${m}%`);
+  anim(2,s,[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:800,delay:i*110});
+  anim(2,n,[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:800,delay:i*110+250});
+  anim(2,val,[{opacity:0},{opacity:1}],{duration:300,delay:i*110+700});
+ });
+ el('text',{x:L-8,y:base+36,'font-size':11,fill:INK2,'text-anchor':'end'},svg,'margin');
+ table('table2',[{t:'Quarter'},{t:'Net sales $M',num:1},{t:'Net income $M',num:1},{t:'Margin',num:1},{t:'Sales QoQ',num:1},{t:'Sales YoY',num:1}],q.map((d,i)=>[d.q,fmt(d.sales),fmt(d.ni),(d.ni/d.sales*100).toFixed(1)+'%',i?Math.round((d.sales/q[i-1].sales-1)*100)+'%':'n/a',i>=4?Math.round((d.sales/q[i-4].sales-1)*100)+'%':'n/a']));
+})();
+
+
+/* Figure 3: isometric campus, where Corning plays */
+(function(){
+ const W=940,H=535,ox=350,oy=186,cx=22.5,cy=13,cz=26,GOLD=B,RULE=css('--rule');
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Isometric diagram of a four-hall data center campus showing Corning fiber, cable and connectivity from the rack to the long-haul network'},document.getElementById('plotArch'));
+ const P=(x,y,z)=>[ox+(x-y)*cx, oy+(x+y)*cy-(z||0)*cz];
+ const pts=a=>a.map(p=>P(p[0],p[1],p[2]).map(n=>n.toFixed(1)).join(',')).join(' ');
+ const poly=(a,attrs)=>el('polygon',Object.assign({points:pts(a)},attrs),svg);
+ function box(x0,y0,x1,y1,z0,z1,c,o){o=o||{};
+  poly([[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]],{fill:c[1],stroke:o.stroke||'none','stroke-width':1,'fill-opacity':o.op||1});
+  poly([[x1,y0,z1],[x1,y1,z1],[x1,y1,z0],[x1,y0,z0]],{fill:c[2],stroke:o.stroke||'none','stroke-width':1,'fill-opacity':o.op||1});
+  poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],{fill:c[0],stroke:o.stroke||'none','stroke-width':1,'fill-opacity':o.op||1});}
+ const fibers=[];
+ function fiber(a,w,dash){const d='M'+a.map(p=>P(p[0],p[1],p[2]).map(n=>n.toFixed(1)).join(',')).join('L');
+  const base=el('path',{d,fill:'none',stroke:GOLD,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+  if(dash)base.setAttribute('stroke-dasharray',dash);
+  const glow=el('path',{d,fill:'none',stroke:'#FFF8E6','stroke-width':Math.max(1,w-1.5),'stroke-linecap':'round','stroke-dasharray':'2 26',opacity:reduce?0:.95},svg);
+  fibers.push({base,glow});return base}
+ const EQ=['#DADED4','#B7BEAF','#A2AA9A'], HALL=['#325638','#325638','#325638'];
+ const text=(p,t,o)=>el('text',Object.assign({x:p[0],y:p[1],'font-size':12,'font-weight':600,fill:INK,'text-anchor':'middle'},o||{}),svg,t);
+
+ /* remote halls */
+ [[-7.5,2.75,'DC2'],[-2,-7.5,'DC3'],[8.5,-8,'DC4']].forEach(h=>{box(h[0],h[1],h[0]+5,h[1]+3.5,0,1.2,HALL,{op:.14,stroke:'#325638'});
+  const p=P(h[0]+2.5,h[1]+1.75,1.2);text([p[0],p[1]+4],h[2])});
+
+ /* campus backbone and long-haul, on the ground */
+ fiber([[16,6.25,0],[16,-2.5,0],[-1,-2.5,0],[-1,4.5,0],[-2.5,4.5,0]],4);
+ fiber([[11,-2.5,0],[11,-4.5,0]],4);
+ fiber([[0.5,-2.5,0],[0.5,-4,0]],4);
+ const lh=fiber([[16,2,0],[21,2,0]],4,'10 6');
+ const a=P(21,2,0);el('path',{d:`M${a[0]+12},${a[1]+7}l-14,-1.5l5.5,-9.5z`,fill:GOLD},svg);
+ text([a[0]+18,a[1]+3],'Carrier and',{'text-anchor':'start','font-weight':400,fill:INK2});
+ text([a[0]+18,a[1]+18],'long-haul networks',{'text-anchor':'start','font-weight':400,fill:INK2});
+
+ /* DC1 cutaway: back walls, floor */
+ poly([[0,0,1],[14,0,1],[14,0,0],[0,0,0]],{fill:'#E6DFD2',stroke:RULE,'stroke-width':1});
+ poly([[0,0,1],[0,9,1],[0,9,0],[0,0,0]],{fill:'#DCD4C5',stroke:RULE,'stroke-width':1});
+ poly([[0,0,0],[14,0,0],[14,9,0],[0,9,0]],{fill:'#F1ECE2',stroke:RULE,'stroke-width':1.25});
+
+ /* equipment, back to front */
+ const rows=[1,3,5];
+ function rackRow(x0,y0,n,wd){box(x0,y0,x0+n*wd,y0+.9,0,2,EQ);
+  for(let i=1;i<n;i++){const x=x0+i*wd;el('polyline',{points:pts([[x,y0,2],[x,y0+.9,2],[x,y0+.9,0]]),fill:'none',stroke:'#8E9787','stroke-width':.8},svg)}}
+ rackRow(1,1,6,.75); rackRow(8.6,1.2,4,.7);
+ rackRow(1,3,6,.75); rackRow(8.6,3.2,4,.7);
+ rackRow(1,5,6,.75);
+ rackRow(6.8,7.2,2,.9);
+
+ /* meet-me room with splice enclosure */
+ box(13,6,13.5,6.5,0,1.2,[GOLD,'#B08224','#9C7420']);
+ box(11.4,5.6,14,9,0,2.4,[GOLD,GOLD,GOLD],{op:.13,stroke:GOLD});
+
+ /* overhead fiber inside the hall */
+ rows.forEach(y=>fiber([[1.3,y+.45,2.03],[5.3,y+.45,2.03]],2));
+ fiber([[7.25,7.65,2],[7.25,7.65,2.4],[7.25,6.5,2.4],[6.2,6.5,2.4],[6.2,1.45,2.4]],3);
+ rows.forEach(y=>fiber([[6.2,y+.45,2.4],[5.5,y+.45,2.4],[5.3,y+.45,2.03]],3));
+ fiber([[8.15,7.65,2],[8.15,7.65,2.4],[8.15,6.5,2.4],[10,6.5,2.4],[10,1.65,2.4]],3);
+ fiber([[10,3.65,2.4],[10,3.65,2.03]],3); fiber([[10,1.65,2.4],[10,1.65,2.03]],3);
+ fiber([[8.6,7.9,2],[8.9,7.9,2.4],[13.25,7.9,2.4],[13.25,6.25,2.4],[13.25,6.25,1.2]],3);
+ fiber([[13.5,6.25,.6],[14,6.25,.6],[16,6.25,0]],4);
+ const d1=P(9.9,8.5,0);text([d1[0],d1[1]],'DC1');
+
+ /* tags */
+ function tag(p,label,corning,tipHtml){const g=el('g',{},svg);const q=P(p[0],p[1],p[2]);
+  el('circle',{cx:q[0],cy:q[1],r:10,fill:corning?GOLD:'#C3C9BC',stroke:SURF,'stroke-width':2},g);
+  el('text',{x:q[0],y:q[1]+4,'font-size':11.5,'font-weight':600,fill:INK,'text-anchor':'middle','font-family':'IBM Plex Mono, monospace'},g,label);
+  const hit=el('circle',{cx:q[0],cy:q[1],r:16,fill:'transparent'},g);hover(hit,tipHtml);
+  g.style.transformOrigin=q[0]+'px '+q[1]+'px';return g}
+ const tags=[
+  tag([1.7,5.45,2.03],'A',0,'<b>Compute rows</b><br>Servers and accelerators. Not Corning.'),
+  tag([7.7,8.1,1],'B',0,'<b>Main distribution area</b><br>Core switches and routers. Not Corning.'),
+  tag([11.4,3.65,1],'C',0,'<b>Storage</b><br>Not Corning.'),
+  tag([12.6,9,1.2],'D',0,'<b>Meet-me room</b><br>Carrier and interconnection equipment. Not Corning.'),
+  tag([3.4,3.45,2.03],'1',1,'<b>Rack and row</b><br>High-density connectors and jumpers between servers and switches.'),
+  tag([6.2,4.6,2.4],'2',1,'<b>Indoor trunks</b><br>Cable from the main distribution area to compute and storage.'),
+  tag([13.25,6.25,1.95],'3',1,'<b>Meet-me room</b><br>Splice enclosures join outdoor cable to indoor cable.'),
+  tag([6.5,-2.5,0],'4',1,'<b>Campus backbone</b><br>Indoor/outdoor trunks linking the halls.'),
+  tag([18.6,2,0],'5',1,'<b>Carrier and long-haul</b><br>Fiber between campuses: the Verizon and AT&amp;T agreements.')];
+
+ /* motion: light travelling along every fibre, plus a draw-in on replay */
+ if(!reduce)fibers.forEach(f=>{if(f.glow.animate)f.glow.animate([{strokeDashoffset:28},{strokeDashoffset:0}],{duration:1100,iterations:Infinity,easing:'linear'})});
+ fibers.forEach((f,i)=>{const len=f.base.getTotalLength?f.base.getTotalLength():400;
+  if(!f.base.getAttribute('stroke-dasharray'))anims.arch.push({node:f.base,frames:[{strokeDasharray:len,strokeDashoffset:len},{strokeDasharray:len,strokeDashoffset:0}],opts:{duration:900,delay:120+i*90,easing:'ease-out'}})});
+ tags.forEach((g,i)=>anim('arch',g,[{transform:'scale(0)'},{transform:'scale(1)'}],{duration:300,delay:600+i*120}));
+})();
+
+
+/* Figure 4: peer comparison */
+(function(){
+ const d=spec.peers,W=940,L=250,R=170,T=30,rowH=44,H=T+d.length*rowH+34,max=160;
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Bar chart ranking Corning and six peers by year-over-year growth of their optical or connectivity business'},document.getElementById('plotPeers'));
+ const x=v=>L+v/max*(W-L-R);
+ [0,40,80,120,160].forEach(t=>{el('line',{x1:x(t),x2:x(t),y1:T-4,y2:H-30,stroke:HAIR,'stroke-width':1},svg);el('text',{x:x(t),y:H-12,'font-size':11.5,fill:INK2,'text-anchor':'middle','font-family':'IBM Plex Mono, monospace'},svg,t+'%')});
+ el('text',{x:W-R+24,y:T-10,'font-size':11,fill:INK2},svg,'Quarter revenue');
+ d.forEach((p,i)=>{
+  const cy=T+i*rowH+rowH/2-4,h=18,x1=x(p.growth),r=4;
+  el('text',{x:0,y:cy-1,'font-size':14,'font-weight':p.self?700:600,fill:INK},svg,p.co);
+  el('text',{x:0,y:cy+14,'font-size':11.5,fill:INK2},svg,p.seg);
+  const bar=el('path',{d:`M${L},${cy-h/2}H${x1-r}Q${x1},${cy-h/2} ${x1},${cy-h/2+r}V${cy+h/2-r}Q${x1},${cy+h/2} ${x1-r},${cy+h/2}H${L}Z`,fill:p.self?B:A},svg);
+  bar.style.transformOrigin=L+'px '+cy+'px';
+  const lab=el('text',{x:x1+8,y:cy+4.5,'font-size':12.5,'font-weight':p.self?600:400,fill:INK,'font-family':'IBM Plex Mono, monospace'},svg,'+'+(Math.round(p.growth*10)/10)+'%');
+  el('text',{x:W-R+24,y:cy+4.5,'font-size':12.5,fill:INK,'font-family':'IBM Plex Mono, monospace'},svg,p.rev);
+  const hit=el('rect',{x:0,y:cy-rowH/2+2,width:W,height:rowH-4,fill:'transparent'},svg);
+  hover(hit,`<b>${p.co}</b> · ${p.seg}<br>Revenue ${p.rev}, up ${p.growth}% year over year<br>${p.period}${p.note?'<br>'+p.note:''}<br><span style="opacity:.75">${p.src}</span>`);
+  anim('peers',bar,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:800,delay:i*110});
+  anim('peers',lab,[{opacity:0},{opacity:1}],{duration:300,delay:i*110+650});
+ });
+ el('line',{x1:L,x2:L,y1:T-4,y2:H-30,stroke:RULEC,'stroke-width':1},svg);
+ table('tablePeers',[{t:'Company'},{t:'Business compared'},{t:'Period'},{t:'Revenue',num:1},{t:'Growth YoY',num:1},{t:'Note'},{t:'Source'}],d.map(p=>[p.co,p.seg,p.period,p.rev,p.growth+'%',p.note,p.src]));
+})();
+
+/* Figure 5: signal velocity */
+(function(){
+ const W=940,H=340,L=44,R=20,T=58,Bm=40,v=spec.velocity,max=80;
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Line chart of distinct monthly headlines mentioning Corning in the Faraday artifact store during 2026'},document.getElementById('plot3'));
+ const y=n=>T+(1-n/max)*(H-T-Bm), step=(W-L-R)/(v.length-1), x=i=>L+i*step;
+ [0,20,40,60,80].forEach(t=>{el('line',{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:HAIR,'stroke-width':1},svg);el('text',{x:L-8,y:y(t)+4,'font-size':11.5,fill:INK2,'text-anchor':'end','font-family':'IBM Plex Mono, monospace'},svg,t)});
+ const pts=v.map((d,i)=>[x(i),y(d.n)]);
+ const line='M'+pts.map(p=>p.join(',')).join('L');
+ const area=el('path',{d:line+`L${x(v.length-1)},${y(0)}L${x(0)},${y(0)}Z`,fill:A,opacity:.1},svg);
+ const path=el('path',{d:line,fill:'none',stroke:A,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+ const len=path.getTotalLength?path.getTotalLength():2000;path.setAttribute('stroke-dasharray',len);
+ anim(3,path,[{strokeDashoffset:len},{strokeDashoffset:0}],{duration:2400,easing:'linear'});
+ anim(3,area,[{opacity:0},{opacity:.1}],{duration:800,delay:2000});
+ const peak=v.reduce((a,d,i)=>d.n>v[a].n?i:a,0);
+ v.forEach((d,i)=>{
+  el('text',{x:x(i),y:H-Bm+20,'font-size':12,fill:INK,'text-anchor':'middle'},svg,d.m);
+  const c=el('circle',{cx:x(i),cy:y(d.n),r:d.ev?5:3.5,fill:A,stroke:SURF,'stroke-width':2},svg);c.style.transformOrigin=x(i)+'px '+y(d.n)+'px';
+  anim(3,c,[{transform:'scale(0)'},{transform:'scale(1)'}],{duration:300,delay:i*230});
+  if(d.ev){
+   const below=i>=v.length-2;
+   const anchor=i===0?'start':'end';
+   const lx=i===0?x(i)-6:(below?x(i)-8:x(i)+4);
+   const t=el('text',{x:lx,y:below?y(d.n)+18:y(d.n)-14,'font-size':11.5,fill:INK2,'text-anchor':anchor},svg,d.ev);
+   anim(3,t,[{opacity:0},{opacity:1}],{duration:300,delay:i*230+200});
+  }
+  const hit=el('rect',{x:x(i)-step/2,y:T-20,width:step,height:H-T-Bm+24,fill:'transparent'},svg);
+  hover(hit,`<b>${d.m} 2026</b><br>${d.n} distinct headlines${d.ev?'<br>'+d.ev.replace(/^\d+ · /,''):''}`);
+ });
+ const pulse=el('circle',{r:7,fill:'none',stroke:B,'stroke-width':2,cx:pts[pts.length-1][0],cy:pts[pts.length-1][1]},svg);
+ pulse.style.transformOrigin=pts[pts.length-1][0]+'px '+pts[pts.length-1][1]+'px';
+ if(!reduce&&pulse.animate)pulse.animate([{transform:'scale(.8)',opacity:.9},{transform:'scale(2.2)',opacity:0}],{duration:1800,iterations:Infinity});else pulse.remove();
+ table('table3',[{t:'Month'},{t:'Distinct headlines',num:1},{t:'Event'}],v.map(d=>[d.m+' 2026',d.n,(d.ev||'').replace(/^\d+ · /,'')]));
+})();
+
+document.querySelectorAll('button.play').forEach(b=>b.addEventListener('click',()=>play(b.dataset.fig)));
+if('IntersectionObserver' in window&&!reduce){const seen={};const io=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target.id==='figArch'?'arch':(e.target.id==='figPeers'?'peers':e.target.id.replace('fig',''));if(e.isIntersecting&&!seen[f]){seen[f]=1;play(f)}}),{threshold:.35});['fig1','fig2','fig3','figArch','figPeers'].forEach(id=>io.observe(document.getElementById(id)))}
+if(reduce)document.querySelectorAll('button.play').forEach(b=>b.hidden=true);
+})();
+</script>
+</body>
+</html>
