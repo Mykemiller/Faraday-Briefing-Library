@@ -7,7 +7,7 @@
 // Runs the validator, then prints ONE statement that:
 //   1. finds the company briefing row (briefings.briefing_type = 'company' and company_id = company_uid;
 //      company_id holds company_uid — it is a foreign key to companies(company_uid), verified
-//      2026-12-02 13:45 CT), preferring a standard-tier row, then the most recently updated;
+//      2026-12-02 07:45 CT), preferring a standard-tier row, then the most recently updated;
 //   2. inserts one, status 'planned', tier from the spec, title = companies.canonical_name, if none exists;
 //   3. inserts one briefing_reviews row: gate 'G1-AUTO', reviewer 'bl4-g1', result 'PASS'|'FAIL',
 //      blockers [{code, message}], version = the briefing row's version.

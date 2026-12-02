@@ -38,7 +38,7 @@ Tracking Dashboard counts. If the company has no `briefings` row yet, the SQL fi
 - Thesis length is 30 to 90 words.
 - Numbers in the Take must also be sourced or derived.
 - `briefings.company_id` holds `company_uid`: it is a foreign key to `companies(company_uid)`,
-  verified 2026-12-02 13:45 CT. The SQL matches on it directly and also writes `company_uid` into the
+  verified 2026-12-02 07:45 CT. The SQL matches on it directly and also writes `company_uid` into the
   review's `notes`.
 - The profile tier uses the same spec with the shorter word limits, so a Profile can be cut from a
   Standard spec.
