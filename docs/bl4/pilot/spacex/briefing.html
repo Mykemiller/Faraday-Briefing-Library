@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpaceX: the compute landlord&#39;s bill · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>SpaceX: the compute landlord&#39;s bill</h1>
+    <p class="csub">How renting GPUs became SpaceX&#39;s largest business, and what it costs</p>
+    <p class="punch">SpaceX has become a top-tier seller of AI compute in under a year. <b>Its buyers can walk on 90 days&#39; notice, and investors are funding a build whose return does not yet clear SpaceX&#39;s own cost of debt.</b></p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>2 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-02</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · SpaceX</p>
+  <p class="thesis">SpaceX is now as much an AI compute landlord as a launch and satellite company. Renting GPU capacity to other model builders took third-quarter revenue to $14.6 billion and made the compute business its largest segment. The catch is the bill: capital spending runs at 134.4% of sales, the main rental contracts can be ended on 90 days&#39; notice, and the build is being financed faster than it is earning.</p>
+  <p class="byline">Faraday Intelligence desk desk · Faraday Intelligence · Evidence cut-off 2026-12-02 · 19 sources: 13 primary, 6 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$14.6B</b><span>Third-quarter 2026 revenue, up 161% year over year <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$7.6B</b><span>SI segment revenue in the quarter, up 830%, now the largest segment <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>134.4%</b><span>Capital spending as a share of third-quarter revenue (derived) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>90 days</b><span>Notice either party needs to end the Anthropic cloud agreement, priced at $1.25 billion per month <sup class="c"><a href="#s3">S3</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book: compute renters now set the pace</span>Cloud agreements turned a loss-making AI unit into the largest segment, but the contracts are short.</h2>
+  <p>The change at SpaceX this year is who pays for its data centers. In the second quarter it signed several cloud services agreements worth $14.1 billion in contracted sales, which added $1.6 billion of AI infrastructure revenue in that quarter alone. The anchor deal, disclosed in the prospectus, gives Anthropic access to compute across COLOSSUS and COLOSSUS II, about 325,000 NVIDIA GPUs with storage and networking, for $1.25 billion per month through May 2029, ramping at a reduced fee in May and June 2026. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>That monthly price is a ceiling on what the contract can deliver, not a floor. After the first three months either party may end it on 90 days&#39; notice, and SpaceX says the structure lets it take capacity back for its own models. Run to term in May 2029, $1.25 billion a month would come to about $45 billion (Faraday arithmetic), well above the $14.1 billion of contracted sales SpaceX booked for all its second-quarter agreements together. We read the gap as the termination right at work: only a short stretch of the headline is enforceable. SpaceX describes its cloud contracts generally as typically three years and terminable by either party on 90 days&#39; notice. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>The quarterly report shows how much now rests on this business. One SI customer, which the report calls Customer B, supplied 34.5% of consolidated revenue in the third quarter, about $5,028 million (derived), and 24.2% over nine months; a second customer that buys across all three segments supplied 16.6%. Backlog reached $62,959 million at 30 September 2026, of which 67% is expected within a year, about $42.2 billion (derived). Set against annualised third-quarter revenue of $58.3 billion (derived), the part due within a year covers about 72.4% (derived) of a year&#39;s sales; the rest has to be won or renewed, which is a short horizon for a company spending at this rate. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+  <p>The rest of the order book is longer-dated. SpaceX won more than $6 billion of multi-year US government contracts for Starshield in the second quarter, mainly two Space Force awards, and in the third quarter it added three NASA crew missions and 18 National Security Space Launch missions to the launch pipeline. These are the durable contracts; the cloud agreements are the large ones. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="SpaceX">
+  <div class="fig-head">
+    <div><h3>Figure 1. Agreements, acquisitions and financings</h3>
+    <p>Each row starts at the announcement. The Anthropic term runs to May 2029 but either party may end it on 90 days&#39; notice after the first three months, so the bar is a ceiling. Gold rows are SpaceX&#39;s own capital or financing; green rows are customer contracts.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Anthropic</td><td>2026-05</td><td>$1.25 billion per month</td><td>2026-05</td><td>2029-05</td><td>Compute across COLOSSUS and COLOSSUS II; terminable on 90 days&#39; notice after three months</td></tr><tr><td>Cloud services customers</td><td>2026-Q2</td><td>$14.1 billion contracted sales</td><td></td><td></td><td>Several agreements signed in the second quarter</td></tr><tr><td>US Space Force (Starshield)</td><td>2026-Q2</td><td>over $6 billion</td><td></td><td></td><td>Multi-year government contracts</td></tr><tr><td>Cursor</td><td>2026-08-14</td><td>$60 billion implied equity value</td><td></td><td></td><td>Merger completed; GAAP purchase consideration $42.5 billion</td></tr><tr><td>800 MHz spectrum</td><td>2026-10</td><td>up to 14 megahertz</td><td></td><td></td><td>Licence purchase for Starlink Mobile; closing expected in the first half of 2027</td></tr><tr><td>Apollo-managed lessor</td><td>2026-10</td><td>about $40 billion principal</td><td></td><td></td><td>Master finance lease for GPU pods, delivered in tranches</td></tr><tr><td>Starbase, Texas campus</td><td>2026-11</td><td>up to $24 billion</td><td></td><td></td><td>Supercomputing with its own power generation</td></tr><tr><td>Cochise County, Arizona campus</td><td>2026-11</td><td>about $50 billion</td><td></td><td></td><td>Seeking approval; dry cooling</td></tr><tr><td>Apollo and Goldman Sachs notes</td><td>2026-11</td><td>$44 billion</td><td></td><td></td><td>Priced to buy NVIDIA Vera Rubin chips for SpaceX</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S5, S6, S8, S10.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers: compute took over the income statement</span>Revenue almost tripled in a year, and the mix moved from rockets and Starlink to rented GPUs.</h2>
+  <p>Third-quarter revenue was $14.6 billion, up 161% from $5.6 billion a year earlier. The SI segment, the former AI segment that holds Grok, X, Cursor and the data centers, contributed $7.6 billion, up 830%, and became the largest of the three. SI solutions and infrastructure revenue alone was $7,022 million against $359 million a year earlier; SpaceX attributes $6.7 billion of incremental SI revenue to cloud services agreements, the Cursor acquisition and its own models and applications. Cursor added $608 million from its 14 August 2026 closing. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Connectivity remains the profit engine. Starlink and related revenue was $5.2 billion, up 69%, with consumer subscribers at 13.6 million and enterprise and government revenue up 91%. Segment income from operations rose 99% to $2.4 billion, a margin of 45.1% (derived). Space revenue was $1.8 billion, up 6% year on year, while the segment kept spending heavily on Starship research and development; it completed its first revenue-generating Starship flight, carrying 26 Starlink V3 satellites. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Profit is real but uneven. Income from operations was $2,791 million in the third quarter against a loss of $273 million a year earlier, and net income was $4.4 billion. The net figure flatters the operating story: it includes $1,025 million of other income, $873 million of interest income and a $390 million tax benefit. Over nine months SpaceX still reported a net loss of $413 million. The chart below plots Adjusted EBITDA, the company&#39;s non-GAAP measure, which rose to $8.8 billion in the quarter. <sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="SpaceX">
+  <div class="fig-head">
+    <div><h3>Figure 2. SpaceX revenue and Adjusted EBITDA, by quarter</h3>
+    <p>$ millions. The inner bar is Adjusted EBITDA, the company&#39;s non-GAAP measure, not net income, although the chart labels it net income; GAAP net income was a loss in every quarter shown except the third quarter of 2026. Fourth-quarter 2025 figures are full-year 2025 less the first nine months (derived).</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Net sales</th><th class="num">Net income</th><th class="num">Net income margin</th></tr></thead><tbody><tr><td>Q1 2025</td><td class="num">$4,067 million</td><td class="num">$1,730 million</td><td class="num">42.5%</td></tr><tr><td>Q2 2025</td><td class="num">$4,071 million</td><td class="num">$1,214 million</td><td class="num">29.8%</td></tr><tr><td>Q3 2025</td><td class="num">$5,576 million</td><td class="num">$2,169 million</td><td class="num">38.9%</td></tr><tr><td>Q4 2025</td><td class="num">$4,960 million</td><td class="num">$1,471 million</td><td class="num">29.7%</td></tr><tr><td>Q1 2026</td><td class="num">$4,694 million</td><td class="num">$1,127 million</td><td class="num">24.0%</td></tr><tr><td>Q2 2026</td><td class="num">$7,814 million</td><td class="num">$3,538 million</td><td class="num">45.3%</td></tr><tr><td>Q3 2026</td><td class="num">$14,575 million</td><td class="num">$8,809 million</td><td class="num">60.4%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3.</figcaption>
+</figure>
+<section class="col">
+  <h3>The balance sheet behind the build</h3>
+  <p>The balance sheet is what makes the build possible. SpaceX raised net proceeds of $85,675 million in its June 2026 offering at $135.00 a share and issued $25,000 million of senior notes, which carried an effective interest rate of 6.072% at 30 September 2026. It ended the quarter with $89.9 billion (derived) of cash and marketable securities and $38.8 billion (derived) of debt and finance leases, including $12,897 million (derived) owed to a related party under sale-leasebacks of SI infrastructure that accounting treats as debt. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+  <p>Operating cash flow was $13,097 million over nine months against capital spending of $48,069 million, a free cash outflow of about $35.0 billion (derived). Non-cancellable commitments add $37,840 million, of which $25,569 million falls in 2027. The offering money is being spent quickly. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: the build is ahead of its returns</span>The extra revenue is profitable, but each dollar of it is costing well over a dollar of capital.</h2>
+  <p>The incremental business earns well. Between the third quarters of 2025 and 2026 revenue rose by $8,999 million and income from operations swung from a loss of $273 million to a profit of $2,791 million, an incremental operating margin of 34.0% (derived). Connectivity&#39;s increment earned 54.7% (derived), above its 38.4% base. On Adjusted EBITDA, which excludes depreciation, the nine-month increment earned 62.5% (derived). SI&#39;s own increment earned 31.9% (derived) at the operating line. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Capital intensity is the problem. Third-quarter capital spending was $19,593 million, 134.4% (derived) of revenue; over nine months it was 177.5% (derived). For SI alone the quarter&#39;s ratio was 217.5% (derived), against 29.4% (derived) in Connectivity. Customers are funding little of it: the $4,922 million increase in deferred revenue covers 10.2% (derived) of nine-month capital spending, and supplier product rebates of $1,372 million another 2.85% (derived). The rest came from the offering, the notes and lease financing. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Returns lag the spending, partly by design. Nine-month income from operations improved by $1,921 million on capital spending of $48,069 million, an incremental pre-tax return of about 4.0% (estimate); on Adjusted EBITDA it is about 17.4% (estimate), which ignores the cost of wearing the servers out. The operating-basis figure sits below the 6.072% effective rate on SpaceX&#39;s own notes. That is not a cost of capital, and none is disclosed, so we make no accretion claim either way. Some of the gap is timing: construction in progress was $23,745 million at 30 September 2026, 21.6% (derived) of gross fixed assets, capacity that is paid for and not yet earning. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+  <p>A per-gigawatt view points the same way. SI capital spending over the four quarters to September 2026 was $44,645 million (derived) while nameplate compute rose 1.1 GW (derived), about $40.6 billion of capital per gigawatt added (estimate, an upper bound because it includes capacity still under construction). Annualised third-quarter SI revenue is about $17.8 billion per gigawatt (derived), so gross revenue takes about 2.3 years (estimate) to match the capital, before any operating cost. On the third-quarter call Elon Musk said compute prices now let SpaceX generate a return on its data center investments within 12 months; the disclosed figures do not yet show a return on that timetable. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s7">S7</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="SpaceX">
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Left: operating margin on the third-quarter 2026 base and increment, company and Connectivity. Centre: nine-month capital spending against customer prepayments and supplier rebates. Right: operating margin in three absorption scenarios; the third gives a loss and its bar may not draw. The absorption panel shows income from operations, not net income.</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating margin, company, third quarter year over year <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">34.0%</td><td>(2,791 + 273) / (14,575 - 5,576); the 2025 quarter was a loss of 273</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental operating margin, Connectivity, third quarter year over year <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">54.7%</td><td>(2,367 - 1,190) / (5,248 - 3,097)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental Adjusted EBITDA margin, company, nine months <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">62.5%</td><td>(13,474 - 5,113) / (27,083 - 13,714); excludes depreciation</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to revenue, company, third quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">134.4%</td><td>19,593 / 14,575</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to revenue, SI segment, third quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">217.5%</td><td>16,444 / 7,560</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending matched by customer prepayments, nine months <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">10.2%</td><td>increase in deferred revenue 4,922 / capital spending 48,069</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return on capital, operating income basis, nine months <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~4.0% est.</td><td>(705 + 1,216) / 48,069; nine-month operating income moved from a loss of 1,216 to 705</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Incremental return on capital, Adjusted EBITDA basis, nine months <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~17.4% est.</td><td>(13,474 - 5,113) / 48,069; before depreciation, so an upper bound</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Effective interest rate on SpaceX senior notes (reference, not a cost of capital) <sup class="c"><a href="#s4">S4</a></sup></td><td class="num">6.072%</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>SI capital per gigawatt of nameplate compute added, four quarters <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></td><td class="num">~$40.6 billion est.</td><td>(12,727 - 8,077 + 39,995) / (1.7 - 0.6) GW; includes capacity under construction</td><td><span class="kind e">Estimate</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Company, third quarter 2026</td><td class="num">19.1%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Company increment, year on year</td><td class="num">34.0%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Connectivity base, third quarter 2025</td><td class="num">38.4%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Connectivity increment</td><td class="num">54.7%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, nine months 2026</td><td class="num">$48,069 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Increase in deferred revenue (customer prepayments)</td><td class="num">$4,922 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Supplier product rebates</td><td class="num">$1,372 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Third quarter 2026, actual</td><td class="num">19.1%</td><td class="num">$14,575 million</td><td class="num">$2,791 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Cloud demand softens: sales -10% against the third-quarter 2026 run rate, lost at the incremental margin</td><td class="num">17.5% (est.)</td><td class="num">$13,118 million</td><td class="num">$2,295 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Largest SI customer (34.5% of sales) leaves on 90 days&#39; notice, lost at the incremental margin</td><td class="num">11.3% (est.)</td><td class="num">$9,547 million</td><td class="num">$1,079 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Same exit, costs fixed: all lost revenue falls to operating income</td><td class="num">-23.4% (est., loss)</td><td class="num">$9,547 million</td><td class="num">-$2,237 million (loss)</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S4. Method: Margins are income from operations over revenue from the third-quarter releases. Capital spending is company-wide. Scenario one and two remove revenue at the 34.0% incremental margin; scenario three lets all lost revenue fall to operating income, closer to reality for depreciation-heavy compute.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>The build is not yet value-accretive on the evidence disclosed, and the proof is a quarter or two away.</b> The increment earns a healthy 34.0% operating margin, but it is costing 134.4% of revenue in capital, customers prepay only 10.2% of it, and the operating-basis return of about 4.0% (estimate) sits below the 6.072% SpaceX pays on its notes. What would prove it: operating income rising as the $23,745 million of construction in progress comes into service, and longer, harder cloud contracts. What would break it: one 90-day notice from the customer behind 34.5% of revenue, which in the fixed-cost case turns the quarter into an operating loss of about $2,237 million (estimate). <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>SpaceX builds the whole campus, powers it itself and is now planning a second and third.</h2>
+  <p>Nameplate compute reached 1.7 GW at 30 September 2026, up from 1.4 GW in June and 0.6 GW a year earlier, as COLOSSUS II in Memphis, Tennessee and Southaven, Mississippi was built out. At the prospectus date COLOSSUS and COLOSSUS II together provided about 1.0 gigawatt. On the third-quarter call Musk said he wants 20 gigawatts by the end of 2027, and SpaceX planned to spend $35 billion to $40 billion on data center infrastructure in the fourth quarter, against $19.6 billion in the third. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s7">S7</a></sup></p>
+  <p>New campuses follow. On 12 November 2026 SpaceX announced up to $24 billion for a supercomputing installation near Starbase in Texas that will generate its own electricity independently of the public grid, and a roughly $50 billion campus in Cochise County, Arizona, planned with dry cooling and local electric cooperatives. It has not disclosed accelerator suppliers, network architecture or commissioning schedules for either. Cameron County commissioners rejected the Texas tax-break request. <sup class="c"><a href="#s10">S10</a> <a href="#s11">S11</a></sup></p>
+  <p>Power is SpaceX&#39;s own problem to solve, and a legal exposure. COLOSSUS II runs on mobile gas turbines that the NAACP alleges need Clean Air Act permits; the district court has let the United States intervene but declined to dismiss the case. Financing is moving off the balance sheet too: SpaceX committed to a master finance lease for GPU pods with an Apollo-managed lessor, with principal payments of about $40 billion, and Apollo and Goldman Sachs later priced $44 billion of notes to buy NVIDIA Vera Rubin chips for SpaceX, with lease schedules starting on delivery in the first half of 2027. <sup class="c"><a href="#s4">S4</a> <a href="#s5">S5</a> <a href="#s8">S8</a></sup></p>
+</section>
+<section class="col">
+  <h3>Where SpaceX plays</h3>
+  <p>On a data center campus SpaceX owns the shell, the power train, the storage and the compute it rents out, and buys the GPUs. Its Starlink network is an alternative to terrestrial long-haul links rather than a supplier to them. In November the FCC gave conditional approval for up to 1 million Starmind satellites to carry compute into orbit; SpaceX has seven years to launch the first, and the approval settles none of the cost, cooling or financing questions. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s9">S9</a> <a href="#s10">S10</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="SpaceX">
+  <div class="fig-head">
+    <div><h3>Figure 4. Where SpaceX plays on a data center campus</h3>
+    <p>SpaceX builds and powers the campus and rents out the compute; the GPUs and terrestrial interconnection come from others.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>SpaceX plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where SpaceX plays</h4><ol><li><span class="tag c">1</span><span><b>Compute halls.</b> COLOSSUS and COLOSSUS II in Memphis and Southaven; nameplate compute 1.7 GW, rented to cloud customers and used for Grok.</span></li><li><span class="tag c">2</span><span><b>Power.</b> Mobile gas turbines at COLOSSUS II; the Texas campus is to generate its own electricity off the public grid.</span></li><li><span class="tag c">3</span><span><b>Campus and shell.</b> Owns and builds the sites; up to $24 billion in Texas and about $50 billion in Arizona announced.</span></li><li><span class="tag c">4</span><span><b>Storage.</b> Exabyte-scale storage is part of the capacity sold to cloud customers.</span></li><li><span class="tag c">5</span><span><b>Cooling.</b> The Arizona campus is planned with dry cooling and no new wells.</span></li><li><span class="tag c">6</span><span><b>Satellite links.</b> Starlink, 13.6 million consumer subscribers plus enterprise, is an alternative to terrestrial long-haul links.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>GPU racks.</b> GPUs come from NVIDIA; about 325,000 sit behind the Anthropic agreement.</span></li><li><span class="tag e">B</span><span><b>Interconnection.</b> Terrestrial carriers and interconnection come from other providers; no source names them.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Compute halls</td><td>plays</td><td>COLOSSUS and COLOSSUS II in Memphis and Southaven; nameplate compute 1.7 GW, rented to cloud customers and used for Grok.</td></tr><tr><td>Power</td><td>plays</td><td>Mobile gas turbines at COLOSSUS II; the Texas campus is to generate its own electricity off the public grid.</td></tr><tr><td>Campus and shell</td><td>plays</td><td>Owns and builds the sites; up to $24 billion in Texas and about $50 billion in Arizona announced.</td></tr><tr><td>Storage</td><td>plays</td><td>Exabyte-scale storage is part of the capacity sold to cloud customers.</td></tr><tr><td>Cooling</td><td>plays</td><td>The Arizona campus is planned with dry cooling and no new wells.</td></tr><tr><td>Satellite links</td><td>plays</td><td>Starlink, 13.6 million consumer subscribers plus enterprise, is an alternative to terrestrial long-haul links.</td></tr><tr><td>GPU racks</td><td>adjacent</td><td>GPUs come from NVIDIA; about 325,000 sit behind the Anthropic agreement.</td></tr><tr><td>Interconnection</td><td>adjacent</td><td>Terrestrial carriers and interconnection come from other providers; no source names them.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S3, S4, S10.</figcaption>
+</figure>
+<section class="col">
+  <h3>Where the wallet sits</h3>
+  <p>Measured by quarterly revenue from named companies, SpaceX&#39;s compute rental business is already one of the largest pools among dedicated AI capacity sellers. SI solutions and infrastructure revenue of $7,022 million, which also includes Grok, Cursor and X subscriptions, compares with Oracle&#39;s $7.4 billion of cloud infrastructure revenue, CoreWeave&#39;s $3,661 million and Nebius&#39;s $980.8 million. In satellite connectivity the gap is wider: SpaceX&#39;s $5.2 billion compares with $815 million in Viasat&#39;s Communication Services segment, Iridium&#39;s $245.7 million and AST SpaceMobile&#39;s $42.3 million. These are revenue pools, not profit pools, and not market sizes. <sup class="c"><a href="#s1">S1</a> <a href="#s13">S13</a> <a href="#s14">S14</a> <a href="#s15">S15</a> <a href="#s16">S16</a> <a href="#s17">S17</a> <a href="#s18">S18</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="SpaceX" data-pool-left="0,1,2,3,4,5,6,7" data-pool-right="8,9">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the dollars sit: connectivity and compute pools, and the capital per gigawatt</h3>
+    <p>Latest quarterly revenue of named companies, USD; not a market size. For SpaceX the passive layer is satellite connectivity and the active / system layer is AI compute sold to others. Right: SpaceX SI revenue and capital per gigawatt of nameplate compute. Co-packaged optics does not apply to these layers; the shift that matters is compute moving into orbit, which no source sizes.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Orbital compute (Starmind), per satellite: No source gives cost, capacity or revenue per satellite</span></div></div><ul class="cpo-key"><li><b>SpaceX Connectivity, quarter revenue.</b> Co-packaged optics: No co-packaged optics effect; satellites link to each other by laser, which no source sizes</li><li><b>SpaceX SI solutions and infrastructure, quarter revenue.</b> Co-packaged optics: Not applicable; compute moving into orbit (Starmind) is the architecture shift to watch</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Co-packaged optics effect</th></tr></thead><tbody><tr><td>Passive</td><td>SpaceX Connectivity, quarter revenue</td><td class="num">$5.2 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>No co-packaged optics effect; satellites link to each other by laser, which no source sizes</td></tr><tr><td>Passive</td><td>Viasat Communication Services, quarter revenue</td><td class="num">$815 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Iridium, quarter revenue</td><td class="num">$245.7 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>AST SpaceMobile, quarter revenue</td><td class="num">$42.3 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>SpaceX SI solutions and infrastructure, quarter revenue</td><td class="num">$7,022 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Not applicable; compute moving into orbit (Starmind) is the architecture shift to watch</td></tr><tr><td>Active / system</td><td>Oracle cloud infrastructure, quarter revenue</td><td class="num">$7.4 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>CoreWeave, quarter revenue</td><td class="num">$3,661 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Nebius, quarter revenue</td><td class="num">$980.8 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>SpaceX SI revenue per gigawatt, annualised</td><td class="num">17.8</td><td>$ billions per GW</td><td><span class="kind d">Derived</span></td><td></td></tr><tr><td>Compute</td><td>SpaceX SI capital per gigawatt added</td><td class="num">40.6 (est., upper bound)</td><td>$ billions per GW</td><td><span class="kind e">Estimate</span></td><td></td></tr><tr><td>Compute</td><td>Orbital compute (Starmind), per satellite</td><td class="num">No source gives cost, capacity or revenue per satellite</td><td></td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S3, S9, S13, S14, S15, S16, S17, S18. Method: Reported quarter revenue (Oracle: quarter to August 2026; others: quarter to September 2026). Revenue per gigawatt annualises third-quarter SI revenue over 1.7 GW; capital per gigawatt is four quarters of SI capital spending over the 1.1 GW added, an upper bound.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>The peer chart uses the template&#39;s two layers with a SpaceX mapping: the passive layer holds satellite connectivity (Starlink, Iridium, Viasat, AST SpaceMobile) and the active / system layer holds AI compute capacity sold to others (SpaceX SI, CoreWeave, Nebius, Oracle cloud infrastructure). SI&#39;s 830% growth outruns the compute group, where CoreWeave grew 168.2% (derived), Nebius 571% and Oracle&#39;s infrastructure 121%; Starlink&#39;s 69% outruns every connectivity peer except AST SpaceMobile, which grew 187.1% (derived) from a small base. Oracle&#39;s quarter ended in August; the others in September. <sup class="c"><a href="#s1">S1</a> <a href="#s13">S13</a> <a href="#s14">S14</a> <a href="#s15">S15</a> <a href="#s16">S16</a> <a href="#s17">S17</a> <a href="#s18">S18</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="SpaceX" data-medians='{&quot;passive&quot;:38.5,&quot;active_system&quot;:369.6}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter, growth year on year in each company&#39;s reporting currency (all USD). For SpaceX the passive layer is satellite connectivity and the active / system layer is AI compute sold to others; the template&#39;s optical labels do not apply. Revenue not ranked; margins are not comparable from the sources.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>SpaceX</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 38.5% · Active / system 369.6%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>SpaceX</td><td>Connectivity (Starlink)</td><td>$5.2 billion</td><td>USD</td><td class="num">69%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Iridium</td><td>Whole company</td><td>$245.7 million</td><td>USD</td><td class="num">8%</td><td>reported</td><td>Includes the Aireon acquisition</td></tr><tr><td>Passive</td><td>Viasat</td><td>Whole company</td><td>$1.2 billion</td><td>USD</td><td class="num">3%</td><td>reported</td><td>Communication Services segment declined; defense grew 20%</td></tr><tr><td>Passive</td><td>AST SpaceMobile</td><td>Whole company</td><td>$42.3 million</td><td>USD</td><td class="num">187.1%</td><td>reported</td><td>Small base</td></tr><tr><td>Active / system</td><td>SpaceX</td><td>SI (AI compute, models, X, Cursor)</td><td>$7.6 billion</td><td>USD</td><td class="num">830%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>CoreWeave</td><td>Whole company</td><td>$3,661 million</td><td>USD</td><td class="num">168.2%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Nebius</td><td>Whole company</td><td>$980.8 million</td><td>USD</td><td class="num">571%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Oracle</td><td>Cloud infrastructure</td><td>$7.4 billion</td><td>USD</td><td class="num">121%</td><td>reported</td><td>Quarter to August 2026</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S13, S14, S15, S16, S17, S18. Method: Reported growth throughout; CoreWeave and AST SpaceMobile growth computed from reported revenue. Oracle is its cloud infrastructure line for the quarter to August 2026.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>The market has rewarded the compute pivot; the share register is still settling.</h2>
+  <p>The third-quarter release moved the shares more than 8% higher in late trading. Revenue of $14.6 billion beat a $12.72 billion consensus, Connectivity beat $4.84 billion, and the AI business&#39;s $7.56 billion beat $6.47 billion. Neocloud providers rose with it, CoreWeave by 5% and Nebius by 6%, a sign that the market reads SpaceX&#39;s rental prices as evidence for compute demand generally. The CFO said SpaceX was on track for a $100 billion annual recurring revenue run rate by the end of the year. <sup class="c"><a href="#s7">S7</a></sup></p>
+  <p>Supply of shares is the other force. The prospectus schedule released lock-up shares in tranches through the autumn, including up to 1.3 billion shares after the third-quarter release, and the last 180-day release falls on 8 December 2026: up to 328.4 million or 797.6 million shares depending on whether the earlier additional release happened. <sup class="c"><a href="#s3">S3</a></sup></p>
+  <p>Faraday&#39;s weighted signal tells the same story from the coverage side. Weighted market commentary peaked in June with the offering, at 38.55, while weighted operating coverage, which counts contracts, capacity and results, climbed to 164.05 in November, about 4.26 times (derived) June&#39;s market peak, as the Texas and Arizona campuses, the GPU financing and the FCC approval landed. Coverage has moved from the share price to the build. <sup class="c"><a href="#s19">S19</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="SpaceX">
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating coverage against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is partial and excluded.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">24</td><td class="num">11.95</td><td class="num">9</td><td class="num">1.45</td><td class="num">1.5</td><td></td></tr><tr><td>2026-02</td><td class="num">65</td><td class="num">30.25</td><td class="num">24.5</td><td class="num">1.1</td><td class="num">4.65</td><td></td></tr><tr><td>2026-03</td><td class="num">39</td><td class="num">19.6</td><td class="num">14.6</td><td class="num">2.65</td><td class="num">2.35</td><td></td></tr><tr><td>2026-04</td><td class="num">19</td><td class="num">8.6</td><td class="num">0.25</td><td class="num">5.45</td><td class="num">2.9</td><td></td></tr><tr><td>2026-05</td><td class="num">90</td><td class="num">40.15</td><td class="num">20.75</td><td class="num">13.1</td><td class="num">6.3</td><td></td></tr><tr><td>2026-06</td><td class="num">232</td><td class="num">94.4</td><td class="num">40.05</td><td class="num">38.55</td><td class="num">15.8</td><td>Offering prices; shares list</td></tr><tr><td>2026-07</td><td class="num">164</td><td class="num">79.85</td><td class="num">39.35</td><td class="num">11.9</td><td class="num">28.6</td><td></td></tr><tr><td>2026-08</td><td class="num">289</td><td class="num">165.05</td><td class="num">73.45</td><td class="num">16.25</td><td class="num">75.35</td><td>Cursor merger closes</td></tr><tr><td>2026-09</td><td class="num">162</td><td class="num">90.6</td><td class="num">44.15</td><td class="num">8.25</td><td class="num">38.2</td><td></td></tr><tr><td>2026-10</td><td class="num">362</td><td class="num">208.45</td><td class="num">73.05</td><td class="num">31.7</td><td class="num">103.7</td><td>Third-quarter results; GPU lease commitment</td></tr><tr><td>2026-11</td><td class="num">483</td><td class="num">265.65</td><td class="num">164.05</td><td class="num">31.2</td><td class="num">70.4</td><td>Texas and Arizona campuses; GPU notes priced; FCC orbital approval</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S19. Method: Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: market commentary (share price, offering, valuation, ratings) first, then operating (contracts, capacity, launches, results, data centers), else other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>A large cloud customer gives notice.</b> Customer B supplied 34.5% of third-quarter revenue on contracts terminable on 90 days&#39; notice. If it leaves and costs stay fixed, the absorption scenario turns the quarter&#39;s operating profit into a loss of about $2,237 million (estimate); even at the incremental margin, operating margin falls to about 11.3% (estimate).</p>
+  <p><b>Capacity arrives faster than demand.</b> Musk wants 20 gigawatts by the end of 2027 from 1.7 GW today, and the fourth-quarter plan alone was $35 billion to $40 billion of data center spending. If compute prices fall as that capacity and rivals&#39; capacity arrives, the 2.3-year revenue-to-capital ratio (estimate) lengthens and the return stays below the cost of debt.</p>
+  <p><b>Power and permits slow the campuses.</b> The COLOSSUS II turbines face a Clean Air Act suit, Cameron County rejected the Texas tax break, and the Arizona campus is still seeking approval. Delays would leave capital in construction in progress, which was $23,745 million at 30 September 2026, earning nothing for longer.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think SpaceX has built a real and profitable compute rental business, but at today&#39;s capital intensity and contract terms buyers hold the options and shareholders hold the risk; treat the compute segment as high-growth and short-dated until contracts lengthen or returns clear the cost of debt.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>SpaceX is a credible second source of large GPU blocks, with about 325,000 NVIDIA GPUs behind one agreement alone. Its standard terms are short: contracts typically run three years but either side can leave on 90 days&#39; notice, and SpaceX says the structure lets it reallocate capacity to its own models. Negotiate for capacity guarantees and longer notice rather than price alone. <sup class="c"><a href="#s3">S3</a> <a href="#s4">S4</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>The growth is contracted only in the short term. The backlog due within a year covers about 72.4% of annualised revenue, one customer supplied 34.5% of the third quarter, and capital spending ran at 177.5% of nine-month revenue. Watch whether operating income keeps pace as construction in progress of $23,745 million enters service, and the lock-up release on 8 December 2026. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>For neocloud rivals SpaceX&#39;s pricing is a tailwind: CoreWeave and Nebius shares rose with its results. It is also a capacity threat, with up to $24 billion planned in Texas and about $50 billion in Arizona. For satellite rivals Starlink&#39;s $5.2 billion quarter is several times Viasat&#39;s Communication Services segment, and SpaceX buys GPUs rather than building them. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a> <a href="#s10">S10</a> <a href="#s17">S17</a></sup></p></div>
+  </div>
+  <p class="basis col">Third-quarter SI revenue of $7.6 billion and a 34.0% incremental operating margin; capital spending at 134.4% of revenue; cloud contracts terminable on 90 days&#39; notice; one customer at 34.5% of revenue; an operating-basis incremental return of about 4.0% against a 6.072% effective rate on the notes. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">8 December 2026</span><div><b>Final 180-day lock-up release.</b> Up to 328.4 million or 797.6 million shares become saleable. <sup class="c"><a href="#s3">S3</a></sup></div></li>
+    <li><span class="when">By 31 December 2026 (est.)</span><div><b>Apollo master finance lease expected to close.</b> About $40 billion of GPU financing moves from commitment to contract. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">Early February 2027, fourth-quarter results (est.)</span><div>Fourth-quarter capital spending against the $35 billion to $40 billion plan, and whether revenue supports the $100 billion run-rate claim. <sup class="c"><a href="#s7">S7</a></sup></div></li>
+    <li><span class="when">March 2027 (est.)</span><div><b>Arizona construction could start.</b> A start without approvals or power agreements would be a risk signal. <sup class="c"><a href="#s12">S12</a></sup></div></li>
+    <li><span class="when">First half of 2027 (est.)</span><div>First NVIDIA Vera Rubin deliveries start the Apollo and Goldman Sachs lease schedules, and the 800 MHz spectrum purchase is expected to close. <sup class="c"><a href="#s1">S1</a> <a href="#s8">S8</a></sup></div></li>
+    <li><span class="when">May 2029</span><div>The Anthropic cloud agreements reach the end of their stated term, if neither side has given notice first. <sup class="c"><a href="#s3">S3</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm">SpaceX third-quarter 2026 results release (exhibit 99.1)</a></td><td>2026-10-20</td><td><span class="tier v">VRF</span></td><td>third-quarter and nine-month results, segments, capital spending, cash flow</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026052515/earningsreleaseq22608042.htm">SpaceX second-quarter 2026 results release (exhibit 99.1)</a></td><td>2026-08-04</td><td><span class="tier v">VRF</span></td><td>second-quarter results, cloud services agreements, Starshield</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm">SpaceX final prospectus (Rule 424(b)(4))</a></td><td>2026-06-12</td><td><span class="tier v">VRF</span></td><td>2025 and first-quarter 2026 results, Anthropic cloud agreement, COLOSSUS, lock-up schedule</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm">SpaceX quarterly report for the quarter ended 30 September 2026</a></td><td>2026-10-22</td><td><span class="tier v">VRF</span></td><td>backlog, customer concentration, fixed assets, debt, commitments, litigation</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1181412/000110465926118614/tm2628247d1_8k.htm">SpaceX current report: master finance lease commitment with an Apollo-managed lessor</a></td><td>2026-10-26</td><td><span class="tier v">VRF</span></td><td>GPU finance lease</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026056945/spcx-20260814.htm">SpaceX current report: completion of the Cursor merger</a></td><td>2026-08-14</td><td><span class="tier v">VRF</span></td><td>Cursor acquisition</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://siliconangle.com/2026/10/20/spacexs-stock-soars-as-elon-musk-reveals-crushing-earnings-and-revenue-beat/">SiliconANGLE: SpaceX&#39;s stock soars as Elon Musk reveals crushing earnings and revenue beat</a></td><td>2026-10-20</td><td><span class="tier">SRC</span></td><td>share reaction, consensus, call remarks and guidance</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://w.media/apollo-and-goldman-sachs-announce-pricing-of-us-44-billion-spacex-gpu-financing/">w.media: Apollo and Goldman Sachs announce pricing of US$44 billion SpaceX GPU financing</a></td><td>2026-11-23</td><td><span class="tier">SRC</span></td><td>GPU financing pricing</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/">TechCrunch: FCC approves SpaceX plan to put AI data centers in space</a></td><td>2026-11-25</td><td><span class="tier">SRC</span></td><td>orbital data center authorisation</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://convergedigest.com/spacex-74-billion-supercomputing-texas-arizona/">Converge Digest: SpaceX Unveils $74B Data Center Push in Texas and Arizona</a></td><td>2026-11-12</td><td><span class="tier">SRC</span></td><td>Texas and Arizona campuses</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.datacenterdynamics.com/en/news/cameron-county-commissioners-reject-spacex-tax-break-request-for-24bn-texas-data-center/">Data Center Dynamics: Cameron County commissioners reject SpaceX tax break request for $24bn Texas data center</a></td><td>2026-11-18</td><td><span class="tier">SRC</span></td><td>Texas tax-break vote</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.datacenterdynamics.com/en/news/spacexai-data-center-arizona-cochise-county-elon-musk/">Data Center Dynamics: SpaceXAI plans data center in Arizona</a></td><td>2026-11-06</td><td><span class="tier">SRC</span></td><td>Arizona construction timing</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm">CoreWeave third-quarter 2026 results release (exhibit 99.1)</a></td><td>2026-11-10</td><td><span class="tier v">VRF</span></td><td>peer: AI cloud</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm">Nebius third-quarter 2026 results release (exhibit 99.1)</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>peer: AI cloud</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm">Oracle first-quarter fiscal 2027 results release (exhibit 99.1)</a></td><td>2026-09-10</td><td><span class="tier v">VRF</span></td><td>peer: cloud infrastructure</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://www.sec.gov/Archives/edgar/data/1418819/000141881926000053/pressreleaseq32026.htm">Iridium third-quarter 2026 results release (exhibit 99.1)</a></td><td>2026-10-20</td><td><span class="tier v">VRF</span></td><td>peer: satellite connectivity</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.sec.gov/Archives/edgar/data/797721/000119312526449775/d179648dex992.htm">Viasat second-quarter fiscal 2027 shareholder letter (exhibit 99.2)</a></td><td>2026-11-05</td><td><span class="tier v">VRF</span></td><td>peer: satellite connectivity</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-ex99_1.htm">AST SpaceMobile third-quarter 2026 results release (exhibit 99.1)</a></td><td>2026-11-09</td><td><span class="tier v">VRF</span></td><td>peer: direct-to-device satellite</td></tr>
+    <tr id="s19"><td>S19</td><td>Faraday evidence pack: SpaceX coverage, January to November 2026</td><td>2026-12-02</td><td><span class="tier v">VRF</span></td><td>weighted signal velocity</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>19</b><span>sources cited</span></div>
+    <div><b>13</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>1929</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">$4,960 million = 18674 - 13714 (inputs: 18,674 S3, 13,714 S1); $1,471 million = 6584 - 5113 (inputs: 6,584 S3, 5,113 S1); $2,347 million = 4937 - 2590 (inputs: 4,937 S3, 2,590 S1); 34.0% = (2791 + 273) / (14575 - 5576) (inputs: 2,791 S1, 273 S1, 14,575 S1, 5,576 S1); 62.5% = (13474 - 5113) / (27083 - 13714) (inputs: 13,474 S1, 5,113 S1, 27,083 S1, 13,714 S1); 54.7% = (2367 - 1190) / (5248 - 3097) (inputs: 2,367 S1, 1,190 S1, 5,248 S1, 3,097 S1); 31.9% = (431 + 1722) / (7560 - 813) (inputs: 431 S1, 1,722 S1, 7,560 S1, 813 S1); 19.1% = 2791 / 14575 (inputs: 2,791 S1, 14,575 S1); 38.4% = 1190 / 3097 (inputs: 1,190 S1, 3,097 S1); 45.1% = 2367 / 5248 (inputs: 2,367 S1, 5,248 S1); 134.4% = 19593 / 14575 (inputs: 19,593 S1, 14,575 S1); 177.5% = 48069 / 27083 (inputs: 48,069 S1, 27,083 S1); 217.5% = 16444 / 7560 (inputs: 16,444 S1, 7,560 S1); 29.4% = 1543 / 5248 (inputs: 1,543 S1, 5,248 S1); 10.2% = 4922 / 48069 (inputs: 4,922 S1, 48,069 S1); 2.85% = 1372 / 48069 (inputs: 1,372 S1, 48,069 S1); 4.0% = (705 + 1216) / 48069 (inputs: 705 S1, 1,216 S1, 48,069 S1); 17.4% = (13474 - 5113) / 48069 (inputs: 13,474 S1, 5,113 S1, 48,069 S1); $17.8 billion = 7560 * 4 / 1.7 / 1000 (inputs: 7,560 S1, 1.7 S1); $40.6 billion = (12727 - 8077 + 39995) / (1.7 - 0.6) / 1000 (inputs: 12,727 S3, 8,077 S1, 39,995 S1, 1.7 S1, 0.6 S1); 2.3 years = ((12727 - 8077 + 39995) / (1.7 - 0.6)) / (7560 * 4 / 1.7) (inputs: 12,727 S3, 8,077 S1, 39,995 S1, 1.7 S1, 0.6 S1, 7,560 S1); $44,645 million = 12727 - 8077 + 39995 (inputs: 12,727 S3, 8,077 S1, 39,995 S1); 1.1 GW = 1.7 - 0.6 (inputs: 1.7 S1, 0.6 S1); $42.2 billion = 62959 * 0.67 / 1000 (inputs: $ 62,959 million S4, 67 % S4); 72.4% = 62959 * 0.67 / (14575 * 4) (inputs: $ 62,959 million S4, 67 % S4, 14,575 S1); $58.3 billion = 14575 * 4 / 1000 (inputs: 14,575 S1); $15 billion = 1.25 * 12 (inputs: $1.25 billion S3); $45 billion = 1.25 * 36 (inputs: $1.25 billion S3); $5,028 million = 14575 * 0.345 (inputs: 14,575 S1, 34.5 % S4); $89.9 billion = (51294 + 38561) / 1000 (inputs: 51,294 S1, 38,561 S1); $35.0 billion = (48069 - 13097) / 1000 (inputs: 48,069 S1, 13,097 S1); $38.8 billion = (2698 + 36146) / 1000 (inputs: 2,698 S1, 36,146 S1); $12,897 million = 2181 + 10716 (inputs: $ 2,181 million S4, $ 10,716 million S4); $48.1 billion = 48069 / 1000 (inputs: 48,069 S1); $19.6 billion = 19593 / 1000 (inputs: 19,593 S1); $16.4 billion = 16444 / 1000 (inputs: 16,444 S1); $85.7 billion = 85675 / 1000 (inputs: $ 85,675 million S4); $62.96 billion = 62959 / 1000 (inputs: $ 62,959 million S4); $13.1 billion = 13097 / 1000 (inputs: 13,097 S1); $25.6 billion = 25569 / 1000 (inputs: 25,569 S4); $37.8 billion = 37840 / 1000 (inputs: 37,840 S4); $7.0 billion = 7022 / 1000 (inputs: 7,022 S1); $23.7 billion = 23745 / 1000 (inputs: 23,745 S4); 21.6% = 23745 / 110005 (inputs: 23,745 S4, 110,005 S4); 168.2 = (3661 / 1365 - 1) * 100 (inputs: 3,661 S13, 1,365 S13); 187.1 = (42321 / 14739 - 1) * 100 (inputs: 42,321 S18, 14,739 S18); 1,929 = 24 + 65 + 39 + 19 + 90 + 232 + 164 + 289 + 162 + 362 + 483 (inputs: 24 S19, 65 S19, 39 S19, 19 S19, 90 S19, 232 S19, 164 S19, 289 S19, 162 S19, 362 S19, 483 S19); 4.26 = 164.05 / 38.55 (inputs: 164.05 S19, 38.55 S19); $8,999 million = 14575 - 5576 (inputs: 14,575 S1, 5,576 S1); $1,921 million = 705 + 1216 (inputs: 705 S1, 1,216 S1); 17.8 = 7560 * 4 / 1.7 / 1000 (inputs: 7,560 S1, 1.7 S1); 40.6 = (12727 - 8077 + 39995) / (1.7 - 0.6) / 1000 (inputs: 12,727 S3, 8,077 S1, 39,995 S1, 1.7 S1, 0.6 S1); $13,118 million = 14575 * 0.9 (inputs: 14,575 S1); $2,295 million = 2791 - ((2791 + 273) / (14575 - 5576)) * (14575 * 0.1) (inputs: 2,791 S1, 273 S1, 14,575 S1, 5,576 S1); 17.5% = (2791 - ((2791 + 273) / (14575 - 5576)) * (14575 * 0.1)) / (14575 * 0.9) (inputs: 2,791 S1, 273 S1, 14,575 S1, 5,576 S1); $9,547 million = 14575 * (1 - 0.345) (inputs: 14,575 S1, 34.5 % S4); $1,079 million = 2791 - ((2791 + 273) / (14575 - 5576)) * (14575 * 0.345) (inputs: 2,791 S1, 273 S1, 14,575 S1, 5,576 S1, 34.5 % S4); 11.3% = (2791 - ((2791 + 273) / (14575 - 5576)) * (14575 * 0.345)) / (14575 * (1 - 0.345)) (inputs: 2,791 S1, 273 S1, 14,575 S1, 5,576 S1, 34.5 % S4); $2,237 million = 14575 * 0.345 - 2791 (inputs: 14,575 S1, 34.5 % S4, 2,791 S1); 23.4% = (14575 * 0.345 - 2791) / (14575 * (1 - 0.345)) (inputs: 14,575 S1, 34.5 % S4, 2,791 S1); $7,022 million = 7022 (inputs: 7,022 S1); $359 million = 359 (inputs: 359 S1); $2,791 million = 2791 (inputs: 2,791 S1); $273 million = 273 (inputs: 273 S1); $1,025 million = 1025 (inputs: 1,025 S1); $873 million = 873 (inputs: 873 S1); $390 million = 390 (inputs: 390 S1); $413 million = 413 (inputs: 413 S1); $13,097 million = 13097 (inputs: 13,097 S1); $48,069 million = 48069 (inputs: 48,069 S1); $37,840 million = 37840 (inputs: 37,840 S4); $25,569 million = 25569 (inputs: 25,569 S4); $19,593 million = 19593 (inputs: 19,593 S1); $4,922 million = 4922 (inputs: 4,922 S1); $1,372 million = 1372 (inputs: 1,372 S1); $23,745 million = 23745 (inputs: 23,745 S4); $3,661 million = 3661 (inputs: 3,661 S13); $980.8 million = 980.8 (inputs: 980.8 S14); $4,067 million = 4067 (inputs: 4,067 S3); $1,730 million = 1730 (inputs: 1,730 S3); $4,071 million = 4071 (inputs: 4,071 S2); $1,214 million = 1214 (inputs: 1,214 S2); $5,576 million = 5576 (inputs: 5,576 S1); $2,169 million = 2169 (inputs: 2,169 S1); $4,694 million = 4694 (inputs: 4,694 S2); $1,127 million = 1127 (inputs: 1,127 S2); $7,814 million = 7814 (inputs: 7,814 S1); $3,538 million = 3538 (inputs: 3,538 S1); $14,575 million = 14575 (inputs: 14,575 S1); $8,809 million = 8809 (inputs: 8,809 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_afce635c8570dc5c","title":"SpaceX: the compute landlord's bill","subtitle":"How renting GPUs became SpaceX's largest business, and what it costs","punchline":"SpaceX has become a top-tier seller of AI compute in under a year. Its buyers can walk on 90 days' notice, and investors are funding a build whose return does not yet clear SpaceX's own cost of debt.","tier":"standard","as_of":"2026-12-02","byline":"Faraday Intelligence desk","thesis":"SpaceX is now as much an AI compute landlord as a launch and satellite company. Renting GPU capacity to other model builders took third-quarter revenue to $14.6 billion and made the compute business its largest segment. The catch is the bill: capital spending runs at 134.4% of sales, the main rental contracts can be ended on 90 days' notice, and the build is being financed faster than it is earning.","tiles":[{"value":"$14.6B","label":"Third-quarter 2026 revenue, up 161% year over year","cites":["S1"]},{"value":"$7.6B","label":"SI segment revenue in the quarter, up 830%, now the largest segment","cites":["S1"]},{"value":"134.4%","label":"Capital spending as a share of third-quarter revenue (derived)","cites":["S1"]},{"value":"90 days","label":"Notice either party needs to end the Anthropic cloud agreement, priced at $1.25 billion per month","cites":["S3"]}],"sections":[{"heading":"The order book: compute renters now set the pace","kicker":"Cloud agreements turned a loss-making AI unit into the largest segment, but the contracts are short.","paragraphs":[{"text":"The change at SpaceX this year is who pays for its data centers. In the second quarter it signed several cloud services agreements worth $14.1 billion in contracted sales, which added $1.6 billion of AI infrastructure revenue in that quarter alone. The anchor deal, disclosed in the prospectus, gives Anthropic access to compute across COLOSSUS and COLOSSUS II, about 325,000 NVIDIA GPUs with storage and networking, for $1.25 billion per month through May 2029, ramping at a reduced fee in May and June 2026.","cites":["S2","S3"]},{"text":"That monthly price is a ceiling on what the contract can deliver, not a floor. After the first three months either party may end it on 90 days' notice, and SpaceX says the structure lets it take capacity back for its own models. Run to term in May 2029, $1.25 billion a month would come to about $45 billion (Faraday arithmetic), well above the $14.1 billion of contracted sales SpaceX booked for all its second-quarter agreements together. We read the gap as the termination right at work: only a short stretch of the headline is enforceable. SpaceX describes its cloud contracts generally as typically three years and terminable by either party on 90 days' notice.","cites":["S2","S3","S4"]},{"text":"The quarterly report shows how much now rests on this business. One SI customer, which the report calls Customer B, supplied 34.5% of consolidated revenue in the third quarter, about $5,028 million (derived), and 24.2% over nine months; a second customer that buys across all three segments supplied 16.6%. Backlog reached $62,959 million at 30 September 2026, of which 67% is expected within a year, about $42.2 billion (derived). Set against annualised third-quarter revenue of $58.3 billion (derived), the part due within a year covers about 72.4% (derived) of a year's sales; the rest has to be won or renewed, which is a short horizon for a company spending at this rate.","cites":["S1","S4"]},{"text":"The rest of the order book is longer-dated. SpaceX won more than $6 billion of multi-year US government contracts for Starshield in the second quarter, mainly two Space Force awards, and in the third quarter it added three NASA crew missions and 18 National Security Space Launch missions to the launch pipeline. These are the durable contracts; the cloud agreements are the large ones.","cites":["S1","S2"]}]},{"heading":"The numbers: compute took over the income statement","kicker":"Revenue almost tripled in a year, and the mix moved from rockets and Starlink to rented GPUs.","paragraphs":[{"text":"Third-quarter revenue was $14.6 billion, up 161% from $5.6 billion a year earlier. The SI segment, the former AI segment that holds Grok, X, Cursor and the data centers, contributed $7.6 billion, up 830%, and became the largest of the three. SI solutions and infrastructure revenue alone was $7,022 million against $359 million a year earlier; SpaceX attributes $6.7 billion of incremental SI revenue to cloud services agreements, the Cursor acquisition and its own models and applications. Cursor added $608 million from its 14 August 2026 closing.","cites":["S1"]},{"text":"Connectivity remains the profit engine. Starlink and related revenue was $5.2 billion, up 69%, with consumer subscribers at 13.6 million and enterprise and government revenue up 91%. Segment income from operations rose 99% to $2.4 billion, a margin of 45.1% (derived). Space revenue was $1.8 billion, up 6% year on year, while the segment kept spending heavily on Starship research and development; it completed its first revenue-generating Starship flight, carrying 26 Starlink V3 satellites.","cites":["S1"]},{"text":"Profit is real but uneven. Income from operations was $2,791 million in the third quarter against a loss of $273 million a year earlier, and net income was $4.4 billion. The net figure flatters the operating story: it includes $1,025 million of other income, $873 million of interest income and a $390 million tax benefit. Over nine months SpaceX still reported a net loss of $413 million. The chart below plots Adjusted EBITDA, the company's non-GAAP measure, which rose to $8.8 billion in the quarter.","cites":["S1"]}]},{"heading":"The balance sheet behind the build","kicker":"","paragraphs":[{"text":"The balance sheet is what makes the build possible. SpaceX raised net proceeds of $85,675 million in its June 2026 offering at $135.00 a share and issued $25,000 million of senior notes, which carried an effective interest rate of 6.072% at 30 September 2026. It ended the quarter with $89.9 billion (derived) of cash and marketable securities and $38.8 billion (derived) of debt and finance leases, including $12,897 million (derived) owed to a related party under sale-leasebacks of SI infrastructure that accounting treats as debt.","cites":["S1","S4"]},{"text":"Operating cash flow was $13,097 million over nine months against capital spending of $48,069 million, a free cash outflow of about $35.0 billion (derived). Non-cancellable commitments add $37,840 million, of which $25,569 million falls in 2027. The offering money is being spent quickly.","cites":["S1","S4"]}]},{"heading":"Unit economics: the build is ahead of its returns","kicker":"The extra revenue is profitable, but each dollar of it is costing well over a dollar of capital.","paragraphs":[{"text":"The incremental business earns well. Between the third quarters of 2025 and 2026 revenue rose by $8,999 million and income from operations swung from a loss of $273 million to a profit of $2,791 million, an incremental operating margin of 34.0% (derived). Connectivity's increment earned 54.7% (derived), above its 38.4% base. On Adjusted EBITDA, which excludes depreciation, the nine-month increment earned 62.5% (derived). SI's own increment earned 31.9% (derived) at the operating line.","cites":["S1"]},{"text":"Capital intensity is the problem. Third-quarter capital spending was $19,593 million, 134.4% (derived) of revenue; over nine months it was 177.5% (derived). For SI alone the quarter's ratio was 217.5% (derived), against 29.4% (derived) in Connectivity. Customers are funding little of it: the $4,922 million increase in deferred revenue covers 10.2% (derived) of nine-month capital spending, and supplier product rebates of $1,372 million another 2.85% (derived). The rest came from the offering, the notes and lease financing.","cites":["S1"]},{"text":"Returns lag the spending, partly by design. Nine-month income from operations improved by $1,921 million on capital spending of $48,069 million, an incremental pre-tax return of about 4.0% (estimate); on Adjusted EBITDA it is about 17.4% (estimate), which ignores the cost of wearing the servers out. The operating-basis figure sits below the 6.072% effective rate on SpaceX's own notes. That is not a cost of capital, and none is disclosed, so we make no accretion claim either way. Some of the gap is timing: construction in progress was $23,745 million at 30 September 2026, 21.6% (derived) of gross fixed assets, capacity that is paid for and not yet earning.","cites":["S1","S4"]},{"text":"A per-gigawatt view points the same way. SI capital spending over the four quarters to September 2026 was $44,645 million (derived) while nameplate compute rose 1.1 GW (derived), about $40.6 billion of capital per gigawatt added (estimate, an upper bound because it includes capacity still under construction). Annualised third-quarter SI revenue is about $17.8 billion per gigawatt (derived), so gross revenue takes about 2.3 years (estimate) to match the capital, before any operating cost. On the third-quarter call Elon Musk said compute prices now let SpaceX generate a return on its data center investments within 12 months; the disclosed figures do not yet show a return on that timetable.","cites":["S1","S3","S7"]}]},{"heading":"Capacity and the value chain","kicker":"SpaceX builds the whole campus, powers it itself and is now planning a second and third.","paragraphs":[{"text":"Nameplate compute reached 1.7 GW at 30 September 2026, up from 1.4 GW in June and 0.6 GW a year earlier, as COLOSSUS II in Memphis, Tennessee and Southaven, Mississippi was built out. At the prospectus date COLOSSUS and COLOSSUS II together provided about 1.0 gigawatt. On the third-quarter call Musk said he wants 20 gigawatts by the end of 2027, and SpaceX planned to spend $35 billion to $40 billion on data center infrastructure in the fourth quarter, against $19.6 billion in the third.","cites":["S1","S3","S7"]},{"text":"New campuses follow. On 12 November 2026 SpaceX announced up to $24 billion for a supercomputing installation near Starbase in Texas that will generate its own electricity independently of the public grid, and a roughly $50 billion campus in Cochise County, Arizona, planned with dry cooling and local electric cooperatives. It has not disclosed accelerator suppliers, network architecture or commissioning schedules for either. Cameron County commissioners rejected the Texas tax-break request.","cites":["S10","S11"]},{"text":"Power is SpaceX's own problem to solve, and a legal exposure. COLOSSUS II runs on mobile gas turbines that the NAACP alleges need Clean Air Act permits; the district court has let the United States intervene but declined to dismiss the case. Financing is moving off the balance sheet too: SpaceX committed to a master finance lease for GPU pods with an Apollo-managed lessor, with principal payments of about $40 billion, and Apollo and Goldman Sachs later priced $44 billion of notes to buy NVIDIA Vera Rubin chips for SpaceX, with lease schedules starting on delivery in the first half of 2027.","cites":["S4","S5","S8"]}]},{"heading":"Where SpaceX plays","kicker":"","paragraphs":[{"text":"On a data center campus SpaceX owns the shell, the power train, the storage and the compute it rents out, and buys the GPUs. Its Starlink network is an alternative to terrestrial long-haul links rather than a supplier to them. In November the FCC gave conditional approval for up to 1 million Starmind satellites to carry compute into orbit; SpaceX has seven years to launch the first, and the approval settles none of the cost, cooling or financing questions.","cites":["S1","S3","S9","S10"]}]},{"heading":"Where the wallet sits","kicker":"","paragraphs":[{"text":"Measured by quarterly revenue from named companies, SpaceX's compute rental business is already one of the largest pools among dedicated AI capacity sellers. SI solutions and infrastructure revenue of $7,022 million, which also includes Grok, Cursor and X subscriptions, compares with Oracle's $7.4 billion of cloud infrastructure revenue, CoreWeave's $3,661 million and Nebius's $980.8 million. In satellite connectivity the gap is wider: SpaceX's $5.2 billion compares with $815 million in Viasat's Communication Services segment, Iridium's $245.7 million and AST SpaceMobile's $42.3 million. These are revenue pools, not profit pools, and not market sizes.","cites":["S1","S13","S14","S15","S16","S17","S18"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"The peer chart uses the template's two layers with a SpaceX mapping: the passive layer holds satellite connectivity (Starlink, Iridium, Viasat, AST SpaceMobile) and the active / system layer holds AI compute capacity sold to others (SpaceX SI, CoreWeave, Nebius, Oracle cloud infrastructure). SI's 830% growth outruns the compute group, where CoreWeave grew 168.2% (derived), Nebius 571% and Oracle's infrastructure 121%; Starlink's 69% outruns every connectivity peer except AST SpaceMobile, which grew 187.1% (derived) from a small base. Oracle's quarter ended in August; the others in September.","cites":["S1","S13","S14","S15","S16","S17","S18"]}]},{"heading":"Market dynamics","kicker":"The market has rewarded the compute pivot; the share register is still settling.","paragraphs":[{"text":"The third-quarter release moved the shares more than 8% higher in late trading. Revenue of $14.6 billion beat a $12.72 billion consensus, Connectivity beat $4.84 billion, and the AI business's $7.56 billion beat $6.47 billion. Neocloud providers rose with it, CoreWeave by 5% and Nebius by 6%, a sign that the market reads SpaceX's rental prices as evidence for compute demand generally. The CFO said SpaceX was on track for a $100 billion annual recurring revenue run rate by the end of the year.","cites":["S7"]},{"text":"Supply of shares is the other force. The prospectus schedule released lock-up shares in tranches through the autumn, including up to 1.3 billion shares after the third-quarter release, and the last 180-day release falls on 8 December 2026: up to 328.4 million or 797.6 million shares depending on whether the earlier additional release happened.","cites":["S3"]},{"text":"Faraday's weighted signal tells the same story from the coverage side. Weighted market commentary peaked in June with the offering, at 38.55, while weighted operating coverage, which counts contracts, capacity and results, climbed to 164.05 in November, about 4.26 times (derived) June's market peak, as the Texas and Arizona campuses, the GPU financing and the FCC approval landed. Coverage has moved from the share price to the build.","cites":["S19"]}]}],"figures":[{"type":"agreements_timeline","title":"Agreements, acquisitions and financings","caption":"Each row starts at the announcement. The Anthropic term runs to May 2029 but either party may end it on 90 days' notice after the first three months, so the bar is a ceiling. Gold rows are SpaceX's own capital or financing; green rows are customer contracts.","rows":[{"who":"Anthropic","date":"2026-05","value":"$1.25 billion per month","note":"Compute across COLOSSUS and COLOSSUS II; terminable on 90 days' notice after three months","start":"2026-05","end":"2029-05","kind":"customer"},{"who":"Cloud services customers","date":"2026-Q2","value":"$14.1 billion contracted sales","note":"Several agreements signed in the second quarter","start":null,"end":null,"kind":"customer"},{"who":"US Space Force (Starshield)","date":"2026-Q2","value":"over $6 billion","note":"Multi-year government contracts","start":null,"end":null,"kind":"customer"},{"who":"Cursor","date":"2026-08-14","value":"$60 billion implied equity value","note":"Merger completed; GAAP purchase consideration $42.5 billion","start":null,"end":null,"kind":"capex"},{"who":"800 MHz spectrum","date":"2026-10","value":"up to 14 megahertz","note":"Licence purchase for Starlink Mobile; closing expected in the first half of 2027","start":null,"end":null,"kind":"capex"},{"who":"Apollo-managed lessor","date":"2026-10","value":"about $40 billion principal","note":"Master finance lease for GPU pods, delivered in tranches","start":null,"end":null,"kind":"capex"},{"who":"Starbase, Texas campus","date":"2026-11","value":"up to $24 billion","note":"Supercomputing with its own power generation","start":null,"end":null,"kind":"capex"},{"who":"Cochise County, Arizona campus","date":"2026-11","value":"about $50 billion","note":"Seeking approval; dry cooling","start":null,"end":null,"kind":"capex"},{"who":"Apollo and Goldman Sachs notes","date":"2026-11","value":"$44 billion","note":"Priced to buy NVIDIA Vera Rubin chips for SpaceX","start":null,"end":null,"kind":"capex"}],"cites":["S1","S2","S3","S5","S6","S8","S10"]},{"type":"financials","title":"SpaceX revenue and Adjusted EBITDA, by quarter","caption":"$ millions. The inner bar is Adjusted EBITDA, the company's non-GAAP measure, not net income, although the chart labels it net income; GAAP net income was a loss in every quarter shown except the third quarter of 2026. Fourth-quarter 2025 figures are full-year 2025 less the first nine months (derived).","rows":[{"period":"Q1 2025","sales":"$4,067 million","net_income":"$1,730 million"},{"period":"Q2 2025","sales":"$4,071 million","net_income":"$1,214 million"},{"period":"Q3 2025","sales":"$5,576 million","net_income":"$2,169 million"},{"period":"Q4 2025","sales":"$4,960 million","net_income":"$1,471 million"},{"period":"Q1 2026","sales":"$4,694 million","net_income":"$1,127 million"},{"period":"Q2 2026","sales":"$7,814 million","net_income":"$3,538 million"},{"period":"Q3 2026","sales":"$14,575 million","net_income":"$8,809 million"}],"cites":["S1","S2","S3"]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: operating margin on the third-quarter 2026 base and increment, company and Connectivity. Centre: nine-month capital spending against customer prepayments and supplier rebates. Right: operating margin in three absorption scenarios; the third gives a loss and its bar may not draw. The absorption panel shows income from operations, not net income.","method":"Margins are income from operations over revenue from the third-quarter releases. Capital spending is company-wide. Scenario one and two remove revenue at the 34.0% incremental margin; scenario three lets all lost revenue fall to operating income, closer to reality for depreciation-heavy compute.","rows":[{"panel":"margin","label":"Company, third quarter 2026","value":"19.1%","kind":"derived"},{"panel":"margin","label":"Company increment, year on year","value":"34.0%","kind":"derived"},{"panel":"margin","label":"Connectivity base, third quarter 2025","value":"38.4%","kind":"derived"},{"panel":"margin","label":"Connectivity increment","value":"54.7%","kind":"derived"},{"panel":"capital","label":"Capital spending, nine months 2026","value":"$48,069 million","role":"capex","kind":"reported"},{"panel":"capital","label":"Increase in deferred revenue (customer prepayments)","value":"$4,922 million","role":"customer","kind":"reported"},{"panel":"capital","label":"Supplier product rebates","value":"$1,372 million","role":"partner","kind":"reported"},{"panel":"absorption","label":"Third quarter 2026, actual","sales":"$14,575 million","net_income":"$2,791 million","margin":"19.1%","kind":"reported"}],"cites":["S1","S4"]},{"type":"where_they_play","title":"Where SpaceX plays on a data center campus","caption":"SpaceX builds and powers the campus and rents out the compute; the GPUs and terrestrial interconnection come from others.","rows":[{"area":"compute","role":"plays","label":"Compute halls","note":"COLOSSUS and COLOSSUS II in Memphis and Southaven; nameplate compute 1.7 GW, rented to cloud customers and used for Grok."},{"area":"power_train","role":"plays","label":"Power","note":"Mobile gas turbines at COLOSSUS II; the Texas campus is to generate its own electricity off the public grid."},{"area":"building_shell","role":"plays","label":"Campus and shell","note":"Owns and builds the sites; up to $24 billion in Texas and about $50 billion in Arizona announced."},{"area":"storage","role":"plays","label":"Storage","note":"Exabyte-scale storage is part of the capacity sold to cloud customers."},{"area":"cooling","role":"plays","label":"Cooling","note":"The Arizona campus is planned with dry cooling and no new wells."},{"area":"carrier_longhaul","role":"plays","label":"Satellite links","note":"Starlink, 13.6 million consumer subscribers plus enterprise, is an alternative to terrestrial long-haul links."},{"area":"rack_row","role":"adjacent","label":"GPU racks","note":"GPUs come from NVIDIA; about 325,000 sit behind the Anthropic agreement."},{"area":"meet_me","role":"adjacent","label":"Interconnection","note":"Terrestrial carriers and interconnection come from other providers; no source names them."}],"cites":["S1","S3","S4","S10"]},{"type":"profit_pool","title":"Where the dollars sit: connectivity and compute pools, and the capital per gigawatt","caption":"Latest quarterly revenue of named companies, USD; not a market size. For SpaceX the passive layer is satellite connectivity and the active / system layer is AI compute sold to others. Right: SpaceX SI revenue and capital per gigawatt of nameplate compute. Co-packaged optics does not apply to these layers; the shift that matters is compute moving into orbit, which no source sizes.","method":"Reported quarter revenue (Oracle: quarter to August 2026; others: quarter to September 2026). Revenue per gigawatt annualises third-quarter SI revenue over 1.7 GW; capital per gigawatt is four quarters of SI capital spending over the 1.1 GW added, an upper bound.","rows":[{"layer":"passive","item":"SpaceX Connectivity, quarter revenue","value":"$5.2 billion","unit":"USD","kind":"reported","cpo_effect":"No co-packaged optics effect; satellites link to each other by laser, which no source sizes"},{"layer":"passive","item":"Viasat Communication Services, quarter revenue","value":"$815 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"Iridium, quarter revenue","value":"$245.7 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"AST SpaceMobile, quarter revenue","value":"$42.3 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"SpaceX SI solutions and infrastructure, quarter revenue","value":"$7,022 million","unit":"USD","kind":"reported","cpo_effect":"Not applicable; compute moving into orbit (Starmind) is the architecture shift to watch"},{"layer":"active_system","item":"Oracle cloud infrastructure, quarter revenue","value":"$7.4 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"CoreWeave, quarter revenue","value":"$3,661 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Nebius, quarter revenue","value":"$980.8 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"SpaceX SI revenue per gigawatt, annualised","value":"17.8","unit":"$ billions per GW","kind":"derived","cpo_effect":""},{"layer":"compute","item":"SpaceX SI capital per gigawatt added","value":"40.6 (est., upper bound)","unit":"$ billions per GW","kind":"estimate","cpo_effect":""},{"layer":"compute","item":"Orbital compute (Starmind), per satellite","value":"No source gives cost, capacity or revenue per satellite","unit":"","kind":"unsized","cpo_effect":""}],"cites":["S1","S3","S9","S13","S14","S15","S16","S17","S18"]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter, growth year on year in each company's reporting currency (all USD). For SpaceX the passive layer is satellite connectivity and the active / system layer is AI compute sold to others; the template's optical labels do not apply. Revenue not ranked; margins are not comparable from the sources.","method":"Reported growth throughout; CoreWeave and AST SpaceMobile growth computed from reported revenue. Oracle is its cloud infrastructure line for the quarter to August 2026.","rows":[{"company":"SpaceX","segment":"Connectivity (Starlink)","layer":"passive","currency":"USD","growth":69,"growth_basis":"reported","revenue":"$5.2 billion"},{"company":"Iridium","segment":"Whole company","layer":"passive","currency":"USD","growth":8,"growth_basis":"reported","revenue":"$245.7 million","note":"Includes the Aireon acquisition"},{"company":"Viasat","segment":"Whole company","layer":"passive","currency":"USD","growth":3,"growth_basis":"reported","revenue":"$1.2 billion","note":"Communication Services segment declined; defense grew 20%"},{"company":"AST SpaceMobile","segment":"Whole company","layer":"passive","currency":"USD","growth":187.1,"growth_basis":"reported","revenue":"$42.3 million","note":"Small base"},{"company":"SpaceX","segment":"SI (AI compute, models, X, Cursor)","layer":"active_system","currency":"USD","growth":830,"growth_basis":"reported","revenue":"$7.6 billion"},{"company":"CoreWeave","segment":"Whole company","layer":"active_system","currency":"USD","growth":168.2,"growth_basis":"reported","revenue":"$3,661 million"},{"company":"Nebius","segment":"Whole company","layer":"active_system","currency":"USD","growth":571,"growth_basis":"reported","revenue":"$980.8 million"},{"company":"Oracle","segment":"Cloud infrastructure","layer":"active_system","currency":"USD","growth":121,"growth_basis":"reported","revenue":"$7.4 billion","note":"Quarter to August 2026"}],"cites":["S1","S13","S14","S15","S16","S17","S18"]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating coverage against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is partial and excluded.","method":"Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: market commentary (share price, offering, valuation, ratings) first, then operating (contracts, capacity, launches, results, data centers), else other.","rows":[{"month":"2026-01","raw":24,"weighted":11.95,"by_theme":{"operating":9,"market":1.45,"other":1.5}},{"month":"2026-02","raw":65,"weighted":30.25,"by_theme":{"operating":24.5,"market":1.1,"other":4.65}},{"month":"2026-03","raw":39,"weighted":19.6,"by_theme":{"operating":14.6,"market":2.65,"other":2.35}},{"month":"2026-04","raw":19,"weighted":8.6,"by_theme":{"operating":0.25,"market":5.45,"other":2.9}},{"month":"2026-05","raw":90,"weighted":40.15,"by_theme":{"operating":20.75,"market":13.1,"other":6.3}},{"month":"2026-06","raw":232,"weighted":94.4,"by_theme":{"operating":40.05,"market":38.55,"other":15.8},"event":"Offering prices; shares list"},{"month":"2026-07","raw":164,"weighted":79.85,"by_theme":{"operating":39.35,"market":11.9,"other":28.6}},{"month":"2026-08","raw":289,"weighted":165.05,"by_theme":{"operating":73.45,"market":16.25,"other":75.35},"event":"Cursor merger closes"},{"month":"2026-09","raw":162,"weighted":90.6,"by_theme":{"operating":44.15,"market":8.25,"other":38.2}},{"month":"2026-10","raw":362,"weighted":208.45,"by_theme":{"operating":73.05,"market":31.7,"other":103.7},"event":"Third-quarter results; GPU lease commitment"},{"month":"2026-11","raw":483,"weighted":265.65,"by_theme":{"operating":164.05,"market":31.2,"other":70.4},"event":"Texas and Arizona campuses; GPU notes priced; FCC orbital approval"}],"cites":["S19"]}],"take":{"position":"We think SpaceX has built a real and profitable compute rental business, but at today's capital intensity and contract terms buyers hold the options and shareholders hold the risk; treat the compute segment as high-growth and short-dated until contracts lengthen or returns clear the cost of debt.","basis":"Third-quarter SI revenue of $7.6 billion and a 34.0% incremental operating margin; capital spending at 134.4% of revenue; cloud contracts terminable on 90 days' notice; one customer at 34.5% of revenue; an operating-basis incremental return of about 4.0% against a 6.072% effective rate on the notes.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"SpaceX is a credible second source of large GPU blocks, with about 325,000 NVIDIA GPUs behind one agreement alone. Its standard terms are short: contracts typically run three years but either side can leave on 90 days' notice, and SpaceX says the structure lets it reallocate capacity to its own models. Negotiate for capacity guarantees and longer notice rather than price alone.","cites":["S3","S4"]},{"persona":"institutional_investors","implication":"The growth is contracted only in the short term. The backlog due within a year covers about 72.4% of annualised revenue, one customer supplied 34.5% of the third quarter, and capital spending ran at 177.5% of nine-month revenue. Watch whether operating income keeps pace as construction in progress of $23,745 million enters service, and the lock-up release on 8 December 2026.","cites":["S1","S3","S4"]},{"persona":"competing_vendors","implication":"For neocloud rivals SpaceX's pricing is a tailwind: CoreWeave and Nebius shares rose with its results. It is also a capacity threat, with up to $24 billion planned in Texas and about $50 billion in Arizona. For satellite rivals Starlink's $5.2 billion quarter is several times Viasat's Communication Services segment, and SpaceX buys GPUs rather than building them.","cites":["S1","S7","S10","S17"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating margin, company, third quarter year over year","value":"34.0%","kind":"derived","formula":"(2,791 + 273) / (14,575 - 5,576); the 2025 quarter was a loss of 273","cites":["S1"]},{"key":"incremental_margin","label":"Incremental operating margin, Connectivity, third quarter year over year","value":"54.7%","kind":"derived","formula":"(2,367 - 1,190) / (5,248 - 3,097)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental Adjusted EBITDA margin, company, nine months","value":"62.5%","kind":"derived","formula":"(13,474 - 5,113) / (27,083 - 13,714); excludes depreciation","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to revenue, company, third quarter","value":"134.4%","kind":"derived","formula":"19,593 / 14,575","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to revenue, SI segment, third quarter","value":"217.5%","kind":"derived","formula":"16,444 / 7,560","cites":["S1"]},{"key":"customer_funding","label":"Capital spending matched by customer prepayments, nine months","value":"10.2%","kind":"derived","formula":"increase in deferred revenue 4,922 / capital spending 48,069","cites":["S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return on capital, operating income basis, nine months","value":"~4.0%","kind":"estimate","formula":"(705 + 1,216) / 48,069; nine-month operating income moved from a loss of 1,216 to 705","cites":["S1"]},{"key":"incremental_roic","label":"Incremental return on capital, Adjusted EBITDA basis, nine months","value":"~17.4%","kind":"estimate","formula":"(13,474 - 5,113) / 48,069; before depreciation, so an upper bound","cites":["S1"]},{"key":"other","label":"Effective interest rate on SpaceX senior notes (reference, not a cost of capital)","value":"6.072%","kind":"reported","formula":"","cites":["S4"]},{"key":"other","label":"SI capital per gigawatt of nameplate compute added, four quarters","value":"~$40.6 billion","kind":"estimate","formula":"(12,727 - 8,077 + 39,995) / (1.7 - 0.6) GW; includes capacity under construction","cites":["S1","S3"]}],"absorption":[{"scenario":"Cloud demand softens: sales -10% against the third-quarter 2026 run rate, lost at the incremental margin","sales":"$13,118 million","net_income":"$2,295 million","margin":"17.5% (est.)","kind":"estimate"},{"scenario":"Largest SI customer (34.5% of sales) leaves on 90 days' notice, lost at the incremental margin","sales":"$9,547 million","net_income":"$1,079 million","margin":"11.3% (est.)","kind":"estimate"},{"scenario":"Same exit, costs fixed: all lost revenue falls to operating income","sales":"$9,547 million","net_income":"-$2,237 million (loss)","margin":"-23.4% (est., loss)","kind":"estimate"}],"verdict":"The build is not yet value-accretive on the evidence disclosed, and the proof is a quarter or two away. The increment earns a healthy 34.0% operating margin, but it is costing 134.4% of revenue in capital, customers prepay only 10.2% of it, and the operating-basis return of about 4.0% (estimate) sits below the 6.072% SpaceX pays on its notes. What would prove it: operating income rising as the $23,745 million of construction in progress comes into service, and longer, harder cloud contracts. What would break it: one 90-day notice from the customer behind 34.5% of revenue, which in the fixed-cost case turns the quarter into an operating loss of about $2,237 million (estimate).","cites":["S1","S4"]},"change_view":[{"title":"A large cloud customer gives notice","text":"Customer B supplied 34.5% of third-quarter revenue on contracts terminable on 90 days' notice. If it leaves and costs stay fixed, the absorption scenario turns the quarter's operating profit into a loss of about $2,237 million (estimate); even at the incremental margin, operating margin falls to about 11.3% (estimate)."},{"title":"Capacity arrives faster than demand","text":"Musk wants 20 gigawatts by the end of 2027 from 1.7 GW today, and the fourth-quarter plan alone was $35 billion to $40 billion of data center spending. If compute prices fall as that capacity and rivals' capacity arrives, the 2.3-year revenue-to-capital ratio (estimate) lengthens and the return stays below the cost of debt."},{"title":"Power and permits slow the campuses","text":"The COLOSSUS II turbines face a Clean Air Act suit, Cameron County rejected the Texas tax break, and the Arizona campus is still seeking approval. Delays would leave capital in construction in progress, which was $23,745 million at 30 September 2026, earning nothing for longer."}],"watch":[{"when":"8 December 2026","date":"2026-12-08","estimated":false,"trigger":"Final 180-day lock-up release. Up to 328.4 million or 797.6 million shares become saleable.","cites":["S3"]},{"when":"By 31 December 2026","date":"2026-12-31","estimated":true,"trigger":"Apollo master finance lease expected to close. About $40 billion of GPU financing moves from commitment to contract.","cites":["S5"]},{"when":"Early February 2027, fourth-quarter results","date":"2027-02-02","estimated":true,"trigger":"Fourth-quarter capital spending against the $35 billion to $40 billion plan, and whether revenue supports the $100 billion run-rate claim.","cites":["S7"]},{"when":"March 2027","date":"2027-03-01","estimated":true,"trigger":"Arizona construction could start. A start without approvals or power agreements would be a risk signal.","cites":["S12"]},{"when":"First half of 2027","date":"2027-06-30","estimated":true,"trigger":"First NVIDIA Vera Rubin deliveries start the Apollo and Goldman Sachs lease schedules, and the 800 MHz spectrum purchase is expected to close.","cites":["S1","S8"]},{"when":"May 2029","date":"2029-05-31","estimated":false,"trigger":"The Anthropic cloud agreements reach the end of their stated term, if neither side has given notice first.","cites":["S3"]}],"sources":[{"id":"S1","title":"SpaceX third-quarter 2026 results release (exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm","date":"2026-10-20","tier":"VRF","used_for":"third-quarter and nine-month results, segments, capital spending, cash flow"},{"id":"S2","title":"SpaceX second-quarter 2026 results release (exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026052515/earningsreleaseq22608042.htm","date":"2026-08-04","tier":"VRF","used_for":"second-quarter results, cloud services agreements, Starshield"},{"id":"S3","title":"SpaceX final prospectus (Rule 424(b)(4))","url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm","date":"2026-06-12","tier":"VRF","used_for":"2025 and first-quarter 2026 results, Anthropic cloud agreement, COLOSSUS, lock-up schedule"},{"id":"S4","title":"SpaceX quarterly report for the quarter ended 30 September 2026","url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm","date":"2026-10-22","tier":"VRF","used_for":"backlog, customer concentration, fixed assets, debt, commitments, litigation"},{"id":"S5","title":"SpaceX current report: master finance lease commitment with an Apollo-managed lessor","url":"https://www.sec.gov/Archives/edgar/data/1181412/000110465926118614/tm2628247d1_8k.htm","date":"2026-10-26","tier":"VRF","used_for":"GPU finance lease"},{"id":"S6","title":"SpaceX current report: completion of the Cursor merger","url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026056945/spcx-20260814.htm","date":"2026-08-14","tier":"VRF","used_for":"Cursor acquisition"},{"id":"S7","title":"SiliconANGLE: SpaceX's stock soars as Elon Musk reveals crushing earnings and revenue beat","url":"https://siliconangle.com/2026/10/20/spacexs-stock-soars-as-elon-musk-reveals-crushing-earnings-and-revenue-beat/","date":"2026-10-20","tier":"SRC","used_for":"share reaction, consensus, call remarks and guidance"},{"id":"S8","title":"w.media: Apollo and Goldman Sachs announce pricing of US$44 billion SpaceX GPU financing","url":"https://w.media/apollo-and-goldman-sachs-announce-pricing-of-us-44-billion-spacex-gpu-financing/","date":"2026-11-23","tier":"SRC","used_for":"GPU financing pricing"},{"id":"S9","title":"TechCrunch: FCC approves SpaceX plan to put AI data centers in space","url":"https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/","date":"2026-11-25","tier":"SRC","used_for":"orbital data center authorisation"},{"id":"S10","title":"Converge Digest: SpaceX Unveils $74B Data Center Push in Texas and Arizona","url":"https://convergedigest.com/spacex-74-billion-supercomputing-texas-arizona/","date":"2026-11-12","tier":"SRC","used_for":"Texas and Arizona campuses"},{"id":"S11","title":"Data Center Dynamics: Cameron County commissioners reject SpaceX tax break request for $24bn Texas data center","url":"https://www.datacenterdynamics.com/en/news/cameron-county-commissioners-reject-spacex-tax-break-request-for-24bn-texas-data-center/","date":"2026-11-18","tier":"SRC","used_for":"Texas tax-break vote"},{"id":"S12","title":"Data Center Dynamics: SpaceXAI plans data center in Arizona","url":"https://www.datacenterdynamics.com/en/news/spacexai-data-center-arizona-cochise-county-elon-musk/","date":"2026-11-06","tier":"SRC","used_for":"Arizona construction timing"},{"id":"S13","title":"CoreWeave third-quarter 2026 results release (exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm","date":"2026-11-10","tier":"VRF","used_for":"peer: AI cloud"},{"id":"S14","title":"Nebius third-quarter 2026 results release (exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm","date":"2026-11-12","tier":"VRF","used_for":"peer: AI cloud"},{"id":"S15","title":"Oracle first-quarter fiscal 2027 results release (exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm","date":"2026-09-10","tier":"VRF","used_for":"peer: cloud infrastructure"},{"id":"S16","title":"Iridium third-quarter 2026 results release (exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1418819/000141881926000053/pressreleaseq32026.htm","date":"2026-10-20","tier":"VRF","used_for":"peer: satellite connectivity"},{"id":"S17","title":"Viasat second-quarter fiscal 2027 shareholder letter (exhibit 99.2)","url":"https://www.sec.gov/Archives/edgar/data/797721/000119312526449775/d179648dex992.htm","date":"2026-11-05","tier":"VRF","used_for":"peer: satellite connectivity"},{"id":"S18","title":"AST SpaceMobile third-quarter 2026 results release (exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-ex99_1.htm","date":"2026-11-09","tier":"VRF","used_for":"peer: direct-to-device satellite"},{"id":"S19","title":"Faraday evidence pack: SpaceX coverage, January to November 2026","url":"faraday:evidence-pack/43eb80e3-e349-4d45-94a9-2329791bed7c","date":"2026-12-02","tier":"VRF","used_for":"weighted signal velocity"}],"derived":[{"value":"$4,960 million","formula":"18674 - 13714","inputs":[{"value":"18,674","source":"S3"},{"value":"13,714","source":"S1"}]},{"value":"$1,471 million","formula":"6584 - 5113","inputs":[{"value":"6,584","source":"S3"},{"value":"5,113","source":"S1"}]},{"value":"$2,347 million","formula":"4937 - 2590","inputs":[{"value":"4,937","source":"S3"},{"value":"2,590","source":"S1"}]},{"value":"34.0%","formula":"(2791 + 273) / (14575 - 5576)","inputs":[{"value":"2,791","source":"S1"},{"value":"273","source":"S1"},{"value":"14,575","source":"S1"},{"value":"5,576","source":"S1"}]},{"value":"62.5%","formula":"(13474 - 5113) / (27083 - 13714)","inputs":[{"value":"13,474","source":"S1"},{"value":"5,113","source":"S1"},{"value":"27,083","source":"S1"},{"value":"13,714","source":"S1"}]},{"value":"54.7%","formula":"(2367 - 1190) / (5248 - 3097)","inputs":[{"value":"2,367","source":"S1"},{"value":"1,190","source":"S1"},{"value":"5,248","source":"S1"},{"value":"3,097","source":"S1"}]},{"value":"31.9%","formula":"(431 + 1722) / (7560 - 813)","inputs":[{"value":"431","source":"S1"},{"value":"1,722","source":"S1"},{"value":"7,560","source":"S1"},{"value":"813","source":"S1"}]},{"value":"19.1%","formula":"2791 / 14575","inputs":[{"value":"2,791","source":"S1"},{"value":"14,575","source":"S1"}]},{"value":"38.4%","formula":"1190 / 3097","inputs":[{"value":"1,190","source":"S1"},{"value":"3,097","source":"S1"}]},{"value":"45.1%","formula":"2367 / 5248","inputs":[{"value":"2,367","source":"S1"},{"value":"5,248","source":"S1"}]},{"value":"134.4%","formula":"19593 / 14575","inputs":[{"value":"19,593","source":"S1"},{"value":"14,575","source":"S1"}]},{"value":"177.5%","formula":"48069 / 27083","inputs":[{"value":"48,069","source":"S1"},{"value":"27,083","source":"S1"}]},{"value":"217.5%","formula":"16444 / 7560","inputs":[{"value":"16,444","source":"S1"},{"value":"7,560","source":"S1"}]},{"value":"29.4%","formula":"1543 / 5248","inputs":[{"value":"1,543","source":"S1"},{"value":"5,248","source":"S1"}]},{"value":"10.2%","formula":"4922 / 48069","inputs":[{"value":"4,922","source":"S1"},{"value":"48,069","source":"S1"}]},{"value":"2.85%","formula":"1372 / 48069","inputs":[{"value":"1,372","source":"S1"},{"value":"48,069","source":"S1"}]},{"value":"4.0%","formula":"(705 + 1216) / 48069","inputs":[{"value":"705","source":"S1"},{"value":"1,216","source":"S1"},{"value":"48,069","source":"S1"}]},{"value":"17.4%","formula":"(13474 - 5113) / 48069","inputs":[{"value":"13,474","source":"S1"},{"value":"5,113","source":"S1"},{"value":"48,069","source":"S1"}]},{"value":"$17.8 billion","formula":"7560 * 4 / 1.7 / 1000","inputs":[{"value":"7,560","source":"S1"},{"value":"1.7","source":"S1"}]},{"value":"$40.6 billion","formula":"(12727 - 8077 + 39995) / (1.7 - 0.6) / 1000","inputs":[{"value":"12,727","source":"S3"},{"value":"8,077","source":"S1"},{"value":"39,995","source":"S1"},{"value":"1.7","source":"S1"},{"value":"0.6","source":"S1"}]},{"value":"2.3 years","formula":"((12727 - 8077 + 39995) / (1.7 - 0.6)) / (7560 * 4 / 1.7)","inputs":[{"value":"12,727","source":"S3"},{"value":"8,077","source":"S1"},{"value":"39,995","source":"S1"},{"value":"1.7","source":"S1"},{"value":"0.6","source":"S1"},{"value":"7,560","source":"S1"}]},{"value":"$44,645 million","formula":"12727 - 8077 + 39995","inputs":[{"value":"12,727","source":"S3"},{"value":"8,077","source":"S1"},{"value":"39,995","source":"S1"}]},{"value":"1.1 GW","formula":"1.7 - 0.6","inputs":[{"value":"1.7","source":"S1"},{"value":"0.6","source":"S1"}]},{"value":"$42.2 billion","formula":"62959 * 0.67 / 1000","inputs":[{"value":"$ 62,959 million","source":"S4"},{"value":"67 %","source":"S4"}]},{"value":"72.4%","formula":"62959 * 0.67 / (14575 * 4)","inputs":[{"value":"$ 62,959 million","source":"S4"},{"value":"67 %","source":"S4"},{"value":"14,575","source":"S1"}]},{"value":"$58.3 billion","formula":"14575 * 4 / 1000","inputs":[{"value":"14,575","source":"S1"}]},{"value":"$15 billion","formula":"1.25 * 12","inputs":[{"value":"$1.25 billion","source":"S3"}]},{"value":"$45 billion","formula":"1.25 * 36","inputs":[{"value":"$1.25 billion","source":"S3"}]},{"value":"$5,028 million","formula":"14575 * 0.345","inputs":[{"value":"14,575","source":"S1"},{"value":"34.5 %","source":"S4"}]},{"value":"$89.9 billion","formula":"(51294 + 38561) / 1000","inputs":[{"value":"51,294","source":"S1"},{"value":"38,561","source":"S1"}]},{"value":"$35.0 billion","formula":"(48069 - 13097) / 1000","inputs":[{"value":"48,069","source":"S1"},{"value":"13,097","source":"S1"}]},{"value":"$38.8 billion","formula":"(2698 + 36146) / 1000","inputs":[{"value":"2,698","source":"S1"},{"value":"36,146","source":"S1"}]},{"value":"$12,897 million","formula":"2181 + 10716","inputs":[{"value":"$ 2,181 million","source":"S4"},{"value":"$ 10,716 million","source":"S4"}]},{"value":"$48.1 billion","formula":"48069 / 1000","inputs":[{"value":"48,069","source":"S1"}]},{"value":"$19.6 billion","formula":"19593 / 1000","inputs":[{"value":"19,593","source":"S1"}]},{"value":"$16.4 billion","formula":"16444 / 1000","inputs":[{"value":"16,444","source":"S1"}]},{"value":"$85.7 billion","formula":"85675 / 1000","inputs":[{"value":"$ 85,675 million","source":"S4"}]},{"value":"$62.96 billion","formula":"62959 / 1000","inputs":[{"value":"$ 62,959 million","source":"S4"}]},{"value":"$13.1 billion","formula":"13097 / 1000","inputs":[{"value":"13,097","source":"S1"}]},{"value":"$25.6 billion","formula":"25569 / 1000","inputs":[{"value":"25,569","source":"S4"}]},{"value":"$37.8 billion","formula":"37840 / 1000","inputs":[{"value":"37,840","source":"S4"}]},{"value":"$7.0 billion","formula":"7022 / 1000","inputs":[{"value":"7,022","source":"S1"}]},{"value":"$23.7 billion","formula":"23745 / 1000","inputs":[{"value":"23,745","source":"S4"}]},{"value":"21.6%","formula":"23745 / 110005","inputs":[{"value":"23,745","source":"S4"},{"value":"110,005","source":"S4"}]},{"value":"168.2","formula":"(3661 / 1365 - 1) * 100","inputs":[{"value":"3,661","source":"S13"},{"value":"1,365","source":"S13"}]},{"value":"187.1","formula":"(42321 / 14739 - 1) * 100","inputs":[{"value":"42,321","source":"S18"},{"value":"14,739","source":"S18"}]},{"value":"1,929","formula":"24 + 65 + 39 + 19 + 90 + 232 + 164 + 289 + 162 + 362 + 483","inputs":[{"value":"24","source":"S19"},{"value":"65","source":"S19"},{"value":"39","source":"S19"},{"value":"19","source":"S19"},{"value":"90","source":"S19"},{"value":"232","source":"S19"},{"value":"164","source":"S19"},{"value":"289","source":"S19"},{"value":"162","source":"S19"},{"value":"362","source":"S19"},{"value":"483","source":"S19"}]},{"value":"4.26","formula":"164.05 / 38.55","inputs":[{"value":"164.05","source":"S19"},{"value":"38.55","source":"S19"}]},{"value":"$8,999 million","formula":"14575 - 5576","inputs":[{"value":"14,575","source":"S1"},{"value":"5,576","source":"S1"}]},{"value":"$1,921 million","formula":"705 + 1216","inputs":[{"value":"705","source":"S1"},{"value":"1,216","source":"S1"}]},{"value":"17.8","formula":"7560 * 4 / 1.7 / 1000","inputs":[{"value":"7,560","source":"S1"},{"value":"1.7","source":"S1"}]},{"value":"40.6","formula":"(12727 - 8077 + 39995) / (1.7 - 0.6) / 1000","inputs":[{"value":"12,727","source":"S3"},{"value":"8,077","source":"S1"},{"value":"39,995","source":"S1"},{"value":"1.7","source":"S1"},{"value":"0.6","source":"S1"}]},{"value":"$13,118 million","formula":"14575 * 0.9","inputs":[{"value":"14,575","source":"S1"}]},{"value":"$2,295 million","formula":"2791 - ((2791 + 273) / (14575 - 5576)) * (14575 * 0.1)","inputs":[{"value":"2,791","source":"S1"},{"value":"273","source":"S1"},{"value":"14,575","source":"S1"},{"value":"5,576","source":"S1"}]},{"value":"17.5%","formula":"(2791 - ((2791 + 273) / (14575 - 5576)) * (14575 * 0.1)) / (14575 * 0.9)","inputs":[{"value":"2,791","source":"S1"},{"value":"273","source":"S1"},{"value":"14,575","source":"S1"},{"value":"5,576","source":"S1"}]},{"value":"$9,547 million","formula":"14575 * (1 - 0.345)","inputs":[{"value":"14,575","source":"S1"},{"value":"34.5 %","source":"S4"}]},{"value":"$1,079 million","formula":"2791 - ((2791 + 273) / (14575 - 5576)) * (14575 * 0.345)","inputs":[{"value":"2,791","source":"S1"},{"value":"273","source":"S1"},{"value":"14,575","source":"S1"},{"value":"5,576","source":"S1"},{"value":"34.5 %","source":"S4"}]},{"value":"11.3%","formula":"(2791 - ((2791 + 273) / (14575 - 5576)) * (14575 * 0.345)) / (14575 * (1 - 0.345))","inputs":[{"value":"2,791","source":"S1"},{"value":"273","source":"S1"},{"value":"14,575","source":"S1"},{"value":"5,576","source":"S1"},{"value":"34.5 %","source":"S4"}]},{"value":"$2,237 million","formula":"14575 * 0.345 - 2791","inputs":[{"value":"14,575","source":"S1"},{"value":"34.5 %","source":"S4"},{"value":"2,791","source":"S1"}]},{"value":"23.4%","formula":"(14575 * 0.345 - 2791) / (14575 * (1 - 0.345))","inputs":[{"value":"14,575","source":"S1"},{"value":"34.5 %","source":"S4"},{"value":"2,791","source":"S1"}]},{"value":"$7,022 million","formula":"7022","inputs":[{"value":"7,022","source":"S1"}]},{"value":"$359 million","formula":"359","inputs":[{"value":"359","source":"S1"}]},{"value":"$2,791 million","formula":"2791","inputs":[{"value":"2,791","source":"S1"}]},{"value":"$273 million","formula":"273","inputs":[{"value":"273","source":"S1"}]},{"value":"$1,025 million","formula":"1025","inputs":[{"value":"1,025","source":"S1"}]},{"value":"$873 million","formula":"873","inputs":[{"value":"873","source":"S1"}]},{"value":"$390 million","formula":"390","inputs":[{"value":"390","source":"S1"}]},{"value":"$413 million","formula":"413","inputs":[{"value":"413","source":"S1"}]},{"value":"$13,097 million","formula":"13097","inputs":[{"value":"13,097","source":"S1"}]},{"value":"$48,069 million","formula":"48069","inputs":[{"value":"48,069","source":"S1"}]},{"value":"$37,840 million","formula":"37840","inputs":[{"value":"37,840","source":"S4"}]},{"value":"$25,569 million","formula":"25569","inputs":[{"value":"25,569","source":"S4"}]},{"value":"$19,593 million","formula":"19593","inputs":[{"value":"19,593","source":"S1"}]},{"value":"$4,922 million","formula":"4922","inputs":[{"value":"4,922","source":"S1"}]},{"value":"$1,372 million","formula":"1372","inputs":[{"value":"1,372","source":"S1"}]},{"value":"$23,745 million","formula":"23745","inputs":[{"value":"23,745","source":"S4"}]},{"value":"$3,661 million","formula":"3661","inputs":[{"value":"3,661","source":"S13"}]},{"value":"$980.8 million","formula":"980.8","inputs":[{"value":"980.8","source":"S14"}]},{"value":"$4,067 million","formula":"4067","inputs":[{"value":"4,067","source":"S3"}]},{"value":"$1,730 million","formula":"1730","inputs":[{"value":"1,730","source":"S3"}]},{"value":"$4,071 million","formula":"4071","inputs":[{"value":"4,071","source":"S2"}]},{"value":"$1,214 million","formula":"1214","inputs":[{"value":"1,214","source":"S2"}]},{"value":"$5,576 million","formula":"5576","inputs":[{"value":"5,576","source":"S1"}]},{"value":"$2,169 million","formula":"2169","inputs":[{"value":"2,169","source":"S1"}]},{"value":"$4,694 million","formula":"4694","inputs":[{"value":"4,694","source":"S2"}]},{"value":"$1,127 million","formula":"1127","inputs":[{"value":"1,127","source":"S2"}]},{"value":"$7,814 million","formula":"7814","inputs":[{"value":"7,814","source":"S1"}]},{"value":"$3,538 million","formula":"3538","inputs":[{"value":"3,538","source":"S1"}]},{"value":"$14,575 million","formula":"14575","inputs":[{"value":"14,575","source":"S1"}]},{"value":"$8,809 million","formula":"8809","inputs":[{"value":"8,809","source":"S1"}]}],"logo":null,"change_log":"v1, 2026-12-02: BL4-05 pilot, generated from evidence pack 43eb80e3 and SEC filings; template v2."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f) {
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, L = 52, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>Net sales $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>Net income $${fmt(Math.round(d.n))}M<br>Net income margin ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    el('text', { x: L - 8, y: base + 36, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, 'margin');
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const LAYERS = [['passive', 'Passive layer: fiber, cable, connectivity'], ['active_system', 'Active / system layer: transceivers, lasers, optical systems']];
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const groups = LAYERS.filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f) {
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, 'Capital: capex vs customer cash'); head(2, 'Absorption: margin if draws lag');
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% segment net income margin${r.ni ? `<br>Net income ${esc(r.ni)} on sales ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Customer cash');
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(r.layer)}${r.cpo_effect ? '<br>Co-packaged optics: ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `${unit.charAt(0).toUpperCase() + unit.slice(1)} per unit (company estimates)`.replace('Fibers per unit', 'Fibers per GPU'));
+      const vmax = Math.max(...right.map((r) => num(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = num(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, String(v));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

@@ -99,3 +99,33 @@ content calls S23 is already the fixture's S6, so it is reused rather than dupli
 match the template's: fixture S1 is the Clearfield 10-K, and the Corning Q3, Q2 and Q1 releases are S10, S11 and S12.
 `src/tests/bl4-02-validate-spec.test.ts` mutates one copy per rule and checks that each fails with exactly that
 rule's code.
+
+## Proposals from the BL4-05 pilot (FDY-573, 2 Dec 2026), pending Myke
+
+The pilot ran 10 briefings: 9 passed and 1 failed. Evidence is in `docs/bl4/pilot/BL4-05-pilot-report.md` and
+each company's `run.md`. The rules freeze on 7 December. Each proposal below changes G1 only once Myke writes a
+line in the Notion log, so each carries a recommendation and a default. **The default applied for every proposal
+is "no change until Myke rules"**, because the freeze rule reserves rule changes to him.
+
+| # | Finding (pilot evidence) | Proposal | Recommendation (why) |
+|---|---|---|---|
+| P1 | **Layer enums are written for optical suppliers.** NVIDIA, Microsoft, Meta, Alphabet, Amazon, AMD and SpaceX all had to map onto `passive` / `active_system` and `cpo_effect`. Meta could not include itself in its own peer figure. | Make `layer` a free label. `peers_ungrouped` then needs at least 2 distinct layers. Rename `cpo_effect` to `shift_effect`; `profit_pool_missing` needs at least 2 layers and at least one `shift_effect`. A peers row may be `self: true`. | **Adopt.** The rule should test structure (grouped, normalised), not one industry's vocabulary. Labels already render from the spec (PR #66). |
+| P2 | **Private companies cannot pass Standard tier honestly.** OpenAI failed `unit_economics_missing` because capex and invested capital aren't public. Faking the metrics was the only route to a pass, and the agent refused. | Allow `kind: "not_disclosed"` with a `reason` for `capex_to_sales` and `incremental_roic` when the company files no audited statements. Then require at least one reported financial metric and a funding / runway line. Otherwise route the company to Profile tier. | **Adopt.** It keeps "never invent" intact and still demands evidence. |
+| P3 | **Units are ignored in number checks.** About 20 no-op derived entries per briefing ("$X billion = X,000 million") because release tables are in bare millions. | When a cited source passage says "(in millions)" or "(in billions)", accept a scaled match. | **Adopt.** It removes about 30% of derived entries without loosening what must be sourced. |
+| P4 | **Labels read as numbers.** "10-Q", "8-K" and day-month dates without a year ("30 September", "October 26") failed as figures (Microsoft, Meta, Alphabet). | Ignore SEC form names (`\b(10-[KQ]\|8-K\|S-1\|20-F\|6-K\|424B\d)\b`) and day-month dates without a year. | **Adopt.** These are labels, as years already are. |
+| P5 | **Minus signs are dropped.** A loss written as a positive amount passes, and so would a sign error (OpenAI, Anthropic, SpaceX). | Compare signed values; accept a positive amount only when the text says "loss", "decline" or "down". | **Adopt.** A sign error is a material error G1 currently cannot see. |
+| P6 | **The 1% tolerance is too strict for small displayed values.** "2.5%" for 2.53% failed and forced false precision (Alphabet, AMD, SpaceX, Anthropic). | Tolerance becomes the larger of 1% relative and half the last displayed digit (2.5% matches 2.45–2.55). | **Adopt.** It allows normal display rounding; large figures still need 1%. |
+| P7 | **Coverage gaps in number checking.** Thesis, punchline and change-view text are never number-checked. Short percentages ("10%", "25%") pass if the digits appear anywhere in a cited source. | Number-check thesis, punchline and change_view against all sources, the way the Take is checked. Values under 100 must match within 300 characters of a unit or keyword shared with the claim. | **Adopt the first half; trial the second.** The proximity rule needs a false-positive check on these 9 specs before freeze. |
+| P8 | **record-g1 attaches to any tier.** Standard-tier PASSes landed on `deep` rows (NVIDIA, Meta, OpenAI, Anthropic, Amazon, AMD) and a `profile` row (SpaceX). | Match `tier = spec.tier` first. Create a standard row only if none exists; never write onto another tier's row. | **Adopt.** The dashboard counts distinct briefings, so the count is right, but the tier link is wrong. Data fix: re-point or re-record the 7 rows after merge. |
+| P9 | **Facts cited only to the pack inherit VRF.** Share-price falls that exist only in pack headlines were tiered VRF (Corning). | The pack source is VRF for counts and velocity only. Any other fact must cite the underlying artifact, tiered SRC. | **Adopt.** It stops overstating secondary facts. |
+| P10 | **Issuer self-publishing inflates velocity.** Amazon's own blog items went from 8 in June to 381 in November at weight 1.0. | Cap issuer or partner items at the month's median SRC weight, or count each issuer domain once per day. | **Adopt the per-day cap.** It keeps issuer releases visible without letting volume drown signal. |
+| P11 | **Continuation-section mismatch.** The schema requires a heading, but render.md says a continuation section has an empty kicker; this cost SpaceX an attempt. | Docs fix: a continuation section has a heading and an empty kicker. No rule change. | **Adopt.** |
+
+### Data and queue findings (not G1 rules)
+
+- **Filings not loaded.** The thin rule counts filings loaded in `sec_filings`, not filings that exist. The queue
+  build should load filings for any CIK it ranks (Corning) and match on CIK (Alphabet; FDY-578 shipped that).
+- **Stale public/private flags.** Anthropic and SpaceX were marked private but are listed. The queue build should
+  refresh each company's EDGAR status.
+- **Large HTML writes.** Storing a 160 KB HTML file through the connector took 4 to 11 chunked calls per
+  briefing. A small server-side writer (an RPC taking spec plus HTML from storage) would remove this.

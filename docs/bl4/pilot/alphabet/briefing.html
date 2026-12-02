@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alphabet: a cloud backlog the balance sheet now has to finance · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Alphabet: a cloud backlog the balance sheet now has to finance</h1>
+    <p class="csub">Google Cloud doubled, TPU systems became a product, and capital spending now runs ahead of operating cash flow</p>
+    <p class="punch">Google Cloud holds a $560.8 billion backlog and keeps about 48 cents of each extra revenue dollar as profit, but Alphabet now funds the build with new shares and bonds, so delivery speed sets the return.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>2 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-02</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Alphabet</p>
+  <p class="thesis">Faraday thinks Alphabet has moved from self-funded to financed growth. Google Cloud revenue rose 103% in the third quarter and its backlog reached $560.8 billion, yet capital spending of $51.4 billion exceeded operating cash flow for a second straight quarter, and nine-month share and bond issuance covered 104.8% of capital spending. Demand is proven. The open question for buyers, suppliers and investors is how fast $145.3 billion of plant not yet in service starts earning.</p>
+  <p class="byline">Faraday Intelligence desk · Faraday Intelligence · Evidence cut-off 2026-12-02 · 17 sources: 15 primary, 2 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$30.7B</b><span>Google Cloud third-quarter revenue, up 103% from a year earlier <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$560.8B</b><span>Google Cloud revenue backlog at quarter end; just over 55% of total backlog expected as revenue within 24 months <sup class="c"><a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>40.3%</b><span>Capital spending as a share of revenue, third quarter 2026 <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$924.4B</b><span>Material purchase commitments, of which $213.4 billion is due within 12 months <sup class="c"><a href="#s5">S5</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book: contracted demand has outrun delivery</span>Customers have signed for years of Google Cloud capacity; the constraint is now how fast Alphabet can build it.</h2>
+  <p>Alphabet&#39;s third quarter, to 30 September 2026, put Google Cloud at the centre of the story. Cloud revenue rose 103% to $30.7 billion, led by Google Cloud Platform across enterprise AI infrastructure and AI solutions, and the company said TPU systems sales were a meaningful contributor. Chief executive Sundar Pichai described huge demand for AI infrastructure and strong demand for TPU systems across a wide range of customers. First-party model APIs were processing nearly 32 billion tokens per minute, more than four times a year earlier. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The backlog is the clearest evidence. At quarter end Alphabet reported $567.7 billion of remaining performance obligations, of which $560.8 billion related to Google Cloud, and it expects to recognise just over 55% of the total within 24 months. At the end of March the Cloud backlog had been over $460 billion after nearly doubling in a quarter. At the third-quarter revenue rate, the Cloud backlog equals about 4.6 years of Cloud revenue, which is why Faraday reads demand as settled and delivery as the variable. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s5">S5</a></sup></p>
+  <p>Two cautions belong beside the headline. First, from the first quarter of 2026 Alphabet began including contracts with an original term of one year or less in the backlog, so part of the jump is a reporting change rather than new long-dated demand. Second, $16.8 billion of the backlog comes from a multi-year commercial agreement with Crux AI, an unconsolidated equity-method joint venture and a related party. Neither changes the direction, but both mean the figure is best read as contracted demand, not as a delivery schedule. <sup class="c"><a href="#s5">S5</a></sup></p>
+  <p>TPU systems are now a product line, not only an internal tool. The quarterly report describes Google Cloud product sales as primarily TPU systems comprising hardware, software, installation, support and extended warranty, and notes that some contracts give customers options requiring Alphabet to repurchase the hardware at pre-set prices over a multi-year term. Inventory, mostly TPU hardware for sale, rose from $2.44 billion at the end of 2025 to $13.3 billion at 30 September 2026. On the October call management said complete TPU systems, with compute, storage, optical networking and software, are expanding into customer and third-party facilities, naming Oracle and Crux AI. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s15">S15</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Alphabet">
+  <div class="fig-head">
+    <div><h3>Figure 1. Contracted demand, commitments and capital raised</h3>
+    <p>Each row starts at its announcement or measurement date. Solid bars show a disclosed term; fading bars mark terms not published. Backlog and commitment values are maximum contractual amounts as disclosed, not minimum purchases or a delivery schedule.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Google Cloud customers (revenue backlog)</td><td>2026-09</td><td>$560.8 billion</td><td>2026-09</td><td></td><td>just over 55% of the $567.7 billion total backlog expected as revenue within 24 months</td></tr><tr><td>Crux AI (related-party joint venture)</td><td>2026-09</td><td>$16.8 billion in backlog</td><td>2026-09</td><td></td><td>multi-year commercial agreement; included in the Cloud backlog</td></tr><tr><td>Suppliers (material purchase commitments)</td><td>2026-09</td><td>$924.4 billion</td><td>2026</td><td>2031</td><td>$213.4 billion due within 12 months; significant majority fulfilled through 2031</td></tr><tr><td>Data center and energy leases not yet commenced</td><td>2026-09</td><td>$130.5 billion</td><td>2026</td><td>2031</td><td>commence between 2026 and 2031; terms of one to 26 years</td></tr><tr><td>Berkshire Hathaway private placement</td><td>2026-06</td><td>$10 billion</td><td></td><td></td><td>$5 billion Class A at $351.81 and $5 billion Class C at $348.20 per share</td></tr><tr><td>Underwritten equity offerings</td><td>2026-06</td><td>$30 billion</td><td></td><td></td><td>$15 billion mandatory convertible preferred depositary shares and $15 billion common stock</td></tr><tr><td>At-the-market program</td><td>2026-07</td><td>$40 billion program</td><td></td><td></td><td>$27.6 billion remained available at 30 September 2026</td></tr><tr><td>Euro senior notes</td><td>2026-11</td><td>€6 billion</td><td></td><td></td><td>seven tranches, maturities from 2028 to 2045</td></tr><tr><td>Canadian dollar senior notes</td><td>2026-11</td><td>C$6 billion</td><td></td><td></td><td>four tranches, maturities from 2029 to 2066</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5, S6, S7, S8.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Eight quarters of Cloud acceleration, with the segment margin more than doubling.</h2>
+  <p>Alphabet revenue reached $127.6 billion in the third quarter, up 25%, its 13th consecutive quarter of double-digit growth. Operating income rose 30% to $40.6 billion, an operating margin of 31.8%. Net income available to common stockholders fell to $26.2 billion because other income swung to an $8.2 billion expense, driven by losses on equity securities. Operating income is the cleaner measure of the business, which is why the chart below uses segment operating income rather than net income. <sup class="c"><a href="#s1">S1</a> <a href="#s15">S15</a></sup></p>
+  <p>Google Cloud is where the change shows. Segment operating income was $11.1 billion against $3.6 billion a year earlier, a 36.2% segment margin. In the fourth quarter of 2024 Cloud earned a 17.5% margin on $12.0 billion of revenue. The 10-Q attributes the third-quarter gain to higher revenue, partly offset by inventory and related costs from selling TPU systems and by usage costs for technical infrastructure. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a> <a href="#s5">S5</a> <a href="#s15">S15</a></sup></p>
+  <p>Google Services still carries the group. Its revenue rose 11% to $96.3 billion and it earned $39.2 billion of operating income, led by 12% growth in Google Search and other. The cost that is growing fastest sits outside the segments: Alphabet-level activities, mainly shared AI research and development, cost $7.7 billion in the quarter against $4.5 billion a year earlier. That is the price of the models that feed both Search and Cloud. <sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Alphabet">
+  <div class="fig-head">
+    <div><h3>Figure 2. Google Cloud revenue and operating income, by quarter</h3>
+    <p>$ millions. The second bar is Google Cloud segment operating income, not net income: Alphabet&#39;s net income swings with gains and losses on equity holdings, so segment operating income is the cleaner measure. The figure under each quarter is segment operating margin, Faraday arithmetic on the reported figures.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Net sales</th><th class="num">Net income</th><th class="num">Net income margin</th></tr></thead><tbody><tr><td>Q4 2024</td><td class="num">11955</td><td class="num">2093</td><td class="num">17.5%</td></tr><tr><td>Q1 2025</td><td class="num">12260</td><td class="num">2177</td><td class="num">17.8%</td></tr><tr><td>Q2 2025</td><td class="num">13624</td><td class="num">2826</td><td class="num">20.7%</td></tr><tr><td>Q3 2025</td><td class="num">15157</td><td class="num">3594</td><td class="num">23.7%</td></tr><tr><td>Q4 2025</td><td class="num">17664</td><td class="num">5313</td><td class="num">30.1%</td></tr><tr><td>Q1 2026</td><td class="num">20028</td><td class="num">6598</td><td class="num">32.9%</td></tr><tr><td>Q2 2026</td><td class="num">24768</td><td class="num">8814</td><td class="num">35.6%</td></tr><tr><td>Q3 2026</td><td class="num">30709</td><td class="num">11121</td><td class="num">36.2%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: strong increments, heavy capital</span>Each extra dollar of revenue earns about 41 cents of operating profit, but each dollar of revenue now needs about 37 cents of capital spending.</h2>
+  <p>The increment is still profitable. Over the first nine months of 2026, operating income rose by $27,937 million on $68,262 million more revenue, an incremental operating margin of 40.9% against a 32.2% margin on the base period, lifting the blended margin to 33.9%. The third quarter alone gave 37.0%, and Google Cloud&#39;s own increment was 48.4%. Operating income is used throughout because net income swings with gains and losses on equity holdings. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Capital intensity has roughly doubled the cost of that growth. Purchases of property and equipment were $51.4 billion in the third quarter, 40.3% of revenue, and $132.0 billion over nine months, 36.9% of revenue. Alphabet guided 2026 capital spending to $175 to $185 billion in February, raised it to $180-$190 billion after the first quarter, and held it at $195B to $205B on the October call, with a significant increase expected in 2027. Management splits technical infrastructure spending about 65% servers and networking and 35% data centers; the 10-Q says about 60% of technical infrastructure assets are servers and network equipment, which wear out faster than buildings. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a> <a href="#s5">S5</a> <a href="#s6">S6</a> <a href="#s15">S15</a></sup></p>
+  <p>Return on that capital is estimable but early. Annualising the nine-month increase in operating income and dividing by the $126.2 billion added to net property and equipment since December gives a pre-tax incremental return of about 29.5%, or about 23.9% after tax at the nine-month effective rate of 19.0%. Both are estimates on a same-period basis, and both flatter the picture in one way and understate it in another: depreciation rose 49.2% year over year in the quarter and will keep rising, while $145.3 billion of plant was not yet in service at 30 September 2026, up from $78.6 billion in December, and earns nothing yet. Alphabet publishes no cost of capital, so Faraday makes no accretion claim. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Customers fund little of the build directly. The deferred revenue inflow over nine months was $3.34 billion, 2.53% of capital spending. Outside investors fund the rest: net proceeds from common stock of $42.9 billion, mandatory convertible preferred of $19.1 billion and debt of $85.2 billion, less $8.9 billion of repayments, total $138.3 billion, or 104.8% of nine-month capital spending. Alphabet bought back no stock in the period, against $39.8 billion in the first nine months of 2025, and free cash flow was negative $9.1 billion in the third quarter after negative $5.9 billion in the second. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Alphabet">
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Left: operating margin on the base and on the increment, first nine months. Centre: nine-month capital spending against the deferred revenue inflow, the only customer cash disclosed. Right: operating margin if revenue falls or depreciation steps up against the third-quarter run rate (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating margin, nine months year over year <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">40.9%</td><td>(121,042 - 93,105) / (357,269 - 289,007)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental operating margin, third quarter year over year <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">37.0%</td><td>(40,576 - 31,228) / (127,577 - 102,346)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Google Cloud incremental operating margin, third quarter year over year <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">48.4%</td><td>(11,121 - 3,594) / (30,709 - 15,157)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to revenue, third quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">40.3%</td><td>51,355 / 127,577</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to revenue, nine months <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">36.9%</td><td>131,953 / 357,269</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return on net property and equipment added, nine months annualised <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~29.5% est.</td><td>(121,042 - 93,105) x 4/3 / (372,827 - 246,597); net plant added since December, includes plant not yet in service</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Incremental after-tax return on the same basis <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~23.9% est.</td><td>29.5% x (1 - 47,281 / 248,520), nine-month effective tax rate</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Deferred revenue inflow to capital spending, nine months <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">2.53%</td><td>3,340 / 131,953</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Share and bond issuance net of debt repayments to capital spending, nine months <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">104.8%</td><td>(42,870 + 19,063 + 85,222 - 8,879) / 131,953</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Nine months 2025, base</td><td class="num">32.2%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months 2026, increment</td><td class="num">40.9%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months 2026, blended</td><td class="num">33.9%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, nine months ($ millions)</td><td class="num">131953</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Deferred revenue inflow, nine months ($ millions)</td><td class="num">3340</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Third quarter 2026, actual (operating income)</td><td class="num">31.8%</td><td class="num">127577</td><td class="num">40576</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Demand slips: revenue -10% against the third-quarter run rate, operating income falls at the 40.9% nine-month incremental rate; operating income in the income column</td><td class="num">30.8% (est.)</td><td class="num">$114,819 million</td><td class="num">$35,354 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Deeper slip: revenue -25% against the third-quarter run rate, same incremental rate; operating income in the income column</td><td class="num">28.8% (est.)</td><td class="num">$95,683 million</td><td class="num">$27,522 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Depreciation catch-up: revenue flat, quarterly depreciation rises again by its latest year-over-year increase; operating income in the income column</td><td class="num">29.6% (est.)</td><td class="num">$127.6 billion</td><td class="num">$37,818 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1. Method: Margins are operating income over revenue from the results releases; operating income is used because net income includes equity-security gains and losses. Absorption scenarios assume operating income falls at the 40.9% nine-month incremental rate at which it rose; the depreciation scenario adds the latest year-over-year rise in quarterly depreciation. Absorption rows show operating income in the income column.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>The increment looks value-creating on today&#39;s evidence: it earns 40.9% operating margins and an estimated pre-tax return near 29.5% on the plant added this year, with a large share of that plant not yet earning.</b> What is not proven is that returns hold once $145.3 billion of unfinished plant enters service and depreciates, while the build is funded by new shares and bonds rather than customers. Proof would be Cloud margins holding near 36.2% through the fourth-quarter third-party compute ramp and free cash flow turning positive without new issuance. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s15">S15</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Alphabet designs the chip, builds the hall and sells the service, and buys almost everything else under multi-year commitments.</h2>
+  <p>The physical build is large and mostly still ahead. Technical infrastructure in service was $282.8 billion at 30 September 2026, and leases not yet commenced add $130.5 billion of future payments, primarily for data centers and energy infrastructure, commencing between 2026 and 2031 with non-cancellable terms of one to 26 years. Material purchase commitments total $924.4 billion, of which $802.1 billion relates to multi-year commitments for technical infrastructure and inventory, energy take-or-pay contracts and content licences, and the significant majority will be fulfilled through 2031. <sup class="c"><a href="#s5">S5</a></sup></p>
+  <p>Those commitments are stated at maximum contractual limits. The 10-Q says the long-term supply agreements secure future production capacity for technical infrastructure and inventory components, run through 2032, and in some cases carry fixed volumes with variable pricing between minimum and maximum rates or the ability to partially reduce committed volumes. Alphabet plays in compute through TPU design and systems, in the rack through servers and networking, and in the shell and power through owned data centers, leases and energy contracts. It is stepping back from metro fiber: it agreed to contribute GFiber to a new entity for $1.5 billion in cash, a $2.0 billion note and a 49.99% equity interest. <sup class="c"><a href="#s5">S5</a></sup></p>
+  <p>Alphabet is a buyer of the layers beneath it, so the chart maps the template&#39;s layers onto its supply chain: passive is memory, fiber and connectivity; active or system is the cloud platforms that sell AI capacity; compute is custom accelerator silicon. In the latest quarters Broadcom reported $16.7 billion of AI semiconductor revenue, Micron $16.3 billion from its Cloud Memory business unit and Corning $2.38 billion from Optical Communications. Alphabet&#39;s $213.4 billion of purchase commitments due within 12 months is large against those pools, but no source gives Alphabet&#39;s spend by supplier or its content per gigawatt, so those cells are left unsized. <sup class="c"><a href="#s5">S5</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s14">S14</a></sup></p>
+  <p>Google Cloud grew faster than the two largest cloud platforms in the latest reported quarters: Microsoft said Azure revenue increased 48% and Amazon&#39;s AWS segment grew 39% to $46.0 billion. Oracle&#39;s cloud infrastructure grew 121%, but from $7.4 billion of quarterly revenue. In the supply layer Broadcom&#39;s AI semiconductor revenue grew 221%, Micron&#39;s Cloud Memory unit 258.4% and Corning&#39;s Optical Communications 44%. Periods and segment definitions differ, so this is a growth comparison by layer, not a ranking of like-for-like businesses. <sup class="c"><a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s14">S14</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Alphabet">
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Alphabet plays in an AI data center</h3>
+    <p>Alphabet designs and sells the compute, builds and leases the halls and contracts the energy; optical links, cooling plant and metro fiber come from others.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Alphabet plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Alphabet plays</h4><ol><li><span class="tag c">1</span><span><b>TPU compute.</b> TPU systems sold as complete systems with hardware, software, installation and support; a meaningful contributor to Cloud growth.</span></li><li><span class="tag c">2</span><span><b>Servers and networking.</b> About 60% of technical infrastructure assets are servers and network equipment.</span></li><li><span class="tag c">3</span><span><b>Data center halls.</b> Owned data center land and buildings plus $130.5 billion of leases not yet commenced.</span></li><li><span class="tag c">4</span><span><b>Energy contracts.</b> Energy take-or-pay contracts inside $802.1 billion of multi-year commitments.</span></li><li><span class="tag c">5</span><span><b>Storage in TPU systems.</b> Complete TPU systems include storage and optical networking when placed in third-party facilities.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Optical links.</b> Fiber and optical components bought from suppliers under long-term supply agreements.</span></li><li><span class="tag e">B</span><span><b>Cooling plant.</b> Bought from equipment vendors; not separately disclosed.</span></li><li><span class="tag e">C</span><span><b>Metro fiber.</b> GFiber to be contributed to a new entity; Alphabet keeps a 49.99% interest.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>TPU compute</td><td>plays</td><td>TPU systems sold as complete systems with hardware, software, installation and support; a meaningful contributor to Cloud growth.</td></tr><tr><td>Servers and networking</td><td>plays</td><td>About 60% of technical infrastructure assets are servers and network equipment.</td></tr><tr><td>Data center halls</td><td>plays</td><td>Owned data center land and buildings plus $130.5 billion of leases not yet commenced.</td></tr><tr><td>Energy contracts</td><td>plays</td><td>Energy take-or-pay contracts inside $802.1 billion of multi-year commitments.</td></tr><tr><td>Storage in TPU systems</td><td>plays</td><td>Complete TPU systems include storage and optical networking when placed in third-party facilities.</td></tr><tr><td>Optical links</td><td>adjacent</td><td>Fiber and optical components bought from suppliers under long-term supply agreements.</td></tr><tr><td>Cooling plant</td><td>adjacent</td><td>Bought from equipment vendors; not separately disclosed.</td></tr><tr><td>Metro fiber</td><td>adjacent</td><td>GFiber to be contributed to a new entity; Alphabet keeps a 49.99% interest.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5, S15.</figcaption>
+</figure>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Alphabet" data-pool-left="0,1,2,3,5" data-pool-right="6">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where Alphabet&#39;s supply-chain dollars land, and what co-packaged optics does to them</h3>
+    <p>Latest reported quarter revenue in the named peer set, US dollar reporters; segments as each company reports them; not a market size. Here passive is the memory, fiber and connectivity layer Alphabet buys from, active / system is the cloud platforms selling AI capacity, and compute is custom accelerator silicon. Alphabet&#39;s spend by supplier and its content per gigawatt are not sized.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind d">Derived</span><b>$16.3 billion</b><span class="it">Micron Cloud Memory business unit, quarter revenue · Passive</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Alphabet spend per gigawatt of AI capacity: not sized: no source gives Alphabet&#39;s spend per gigawatt or by supplier</span></div></div><ul class="cpo-key"><li><b>Google Cloud, quarter revenue.</b> Co-packaged optics: More optical links per TPU pod; co-packaged optics would move module spend into the switch and accelerator packages Alphabet buys</li><li><b>Broadcom AI semiconductor, quarter revenue.</b> Co-packaged optics: Custom accelerators and networking silicon absorb optical engines if links move into the package</li><li><b>Corning Optical Communications, quarter sales.</b> Co-packaged optics: Fiber count rises with optical links; part of pluggable-module value moves into the switch package</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Co-packaged optics effect</th></tr></thead><tbody><tr><td>Active / system</td><td>Google Cloud, quarter revenue</td><td class="num">$30.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>More optical links per TPU pod; co-packaged optics would move module spend into the switch and accelerator packages Alphabet buys</td></tr><tr><td>Active / system</td><td>AWS segment, quarter revenue</td><td class="num">$46.0 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Oracle cloud infrastructure, quarter revenue</td><td class="num">$7.4 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Broadcom AI semiconductor, quarter revenue</td><td class="num">$16.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Custom accelerators and networking silicon absorb optical engines if links move into the package</td></tr><tr><td>Passive</td><td>Micron Cloud Memory business unit, quarter revenue</td><td class="num">$16.3 billion</td><td>USD</td><td><span class="kind d">Derived</span></td><td></td></tr><tr><td>Passive</td><td>Corning Optical Communications, quarter sales</td><td class="num">$2.38 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Fiber count rises with optical links; part of pluggable-module value moves into the switch package</td></tr><tr><td>Passive</td><td>Alphabet material purchase commitments, all suppliers</td><td class="num">$924.4 billion</td><td>USD, multi-year commitment</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Alphabet spend per gigawatt of AI capacity</td><td class="num">not sized: no source gives Alphabet&#39;s spend per gigawatt or by supplier</td><td>USD per GW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5, S10, S11, S12, S13, S14. Method: Reported quarter revenue from each company&#39;s results release; Micron converted from $ millions to $ billions. Alphabet&#39;s purchase commitments are a multi-year stock, shown as a cell, not a bar.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics: the market prices the cash, not the backlog</span>The operating record keeps improving; the market conversation has moved to capital spending and funding.</h2>
+  <p>The share price has been reacting to spending, not demand. Alphabet shares fell 7% after the company raised its 2026 capital spending forecast with second-quarter results, and peers fell with it. In October, revenue of $127.6 billion was slightly below a consensus estimate of approximately $128 billion and diluted earnings per share of $2.12 missed expectations of approximately $3.02, a miss driven by the non-operating expense rather than the core business. Investors weighed $51.4 billion of quarterly capital spending and negative free cash flow of $9.1 billion. <sup class="c"><a href="#s15">S15</a> <a href="#s17">S17</a></sup></p>
+  <p>Faraday&#39;s weighted signal shows the same shift. In July the tier-weighted operating signal was 22.25 against 10.6 for market commentary; by October market commentary reached 20.1 against an operating signal of 22.8, and November stayed close at 17.25 against 19.85. Of 747 distinct headlines from January to November, only 2 came from Alphabet&#39;s own domains, so the series mostly measures how secondary publishers read the company, and most of those are aggregators weighted at 0.25. <sup class="c"><a href="#s16">S16</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Alphabet" data-medians='{&quot;passive&quot;:221,&quot;active_system&quot;:75.5}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter for each company; periods differ. Growth year over year in US dollars as reported; revenue not converted and not ranked. Here the passive layer is Alphabet&#39;s supply chain (custom silicon, memory, fiber) and the active / system layer is the cloud platforms that sell AI capacity.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Alphabet</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 221% · Active / system 75.5%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Active / system</td><td>Alphabet</td><td>Google Cloud</td><td>$30.7 billion</td><td>USD</td><td class="num">103%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Microsoft</td><td>Azure</td><td></td><td>USD</td><td class="num">48%</td><td>reported</td><td>Quarter to 30 September 2026; revenue not disclosed</td></tr><tr><td>Active / system</td><td>Amazon</td><td>AWS</td><td>$46.0 billion</td><td>USD</td><td class="num">39%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Oracle</td><td>Cloud infrastructure</td><td>$7.4 billion</td><td>USD</td><td class="num">121%</td><td>reported</td><td>Quarter to 31 August 2026</td></tr><tr><td>Passive</td><td>Broadcom</td><td>AI semiconductor</td><td>$16.7 billion</td><td>USD</td><td class="num">221%</td><td>reported</td><td>Quarter to 2 August 2026</td></tr><tr><td>Passive</td><td>Micron</td><td>Cloud Memory business unit</td><td>$16.3 billion</td><td>USD</td><td class="num">258.4%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Corning</td><td>Optical Communications</td><td>$2.38 billion</td><td>USD</td><td class="num">44%</td><td>reported</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S9, S10, S11, S12, S13, S14. Method: Growth is each company&#39;s reported year-over-year figure, or Faraday arithmetic on reported business unit revenue for Micron. No organic figures are used because none is given at segment level. Microsoft does not report Azure revenue in dollars.</figcaption>
+</figure>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Alphabet">
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded as a partial month.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">21</td><td class="num">6.65</td><td class="num">3.35</td><td class="num">1.85</td><td class="num">1.45</td><td></td></tr><tr><td>2026-02</td><td class="num">29</td><td class="num">10.05</td><td class="num">6.6</td><td class="num">2.95</td><td class="num">0.5</td><td></td></tr><tr><td>2026-03</td><td class="num">8</td><td class="num">2.7</td><td class="num">1.7</td><td class="num">0.25</td><td class="num">0.75</td><td></td></tr><tr><td>2026-04</td><td class="num">52</td><td class="num">19</td><td class="num">10.05</td><td class="num">6.1</td><td class="num">2.85</td><td></td></tr><tr><td>2026-05</td><td class="num">31</td><td class="num">9.15</td><td class="num">4.7</td><td class="num">3.45</td><td class="num">1</td><td></td></tr><tr><td>2026-06</td><td class="num">58</td><td class="num">18.7</td><td class="num">10.55</td><td class="num">5.65</td><td class="num">2.5</td><td></td></tr><tr><td>2026-07</td><td class="num">101</td><td class="num">34.7</td><td class="num">22.25</td><td class="num">10.6</td><td class="num">1.85</td><td></td></tr><tr><td>2026-08</td><td class="num">90</td><td class="num">28.85</td><td class="num">14.45</td><td class="num">10.1</td><td class="num">4.3</td><td></td></tr><tr><td>2026-09</td><td class="num">72</td><td class="num">22.55</td><td class="num">11.5</td><td class="num">6.55</td><td class="num">4.5</td><td></td></tr><tr><td>2026-10</td><td class="num">148</td><td class="num">49.25</td><td class="num">22.8</td><td class="num">20.1</td><td class="num">6.35</td><td></td></tr><tr><td>2026-11</td><td class="num">137</td><td class="num">42.3</td><td class="num">19.85</td><td class="num">17.25</td><td class="num">5.2</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S16. Method: Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator, stock-commentary site or unnamed publisher 0.25. Each is classed by theme from its headline: market commentary (share price, ratings, analysts, offerings, bonds) is tested first, then operating (contracts, capacity, data centers, results, products), else other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Backlog converts slower than plant arrives.</b> If Cloud customers draw capacity more slowly than Alphabet commissions it, revenue would lag a fixed and rising cost base. A 10% revenue shortfall against the third-quarter run rate would cut operating margin to about 30.8% (estimate), and a 25% shortfall to about 28.8% (estimate); the damage would show first in cash, because capital spending is already committed.</p>
+  <p><b>Depreciation catches up with revenue.</b> Depreciation rose 49.2% year over year in the third quarter, and $145.3 billion of plant is waiting to enter service. If quarterly depreciation rises again by the same amount with revenue flat, operating margin falls to about 29.6% (estimate). Margins holding above 31.8% while that plant enters service would argue against this view.</p>
+  <p><b>The funding window narrows.</b> Share and bond issuance covered 104.8% of nine-month capital spending. If equity or credit markets turn, Alphabet would have to slow the build, resume relying on operating cash flow alone, or accept a more expensive capital structure; the remaining at-the-market capacity of $27.6 billion at 30 September 2026 is small against quarterly capital spending of $51.4 billion.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Alphabet&#39;s AI demand is contracted, profitable at the margin and still accelerating in Google Cloud, but the company now buys its growth with outside capital. Buyers should lock in multi-year capacity while delivery, not price, is the scarce term; investors should judge Alphabet on backlog conversion and depreciation rather than revenue growth.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Google Cloud capacity and TPU systems are being allocated against a $560.8 billion backlog, and management said third-party compute usage ramps in the fourth quarter with near-term Cloud margin headwinds. Buyers should secure multi-year terms now, treat TPU repurchase options and return rights as price terms, and expect delivery dates rather than list prices to be the negotiable item. <sup class="c"><a href="#s5">S5</a> <a href="#s15">S15</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>The operating case is intact: a 40.9% nine-month incremental operating margin and a Cloud margin of 36.2%. The risk has moved to funding and depreciation. Capital spending ran at 36.9% of revenue, free cash flow was negative for two quarters, outside capital covered 104.8% of capital spending and buybacks stopped. The 2027 capital spending guide and the pace at which $145.3 billion of unfinished plant enters service are the tests. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>For memory, optics and custom-silicon suppliers, Alphabet&#39;s $924.4 billion of purchase commitments, $213.4 billion due within 12 months, is a large contracted order book, but some contracts let Alphabet partially reduce volumes or pay between minimum and maximum rates. For rival clouds and neoclouds, TPU systems placed in customer and third-party facilities now compete for the same AI racks and the same power. <sup class="c"><a href="#s5">S5</a> <a href="#s15">S15</a></sup></p></div>
+  </div>
+  <p class="basis col">Google Cloud revenue up 103% with a 36.2% segment margin; Cloud backlog of $560.8 billion with just over 55% of the total due within 24 months; nine-month incremental operating margin of 40.9%; capital spending at 36.9% of nine-month revenue; share and bond issuance net of repayments equal to 104.8% of nine-month capital spending; no buybacks; no cost of capital disclosed, so no accretion claim. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Fourth quarter 2026, third-party compute ramp (est.)</span><div><b>Management expects third-party compute usage to ramp in the fourth quarter with near-term Cloud margin headwinds.</b> The Cloud segment margin, 36.2% in the third quarter, is the measure. <sup class="c"><a href="#s15">S15</a></sup></div></li>
+    <li><span class="when">Late 2026, GFiber closing (est.)</span><div>The GFiber contribution is expected to close in late 2026, bringing $1.5 billion in cash and a $2.0 billion note while Alphabet keeps a 49.99% interest. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">Early February 2027, fourth-quarter 2026 results (est.)</span><div><b>The first 2027 capital spending guide.</b> Alphabet has said 2027 capital spending will increase significantly; watch whether the Cloud backlog keeps growing faster than revenue. <sup class="c"><a href="#s6">S6</a> <a href="#s15">S15</a></sup></div></li>
+    <li><span class="when">February 2027, annual report on Form 10-K (est.)</span><div>Updated purchase commitments, lease schedules and use of the at-the-market program, which had $27.6 billion available at 30 September 2026. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm">Alphabet third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>third-quarter and nine-month income statement, segments, balance sheet, cash flow, free cash flow, financing</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm">Alphabet second quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-22</td><td><span class="tier v">VRF</span></td><td>second-quarter segments and cash flow</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm">Alphabet first quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-04-29</td><td><span class="tier v">VRF</span></td><td>first-quarter segments; Cloud backlog over $460 billion</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm">Alphabet fourth quarter and fiscal year 2025 results release (Form 8-K exhibit 99.1)</a></td><td>2026-02-04</td><td><span class="tier v">VRF</span></td><td>fourth-quarter 2024 and 2025 segments; initial 2026 capital spending guide</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm">Alphabet quarterly report on Form 10-Q, quarter ended 30 September 2026</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>revenue backlog, Crux AI, TPU product sales, inventory, property and equipment, commitments, leases, GFiber</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000119312526257724/d83560dex991.htm">Alphabet announces proposed $80 billion equity capital raise (Form 8-K exhibit 99.1)</a></td><td>2026-06-04</td><td><span class="tier v">VRF</span></td><td>equity offerings, Berkshire Hathaway placement, revised 2026 capital spending guide, 2027 outlook</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000119312526449835/d174184d8k.htm">Alphabet Form 8-K, euro-denominated senior notes offering</a></td><td>2026-11-05</td><td><span class="tier v">VRF</span></td><td>euro notes</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm">Alphabet Form 8-K, Canadian dollar senior notes offering</a></td><td>2026-11-24</td><td><span class="tier v">VRF</span></td><td>Canadian dollar notes</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm">Microsoft first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Azure growth (peer)</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm">Amazon third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>AWS segment (peer)</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm">Oracle first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-10</td><td><span class="tier v">VRF</span></td><td>cloud infrastructure revenue (peer)</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm">Broadcom third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-02</td><td><span class="tier v">VRF</span></td><td>AI semiconductor revenue (supply layer)</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm">Micron fiscal fourth quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-30</td><td><span class="tier v">VRF</span></td><td>Cloud Memory business unit revenue (supply layer)</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.sec.gov/Archives/edgar/data/24741/000002474126000273/glw-20261027xex99xq32026.htm">Corning third quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-10-27</td><td><span class="tier v">VRF</span></td><td>Optical Communications sales (supply layer)</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://convergedigest.com/alphabet-q3-2026-google-cloud-ai-infrastructure-revenue/">Google Cloud Profit Tops $11B as Gemini Usage Soars (Converge Digest)</a></td><td>2026-10-28</td><td><span class="tier">SRC</span></td><td>third-quarter call: capital spending guide, infrastructure mix, TPU distribution, third-party compute, consensus</td></tr>
+    <tr id="s16"><td>S16</td><td>Faraday evidence pack: Alphabet, distinct headlines per month, tier-weighted</td><td>2026-12-02</td><td><span class="tier v">VRF</span></td><td>signal velocity</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.cnbc.com/2026/07/28/hyperscalers-face-higher-capex-scrutiny-after-alphabet-report-panned.html">Amazon, Meta and Microsoft face skeptical investors after Google report sparked sell-off (CNBC)</a></td><td>2026-07-28</td><td><span class="tier">SRC</span></td><td>share price reaction to the second-quarter capital spending raise</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>17</b><span>sources cited</span></div>
+    <div><b>15</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>747</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">40.9% = (121042 - 93105) / (357269 - 289007) (inputs: 121,042 S1, 93,105 S1, 357,269 S1, 289,007 S1); 37.0% = (40576 - 31228) / (127577 - 102346) (inputs: 40,576 S1, 31,228 S1, 127,577 S1, 102,346 S1); 48.4% = (11121 - 3594) / (30709 - 15157) (inputs: 11,121 S1, 3,594 S1, 30,709 S1, 15,157 S1); 40.3% = 51355 / 127577 (inputs: 51,355 S1, 127,577 S1); 36.9% = 131953 / 357269 (inputs: 131,953 S1, 357,269 S1); 32.2% = 93105 / 289007 (inputs: 93,105 S1, 289,007 S1); 33.9% = 121042 / 357269 (inputs: 121,042 S1, 357,269 S1); 29.5% = (121042 - 93105) * 4 / 3 / (372827 - 246597) (inputs: 121,042 S1, 93,105 S1, 372,827 S1, 246,597 S1); 19.0% = 47281 / 248520 (inputs: 47,281 S1, 248,520 S1); 23.9% = (121042 - 93105) * 4 / 3 * (1 - 47281 / 248520) / (372827 - 246597) (inputs: 121,042 S1, 93,105 S1, 47,281 S1, 248,520 S1, 372,827 S1, 246,597 S1); $126.2 billion = (372827 - 246597) / 1000 (inputs: 372,827 S1, 246,597 S1); 2.53% = 3340 / 131953 (inputs: 3,340 S1, 131,953 S1); $3.34 billion = 3340 / 1000 (inputs: 3,340 S1); $138.3 billion = (42870 + 19063 + 85222 - 8879) / 1000 (inputs: 42,870 S1, 19,063 S1, 85,222 S1, 8,879 S1); 104.8% = (42870 + 19063 + 85222 - 8879) / 131953 (inputs: 42,870 S1, 19,063 S1, 85,222 S1, 8,879 S1, 131,953 S1); $39.8 billion = 39810 / 1000 (inputs: 39,810 S1); $132.0 billion = 131953 / 1000 (inputs: 131,953 S1); $127.1 billion = 127149 / 1000 (inputs: 127,149 S1); $145.3 billion = 145270 / 1000 (inputs: 145,270 S5); $78.6 billion = 78592 / 1000 (inputs: 78,592 S5); $282.8 billion = 282842 / 1000 (inputs: 282,842 S5); $2.44 billion = 2439 / 1000 (inputs: 2,439 S1); $13.3 billion = 13308 / 1000 (inputs: 13,308 S1); 49.2% = (8369 - 5611) / 5611 (inputs: 8,369 S1, 5,611 S1); $40.6 billion = 40576 / 1000 (inputs: 40,576 S1); $39.2 billion = 39157 / 1000 (inputs: 39,157 S1); $7.7 billion = 7655 / 1000 (inputs: 7,655 S1); $4.5 billion = 4467 / 1000 (inputs: 4,467 S1); $12.0 billion = 11955 / 1000 (inputs: 11,955 S4); 17.5% = 2093 / 11955 (inputs: 2,093 S4, 11,955 S4); 36.2% = 11121 / 30709 (inputs: 11,121 S1, 30,709 S1); 31.8% = 40576 / 127577 (inputs: 40,576 S1, 127,577 S1); $9.1 billion = 9065 / 1000 (inputs: 9,065 S1); $5.9 billion = 5855 / 1000 (inputs: 5,855 S1); 4.6 years = 560.8 / (30.709 * 4) (inputs: $560.8 billion S5, 30,709 S1); 258.4 = (16283 - 4543) / 4543 (inputs: 16,283 S13, 4,543 S13); $16.3 billion = 16283 / 1000 (inputs: 16,283 S13); $114,819 million = 127577 * 0.9 (inputs: 127,577 S1); $35,354 million = 40576 - 127577 * 0.1 * (121042 - 93105) / (357269 - 289007) (inputs: 40,576 S1, 127,577 S1, 121,042 S1, 93,105 S1, 357,269 S1, 289,007 S1); 30.8% = (40576 - 127577 * 0.1 * (121042 - 93105) / (357269 - 289007)) / (127577 * 0.9) (inputs: 40,576 S1, 127,577 S1, 121,042 S1, 93,105 S1, 357,269 S1, 289,007 S1); $95,683 million = 127577 * 0.75 (inputs: 127,577 S1); $27,522 million = 40576 - 127577 * 0.25 * (121042 - 93105) / (357269 - 289007) (inputs: 40,576 S1, 127,577 S1, 121,042 S1, 93,105 S1, 357,269 S1, 289,007 S1); 28.8% = (40576 - 127577 * 0.25 * (121042 - 93105) / (357269 - 289007)) / (127577 * 0.75) (inputs: 40,576 S1, 127,577 S1, 121,042 S1, 93,105 S1, 357,269 S1, 289,007 S1); $37,818 million = 40576 - (8369 - 5611) (inputs: 40,576 S1, 8,369 S1, 5,611 S1); 29.6% = (40576 - (8369 - 5611)) / 127577 (inputs: 40,576 S1, 8,369 S1, 5,611 S1, 127,577 S1); $27,937 million = 121042 - 93105 (inputs: 121,042 S1, 93,105 S1); $68,262 million = 357269 - 289007 (inputs: 357,269 S1, 289,007 S1); $42.9 billion = 42870 / 1000 (inputs: 42,870 S1); $19.1 billion = 19063 / 1000 (inputs: 19,063 S1); $85.2 billion = 85222 / 1000 (inputs: 85,222 S1); $8.9 billion = 8879 / 1000 (inputs: 8,879 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_cafc7170ed01c2f5","title":"Alphabet: a cloud backlog the balance sheet now has to finance","subtitle":"Google Cloud doubled, TPU systems became a product, and capital spending now runs ahead of operating cash flow","punchline":"Google Cloud holds a $560.8 billion backlog and keeps about 48 cents of each extra revenue dollar as profit, but Alphabet now funds the build with new shares and bonds, so delivery speed sets the return.","tier":"standard","as_of":"2026-12-02","byline":"Faraday Intelligence","thesis":"Faraday thinks Alphabet has moved from self-funded to financed growth. Google Cloud revenue rose 103% in the third quarter and its backlog reached $560.8 billion, yet capital spending of $51.4 billion exceeded operating cash flow for a second straight quarter, and nine-month share and bond issuance covered 104.8% of capital spending. Demand is proven. The open question for buyers, suppliers and investors is how fast $145.3 billion of plant not yet in service starts earning.","tiles":[{"value":"$30.7B","label":"Google Cloud third-quarter revenue, up 103% from a year earlier","cites":["S1"]},{"value":"$560.8B","label":"Google Cloud revenue backlog at quarter end; just over 55% of total backlog expected as revenue within 24 months","cites":["S5"]},{"value":"40.3%","label":"Capital spending as a share of revenue, third quarter 2026","cites":["S1"]},{"value":"$924.4B","label":"Material purchase commitments, of which $213.4 billion is due within 12 months","cites":["S5"]}],"sections":[{"heading":"The order book: contracted demand has outrun delivery","kicker":"Customers have signed for years of Google Cloud capacity; the constraint is now how fast Alphabet can build it.","paragraphs":[{"text":"Alphabet's third quarter, to 30 September 2026, put Google Cloud at the centre of the story. Cloud revenue rose 103% to $30.7 billion, led by Google Cloud Platform across enterprise AI infrastructure and AI solutions, and the company said TPU systems sales were a meaningful contributor. Chief executive Sundar Pichai described huge demand for AI infrastructure and strong demand for TPU systems across a wide range of customers. First-party model APIs were processing nearly 32 billion tokens per minute, more than four times a year earlier.","cites":["S1"]},{"text":"The backlog is the clearest evidence. At quarter end Alphabet reported $567.7 billion of remaining performance obligations, of which $560.8 billion related to Google Cloud, and it expects to recognise just over 55% of the total within 24 months. At the end of March the Cloud backlog had been over $460 billion after nearly doubling in a quarter. At the third-quarter revenue rate, the Cloud backlog equals about 4.6 years of Cloud revenue, which is why Faraday reads demand as settled and delivery as the variable.","cites":["S1","S3","S5"]},{"text":"Two cautions belong beside the headline. First, from the first quarter of 2026 Alphabet began including contracts with an original term of one year or less in the backlog, so part of the jump is a reporting change rather than new long-dated demand. Second, $16.8 billion of the backlog comes from a multi-year commercial agreement with Crux AI, an unconsolidated equity-method joint venture and a related party. Neither changes the direction, but both mean the figure is best read as contracted demand, not as a delivery schedule.","cites":["S5"]},{"text":"TPU systems are now a product line, not only an internal tool. The quarterly report describes Google Cloud product sales as primarily TPU systems comprising hardware, software, installation, support and extended warranty, and notes that some contracts give customers options requiring Alphabet to repurchase the hardware at pre-set prices over a multi-year term. Inventory, mostly TPU hardware for sale, rose from $2.44 billion at the end of 2025 to $13.3 billion at 30 September 2026. On the October call management said complete TPU systems, with compute, storage, optical networking and software, are expanding into customer and third-party facilities, naming Oracle and Crux AI.","cites":["S1","S5","S15"]}]},{"heading":"The numbers","kicker":"Eight quarters of Cloud acceleration, with the segment margin more than doubling.","paragraphs":[{"text":"Alphabet revenue reached $127.6 billion in the third quarter, up 25%, its 13th consecutive quarter of double-digit growth. Operating income rose 30% to $40.6 billion, an operating margin of 31.8%. Net income available to common stockholders fell to $26.2 billion because other income swung to an $8.2 billion expense, driven by losses on equity securities. Operating income is the cleaner measure of the business, which is why the chart below uses segment operating income rather than net income.","cites":["S1","S15"]},{"text":"Google Cloud is where the change shows. Segment operating income was $11.1 billion against $3.6 billion a year earlier, a 36.2% segment margin. In the fourth quarter of 2024 Cloud earned a 17.5% margin on $12.0 billion of revenue. The 10-Q attributes the third-quarter gain to higher revenue, partly offset by inventory and related costs from selling TPU systems and by usage costs for technical infrastructure.","cites":["S1","S4","S5","S15"]},{"text":"Google Services still carries the group. Its revenue rose 11% to $96.3 billion and it earned $39.2 billion of operating income, led by 12% growth in Google Search and other. The cost that is growing fastest sits outside the segments: Alphabet-level activities, mainly shared AI research and development, cost $7.7 billion in the quarter against $4.5 billion a year earlier. That is the price of the models that feed both Search and Cloud.","cites":["S1"]}]},{"heading":"Unit economics: strong increments, heavy capital","kicker":"Each extra dollar of revenue earns about 41 cents of operating profit, but each dollar of revenue now needs about 37 cents of capital spending.","paragraphs":[{"text":"The increment is still profitable. Over the first nine months of 2026, operating income rose by $27,937 million on $68,262 million more revenue, an incremental operating margin of 40.9% against a 32.2% margin on the base period, lifting the blended margin to 33.9%. The third quarter alone gave 37.0%, and Google Cloud's own increment was 48.4%. Operating income is used throughout because net income swings with gains and losses on equity holdings.","cites":["S1"]},{"text":"Capital intensity has roughly doubled the cost of that growth. Purchases of property and equipment were $51.4 billion in the third quarter, 40.3% of revenue, and $132.0 billion over nine months, 36.9% of revenue. Alphabet guided 2026 capital spending to $175 to $185 billion in February, raised it to $180-$190 billion after the first quarter, and held it at $195B to $205B on the October call, with a significant increase expected in 2027. Management splits technical infrastructure spending about 65% servers and networking and 35% data centers; the 10-Q says about 60% of technical infrastructure assets are servers and network equipment, which wear out faster than buildings.","cites":["S1","S4","S5","S6","S15"]},{"text":"Return on that capital is estimable but early. Annualising the nine-month increase in operating income and dividing by the $126.2 billion added to net property and equipment since December gives a pre-tax incremental return of about 29.5%, or about 23.9% after tax at the nine-month effective rate of 19.0%. Both are estimates on a same-period basis, and both flatter the picture in one way and understate it in another: depreciation rose 49.2% year over year in the quarter and will keep rising, while $145.3 billion of plant was not yet in service at 30 September 2026, up from $78.6 billion in December, and earns nothing yet. Alphabet publishes no cost of capital, so Faraday makes no accretion claim.","cites":["S1","S5"]},{"text":"Customers fund little of the build directly. The deferred revenue inflow over nine months was $3.34 billion, 2.53% of capital spending. Outside investors fund the rest: net proceeds from common stock of $42.9 billion, mandatory convertible preferred of $19.1 billion and debt of $85.2 billion, less $8.9 billion of repayments, total $138.3 billion, or 104.8% of nine-month capital spending. Alphabet bought back no stock in the period, against $39.8 billion in the first nine months of 2025, and free cash flow was negative $9.1 billion in the third quarter after negative $5.9 billion in the second.","cites":["S1","S2"]}]},{"heading":"Capacity and the value chain","kicker":"Alphabet designs the chip, builds the hall and sells the service, and buys almost everything else under multi-year commitments.","paragraphs":[{"text":"The physical build is large and mostly still ahead. Technical infrastructure in service was $282.8 billion at 30 September 2026, and leases not yet commenced add $130.5 billion of future payments, primarily for data centers and energy infrastructure, commencing between 2026 and 2031 with non-cancellable terms of one to 26 years. Material purchase commitments total $924.4 billion, of which $802.1 billion relates to multi-year commitments for technical infrastructure and inventory, energy take-or-pay contracts and content licences, and the significant majority will be fulfilled through 2031.","cites":["S5"]},{"text":"Those commitments are stated at maximum contractual limits. The 10-Q says the long-term supply agreements secure future production capacity for technical infrastructure and inventory components, run through 2032, and in some cases carry fixed volumes with variable pricing between minimum and maximum rates or the ability to partially reduce committed volumes. Alphabet plays in compute through TPU design and systems, in the rack through servers and networking, and in the shell and power through owned data centers, leases and energy contracts. It is stepping back from metro fiber: it agreed to contribute GFiber to a new entity for $1.5 billion in cash, a $2.0 billion note and a 49.99% equity interest.","cites":["S5"]},{"text":"Alphabet is a buyer of the layers beneath it, so the chart maps the template's layers onto its supply chain: passive is memory, fiber and connectivity; active or system is the cloud platforms that sell AI capacity; compute is custom accelerator silicon. In the latest quarters Broadcom reported $16.7 billion of AI semiconductor revenue, Micron $16.3 billion from its Cloud Memory business unit and Corning $2.38 billion from Optical Communications. Alphabet's $213.4 billion of purchase commitments due within 12 months is large against those pools, but no source gives Alphabet's spend by supplier or its content per gigawatt, so those cells are left unsized.","cites":["S5","S12","S13","S14"]},{"text":"Google Cloud grew faster than the two largest cloud platforms in the latest reported quarters: Microsoft said Azure revenue increased 48% and Amazon's AWS segment grew 39% to $46.0 billion. Oracle's cloud infrastructure grew 121%, but from $7.4 billion of quarterly revenue. In the supply layer Broadcom's AI semiconductor revenue grew 221%, Micron's Cloud Memory unit 258.4% and Corning's Optical Communications 44%. Periods and segment definitions differ, so this is a growth comparison by layer, not a ranking of like-for-like businesses.","cites":["S9","S10","S11","S12","S13","S14"]}]},{"heading":"Market dynamics: the market prices the cash, not the backlog","kicker":"The operating record keeps improving; the market conversation has moved to capital spending and funding.","paragraphs":[{"text":"The share price has been reacting to spending, not demand. Alphabet shares fell 7% after the company raised its 2026 capital spending forecast with second-quarter results, and peers fell with it. In October, revenue of $127.6 billion was slightly below a consensus estimate of approximately $128 billion and diluted earnings per share of $2.12 missed expectations of approximately $3.02, a miss driven by the non-operating expense rather than the core business. Investors weighed $51.4 billion of quarterly capital spending and negative free cash flow of $9.1 billion.","cites":["S15","S17"]},{"text":"Faraday's weighted signal shows the same shift. In July the tier-weighted operating signal was 22.25 against 10.6 for market commentary; by October market commentary reached 20.1 against an operating signal of 22.8, and November stayed close at 17.25 against 19.85. Of 747 distinct headlines from January to November, only 2 came from Alphabet's own domains, so the series mostly measures how secondary publishers read the company, and most of those are aggregators weighted at 0.25.","cites":["S16"]}]}],"figures":[{"type":"agreements_timeline","title":"Contracted demand, commitments and capital raised","caption":"Each row starts at its announcement or measurement date. Solid bars show a disclosed term; fading bars mark terms not published. Backlog and commitment values are maximum contractual amounts as disclosed, not minimum purchases or a delivery schedule.","cites":["S1","S5","S6","S7","S8"],"rows":[{"who":"Google Cloud customers (revenue backlog)","date":"2026-09","value":"$560.8 billion","note":"just over 55% of the $567.7 billion total backlog expected as revenue within 24 months","start":"2026-09","end":null,"kind":"demand"},{"who":"Crux AI (related-party joint venture)","date":"2026-09","value":"$16.8 billion in backlog","note":"multi-year commercial agreement; included in the Cloud backlog","start":"2026-09","end":null,"kind":"demand"},{"who":"Suppliers (material purchase commitments)","date":"2026-09","value":"$924.4 billion","note":"$213.4 billion due within 12 months; significant majority fulfilled through 2031","start":"2026","end":"2031","kind":"capex"},{"who":"Data center and energy leases not yet commenced","date":"2026-09","value":"$130.5 billion","note":"commence between 2026 and 2031; terms of one to 26 years","start":"2026","end":"2031","kind":"capex"},{"who":"Berkshire Hathaway private placement","date":"2026-06","value":"$10 billion","note":"$5 billion Class A at $351.81 and $5 billion Class C at $348.20 per share","start":null,"end":null,"kind":"funding"},{"who":"Underwritten equity offerings","date":"2026-06","value":"$30 billion","note":"$15 billion mandatory convertible preferred depositary shares and $15 billion common stock","start":null,"end":null,"kind":"funding"},{"who":"At-the-market program","date":"2026-07","value":"$40 billion program","note":"$27.6 billion remained available at 30 September 2026","start":null,"end":null,"kind":"funding"},{"who":"Euro senior notes","date":"2026-11","value":"€6 billion","note":"seven tranches, maturities from 2028 to 2045","start":null,"end":null,"kind":"funding"},{"who":"Canadian dollar senior notes","date":"2026-11","value":"C$6 billion","note":"four tranches, maturities from 2029 to 2066","start":null,"end":null,"kind":"funding"}]},{"type":"financials","title":"Google Cloud revenue and operating income, by quarter","caption":"$ millions. The second bar is Google Cloud segment operating income, not net income: Alphabet's net income swings with gains and losses on equity holdings, so segment operating income is the cleaner measure. The figure under each quarter is segment operating margin, Faraday arithmetic on the reported figures.","cites":["S1","S2","S3","S4"],"rows":[{"period":"Q4 2024","sales":11955,"net_income":2093},{"period":"Q1 2025","sales":12260,"net_income":2177},{"period":"Q2 2025","sales":13624,"net_income":2826},{"period":"Q3 2025","sales":15157,"net_income":3594},{"period":"Q4 2025","sales":17664,"net_income":5313},{"period":"Q1 2026","sales":20028,"net_income":6598},{"period":"Q2 2026","sales":24768,"net_income":8814},{"period":"Q3 2026","sales":30709,"net_income":11121}]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: operating margin on the base and on the increment, first nine months. Centre: nine-month capital spending against the deferred revenue inflow, the only customer cash disclosed. Right: operating margin if revenue falls or depreciation steps up against the third-quarter run rate (estimates).","method":"Margins are operating income over revenue from the results releases; operating income is used because net income includes equity-security gains and losses. Absorption scenarios assume operating income falls at the 40.9% nine-month incremental rate at which it rose; the depreciation scenario adds the latest year-over-year rise in quarterly depreciation. Absorption rows show operating income in the income column.","cites":["S1"],"rows":[{"panel":"margin","label":"Nine months 2025, base","value":"32.2%","kind":"derived"},{"panel":"margin","label":"Nine months 2026, increment","value":"40.9%","kind":"derived"},{"panel":"margin","label":"Nine months 2026, blended","value":"33.9%","kind":"derived"},{"panel":"capital","role":"capex","label":"Capital spending, nine months ($ millions)","value":131953,"kind":"reported"},{"panel":"capital","role":"customer","label":"Deferred revenue inflow, nine months ($ millions)","value":3340,"kind":"reported"},{"panel":"absorption","label":"Third quarter 2026, actual (operating income)","sales":127577,"net_income":40576,"margin":"31.8%","kind":"reported"}]},{"type":"where_they_play","title":"Where Alphabet plays in an AI data center","caption":"Alphabet designs and sells the compute, builds and leases the halls and contracts the energy; optical links, cooling plant and metro fiber come from others.","cites":["S1","S5","S15"],"rows":[{"area":"compute","role":"plays","label":"TPU compute","note":"TPU systems sold as complete systems with hardware, software, installation and support; a meaningful contributor to Cloud growth."},{"area":"rack_row","role":"plays","label":"Servers and networking","note":"About 60% of technical infrastructure assets are servers and network equipment."},{"area":"building_shell","role":"plays","label":"Data center halls","note":"Owned data center land and buildings plus $130.5 billion of leases not yet commenced."},{"area":"power_train","role":"plays","label":"Energy contracts","note":"Energy take-or-pay contracts inside $802.1 billion of multi-year commitments."},{"area":"storage","role":"plays","label":"Storage in TPU systems","note":"Complete TPU systems include storage and optical networking when placed in third-party facilities."},{"area":"indoor_trunks","role":"adjacent","label":"Optical links","note":"Fiber and optical components bought from suppliers under long-term supply agreements."},{"area":"cooling","role":"adjacent","label":"Cooling plant","note":"Bought from equipment vendors; not separately disclosed."},{"area":"carrier_longhaul","role":"adjacent","label":"Metro fiber","note":"GFiber to be contributed to a new entity; Alphabet keeps a 49.99% interest."}]},{"type":"profit_pool","title":"Where Alphabet's supply-chain dollars land, and what co-packaged optics does to them","caption":"Latest reported quarter revenue in the named peer set, US dollar reporters; segments as each company reports them; not a market size. Here passive is the memory, fiber and connectivity layer Alphabet buys from, active / system is the cloud platforms selling AI capacity, and compute is custom accelerator silicon. Alphabet's spend by supplier and its content per gigawatt are not sized.","method":"Reported quarter revenue from each company's results release; Micron converted from $ millions to $ billions. Alphabet's purchase commitments are a multi-year stock, shown as a cell, not a bar.","cites":["S1","S5","S10","S11","S12","S13","S14"],"rows":[{"layer":"active_system","item":"Google Cloud, quarter revenue","value":"$30.7 billion","unit":"USD","kind":"reported","cpo_effect":"More optical links per TPU pod; co-packaged optics would move module spend into the switch and accelerator packages Alphabet buys"},{"layer":"active_system","item":"AWS segment, quarter revenue","value":"$46.0 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Oracle cloud infrastructure, quarter revenue","value":"$7.4 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Broadcom AI semiconductor, quarter revenue","value":"$16.7 billion","unit":"USD","kind":"reported","cpo_effect":"Custom accelerators and networking silicon absorb optical engines if links move into the package"},{"layer":"passive","item":"Micron Cloud Memory business unit, quarter revenue","value":"$16.3 billion","unit":"USD","kind":"derived","cpo_effect":""},{"layer":"passive","item":"Corning Optical Communications, quarter sales","value":"$2.38 billion","unit":"USD","kind":"reported","cpo_effect":"Fiber count rises with optical links; part of pluggable-module value moves into the switch package"},{"layer":"passive","item":"Alphabet material purchase commitments, all suppliers","value":"$924.4 billion","unit":"USD, multi-year commitment","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Alphabet spend per gigawatt of AI capacity","value":"not sized: no source gives Alphabet's spend per gigawatt or by supplier","unit":"USD per GW","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter for each company; periods differ. Growth year over year in US dollars as reported; revenue not converted and not ranked. Here the passive layer is Alphabet's supply chain (custom silicon, memory, fiber) and the active / system layer is the cloud platforms that sell AI capacity.","method":"Growth is each company's reported year-over-year figure, or Faraday arithmetic on reported business unit revenue for Micron. No organic figures are used because none is given at segment level. Microsoft does not report Azure revenue in dollars.","cites":["S1","S9","S10","S11","S12","S13","S14"],"rows":[{"company":"Alphabet","segment":"Google Cloud","layer":"active_system","currency":"USD","growth":103,"growth_basis":"reported","revenue":"$30.7 billion"},{"company":"Microsoft","segment":"Azure","layer":"active_system","currency":"USD","growth":48,"growth_basis":"reported","note":"Quarter to 30 September 2026; revenue not disclosed"},{"company":"Amazon","segment":"AWS","layer":"active_system","currency":"USD","growth":39,"growth_basis":"reported","revenue":"$46.0 billion"},{"company":"Oracle","segment":"Cloud infrastructure","layer":"active_system","currency":"USD","growth":121,"growth_basis":"reported","revenue":"$7.4 billion","note":"Quarter to 31 August 2026"},{"company":"Broadcom","segment":"AI semiconductor","layer":"passive","currency":"USD","growth":221,"growth_basis":"reported","revenue":"$16.7 billion","note":"Quarter to 2 August 2026"},{"company":"Micron","segment":"Cloud Memory business unit","layer":"passive","currency":"USD","growth":258.4,"growth_basis":"reported","revenue":"$16.3 billion"},{"company":"Corning","segment":"Optical Communications","layer":"passive","currency":"USD","growth":44,"growth_basis":"reported","revenue":"$2.38 billion"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded as a partial month.","method":"Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator, stock-commentary site or unnamed publisher 0.25. Each is classed by theme from its headline: market commentary (share price, ratings, analysts, offerings, bonds) is tested first, then operating (contracts, capacity, data centers, results, products), else other.","cites":["S16"],"rows":[{"month":"2026-01","raw":21,"weighted":6.65,"by_theme":{"operating":3.35,"market":1.85,"other":1.45}},{"month":"2026-02","raw":29,"weighted":10.05,"by_theme":{"operating":6.6,"market":2.95,"other":0.5}},{"month":"2026-03","raw":8,"weighted":2.7,"by_theme":{"operating":1.7,"market":0.25,"other":0.75}},{"month":"2026-04","raw":52,"weighted":19,"by_theme":{"operating":10.05,"market":6.1,"other":2.85}},{"month":"2026-05","raw":31,"weighted":9.15,"by_theme":{"operating":4.7,"market":3.45,"other":1}},{"month":"2026-06","raw":58,"weighted":18.7,"by_theme":{"operating":10.55,"market":5.65,"other":2.5}},{"month":"2026-07","raw":101,"weighted":34.7,"by_theme":{"operating":22.25,"market":10.6,"other":1.85}},{"month":"2026-08","raw":90,"weighted":28.85,"by_theme":{"operating":14.45,"market":10.1,"other":4.3}},{"month":"2026-09","raw":72,"weighted":22.55,"by_theme":{"operating":11.5,"market":6.55,"other":4.5}},{"month":"2026-10","raw":148,"weighted":49.25,"by_theme":{"operating":22.8,"market":20.1,"other":6.35}},{"month":"2026-11","raw":137,"weighted":42.3,"by_theme":{"operating":19.85,"market":17.25,"other":5.2}}]}],"take":{"position":"We think Alphabet's AI demand is contracted, profitable at the margin and still accelerating in Google Cloud, but the company now buys its growth with outside capital. Buyers should lock in multi-year capacity while delivery, not price, is the scarce term; investors should judge Alphabet on backlog conversion and depreciation rather than revenue growth.","basis":"Google Cloud revenue up 103% with a 36.2% segment margin; Cloud backlog of $560.8 billion with just over 55% of the total due within 24 months; nine-month incremental operating margin of 40.9%; capital spending at 36.9% of nine-month revenue; share and bond issuance net of repayments equal to 104.8% of nine-month capital spending; no buybacks; no cost of capital disclosed, so no accretion claim.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Google Cloud capacity and TPU systems are being allocated against a $560.8 billion backlog, and management said third-party compute usage ramps in the fourth quarter with near-term Cloud margin headwinds. Buyers should secure multi-year terms now, treat TPU repurchase options and return rights as price terms, and expect delivery dates rather than list prices to be the negotiable item.","cites":["S5","S15"]},{"persona":"institutional_investors","implication":"The operating case is intact: a 40.9% nine-month incremental operating margin and a Cloud margin of 36.2%. The risk has moved to funding and depreciation. Capital spending ran at 36.9% of revenue, free cash flow was negative for two quarters, outside capital covered 104.8% of capital spending and buybacks stopped. The 2027 capital spending guide and the pace at which $145.3 billion of unfinished plant enters service are the tests.","cites":["S1","S2","S5"]},{"persona":"competing_vendors","implication":"For memory, optics and custom-silicon suppliers, Alphabet's $924.4 billion of purchase commitments, $213.4 billion due within 12 months, is a large contracted order book, but some contracts let Alphabet partially reduce volumes or pay between minimum and maximum rates. For rival clouds and neoclouds, TPU systems placed in customer and third-party facilities now compete for the same AI racks and the same power.","cites":["S5","S15"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating margin, nine months year over year","value":"40.9%","kind":"derived","formula":"(121,042 - 93,105) / (357,269 - 289,007)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental operating margin, third quarter year over year","value":"37.0%","kind":"derived","formula":"(40,576 - 31,228) / (127,577 - 102,346)","cites":["S1"]},{"key":"incremental_margin","label":"Google Cloud incremental operating margin, third quarter year over year","value":"48.4%","kind":"derived","formula":"(11,121 - 3,594) / (30,709 - 15,157)","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to revenue, third quarter","value":"40.3%","kind":"derived","formula":"51,355 / 127,577","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to revenue, nine months","value":"36.9%","kind":"derived","formula":"131,953 / 357,269","cites":["S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return on net property and equipment added, nine months annualised","value":"~29.5%","kind":"estimate","formula":"(121,042 - 93,105) x 4/3 / (372,827 - 246,597); net plant added since December, includes plant not yet in service","cites":["S1"]},{"key":"incremental_roic","label":"Incremental after-tax return on the same basis","value":"~23.9%","kind":"estimate","formula":"29.5% x (1 - 47,281 / 248,520), nine-month effective tax rate","cites":["S1"]},{"key":"customer_funding","label":"Deferred revenue inflow to capital spending, nine months","value":"2.53%","kind":"derived","formula":"3,340 / 131,953","cites":["S1"]},{"key":"other","label":"Share and bond issuance net of debt repayments to capital spending, nine months","value":"104.8%","kind":"derived","formula":"(42,870 + 19,063 + 85,222 - 8,879) / 131,953","cites":["S1"]}],"absorption":[{"scenario":"Demand slips: revenue -10% against the third-quarter run rate, operating income falls at the 40.9% nine-month incremental rate; operating income in the income column","sales":"$114,819 million","net_income":"$35,354 million","margin":"30.8% (est.)","kind":"estimate"},{"scenario":"Deeper slip: revenue -25% against the third-quarter run rate, same incremental rate; operating income in the income column","sales":"$95,683 million","net_income":"$27,522 million","margin":"28.8% (est.)","kind":"estimate"},{"scenario":"Depreciation catch-up: revenue flat, quarterly depreciation rises again by its latest year-over-year increase; operating income in the income column","sales":"$127.6 billion","net_income":"$37,818 million","margin":"29.6% (est.)","kind":"estimate"}],"verdict":"The increment looks value-creating on today's evidence: it earns 40.9% operating margins and an estimated pre-tax return near 29.5% on the plant added this year, with a large share of that plant not yet earning. What is not proven is that returns hold once $145.3 billion of unfinished plant enters service and depreciates, while the build is funded by new shares and bonds rather than customers. Proof would be Cloud margins holding near 36.2% through the fourth-quarter third-party compute ramp and free cash flow turning positive without new issuance.","cites":["S1","S5","S15"]},"change_view":[{"title":"Backlog converts slower than plant arrives","text":"If Cloud customers draw capacity more slowly than Alphabet commissions it, revenue would lag a fixed and rising cost base. A 10% revenue shortfall against the third-quarter run rate would cut operating margin to about 30.8% (estimate), and a 25% shortfall to about 28.8% (estimate); the damage would show first in cash, because capital spending is already committed."},{"title":"Depreciation catches up with revenue","text":"Depreciation rose 49.2% year over year in the third quarter, and $145.3 billion of plant is waiting to enter service. If quarterly depreciation rises again by the same amount with revenue flat, operating margin falls to about 29.6% (estimate). Margins holding above 31.8% while that plant enters service would argue against this view."},{"title":"The funding window narrows","text":"Share and bond issuance covered 104.8% of nine-month capital spending. If equity or credit markets turn, Alphabet would have to slow the build, resume relying on operating cash flow alone, or accept a more expensive capital structure; the remaining at-the-market capacity of $27.6 billion at 30 September 2026 is small against quarterly capital spending of $51.4 billion."}],"watch":[{"when":"Fourth quarter 2026, third-party compute ramp","date":"2026-12-31","estimated":true,"trigger":"Management expects third-party compute usage to ramp in the fourth quarter with near-term Cloud margin headwinds. The Cloud segment margin, 36.2% in the third quarter, is the measure.","cites":["S15"]},{"when":"Late 2026, GFiber closing","date":"2026-12-31","estimated":true,"trigger":"The GFiber contribution is expected to close in late 2026, bringing $1.5 billion in cash and a $2.0 billion note while Alphabet keeps a 49.99% interest.","cites":["S5"]},{"when":"Early February 2027, fourth-quarter 2026 results","date":"2027-02-03","estimated":true,"trigger":"The first 2027 capital spending guide. Alphabet has said 2027 capital spending will increase significantly; watch whether the Cloud backlog keeps growing faster than revenue.","cites":["S6","S15"]},{"when":"February 2027, annual report on Form 10-K","date":"2027-02-05","estimated":true,"trigger":"Updated purchase commitments, lease schedules and use of the at-the-market program, which had $27.6 billion available at 30 September 2026.","cites":["S1","S5"]}],"sources":[{"id":"S1","title":"Alphabet third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm","date":"2026-10-28","tier":"VRF","used_for":"third-quarter and nine-month income statement, segments, balance sheet, cash flow, free cash flow, financing"},{"id":"S2","title":"Alphabet second quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm","date":"2026-07-22","tier":"VRF","used_for":"second-quarter segments and cash flow"},{"id":"S3","title":"Alphabet first quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm","date":"2026-04-29","tier":"VRF","used_for":"first-quarter segments; Cloud backlog over $460 billion"},{"id":"S4","title":"Alphabet fourth quarter and fiscal year 2025 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm","date":"2026-02-04","tier":"VRF","used_for":"fourth-quarter 2024 and 2025 segments; initial 2026 capital spending guide"},{"id":"S5","title":"Alphabet quarterly report on Form 10-Q, quarter ended 30 September 2026","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm","date":"2026-10-29","tier":"VRF","used_for":"revenue backlog, Crux AI, TPU product sales, inventory, property and equipment, commitments, leases, GFiber"},{"id":"S6","title":"Alphabet announces proposed $80 billion equity capital raise (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1652044/000119312526257724/d83560dex991.htm","date":"2026-06-04","tier":"VRF","used_for":"equity offerings, Berkshire Hathaway placement, revised 2026 capital spending guide, 2027 outlook"},{"id":"S7","title":"Alphabet Form 8-K, euro-denominated senior notes offering","url":"https://www.sec.gov/Archives/edgar/data/1652044/000119312526449835/d174184d8k.htm","date":"2026-11-05","tier":"VRF","used_for":"euro notes"},{"id":"S8","title":"Alphabet Form 8-K, Canadian dollar senior notes offering","url":"https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm","date":"2026-11-24","tier":"VRF","used_for":"Canadian dollar notes"},{"id":"S9","title":"Microsoft first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm","date":"2026-10-28","tier":"VRF","used_for":"Azure growth (peer)"},{"id":"S10","title":"Amazon third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm","date":"2026-10-29","tier":"VRF","used_for":"AWS segment (peer)"},{"id":"S11","title":"Oracle first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm","date":"2026-09-10","tier":"VRF","used_for":"cloud infrastructure revenue (peer)"},{"id":"S12","title":"Broadcom third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm","date":"2026-09-02","tier":"VRF","used_for":"AI semiconductor revenue (supply layer)"},{"id":"S13","title":"Micron fiscal fourth quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm","date":"2026-09-30","tier":"VRF","used_for":"Cloud Memory business unit revenue (supply layer)"},{"id":"S14","title":"Corning third quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/24741/000002474126000273/glw-20261027xex99xq32026.htm","date":"2026-10-27","tier":"VRF","used_for":"Optical Communications sales (supply layer)"},{"id":"S15","title":"Google Cloud Profit Tops $11B as Gemini Usage Soars (Converge Digest)","url":"https://convergedigest.com/alphabet-q3-2026-google-cloud-ai-infrastructure-revenue/","date":"2026-10-28","tier":"SRC","used_for":"third-quarter call: capital spending guide, infrastructure mix, TPU distribution, third-party compute, consensus"},{"id":"S16","title":"Faraday evidence pack: Alphabet, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/a5b17d24-2543-4fe1-adc3-a9c1900286a4","date":"2026-12-02","tier":"VRF","used_for":"signal velocity"},{"id":"S17","title":"Amazon, Meta and Microsoft face skeptical investors after Google report sparked sell-off (CNBC)","url":"https://www.cnbc.com/2026/07/28/hyperscalers-face-higher-capex-scrutiny-after-alphabet-report-panned.html","date":"2026-07-28","tier":"SRC","used_for":"share price reaction to the second-quarter capital spending raise"}],"derived":[{"value":"40.9%","formula":"(121042 - 93105) / (357269 - 289007)","inputs":[{"value":"121,042","source":"S1"},{"value":"93,105","source":"S1"},{"value":"357,269","source":"S1"},{"value":"289,007","source":"S1"}]},{"value":"37.0%","formula":"(40576 - 31228) / (127577 - 102346)","inputs":[{"value":"40,576","source":"S1"},{"value":"31,228","source":"S1"},{"value":"127,577","source":"S1"},{"value":"102,346","source":"S1"}]},{"value":"48.4%","formula":"(11121 - 3594) / (30709 - 15157)","inputs":[{"value":"11,121","source":"S1"},{"value":"3,594","source":"S1"},{"value":"30,709","source":"S1"},{"value":"15,157","source":"S1"}]},{"value":"40.3%","formula":"51355 / 127577","inputs":[{"value":"51,355","source":"S1"},{"value":"127,577","source":"S1"}]},{"value":"36.9%","formula":"131953 / 357269","inputs":[{"value":"131,953","source":"S1"},{"value":"357,269","source":"S1"}]},{"value":"32.2%","formula":"93105 / 289007","inputs":[{"value":"93,105","source":"S1"},{"value":"289,007","source":"S1"}]},{"value":"33.9%","formula":"121042 / 357269","inputs":[{"value":"121,042","source":"S1"},{"value":"357,269","source":"S1"}]},{"value":"29.5%","formula":"(121042 - 93105) * 4 / 3 / (372827 - 246597)","inputs":[{"value":"121,042","source":"S1"},{"value":"93,105","source":"S1"},{"value":"372,827","source":"S1"},{"value":"246,597","source":"S1"}]},{"value":"19.0%","formula":"47281 / 248520","inputs":[{"value":"47,281","source":"S1"},{"value":"248,520","source":"S1"}]},{"value":"23.9%","formula":"(121042 - 93105) * 4 / 3 * (1 - 47281 / 248520) / (372827 - 246597)","inputs":[{"value":"121,042","source":"S1"},{"value":"93,105","source":"S1"},{"value":"47,281","source":"S1"},{"value":"248,520","source":"S1"},{"value":"372,827","source":"S1"},{"value":"246,597","source":"S1"}]},{"value":"$126.2 billion","formula":"(372827 - 246597) / 1000","inputs":[{"value":"372,827","source":"S1"},{"value":"246,597","source":"S1"}]},{"value":"2.53%","formula":"3340 / 131953","inputs":[{"value":"3,340","source":"S1"},{"value":"131,953","source":"S1"}]},{"value":"$3.34 billion","formula":"3340 / 1000","inputs":[{"value":"3,340","source":"S1"}]},{"value":"$138.3 billion","formula":"(42870 + 19063 + 85222 - 8879) / 1000","inputs":[{"value":"42,870","source":"S1"},{"value":"19,063","source":"S1"},{"value":"85,222","source":"S1"},{"value":"8,879","source":"S1"}]},{"value":"104.8%","formula":"(42870 + 19063 + 85222 - 8879) / 131953","inputs":[{"value":"42,870","source":"S1"},{"value":"19,063","source":"S1"},{"value":"85,222","source":"S1"},{"value":"8,879","source":"S1"},{"value":"131,953","source":"S1"}]},{"value":"$39.8 billion","formula":"39810 / 1000","inputs":[{"value":"39,810","source":"S1"}]},{"value":"$132.0 billion","formula":"131953 / 1000","inputs":[{"value":"131,953","source":"S1"}]},{"value":"$127.1 billion","formula":"127149 / 1000","inputs":[{"value":"127,149","source":"S1"}]},{"value":"$145.3 billion","formula":"145270 / 1000","inputs":[{"value":"145,270","source":"S5"}]},{"value":"$78.6 billion","formula":"78592 / 1000","inputs":[{"value":"78,592","source":"S5"}]},{"value":"$282.8 billion","formula":"282842 / 1000","inputs":[{"value":"282,842","source":"S5"}]},{"value":"$2.44 billion","formula":"2439 / 1000","inputs":[{"value":"2,439","source":"S1"}]},{"value":"$13.3 billion","formula":"13308 / 1000","inputs":[{"value":"13,308","source":"S1"}]},{"value":"49.2%","formula":"(8369 - 5611) / 5611","inputs":[{"value":"8,369","source":"S1"},{"value":"5,611","source":"S1"}]},{"value":"$40.6 billion","formula":"40576 / 1000","inputs":[{"value":"40,576","source":"S1"}]},{"value":"$39.2 billion","formula":"39157 / 1000","inputs":[{"value":"39,157","source":"S1"}]},{"value":"$7.7 billion","formula":"7655 / 1000","inputs":[{"value":"7,655","source":"S1"}]},{"value":"$4.5 billion","formula":"4467 / 1000","inputs":[{"value":"4,467","source":"S1"}]},{"value":"$12.0 billion","formula":"11955 / 1000","inputs":[{"value":"11,955","source":"S4"}]},{"value":"17.5%","formula":"2093 / 11955","inputs":[{"value":"2,093","source":"S4"},{"value":"11,955","source":"S4"}]},{"value":"36.2%","formula":"11121 / 30709","inputs":[{"value":"11,121","source":"S1"},{"value":"30,709","source":"S1"}]},{"value":"31.8%","formula":"40576 / 127577","inputs":[{"value":"40,576","source":"S1"},{"value":"127,577","source":"S1"}]},{"value":"$9.1 billion","formula":"9065 / 1000","inputs":[{"value":"9,065","source":"S1"}]},{"value":"$5.9 billion","formula":"5855 / 1000","inputs":[{"value":"5,855","source":"S1"}]},{"value":"4.6 years","formula":"560.8 / (30.709 * 4)","inputs":[{"value":"$560.8 billion","source":"S5"},{"value":"30,709","source":"S1"}]},{"value":"258.4","formula":"(16283 - 4543) / 4543","inputs":[{"value":"16,283","source":"S13"},{"value":"4,543","source":"S13"}]},{"value":"$16.3 billion","formula":"16283 / 1000","inputs":[{"value":"16,283","source":"S13"}]},{"value":"$114,819 million","formula":"127577 * 0.9","inputs":[{"value":"127,577","source":"S1"}]},{"value":"$35,354 million","formula":"40576 - 127577 * 0.1 * (121042 - 93105) / (357269 - 289007)","inputs":[{"value":"40,576","source":"S1"},{"value":"127,577","source":"S1"},{"value":"121,042","source":"S1"},{"value":"93,105","source":"S1"},{"value":"357,269","source":"S1"},{"value":"289,007","source":"S1"}]},{"value":"30.8%","formula":"(40576 - 127577 * 0.1 * (121042 - 93105) / (357269 - 289007)) / (127577 * 0.9)","inputs":[{"value":"40,576","source":"S1"},{"value":"127,577","source":"S1"},{"value":"121,042","source":"S1"},{"value":"93,105","source":"S1"},{"value":"357,269","source":"S1"},{"value":"289,007","source":"S1"}]},{"value":"$95,683 million","formula":"127577 * 0.75","inputs":[{"value":"127,577","source":"S1"}]},{"value":"$27,522 million","formula":"40576 - 127577 * 0.25 * (121042 - 93105) / (357269 - 289007)","inputs":[{"value":"40,576","source":"S1"},{"value":"127,577","source":"S1"},{"value":"121,042","source":"S1"},{"value":"93,105","source":"S1"},{"value":"357,269","source":"S1"},{"value":"289,007","source":"S1"}]},{"value":"28.8%","formula":"(40576 - 127577 * 0.25 * (121042 - 93105) / (357269 - 289007)) / (127577 * 0.75)","inputs":[{"value":"40,576","source":"S1"},{"value":"127,577","source":"S1"},{"value":"121,042","source":"S1"},{"value":"93,105","source":"S1"},{"value":"357,269","source":"S1"},{"value":"289,007","source":"S1"}]},{"value":"$37,818 million","formula":"40576 - (8369 - 5611)","inputs":[{"value":"40,576","source":"S1"},{"value":"8,369","source":"S1"},{"value":"5,611","source":"S1"}]},{"value":"29.6%","formula":"(40576 - (8369 - 5611)) / 127577","inputs":[{"value":"40,576","source":"S1"},{"value":"8,369","source":"S1"},{"value":"5,611","source":"S1"},{"value":"127,577","source":"S1"}]},{"value":"$27,937 million","formula":"121042 - 93105","inputs":[{"value":"121,042","source":"S1"},{"value":"93,105","source":"S1"}]},{"value":"$68,262 million","formula":"357269 - 289007","inputs":[{"value":"357,269","source":"S1"},{"value":"289,007","source":"S1"}]},{"value":"$42.9 billion","formula":"42870 / 1000","inputs":[{"value":"42,870","source":"S1"}]},{"value":"$19.1 billion","formula":"19063 / 1000","inputs":[{"value":"19,063","source":"S1"}]},{"value":"$85.2 billion","formula":"85222 / 1000","inputs":[{"value":"85,222","source":"S1"}]},{"value":"$8.9 billion","formula":"8879 / 1000","inputs":[{"value":"8,879","source":"S1"}]}],"logo":null,"change_log":"v1, 2026-12-02: BL4-05 pilot briefing written from BL4 evidence pack a5b17d24 and Alphabet, peer and supplier filings on SEC EDGAR."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f) {
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, L = 52, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>Net sales $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>Net income $${fmt(Math.round(d.n))}M<br>Net income margin ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    el('text', { x: L - 8, y: base + 36, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, 'margin');
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const LAYERS = [['passive', 'Passive layer: fiber, cable, connectivity'], ['active_system', 'Active / system layer: transceivers, lasers, optical systems']];
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const groups = LAYERS.filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f) {
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, 'Capital: capex vs customer cash'); head(2, 'Absorption: margin if draws lag');
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% segment net income margin${r.ni ? `<br>Net income ${esc(r.ni)} on sales ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Customer cash');
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(r.layer)}${r.cpo_effect ? '<br>Co-packaged optics: ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `${unit.charAt(0).toUpperCase() + unit.slice(1)} per unit (company estimates)`.replace('Fibers per unit', 'Fibers per GPU'));
+      const vmax = Math.max(...right.map((r) => num(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = num(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, String(v));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>
