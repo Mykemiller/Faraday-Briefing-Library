@@ -123,7 +123,7 @@ describe("so-what lead (decision 1: deterministic, densest dated on-subject Sign
 describe("Signals to watch (decision 2: ≥ 2 dated rows, else omitted + watch_empty)", () => {
   it("prints a dated block reusing watchList() when ≥ 2 forward-dated rows name the subject", () => {
     const d = compose(brief, packOf(), { now: NOW });
-    expect(d.meta.watch).toEqual({ rows: expect.any(Number), empty: false });
+    expect(d.meta.watch).toMatchObject({ rows: expect.any(Number), empty: false, not_applicable: false });
     expect(d.meta.watch.rows).toBeGreaterThanOrEqual(MIN_WATCH_ROWS);
     const sec = parseManuscript(d.manuscript_md).sections.find((s: any) => s.heading === "Signals to watch") as any;
     expect(sec).toBeTruthy();
@@ -140,7 +140,7 @@ describe("Signals to watch (decision 2: ≥ 2 dated rows, else omitted + watch_e
     const d = compose(brief, pk, { now: NOW });
     expect(d.meta.watch.empty).toBe(true);
     expect(d.manuscript_md).not.toMatch(/## Signals to watch/);
-    expect(d.manuscript_md).not.toMatch(/No dated triggers/);
+    expect(d.manuscript_md).toContain("**No dated triggers.**"); // G2 empty-watch marker, in the method note only
     const r = runG1({ draft: { ...d, briefing_type: "company" }, briefing: brief, pages: 2, resolve: () => ({ resolved: true, text: "" }) });
     expect(r.warnings.map((w: any) => w.code)).toContain("watch_empty");
     expect(r.blockers.map((b: any) => b.code)).not.toContain("watch_empty");
@@ -224,5 +224,49 @@ describe("subject-first lead + Profile fit (BL3-16 follow-up)", () => {
     expect(seen.map((x) => [x.lead, x.sentences, x.watch, x.perSection])).toEqual([
       [1, 2, 4, 6], [1, 1, 4, 6], [1, 1, 2, 6], [1, 1, 2, 4], [0, 1, 2, 4], [0, 1, 0, 4],
     ]);
+  });
+});
+
+// G2 empty-watch rule: a Profile whose RECORD names fewer than two forward-dated events is not gated on
+// what_to_watch_useful. A block cut only for page fit keeps the gate.
+import { panelVerdict, watchNotApplicable, buildPrompts, WATCH_NA_NOTE } from "../../scripts/review/panel.mjs";
+import { NO_DATED_TRIGGERS } from "../../scripts/lanes/compose.mjs";
+
+describe("BL3-16 G2 empty-watch rule", () => {
+  const ms = (body: string) => `# Tesla\n\n## So what\n\nx [S1]\n\n${body}\n\n## Sources & method\n\n_Only facts._\n\n${NO_DATED_TRIGGERS} The record names no forward-dated event for Tesla; Signals to watch is omitted, not padded.`;
+  const na = { tier: "profile", manuscript_md: ms("## Dated Signals\n\ny [S1]") };
+  const cut = { tier: "profile", manuscript_md: "# Tesla\n\n## Dated Signals\n\ny [S1]\n\n## Sources & method\n\n_Only facts._" };
+  const kept = { tier: "profile", manuscript_md: ms("## Signals to watch\n\n| a | b |") };
+  const review = { thesis_clear: 4, evidence_sufficient: 3, what_to_watch_useful: 1, could_a_buyer_act: true, required_edits: [], note: "" };
+
+  it("detects n/a only with the marker AND no watch block, Profiles only", () => {
+    expect(watchNotApplicable(na)).toBe(true);
+    expect(watchNotApplicable(cut)).toBe(false); // page-fit cut: no marker
+    expect(watchNotApplicable(kept)).toBe(false); // block present
+    expect(watchNotApplicable({ ...na, tier: "standard" })).toBe(false);
+  });
+
+  it("a low watch score never blocks when n/a; other scores and factual edits still do", () => {
+    const v = panelVerdict(review, { watchNa: true });
+    expect(v.verdict).toBe("PASS");
+    expect(v.not_applicable).toEqual(["what_to_watch_useful"]);
+    expect(v.scores.what_to_watch_useful).toBe(1);
+    expect(v.min_score).toBe(3);
+    expect(panelVerdict(review).verdict).toBe("FAIL");
+    expect(panelVerdict({ ...review, evidence_sufficient: 2 }, { watchNa: true }).verdict).toBe("FAIL");
+    expect(panelVerdict({ ...review, required_edits: [{ kind: "factual", location: "x", edit: "y", reason: "z" }] }, { watchNa: true }).verdict).toBe("FAIL");
+  });
+
+  it("tells the panelist the dimension is not gated, only for n/a drafts", () => {
+    const p = (d: object) => buildPrompts({ briefing_id: "b", version: 3, briefing_type: "company", source_refs: [], ...d }, { resolve: () => null, castDir: "/nonexistent" } as any).prompts.find((x: { role: string }) => x.role === "panelist");
+    expect(p(na)!.user).toContain(WATCH_NA_NOTE);
+    expect(p(cut)!.user).not.toContain(WATCH_NA_NOTE);
+  });
+
+  it("the composer prints the marker when the record has no forward rows", () => {
+    const d = compose(brief, packOf([sig("s1", "2026-10-01", "Tesla shipped Powercore units to a utility.")]), { now: NOW });
+    expect(d.manuscript_md).toContain(NO_DATED_TRIGGERS);
+    expect(d.meta.watch.not_applicable).toBe(true);
+    expect(watchNotApplicable({ tier: "profile", manuscript_md: d.manuscript_md })).toBe(true);
   });
 });

@@ -194,6 +194,12 @@ full panel carries the Fact-Checker; the Press Lead sits on every non-jurisdicti
 | `jurisdiction` | `briefing_type = jurisdiction` | constance-wright · albert-thorne · hartford-nakamura · rosalind-ferraro |
 | `profile-light` | `tier = profile` | **one expert, no chair** — D4/D5/D6 victoria-stroud · D2/D9 mach-eigen · D3 albert-thorne · D1/D7 ingrid-halverson · D10/D14/D20 margo-brandt · D13/D18 rosalind-ferraro · D19 hartford-nakamura · else gilbert-faraday |
 
+**Empty-watch rule (BL3-16, FDY-566).** A Profile whose record names fewer than two forward-dated events
+about its subject prints no "Signals to watch" block and carries `**No dated triggers.**` in its method
+note. For that draft `what_to_watch_useful` is **not applicable**: the panel still scores it (logged, shown
+as `n/a` in the status line) but it never blocks, and `min_score` ignores it. Both conditions are
+required, so a block cut only for page fit is gated as usual. Code: `watchNotApplicable` in `panel.mjs`.
+
 ## 6. G3-XCHECK (two independent sessions, in parallel)
 
 - **Reviewer A `xcheck-facts`** receives the manuscript + the raw source texts (from the same resolver

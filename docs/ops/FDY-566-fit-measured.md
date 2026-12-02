@@ -50,3 +50,25 @@ triggers, so the block is omitted and G1 warns `watch_empty`.
 - Tesla's lead keeps the record's own "launched on November 30, 2026". The reviewer called that a
   publication date. The sentence is the record's, and #54's date line labels it as the record date.
 - SK hynix and others carry `business_role = Equipment supplier` (a data fix in `companies`).
+
+## G2 empty-watch rule (measured 2026-12-01 20:52 CT)
+
+Rule: a Profile whose **record** names fewer than 2 forward-dated events about its subject prints
+`**No dated triggers.**` in its method note and no watch block; G2 then treats `what_to_watch_useful` as
+not applicable (still scored and logged, never a blocker, excluded from `min_score`). A watch block cut only
+for page fit has no marker and stays gated. Canon: `docs/ops/review-chain.md` §5.
+
+In-memory regeneration of the 8 requeued drafts with this rule (nothing written):
+
+| Profile | Pages | Watch block | Forward rows in record | G2 watch |
+|---|---|---|---|---|
+| Huawei | 2 | no | 1 | n/a |
+| IREN | 2 | no | 1 | n/a |
+| Marvell Technology | 2 | yes | 2 | gated |
+| Nokia | 2 | no | 1 | n/a |
+| SK hynix | 2 | yes | 4 | gated |
+| Tesla | 2 | no | 0 | n/a |
+| Samsung Electronics | 2 | no | 0 | n/a |
+| Morgan Stanley | 2 | no (cut for fit) | 2 | **gated, no block: would fail** |
+
+Morgan Stanley should be held out of the regeneration until it fits 2 pages with its watch block.

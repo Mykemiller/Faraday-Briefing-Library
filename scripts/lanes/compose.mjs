@@ -234,6 +234,8 @@ export function hedgeSafeSentence(item, sentence) {
 
 export const NO_TRIGGERS = 'No dated triggers in the record.';
 export const MIN_WATCH_ROWS = 2;
+/** Method-note marker G2 reads (panel.mjs watchNotApplicable): the record, not the page budget, emptied the watch block. */
+export const NO_DATED_TRIGGERS = '**No dated triggers.**';
 const MONTH_INDEX = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 const monthIdx = (w) => MONTH_INDEX[String(w).slice(0, 3).toLowerCase()];
 const iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -733,10 +735,16 @@ export function composeProfile(brief, pack, budget, now) {
   const leadRaw = leadItem ? (top?.sentence ?? null) : null;
   const watchRows = watchList(available, now, PROFILE_WATCH_MAX + 1).filter((r) => !(r.item === leadItem && (r.sentence.trim() === leadRaw || r.sentence.trim() === leadSentence))).slice(0, budget.watch === 0 ? 0 : Math.min(PROFILE_WATCH_MAX, Math.max(MIN_WATCH_ROWS, budget.watch ?? PROFILE_WATCH_MAX)));
   const watch = watchRows.length >= MIN_WATCH_ROWS ? watchBlock(reg, watchRows, 'watch') : null;
+  // G2 empty-watch rule (BL3-16): the record itself, before any page budget, names fewer than
+  // MIN_WATCH_ROWS forward-dated events. Say so in the method note: G2 then gates what_to_watch_useful
+  // as not applicable. A block cut only for page fit carries no such line and is scored as usual.
+  const recordWatchRows = watchList(available, now, PROFILE_WATCH_MAX + 1).filter((r) => !(r.item === leadItem && (r.sentence.trim() === leadRaw || r.sentence.trim() === leadSentence)));
+  const watchNa = recordWatchRows.length < MIN_WATCH_ROWS;
 
   const extra = [
     `_Only facts recorded in Faraday's tables are printed: no Take, no forecast, no rating. Reported, planned or unconfirmed items say so in the source's own words._`,
   ];
+  if (watchNa) extra.push(`${NO_DATED_TRIGGERS} The record names ${recordWatchRows.length ? 'one' : 'no'} forward-dated event for ${md(ent.name)}; Signals to watch is omitted, not padded.`);
   if (thin) extra.push(`**Thin record.** Fewer than ${PROFILE_THIN_BELOW} sourced Signals (${available.length}) exist for this entity in the window; the Profile is flagged thin rather than padded.`);
   pack.items_used = reg.size();
   const sources = sourcesPage(reg, pack, brief, methodNote(pack, brief, extra), 'Sources & method');
@@ -759,7 +767,7 @@ export function composeProfile(brief, pack, budget, now) {
   const lede = soWhat ? ['## So what', '', soWhatDate, '', soWhat].join('\n') : null;
   const blocks = [cover, ...(lede ? [lede] : []), identity.join('\n'), ...(shows ? [shows.join('\n')] : []), dated.join('\n\n'), ...(watch ? [watch] : []), sources];
   const hypothesis = soWhat ? soWhat : lead.length ? lead[0] : `The record holds no dated Signal for ${md(ent.name)} in the window.`;
-  return finish(brief, pack, reg, blocks, { hypothesis, byline: null, kind: 'profile', thin, signal_count: available.length, title: ent.name, watch: { rows: watchRows.length, empty: watchRows.length < MIN_WATCH_ROWS } });
+  return finish(brief, pack, reg, blocks, { hypothesis, byline: null, kind: 'profile', thin, signal_count: available.length, title: ent.name, watch: { rows: watchRows.length, empty: watchRows.length < MIN_WATCH_ROWS, record_rows: recordWatchRows.length, not_applicable: watchNa } });
 }
 
 // ---------------------------------------------------------------------------------------------

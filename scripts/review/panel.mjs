@@ -15,7 +15,8 @@
 //                   exact prompts this module emits with --emit-prompts). This is how the dry run on
 //                   the fixtures was executed; see docs/ops/review-chain.md.
 //
-// Verdict rules live HERE, not in the model: G2 FAIL if any score < 3 or any required edit is factual;
+// Verdict rules live HERE, not in the model: G2 FAIL if any score < 3 or any required edit is factual
+// (what_to_watch_useful is not applicable to a Profile whose record names no dated triggers: watchNotApplicable);
 // G3 FAIL if A finds a mismatch or B finds a template/voice violation; PARKED only when, on a later
 // attempt, the same dimension fails again on the same sentence (BL3-09 decision (a)) — A vs B never parks.
 // Reviewer labels: "tf-panel:<preset>", "xcheck-facts", "xcheck-voice".
@@ -320,6 +321,7 @@ const manuscriptOf = (draft) => draft?.manuscript_md ?? (Array.isArray(draft?.co
 export function buildPrompts(draft, { resolve, castDir = DEFAULT_CAST_DIR, preset = pickPreset(draft) } = {}) {
   const manuscript = manuscriptOf(draft);
   const sources = sourcesListText(draft);
+  const watchNa = watchNotApplicable(draft);
   const prompts = [];
   const wantPersonas = [...preset.members, ...(preset.chair ? [preset.chair] : [])];
   const castAvailable = existsSync(castDir);
@@ -328,7 +330,7 @@ export function buildPrompts(draft, { resolve, castDir = DEFAULT_CAST_DIR, prese
     prompts.push({
       gate: 'G2-PANEL', role: 'panelist', slug, reviewer: preset.reviewer,
       system: `${core}\n\n${PANEL_TURN}`,
-      user: `## Manuscript\n\n${manuscript}\n\n## Sources list\n\n${sources}`,
+      user: `## Manuscript\n\n${manuscript}\n\n## Sources list\n\n${sources}${watchNa ? `\n\n${WATCH_NA_NOTE}` : ''}`,
       schema: PANELIST_SCHEMA,
     });
   }
@@ -337,7 +339,7 @@ export function buildPrompts(draft, { resolve, castDir = DEFAULT_CAST_DIR, prese
     prompts.push({
       gate: 'G2-PANEL', role: 'chair', slug: preset.chair, reviewer: preset.reviewer,
       system: `${core}\n\n${CHAIR_TURN}`,
-      user: `## Manuscript\n\n${manuscript}\n\n## Sources list\n\n${sources}\n\n## Panel reviews\n\n{{PANEL_REVIEWS}}`,
+      user: `## Manuscript\n\n${manuscript}\n\n## Sources list\n\n${sources}${watchNa ? `\n\n${WATCH_NA_NOTE}` : ''}\n\n## Panel reviews\n\n{{PANEL_REVIEWS}}`,
       schema: PANELIST_SCHEMA,
       needs: preset.members,
     });
@@ -365,18 +367,34 @@ export function buildPrompts(draft, { resolve, castDir = DEFAULT_CAST_DIR, prese
 
 const clamp = (v) => (Number.isInteger(v) ? Math.max(0, Math.min(5, v)) : null);
 
-export function panelVerdict(review) {
+/**
+ * G2 empty-watch rule (BL3-16, FDY-566). A Profile whose record names fewer than two forward-dated events
+ * about its subject prints no "Signals to watch" block and says so in its method note (compose.mjs
+ * NO_DATED_TRIGGERS). For that draft what_to_watch_useful is NOT APPLICABLE: still scored and logged, never
+ * a blocker. Both conditions are required: a block cut only for page fit has no marker and is gated as usual.
+ */
+export const NO_DATED_TRIGGERS_RE = /\*\*No dated triggers\.\*\*/;
+export function watchNotApplicable(draft) {
+  if (draft?.tier !== 'profile') return false;
+  const md = manuscriptOf(draft);
+  return !/^##\s+Signals to watch\b/im.test(md) && NO_DATED_TRIGGERS_RE.test(md);
+}
+
+export const WATCH_NA_NOTE = `## Note on forward items\n\nThis Profile prints no "Signals to watch" block: its record names fewer than two forward-dated events about the subject, and the method note says so. Still score what_to_watch_useful, but it does not gate this draft. Do not ask for dates the sources do not name.`;
+
+export function panelVerdict(review, { watchNa = false } = {}) {
   const scores = { thesis_clear: clamp(review?.thesis_clear), evidence_sufficient: clamp(review?.evidence_sufficient), what_to_watch_useful: clamp(review?.what_to_watch_useful) };
+  const notApplicable = watchNa ? ['what_to_watch_useful'] : [];
   const edits = Array.isArray(review?.required_edits) ? review.required_edits : [];
   const factual = edits.filter((e) => e?.kind === 'factual');
-  const low = Object.entries(scores).filter(([, v]) => v == null || v < 3).map(([k]) => k);
+  const low = Object.entries(scores).filter(([k, v]) => !notApplicable.includes(k) && (v == null || v < 3)).map(([k]) => k);
   const blockers = [
     ...low.map((k) => ({ code: 'score_below_3', message: `${k} = ${scores[k] ?? 'missing'}`, dimension: k, score: scores[k] })),
     ...factual.map((e) => ({ code: 'factual_edit', message: `${e.location}: ${e.edit}`, edit: e })),
   ];
   const verdict = blockers.length ? 'FAIL' : 'PASS';
-  const min = Math.min(...Object.values(scores).map((v) => v ?? 0));
-  return { verdict, scores, min_score: min, required_edits: edits, blockers, could_a_buyer_act: review?.could_a_buyer_act ?? null, note: review?.note ?? '' };
+  const min = Math.min(...Object.entries(scores).filter(([k]) => !notApplicable.includes(k)).map(([, v]) => v ?? 0));
+  return { verdict, scores, not_applicable: notApplicable, min_score: min, required_edits: edits, blockers, could_a_buyer_act: review?.could_a_buyer_act ?? null, note: review?.note ?? '' };
 }
 
 const normSentence = (s) => String(s ?? '').replace(/\[(?:S?\d+)(?:\s*,\s*S?\d+)*\]/gi, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();

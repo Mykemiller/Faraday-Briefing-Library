@@ -24,7 +24,7 @@ import { assertServiceRole, LANES } from '../lanes/run.mjs';
 import { jurisdictionRecord, entityRecord, decodeEntities, completeSentences, jwEventDate, JW_BASE } from '../lanes/evidence.mjs';
 import { runG1, summariseG1, normaliseUrl } from './g1.mjs';
 import { measurePages, closeRenderer } from './render.mjs';
-import { buildPrompts, pickPreset, panelVerdict, xcheckVerdict, runPanelApi, runXcheckApi, importPanel, importXcheck, importName, DEFAULT_CAST_DIR } from './panel.mjs';
+import { buildPrompts, pickPreset, panelVerdict, watchNotApplicable, xcheckVerdict, runPanelApi, runXcheckApi, importPanel, importXcheck, importName, DEFAULT_CAST_DIR } from './panel.mjs';
 
 export const GATES = Object.freeze(['G1-AUTO', 'G2-PANEL', 'G3-XCHECK']);
 export const GATE_ALIAS = Object.freeze({ G1: 'G1-AUTO', G2: 'G2-PANEL', G3: 'G3-XCHECK', all: 'all' });
@@ -436,12 +436,13 @@ export async function gateG2({ draft, resolve, mode, importDir, castDir, model }
     const missing = run.missing ?? [];
     return { result: 'FAIL', reviewer: preset.reviewer, blockers: [{ code: 'panel_incomplete', message: `panel output missing for ${missing.join(', ')}` }], score: null, detail: { preset: preset.key, missing }, sentence: `Panel could not convene: missing ${missing.join(', ')}.`, requiredEdits: [], incomplete: true };
   }
-  const v = panelVerdict(run.review);
-  const detail = { preset: preset.key, preset_label: preset.label, members: run.members.map((m) => ({ slug: m.slug, scores: { thesis_clear: m.json?.thesis_clear, evidence_sufficient: m.json?.evidence_sufficient, what_to_watch_useful: m.json?.what_to_watch_useful }, could_a_buyer_act: m.json?.could_a_buyer_act, required_edits: (m.json?.required_edits ?? []).length, note: m.json?.note })), chair: run.chair?.slug ?? null, scores: v.scores, could_a_buyer_act: v.could_a_buyer_act, required_edits: v.required_edits, note: v.note, mode };
+  const v = panelVerdict(run.review, { watchNa: watchNotApplicable(draft) });
+  const detail = { preset: preset.key, preset_label: preset.label, members: run.members.map((m) => ({ slug: m.slug, scores: { thesis_clear: m.json?.thesis_clear, evidence_sufficient: m.json?.evidence_sufficient, what_to_watch_useful: m.json?.what_to_watch_useful }, could_a_buyer_act: m.json?.could_a_buyer_act, required_edits: (m.json?.required_edits ?? []).length, note: m.json?.note })), chair: run.chair?.slug ?? null, scores: v.scores, not_applicable: v.not_applicable, could_a_buyer_act: v.could_a_buyer_act, required_edits: v.required_edits, note: v.note, mode };
   const s = v.scores;
+  const w = v.not_applicable.includes('what_to_watch_useful') ? `${s.what_to_watch_useful ?? '–'}/5 (n/a: no dated triggers)` : `${s.what_to_watch_useful ?? '–'}/5`;
   const sentence = v.verdict === 'PASS'
-    ? `Panel ${preset.label} passed: thesis ${s.thesis_clear}/5, evidence ${s.evidence_sufficient}/5, watch ${s.what_to_watch_useful}/5; ${v.required_edits.length} non-factual edit${v.required_edits.length === 1 ? '' : 's'}. ${v.note}`.trim()
-    : `Panel ${preset.label} failed: thesis ${s.thesis_clear ?? '–'}/5, evidence ${s.evidence_sufficient ?? '–'}/5, watch ${s.what_to_watch_useful ?? '–'}/5; ${v.blockers.filter((b) => b.code === 'factual_edit').length} factual edit${v.blockers.filter((b) => b.code === 'factual_edit').length === 1 ? '' : 's'}. ${v.note}`.trim();
+    ? `Panel ${preset.label} passed: thesis ${s.thesis_clear}/5, evidence ${s.evidence_sufficient}/5, watch ${w}; ${v.required_edits.length} non-factual edit${v.required_edits.length === 1 ? '' : 's'}. ${v.note}`.trim()
+    : `Panel ${preset.label} failed: thesis ${s.thesis_clear ?? '–'}/5, evidence ${s.evidence_sufficient ?? '–'}/5, watch ${w}; ${v.blockers.filter((b) => b.code === 'factual_edit').length} factual edit${v.blockers.filter((b) => b.code === 'factual_edit').length === 1 ? '' : 's'}. ${v.note}`.trim();
   return { result: v.verdict, reviewer: preset.reviewer, blockers: v.blockers, score: v.min_score, detail, sentence, requiredEdits: v.required_edits };
 }
 
