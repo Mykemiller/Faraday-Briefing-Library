@@ -296,8 +296,8 @@ export function forwardMentions(items, now) {
  * FDY-340: dated triggers from scoped records.
  *  - Moratorium (active / extended only): an explicit end date in the recorded duration ("through Dec 31, 2027",
  *    "to August 27, 2027"), else `duration_days` or a stated term ("One year", "Six calendar months") counted
- *    from the enactment date. The When cell only ever prints what the record says (the end date it names, or
- *    "<term> from <enacted>"); the computed end date is used to sort and to drop terms that already ran out.
+ *    from the enactment date. A named end date prints as "Through <date>"; a computed one prints with what it
+ *    rests on: "Ends Dec 16, 2026 (six months from Jun 16, 2026)". Terms that already ran out are dropped.
  *  - PUC docket calendar: hearing / comment deadline / decision due dates after the preparation date.
  * The row's sentence is the record's own "Recorded duration: …" / "Docket … calendar: …" sentence.
  */
@@ -352,7 +352,7 @@ export function moratoriumTrigger(it, now) {
   // 2. A term counted from enactment.
   if (Number.isInteger(it.duration_days) && it.duration_days > 0 && it.duration_kind === 'fixed_days') {
     const end = addDays(it.date, it.duration_days);
-    return end > today ? { when: `${it.duration_days} days from ${fmtDate(it.date)}`, sentence: triggerSentence(it, body, String(it.duration_days)), item: it, date: end, derived: 'moratorium_term' } : null;
+    return end > today ? { when: `Ends ${fmtDate(end)} (${it.duration_days} days from ${fmtDate(it.date)})`, sentence: triggerSentence(it, body, String(it.duration_days)), item: it, date: end, derived: 'moratorium_term' } : null;
   }
   const t = body.match(TERM_RE);
   if (!t) return null;
@@ -360,8 +360,9 @@ export function moratoriumTrigger(it, now) {
   const unit = t[3].toLowerCase();
   const end = unit === 'year' ? addMonths(it.date, 12 * n) : unit === 'month' ? addMonths(it.date, n) : addDays(it.date, n);
   if (end <= today) return null;
-  const term = `${t[1] ? 'Up to ' : ''}${t[2]} ${unit}${n === 1 ? '' : 's'}`;
-  return { when: `${term.charAt(0).toUpperCase()}${term.slice(1)} from ${fmtDate(it.date)}`, sentence: triggerSentence(it, body, t[0]), item: it, date: end, derived: 'moratorium_term' };
+  const term = `${t[1] ? 'up to ' : ''}${t[2].toLowerCase()} ${unit}${n === 1 ? '' : 's'}`;
+  // FDY-340 (panel ask): print the end date the term implies, with the term and enactment date it rests on.
+  return { when: `Ends ${t[1] ? 'by ' : ''}${fmtDate(end)} (${term} from ${fmtDate(it.date)})`, sentence: triggerSentence(it, body, t[0]), item: it, date: end, derived: 'moratorium_term' };
 }
 
 export function pucCalendarTriggers(it, now) {

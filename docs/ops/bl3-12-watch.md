@@ -56,3 +56,12 @@ All five fallback states are now parked (CA, TN, TX, MO) or held at G1 with no w
 - At 20:40 CT: briefings 0 published / 67 draft / 400 planned / 225 retired; sign-off queue 59, 0 approved.
 
 Manuscripts: `docs/ops/bl3-12-watch/*.md`. G2 reviewer JSON: `docs/ops/bl3-12-watch/reviews/g2.json`.
+
+## Follow-up 2026-12-01 ~20:55 CT: computed end dates printed (panel ask)
+
+- The When cell now prints the end date a term implies, plus what it rests on: "Ends Dec 16, 2026 (six months from Jun 16, 2026)"; "Ends by Feb 24, 2027 (up to 1 year from Feb 24, 2026)". Named end dates still print as "Through <date>".
+- **G1 checks the arithmetic** (`g1.mjs checkComputedEnd`): it re-derives start plus term, and a wrong sum is a `computed_date_wrong` blocker. Only the end date is excluded from number matching; the term and the start date still have to match the source.
+- **G1 matches ISO dates inside source text** against their spelled-out forms ("2027-02-07" ↔ "Feb 7, 2027"). Without this, a named end date printed from an ISO source failed `number_mismatch`.
+- **Verified before commit:** the real G1 check, with the live resolver, ran on freshly composed drafts of all five states (nothing staged or written). Before the G1 change all five FAILED `number_mismatch` on the computed dates; after it, all five PASS.
+- No live gate run: every fallback state is parked or held, so this applies to the next drafts the lane produces.
+

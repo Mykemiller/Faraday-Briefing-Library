@@ -12,10 +12,10 @@ describe("FDY-340 moratoriumTrigger", () => {
     expect(w(moratoriumTrigger(mor("2025-12-24", "Extended 12 months, through 2027-02-24", { enacted_status: "extended", duration_days: 60, duration_kind: "fixed_days" }), NOW))).toEqual({ when: "Through Feb 24, 2027", date: "2027-02-24" });
     expect(w(moratoriumTrigger(mor("2026-08-11", "180 days from passage (through approx. 2027-02-07)", { duration_days: 180, duration_kind: "fixed_days" }), NOW))!.when).toBe("Through Feb 7, 2027 (approx.)");
   });
-  it("counts a stated term from enactment but prints only the term and the enactment date", () => {
-    expect(w(moratoriumTrigger(mor("2026-09-16", "One year from the executive order"), NOW))).toEqual({ when: "One year from Sep 16, 2026", date: "2027-09-16" });
-    expect(w(moratoriumTrigger(mor("2026-08-11", "180 days from passage", { duration_days: 180, duration_kind: "fixed_days" }), NOW))).toEqual({ when: "180 days from Aug 11, 2026", date: "2027-02-07" });
-    expect(moratoriumTrigger(mor("2026-02-24", "Up to 1 year"), NOW)!.when).toBe("Up to 1 year from Feb 24, 2026");
+  it("counts a stated term from enactment and prints the end date with the term and enactment date", () => {
+    expect(w(moratoriumTrigger(mor("2026-09-16", "One year from the executive order"), NOW))).toEqual({ when: "Ends Sep 16, 2027 (one year from Sep 16, 2026)", date: "2027-09-16" });
+    expect(w(moratoriumTrigger(mor("2026-08-11", "180 days from passage", { duration_days: 180, duration_kind: "fixed_days" }), NOW))).toEqual({ when: "Ends Feb 7, 2027 (180 days from Aug 11, 2026)", date: "2027-02-07" });
+    expect(moratoriumTrigger(mor("2026-02-24", "Up to 1 year"), NOW)!.when).toBe("Ends by Feb 24, 2027 (up to 1 year from Feb 24, 2026)");
   });
   it("drops terms that ran out, pending/expired moratoria, and records without a term", () => {
     expect(moratoriumTrigger(mor("2026-04-13", "Six calendar months, or until amendments"), NOW)).toBeNull();
@@ -63,5 +63,22 @@ describe("FDY-340 long duration texts", () => {
     expect(r.sentence).toContain("through August 21, 2028");
     expect(r.sentence.length).toBeLessThan(220);
     expect(r.sentence).toMatch(/^Mendocino County \(County\) moratorium\. Recorded duration: … /);
+  });
+});
+
+import { checkComputedEnd, matchableSourceText, sourceContainsToken, numberTokens } from "../../scripts/review/g1.mjs";
+describe("FDY-340 G1: computed watch dates and ISO dates in source text", () => {
+  it("accepts a correct sum, strips only the end date; rejects a wrong one", () => {
+    const ok = checkComputedEnd("Ends Dec 16, 2026 (six months from Jun 16, 2026) · Webster County (County) moratorium. Recorded duration: Six months. · [S21]")!;
+    expect(ok.ok).toBe(true);
+    expect(ok.stripped.startsWith("Ends (six months from Jun 16, 2026)")).toBe(true);
+    expect(checkComputedEnd("Ends Feb 7, 2027 (180 days from Aug 11, 2026) · x")!.ok).toBe(true);
+    expect(checkComputedEnd("Ends by Feb 24, 2027 (up to 1 year from Feb 24, 2026) · x")!.ok).toBe(true);
+    expect(checkComputedEnd("Ends Dec 17, 2026 (six months from Jun 16, 2026) · x")!.ok).toBe(false);
+    expect(checkComputedEnd("Through Feb 7, 2027 (approx.) · x")).toBeNull();
+  });
+  it("an ISO date inside source text matches its spelled-out form", () => {
+    const src = matchableSourceText([{ resolved: true, text: "180 days from passage (through approx. 2027-02-07)" }], null)!;
+    for (const tok of numberTokens("Through Feb 7, 2027 (approx.)")) expect(sourceContainsToken(src, tok)).toBe(true);
   });
 });

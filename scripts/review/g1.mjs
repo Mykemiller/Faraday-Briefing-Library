@@ -282,11 +282,39 @@ export function sourceContainsToken(normalisedSource, token) {
   });
 }
 
+/**
+ * FDY-340: a computed watch date — "Ends Dec 16, 2026 (six months from Jun 16, 2026)" — is arithmetic over two
+ * cited facts (the term and the enactment date). Re-derive it: a wrong sum is a blocker; a right one leaves
+ * only the end date out of number matching (the term and the start date are still matched to the source).
+ */
+const G1_MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const G1_NUM_WORDS = { one: 1, two: 2, three: 3, four: 4, six: 6, nine: 9, twelve: 12, eighteen: 18, 'twenty-four': 24 };
+const COMPUTED_END_RE = /^Ends (?:by )?([A-Z][a-z]{2}) (\d{1,2}), (\d{4}) \((?:up to )?([\w-]+) (year|month|day)s? from ([A-Z][a-z]{2}) (\d{1,2}), (\d{4})\)/;
+const ymd = (mon, d, y) => `${y}-${String(G1_MONTHS.indexOf(mon.toLowerCase()) + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+export function checkComputedEnd(text) {
+  const m = String(text ?? '').match(COMPUTED_END_RE);
+  if (!m) return null;
+  const end = ymd(m[1], m[2], m[3]);
+  const start = ymd(m[6], m[7], m[8]);
+  const n = G1_NUM_WORDS[m[4].toLowerCase()] ?? Number(m[4]);
+  if (!Number.isFinite(n) || n <= 0) return { ok: false, end, expected: null, stripped: text };
+  const t = new Date(`${start}T00:00:00Z`);
+  if (m[5] === 'day') t.setUTCDate(t.getUTCDate() + n);
+  else t.setUTCMonth(t.getUTCMonth() + (m[5] === 'year' ? 12 * n : n));
+  const expected = t.toISOString().slice(0, 10);
+  const stripped = String(text).replace(/^Ends (?:by )?[A-Z][a-z]{2} \d{1,2}, \d{4} /, 'Ends ');
+  return { ok: expected === end, end, expected, stripped };
+}
+
 /** Source-side matchable text: body/summary text, title, and the dates the record carries. */
 export function matchableSourceText(hits, ref) {
   const parts = [];
   for (const h of hits ?? []) {
-    if (typeof h.text === 'string' && h.text) parts.push(h.text);
+    if (typeof h.text === 'string' && h.text) {
+      parts.push(h.text);
+      // FDY-340: ISO dates written inside the source text match their spelled-out forms too ("2027-02-07" ↔ "Feb 7, 2027").
+      for (const iso of h.text.match(/(?<![\w.])\d{4}-\d{2}-\d{2}(?![\w.])/g) ?? []) parts.push(...dateVariants(iso));
+    }
     if (h.title) parts.push(h.title);
     for (const d of [h.published_at, ...(h.dates ?? [])]) parts.push(...dateVariants(d));
   }
@@ -557,7 +585,15 @@ export function runG1({ draft, briefing, pages, resolve, manuscript, renderNote,
     if (s.isCoverish) continue;
     for (const u of unitsOf(s.body)) {
       stats.units += 1;
-      const tokens = numberTokens(stripRecordStatements(u.text));
+      let unitText = stripRecordStatements(u.text);
+      if (u.kind === 'row') {
+        const ce = checkComputedEnd(unitText);
+        if (ce) {
+          if (!ce.ok) push('computed_date_wrong', `Watch row end date ${ce.end} is not its stated term from its start date (expected ${ce.expected ?? 'a valid term'}): "${u.text.slice(0, 160)}"`, { sentence: u.text, section: s.heading });
+          else unitText = ce.stripped;
+        }
+      }
+      const tokens = numberTokens(unitText);
       if (!tokens.length) continue;
       stats.numeric_units += 1;
       if (!u.cites.length) {
