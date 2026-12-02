@@ -108,7 +108,10 @@ export const DEFAULT_LABELS = Object.freeze({
   funding: "Funding",
   capital_head: "Capital: capex vs funding",
   absorption_head: "Absorption: margin if demand lags",
+  series: Object.freeze({ sales: "Net sales", net_income: "Net income" }),
+  margin: "net income margin",
 });
+export const cap1 = (s) => { const t = String(s ?? ""); return t.charAt(0).toUpperCase() + t.slice(1); };
 const str = (v) => (typeof v === "string" && v.trim() ? v.trim() : null);
 export const perUnitHead = (unit) => { const u = String(unit ?? "").trim(); return u ? `${u.charAt(0).toUpperCase()}${u.slice(1)} per unit` : "Per unit"; };
 /** Resolved labels for one figure: spec `labels` over the neutral defaults. `per_unit_head` defaults to "<Unit> per unit"
@@ -116,6 +119,7 @@ export const perUnitHead = (unit) => { const u = String(unit ?? "").trim(); retu
 export function figureLabels(f) {
   const l = (f && typeof f.labels === "object" && f.labels) || {};
   const ly = (typeof l.layers === "object" && l.layers) || {};
+  const se = (typeof l.series === "object" && l.series) || {};
   const D = DEFAULT_LABELS;
   let perUnit = str(l.per_unit_head);
   if (!perUnit && f?.type === "profit_pool") {
@@ -128,6 +132,8 @@ export function figureLabels(f) {
     funding: str(l.funding) ?? D.funding,
     capital_head: str(l.capital_head) ?? D.capital_head,
     absorption_head: str(l.absorption_head) ?? D.absorption_head,
+    series: { sales: str(se.sales) ?? D.series.sales, net_income: str(se.net_income) ?? D.series.net_income },
+    margin: str(l.margin) ?? D.margin,
     per_unit_head: perUnit ?? null,
   };
 }
@@ -139,7 +145,7 @@ export const PERSONAS = [
 
 const LEGENDS = {
   agreements_timeline: () => `<span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span>`,
-  financials: () => `<span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span>`,
+  financials: (_n, lab = DEFAULT_LABELS) => `<span><i style="background:var(--series-a)"></i>${esc(lab.series.sales)}</span><span><i style="background:var(--series-b)"></i>${esc(lab.series.net_income)}</span>`,
   unit_economics_bridge: () => `<span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span>`,
   where_they_play: (name) => `<span><i style="background:var(--series-b)"></i>${esc(name)} plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span>`,
   profit_pool: () => `<span><i style="background:var(--series-b)"></i>${esc(DEFAULT_LABELS.layers.passive)}</span><span><i style="background:var(--series-a)"></i>${esc(DEFAULT_LABELS.layers.active_system)}</span><span><i style="background:#C3C9BC"></i>${esc(DEFAULT_LABELS.layers.compute)}</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span>`,
@@ -190,8 +196,11 @@ export function dataTable(f, spec) {
       return t([["who", "Counterparty"], ["date", "Announced"], ["value", "Headline value"], ["start", "Term start"], ["end", "Term end"], ["note", "Note"]],
         f.rows.map((r) => E(r, ["who", "date", "value", "start", "end", "note"])));
     case "financials":
-      return t([["period", "Period"], ["sales", "Net sales", 1], ["net_income", "Net income", 1], ["margin", "Net income margin", 1]],
+    {
+      const lab = figureLabels(f);
+      return t([["period", "Period"], ["sales", lab.series.sales, 1], ["net_income", lab.series.net_income, 1], ["margin", cap1(lab.margin), 1]],
         f.rows.map((r) => { const s = money(r.sales), n = money(r.net_income); return { ...E(r, ["period", "sales", "net_income"]), margin: s && n != null ? `${(n / s * 100).toFixed(1)}%` : "" }; }));
+    }
     case "where_they_play":
       return t([["label", "Area"], ["role", "Role"], ["note", "Note"]], f.rows.map((r) => ({ label: esc(r.label), role: r.role === "plays" ? "plays" : "adjacent", note: esc(r.note) })));
     case "peers": {
@@ -209,7 +218,8 @@ export function dataTable(f, spec) {
       const PANEL = { margin: "Margin", capital: "Capital", absorption: "Absorption" };
       const rows = f.rows.map((r) => ({ panel: PANEL[r.panel] ?? esc(r.panel), item: esc(r.label), value: esc(r.value ?? r.margin), sales: esc(r.sales), ni: esc(r.net_income), kind: kindBadge(r.kind) }))
         .concat((spec.unit_economics?.absorption ?? []).map((a) => ({ panel: "Absorption", item: esc(a.scenario), value: esc(a.margin), sales: esc(a.sales), ni: esc(a.net_income), kind: kindBadge(a.kind) })));
-      return t([["panel", "Panel"], ["item", "Item"], ["value", "Value", 1], ["sales", "Sales", 1], ["ni", "Net income", 1], ["kind", "Kind"]], rows);
+      const lab = figureLabels(f);
+      return t([["panel", "Panel"], ["item", "Item"], ["value", "Value", 1], ["sales", lab.series.sales, 1], ["ni", lab.series.net_income, 1], ["kind", "Kind"]], rows);
     }
     default:
       return "";

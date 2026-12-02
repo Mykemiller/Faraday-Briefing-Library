@@ -288,11 +288,13 @@ const unesc = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").re
 function runClient(html: string) {
   type Node = { tag: string; attrs: Record<string, string>; children: Node[]; textContent: string; style: Record<string, string>;
     classList: { add: () => void }; setAttribute: (k: string, v: unknown) => void; getAttribute: (k: string) => string | null;
-    appendChild: (c: Node) => Node; addEventListener: () => void; getTotalLength: () => number; querySelector: (s: string) => Node | null };
+    appendChild: (c: Node) => Node; addEventListener: (ev: string, h: () => void) => void; getTotalLength: () => number; querySelector: (s: string) => Node | null;
+    focus?: () => void; getBoundingClientRect: () => { left: number; top: number; width: number }; innerHTML?: string; offsetHeight: number };
   const mk = (tag: string): Node => {
     const n: Node = { tag, attrs: {}, children: [], textContent: "", style: {}, classList: { add: () => {} },
       setAttribute: (k, v) => { n.attrs[k] = String(v); }, getAttribute: (k) => n.attrs[k] ?? null,
-      appendChild: (c) => { n.children.push(c); return c; }, addEventListener: () => {}, getTotalLength: () => 100,
+      appendChild: (c) => { n.children.push(c); return c; }, addEventListener: (ev, h) => { if (ev === "focus") n.focus = h; }, getTotalLength: () => 100,
+      getBoundingClientRect: () => ({ left: 0, top: 0, width: 0 }), offsetHeight: 0,
       querySelector: (sel) => (sel === ".plot" ? n.children[0] ?? null : null) };
     return n;
   };
@@ -306,8 +308,9 @@ function runClient(html: string) {
     figs.push(node);
   }
   const warns: string[] = [];
+  const tip = mk("div");
   const document = {
-    getElementById: (id: string) => (id === "brief-spec" ? { textContent: json } : id === "tip" ? mk("div") : null),
+    getElementById: (id: string) => (id === "brief-spec" ? { textContent: json } : id === "tip" ? tip : null),
     createElementNS: (_ns: string, t: string) => mk(t),
     documentElement: {},
     querySelectorAll: (sel: string) => (sel.startsWith("figure") ? figs : []),
@@ -315,7 +318,12 @@ function runClient(html: string) {
   new Function("document", "getComputedStyle", "matchMedia", "innerWidth", "window", "console", client)(
     document, () => ({ getPropertyValue: () => "#000" }), () => ({ matches: true }), 1000, {}, { warn: (m: string) => warns.push(m) });
   const texts = (n: Node): string[] => [n.textContent, ...n.children.flatMap(texts)].filter(Boolean);
-  return { warns, byType: Object.fromEntries(figs.map((f) => [f.attrs["data-fig-type"], texts(f.children[0])])) as Record<string, string[]> };
+  const tips = (n: Node): string[] => [...(n.focus ? (n.focus(), [String(tip.innerHTML)]) : []), ...n.children.flatMap(tips)];
+  return {
+    warns,
+    byType: Object.fromEntries(figs.map((f) => [f.attrs["data-fig-type"], texts(f.children[0])])) as Record<string, string[]>,
+    tipsByType: Object.fromEntries(figs.map((f) => [f.attrs["data-fig-type"], tips(f.children[0])])) as Record<string, string[]>,
+  };
 }
 
 const OPTICAL = ["fiber, cable", "transceivers, lasers", "Co-packaged optics", "Customer cash", "draws lag"];
@@ -423,5 +431,55 @@ describe("FDY-571 figure labels", () => {
     expect(byType.profit_pool).toContain("~1 million");
     expect(byType.profit_pool).toContain("250,000");
     expect(byType.profit_pool).not.toContain("1");
+  });
+});
+
+describe("FDY-571 financials series labels", () => {
+  const figOf = (page: string, t: string) => page.match(new RegExp(`<figure[^>]*data-fig-type="${t}"[\\s\\S]*?<\\/figure>`))![0];
+
+  it("defaults: Net sales / Net income / net income margin in legend, table, tooltips and margin row", () => {
+    const s = clone(corning);
+    s.figures.forEach((f: { labels?: unknown }) => delete f.labels);
+    const { html } = renderBriefing(s);
+    const fin = figOf(visible(html), "financials");
+    expect(fin).toContain("</i>Net sales</span>");
+    expect(fin).toContain("</i>Net income</span>");
+    expect(fin).toContain('<th class="num">Net sales</th><th class="num">Net income</th><th class="num">Net income margin</th>');
+    const { warns, byType } = runClient(html);
+    expect(warns).toEqual([]);
+    expect(byType.financials).toEqual(expect.arrayContaining(["net income", "margin"]));
+    const { tipsByType } = runClient(html);
+    expect(tipsByType.financials.join(" ")).toMatch(/Net sales \$[\d,]+M<br>Net income \$[\d,]+M<br>Net income margin /);
+    expect(tipsByType.unit_economics_bridge.join(" ")).toContain("% net income margin");
+    expect(tipsByType.unit_economics_bridge.join(" ")).not.toContain("segment net income margin");
+    const client = readFileSync(CLIENT_PATH, "utf8");
+    expect(client).not.toContain("segment net income margin");
+  });
+
+  it("labels.series and labels.margin override the financials and bridge wording", () => {
+    const s = clone(corning);
+    const fin = s.figures.find((f: { type: string }) => f.type === "financials");
+    fin.labels = { series: { net_income: "Google Cloud operating income" }, margin: "operating margin" };
+    const br = s.figures.find((f: { type: string }) => f.type === "unit_economics_bridge");
+    br.labels = { ...br.labels, series: { net_income: "Segment net income", sales: "Segment sales" } };
+    expect(schemaErrors(loadSchema(), s)).toEqual([]);
+    const { html } = renderBriefing(s);
+    const page = visible(html);
+    const f = figOf(page, "financials");
+    expect(f).toContain("</i>Google Cloud operating income</span>");
+    expect(f).toContain("</i>Net sales</span>");
+    expect(f).toContain('<th class="num">Google Cloud operating income</th><th class="num">Operating margin</th>');
+    expect(f).not.toMatch(/>Net income</);
+    expect(f).not.toContain("Net income margin");
+    expect(figOf(page, "unit_economics_bridge")).toContain('<th class="num">Segment sales</th><th class="num">Segment net income</th>');
+    const { warns, byType } = runClient(html);
+    expect(warns).toEqual([]);
+    expect(byType.financials).toEqual(expect.arrayContaining(["operating", "margin"]));
+    expect(byType.financials).not.toContain("net income");
+    const { tipsByType } = runClient(html);
+    const ft = tipsByType.financials.join(" ");
+    expect(ft).toMatch(/Google Cloud operating income \$[\d,]+M<br>Operating margin /);
+    expect(ft).not.toContain("Net income");
+    expect(tipsByType.unit_economics_bridge.join(" ")).toMatch(/Segment net income .* on segment sales /);
   });
 });

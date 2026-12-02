@@ -96,6 +96,8 @@ client on each figure as `data-labels`, so the static HTML and the SVG use the s
 | `capital_head` | unit_economics_bridge: capital panel heading | `Capital: capex vs funding` |
 | `absorption_head` | unit_economics_bridge: absorption panel heading | `Absorption: margin if demand lags` |
 | `per_unit_head` | profit pool: per-unit (right) panel heading | `<Unit> per unit` (the count group's `unit`, capitalised) |
+| `series.sales` / `series.net_income` | financials: legend, table headers, tooltips; unit_economics_bridge: table headers and margin tooltip (set `net_income` to e.g. "Google Cloud operating income" when that field carries operating income) | `Net sales` / `Net income` |
+| `margin` | financials: margin row label under the axis, table header and tooltip (capitalised there); bridge margin tooltip | `net income margin` |
 
 The Corning fixtures set the template wording explicitly (`Co-packaged optics`, `Customer cash`,
 `Fibers per GPU (company estimates)`, the optical layer headings), so their render is unchanged.

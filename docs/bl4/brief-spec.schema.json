@@ -545,7 +545,17 @@
         "funding": { "type": "string", "minLength": 1, "description": "Label of the unit_economics_bridge funding bar, e.g. \"Customer cash\". Default: Funding." },
         "capital_head": { "type": "string", "minLength": 1, "description": "Bridge capital panel heading. Default: Capital: capex vs funding." },
         "absorption_head": { "type": "string", "minLength": 1, "description": "Bridge absorption panel heading. Default: Absorption: margin if demand lags." },
-        "per_unit_head": { "type": "string", "minLength": 1, "description": "Profit pool per-unit panel heading. Default: <Unit> per unit." }
+        "per_unit_head": { "type": "string", "minLength": 1, "description": "Profit pool per-unit panel heading. Default: <Unit> per unit." },
+        "series": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Series names for financials (legend, table headers, tooltips) and the bridge tables/tooltips, e.g. net_income: \"Google Cloud operating income\" when the net_income field carries operating income. Defaults: Net sales / Net income.",
+          "properties": {
+            "sales": { "type": "string", "minLength": 1 },
+            "net_income": { "type": "string", "minLength": 1 }
+          }
+        },
+        "margin": { "type": "string", "minLength": 1, "description": "Margin row label (financials margin row, table header, tooltips; bridge margin tooltip). Default: net income margin." }
       }
     },
     "cites": {
