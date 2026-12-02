@@ -336,9 +336,14 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
     add("length_range", `body is ${words} words; ${spec.tier} needs ${lim.min}–${lim.max}`);
   }
 
-  // future_dated (everything except watch; as_of itself is the reference)
-  const { watch, as_of, ...rest } = spec;
+  // future_dated (everything except watch; as_of itself is the reference). Also exempt (BL4-03): the
+  // start/end of an agreements_timeline row, because a contracted term runs into the future by
+  // definition (Verizon delivers 2027–2032), and change_log, which records when the spec was written.
+  const { watch, as_of, change_log, ...rest } = spec;
+  const TERM_RE = /^\$\.figures\[(\d+)\]\.rows\[\d+\]\.(start|end)$/;
   const scan = (v, path) => {
+    const term = path.match(TERM_RE);
+    if (term && spec.figures[+term[1]]?.type === "agreements_timeline") return;
     if (typeof v === "string") {
       for (const m of v.matchAll(ISO_DATE_RE)) if (isIsoDate(m[0]) && m[0] > asOf) add("future_dated", `${path}: ${m[0]} is after as_of ${asOf}`);
       for (const m of v.matchAll(LONG_DATE_RE)) {

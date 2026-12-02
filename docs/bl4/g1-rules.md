@@ -31,7 +31,7 @@ Tracking Dashboard counts. If the company has no `briefings` row yet, the SQL fi
 | `internal_code_in_body` | The thesis, a section heading, kicker or paragraph, the Take or a watch item contains `cmp_`, `FDY-C-`, or an Airtable record id (`rec` plus 14 letters and digits, at least one a capital or digit). |
 | `figures_short` | A standard-tier spec has fewer than 4 figures, any spec has no `signal_velocity` figure, or a figure has fewer than 3 rows. |
 | `length_range` | The body is under 1,800 or over 3,200 words for the standard tier, or under 450 or over 800 for the profile tier. The body is the thesis, every section paragraph, the Take's position and basis, and the change-view texts. |
-| `future_dated` | A full date (ISO, or "Month D, YYYY") after `as_of` appears anywhere except the watch list. |
+| `future_dated` | A full date (ISO, or "Month D, YYYY") after `as_of` appears anywhere except the watch list, the `start`/`end` of an `agreements_timeline` row (a contracted term runs into the future), and `change_log`. |
 
 ## Decisions applied (FDY-570)
 
