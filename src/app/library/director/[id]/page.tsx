@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { unstable_noStore as noStore } from "next/cache";
 import type { Metadata } from "next";
-import { directorGate } from "@/lib/director/context";
+import { requireDirector } from "@/lib/director/context";
 import { STATE_LABEL, UUID_RE, publishBlocker } from "@/lib/director/model";
 import { DirectorControls } from "../DirectorControls";
 
@@ -15,8 +15,8 @@ export const metadata: Metadata = { title: "Director Room · Reader", robots: { 
  */
 export default async function DirectorReaderPage({ params }: { params: { id: string } }) {
   noStore();
-  const { ctx, access } = await directorGate();
-  if (!access.allowed || !UUID_RE.test(params.id)) notFound();
+  const { ctx } = await requireDirector(`/library/director/${UUID_RE.test(params.id) ? params.id : ""}`);
+  if (!UUID_RE.test(params.id)) notFound();
   const item = await ctx.store.getItem(params.id);
   if (!item) notFound();
 

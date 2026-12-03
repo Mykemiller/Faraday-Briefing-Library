@@ -1,16 +1,16 @@
 import { Masthead } from "@/lib/faraday-masthead/ui/Masthead.tsx";
 import { LibraryAppBar } from "./LibraryAppBar";
+import { SIGN_IN_PATH } from "@/lib/auth-paths";
 
 /** The Library's app name in the masthead's context slot (FDY-449). */
 export const LIBRARY_APP_NAME = "Briefing Library";
 /** The Library's own home. /library answers on every host; on library.faraday-intelligence.ai "/" rewrites to it. */
 export const LIBRARY_HOME = "/library";
 /**
- * No sign-in route exists in this app yet (Clerk runs as middleware only, no hosted sign-in page),
- * so "Sign in" points at My Briefings, the Library's account surface (FDY-449 decision; same pattern
- * as Jurisdiction Watch's /account).
+ * "Sign in" opens the Library's own Clerk sign-in (FDY-579 follow-up). It used to point at My Briefings
+ * because no sign-in route existed, which left every visitor without a verified identity.
  */
-export const LIBRARY_SIGN_IN = "/library/owned";
+export const LIBRARY_SIGN_IN = SIGN_IN_PATH;
 
 /**
  * FDY-449 (CC-BRAND-MASTHEAD-1.0): the shared Faraday masthead (vendored at

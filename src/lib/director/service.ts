@@ -44,6 +44,8 @@ export interface DirectorContext {
   config: DirectorConfig;
   /** The verified email of the visitor (Clerk primary + verified), or null. */
   verifiedEmail: string | null;
+  /** True when a Clerk session exists at all (even with an unverified email). */
+  signedIn?: boolean;
   store: DirectorStore;
 }
 
@@ -69,6 +71,17 @@ async function guarded(ctx: DirectorContext, id: string, act: (email: string) =>
   } catch {
     return { ok: false, reason: "error" };
   }
+}
+
+/**
+ * What a room page should do for a visitor the gate refused: send a signed-OUT visitor to sign-in (only
+ * when the room is switched on, so a closed room stays an indistinguishable 404), otherwise 404. A
+ * signed-in visitor who is refused always gets 404 — never a redirect loop back to sign-in.
+ */
+export function refusalAction(ctx: Pick<DirectorContext, "config" | "signedIn">, access: DirectorAccess): "allow" | "sign_in" | "not_found" {
+  if (access.allowed) return "allow";
+  if (ctx.config.enabled && !ctx.config.fixtures && access.reason === "no_identity" && !ctx.signedIn) return "sign_in";
+  return "not_found";
 }
 
 /** A reviewer's Publish click. `confirm` must be the literal confirmation the UI sends after its dialog. */
