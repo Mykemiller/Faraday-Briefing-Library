@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qualcomm: a handset chipmaker buying its way into AI inference · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Qualcomm: a handset chipmaker buying its way into AI inference</h1>
+    <p class="csub">Data Center revenue is still a rounding error beside handsets; the Amazon and Meta agreements make fiscal 2027 the test of whether announced deals become reported sales.</p>
+    <p class="punch">Treat Qualcomm as a credible second source for inference silicon and server CPUs that is still at its first dollar: the $5 billion fiscal 2027 target is a ramp to verify, not revenue to bank.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>3 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-03</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Qualcomm</p>
+  <p class="thesis">Qualcomm is trying to turn a handset chip business into an AI data center supplier. In fiscal 2026 its nonreportable segments, led by Data Center, booked $476 million of revenue and lost $607 million before tax, while handset chips still supplied $24,072 million of $37,208 million QCT revenue. Amazon&#39;s warrant ties vesting to up to $60 billion of payments over ten years and management targets $5 billion of Data Center revenue in fiscal 2027: commitments and targets, not reported sales.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-03 · 16 sources: 15 primary, 1 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$476 million</b><span>Fiscal 2026 revenue of the nonreportable segments (Data Center, government and Modular), up from $192 million, with a pre-tax loss of $607 million <sup class="c"><a href="#s6">S6</a></sup></span></div>
+  <div class="tile"><b>$5 billion</b><span>Fiscal 2027 Data Center revenue target, reiterated in November 2026: a management target, not reported revenue <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$60 billion</b><span>Maximum Amazon payments to which the vesting of its Qualcomm warrant is tied, over ten years: a ceiling, not an order <sup class="c"><a href="#s7">S7</a></sup></span></div>
+  <div class="tile"><b>64.7%</b><span>Handsets&#39; share of QCT revenue in fiscal 2026 (derived: $24,072 million of $37,208 million) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book: commitments, not yet revenue</span>Qualcomm&#39;s data center demand rests on two named customers, Amazon and Meta, a warrant that ties equity to purchases and two acquisitions; little of it had reached reported revenue when fiscal 2026 ended.</h2>
+  <p>The largest commitment is Amazon&#39;s. On September 3, 2026 Qualcomm issued an Amazon affiliate a warrant over up to 25,000,000 shares at an exercise price of $161.26, expiring in September 2036. The shares vest in tranches tied to commercial arrangements, binding purchase orders and actual purchases of Qualcomm server chip products, technology, systems and manufacturing services, up to a maximum amount of $60 billion in payments; 3,750,000 shares, or 15%, vested on issuance against initial purchase commitments. The $60 billion is a ceiling for vesting, not an order. Qualcomm records the warrant as a reduction of revenue as the related sales are recognized and puts its grant-date fair value at $1.8 billion, about 3.0% of the maximum payments (derived). <sup class="c"><a href="#s7">S7</a> <a href="#s6">S6</a> <a href="#s15">S15</a></sup></p>
+  <p>The second named customer is Meta. At its Investor Day on June 24, 2026 Qualcomm announced a multi-year, multi-generation agreement to supply Meta with data center CPUs: the Dragonfly C1000, with more than 250 cores and frequencies above 5 GHz, is planned to power Meta&#39;s next-generation server fleet, but its commercial availability is expected only in 2028. By November Qualcomm listed multi-generation design wins with two connectivity customers and three custom silicon or AI accelerator customers, with Amazon in both groups and Meta as its CPU customer. It said it was already in production with Amazon, that AWS accelerators began shipping in October and that optical connectivity was ramping in November. It is also in discussions with new large customers about gigawatt-scale opportunities, which are talks, not commitments. <sup class="c"><a href="#s8">S8</a> <a href="#s15">S15</a></sup></p>
+  <p>Qualcomm bought capability rather than customers. Alphawave IP Group closed on December 18, 2025 for an accounting purchase price of $2.3 billion, mostly $1.8 billion of stock plus $301 million of cash, and its goodwill sits in the Data Center segment. Modular, an AI software platform, closed on July 28, 2026 for 18 million shares, against up to 19.2 million in the June agreement, adding net assets of $2,615 million. Over 35 companies backed the Dragonfly roadmap at its launch, among them HUMAIN, Core42, Supermicro, Foxconn and Micron Technology, but a statement of support is not a purchase. <sup class="c"><a href="#s6">S6</a> <a href="#s16">S16</a> <a href="#s8">S8</a></sup></p>
+  <p>What has reached the income statement is small. Data Center sat in the nonreportable segments in fiscal 2026, alongside the government business and Modular; together they reported $476 million of revenue, up from $192 million, and Qualcomm attributes $235 million of higher equipment and services revenue to Data Center, primarily from Alphawave. From the first quarter of fiscal 2027 Data Center moves into QCT, where Qualcomm expects more than $650 million of it in that quarter, 1.37 times the whole nonreportable line for fiscal 2026 (derived), rising each quarter to a $7 billion annualized run-rate at the year&#39;s exit, and $15 billion+ by fiscal 2029. Those are targets; the first reported number arrives with the next quarterly results. <sup class="c"><a href="#s6">S6</a> <a href="#s15">S15</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Qualcomm" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Data center agreements and acquisitions, December 2025 to October 2026</h3>
+    <p>Each row starts in the month it was announced or closed. Values are as disclosed; the Amazon figure is the ceiling on payments to which warrant vesting is tied, not an order. Meta&#39;s agreement carries no disclosed value.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Alphawave IP Group acquisition closed</td><td>2025-12</td><td>$2.3 billion accounting purchase price</td><td></td><td></td><td>Mostly stock; goodwill of $2,136 million allocated to Data Center</td></tr><tr><td>Meta data center CPU agreement</td><td>2026-06</td><td>Multi-year, multi-generation; value not disclosed</td><td>2026-06</td><td></td><td>Dragonfly C1000 for Meta&#39;s next-generation server fleet; commercial availability expected in 2028</td></tr><tr><td>Modular acquisition closed</td><td>2026-07</td><td>18 million shares</td><td></td><td></td><td>Up to 19.2 million shares agreed in June; net assets acquired $2,615 million</td></tr><tr><td>Amazon warrant and server chip collaboration</td><td>2026-09</td><td>Up to $60 billion of payments (ceiling)</td><td>2026-09-03</td><td>2036-09-03</td><td>25,000,000 shares at $161.26; 3,750,000 vested on issuance</td></tr><tr><td>AWS custom accelerators begin shipping</td><td>2026-10</td><td>In production; value not disclosed</td><td>2026-10</td><td></td><td>Optical connectivity for Amazon ramping in November</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S6, S7, S8, S15, S16.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Revenue fell 3% in fiscal 2026 as handsets shrank; automotive and IoT grew, and a tax release, not operations, lifted net income.</h2>
+  <p>Fiscal 2026 revenue was $43,120 million, down 3% from $44,284 million. QCT, the chip segment, earned $37,208 million, down from $38,367 million, and its earnings before taxes fell 13% to $10,101 million, a 27% margin against 30%. QTL, the licensing segment, was flat at $5,556 million with EBT of $4,022 million, a 72% margin. Handset chips, still the core, fell 13% to $24,072 million, 64.7% of QCT revenue and 55.8% of total revenue (derived). Automotive rose 52% to $6,004 million and IoT 8% to $7,132 million, so non-handset QCT revenue grew 24.2% to $13,136 million (derived). <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The fourth quarter showed the trend sharpening. Revenue was $10,322 million, down 8%; QCT fell 8% to $9,015 million, with handsets down 26% to $5,137 million and automotive up 89% to $1,990 million, Qualcomm&#39;s first $2 billion automotive quarter. QCT EBT fell 26% to $2,142 million, a 24% margin against 29%, and QTL EBT was $918 million, a 70% margin. Group earnings before taxes were $1,173 million against $2,971 million a year earlier. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Net income misleads in both years. Fiscal 2026 GAAP net income of $13,628 million exceeded earnings before taxes of $9,414 million because of a $5.7 billion income tax benefit from releasing a valuation allowance, booked in the second quarter; fiscal 2025&#39;s $5,541 million carried the matching $5.7 billion charge, which turned its fourth quarter into a net loss of $3,117 million. Earnings before taxes is the cleaner series, and it fell 26% in fiscal 2026 from $12,663 million, so the financials figure plots it instead of net income. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s5">S5</a></sup></p>
+  <p>Costs rose while revenue fell. Research and development reached $10,207 million, 24% of revenue against 20%, including investment in the Data Center business, and gross margin slipped to 53% from 55% on a lower QCT gross margin. Qualcomm points to a broad rise in wafer, assembly, test, packaging and memory costs and is raising prices, with the full benefit expected in QCT gross margins in the second half of fiscal 2027. For the first quarter of fiscal 2027 it guides revenue of $10.4 billion to $11.2 billion and QCT revenue of $9.0 billion to $9.6 billion, including Data Center. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Qualcomm" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Earnings before taxes&quot;},&quot;margin&quot;:&quot;EBT margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Qualcomm revenue and earnings before taxes, by quarter</h3>
+    <p>$ millions, GAAP, as reported in each quarter&#39;s results release; fiscal years end in late September. Earnings before taxes replaces net income because $5.7 billion of tax items distort net income in the fourth quarter of fiscal 2025 and the second of fiscal 2026.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Revenue</span><span><i style="background:var(--series-b)"></i>Earnings before taxes</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Revenue</th><th class="num">Earnings before taxes</th><th class="num">EBT margin</th></tr></thead><tbody><tr><td>Q1 FY25</td><td class="num">11669</td><td class="num">3635</td><td class="num">31.2%</td></tr><tr><td>Q2 FY25</td><td class="num">10979</td><td class="num">3105</td><td class="num">28.3%</td></tr><tr><td>Q3 FY25</td><td class="num">10365</td><td class="num">2952</td><td class="num">28.5%</td></tr><tr><td>Q4 FY25</td><td class="num">11270</td><td class="num">2971</td><td class="num">26.4%</td></tr><tr><td>Q1 FY26</td><td class="num">12252</td><td class="num">3547</td><td class="num">29.0%</td></tr><tr><td>Q2 FY26</td><td class="num">10599</td><td class="num">2232</td><td class="num">21.1%</td></tr><tr><td>Q3 FY26</td><td class="num">9947</td><td class="num">2462</td><td class="num">24.8%</td></tr><tr><td>Q4 FY26</td><td class="num">10322</td><td class="num">1173</td><td class="num">11.4%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4, S5.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: each new data center dollar has cost two</span>On Qualcomm&#39;s own segment figures the data center build loses money at the margin, while the handset decline costs QCT more profit than revenue.</h2>
+  <p>Data Center is the Qualcomm business with a negative incremental margin. Nonreportable revenue rose by $284 million in fiscal 2026 while the pre-tax loss widened by $568 million, from $39 million to $607 million: an incremental loss equal to 200% of the added revenue (derived). That is the cost of building a business ahead of its revenue, and Qualcomm says as much: its $701 million rise in research and development spending included investment in Data Center. <sup class="c"><a href="#s6">S6</a></sup></p>
+  <p>The core is losing operating leverage in reverse. QCT revenue fell $1,159 million in fiscal 2026 and its EBT fell $1,569 million, a decremental margin of 135.4% (derived), because cost of revenues rose to $19,460 million while revenue fell; on those figures QCT&#39;s gross margin slipped to 47.7% from 49.7% (derived). In the fourth quarter the decremental margin was 93.5% (derived) on an $806 million revenue decline. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a></sup></p>
+  <p>Qualcomm is fabless, but it is spending more on plant. Capital expenditures rose 2.1 times (derived) to $2,494 million from $1,192 million, 5.78% of revenue against 2.69% (derived), and net property, plant and equipment rose to $6,104 million from $4,690 million. Acquisitions took another $1,577 million of cash, with most of the Alphawave and Modular prices paid in shares. Operating cash flow of $11,145 million covered capital spending 4.5 times (derived) and still funded $11,671 million of buybacks and dividends. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a></sup></p>
+  <p>On a same-period, pre-tax basis, the $568 million deterioration in the nonreportable segments set against the $4,889 million of net assets acquired with Alphawave and Modular is an incremental return of about minus 11.6% (estimate). Modular was owned for only two months of the year, so the figure proves little yet, but it is the honest starting point. The Amazon warrant is a second cost of the order book: its $1.8 billion of value comes off revenue as Amazon&#39;s purchases are recognized, about 3.0% of the maximum $60 billion (derived). <sup class="c"><a href="#s6">S6</a> <a href="#s7">S7</a></sup></p>
+  <p>The scenarios in the unit economics table treat the fiscal 2026 nonreportable cost base of $1,083 million as fixed and apply QCT&#39;s fiscal 2026 ratio of cost of revenues to sales to new revenue, an assumption that flatters custom silicon, which dilutes gross margin. On that basis the business breaks even near $1,749 million of annual revenue (estimate), earns about 31.0% before tax at the $5 billion target and about 14.3% if fixed costs double on the way (estimates). The first-quarter guidance points lower for now: bringing Data Center into QCT takes 3 points off the 20% to 22% QCT EBT margin guided for that quarter, roughly $279 million on the $9.3 billion midpoint of QCT revenue guidance (estimate). <sup class="c"><a href="#s6">S6</a> <a href="#s1">S1</a> <a href="#s15">S15</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Qualcomm" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Operating cash flow&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Earnings before taxes&quot;},&quot;margin&quot;:&quot;EBT margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the Qualcomm unit economics bridge</h3>
+    <p>Left: QCT EBT margin in fiscal 2025, the decremental margin on the fiscal 2026 revenue decline, and the fiscal 2026 margin. Centre: fiscal 2026 capital expenditures against operating cash flow. Right: the nonreportable segments&#39; fiscal 2026 actual, then Data Center scenarios (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Nonreportable segments (Data Center, government, Modular) incremental pre-tax margin, fiscal 2026 against 2025 <sup class="c"><a href="#s6">S6</a></sup></td><td class="num">-200%</td><td>(607 - 39) / (476 - 192), a widening loss on rising revenue</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>QCT decremental EBT margin, fiscal 2026 against 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">135.4%</td><td>(11,670 - 10,101) / (38,367 - 37,208)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>QCT decremental EBT margin, fourth quarter of fiscal 2026 against 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">93.5%</td><td>(2,896 - 2,142) / (9,821 - 9,015)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital expenditures to revenue, fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">5.78%</td><td>2,494 / 43,120; 2.69% in fiscal 2025</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital expenditures to operating cash flow, fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">22.4%</td><td>2,494 / 11,145</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return on net assets acquired with Alphawave and Modular, fiscal 2026 <sup class="c"><a href="#s6">S6</a></sup></td><td class="num">~-11.6% est.</td><td>change in nonreportable EBT, -(607 - 39), over net assets acquired, 2,274 + 2,615; same fiscal year, before tax, Modular owned for two months</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Amazon warrant grant-date fair value, recorded as a reduction of revenue as purchases are recognized <sup class="c"><a href="#s6">S6</a></sup></td><td class="num">$1.8 billion</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Warrant value as a share of the maximum payments tied to vesting <sup class="c"><a href="#s6">S6</a> <a href="#s7">S7</a></sup></td><td class="num">3.0%</td><td>1.8 / 60</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Break-even annual Data Center revenue on this briefing&#39;s cost model <sup class="c"><a href="#s6">S6</a></sup></td><td class="num">$1,749 million (est.)</td><td>fixed cost (476 + 607 - 476 x 19,460 / 37,208) over contribution ratio (1 - 19,460 / 37,208)</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>QCT gross margin after cost of revenues, fiscal 2026 <sup class="c"><a href="#s6">S6</a></sup></td><td class="num">47.7%</td><td>(37,208 - 19,460) / 37,208; 49.7% in fiscal 2025</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Revenue</th><th class="num">Earnings before taxes</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>QCT fiscal 2025</td><td class="num">30%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Margin</td><td>QCT decremental, fiscal 2026</td><td class="num">135.4%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>QCT fiscal 2026</td><td class="num">27%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Capital expenditures, fiscal 2026</td><td class="num">$2,494 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Net cash from operating activities, fiscal 2026</td><td class="num">$11,145 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Nonreportable segments, fiscal 2026 actual</td><td class="num">-127.5%</td><td class="num">$476 million</td><td class="num">-$607 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Data Center at the first-quarter fiscal 2027 expectation, held flat for four quarters</td><td class="num">15.6% (est.)</td><td class="num">$2,600 million</td><td class="num">$406.1 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Data Center reaches the fiscal 2027 target</td><td class="num">31.0% (est.)</td><td class="num">$5 billion</td><td class="num">$1,550.9 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Target reached, but fixed costs double on the way</td><td class="num">14.3% (est.)</td><td class="num">$5 billion</td><td class="num">$716.8 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S15. Method: Segment revenue and EBT from the fiscal 2026 results release and annual report; capital expenditures and operating cash flow from the cash flow statement. Scenarios hold the fiscal 2026 nonreportable cost base ($1,083 million) as fixed cost and apply QCT&#39;s fiscal 2026 cost of revenues to sales ratio to new Data Center revenue.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On Qualcomm&#39;s own figures the data center business destroys value today: the nonreportable segments lost $607 million on $476 million of revenue, their loss widened by 200% of the added revenue, and $4,889 million of acquired net assets have yet to earn a return.</b> The case rests on the ramp, and on this briefing&#39;s cost model the business breaks even near $1,749 million a year (estimate). No cost of capital appears in the sources, so this briefing makes no accretion claim. The proof would be reported Data Center revenue running above $650 million a quarter while QCT holds its margin guidance. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s15">S15</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Qualcomm sells into the rack: CPUs, inference accelerators, custom silicon and the optics between them. It owns no halls and buys its wafers, packaging and memory.</h2>
+  <p>Dragonfly is Qualcomm&#39;s data center brand. The AI200 and AI250 accelerators, introduced in October 2025, are joined by the AI300 on an annual cadence. AI250 uses Qualcomm&#39;s High Bandwidth Compute, a 3D-stacked near-memory design that the company says reaches 133 TB/s per card, an 18x increase in effective memory bandwidth over AI200, and 6x the bandwidth per watt of high bandwidth memory. Commercial sampling of AI250 with HBC Gen 1 is expected in mid-2027 and of AI300 in 2028, for which Qualcomm expects 4x-8x better performance per watt than GPU-based architectures on memory bandwidth per watt per card. These are design claims, not measured results. <sup class="c"><a href="#s8">S8</a></sup></p>
+  <p>The C1000 CPU, built on custom Oryon cores, targets agentic, general-purpose and AI head-node work, with PCIe Gen 7 and CXL links and support for air and liquid cooling in OCP racks. In connectivity Qualcomm supplies die-to-die, copper and optical links at 800G and 1.6T, from inside the hall to campus-reach deployments of up to 20 km, and it is shipping optical connectivity to Amazon. That puts it in the interconnect layer as well as the accelerator socket. <sup class="c"><a href="#s8">S8</a> <a href="#s15">S15</a> <a href="#s6">S6</a></sup></p>
+  <p>Qualcomm owns no fabs and no data center capacity. Its long-lived tangible assets outside the U.S., mostly in Taiwan and the rest of Asia-Pacific, were $3.8 billion and those in the U.S. $3.0 billion, up from $2.0 billion. Supply is the binding constraint: the annual report warns of rising costs and capacity limits across wafer fabrication, assembly, test, advanced packaging and memory, and says Qualcomm may be unable to satisfy customer demand in full. Inventories rose to $8,640 million from $6,526 million. <sup class="c"><a href="#s6">S6</a> <a href="#s1">S1</a></sup></p>
+  <p>Revenue is concentrated by geography as well as by product. Measured by the customer&#39;s headquarters, China including Hong Kong supplied $18,079 million or 42% of fiscal 2026 revenue, the United States 25% and South Korea 22%. Data center sales to American hyperscalers would diversify that mix, which is part of the strategic case for the business beyond its margin. <sup class="c"><a href="#s6">S6</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Qualcomm" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Qualcomm plays on a data center campus</h3>
+    <p>Qualcomm sells silicon, systems and software into the rack and the network; it owns no halls, power plant or fabs. Modular&#39;s software runs across the compute layers and is not drawn.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Qualcomm plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Qualcomm plays</h4><ol><li><span class="tag c">1</span><span><b>Dragonfly AI200, AI250 and AI300 accelerators; custom silicon.</b> AWS accelerators shipping since October; AI250 with HBC Gen 1 sampling expected mid-2027, AI300 in 2028</span></li><li><span class="tag c">2</span><span><b>Dragonfly C1000 server CPU.</b> 250+ cores; Meta multi-generation agreement; commercial availability expected in 2028</span></li><li><span class="tag c">3</span><span><b>Optical connectivity inside the hall.</b> Shipping to Amazon; 800G and 1.6T optical, AOC and AEC links</span></li><li><span class="tag c">4</span><span><b>Campus-reach optics.</b> Deployments up to 20 km</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Air and liquid cooled racks.</b> AI300 racks are air- and direct-liquid-cooled; C1000 supports both in OCP racks</span></li><li><span class="tag e">B</span><span><b>No owned capacity.</b> Fabless; wafers, packaging and memory are bought from suppliers</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Dragonfly AI200, AI250 and AI300 accelerators; custom silicon</td><td>plays</td><td>AWS accelerators shipping since October; AI250 with HBC Gen 1 sampling expected mid-2027, AI300 in 2028</td></tr><tr><td>Dragonfly C1000 server CPU</td><td>plays</td><td>250+ cores; Meta multi-generation agreement; commercial availability expected in 2028</td></tr><tr><td>Optical connectivity inside the hall</td><td>plays</td><td>Shipping to Amazon; 800G and 1.6T optical, AOC and AEC links</td></tr><tr><td>Campus-reach optics</td><td>plays</td><td>Deployments up to 20 km</td></tr><tr><td>Air and liquid cooled racks</td><td>adjacent</td><td>AI300 racks are air- and direct-liquid-cooled; C1000 supports both in OCP racks</td></tr><tr><td>No owned capacity</td><td>adjacent</td><td>Fabless; wafers, packaging and memory are bought from suppliers</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S6, S8, S15.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: what each layer earns</h3>
+  <p>Almost all of Qualcomm&#39;s profit sits in what this briefing calls the passive layer, handset and edge chips plus licensing. QTL alone earned $4,022 million before tax in fiscal 2026 on a 72% margin, while the nonreportable segments lost $607 million. The compute layer is where the money is: NVIDIA reported $107.6 billion of Data Center revenue in a single quarter, about 21.5 times Qualcomm&#39;s fiscal 2027 annual target (derived). Qualcomm&#39;s bet is that inference shifts value toward performance per watt and memory bandwidth, where its low-power heritage counts, and that custom silicon brings volume even at lower gross margins. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s9">S9</a> <a href="#s15">S15</a></sup></p>
+  <p>No source gives Qualcomm&#39;s profit per accelerator, per CPU or per rack, so the profit pool figure leaves those unsized. The company&#39;s own yardstick is a long-term QCT EBT margin target of 30%, unchanged after Data Center joined the segment; reaching it with a growing custom silicon mix depends on the pricing actions now under way and on Data Center reaching scale. <sup class="c"><a href="#s15">S15</a> <a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Qualcomm" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Handset and edge chips plus licensing&quot;,&quot;active_system&quot;:&quot;Data center CPUs and connectivity&quot;,&quot;compute&quot;:&quot;AI accelerators and custom silicon&quot;},&quot;shift&quot;:&quot;AI inference shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,3,6" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the profit sits, and what the inference shift changes</h3>
+    <p>Fiscal 2026 unless stated, USD. In this briefing the passive layer is handset and edge chips plus licensing, active/system is data center CPUs and connectivity, and compute is AI accelerators and custom silicon. Company targets are labelled as such.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind d">Derived</span><b>$13,136 million</b><span class="it">QCT Automotive plus IoT revenue · Passive</span></div><div class="cell"><span class="kind e">Company estimate</span><b>$5 billion (company target, est.)</b><span class="it">Data Center revenue target, fiscal 2027 · Compute</span><span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">AI inference shift:</b> Includes custom silicon, which dilutes gross margin</span></div><div class="cell"><span class="kind e">Company estimate</span><b>$15 billion+ (company target, est.)</b><span class="it">Data Center revenue target, fiscal 2029 · Compute</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Qualcomm profit per accelerator or rack: No source gives it</span></div></div><ul class="cpo-key"><li><b>QCT Handsets revenue.</b> AI inference shift: Fell 13% in fiscal 2026; data center inference does not lift handset demand</li><li><b>QTL licensing EBT.</b> AI inference shift: 72% margin; licensing is untouched by the data center shift</li><li><b>Nonreportable segments revenue (Data Center, government, Modular).</b> AI inference shift: Pre-tax loss of $607 million: Qualcomm is investing ahead of the revenue</li><li><b>NVIDIA Data Center revenue, one quarter.</b> AI inference shift: The incumbent&#39;s quarterly sales are about 21.5 times Qualcomm&#39;s annual target</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>AI inference shift effect</th></tr></thead><tbody><tr><td>Passive</td><td>QCT Handsets revenue</td><td class="num">$24,072 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Fell 13% in fiscal 2026; data center inference does not lift handset demand</td></tr><tr><td>Passive</td><td>QTL licensing EBT</td><td class="num">$4,022 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>72% margin; licensing is untouched by the data center shift</td></tr><tr><td>Passive</td><td>QCT Automotive plus IoT revenue</td><td class="num">$13,136 million</td><td>USD</td><td><span class="kind d">Derived</span></td><td></td></tr><tr><td>Active / system</td><td>Nonreportable segments revenue (Data Center, government, Modular)</td><td class="num">$476 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Pre-tax loss of $607 million: Qualcomm is investing ahead of the revenue</td></tr><tr><td>Compute</td><td>Data Center revenue target, fiscal 2027</td><td class="num">$5 billion (company target, est.)</td><td>USD</td><td><span class="kind e">Company estimate</span></td><td>Includes custom silicon, which dilutes gross margin</td></tr><tr><td>Compute</td><td>Data Center revenue target, fiscal 2029</td><td class="num">$15 billion+ (company target, est.)</td><td>USD</td><td><span class="kind e">Company estimate</span></td><td></td></tr><tr><td>Compute</td><td>NVIDIA Data Center revenue, one quarter</td><td class="num">$107.6 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>The incumbent&#39;s quarterly sales are about 21.5 times Qualcomm&#39;s annual target</td></tr><tr><td>Compute</td><td>Qualcomm profit per accelerator or rack</td><td class="num">No source gives it</td><td>USD</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S9, S15. Method: Segment figures from Qualcomm&#39;s fiscal 2026 release and annual report; NVIDIA&#39;s Data Center revenue is its quarter to October 25, 2026; targets from Qualcomm&#39;s November 2026 results call as reported by Converge Digest.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>In the peer table the passive layer is handset and PC client silicon and licensing, and the active/system layer is data center silicon. Qualcomm&#39;s passive businesses shrank: QCT revenue fell 8% and QTL 7% in the fourth quarter, close to Intel&#39;s client group, down 5%. In data center silicon everyone grew fast from much larger bases: NVIDIA&#39;s Data Center revenue rose 110% to $107.6 billion, AMD&#39;s 97% to $8.5 billion, Broadcom&#39;s AI semiconductor revenue 221% to $16.7 billion, Marvell&#39;s data center revenue 75% to $2,650.4 million and Intel&#39;s Data Center and AI group 78% to $7,318 million. Qualcomm&#39;s nonreportable segments grew 147.9% (derived), but to $476 million for a whole year. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s13">S13</a></sup></p>
+  <p>Periods differ, and Qualcomm&#39;s line includes non-data-center units, so the comparison shows orders of magnitude rather than share. Qualcomm&#39;s arguments are differentiation, not scale: a custom-core server CPU with a hyperscale customer, an inference accelerator built around near-memory compute rather than high bandwidth memory, and connectivity bundled with custom silicon. Broadcom, a custom accelerator and networking supplier to hyperscalers, is the closest model, and its quarterly AI revenue alone is more than three times Qualcomm&#39;s annual target. <sup class="c"><a href="#s12">S12</a> <a href="#s8">S8</a> <a href="#s15">S15</a> <a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Qualcomm" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Handset, client and licensing&quot;,&quot;active_system&quot;:&quot;Data center silicon&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:-7,&quot;active_system&quot;:103.5}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter, year-over-year revenue growth in USD, except Qualcomm&#39;s nonreportable segments, which are its fiscal year. Layers: passive here means handset and PC client silicon and licensing; active/system means data center silicon. Fiscal periods and segment definitions differ, so the comparison is not like for like.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Qualcomm</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive -7% · Active / system 103.5%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>Qualcomm</td><td>QCT</td><td>$9,015 million</td><td>USD</td><td class="num">-8%</td><td>reported</td><td>Fourth fiscal quarter; handsets down 26%</td></tr><tr><td>Passive</td><td>Qualcomm</td><td>QTL</td><td>$1,304 million</td><td>USD</td><td class="num">-7%</td><td>reported</td><td>Fourth fiscal quarter</td></tr><tr><td>Passive</td><td>Intel</td><td>Client Computing and Physical AI</td><td>$8,097 million</td><td>USD</td><td class="num">-5%</td><td>reported</td><td>Third quarter 2026</td></tr><tr><td>Active / system</td><td>Qualcomm</td><td>Nonreportable segments</td><td>$476 million</td><td>USD</td><td class="num">147.9%</td><td>reported</td><td>Fiscal year; includes government and Modular; derived</td></tr><tr><td>Active / system</td><td>NVIDIA</td><td>Data Center</td><td>$107.6 billion</td><td>USD</td><td class="num">110%</td><td>reported</td><td>Third fiscal quarter</td></tr><tr><td>Active / system</td><td>AMD</td><td>Data Center</td><td>$8.5 billion</td><td>USD</td><td class="num">97%</td><td>reported</td><td>Third quarter 2026</td></tr><tr><td>Active / system</td><td>Broadcom</td><td>AI semiconductors</td><td>$16.7 billion</td><td>USD</td><td class="num">221%</td><td>reported</td><td>Third fiscal quarter</td></tr><tr><td>Active / system</td><td>Marvell</td><td>Data center</td><td>$2,650.4 million</td><td>USD</td><td class="num">75%</td><td>reported</td><td>Third fiscal quarter</td></tr><tr><td>Active / system</td><td>Intel</td><td>Data Center and AI</td><td>$7,318 million</td><td>USD</td><td class="num">78%</td><td>reported</td><td>Third quarter 2026</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S9, S10, S11, S12, S13. Method: Reported growth from each company&#39;s results release; Qualcomm&#39;s nonreportable growth is derived from its annual report. NVIDIA&#39;s quarter ended October 25, 2026, Marvell&#39;s October 31, 2026, AMD&#39;s and Intel&#39;s in September 2026 and Broadcom&#39;s August 2, 2026.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage jumped with each data center announcement, the June Investor Day, the September Amazon warrant and the November results, while share-price commentary carried under a fifth of the weight.</h2>
+  <p>Faraday&#39;s evidence pack holds 729 distinct Qualcomm headlines from January to November 2026, only 30 of them at the top tier of issuer and partner releases, filings and newswires. Weighted by source tier, coverage ran between 9.25 and 11.45 a month from January to May, jumped to 71.15 in June, when Qualcomm unveiled Dragonfly and the Meta agreement, peaked at 80.85 in September with the Amazon warrant, 7.9 times January&#39;s level (derived), and stood at 72.8 in November after the results. <sup class="c"><a href="#s14">S14</a></sup></p>
+  <p>Operating news, products, deals and results, carried 59.2% of the weighted total and market commentary 18.9% (derived). The remaining 21.9% (derived) is broad coverage that names Qualcomm without a clear operating or market theme, and it rose to 26.3 in October. Momentum reads neutral: attention follows Qualcomm&#39;s own announcements rather than leading them, and the market is waiting for reported Data Center revenue. <sup class="c"><a href="#s14">S14</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Qualcomm" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">17</td><td class="num">10.25</td><td class="num">5.45</td><td class="num">1.8</td><td class="num">3</td><td></td></tr><tr><td>2026-02</td><td class="num">19</td><td class="num">10.75</td><td class="num">9.25</td><td class="num">0.5</td><td class="num">1</td><td></td></tr><tr><td>2026-03</td><td class="num">12</td><td class="num">9.25</td><td class="num">6.8</td><td class="num">0.25</td><td class="num">2.2</td><td></td></tr><tr><td>2026-04</td><td class="num">17</td><td class="num">9.5</td><td class="num">6.85</td><td class="num">2.05</td><td class="num">0.6</td><td></td></tr><tr><td>2026-05</td><td class="num">22</td><td class="num">11.45</td><td class="num">8.2</td><td class="num">2.4</td><td class="num">0.85</td><td></td></tr><tr><td>2026-06</td><td class="num">134</td><td class="num">71.15</td><td class="num">49.85</td><td class="num">16.7</td><td class="num">4.6</td><td>Investor Day: Dragonfly roadmap and Meta CPU agreement</td></tr><tr><td>2026-07</td><td class="num">80</td><td class="num">42.3</td><td class="num">24.45</td><td class="num">11.4</td><td class="num">6.45</td><td></td></tr><tr><td>2026-08</td><td class="num">68</td><td class="num">37.05</td><td class="num">22</td><td class="num">7.85</td><td class="num">7.2</td><td></td></tr><tr><td>2026-09</td><td class="num">141</td><td class="num">80.85</td><td class="num">54.5</td><td class="num">12.55</td><td class="num">13.8</td><td>Amazon warrant</td></tr><tr><td>2026-10</td><td class="num">89</td><td class="num">51.7</td><td class="num">24.05</td><td class="num">1.35</td><td class="num">26.3</td><td></td></tr><tr><td>2026-11</td><td class="num">130</td><td class="num">72.8</td><td class="num">29.7</td><td class="num">19.9</td><td class="num">23.2</td><td>Fourth-quarter results</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S14. Method: Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Amazon buys toward the ceiling.</b> If Amazon&#39;s purchases climb toward the $60 billion tied to its warrant, Data Center revenue could pass the $5 billion target in fiscal 2027. On this briefing&#39;s cost model the business breaks even near $1,749 million of annual revenue (estimate), so a target-level year would earn about 31.0% before tax (estimate), and the bear case on the data center bet would weaken.</p>
+  <p><b>Custom silicon margins disappoint.</b> Custom silicon dilutes gross margin, and Qualcomm is spending ahead of revenue. If reaching $5 billion takes double the fixed cost base, pre-tax margin falls to about 14.3% (estimate), and the 30% long-term QCT EBT margin target moves further from the 20% to 22% guided for the first quarter of fiscal 2027.</p>
+  <p><b>Handsets fall faster than data center grows.</b> Handset revenue fell 26% in the fourth quarter of fiscal 2026. If it fell another 13% in fiscal 2027, about $3.1 billion of revenue would go (estimate: 13% of $24,072 million), more than half the Data Center target, and the non-handset inflection would not lift total revenue.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Qualcomm is a credible but unproven entrant to AI inference: treat its data center business as an option funded by handsets and licensing, worth engaging as a second source for server CPUs and inference silicon, but do not underwrite the fiscal 2027 target as delivered revenue until quarterly Data Center sales are reported.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Qualcomm is courting buyers who want an inference and CPU second source to the GPU incumbents: Amazon already takes its custom accelerators and optics, and Meta has signed for the C1000 CPU. Expect pricing tied to volume, as the warrant structure shows, but sample AI250 in mid-2027 before committing racks, because High Bandwidth Compute is unproven at scale. <sup class="c"><a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s15">S15</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>The data center story is priced on targets: more than $650 million of Data Center revenue expected in the first quarter of fiscal 2027 and $5 billion for the year, against $476 million of nonreportable revenue in fiscal 2026 that lost $607 million before tax. Handset revenue fell 13%, and Data Center takes 3 points off the quarter&#39;s QCT margin guidance. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s15">S15</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>NVIDIA, AMD and Broadcom are growing data center sales at 97% to 221% from bases many times Qualcomm&#39;s; its wedge is performance per watt, near-memory bandwidth and connectivity bundled with custom silicon. Merchant CPU and optics vendors should expect Qualcomm to bundle Alphawave connectivity and Modular software into hyperscaler deals and to price for share. <sup class="c"><a href="#s6">S6</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s12">S12</a></sup></p></div>
+  </div>
+  <p class="basis col">Fiscal 2026 nonreportable revenue of $476 million with a pre-tax loss of $607 million; handsets at 64.7% of QCT revenue; Amazon warrant vesting tied to up to $60 billion of payments, 15% vested; a Meta CPU agreement for a product due in 2028; a $5 billion fiscal 2027 Data Center target. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Early February 2027, first-quarter fiscal 2027 results (est.)</span><div>Whether Data Center revenue, now reported inside QCT, exceeds the $650 million Qualcomm expects and QCT EBT margin lands within the 20% to 22% guided range. <sup class="c"><a href="#s15">S15</a></sup></div></li>
+    <li><span class="when">Mid-2027, AI250 and HBC Gen 1 sampling (est.)</span><div>Commercial sampling of AI250 with High Bandwidth Compute Gen 1, the first test of the 18x memory-bandwidth claim over AI200. <sup class="c"><a href="#s8">S8</a></sup></div></li>
+    <li><span class="when">Early November 2027, fiscal 2027 results (est.)</span><div>Whether full-year Data Center revenue reaches the $5 billion target and exits at the $7 billion annualized run-rate, and how many Amazon warrant shares have vested. <sup class="c"><a href="#s1">S1</a> <a href="#s15">S15</a></sup></div></li>
+    <li><span class="when">2028, C1000 availability and AI300 sampling (est.)</span><div>Commercial availability of the Dragonfly C1000 CPU for Meta&#39;s server fleet and commercial sampling of the AI300 accelerator. <sup class="c"><a href="#s8">S8</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/804328/000080432826000127/qcom092726erex991.htm">Qualcomm fourth quarter and fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-04</td><td><span class="tier v">VRF</span></td><td>Fiscal 2026 and fourth-quarter results, segment data, QCT revenue streams, guidance, balance sheet and cash flows</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/804328/000080432826000085/qcom062826erex991.htm">Qualcomm third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-29</td><td><span class="tier v">VRF</span></td><td>Third-quarter revenue and earnings before taxes</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/804328/000080432826000060/qcom032926erex991.htm">Qualcomm second quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-04-29</td><td><span class="tier v">VRF</span></td><td>Second-quarter revenue, earnings before taxes and the valuation allowance release</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/804328/000080432826000016/qcom122825erex991.htm">Qualcomm first quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-02-04</td><td><span class="tier v">VRF</span></td><td>First-quarter revenue and earnings before taxes</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/804328/000080432825000084/qcom092825erex991.htm">Qualcomm fourth quarter and fiscal 2025 results release (Form 8-K exhibit 99.1)</a></td><td>2025-11-05</td><td><span class="tier v">VRF</span></td><td>Fourth-quarter fiscal 2025 results and the valuation allowance charge</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm">Qualcomm annual report for fiscal 2026 (Form 10-K)</a></td><td>2026-11-04</td><td><span class="tier v">VRF</span></td><td>Segment reconciliation, nonreportable segments, Data Center outlook, acquisitions, Amazon warrant accounting, revenue by country, costs</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/804328/000110465926105718/tm2623289d1_8k.htm">Qualcomm current report on the Amazon warrant (Form 8-K)</a></td><td>2026-09-08</td><td><span class="tier v">VRF</span></td><td>Warrant terms, vesting and the $60 billion payment ceiling</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.qualcomm.com/news/releases/2026/06/qualcomm-unveils-comprehensive-data-center-roadmap-for-the-agent">Qualcomm unveils comprehensive data center roadmap (Qualcomm news release)</a></td><td>2026-06-24</td><td><span class="tier v">VRF</span></td><td>Dragonfly products, sampling dates, design claims, Meta agreement and ecosystem supporters</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">NVIDIA third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-17</td><td><span class="tier v">VRF</span></td><td>Peer: Data Center revenue and growth</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm">AMD third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Peer: Data Center segment revenue and growth</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm">Marvell third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-12-01</td><td><span class="tier v">VRF</span></td><td>Peer: data center revenue and growth</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm">Broadcom third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-02</td><td><span class="tier v">VRF</span></td><td>Peer: AI semiconductor revenue and growth</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm">Intel third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>Peer: client and data center group revenue and growth</td></tr>
+    <tr id="s14"><td>S14</td><td>Faraday evidence pack for Qualcomm, weighted signal computation</td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity and headline counts</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://convergedigest.com/qualcomm-fq4-fy26-data-center-650m-fiscal-2027/">Converge Digest: Qualcomm FQ4 FY26, data center $650M in fiscal 2027&#39;s first quarter</a></td><td>2026-11-05</td><td><span class="tier">SRC</span></td><td>Data Center guidance and targets, design wins, Amazon production status, QCT margin guidance, call commentary</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://www.sec.gov/Archives/edgar/data/804328/000110465926077071/tm2618522d1_8k.htm">Qualcomm current report on the Modular agreement (Form 8-K)</a></td><td>2026-06-24</td><td><span class="tier v">VRF</span></td><td>Modular acquisition consideration</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>16</b><span>sources cited</span></div>
+    <div><b>15</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>729</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">64.7% = 24072 / 37208 (inputs: 24,072 S1, 37,208 S1); 55.8% = 24072 / 43120 (inputs: 24,072 S1, 43,120 S1); $13,136 million = 6004 + 7132 (inputs: 6,004 S1, 7,132 S1); 24.2% = (6004 + 7132 - 3957 - 6617) / (3957 + 6617) (inputs: 6,004 S1, 7,132 S1, 3,957 S1, 6,617 S1); 147.9% = (476 - 192) / 192 (inputs: 476 S6, 192 S6); $284 million = 476 - 192 (inputs: 476 S6, 192 S6); $568 million = 607 - 39 (inputs: 607 S6, 39 S6); 200% = (607 - 39) / (476 - 192) (inputs: 607 S6, 39 S6, 476 S6, 192 S6); 127.5% = 607 / 476 (inputs: 607 S6, 476 S6); $1,083 million = 476 + 607 (inputs: 476 S6, 607 S6); $1,159 million = 38367 - 37208 (inputs: 38,367 S1, 37,208 S1); $1,569 million = 11670 - 10101 (inputs: 11,670 S1, 10,101 S1); 135.4% = (11670 - 10101) / (38367 - 37208) (inputs: 11,670 S1, 10,101 S1, 38,367 S1, 37,208 S1); 93.5% = (2896 - 2142) / (9821 - 9015) (inputs: 2,896 S1, 2,142 S1, 9,821 S1, 9,015 S1); $806 million = 9821 - 9015 (inputs: 9,821 S1, 9,015 S1); 47.7% = (37208 - 19460) / 37208 (inputs: 37,208 S6, 19,460 S6); 49.7% = (38367 - 19302) / 38367 (inputs: 38,367 S6, 19,302 S6); 5.78% = 2494 / 43120 (inputs: 2,494 S1, 43,120 S1); 2.69% = 1192 / 44284 (inputs: 1,192 S1, 44,284 S1); 22.4% = 2494 / 11145 (inputs: 2,494 S1, 11,145 S1); 4.5 times = 11145 / 2494 (inputs: 11,145 S1, 2,494 S1); 2.1 times = 2494 / 1192 (inputs: 2,494 S1, 1,192 S1); $4,889 million = 2274 + 2615 (inputs: 2,274 S6, 2,615 S6); 11.6% = (607 - 39) / (2274 + 2615) (inputs: 607 S6, 39 S6, 2,274 S6, 2,615 S6); 3.0% = 1.8 / 60 (inputs: $1.8 billion S6, $60 billion S7); 15% = 3750000 / 25000000 (inputs: 3,750,000 S7, 25,000,000 S7); 1.37 times = 650 / 476 (inputs: $650 million S15, 476 S6); 10.5 times = 5000 / 476 (inputs: $5B S1, 476 S6); 21.5 times = 107.6 / 5 (inputs: $107.6 billion S9, $5B S1); $1,749 million = (476 + 607 - 476 * 19460 / 37208) / (1 - 19460 / 37208) (inputs: 476 S6, 607 S6, 19,460 S6, 37,208 S6); $1,749 million (est.) = (476 + 607 - 476 * 19460 / 37208) / (1 - 19460 / 37208) (inputs: 476 S6, 607 S6, 19,460 S6, 37,208 S6); $2,600 million = 650 * 4 (inputs: $650 million S15); $406.1 million = 650 * 4 * (1 - 19460 / 37208) - (476 + 607 - 476 * 19460 / 37208) (inputs: $650 million S15, 476 S6, 607 S6, 19,460 S6, 37,208 S6); 15.6% (est.) = (650 * 4 * (1 - 19460 / 37208) - (476 + 607 - 476 * 19460 / 37208)) / (650 * 4) (inputs: $650 million S15, 476 S6, 607 S6, 19,460 S6, 37,208 S6); $1,550.9 million = 5000 * (1 - 19460 / 37208) - (476 + 607 - 476 * 19460 / 37208) (inputs: $5B S1, 476 S6, 607 S6, 19,460 S6, 37,208 S6); 31.0% = (5000 * (1 - 19460 / 37208) - (476 + 607 - 476 * 19460 / 37208)) / 5000 (inputs: $5B S1, 476 S6, 607 S6, 19,460 S6, 37,208 S6); 31.0% (est.) = (5000 * (1 - 19460 / 37208) - (476 + 607 - 476 * 19460 / 37208)) / 5000 (inputs: $5B S1, 476 S6, 607 S6, 19,460 S6, 37,208 S6); $716.8 million = 5000 * (1 - 19460 / 37208) - 2 * (476 + 607 - 476 * 19460 / 37208) (inputs: $5B S1, 476 S6, 607 S6, 19,460 S6, 37,208 S6); 14.3% = (5000 * (1 - 19460 / 37208) - 2 * (476 + 607 - 476 * 19460 / 37208)) / 5000 (inputs: $5B S1, 476 S6, 607 S6, 19,460 S6, 37,208 S6); 14.3% (est.) = (5000 * (1 - 19460 / 37208) - 2 * (476 + 607 - 476 * 19460 / 37208)) / 5000 (inputs: $5B S1, 476 S6, 607 S6, 19,460 S6, 37,208 S6); $9.3 billion = (9.0 + 9.6) / 2 (inputs: $9.0B S1, $9.6B S1); $279 million = 0.03 * 9300 (inputs: 3-point S15, $9.0B S1, $9.6B S1); 407.05 = 10.25 + 10.75 + 9.25 + 9.5 + 11.45 + 71.15 + 42.3 + 37.05 + 80.85 + 51.7 + 72.8 (inputs: 10.25 S14, 10.75 S14, 11.45 S14, 37.05 S14, 42.3 S14, 51.7 S14, 71.15 S14, 72.8 S14, 80.85 S14, 9.25 S14, 9.5 S14); 59.2% = (5.45 + 9.25 + 6.8 + 6.85 + 8.2 + 49.85 + 24.45 + 22 + 54.5 + 24.05 + 29.7) / (10.25 + 10.75 + 9.25 + 9.5 + 11.45 + 71.15 + 42.3 + 37.05 + 80.85 + 51.7 + 72.8) (inputs: 10.25 S14, 10.75 S14, 11.45 S14, 22 S14, 24.05 S14, 24.45 S14, 29.7 S14, 37.05 S14, 42.3 S14, 49.85 S14, 5.45 S14, 51.7 S14, 54.5 S14, 6.8 S14, 6.85 S14, 71.15 S14, 72.8 S14, 8.2 S14, 80.85 S14, 9.25 S14, 9.5 S14); 18.9% = (1.8 + 0.5 + 0.25 + 2.05 + 2.4 + 16.7 + 11.4 + 7.85 + 12.55 + 1.35 + 19.9) / (10.25 + 10.75 + 9.25 + 9.5 + 11.45 + 71.15 + 42.3 + 37.05 + 80.85 + 51.7 + 72.8) (inputs: 0.25 S14, 0.5 S14, 1.35 S14, 1.8 S14, 10.25 S14, 10.75 S14, 11.4 S14, 11.45 S14, 12.55 S14, 16.7 S14, 19.9 S14, 2.05 S14, 2.4 S14, 37.05 S14, 42.3 S14, 51.7 S14, 7.85 S14, 71.15 S14, 72.8 S14, 80.85 S14, 9.25 S14, 9.5 S14); 21.9% = (3 + 1 + 2.2 + 0.6 + 0.85 + 4.6 + 6.45 + 7.2 + 13.8 + 26.3 + 23.2) / (10.25 + 10.75 + 9.25 + 9.5 + 11.45 + 71.15 + 42.3 + 37.05 + 80.85 + 51.7 + 72.8) (inputs: 0.6 S14, 0.85 S14, 10.25 S14, 10.75 S14, 11.45 S14, 13.8 S14, 2.2 S14, 23.2 S14, 26.3 S14, 3 S14, 37.05 S14, 4.6 S14, 42.3 S14, 51.7 S14, 6.45 S14, 7.2 S14, 71.15 S14, 72.8 S14, 80.85 S14, 9.25 S14, 9.5 S14); 7.9 times = 80.85 / 10.25 (inputs: 80.85 S14, 10.25 S14); $476 million = 476 (inputs: 476 S1); $607 million = 607 (inputs: 607 S6); $24,072 million = 24072 (inputs: 24,072 S1); $37,208 million = 37208 (inputs: 37,208 S1); $192 million = 192 (inputs: 192 S1); $2,615 million = 2615 (inputs: 2,615 S6); $43,120 million = 43120 (inputs: 43,120 S1); $44,284 million = 44284 (inputs: 44,284 S1); $38,367 million = 38367 (inputs: 38,367 S1); $10,101 million = 10101 (inputs: 10,101 S1); $5,556 million = 5556 (inputs: 5,556 S1); $4,022 million = 4022 (inputs: 4,022 S1); $6,004 million = 6004 (inputs: 6,004 S1); $7,132 million = 7132 (inputs: 7,132 S1); $10,322 million = 10322 (inputs: 10,322 S1); $9,015 million = 9015 (inputs: 9,015 S1); $5,137 million = 5137 (inputs: 5,137 S1); $1,990 million = 1990 (inputs: 1,990 S1); $2,142 million = 2142 (inputs: 2,142 S1); $918 million = 918 (inputs: 918 S1); $1,173 million = 1173 (inputs: 1,173 S1); $2,971 million = 2971 (inputs: 2,971 S1); $13,628 million = 13628 (inputs: 13,628 S1); $9,414 million = 9414 (inputs: 9,414 S1); $5,541 million = 5541 (inputs: 5,541 S1); $3,117 million = 3117 (inputs: 3,117 S1); $12,663 million = 12663 (inputs: 12,663 S1); $10,207 million = 10207 (inputs: 10,207 S1); $39 million = 39 (inputs: 39 S1); $19,460 million = 19460 (inputs: 19,460 S6); $2,494 million = 2494 (inputs: 2,494 S1); $1,192 million = 1192 (inputs: 1,192 S1); $6,104 million = 6104 (inputs: 6,104 S1); $4,690 million = 4690 (inputs: 4,690 S1); $1,577 million = 1577 (inputs: 1,577 S1); $11,145 million = 11145 (inputs: 11,145 S1); $11,671 million = 11671 (inputs: 11,671 S1); $8,640 million = 8640 (inputs: 8,640 S1); $6,526 million = 6526 (inputs: 6,526 S1); $18,079 million = 18079 (inputs: 18,079 S6); $2,650.4 million = 2650.4 (inputs: 2,650.4 S11); $7,318 million = 7318 (inputs: 7,318 S13); $2,136 million = 2136 (inputs: 2,136 S6); $1,304 million = 1304 (inputs: 1,304 S1); $8,097 million = 8097 (inputs: 8,097 S13).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_322699d7a0d31ab3","title":"Qualcomm: a handset chipmaker buying its way into AI inference","subtitle":"Data Center revenue is still a rounding error beside handsets; the Amazon and Meta agreements make fiscal 2027 the test of whether announced deals become reported sales.","punchline":"Treat Qualcomm as a credible second source for inference silicon and server CPUs that is still at its first dollar: the $5 billion fiscal 2027 target is a ramp to verify, not revenue to bank.","tier":"standard","as_of":"2026-12-03","byline":"Faraday Intelligence","thesis":"Qualcomm is trying to turn a handset chip business into an AI data center supplier. In fiscal 2026 its nonreportable segments, led by Data Center, booked $476 million of revenue and lost $607 million before tax, while handset chips still supplied $24,072 million of $37,208 million QCT revenue. Amazon's warrant ties vesting to up to $60 billion of payments over ten years and management targets $5 billion of Data Center revenue in fiscal 2027: commitments and targets, not reported sales.","logo":null,"tiles":[{"value":"$476 million","label":"Fiscal 2026 revenue of the nonreportable segments (Data Center, government and Modular), up from $192 million, with a pre-tax loss of $607 million","cites":["S6"]},{"value":"$5 billion","label":"Fiscal 2027 Data Center revenue target, reiterated in November 2026: a management target, not reported revenue","cites":["S1"]},{"value":"$60 billion","label":"Maximum Amazon payments to which the vesting of its Qualcomm warrant is tied, over ten years: a ceiling, not an order","cites":["S7"]},{"value":"64.7%","label":"Handsets' share of QCT revenue in fiscal 2026 (derived: $24,072 million of $37,208 million)","cites":["S1"]}],"sections":[{"heading":"The order book: commitments, not yet revenue","kicker":"Qualcomm's data center demand rests on two named customers, Amazon and Meta, a warrant that ties equity to purchases and two acquisitions; little of it had reached reported revenue when fiscal 2026 ended.","paragraphs":[{"text":"The largest commitment is Amazon's. On September 3, 2026 Qualcomm issued an Amazon affiliate a warrant over up to 25,000,000 shares at an exercise price of $161.26, expiring in September 2036. The shares vest in tranches tied to commercial arrangements, binding purchase orders and actual purchases of Qualcomm server chip products, technology, systems and manufacturing services, up to a maximum amount of $60 billion in payments; 3,750,000 shares, or 15%, vested on issuance against initial purchase commitments. The $60 billion is a ceiling for vesting, not an order. Qualcomm records the warrant as a reduction of revenue as the related sales are recognized and puts its grant-date fair value at $1.8 billion, about 3.0% of the maximum payments (derived).","cites":["S7","S6","S15"]},{"text":"The second named customer is Meta. At its Investor Day on June 24, 2026 Qualcomm announced a multi-year, multi-generation agreement to supply Meta with data center CPUs: the Dragonfly C1000, with more than 250 cores and frequencies above 5 GHz, is planned to power Meta's next-generation server fleet, but its commercial availability is expected only in 2028. By November Qualcomm listed multi-generation design wins with two connectivity customers and three custom silicon or AI accelerator customers, with Amazon in both groups and Meta as its CPU customer. It said it was already in production with Amazon, that AWS accelerators began shipping in October and that optical connectivity was ramping in November. It is also in discussions with new large customers about gigawatt-scale opportunities, which are talks, not commitments.","cites":["S8","S15"]},{"text":"Qualcomm bought capability rather than customers. Alphawave IP Group closed on December 18, 2025 for an accounting purchase price of $2.3 billion, mostly $1.8 billion of stock plus $301 million of cash, and its goodwill sits in the Data Center segment. Modular, an AI software platform, closed on July 28, 2026 for 18 million shares, against up to 19.2 million in the June agreement, adding net assets of $2,615 million. Over 35 companies backed the Dragonfly roadmap at its launch, among them HUMAIN, Core42, Supermicro, Foxconn and Micron Technology, but a statement of support is not a purchase.","cites":["S6","S16","S8"]},{"text":"What has reached the income statement is small. Data Center sat in the nonreportable segments in fiscal 2026, alongside the government business and Modular; together they reported $476 million of revenue, up from $192 million, and Qualcomm attributes $235 million of higher equipment and services revenue to Data Center, primarily from Alphawave. From the first quarter of fiscal 2027 Data Center moves into QCT, where Qualcomm expects more than $650 million of it in that quarter, 1.37 times the whole nonreportable line for fiscal 2026 (derived), rising each quarter to a $7 billion annualized run-rate at the year's exit, and $15 billion+ by fiscal 2029. Those are targets; the first reported number arrives with the next quarterly results.","cites":["S6","S15"]}]},{"heading":"The numbers","kicker":"Revenue fell 3% in fiscal 2026 as handsets shrank; automotive and IoT grew, and a tax release, not operations, lifted net income.","paragraphs":[{"text":"Fiscal 2026 revenue was $43,120 million, down 3% from $44,284 million. QCT, the chip segment, earned $37,208 million, down from $38,367 million, and its earnings before taxes fell 13% to $10,101 million, a 27% margin against 30%. QTL, the licensing segment, was flat at $5,556 million with EBT of $4,022 million, a 72% margin. Handset chips, still the core, fell 13% to $24,072 million, 64.7% of QCT revenue and 55.8% of total revenue (derived). Automotive rose 52% to $6,004 million and IoT 8% to $7,132 million, so non-handset QCT revenue grew 24.2% to $13,136 million (derived).","cites":["S1"]},{"text":"The fourth quarter showed the trend sharpening. Revenue was $10,322 million, down 8%; QCT fell 8% to $9,015 million, with handsets down 26% to $5,137 million and automotive up 89% to $1,990 million, Qualcomm's first $2 billion automotive quarter. QCT EBT fell 26% to $2,142 million, a 24% margin against 29%, and QTL EBT was $918 million, a 70% margin. Group earnings before taxes were $1,173 million against $2,971 million a year earlier.","cites":["S1"]},{"text":"Net income misleads in both years. Fiscal 2026 GAAP net income of $13,628 million exceeded earnings before taxes of $9,414 million because of a $5.7 billion income tax benefit from releasing a valuation allowance, booked in the second quarter; fiscal 2025's $5,541 million carried the matching $5.7 billion charge, which turned its fourth quarter into a net loss of $3,117 million. Earnings before taxes is the cleaner series, and it fell 26% in fiscal 2026 from $12,663 million, so the financials figure plots it instead of net income.","cites":["S1","S3","S5"]},{"text":"Costs rose while revenue fell. Research and development reached $10,207 million, 24% of revenue against 20%, including investment in the Data Center business, and gross margin slipped to 53% from 55% on a lower QCT gross margin. Qualcomm points to a broad rise in wafer, assembly, test, packaging and memory costs and is raising prices, with the full benefit expected in QCT gross margins in the second half of fiscal 2027. For the first quarter of fiscal 2027 it guides revenue of $10.4 billion to $11.2 billion and QCT revenue of $9.0 billion to $9.6 billion, including Data Center.","cites":["S1","S6"]}]},{"heading":"Unit economics: each new data center dollar has cost two","kicker":"On Qualcomm's own segment figures the data center build loses money at the margin, while the handset decline costs QCT more profit than revenue.","paragraphs":[{"text":"Data Center is the Qualcomm business with a negative incremental margin. Nonreportable revenue rose by $284 million in fiscal 2026 while the pre-tax loss widened by $568 million, from $39 million to $607 million: an incremental loss equal to 200% of the added revenue (derived). That is the cost of building a business ahead of its revenue, and Qualcomm says as much: its $701 million rise in research and development spending included investment in Data Center.","cites":["S6"]},{"text":"The core is losing operating leverage in reverse. QCT revenue fell $1,159 million in fiscal 2026 and its EBT fell $1,569 million, a decremental margin of 135.4% (derived), because cost of revenues rose to $19,460 million while revenue fell; on those figures QCT's gross margin slipped to 47.7% from 49.7% (derived). In the fourth quarter the decremental margin was 93.5% (derived) on an $806 million revenue decline.","cites":["S1","S6"]},{"text":"Qualcomm is fabless, but it is spending more on plant. Capital expenditures rose 2.1 times (derived) to $2,494 million from $1,192 million, 5.78% of revenue against 2.69% (derived), and net property, plant and equipment rose to $6,104 million from $4,690 million. Acquisitions took another $1,577 million of cash, with most of the Alphawave and Modular prices paid in shares. Operating cash flow of $11,145 million covered capital spending 4.5 times (derived) and still funded $11,671 million of buybacks and dividends.","cites":["S1","S6"]},{"text":"On a same-period, pre-tax basis, the $568 million deterioration in the nonreportable segments set against the $4,889 million of net assets acquired with Alphawave and Modular is an incremental return of about minus 11.6% (estimate). Modular was owned for only two months of the year, so the figure proves little yet, but it is the honest starting point. The Amazon warrant is a second cost of the order book: its $1.8 billion of value comes off revenue as Amazon's purchases are recognized, about 3.0% of the maximum $60 billion (derived).","cites":["S6","S7"]},{"text":"The scenarios in the unit economics table treat the fiscal 2026 nonreportable cost base of $1,083 million as fixed and apply QCT's fiscal 2026 ratio of cost of revenues to sales to new revenue, an assumption that flatters custom silicon, which dilutes gross margin. On that basis the business breaks even near $1,749 million of annual revenue (estimate), earns about 31.0% before tax at the $5 billion target and about 14.3% if fixed costs double on the way (estimates). The first-quarter guidance points lower for now: bringing Data Center into QCT takes 3 points off the 20% to 22% QCT EBT margin guided for that quarter, roughly $279 million on the $9.3 billion midpoint of QCT revenue guidance (estimate).","cites":["S6","S1","S15"]}]},{"heading":"Capacity and the value chain","kicker":"Qualcomm sells into the rack: CPUs, inference accelerators, custom silicon and the optics between them. It owns no halls and buys its wafers, packaging and memory.","paragraphs":[{"text":"Dragonfly is Qualcomm's data center brand. The AI200 and AI250 accelerators, introduced in October 2025, are joined by the AI300 on an annual cadence. AI250 uses Qualcomm's High Bandwidth Compute, a 3D-stacked near-memory design that the company says reaches 133 TB/s per card, an 18x increase in effective memory bandwidth over AI200, and 6x the bandwidth per watt of high bandwidth memory. Commercial sampling of AI250 with HBC Gen 1 is expected in mid-2027 and of AI300 in 2028, for which Qualcomm expects 4x-8x better performance per watt than GPU-based architectures on memory bandwidth per watt per card. These are design claims, not measured results.","cites":["S8"]},{"text":"The C1000 CPU, built on custom Oryon cores, targets agentic, general-purpose and AI head-node work, with PCIe Gen 7 and CXL links and support for air and liquid cooling in OCP racks. In connectivity Qualcomm supplies die-to-die, copper and optical links at 800G and 1.6T, from inside the hall to campus-reach deployments of up to 20 km, and it is shipping optical connectivity to Amazon. That puts it in the interconnect layer as well as the accelerator socket.","cites":["S8","S15","S6"]},{"text":"Qualcomm owns no fabs and no data center capacity. Its long-lived tangible assets outside the U.S., mostly in Taiwan and the rest of Asia-Pacific, were $3.8 billion and those in the U.S. $3.0 billion, up from $2.0 billion. Supply is the binding constraint: the annual report warns of rising costs and capacity limits across wafer fabrication, assembly, test, advanced packaging and memory, and says Qualcomm may be unable to satisfy customer demand in full. Inventories rose to $8,640 million from $6,526 million.","cites":["S6","S1"]},{"text":"Revenue is concentrated by geography as well as by product. Measured by the customer's headquarters, China including Hong Kong supplied $18,079 million or 42% of fiscal 2026 revenue, the United States 25% and South Korea 22%. Data center sales to American hyperscalers would diversify that mix, which is part of the strategic case for the business beyond its margin.","cites":["S6"]}]},{"heading":"The wallet: what each layer earns","kicker":"","paragraphs":[{"text":"Almost all of Qualcomm's profit sits in what this briefing calls the passive layer, handset and edge chips plus licensing. QTL alone earned $4,022 million before tax in fiscal 2026 on a 72% margin, while the nonreportable segments lost $607 million. The compute layer is where the money is: NVIDIA reported $107.6 billion of Data Center revenue in a single quarter, about 21.5 times Qualcomm's fiscal 2027 annual target (derived). Qualcomm's bet is that inference shifts value toward performance per watt and memory bandwidth, where its low-power heritage counts, and that custom silicon brings volume even at lower gross margins.","cites":["S1","S6","S9","S15"]},{"text":"No source gives Qualcomm's profit per accelerator, per CPU or per rack, so the profit pool figure leaves those unsized. The company's own yardstick is a long-term QCT EBT margin target of 30%, unchanged after Data Center joined the segment; reaching it with a growing custom silicon mix depends on the pricing actions now under way and on Data Center reaching scale.","cites":["S15","S1"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"In the peer table the passive layer is handset and PC client silicon and licensing, and the active/system layer is data center silicon. Qualcomm's passive businesses shrank: QCT revenue fell 8% and QTL 7% in the fourth quarter, close to Intel's client group, down 5%. In data center silicon everyone grew fast from much larger bases: NVIDIA's Data Center revenue rose 110% to $107.6 billion, AMD's 97% to $8.5 billion, Broadcom's AI semiconductor revenue 221% to $16.7 billion, Marvell's data center revenue 75% to $2,650.4 million and Intel's Data Center and AI group 78% to $7,318 million. Qualcomm's nonreportable segments grew 147.9% (derived), but to $476 million for a whole year.","cites":["S1","S6","S9","S10","S11","S12","S13"]},{"text":"Periods differ, and Qualcomm's line includes non-data-center units, so the comparison shows orders of magnitude rather than share. Qualcomm's arguments are differentiation, not scale: a custom-core server CPU with a hyperscale customer, an inference accelerator built around near-memory compute rather than high bandwidth memory, and connectivity bundled with custom silicon. Broadcom, a custom accelerator and networking supplier to hyperscalers, is the closest model, and its quarterly AI revenue alone is more than three times Qualcomm's annual target.","cites":["S12","S8","S15","S1"]}]},{"heading":"Market dynamics","kicker":"Coverage jumped with each data center announcement, the June Investor Day, the September Amazon warrant and the November results, while share-price commentary carried under a fifth of the weight.","paragraphs":[{"text":"Faraday's evidence pack holds 729 distinct Qualcomm headlines from January to November 2026, only 30 of them at the top tier of issuer and partner releases, filings and newswires. Weighted by source tier, coverage ran between 9.25 and 11.45 a month from January to May, jumped to 71.15 in June, when Qualcomm unveiled Dragonfly and the Meta agreement, peaked at 80.85 in September with the Amazon warrant, 7.9 times January's level (derived), and stood at 72.8 in November after the results.","cites":["S14"]},{"text":"Operating news, products, deals and results, carried 59.2% of the weighted total and market commentary 18.9% (derived). The remaining 21.9% (derived) is broad coverage that names Qualcomm without a clear operating or market theme, and it rose to 26.3 in October. Momentum reads neutral: attention follows Qualcomm's own announcements rather than leading them, and the market is waiting for reported Data Center revenue.","cites":["S14"]}]}],"figures":[{"type":"agreements_timeline","title":"Data center agreements and acquisitions, December 2025 to October 2026","caption":"Each row starts in the month it was announced or closed. Values are as disclosed; the Amazon figure is the ceiling on payments to which warrant vesting is tied, not an order. Meta's agreement carries no disclosed value.","cites":["S6","S7","S8","S15","S16"],"rows":[{"who":"Alphawave IP Group acquisition closed","date":"2025-12","value":"$2.3 billion accounting purchase price","note":"Mostly stock; goodwill of $2,136 million allocated to Data Center","start":null,"end":null,"kind":"capex"},{"who":"Meta data center CPU agreement","date":"2026-06","value":"Multi-year, multi-generation; value not disclosed","note":"Dragonfly C1000 for Meta's next-generation server fleet; commercial availability expected in 2028","start":"2026-06","end":null,"kind":"contract"},{"who":"Modular acquisition closed","date":"2026-07","value":"18 million shares","note":"Up to 19.2 million shares agreed in June; net assets acquired $2,615 million","start":null,"end":null,"kind":"capex"},{"who":"Amazon warrant and server chip collaboration","date":"2026-09","value":"Up to $60 billion of payments (ceiling)","note":"25,000,000 shares at $161.26; 3,750,000 vested on issuance","start":"2026-09-03","end":"2036-09-03","kind":"contract"},{"who":"AWS custom accelerators begin shipping","date":"2026-10","value":"In production; value not disclosed","note":"Optical connectivity for Amazon ramping in November","start":"2026-10","end":null,"kind":"contract"}]},{"type":"financials","title":"Qualcomm revenue and earnings before taxes, by quarter","caption":"$ millions, GAAP, as reported in each quarter's results release; fiscal years end in late September. Earnings before taxes replaces net income because $5.7 billion of tax items distort net income in the fourth quarter of fiscal 2025 and the second of fiscal 2026.","labels":{"series":{"sales":"Revenue","net_income":"Earnings before taxes"},"margin":"EBT margin"},"cites":["S1","S2","S3","S4","S5"],"rows":[{"period":"Q1 FY25","sales":11669,"net_income":3635},{"period":"Q2 FY25","sales":10979,"net_income":3105},{"period":"Q3 FY25","sales":10365,"net_income":2952},{"period":"Q4 FY25","sales":11270,"net_income":2971},{"period":"Q1 FY26","sales":12252,"net_income":3547},{"period":"Q2 FY26","sales":10599,"net_income":2232},{"period":"Q3 FY26","sales":9947,"net_income":2462},{"period":"Q4 FY26","sales":10322,"net_income":1173}]},{"type":"unit_economics_bridge","title":"From margin to capital: the Qualcomm unit economics bridge","caption":"Left: QCT EBT margin in fiscal 2025, the decremental margin on the fiscal 2026 revenue decline, and the fiscal 2026 margin. Centre: fiscal 2026 capital expenditures against operating cash flow. Right: the nonreportable segments' fiscal 2026 actual, then Data Center scenarios (estimates).","method":"Segment revenue and EBT from the fiscal 2026 results release and annual report; capital expenditures and operating cash flow from the cash flow statement. Scenarios hold the fiscal 2026 nonreportable cost base ($1,083 million) as fixed cost and apply QCT's fiscal 2026 cost of revenues to sales ratio to new Data Center revenue.","labels":{"funding":"Operating cash flow","series":{"sales":"Revenue","net_income":"Earnings before taxes"},"margin":"EBT margin"},"cites":["S1","S6","S15"],"rows":[{"panel":"margin","label":"QCT fiscal 2025","value":"30%","kind":"reported"},{"panel":"margin","label":"QCT decremental, fiscal 2026","value":"135.4%","kind":"derived"},{"panel":"margin","label":"QCT fiscal 2026","value":"27%","kind":"reported"},{"panel":"capital","role":"capex","label":"Capital expenditures, fiscal 2026","value":"$2,494 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Net cash from operating activities, fiscal 2026","value":"$11,145 million","kind":"reported"},{"panel":"absorption","label":"Nonreportable segments, fiscal 2026 actual","sales":"$476 million","net_income":"-$607 million","margin":"-127.5%","kind":"reported"}]},{"type":"where_they_play","title":"Where Qualcomm plays on a data center campus","caption":"Qualcomm sells silicon, systems and software into the rack and the network; it owns no halls, power plant or fabs. Modular's software runs across the compute layers and is not drawn.","cites":["S6","S8","S15"],"rows":[{"area":"compute","role":"plays","label":"Dragonfly AI200, AI250 and AI300 accelerators; custom silicon","note":"AWS accelerators shipping since October; AI250 with HBC Gen 1 sampling expected mid-2027, AI300 in 2028"},{"area":"rack_row","role":"plays","label":"Dragonfly C1000 server CPU","note":"250+ cores; Meta multi-generation agreement; commercial availability expected in 2028"},{"area":"indoor_trunks","role":"plays","label":"Optical connectivity inside the hall","note":"Shipping to Amazon; 800G and 1.6T optical, AOC and AEC links"},{"area":"campus_backbone","role":"plays","label":"Campus-reach optics","note":"Deployments up to 20 km"},{"area":"cooling","role":"adjacent","label":"Air and liquid cooled racks","note":"AI300 racks are air- and direct-liquid-cooled; C1000 supports both in OCP racks"},{"area":"building_shell","role":"adjacent","label":"No owned capacity","note":"Fabless; wafers, packaging and memory are bought from suppliers"}]},{"type":"profit_pool","title":"Where the profit sits, and what the inference shift changes","caption":"Fiscal 2026 unless stated, USD. In this briefing the passive layer is handset and edge chips plus licensing, active/system is data center CPUs and connectivity, and compute is AI accelerators and custom silicon. Company targets are labelled as such.","method":"Segment figures from Qualcomm's fiscal 2026 release and annual report; NVIDIA's Data Center revenue is its quarter to October 25, 2026; targets from Qualcomm's November 2026 results call as reported by Converge Digest.","labels":{"layers":{"passive":"Handset and edge chips plus licensing","active_system":"Data center CPUs and connectivity","compute":"AI accelerators and custom silicon"},"shift":"AI inference shift"},"cites":["S1","S6","S9","S15"],"rows":[{"layer":"passive","item":"QCT Handsets revenue","value":"$24,072 million","unit":"USD","kind":"reported","cpo_effect":"Fell 13% in fiscal 2026; data center inference does not lift handset demand"},{"layer":"passive","item":"QTL licensing EBT","value":"$4,022 million","unit":"USD","kind":"reported","cpo_effect":"72% margin; licensing is untouched by the data center shift"},{"layer":"passive","item":"QCT Automotive plus IoT revenue","value":"$13,136 million","unit":"USD","kind":"derived","cpo_effect":""},{"layer":"active_system","item":"Nonreportable segments revenue (Data Center, government, Modular)","value":"$476 million","unit":"USD","kind":"reported","cpo_effect":"Pre-tax loss of $607 million: Qualcomm is investing ahead of the revenue"},{"layer":"compute","item":"Data Center revenue target, fiscal 2027","value":"$5 billion (company target, est.)","unit":"USD","kind":"company_estimate","cpo_effect":"Includes custom silicon, which dilutes gross margin"},{"layer":"compute","item":"Data Center revenue target, fiscal 2029","value":"$15 billion+ (company target, est.)","unit":"USD","kind":"company_estimate","cpo_effect":""},{"layer":"compute","item":"NVIDIA Data Center revenue, one quarter","value":"$107.6 billion","unit":"USD","kind":"reported","cpo_effect":"The incumbent's quarterly sales are about 21.5 times Qualcomm's annual target"},{"layer":"compute","item":"Qualcomm profit per accelerator or rack","value":"No source gives it","unit":"USD","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter, year-over-year revenue growth in USD, except Qualcomm's nonreportable segments, which are its fiscal year. Layers: passive here means handset and PC client silicon and licensing; active/system means data center silicon. Fiscal periods and segment definitions differ, so the comparison is not like for like.","method":"Reported growth from each company's results release; Qualcomm's nonreportable growth is derived from its annual report. NVIDIA's quarter ended October 25, 2026, Marvell's October 31, 2026, AMD's and Intel's in September 2026 and Broadcom's August 2, 2026.","labels":{"layers":{"passive":"Handset, client and licensing","active_system":"Data center silicon"}},"cites":["S1","S6","S9","S10","S11","S12","S13"],"rows":[{"company":"Qualcomm","segment":"QCT","layer":"passive","currency":"USD","growth":-8,"growth_basis":"reported","revenue":"$9,015 million","note":"Fourth fiscal quarter; handsets down 26%"},{"company":"Qualcomm","segment":"QTL","layer":"passive","currency":"USD","growth":-7,"growth_basis":"reported","revenue":"$1,304 million","note":"Fourth fiscal quarter"},{"company":"Intel","segment":"Client Computing and Physical AI","layer":"passive","currency":"USD","growth":-5,"growth_basis":"reported","revenue":"$8,097 million","note":"Third quarter 2026"},{"company":"Qualcomm","segment":"Nonreportable segments","layer":"active_system","currency":"USD","growth":147.9,"growth_basis":"reported","revenue":"$476 million","note":"Fiscal year; includes government and Modular; derived"},{"company":"NVIDIA","segment":"Data Center","layer":"active_system","currency":"USD","growth":110,"growth_basis":"reported","revenue":"$107.6 billion","note":"Third fiscal quarter"},{"company":"AMD","segment":"Data Center","layer":"active_system","currency":"USD","growth":97,"growth_basis":"reported","revenue":"$8.5 billion","note":"Third quarter 2026"},{"company":"Broadcom","segment":"AI semiconductors","layer":"active_system","currency":"USD","growth":221,"growth_basis":"reported","revenue":"$16.7 billion","note":"Third fiscal quarter"},{"company":"Marvell","segment":"Data center","layer":"active_system","currency":"USD","growth":75,"growth_basis":"reported","revenue":"$2,650.4 million","note":"Third fiscal quarter"},{"company":"Intel","segment":"Data Center and AI","layer":"active_system","currency":"USD","growth":78,"growth_basis":"reported","revenue":"$7,318 million","note":"Third quarter 2026"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.","cites":["S14"],"rows":[{"month":"2026-01","raw":17,"weighted":10.25,"by_theme":{"operating":5.45,"market":1.8,"other":3}},{"month":"2026-02","raw":19,"weighted":10.75,"by_theme":{"operating":9.25,"market":0.5,"other":1}},{"month":"2026-03","raw":12,"weighted":9.25,"by_theme":{"operating":6.8,"market":0.25,"other":2.2}},{"month":"2026-04","raw":17,"weighted":9.5,"by_theme":{"operating":6.85,"market":2.05,"other":0.6}},{"month":"2026-05","raw":22,"weighted":11.45,"by_theme":{"operating":8.2,"market":2.4,"other":0.85}},{"month":"2026-06","raw":134,"weighted":71.15,"by_theme":{"operating":49.85,"market":16.7,"other":4.6},"event":"Investor Day: Dragonfly roadmap and Meta CPU agreement"},{"month":"2026-07","raw":80,"weighted":42.3,"by_theme":{"operating":24.45,"market":11.4,"other":6.45}},{"month":"2026-08","raw":68,"weighted":37.05,"by_theme":{"operating":22,"market":7.85,"other":7.2}},{"month":"2026-09","raw":141,"weighted":80.85,"by_theme":{"operating":54.5,"market":12.55,"other":13.8},"event":"Amazon warrant"},{"month":"2026-10","raw":89,"weighted":51.7,"by_theme":{"operating":24.05,"market":1.35,"other":26.3}},{"month":"2026-11","raw":130,"weighted":72.8,"by_theme":{"operating":29.7,"market":19.9,"other":23.2},"event":"Fourth-quarter results"}]}],"take":{"position":"We think Qualcomm is a credible but unproven entrant to AI inference: treat its data center business as an option funded by handsets and licensing, worth engaging as a second source for server CPUs and inference silicon, but do not underwrite the fiscal 2027 target as delivered revenue until quarterly Data Center sales are reported.","basis":"Fiscal 2026 nonreportable revenue of $476 million with a pre-tax loss of $607 million; handsets at 64.7% of QCT revenue; Amazon warrant vesting tied to up to $60 billion of payments, 15% vested; a Meta CPU agreement for a product due in 2028; a $5 billion fiscal 2027 Data Center target. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Qualcomm is courting buyers who want an inference and CPU second source to the GPU incumbents: Amazon already takes its custom accelerators and optics, and Meta has signed for the C1000 CPU. Expect pricing tied to volume, as the warrant structure shows, but sample AI250 in mid-2027 before committing racks, because High Bandwidth Compute is unproven at scale.","cites":["S7","S8","S15"]},{"persona":"institutional_investors","implication":"The data center story is priced on targets: more than $650 million of Data Center revenue expected in the first quarter of fiscal 2027 and $5 billion for the year, against $476 million of nonreportable revenue in fiscal 2026 that lost $607 million before tax. Handset revenue fell 13%, and Data Center takes 3 points off the quarter's QCT margin guidance.","cites":["S1","S6","S15"]},{"persona":"competing_vendors","implication":"NVIDIA, AMD and Broadcom are growing data center sales at 97% to 221% from bases many times Qualcomm's; its wedge is performance per watt, near-memory bandwidth and connectivity bundled with custom silicon. Merchant CPU and optics vendors should expect Qualcomm to bundle Alphawave connectivity and Modular software into hyperscaler deals and to price for share.","cites":["S6","S8","S9","S10","S12"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Nonreportable segments (Data Center, government, Modular) incremental pre-tax margin, fiscal 2026 against 2025","value":"-200%","kind":"derived","formula":"(607 - 39) / (476 - 192), a widening loss on rising revenue","cites":["S6"]},{"key":"incremental_margin","label":"QCT decremental EBT margin, fiscal 2026 against 2025","value":"135.4%","kind":"derived","formula":"(11,670 - 10,101) / (38,367 - 37,208)","cites":["S1"]},{"key":"incremental_margin","label":"QCT decremental EBT margin, fourth quarter of fiscal 2026 against 2025","value":"93.5%","kind":"derived","formula":"(2,896 - 2,142) / (9,821 - 9,015)","cites":["S1"]},{"key":"capex_to_sales","label":"Capital expenditures to revenue, fiscal 2026","value":"5.78%","kind":"derived","formula":"2,494 / 43,120; 2.69% in fiscal 2025","cites":["S1"]},{"key":"other","label":"Capital expenditures to operating cash flow, fiscal 2026","value":"22.4%","kind":"derived","formula":"2,494 / 11,145","cites":["S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return on net assets acquired with Alphawave and Modular, fiscal 2026","value":"~-11.6%","kind":"estimate","formula":"change in nonreportable EBT, -(607 - 39), over net assets acquired, 2,274 + 2,615; same fiscal year, before tax, Modular owned for two months","cites":["S6"]},{"key":"customer_funding","label":"Amazon warrant grant-date fair value, recorded as a reduction of revenue as purchases are recognized","value":"$1.8 billion","kind":"reported","formula":"","cites":["S6"]},{"key":"customer_funding","label":"Warrant value as a share of the maximum payments tied to vesting","value":"3.0%","kind":"derived","formula":"1.8 / 60","cites":["S6","S7"]},{"key":"other","label":"Break-even annual Data Center revenue on this briefing's cost model","value":"$1,749 million (est.)","kind":"estimate","formula":"fixed cost (476 + 607 - 476 x 19,460 / 37,208) over contribution ratio (1 - 19,460 / 37,208)","cites":["S6"]},{"key":"other","label":"QCT gross margin after cost of revenues, fiscal 2026","value":"47.7%","kind":"derived","formula":"(37,208 - 19,460) / 37,208; 49.7% in fiscal 2025","cites":["S6"]}],"absorption":[{"scenario":"Data Center at the first-quarter fiscal 2027 expectation, held flat for four quarters","sales":"$2,600 million","net_income":"$406.1 million","margin":"15.6% (est.)","kind":"estimate"},{"scenario":"Data Center reaches the fiscal 2027 target","sales":"$5 billion","net_income":"$1,550.9 million","margin":"31.0% (est.)","kind":"estimate"},{"scenario":"Target reached, but fixed costs double on the way","sales":"$5 billion","net_income":"$716.8 million","margin":"14.3% (est.)","kind":"estimate"}],"verdict":"On Qualcomm's own figures the data center business destroys value today: the nonreportable segments lost $607 million on $476 million of revenue, their loss widened by 200% of the added revenue, and $4,889 million of acquired net assets have yet to earn a return. The case rests on the ramp, and on this briefing's cost model the business breaks even near $1,749 million a year (estimate). No cost of capital appears in the sources, so this briefing makes no accretion claim. The proof would be reported Data Center revenue running above $650 million a quarter while QCT holds its margin guidance.","cites":["S1","S6","S15"]},"change_view":[{"title":"Amazon buys toward the ceiling","text":"If Amazon's purchases climb toward the $60 billion tied to its warrant, Data Center revenue could pass the $5 billion target in fiscal 2027. On this briefing's cost model the business breaks even near $1,749 million of annual revenue (estimate), so a target-level year would earn about 31.0% before tax (estimate), and the bear case on the data center bet would weaken."},{"title":"Custom silicon margins disappoint","text":"Custom silicon dilutes gross margin, and Qualcomm is spending ahead of revenue. If reaching $5 billion takes double the fixed cost base, pre-tax margin falls to about 14.3% (estimate), and the 30% long-term QCT EBT margin target moves further from the 20% to 22% guided for the first quarter of fiscal 2027."},{"title":"Handsets fall faster than data center grows","text":"Handset revenue fell 26% in the fourth quarter of fiscal 2026. If it fell another 13% in fiscal 2027, about $3.1 billion of revenue would go (estimate: 13% of $24,072 million), more than half the Data Center target, and the non-handset inflection would not lift total revenue."}],"watch":[{"when":"Early February 2027, first-quarter fiscal 2027 results","date":"2027-02-03","estimated":true,"trigger":"Whether Data Center revenue, now reported inside QCT, exceeds the $650 million Qualcomm expects and QCT EBT margin lands within the 20% to 22% guided range.","cites":["S15"]},{"when":"Mid-2027, AI250 and HBC Gen 1 sampling","date":"2027-06-30","estimated":true,"trigger":"Commercial sampling of AI250 with High Bandwidth Compute Gen 1, the first test of the 18x memory-bandwidth claim over AI200.","cites":["S8"]},{"when":"Early November 2027, fiscal 2027 results","date":"2027-11-03","estimated":true,"trigger":"Whether full-year Data Center revenue reaches the $5 billion target and exits at the $7 billion annualized run-rate, and how many Amazon warrant shares have vested.","cites":["S1","S15"]},{"when":"2028, C1000 availability and AI300 sampling","date":"2028-06-30","estimated":true,"trigger":"Commercial availability of the Dragonfly C1000 CPU for Meta's server fleet and commercial sampling of the AI300 accelerator.","cites":["S8"]}],"sources":[{"id":"S1","title":"Qualcomm fourth quarter and fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/804328/000080432826000127/qcom092726erex991.htm","date":"2026-11-04","tier":"VRF","used_for":"Fiscal 2026 and fourth-quarter results, segment data, QCT revenue streams, guidance, balance sheet and cash flows"},{"id":"S2","title":"Qualcomm third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/804328/000080432826000085/qcom062826erex991.htm","date":"2026-07-29","tier":"VRF","used_for":"Third-quarter revenue and earnings before taxes"},{"id":"S3","title":"Qualcomm second quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/804328/000080432826000060/qcom032926erex991.htm","date":"2026-04-29","tier":"VRF","used_for":"Second-quarter revenue, earnings before taxes and the valuation allowance release"},{"id":"S4","title":"Qualcomm first quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/804328/000080432826000016/qcom122825erex991.htm","date":"2026-02-04","tier":"VRF","used_for":"First-quarter revenue and earnings before taxes"},{"id":"S5","title":"Qualcomm fourth quarter and fiscal 2025 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/804328/000080432825000084/qcom092825erex991.htm","date":"2025-11-05","tier":"VRF","used_for":"Fourth-quarter fiscal 2025 results and the valuation allowance charge"},{"id":"S6","title":"Qualcomm annual report for fiscal 2026 (Form 10-K)","url":"https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm","date":"2026-11-04","tier":"VRF","used_for":"Segment reconciliation, nonreportable segments, Data Center outlook, acquisitions, Amazon warrant accounting, revenue by country, costs"},{"id":"S7","title":"Qualcomm current report on the Amazon warrant (Form 8-K)","url":"https://www.sec.gov/Archives/edgar/data/804328/000110465926105718/tm2623289d1_8k.htm","date":"2026-09-08","tier":"VRF","used_for":"Warrant terms, vesting and the $60 billion payment ceiling"},{"id":"S8","title":"Qualcomm unveils comprehensive data center roadmap (Qualcomm news release)","url":"https://www.qualcomm.com/news/releases/2026/06/qualcomm-unveils-comprehensive-data-center-roadmap-for-the-agent","date":"2026-06-24","tier":"VRF","used_for":"Dragonfly products, sampling dates, design claims, Meta agreement and ecosystem supporters"},{"id":"S9","title":"NVIDIA third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm","date":"2026-11-17","tier":"VRF","used_for":"Peer: Data Center revenue and growth"},{"id":"S10","title":"AMD third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm","date":"2026-11-03","tier":"VRF","used_for":"Peer: Data Center segment revenue and growth"},{"id":"S11","title":"Marvell third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm","date":"2026-12-01","tier":"VRF","used_for":"Peer: data center revenue and growth"},{"id":"S12","title":"Broadcom third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm","date":"2026-09-02","tier":"VRF","used_for":"Peer: AI semiconductor revenue and growth"},{"id":"S13","title":"Intel third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm","date":"2026-10-29","tier":"VRF","used_for":"Peer: client and data center group revenue and growth"},{"id":"S14","title":"Faraday evidence pack for Qualcomm, weighted signal computation","url":"faraday:evidence-pack/e7e827d8-c1ec-468f-b054-20a1aad955e2","date":"2026-12-03","tier":"VRF","used_for":"Weighted signal velocity and headline counts"},{"id":"S15","title":"Converge Digest: Qualcomm FQ4 FY26, data center $650M in fiscal 2027's first quarter","url":"https://convergedigest.com/qualcomm-fq4-fy26-data-center-650m-fiscal-2027/","date":"2026-11-05","tier":"SRC","used_for":"Data Center guidance and targets, design wins, Amazon production status, QCT margin guidance, call commentary"},{"id":"S16","title":"Qualcomm current report on the Modular agreement (Form 8-K)","url":"https://www.sec.gov/Archives/edgar/data/804328/000110465926077071/tm2618522d1_8k.htm","date":"2026-06-24","tier":"VRF","used_for":"Modular acquisition consideration"}],"derived":[{"value":"64.7%","formula":"24072 / 37208","inputs":[{"value":"24,072","source":"S1"},{"value":"37,208","source":"S1"}]},{"value":"55.8%","formula":"24072 / 43120","inputs":[{"value":"24,072","source":"S1"},{"value":"43,120","source":"S1"}]},{"value":"$13,136 million","formula":"6004 + 7132","inputs":[{"value":"6,004","source":"S1"},{"value":"7,132","source":"S1"}]},{"value":"24.2%","formula":"(6004 + 7132 - 3957 - 6617) / (3957 + 6617)","inputs":[{"value":"6,004","source":"S1"},{"value":"7,132","source":"S1"},{"value":"3,957","source":"S1"},{"value":"6,617","source":"S1"}]},{"value":"147.9%","formula":"(476 - 192) / 192","inputs":[{"value":"476","source":"S6"},{"value":"192","source":"S6"}]},{"value":"$284 million","formula":"476 - 192","inputs":[{"value":"476","source":"S6"},{"value":"192","source":"S6"}]},{"value":"$568 million","formula":"607 - 39","inputs":[{"value":"607","source":"S6"},{"value":"39","source":"S6"}]},{"value":"200%","formula":"(607 - 39) / (476 - 192)","inputs":[{"value":"607","source":"S6"},{"value":"39","source":"S6"},{"value":"476","source":"S6"},{"value":"192","source":"S6"}]},{"value":"127.5%","formula":"607 / 476","inputs":[{"value":"607","source":"S6"},{"value":"476","source":"S6"}]},{"value":"$1,083 million","formula":"476 + 607","inputs":[{"value":"476","source":"S6"},{"value":"607","source":"S6"}]},{"value":"$1,159 million","formula":"38367 - 37208","inputs":[{"value":"38,367","source":"S1"},{"value":"37,208","source":"S1"}]},{"value":"$1,569 million","formula":"11670 - 10101","inputs":[{"value":"11,670","source":"S1"},{"value":"10,101","source":"S1"}]},{"value":"135.4%","formula":"(11670 - 10101) / (38367 - 37208)","inputs":[{"value":"11,670","source":"S1"},{"value":"10,101","source":"S1"},{"value":"38,367","source":"S1"},{"value":"37,208","source":"S1"}]},{"value":"93.5%","formula":"(2896 - 2142) / (9821 - 9015)","inputs":[{"value":"2,896","source":"S1"},{"value":"2,142","source":"S1"},{"value":"9,821","source":"S1"},{"value":"9,015","source":"S1"}]},{"value":"$806 million","formula":"9821 - 9015","inputs":[{"value":"9,821","source":"S1"},{"value":"9,015","source":"S1"}]},{"value":"47.7%","formula":"(37208 - 19460) / 37208","inputs":[{"value":"37,208","source":"S6"},{"value":"19,460","source":"S6"}]},{"value":"49.7%","formula":"(38367 - 19302) / 38367","inputs":[{"value":"38,367","source":"S6"},{"value":"19,302","source":"S6"}]},{"value":"5.78%","formula":"2494 / 43120","inputs":[{"value":"2,494","source":"S1"},{"value":"43,120","source":"S1"}]},{"value":"2.69%","formula":"1192 / 44284","inputs":[{"value":"1,192","source":"S1"},{"value":"44,284","source":"S1"}]},{"value":"22.4%","formula":"2494 / 11145","inputs":[{"value":"2,494","source":"S1"},{"value":"11,145","source":"S1"}]},{"value":"4.5 times","formula":"11145 / 2494","inputs":[{"value":"11,145","source":"S1"},{"value":"2,494","source":"S1"}]},{"value":"2.1 times","formula":"2494 / 1192","inputs":[{"value":"2,494","source":"S1"},{"value":"1,192","source":"S1"}]},{"value":"$4,889 million","formula":"2274 + 2615","inputs":[{"value":"2,274","source":"S6"},{"value":"2,615","source":"S6"}]},{"value":"11.6%","formula":"(607 - 39) / (2274 + 2615)","inputs":[{"value":"607","source":"S6"},{"value":"39","source":"S6"},{"value":"2,274","source":"S6"},{"value":"2,615","source":"S6"}]},{"value":"3.0%","formula":"1.8 / 60","inputs":[{"value":"$1.8 billion","source":"S6"},{"value":"$60 billion","source":"S7"}]},{"value":"15%","formula":"3750000 / 25000000","inputs":[{"value":"3,750,000","source":"S7"},{"value":"25,000,000","source":"S7"}]},{"value":"1.37 times","formula":"650 / 476","inputs":[{"value":"$650 million","source":"S15"},{"value":"476","source":"S6"}]},{"value":"10.5 times","formula":"5000 / 476","inputs":[{"value":"$5B","source":"S1"},{"value":"476","source":"S6"}]},{"value":"21.5 times","formula":"107.6 / 5","inputs":[{"value":"$107.6 billion","source":"S9"},{"value":"$5B","source":"S1"}]},{"value":"$1,749 million","formula":"(476 + 607 - 476 * 19460 / 37208) / (1 - 19460 / 37208)","inputs":[{"value":"476","source":"S6"},{"value":"607","source":"S6"},{"value":"19,460","source":"S6"},{"value":"37,208","source":"S6"}]},{"value":"$1,749 million (est.)","formula":"(476 + 607 - 476 * 19460 / 37208) / (1 - 19460 / 37208)","inputs":[{"value":"476","source":"S6"},{"value":"607","source":"S6"},{"value":"19,460","source":"S6"},{"value":"37,208","source":"S6"}]},{"value":"$2,600 million","formula":"650 * 4","inputs":[{"value":"$650 million","source":"S15"}]},{"value":"$406.1 million","formula":"650 * 4 * (1 - 19460 / 37208) - (476 + 607 - 476 * 19460 / 37208)","inputs":[{"value":"$650 million","source":"S15"},{"value":"476","source":"S6"},{"value":"607","source":"S6"},{"value":"19,460","source":"S6"},{"value":"37,208","source":"S6"}]},{"value":"15.6% (est.)","formula":"(650 * 4 * (1 - 19460 / 37208) - (476 + 607 - 476 * 19460 / 37208)) / (650 * 4)","inputs":[{"value":"$650 million","source":"S15"},{"value":"476","source":"S6"},{"value":"607","source":"S6"},{"value":"19,460","source":"S6"},{"value":"37,208","source":"S6"}]},{"value":"$1,550.9 million","formula":"5000 * (1 - 19460 / 37208) - (476 + 607 - 476 * 19460 / 37208)","inputs":[{"value":"$5B","source":"S1"},{"value":"476","source":"S6"},{"value":"607","source":"S6"},{"value":"19,460","source":"S6"},{"value":"37,208","source":"S6"}]},{"value":"31.0%","formula":"(5000 * (1 - 19460 / 37208) - (476 + 607 - 476 * 19460 / 37208)) / 5000","inputs":[{"value":"$5B","source":"S1"},{"value":"476","source":"S6"},{"value":"607","source":"S6"},{"value":"19,460","source":"S6"},{"value":"37,208","source":"S6"}]},{"value":"31.0% (est.)","formula":"(5000 * (1 - 19460 / 37208) - (476 + 607 - 476 * 19460 / 37208)) / 5000","inputs":[{"value":"$5B","source":"S1"},{"value":"476","source":"S6"},{"value":"607","source":"S6"},{"value":"19,460","source":"S6"},{"value":"37,208","source":"S6"}]},{"value":"$716.8 million","formula":"5000 * (1 - 19460 / 37208) - 2 * (476 + 607 - 476 * 19460 / 37208)","inputs":[{"value":"$5B","source":"S1"},{"value":"476","source":"S6"},{"value":"607","source":"S6"},{"value":"19,460","source":"S6"},{"value":"37,208","source":"S6"}]},{"value":"14.3%","formula":"(5000 * (1 - 19460 / 37208) - 2 * (476 + 607 - 476 * 19460 / 37208)) / 5000","inputs":[{"value":"$5B","source":"S1"},{"value":"476","source":"S6"},{"value":"607","source":"S6"},{"value":"19,460","source":"S6"},{"value":"37,208","source":"S6"}]},{"value":"14.3% (est.)","formula":"(5000 * (1 - 19460 / 37208) - 2 * (476 + 607 - 476 * 19460 / 37208)) / 5000","inputs":[{"value":"$5B","source":"S1"},{"value":"476","source":"S6"},{"value":"607","source":"S6"},{"value":"19,460","source":"S6"},{"value":"37,208","source":"S6"}]},{"value":"$9.3 billion","formula":"(9.0 + 9.6) / 2","inputs":[{"value":"$9.0B","source":"S1"},{"value":"$9.6B","source":"S1"}]},{"value":"$279 million","formula":"0.03 * 9300","inputs":[{"value":"3-point","source":"S15"},{"value":"$9.0B","source":"S1"},{"value":"$9.6B","source":"S1"}]},{"value":"407.05","formula":"10.25 + 10.75 + 9.25 + 9.5 + 11.45 + 71.15 + 42.3 + 37.05 + 80.85 + 51.7 + 72.8","inputs":[{"value":"10.25","source":"S14"},{"value":"10.75","source":"S14"},{"value":"11.45","source":"S14"},{"value":"37.05","source":"S14"},{"value":"42.3","source":"S14"},{"value":"51.7","source":"S14"},{"value":"71.15","source":"S14"},{"value":"72.8","source":"S14"},{"value":"80.85","source":"S14"},{"value":"9.25","source":"S14"},{"value":"9.5","source":"S14"}]},{"value":"59.2%","formula":"(5.45 + 9.25 + 6.8 + 6.85 + 8.2 + 49.85 + 24.45 + 22 + 54.5 + 24.05 + 29.7) / (10.25 + 10.75 + 9.25 + 9.5 + 11.45 + 71.15 + 42.3 + 37.05 + 80.85 + 51.7 + 72.8)","inputs":[{"value":"10.25","source":"S14"},{"value":"10.75","source":"S14"},{"value":"11.45","source":"S14"},{"value":"22","source":"S14"},{"value":"24.05","source":"S14"},{"value":"24.45","source":"S14"},{"value":"29.7","source":"S14"},{"value":"37.05","source":"S14"},{"value":"42.3","source":"S14"},{"value":"49.85","source":"S14"},{"value":"5.45","source":"S14"},{"value":"51.7","source":"S14"},{"value":"54.5","source":"S14"},{"value":"6.8","source":"S14"},{"value":"6.85","source":"S14"},{"value":"71.15","source":"S14"},{"value":"72.8","source":"S14"},{"value":"8.2","source":"S14"},{"value":"80.85","source":"S14"},{"value":"9.25","source":"S14"},{"value":"9.5","source":"S14"}]},{"value":"18.9%","formula":"(1.8 + 0.5 + 0.25 + 2.05 + 2.4 + 16.7 + 11.4 + 7.85 + 12.55 + 1.35 + 19.9) / (10.25 + 10.75 + 9.25 + 9.5 + 11.45 + 71.15 + 42.3 + 37.05 + 80.85 + 51.7 + 72.8)","inputs":[{"value":"0.25","source":"S14"},{"value":"0.5","source":"S14"},{"value":"1.35","source":"S14"},{"value":"1.8","source":"S14"},{"value":"10.25","source":"S14"},{"value":"10.75","source":"S14"},{"value":"11.4","source":"S14"},{"value":"11.45","source":"S14"},{"value":"12.55","source":"S14"},{"value":"16.7","source":"S14"},{"value":"19.9","source":"S14"},{"value":"2.05","source":"S14"},{"value":"2.4","source":"S14"},{"value":"37.05","source":"S14"},{"value":"42.3","source":"S14"},{"value":"51.7","source":"S14"},{"value":"7.85","source":"S14"},{"value":"71.15","source":"S14"},{"value":"72.8","source":"S14"},{"value":"80.85","source":"S14"},{"value":"9.25","source":"S14"},{"value":"9.5","source":"S14"}]},{"value":"21.9%","formula":"(3 + 1 + 2.2 + 0.6 + 0.85 + 4.6 + 6.45 + 7.2 + 13.8 + 26.3 + 23.2) / (10.25 + 10.75 + 9.25 + 9.5 + 11.45 + 71.15 + 42.3 + 37.05 + 80.85 + 51.7 + 72.8)","inputs":[{"value":"0.6","source":"S14"},{"value":"0.85","source":"S14"},{"value":"10.25","source":"S14"},{"value":"10.75","source":"S14"},{"value":"11.45","source":"S14"},{"value":"13.8","source":"S14"},{"value":"2.2","source":"S14"},{"value":"23.2","source":"S14"},{"value":"26.3","source":"S14"},{"value":"3","source":"S14"},{"value":"37.05","source":"S14"},{"value":"4.6","source":"S14"},{"value":"42.3","source":"S14"},{"value":"51.7","source":"S14"},{"value":"6.45","source":"S14"},{"value":"7.2","source":"S14"},{"value":"71.15","source":"S14"},{"value":"72.8","source":"S14"},{"value":"80.85","source":"S14"},{"value":"9.25","source":"S14"},{"value":"9.5","source":"S14"}]},{"value":"7.9 times","formula":"80.85 / 10.25","inputs":[{"value":"80.85","source":"S14"},{"value":"10.25","source":"S14"}]},{"value":"$476 million","formula":"476","inputs":[{"value":"476","source":"S1"}]},{"value":"$607 million","formula":"607","inputs":[{"value":"607","source":"S6"}]},{"value":"$24,072 million","formula":"24072","inputs":[{"value":"24,072","source":"S1"}]},{"value":"$37,208 million","formula":"37208","inputs":[{"value":"37,208","source":"S1"}]},{"value":"$192 million","formula":"192","inputs":[{"value":"192","source":"S1"}]},{"value":"$2,615 million","formula":"2615","inputs":[{"value":"2,615","source":"S6"}]},{"value":"$43,120 million","formula":"43120","inputs":[{"value":"43,120","source":"S1"}]},{"value":"$44,284 million","formula":"44284","inputs":[{"value":"44,284","source":"S1"}]},{"value":"$38,367 million","formula":"38367","inputs":[{"value":"38,367","source":"S1"}]},{"value":"$10,101 million","formula":"10101","inputs":[{"value":"10,101","source":"S1"}]},{"value":"$5,556 million","formula":"5556","inputs":[{"value":"5,556","source":"S1"}]},{"value":"$4,022 million","formula":"4022","inputs":[{"value":"4,022","source":"S1"}]},{"value":"$6,004 million","formula":"6004","inputs":[{"value":"6,004","source":"S1"}]},{"value":"$7,132 million","formula":"7132","inputs":[{"value":"7,132","source":"S1"}]},{"value":"$10,322 million","formula":"10322","inputs":[{"value":"10,322","source":"S1"}]},{"value":"$9,015 million","formula":"9015","inputs":[{"value":"9,015","source":"S1"}]},{"value":"$5,137 million","formula":"5137","inputs":[{"value":"5,137","source":"S1"}]},{"value":"$1,990 million","formula":"1990","inputs":[{"value":"1,990","source":"S1"}]},{"value":"$2,142 million","formula":"2142","inputs":[{"value":"2,142","source":"S1"}]},{"value":"$918 million","formula":"918","inputs":[{"value":"918","source":"S1"}]},{"value":"$1,173 million","formula":"1173","inputs":[{"value":"1,173","source":"S1"}]},{"value":"$2,971 million","formula":"2971","inputs":[{"value":"2,971","source":"S1"}]},{"value":"$13,628 million","formula":"13628","inputs":[{"value":"13,628","source":"S1"}]},{"value":"$9,414 million","formula":"9414","inputs":[{"value":"9,414","source":"S1"}]},{"value":"$5,541 million","formula":"5541","inputs":[{"value":"5,541","source":"S1"}]},{"value":"$3,117 million","formula":"3117","inputs":[{"value":"3,117","source":"S1"}]},{"value":"$12,663 million","formula":"12663","inputs":[{"value":"12,663","source":"S1"}]},{"value":"$10,207 million","formula":"10207","inputs":[{"value":"10,207","source":"S1"}]},{"value":"$39 million","formula":"39","inputs":[{"value":"39","source":"S1"}]},{"value":"$19,460 million","formula":"19460","inputs":[{"value":"19,460","source":"S6"}]},{"value":"$2,494 million","formula":"2494","inputs":[{"value":"2,494","source":"S1"}]},{"value":"$1,192 million","formula":"1192","inputs":[{"value":"1,192","source":"S1"}]},{"value":"$6,104 million","formula":"6104","inputs":[{"value":"6,104","source":"S1"}]},{"value":"$4,690 million","formula":"4690","inputs":[{"value":"4,690","source":"S1"}]},{"value":"$1,577 million","formula":"1577","inputs":[{"value":"1,577","source":"S1"}]},{"value":"$11,145 million","formula":"11145","inputs":[{"value":"11,145","source":"S1"}]},{"value":"$11,671 million","formula":"11671","inputs":[{"value":"11,671","source":"S1"}]},{"value":"$8,640 million","formula":"8640","inputs":[{"value":"8,640","source":"S1"}]},{"value":"$6,526 million","formula":"6526","inputs":[{"value":"6,526","source":"S1"}]},{"value":"$18,079 million","formula":"18079","inputs":[{"value":"18,079","source":"S6"}]},{"value":"$2,650.4 million","formula":"2650.4","inputs":[{"value":"2,650.4","source":"S11"}]},{"value":"$7,318 million","formula":"7318","inputs":[{"value":"7,318","source":"S13"}]},{"value":"$2,136 million","formula":"2136","inputs":[{"value":"2,136","source":"S6"}]},{"value":"$1,304 million","formula":"1304","inputs":[{"value":"1,304","source":"S1"}]},{"value":"$8,097 million","formula":"8097","inputs":[{"value":"8,097","source":"S13"}]}],"change_log":"v1, 2026-12-03: spec written from BL4 evidence pack e7e827d8-c1ec-468f-b054-20a1aad955e2 and SEC EDGAR primary documents fetched the same day."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>
