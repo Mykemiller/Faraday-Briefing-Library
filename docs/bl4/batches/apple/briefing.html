@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple: renting the AI build-out · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Apple: renting the AI build-out</h1>
+    <p class="csub">The most valuable device maker spends less on plant each year while its AI bill moves into operating costs and licences</p>
+    <p class="punch">Apple pays for AI as a running cost rather than a build. <b>Cloud and memory suppliers gain pricing power over it; investors get the cash today and carry the margin risk if rented capacity reprices.</b></p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>2 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-02</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Apple</p>
+  <p class="thesis">Apple is the one technology giant that rents its AI capacity instead of building it. Fiscal 2026 capital spending fell to $9.0 billion, 1.89% of net sales, while research and development rose 32% on infrastructure costs and licensed intangibles more than doubled. That kept the incremental operating margin near 40% and cash returns intact, but it leaves Apple paying market prices for cloud compute and memory just as AI demand tightens both.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-02 · 21 sources: 15 primary, 6 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$9.0B</b><span>Capital spending in fiscal 2026, 1.89% of net sales, down from $12.7 billion <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$45.8B</b><span>Research and development in fiscal 2026, up 32%, mainly on infrastructure costs including AI <sup class="c"><a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>$20.9B</b><span>Licensed intangible assets, net, at fiscal year-end, up from $9.2 billion <sup class="c"><a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>39.9%</b><span>Incremental operating margin, fiscal 2026 over fiscal 2025 <sup class="c"><a href="#s1">S1</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book: Apple buys AI capacity rather than building it</span>Apple publishes no backlog. Its demand evidence is what it has committed to buy, and in fiscal 2026 that shifted from owned plant toward contracts, licences and rented compute.</h2>
+  <p>Apple does not publish an order book, so the closest equivalent is the set of purchases it has committed to make. At the end of fiscal 2026 it had manufacturing purchase obligations of $89.7 billion, with $82.7 billion payable within 12 months, covering the components and final assembly behind the products it sells. Other purchase obligations, which the annual report says cover supplier arrangements, licensed content and intellectual property, distribution rights and the acquisition of capital assets, were $27.3 billion, with $9.9 billion due within 12 months. Fixed lease payment obligations, which include data center space alongside corporate, manufacturing and retail sites, were $17.8 billion. None of these is split out for data centers or for AI, and Apple discloses no take-or-pay commitment to any named cloud provider. <sup class="c"><a href="#s5">S5</a></sup></p>
+  <p>What the annual report says in words is more telling than the tables. Apple writes that its business, including its artificial intelligence and machine learning offerings, depends on access to sufficient compute capacity and storage resources, and that in addition to its own data center infrastructure it relies on third-party cloud service providers to meet those needs. It warns that there are limited third-party providers that can reliably meet such demand and that it may be unable to secure sufficient capacity on commercially reasonable terms, or at all. Elsewhere it lists commitments to secure data center capacity, components, equipment and energy resources among its investments in artificial intelligence. In plain terms, Apple is a buyer in the same constrained market as every AI laboratory, but it has chosen to buy much of its capacity from others rather than build it. <sup class="c"><a href="#s5">S5</a></sup></p>
+  <p>Apple does build some AI hardware itself. In August it opened an Advanced Manufacturing Center inside the Houston facility that builds and ships its advanced AI servers, and Tim Cook said Apple had invested hundreds of millions of dollars there in less than nine months, standing up a factory and shipping the first AI servers off the line. Apple ties the site to a $600 billion United States commitment it announced the year before, which it says it and its American Manufacturing Program partners are now investing against. That figure is a multi-year United States investment pledge, not a contracted purchase, and no minimum spend is published. Tom&#39;s Hardware and Mobile World Live, both citing The Information, report that Apple is weighing a commercial AI server built on two or four of its planned M8 Ultra chips, possibly linked with Nvidia&#39;s NVLink Fusion, that would not arrive before 2029. The report says the effort could still be cancelled, and neither company has confirmed it. <sup class="c"><a href="#s8">S8</a> <a href="#s16">S16</a> <a href="#s17">S17</a></sup></p>
+  <p>TrendForce, citing Korean press, reports that Apple is developing an AI server chip codenamed Baltra with Broadcom, to be made on TSMC&#39;s 3nm N3E process and deployed first in Private Cloud Compute, and that next-generation data centers using it are expected to enter full-scale operation from 2027. These are secondary reports and should be read as intentions, not commitments. The disclosed fact is simpler and more useful to a buyer or seller of capacity: Apple&#39;s capital spending fell in fiscal 2026 while the costs it books for infrastructure and licensed technology rose. The rest of this briefing puts numbers on that shift. <sup class="c"><a href="#s18">S18</a> <a href="#s5">S5</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>A record year: net sales up 15.1% to $479 billion, with the margin gain coming from mix, tariff refunds and Services rather than from new capital.</h2>
+  <p>Apple&#39;s fiscal 2026, which ended on September 26, 2026, was the largest in its history. Net sales were $479 billion, up 15.1%, and net income was $132.2 billion, up 18.0% from $112.0 billion. Each quarter set a record for its season: the December quarter brought revenue of $143.8 billion, up 16 percent; the March quarter $111.2 billion, up 17 percent; the June quarter $109.4 billion, up 16 percent; and the September quarter $114.5 billion, up 12 percent. iPhone carried the year, with net sales of $254.1 billion, up 21.2%, and Services rose to $123.3 billion from $109.2 billion. Greater China, Apple&#39;s third-largest segment, grew 28.0%. The installed base passed 2.5 billion active devices in the December quarter, which is the audience any on-device AI strategy is sold to. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>Margins widened, but not for reasons that needed capital. Total gross margin was 48.8% against 46.9%, with Products at 39.3% and Services at 76.2%. Apple attributes the Products gain to product mix and tariff refunds, partly offset by higher costs including memory, and the quarterly releases quantify the refunds: approximately 2 percentage points of the 50.1 percent gross margin in the June quarter and approximately 1 percentage point of the 47.9 percent margin in the September quarter. Operating income rose to $158.1 billion from $133.1 billion. The annual report warns that gross margins will be subject to volatility and downward pressure, and that Apple expects supply constraints and rising costs to intensify for memory and storage components. <sup class="c"><a href="#s5">S5</a> <a href="#s2">S2</a> <a href="#s1">S1</a></sup></p>
+  <p>Cash from operations was $145.1 billion against $111.5 billion. Apple spent $86.4 billion repurchasing its shares and $15.7 billion on dividends, and in April it announced a new repurchase program of up to $100 billion. Inventories rose to $14.5 billion from $5.7 billion, which is consistent with buying components ahead of rising prices, although Apple does not give that reason. After issuing no term debt during fiscal 2026, it sold $7.5 billion of new notes in seven tranches on November 9, 2026, maturing between 2028 and 2036. It ended the fiscal year with $136.9 billion of cash, cash equivalents and marketable securities against $78.7 billion of fixed-rate notes outstanding. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s6">S6</a></sup></p>
+  <p>Leadership changed during the year. Tim Cook moved to Executive Chair and John Ternus, who ran hardware engineering, became chief executive on September 1, 2026, with Art Levinson becoming Lead Independent Director. His background matters for this briefing: Tom&#39;s Hardware reports that the AI server project was backed by Ternus while he headed hardware engineering, which makes a future shift from renting to building more plausible than it would have been a year ago, though still unannounced. <sup class="c"><a href="#s7">S7</a> <a href="#s16">S16</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="financials" data-self="Apple" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Apple net sales and net income, by quarter</h3>
+    <p>$ millions, GAAP, fiscal quarters ending late December, March, June and September. The September 2026 quarter includes a favorable impact of approximately 1 percentage point of gross margin from tariff refunds; the June 2026 quarter about 2 points.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Net sales</th><th class="num">Net income</th><th class="num">Net income margin</th></tr></thead><tbody><tr><td>Dec 2024 qtr</td><td class="num">124300</td><td class="num">36330</td><td class="num">29.2%</td></tr><tr><td>Mar 2025 qtr</td><td class="num">95359</td><td class="num">24780</td><td class="num">26.0%</td></tr><tr><td>Jun 2025 qtr</td><td class="num">94036</td><td class="num">23434</td><td class="num">24.9%</td></tr><tr><td>Sep 2025 qtr</td><td class="num">102466</td><td class="num">27466</td><td class="num">26.8%</td></tr><tr><td>Dec 2025 qtr</td><td class="num">143756</td><td class="num">42097</td><td class="num">29.3%</td></tr><tr><td>Mar 2026 qtr</td><td class="num">111184</td><td class="num">29578</td><td class="num">26.6%</td></tr><tr><td>Jun 2026 qtr</td><td class="num">109417</td><td class="num">29789</td><td class="num">27.2%</td></tr><tr><td>Sep 2026 qtr</td><td class="num">114477</td><td class="num">30711</td><td class="num">26.8%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: margin without the capital</span>Each extra dollar of sales earned almost 40 cents of operating profit while capital spending fell to 1.89% of sales; the cost of AI is landing in operating expenses and licences instead.</h2>
+  <p>On the full year, each extra dollar of net sales carried 61.3 cents of gross margin and 39.9 cents of operating income: net sales rose $62,673 million and operating income rose $25,013 million. That incremental operating margin is well above the 33.0% average operating margin for the year, so growth raised profitability. The September quarter was weaker. Its incremental operating margin was 26.7%, because research and development rose 32.3% year over year while net sales rose 12 percent. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Capital intensity moved the other way from every large AI spender. Payments for property, plant and equipment were $9.0 billion in fiscal 2026, down from $12.7 billion, or 1.89% of net sales against 3.06% a year earlier. Depreciation on property, plant and equipment was $8.7 billion, so the fixed-asset base is roughly standing still: gross property, plant and equipment rose only to $129.9 billion from $125.8 billion. For a company of Apple&#39;s size this is a maintenance level of investment, not an AI build-out. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>The AI bill shows up elsewhere. Research and development rose 32% to $45.8 billion, 10% of net sales against 8%, and Apple says the increase was primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses. Licensed intangible assets, net of amortization, rose to $20.9 billion from $9.2 billion, and the gross licensed balance grew by $13,521 million. Amortization of intangible assets was $4.9 billion against $3.7 billion, and Apple expects $6.6 billion in fiscal 2027. Apple does not say what it licensed. The direction is what matters: Apple is paying for AI through expense lines and licences that scale with use, not through owned data centers that would appear as capital spending. <sup class="c"><a href="#s5">S5</a></sup></p>
+  <p>A same-period return on capital puts the point in numbers, with the caveat that it is an estimate. The rise in operating income of $25,013 million against fiscal 2026 capital spending of $9,041 million gives a pre-tax incremental return of about 277%. Counting the growth in gross licensed intangibles as capital as well, the return is about 111%. Both ignore taxes, working capital and the rented compute that sits inside research and development, which is exactly why they are so high: capacity Apple would otherwise own is being paid for as a running cost. Apple discloses no customer or partner funding of its capital spending, and it needs none; cash from operations covered capital spending about 16 times. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>The absorption scenarios test that cost structure. Holding fiscal 2026 operating expenses fixed at $75,539 million and the gross margin percentage unchanged, a 10% fall in net sales would cut operating income to about $134,703 million and the operating margin to 31.3%; a fall of one fifth would leave about $111,343 million, a 29.1% margin. If net sales were flat but research and development rose by another 32%, operating income would fall to about $143,418 million, a 30.0% margin. In every case Apple stays highly profitable. What moves its margin is operating cost, including the compute it rents, not idle plant. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="unit_economics_bridge" data-self="Apple" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Cash from operations&quot;,&quot;capital_head&quot;:&quot;Capital: capex and licences vs operating cash&quot;,&quot;absorption_head&quot;:&quot;Absorption: operating margin under stress&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Operating income&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. From margin to capital: the unit economics bridge</h3>
+    <p>Left: operating margin on the fiscal 2025 base and on the fiscal 2026 increment, with the incremental gross margin. Centre: fiscal 2026 capital spending and the growth in gross licensed intangibles against cash from operations. Right: operating income (shown in the income column) if sales fall or research costs rise again (estimates).</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-1"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating margin, fiscal 2026 over fiscal 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">39.9%</td><td>(158,063 - 133,050) / (478,834 - 416,161) = 25,013 / 62,673</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental gross margin, fiscal 2026 over fiscal 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">61.3%</td><td>(233,602 - 195,201) / (478,834 - 416,161)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental operating margin, September quarter year over year <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">26.7%</td><td>(35,631 - 32,427) / (114,477 - 102,466) = 3,204 / 12,011</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to net sales, fiscal 2026 (fiscal 2025: 3.06%) <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">1.89%</td><td>9,041 / 478,834; fiscal 2025 12,715 / 416,161</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return on capital, fiscal 2026, capital spending plus growth in gross licensed intangibles <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">~111% est.</td><td>gain in operating income (158,063 - 133,050) / (capital spending 9,041 + licensed intangibles gross 29,582 - 16,061); pre-tax, excludes working capital and rented compute</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Incremental pre-tax return on capital, fiscal 2026, capital spending only <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~277% est.</td><td>(158,063 - 133,050) / 9,041; pre-tax, same-period basis</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Customer or partner funding of capital spending <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">None disclosed</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Research and development, fiscal 2026, up 32% mainly on infrastructure-related costs including AI <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">$45.8 billion</td><td>45,765 / 1,000</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Licensed intangible assets, net, end of fiscal 2026 (fiscal 2025: $9.2 billion) <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">$20.9 billion</td><td>20,943 / 1,000</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Net sales</th><th class="num">Operating income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Fiscal 2025 operating margin, base</td><td class="num">32.0%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Fiscal 2026 incremental operating margin</td><td class="num">39.9%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Fiscal 2026 incremental gross margin</td><td class="num">61.3%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, fiscal 2026</td><td class="num">$9,041 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Growth in gross licensed intangibles</td><td class="num">$13,521 million</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Cash from operations, fiscal 2026</td><td class="num">$145,097 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Fiscal 2026, actual</td><td class="num">33.0%</td><td class="num">$478,834 million</td><td class="num">$158,063 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Net sales -10%, operating expenses and gross margin % held</td><td class="num">31.3%</td><td class="num">$430,951 million</td><td class="num">$134,703 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Net sales -20%, operating expenses and gross margin % held</td><td class="num">29.1%</td><td class="num">$383,067 million</td><td class="num">$111,343 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Flat net sales, research and development +32% again</td><td class="num">30.0%</td><td class="num">$478,834 million</td><td class="num">$143,418 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5. Method: Margins are operating income (or gross margin) over net sales from the fiscal 2026 fourth-quarter release, which carries both years. Absorption scenarios hold fiscal 2026 operating expenses of $75,539 million fixed and the gross margin percentage unchanged; the third scenario adds 32% to research and development on flat sales. Apple discloses no customer funding; the funding bar is Apple&#39;s own cash from operations.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>The build is capital-light and the reported returns are high, but this briefing makes no accretion claim because Apple publishes no cost of capital.</b> The proof of the model would be research and development growing more slowly than net sales again; the warning sign is the opposite, with the 26.7% September-quarter incremental margin becoming the norm as rented compute and memory get dearer. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain: where Apple plays</span>Apple owns devices, silicon and some data centers, rents the rest of its AI compute, and is testing ways to move inference onto customers&#39; own Macs.</h2>
+  <p>Apple&#39;s physical footprint in AI infrastructure is narrower than its market value suggests. It operates its own data centers: TrendForce names facilities in North Carolina and Arizona, and Data Center Dynamics reported in November that a man had been charged over an explosion at an electrical substation serving Apple&#39;s data center in Mesa, Arizona, an incident that caused $148,000 of damage. Apple assembles AI servers in Houston for its own use, designs the silicon in every device it sells, and reportedly co-develops a server chip with Broadcom. Beyond that it relies on third-party clouds, and its fixed lease obligations include data center space. <sup class="c"><a href="#s18">S18</a> <a href="#s21">S21</a> <a href="#s8">S8</a> <a href="#s5">S5</a></sup></p>
+  <p>The more distinctive part of the strategy is to move AI work off data centers altogether. Cloud News reports that Claris, Apple&#39;s software subsidiary, is privately testing Harbor, an app that turns a Mac with Apple silicon into an inference server for open-weight models and can link several Macs to pool their memory; Apple pulled the listing and has not announced it. The publication&#39;s own assessment is that a Mac cluster does not replace a GPU data center for training models or serving thousands of users, but can cover inference for a department or a small business while keeping data on the customer&#39;s own hardware. If that kind of local inference spreads, some enterprise demand that would otherwise go to rented GPU capacity is served by hardware Apple sells at a profit. <sup class="c"><a href="#s19">S19</a></sup></p>
+  <p>The wallet comparison shows how different Apple&#39;s position is. In their September quarters Microsoft spent $39.4 billion on property and equipment, Alphabet $51.4 billion, Amazon $77.3 billion and Meta $33.9 billion. Apple&#39;s implied September-quarter capital spending was $2,242 million, while its research and development for the quarter was $11.7 billion. The four builders spent between 38.3% and 52.5% of revenue on capital in the quarter, against 1.96% for Apple. That gap is the market Apple is not paying for directly: it rents a slice of the capacity those companies are building and is exposed to what they charge for it. Apple&#39;s own cloud purchases are not sized here, because Apple does not disclose them. <sup class="c"><a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="where_they_play" data-self="Apple" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. Where Apple plays in AI infrastructure</h3>
+    <p>Apple owns the device and silicon layers, some data centers and its own AI servers, and rents the rest of its compute from third-party clouds. Server and chip plans beyond Houston are press reports.</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Apple plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="key"><div><h4>Where Apple plays</h4><ol><li><span class="tag c">1</span><span><b>Own AI servers.</b> Advanced AI servers built and shipped from Apple&#39;s Houston facility; Apple builds custom servers for Private Cloud Compute and a Broadcom server chip is reported.</span></li><li><span class="tag c">2</span><span><b>Own data centers.</b> Apple operates its own data center infrastructure, including the Mesa, Arizona site.</span></li><li><span class="tag c">3</span><span><b>iCloud and Private Cloud Compute.</b> Cloud services that store customer content and will extend access to Apple Intelligence and Siri AI features.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Rented cloud capacity.</b> Apple relies on third-party cloud service providers for compute and storage beyond its own sites.</span></li><li><span class="tag e">B</span><span><b>Utility power.</b> Grid supply is utility-owned; a substation serving the Mesa site was damaged in an explosion.</span></li><li><span class="tag e">C</span><span><b>Customer-premises inference.</b> Harbor, in private testing, pools Macs into a local inference server, moving some work off data centers.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Own AI servers</td><td>plays</td><td>Advanced AI servers built and shipped from Apple&#39;s Houston facility; Apple builds custom servers for Private Cloud Compute and a Broadcom server chip is reported.</td></tr><tr><td>Own data centers</td><td>plays</td><td>Apple operates its own data center infrastructure, including the Mesa, Arizona site.</td></tr><tr><td>iCloud and Private Cloud Compute</td><td>plays</td><td>Cloud services that store customer content and will extend access to Apple Intelligence and Siri AI features.</td></tr><tr><td>Rented cloud capacity</td><td>adjacent</td><td>Apple relies on third-party cloud service providers for compute and storage beyond its own sites.</td></tr><tr><td>Utility power</td><td>adjacent</td><td>Grid supply is utility-owned; a substation serving the Mesa site was damaged in an explosion.</td></tr><tr><td>Customer-premises inference</td><td>adjacent</td><td>Harbor, in private testing, pools Macs into a local inference server, moving some work off data centers.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S5, S8, S16, S18, S19, S21.</figcaption>
+</figure>
+<figure id="fig-3" data-fig-index="3" data-fig-type="profit_pool" data-self="Apple" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Device platforms: buy or license AI compute&quot;,&quot;active_system&quot;:&quot;Hyperscale builders: own AI compute&quot;,&quot;compute&quot;:&quot;Server silicon&quot;},&quot;shift&quot;:&quot;On-device AI&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,3,4,5,6" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 4. Where the AI capital sits, and what on-device AI does to it</h3>
+    <p>Latest reported September quarters, US$ millions; not a market size. In this briefing the passive layer is device platforms that buy or license compute, active/system is the hyperscale builders that own it, and compute is server silicon. Apple&#39;s quarterly capital spending is derived (full year less nine months); Apple&#39;s purchases of third-party cloud compute are not sized because Apple does not disclose them.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="cells"><div class="cell"><span class="kind d">Derived</span><b>2,242</b><span class="it">Apple, September-quarter capital spending (full year less nine months) · Passive</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Apple, purchases of third-party cloud compute: Not disclosed: Apple does not break out what it pays cloud providers</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Baltra AI server chip with Broadcom (reported): Not sized: no source gives volumes or prices</span><span class="cpo">Own server silicon would reduce Apple&#39;s reliance on high-cost Nvidia GPUs, per TrendForce</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">M8 Ultra servers with NVLink Fusion (reported, not before 2029): Not sized: unconfirmed by Apple or Nvidia</span></div></div><ul class="cpo-key"><li><b>Apple, September-quarter research and development.</b> On-device AI: More inference on iPhones and Macs keeps Apple&#39;s owned data center capital small and shifts AI cost into operating expenses</li><li><b>Amazon, quarter purchases of property and equipment.</b> On-device AI: Local inference on customer devices trims some cloud inference demand; builder capital is sized mainly for training and cloud inference</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>On-device AI effect</th></tr></thead><tbody><tr><td>Passive</td><td>Apple, September-quarter research and development</td><td class="num">11,730</td><td>USD</td><td><span class="kind r">Reported</span></td><td>More inference on iPhones and Macs keeps Apple&#39;s owned data center capital small and shifts AI cost into operating expenses</td></tr><tr><td>Passive</td><td>Apple, September-quarter capital spending (full year less nine months)</td><td class="num">2,242</td><td>USD</td><td><span class="kind d">Derived</span></td><td></td></tr><tr><td>Passive</td><td>Apple, purchases of third-party cloud compute</td><td class="num">Not disclosed: Apple does not break out what it pays cloud providers</td><td>USD</td><td><span class="kind u">Not sized</span></td><td></td></tr><tr><td>Active / system</td><td>Amazon, quarter purchases of property and equipment</td><td class="num">77,259</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Local inference on customer devices trims some cloud inference demand; builder capital is sized mainly for training and cloud inference</td></tr><tr><td>Active / system</td><td>Alphabet, quarter purchases of property and equipment</td><td class="num">51,355</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Microsoft, quarter additions to property and equipment</td><td class="num">39,367</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Meta, quarter purchases of property and equipment</td><td class="num">33,942</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Baltra AI server chip with Broadcom (reported)</td><td class="num">Not sized: no source gives volumes or prices</td><td>USD</td><td><span class="kind u">Not sized</span></td><td>Own server silicon would reduce Apple&#39;s reliance on high-cost Nvidia GPUs, per TrendForce</td></tr><tr><td>Compute</td><td>M8 Ultra servers with NVLink Fusion (reported, not before 2029)</td><td class="num">Not sized: unconfirmed by Apple or Nvidia</td><td>USD</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S5, S9, S10, S11, S12, S16, S18. Method: Purchases of property and equipment from each company&#39;s September-quarter release. Apple&#39;s research and development is shown because Apple says its increase was driven by infrastructure costs including AI. Server-chip rows are press reports and are left unsized.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>The peer figure splits companies by how they pay for AI rather than ranking them on one bar. Device platforms, here Apple, Qualcomm and HP, sell hardware and buy or license compute; hyperscale builders, here Microsoft, Alphabet, Amazon and Meta, own it. On their latest reported quarters the builders grew between 12% and 26%, but each spent more than a third of revenue on capital to do it. Apple grew 12 percent with almost no capital and HP grew 9.3%. Qualcomm&#39;s revenue fell 8% as handset revenue dropped 26% to $5.1 billion; it renewed its long-term licence agreements with Apple during the year and is reiterating a fiscal 2027 data center revenue target of $5B, a sign that Apple&#39;s suppliers are looking to the builders for growth. <sup class="c"><a href="#s1">S1</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s14">S14</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="peers" data-self="Apple" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Device platforms: buy or license AI compute&quot;,&quot;active_system&quot;:&quot;Hyperscale builders: own AI compute&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:9.3,&quot;active_system&quot;:22}'>
+  <div class="fig-head">
+    <div><h3>Figure 5. Peers by layer: device platforms against hyperscale builders</h3>
+    <p>Latest reported quarter, revenue growth year over year in US dollars as reported; revenue not converted. Layers: passive here means device platforms that buy or license AI compute; active/system means hyperscale builders that own it. The layers are not ranked against each other.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Apple</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-4"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 9.3% · Active / system 22%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>Apple</td><td>Whole company</td><td>$114.5 billion</td><td>USD</td><td class="num">12%</td><td>reported</td><td>Fiscal quarter to September 2026; capital spending 1.96% of revenue</td></tr><tr><td>Passive</td><td>HP</td><td>Whole company</td><td>$16.0 billion</td><td>USD</td><td class="num">9.3%</td><td>reported</td><td>Fiscal quarter to October 2026</td></tr><tr><td>Passive</td><td>Qualcomm</td><td>Whole company</td><td>$10.3 billion</td><td>USD</td><td class="num">-8%</td><td>reported</td><td>Fiscal quarter to September 2026; handset revenue down 26%</td></tr><tr><td>Active / system</td><td>Meta</td><td>Whole company</td><td>$64.6 billion</td><td>USD</td><td class="num">26%</td><td>reported</td><td>Capital spending 52.5% of revenue</td></tr><tr><td>Active / system</td><td>Alphabet</td><td>Whole company</td><td>$127.6 billion</td><td>USD</td><td class="num">25%</td><td>reported</td><td>Capital spending 40.3% of revenue</td></tr><tr><td>Active / system</td><td>Microsoft</td><td>Whole company</td><td>$92.3 billion</td><td>USD</td><td class="num">19%</td><td>reported</td><td>Capital spending 42.7% of revenue</td></tr><tr><td>Active / system</td><td>Amazon</td><td>Whole company</td><td>$201.9 billion</td><td>USD</td><td class="num">12%</td><td>reported</td><td>Capital spending 38.3% of revenue</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S9, S10, S11, S12, S13, S14. Method: Layer medians use reported whole-company growth; none of these companies gives organic growth for the whole company. Capital intensity in the notes is Faraday arithmetic: quarter purchases of property and equipment over quarter revenue.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage of Apple multiplied in the second half, but most of it was about products; the operating signal grew more slowly and market commentary stayed a small share.</h2>
+  <p>Faraday&#39;s evidence pack holds 1,651 distinct headlines about Apple in the twelve months to early December. Monthly volume rose from 25 in January to 438 in October and 383 in November. Weighted by source tier, the operating signal (contracts, capacity, results, suppliers, servers and litigation) went from 10.35 in January to 46.55 in November, while market commentary went from 0.25 to 22.70. The largest component throughout the second half was product coverage, classed as other, which reached 204.20 in October around the autumn hardware launches. The weighted series therefore says Apple&#39;s operating story is gaining attention, but it is still a minority of what is written about the company. <sup class="c"><a href="#s15">S15</a></sup></p>
+  <p>The themes that recur in the operating headlines are the ones this briefing tracks: whether Apple will return to selling servers, Macs pitched as a cheaper alternative to renting data center capacity, memory prices rising as AI data centers bid for the same chips, and Apple&#39;s legal fight with OpenAI. On the last, TechCrunch reports that after Apple sued OpenAI over alleged theft of trade secrets, OpenAI countersued, accusing Apple of unlawfully pressuring vendors not to work with it as it prepared to enter the hardware market. Apple called the countersuit a transparent attempt to distract. The two companies had partnered in 2024 to integrate ChatGPT with Siri, so the dispute also closes off one obvious source of outside AI capability. <sup class="c"><a href="#s15">S15</a> <a href="#s20">S20</a></sup></p>
+  <p>The market read is that Apple benefits from not building. Headlines in the pack repeatedly set Apple against Nvidia for the title of most valuable company and present Apple&#39;s low capital spending as a strength while investors question returns on AI data centers elsewhere. The operating record supports the cash-flow half of that view. It does not yet answer the cost half: if rented compute and memory become dearer, the cost lands on Apple&#39;s income statement rather than on someone else&#39;s balance sheet, and the weighted signal will show it first as operating headlines about suppliers and pricing. <sup class="c"><a href="#s15">S15</a> <a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="signal_velocity" data-self="Apple" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and product coverage (other) in the data table. December is excluded because the window holds two days of it.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-5"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">25</td><td class="num">13.6</td><td class="num">10.35</td><td class="num">0.25</td><td class="num">3</td><td></td></tr><tr><td>2026-02</td><td class="num">14</td><td class="num">8.45</td><td class="num">6.65</td><td class="num">0</td><td class="num">1.8</td><td></td></tr><tr><td>2026-03</td><td class="num">19</td><td class="num">10.7</td><td class="num">6.85</td><td class="num">0.85</td><td class="num">3</td><td></td></tr><tr><td>2026-04</td><td class="num">27</td><td class="num">15.6</td><td class="num">10.05</td><td class="num">0.5</td><td class="num">5.05</td><td></td></tr><tr><td>2026-05</td><td class="num">26</td><td class="num">11.75</td><td class="num">4.95</td><td class="num">0.25</td><td class="num">6.55</td><td></td></tr><tr><td>2026-06</td><td class="num">59</td><td class="num">32.25</td><td class="num">16.35</td><td class="num">1.45</td><td class="num">14.45</td><td></td></tr><tr><td>2026-07</td><td class="num">156</td><td class="num">84.15</td><td class="num">28.4</td><td class="num">11.4</td><td class="num">44.35</td><td></td></tr><tr><td>2026-08</td><td class="num">138</td><td class="num">81.8</td><td class="num">20.45</td><td class="num">7.1</td><td class="num">54.25</td><td></td></tr><tr><td>2026-09</td><td class="num">343</td><td class="num">200</td><td class="num">41</td><td class="num">15.65</td><td class="num">143.35</td><td></td></tr><tr><td>2026-10</td><td class="num">438</td><td class="num">255.8</td><td class="num">40.25</td><td class="num">11.35</td><td class="num">204.2</td><td></td></tr><tr><td>2026-11</td><td class="num">383</td><td class="num">219.4</td><td class="num">46.55</td><td class="num">22.7</td><td class="num">150.15</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S15. Method: Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, results, suppliers, servers, litigation), market commentary (share price, ratings, offering) or other (mostly product coverage).</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Rented compute reprices.</b> If cloud providers and memory makers keep raising prices, research and development could again grow about 32% while sales stall. On fiscal 2026 numbers that alone would take the operating margin from 33.0% to about 30.0%, and the capital-light model would start to look like a margin squeeze.</p>
+  <p><b>Apple starts building in earnest.</b> If Baltra-based data centers or a commercial M8 Ultra server push capital spending toward hyperscaler levels, capital spending would leave the 1.89% band and the very high incremental returns estimated here would fall toward those of the builders.</p>
+  <p><b>The record year proves a peak.</b> Fiscal 2026 rested on a strong iPhone cycle and on tariff refunds. A 10% fall in net sales with costs held would cut the operating margin to about 31.3%, and the inventory build to $14.5 billion would turn from a hedge against component prices into a write-down risk.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Apple has chosen to rent rather than own its AI capacity, and fiscal 2026 shows the trade paying: capital spending fell to $9.0 billion while operating income rose by $25,013 million. The risk has moved from the balance sheet to the income statement, so the test is whether research spending, up 32%, keeps outrunning sales.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Apple is a large, price-sensitive buyer rather than a builder. Its annual report concedes reliance on a limited set of third-party cloud providers for compute and storage, while its own capital spending fell to $9.0 billion. Capacity sellers have pricing leverage today, but Apple&#39;s work on Mac-based and on-device inference gives it an exit for inference workloads, so expect it to favour flexible, shorter terms over long anchor commitments. <sup class="c"><a href="#s5">S5</a> <a href="#s1">S1</a> <a href="#s19">S19</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>The capital-light model produced a 39.9% incremental operating margin and cash from operations of $145.1 billion, enough to fund $86.4 billion of buybacks. The risk sits in operating costs: research and development grew 32% and intangible amortization is expected to reach $6.6 billion in fiscal 2027. Track research growth against sales growth every quarter; the September quarter&#39;s 26.7% incremental margin is the warning case. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>For chip, server and memory vendors Apple is both customer and competitor. It builds AI servers in Houston, reportedly co-develops a server chip with Broadcom and is reported to be evaluating Nvidia&#39;s NVLink Fusion for servers no earlier than 2029. Qualcomm&#39;s handset revenue fell 26% in its September quarter, and Apple says memory and storage costs are rising, which strengthens memory suppliers&#39; hand in pricing. <sup class="c"><a href="#s8">S8</a> <a href="#s18">S18</a> <a href="#s16">S16</a> <a href="#s13">S13</a> <a href="#s5">S5</a></sup></p></div>
+  </div>
+  <p class="basis col">Fiscal 2026 net sales of $479 billion, up 15.1%; incremental operating margin of 39.9%; capital spending at 1.89% of net sales against 38.3% to 52.5% of revenue for four hyperscale builders in their September quarters; research and development up 32%, mainly on infrastructure costs; licensed intangibles up to $20.9 billion from $9.2 billion. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Late January 2027, fiscal first-quarter results (est.)</span><div>Whether research and development again grows faster than net sales, and whether capital spending stays near the 1.89% of net sales seen in fiscal 2026. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">2027, Baltra-based data centers (est.)</span><div>TrendForce expects next-generation data centers powered by the Baltra chip to enter full-scale operation from 2027; a step up in Apple&#39;s capital spending would mark a shift from renting to building. <sup class="c"><a href="#s18">S18</a></sup></div></li>
+    <li><span class="when">Late October 2027, fiscal 2027 annual report (est.)</span><div>Apple expects intangible amortization of $6.6 billion in fiscal 2027, up from $4.9 billion; a further jump in licensed intangibles would confirm that AI capability is being bought through licences. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">2029, reported M8 Ultra server (est.)</span><div>Tom&#39;s Hardware, citing The Information, reports an Apple AI server with two or four M8 Ultra chips; a launch would make Apple a seller into data centers rather than only a buyer. <sup class="c"><a href="#s16">S16</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm">Apple fourth quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-02</td><td><span class="tier v">VRF</span></td><td>Fiscal 2026 and September-quarter results, balance sheet, cash flow</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000018/a8-kex991q3202606272026.htm">Apple third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-30</td><td><span class="tier v">VRF</span></td><td>June-quarter results and nine-month capital spending</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000011/a8-kex991q2202603282026.htm">Apple second quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-04-30</td><td><span class="tier v">VRF</span></td><td>March-quarter results</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000005/a8-kex991q1202612272025.htm">Apple first quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-01-29</td><td><span class="tier v">VRF</span></td><td>December-quarter results</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">Apple annual report on Form 10-K, fiscal year ended 26 September 2026</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Compute reliance, obligations, margins, R&amp;D, PP&amp;E, intangibles</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm">Apple Form 8-K, notes offering</a></td><td>2026-11-09</td><td><span class="tier v">VRF</span></td><td>Notes issued November 2026</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/320193/000114036126015711/ef20071035_8k.htm">Apple Form 8-K, chief executive transition</a></td><td>2026-04-20</td><td><span class="tier v">VRF</span></td><td>Leadership change</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.apple.com/newsroom/2026/08/apple-opens-advanced-manufacturing-center-in-houston/">Apple opens Advanced Manufacturing Center in Houston (Apple Newsroom)</a></td><td>2026-08-13</td><td><span class="tier v">VRF</span></td><td>Houston AI server production</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm">Microsoft first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Peer revenue, growth and capital spending</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm">Alphabet third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Peer revenue, growth and capital spending</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm">Amazon third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>Peer revenue, growth and capital spending</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm">Meta Reports Third Quarter 2026 Results (Form 8-K exhibit 99.1)</a></td><td>2026-10-21</td><td><span class="tier v">VRF</span></td><td>Peer revenue, growth and capital spending</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/804328/000080432826000127/qcom092726erex991.htm">Qualcomm fourth quarter and fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-04</td><td><span class="tier v">VRF</span></td><td>Peer revenue, handset revenue, Apple licence renewal</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.sec.gov/Archives/edgar/data/47217/000004721726000054/hp103126exhibit991q426.htm">HP Inc. fiscal 2026 fourth quarter results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-24</td><td><span class="tier v">VRF</span></td><td>Peer revenue and growth</td></tr>
+    <tr id="s15"><td>S15</td><td>Faraday evidence pack: Apple, weighted signal velocity</td><td>2026-12-02</td><td><span class="tier v">VRF</span></td><td>Headline counts and weighted velocity</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/apple-eyes-nvidia-nvlink-to-power-its-new-custom-m8-ultra-ai-servers-historically-bitter-rivals-reportedly-team-up-for-2029-data-center-push">Apple eyes Nvidia NVLink to power its new custom M8 Ultra AI servers (Tom&#39;s Hardware)</a></td><td>2026-09-17</td><td><span class="tier">SRC</span></td><td>Reported M8 Ultra server plan</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.mobileworldlive.com/apple/apple-mulls-move-into-ai-server-market-using-nvidia-gear/">Apple mulls move into AI server market using Nvidia gear (Mobile World Live)</a></td><td>2026-09-17</td><td><span class="tier">SRC</span></td><td>Reported server plan, possible cancellation</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://www.trendforce.com/news/2026/04/08/news-apple-reportedly-sources-glass-substrate-samples-directly-signaling-further-in-house-ai-server-chip-push/">Apple reportedly sources glass substrate samples directly, signaling further in-house AI server chip push (TrendForce)</a></td><td>2026-04-08</td><td><span class="tier">SRC</span></td><td>Baltra chip and data center plans</td></tr>
+    <tr id="s19"><td>S19</td><td><a href="https://cloudnews.tech/harbor-apple-tests-a-private-ai-server-running-on-clustered-macs/">Harbor: Apple tests a private AI server running on clustered Macs (Cloud News)</a></td><td>2026-11-16</td><td><span class="tier">SRC</span></td><td>Mac-based local inference</td></tr>
+    <tr id="s20"><td>S20</td><td><a href="https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/">OpenAI&#39;s new countersuit accuses Apple of unlawfully pressuring vendors (TechCrunch)</a></td><td>2026-11-28</td><td><span class="tier">SRC</span></td><td>OpenAI litigation</td></tr>
+    <tr id="s21"><td>S21</td><td><a href="https://www.datacenterdynamics.com/en/news/man-charged-over-explosion-at-electrical-substation-serving-apple-data-center-in-mesa-arizona/">Man charged over explosion at electrical substation serving Apple data center in Mesa, Arizona (Data Center Dynamics)</a></td><td>2026-11-25</td><td><span class="tier">SRC</span></td><td>Mesa data center substation incident</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>21</b><span>sources cited</span></div>
+    <div><b>15</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>1628</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>6</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">$9.0 billion = 9041 / 1000 (inputs: 9,041 S1); $12.7 billion = 12715 / 1000 (inputs: 12,715 S1); 1.89% = 9041 / 478834 (inputs: 9,041 S1, 478,834 S1); 3.06% = 12715 / 416161 (inputs: 12,715 S1, 416,161 S1); 15.1% = (478834 - 416161) / 416161 (inputs: 478,834 S1, 416,161 S1); $62,673 million = 478834 - 416161 (inputs: 478,834 S1, 416,161 S1); $25,013 million = 158063 - 133050 (inputs: 158,063 S1, 133,050 S1); 39.9% = (158063 - 133050) / (478834 - 416161) (inputs: 158,063 S1, 133,050 S1, 478,834 S1, 416,161 S1); 61.3% = (233602 - 195201) / (478834 - 416161) (inputs: 233,602 S1, 195,201 S1, 478,834 S1, 416,161 S1); 26.7% = (35631 - 32427) / (114477 - 102466) (inputs: 35,631 S1, 32,427 S1, 114,477 S1, 102,466 S1); 32.3% = (11730 - 8866) / 8866 (inputs: 11,730 S1, 8,866 S1); $45.8 billion = 45765 / 1000 (inputs: 45,765 S5); $20.9 billion = 20943 / 1000 (inputs: 20,943 S5); $9.2 billion = 9179 / 1000 (inputs: 9,179 S5); $13,521 million = 29582 - 16061 (inputs: 29,582 S5, 16,061 S5); 111% = (158063 - 133050) / (9041 + 29582 - 16061) (inputs: 158,063 S1, 133,050 S1, 9,041 S1, 29,582 S5, 16,061 S5); 277% = (158063 - 133050) / 9041 (inputs: 158,063 S1, 133,050 S1, 9,041 S1); 33.0% = 158063 / 478834 (inputs: 158,063 S1, 478,834 S1); 32.0% = 133050 / 416161 (inputs: 133,050 S1, 416,161 S1); $430,951 million = 478834 * 0.9 (inputs: 478,834 S1); $134,703 million = 233602 * 0.9 - 75539 (inputs: 233,602 S1, 75,539 S1); 31.3% = (233602 * 0.9 - 75539) / (478834 * 0.9) (inputs: 233,602 S1, 75,539 S1, 478,834 S1); $383,067 million = 478834 * 0.8 (inputs: 478,834 S1); $111,343 million = 233602 * 0.8 - 75539 (inputs: 233,602 S1, 75,539 S1); 29.1% = (233602 * 0.8 - 75539) / (478834 * 0.8) (inputs: 233,602 S1, 75,539 S1, 478,834 S1); $143,418 million = 158063 - 45765 * 0.32 (inputs: 158,063 S1, 45,765 S5); 30.0% = (158063 - 45765 * 0.32) / 478834 (inputs: 158,063 S1, 45,765 S5, 478,834 S1); $86.4 billion = 86390 / 1000 (inputs: 86,390 S1); $7.5 billion = (500000000 + 750000000 + 1000000000 + 1000000000 + 1000000000 + 1250000000 + 2000000000) / 1000000000 (inputs: $500,000,000 S6, $750,000,000 S6, $1,000,000,000 S6, $1,250,000,000 S6, $2,000,000,000 S6); $2,242 million = 9041 - 6799 (inputs: 9,041 S1, 6,799 S2); 2,242 = 9041 - 6799 (inputs: 9,041 S1, 6,799 S2); 1.96% = (9041 - 6799) / 114477 (inputs: 9,041 S1, 6,799 S2, 114,477 S1); 42.7% = 39367 / 92279 (inputs: 39,367 S9, 92,279 S9); 40.3% = 51355 / 127577 (inputs: 51,355 S10, 127,577 S10); 38.3% = 77259 / 201944 (inputs: 77,259 S11, 201,944 S11); 52.5% = 33942 / 64601 (inputs: 33,942 S12, 64,601 S12); 18.0% = (132175 - 112010) / 112010 (inputs: 132,175 S1, 112,010 S1); 28.0% = (82378 - 64377) / 64377 (inputs: 82,378 S1, 64,377 S1); $145.1 billion = 145097 / 1000 (inputs: 145,097 S1); $111.5 billion = 111482 / 1000 (inputs: 111,482 S1); $132.2 billion = 132175 / 1000 (inputs: 132,175 S1); $112.0 billion = 112010 / 1000 (inputs: 112,010 S1); $158.1 billion = 158063 / 1000 (inputs: 158,063 S1); $133.1 billion = 133050 / 1000 (inputs: 133,050 S1); $123.3 billion = 123301 / 1000 (inputs: 123,301 S1); $109.2 billion = 109158 / 1000 (inputs: 109,158 S1); $254.1 billion = 254098 / 1000 (inputs: 254,098 S1); 21.2% = (254098 - 209586) / 209586 (inputs: 254,098 S1, 209,586 S1); $14.5 billion = 14541 / 1000 (inputs: 14,541 S1); $5.7 billion = 5718 / 1000 (inputs: 5,718 S1); $129.9 billion = 129935 / 1000 (inputs: 129,935 S5); $125.8 billion = 125848 / 1000 (inputs: 125,848 S5); $6.6 billion = 6617 / 1000 (inputs: 6,617 S5); $39.4 billion = 39367 / 1000 (inputs: 39,367 S9); $51.4 billion = 51355 / 1000 (inputs: 51,355 S10); $77.3 billion = 77259 / 1000 (inputs: 77,259 S11); $33.9 billion = 33942 / 1000 (inputs: 33,942 S12); $11.7 billion = 11730 / 1000 (inputs: 11,730 S1); $5.1 billion = 5137 / 1000 (inputs: 5,137 S13); $10.3 billion = 10322 / 1000 (inputs: 10,322 S13); $64.6 billion = 64601 / 1000 (inputs: 64,601 S12); $9,041 million = 9041 (inputs: 9,041 S1); $145,097 million = 145097 (inputs: 145,097 S1); $478,834 million = 478834 (inputs: 478,834 S1); $158,063 million = 158063 (inputs: 158,063 S1); $75,539 million = 75539 (inputs: 75,539 S1); 16 = 145097 / 9041 (inputs: 145,097 S1, 9,041 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_1f3870be274f6c49","title":"Apple: renting the AI build-out","subtitle":"The most valuable device maker spends less on plant each year while its AI bill moves into operating costs and licences","punchline":"Apple pays for AI as a running cost rather than a build. Cloud and memory suppliers gain pricing power over it; investors get the cash today and carry the margin risk if rented capacity reprices.","tier":"standard","as_of":"2026-12-02","byline":"Faraday Intelligence","thesis":"Apple is the one technology giant that rents its AI capacity instead of building it. Fiscal 2026 capital spending fell to $9.0 billion, 1.89% of net sales, while research and development rose 32% on infrastructure costs and licensed intangibles more than doubled. That kept the incremental operating margin near 40% and cash returns intact, but it leaves Apple paying market prices for cloud compute and memory just as AI demand tightens both.","tiles":[{"value":"$9.0B","label":"Capital spending in fiscal 2026, 1.89% of net sales, down from $12.7 billion","cites":["S1"]},{"value":"$45.8B","label":"Research and development in fiscal 2026, up 32%, mainly on infrastructure costs including AI","cites":["S5"]},{"value":"$20.9B","label":"Licensed intangible assets, net, at fiscal year-end, up from $9.2 billion","cites":["S5"]},{"value":"39.9%","label":"Incremental operating margin, fiscal 2026 over fiscal 2025","cites":["S1"]}],"sections":[{"heading":"The order book: Apple buys AI capacity rather than building it","kicker":"Apple publishes no backlog. Its demand evidence is what it has committed to buy, and in fiscal 2026 that shifted from owned plant toward contracts, licences and rented compute.","paragraphs":[{"text":"Apple does not publish an order book, so the closest equivalent is the set of purchases it has committed to make. At the end of fiscal 2026 it had manufacturing purchase obligations of $89.7 billion, with $82.7 billion payable within 12 months, covering the components and final assembly behind the products it sells. Other purchase obligations, which the annual report says cover supplier arrangements, licensed content and intellectual property, distribution rights and the acquisition of capital assets, were $27.3 billion, with $9.9 billion due within 12 months. Fixed lease payment obligations, which include data center space alongside corporate, manufacturing and retail sites, were $17.8 billion. None of these is split out for data centers or for AI, and Apple discloses no take-or-pay commitment to any named cloud provider.","cites":["S5"]},{"text":"What the annual report says in words is more telling than the tables. Apple writes that its business, including its artificial intelligence and machine learning offerings, depends on access to sufficient compute capacity and storage resources, and that in addition to its own data center infrastructure it relies on third-party cloud service providers to meet those needs. It warns that there are limited third-party providers that can reliably meet such demand and that it may be unable to secure sufficient capacity on commercially reasonable terms, or at all. Elsewhere it lists commitments to secure data center capacity, components, equipment and energy resources among its investments in artificial intelligence. In plain terms, Apple is a buyer in the same constrained market as every AI laboratory, but it has chosen to buy much of its capacity from others rather than build it.","cites":["S5"]},{"text":"Apple does build some AI hardware itself. In August it opened an Advanced Manufacturing Center inside the Houston facility that builds and ships its advanced AI servers, and Tim Cook said Apple had invested hundreds of millions of dollars there in less than nine months, standing up a factory and shipping the first AI servers off the line. Apple ties the site to a $600 billion United States commitment it announced the year before, which it says it and its American Manufacturing Program partners are now investing against. That figure is a multi-year United States investment pledge, not a contracted purchase, and no minimum spend is published. Tom's Hardware and Mobile World Live, both citing The Information, report that Apple is weighing a commercial AI server built on two or four of its planned M8 Ultra chips, possibly linked with Nvidia's NVLink Fusion, that would not arrive before 2029. The report says the effort could still be cancelled, and neither company has confirmed it.","cites":["S8","S16","S17"]},{"text":"TrendForce, citing Korean press, reports that Apple is developing an AI server chip codenamed Baltra with Broadcom, to be made on TSMC's 3nm N3E process and deployed first in Private Cloud Compute, and that next-generation data centers using it are expected to enter full-scale operation from 2027. These are secondary reports and should be read as intentions, not commitments. The disclosed fact is simpler and more useful to a buyer or seller of capacity: Apple's capital spending fell in fiscal 2026 while the costs it books for infrastructure and licensed technology rose. The rest of this briefing puts numbers on that shift.","cites":["S18","S5"]}]},{"heading":"The numbers","kicker":"A record year: net sales up 15.1% to $479 billion, with the margin gain coming from mix, tariff refunds and Services rather than from new capital.","paragraphs":[{"text":"Apple's fiscal 2026, which ended on September 26, 2026, was the largest in its history. Net sales were $479 billion, up 15.1%, and net income was $132.2 billion, up 18.0% from $112.0 billion. Each quarter set a record for its season: the December quarter brought revenue of $143.8 billion, up 16 percent; the March quarter $111.2 billion, up 17 percent; the June quarter $109.4 billion, up 16 percent; and the September quarter $114.5 billion, up 12 percent. iPhone carried the year, with net sales of $254.1 billion, up 21.2%, and Services rose to $123.3 billion from $109.2 billion. Greater China, Apple's third-largest segment, grew 28.0%. The installed base passed 2.5 billion active devices in the December quarter, which is the audience any on-device AI strategy is sold to.","cites":["S1","S2","S3","S4"]},{"text":"Margins widened, but not for reasons that needed capital. Total gross margin was 48.8% against 46.9%, with Products at 39.3% and Services at 76.2%. Apple attributes the Products gain to product mix and tariff refunds, partly offset by higher costs including memory, and the quarterly releases quantify the refunds: approximately 2 percentage points of the 50.1 percent gross margin in the June quarter and approximately 1 percentage point of the 47.9 percent margin in the September quarter. Operating income rose to $158.1 billion from $133.1 billion. The annual report warns that gross margins will be subject to volatility and downward pressure, and that Apple expects supply constraints and rising costs to intensify for memory and storage components.","cites":["S5","S2","S1"]},{"text":"Cash from operations was $145.1 billion against $111.5 billion. Apple spent $86.4 billion repurchasing its shares and $15.7 billion on dividends, and in April it announced a new repurchase program of up to $100 billion. Inventories rose to $14.5 billion from $5.7 billion, which is consistent with buying components ahead of rising prices, although Apple does not give that reason. After issuing no term debt during fiscal 2026, it sold $7.5 billion of new notes in seven tranches on November 9, 2026, maturing between 2028 and 2036. It ended the fiscal year with $136.9 billion of cash, cash equivalents and marketable securities against $78.7 billion of fixed-rate notes outstanding.","cites":["S1","S5","S6"]},{"text":"Leadership changed during the year. Tim Cook moved to Executive Chair and John Ternus, who ran hardware engineering, became chief executive on September 1, 2026, with Art Levinson becoming Lead Independent Director. His background matters for this briefing: Tom's Hardware reports that the AI server project was backed by Ternus while he headed hardware engineering, which makes a future shift from renting to building more plausible than it would have been a year ago, though still unannounced.","cites":["S7","S16"]}]},{"heading":"Unit economics: margin without the capital","kicker":"Each extra dollar of sales earned almost 40 cents of operating profit while capital spending fell to 1.89% of sales; the cost of AI is landing in operating expenses and licences instead.","paragraphs":[{"text":"On the full year, each extra dollar of net sales carried 61.3 cents of gross margin and 39.9 cents of operating income: net sales rose $62,673 million and operating income rose $25,013 million. That incremental operating margin is well above the 33.0% average operating margin for the year, so growth raised profitability. The September quarter was weaker. Its incremental operating margin was 26.7%, because research and development rose 32.3% year over year while net sales rose 12 percent.","cites":["S1"]},{"text":"Capital intensity moved the other way from every large AI spender. Payments for property, plant and equipment were $9.0 billion in fiscal 2026, down from $12.7 billion, or 1.89% of net sales against 3.06% a year earlier. Depreciation on property, plant and equipment was $8.7 billion, so the fixed-asset base is roughly standing still: gross property, plant and equipment rose only to $129.9 billion from $125.8 billion. For a company of Apple's size this is a maintenance level of investment, not an AI build-out.","cites":["S1","S5"]},{"text":"The AI bill shows up elsewhere. Research and development rose 32% to $45.8 billion, 10% of net sales against 8%, and Apple says the increase was primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses. Licensed intangible assets, net of amortization, rose to $20.9 billion from $9.2 billion, and the gross licensed balance grew by $13,521 million. Amortization of intangible assets was $4.9 billion against $3.7 billion, and Apple expects $6.6 billion in fiscal 2027. Apple does not say what it licensed. The direction is what matters: Apple is paying for AI through expense lines and licences that scale with use, not through owned data centers that would appear as capital spending.","cites":["S5"]},{"text":"A same-period return on capital puts the point in numbers, with the caveat that it is an estimate. The rise in operating income of $25,013 million against fiscal 2026 capital spending of $9,041 million gives a pre-tax incremental return of about 277%. Counting the growth in gross licensed intangibles as capital as well, the return is about 111%. Both ignore taxes, working capital and the rented compute that sits inside research and development, which is exactly why they are so high: capacity Apple would otherwise own is being paid for as a running cost. Apple discloses no customer or partner funding of its capital spending, and it needs none; cash from operations covered capital spending about 16 times.","cites":["S1","S5"]},{"text":"The absorption scenarios test that cost structure. Holding fiscal 2026 operating expenses fixed at $75,539 million and the gross margin percentage unchanged, a 10% fall in net sales would cut operating income to about $134,703 million and the operating margin to 31.3%; a fall of one fifth would leave about $111,343 million, a 29.1% margin. If net sales were flat but research and development rose by another 32%, operating income would fall to about $143,418 million, a 30.0% margin. In every case Apple stays highly profitable. What moves its margin is operating cost, including the compute it rents, not idle plant.","cites":["S1","S5"]}]},{"heading":"Capacity and the value chain: where Apple plays","kicker":"Apple owns devices, silicon and some data centers, rents the rest of its AI compute, and is testing ways to move inference onto customers' own Macs.","paragraphs":[{"text":"Apple's physical footprint in AI infrastructure is narrower than its market value suggests. It operates its own data centers: TrendForce names facilities in North Carolina and Arizona, and Data Center Dynamics reported in November that a man had been charged over an explosion at an electrical substation serving Apple's data center in Mesa, Arizona, an incident that caused $148,000 of damage. Apple assembles AI servers in Houston for its own use, designs the silicon in every device it sells, and reportedly co-develops a server chip with Broadcom. Beyond that it relies on third-party clouds, and its fixed lease obligations include data center space.","cites":["S18","S21","S8","S5"]},{"text":"The more distinctive part of the strategy is to move AI work off data centers altogether. Cloud News reports that Claris, Apple's software subsidiary, is privately testing Harbor, an app that turns a Mac with Apple silicon into an inference server for open-weight models and can link several Macs to pool their memory; Apple pulled the listing and has not announced it. The publication's own assessment is that a Mac cluster does not replace a GPU data center for training models or serving thousands of users, but can cover inference for a department or a small business while keeping data on the customer's own hardware. If that kind of local inference spreads, some enterprise demand that would otherwise go to rented GPU capacity is served by hardware Apple sells at a profit.","cites":["S19"]},{"text":"The wallet comparison shows how different Apple's position is. In their September quarters Microsoft spent $39.4 billion on property and equipment, Alphabet $51.4 billion, Amazon $77.3 billion and Meta $33.9 billion. Apple's implied September-quarter capital spending was $2,242 million, while its research and development for the quarter was $11.7 billion. The four builders spent between 38.3% and 52.5% of revenue on capital in the quarter, against 1.96% for Apple. That gap is the market Apple is not paying for directly: it rents a slice of the capacity those companies are building and is exposed to what they charge for it. Apple's own cloud purchases are not sized here, because Apple does not disclose them.","cites":["S9","S10","S11","S12","S1","S2"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"The peer figure splits companies by how they pay for AI rather than ranking them on one bar. Device platforms, here Apple, Qualcomm and HP, sell hardware and buy or license compute; hyperscale builders, here Microsoft, Alphabet, Amazon and Meta, own it. On their latest reported quarters the builders grew between 12% and 26%, but each spent more than a third of revenue on capital to do it. Apple grew 12 percent with almost no capital and HP grew 9.3%. Qualcomm's revenue fell 8% as handset revenue dropped 26% to $5.1 billion; it renewed its long-term licence agreements with Apple during the year and is reiterating a fiscal 2027 data center revenue target of $5B, a sign that Apple's suppliers are looking to the builders for growth.","cites":["S1","S9","S10","S11","S12","S13","S14"]}]},{"heading":"Market dynamics","kicker":"Coverage of Apple multiplied in the second half, but most of it was about products; the operating signal grew more slowly and market commentary stayed a small share.","paragraphs":[{"text":"Faraday's evidence pack holds 1,651 distinct headlines about Apple in the twelve months to early December. Monthly volume rose from 25 in January to 438 in October and 383 in November. Weighted by source tier, the operating signal (contracts, capacity, results, suppliers, servers and litigation) went from 10.35 in January to 46.55 in November, while market commentary went from 0.25 to 22.70. The largest component throughout the second half was product coverage, classed as other, which reached 204.20 in October around the autumn hardware launches. The weighted series therefore says Apple's operating story is gaining attention, but it is still a minority of what is written about the company.","cites":["S15"]},{"text":"The themes that recur in the operating headlines are the ones this briefing tracks: whether Apple will return to selling servers, Macs pitched as a cheaper alternative to renting data center capacity, memory prices rising as AI data centers bid for the same chips, and Apple's legal fight with OpenAI. On the last, TechCrunch reports that after Apple sued OpenAI over alleged theft of trade secrets, OpenAI countersued, accusing Apple of unlawfully pressuring vendors not to work with it as it prepared to enter the hardware market. Apple called the countersuit a transparent attempt to distract. The two companies had partnered in 2024 to integrate ChatGPT with Siri, so the dispute also closes off one obvious source of outside AI capability.","cites":["S15","S20"]},{"text":"The market read is that Apple benefits from not building. Headlines in the pack repeatedly set Apple against Nvidia for the title of most valuable company and present Apple's low capital spending as a strength while investors question returns on AI data centers elsewhere. The operating record supports the cash-flow half of that view. It does not yet answer the cost half: if rented compute and memory become dearer, the cost lands on Apple's income statement rather than on someone else's balance sheet, and the weighted signal will show it first as operating headlines about suppliers and pricing.","cites":["S15","S1"]}]}],"figures":[{"type":"financials","title":"Apple net sales and net income, by quarter","caption":"$ millions, GAAP, fiscal quarters ending late December, March, June and September. The September 2026 quarter includes a favorable impact of approximately 1 percentage point of gross margin from tariff refunds; the June 2026 quarter about 2 points.","cites":["S1","S2","S3","S4"],"rows":[{"period":"Dec 2024 qtr","sales":124300,"net_income":36330},{"period":"Mar 2025 qtr","sales":95359,"net_income":24780},{"period":"Jun 2025 qtr","sales":94036,"net_income":23434},{"period":"Sep 2025 qtr","sales":102466,"net_income":27466},{"period":"Dec 2025 qtr","sales":143756,"net_income":42097},{"period":"Mar 2026 qtr","sales":111184,"net_income":29578},{"period":"Jun 2026 qtr","sales":109417,"net_income":29789},{"period":"Sep 2026 qtr","sales":114477,"net_income":30711}]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: operating margin on the fiscal 2025 base and on the fiscal 2026 increment, with the incremental gross margin. Centre: fiscal 2026 capital spending and the growth in gross licensed intangibles against cash from operations. Right: operating income (shown in the income column) if sales fall or research costs rise again (estimates).","method":"Margins are operating income (or gross margin) over net sales from the fiscal 2026 fourth-quarter release, which carries both years. Absorption scenarios hold fiscal 2026 operating expenses of $75,539 million fixed and the gross margin percentage unchanged; the third scenario adds 32% to research and development on flat sales. Apple discloses no customer funding; the funding bar is Apple's own cash from operations.","cites":["S1","S5"],"labels":{"funding":"Cash from operations","capital_head":"Capital: capex and licences vs operating cash","absorption_head":"Absorption: operating margin under stress","series":{"sales":"Net sales","net_income":"Operating income"},"margin":"operating margin"},"rows":[{"panel":"margin","label":"Fiscal 2025 operating margin, base","value":"32.0%","kind":"derived"},{"panel":"margin","label":"Fiscal 2026 incremental operating margin","value":"39.9%","kind":"derived"},{"panel":"margin","label":"Fiscal 2026 incremental gross margin","value":"61.3%","kind":"derived"},{"panel":"capital","role":"capex","label":"Capital spending, fiscal 2026","value":"$9,041 million","kind":"reported"},{"panel":"capital","role":"capex","label":"Growth in gross licensed intangibles","value":"$13,521 million","kind":"derived"},{"panel":"capital","role":"funding","label":"Cash from operations, fiscal 2026","value":"$145,097 million","kind":"reported"},{"panel":"absorption","label":"Fiscal 2026, actual","sales":"$478,834 million","net_income":"$158,063 million","margin":"33.0%","kind":"reported"}]},{"type":"where_they_play","title":"Where Apple plays in AI infrastructure","caption":"Apple owns the device and silicon layers, some data centers and its own AI servers, and rents the rest of its compute from third-party clouds. Server and chip plans beyond Houston are press reports.","cites":["S5","S8","S16","S18","S19","S21"],"rows":[{"area":"compute","role":"plays","label":"Own AI servers","note":"Advanced AI servers built and shipped from Apple's Houston facility; Apple builds custom servers for Private Cloud Compute and a Broadcom server chip is reported."},{"area":"building_shell","role":"plays","label":"Own data centers","note":"Apple operates its own data center infrastructure, including the Mesa, Arizona site."},{"area":"storage","role":"plays","label":"iCloud and Private Cloud Compute","note":"Cloud services that store customer content and will extend access to Apple Intelligence and Siri AI features."},{"area":"rack_row","role":"adjacent","label":"Rented cloud capacity","note":"Apple relies on third-party cloud service providers for compute and storage beyond its own sites."},{"area":"power_train","role":"adjacent","label":"Utility power","note":"Grid supply is utility-owned; a substation serving the Mesa site was damaged in an explosion."},{"area":"main_distribution","role":"adjacent","label":"Customer-premises inference","note":"Harbor, in private testing, pools Macs into a local inference server, moving some work off data centers."}]},{"type":"profit_pool","title":"Where the AI capital sits, and what on-device AI does to it","caption":"Latest reported September quarters, US$ millions; not a market size. In this briefing the passive layer is device platforms that buy or license compute, active/system is the hyperscale builders that own it, and compute is server silicon. Apple's quarterly capital spending is derived (full year less nine months); Apple's purchases of third-party cloud compute are not sized because Apple does not disclose them.","method":"Purchases of property and equipment from each company's September-quarter release. Apple's research and development is shown because Apple says its increase was driven by infrastructure costs including AI. Server-chip rows are press reports and are left unsized.","cites":["S1","S2","S5","S9","S10","S11","S12","S16","S18"],"labels":{"layers":{"passive":"Device platforms: buy or license AI compute","active_system":"Hyperscale builders: own AI compute","compute":"Server silicon"},"shift":"On-device AI"},"rows":[{"layer":"passive","item":"Apple, September-quarter research and development","value":"11,730","unit":"USD","kind":"reported","cpo_effect":"More inference on iPhones and Macs keeps Apple's owned data center capital small and shifts AI cost into operating expenses"},{"layer":"passive","item":"Apple, September-quarter capital spending (full year less nine months)","value":"2,242","unit":"USD","kind":"derived","cpo_effect":""},{"layer":"passive","item":"Apple, purchases of third-party cloud compute","value":"Not disclosed: Apple does not break out what it pays cloud providers","unit":"USD","kind":"unsized","cpo_effect":""},{"layer":"active_system","item":"Amazon, quarter purchases of property and equipment","value":"77,259","unit":"USD","kind":"reported","cpo_effect":"Local inference on customer devices trims some cloud inference demand; builder capital is sized mainly for training and cloud inference"},{"layer":"active_system","item":"Alphabet, quarter purchases of property and equipment","value":"51,355","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Microsoft, quarter additions to property and equipment","value":"39,367","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Meta, quarter purchases of property and equipment","value":"33,942","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Baltra AI server chip with Broadcom (reported)","value":"Not sized: no source gives volumes or prices","unit":"USD","kind":"unsized","cpo_effect":"Own server silicon would reduce Apple's reliance on high-cost Nvidia GPUs, per TrendForce"},{"layer":"compute","item":"M8 Ultra servers with NVLink Fusion (reported, not before 2029)","value":"Not sized: unconfirmed by Apple or Nvidia","unit":"USD","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer: device platforms against hyperscale builders","caption":"Latest reported quarter, revenue growth year over year in US dollars as reported; revenue not converted. Layers: passive here means device platforms that buy or license AI compute; active/system means hyperscale builders that own it. The layers are not ranked against each other.","method":"Layer medians use reported whole-company growth; none of these companies gives organic growth for the whole company. Capital intensity in the notes is Faraday arithmetic: quarter purchases of property and equipment over quarter revenue.","cites":["S1","S2","S9","S10","S11","S12","S13","S14"],"labels":{"layers":{"passive":"Device platforms: buy or license AI compute","active_system":"Hyperscale builders: own AI compute"}},"rows":[{"company":"Apple","segment":"Whole company","layer":"passive","currency":"USD","growth":12,"growth_basis":"reported","revenue":"$114.5 billion","note":"Fiscal quarter to September 2026; capital spending 1.96% of revenue"},{"company":"HP","segment":"Whole company","layer":"passive","currency":"USD","growth":9.3,"growth_basis":"reported","revenue":"$16.0 billion","note":"Fiscal quarter to October 2026"},{"company":"Qualcomm","segment":"Whole company","layer":"passive","currency":"USD","growth":-8,"growth_basis":"reported","revenue":"$10.3 billion","note":"Fiscal quarter to September 2026; handset revenue down 26%"},{"company":"Meta","segment":"Whole company","layer":"active_system","currency":"USD","growth":26,"growth_basis":"reported","revenue":"$64.6 billion","note":"Capital spending 52.5% of revenue"},{"company":"Alphabet","segment":"Whole company","layer":"active_system","currency":"USD","growth":25,"growth_basis":"reported","revenue":"$127.6 billion","note":"Capital spending 40.3% of revenue"},{"company":"Microsoft","segment":"Whole company","layer":"active_system","currency":"USD","growth":19,"growth_basis":"reported","revenue":"$92.3 billion","note":"Capital spending 42.7% of revenue"},{"company":"Amazon","segment":"Whole company","layer":"active_system","currency":"USD","growth":12,"growth_basis":"reported","revenue":"$201.9 billion","note":"Capital spending 38.3% of revenue"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and product coverage (other) in the data table. December is excluded because the window holds two days of it.","method":"Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, results, suppliers, servers, litigation), market commentary (share price, ratings, offering) or other (mostly product coverage).","cites":["S15"],"rows":[{"month":"2026-01","raw":25,"weighted":13.6,"by_theme":{"operating":10.35,"market":0.25,"other":3}},{"month":"2026-02","raw":14,"weighted":8.45,"by_theme":{"operating":6.65,"market":0,"other":1.8}},{"month":"2026-03","raw":19,"weighted":10.7,"by_theme":{"operating":6.85,"market":0.85,"other":3}},{"month":"2026-04","raw":27,"weighted":15.6,"by_theme":{"operating":10.05,"market":0.5,"other":5.05}},{"month":"2026-05","raw":26,"weighted":11.75,"by_theme":{"operating":4.95,"market":0.25,"other":6.55}},{"month":"2026-06","raw":59,"weighted":32.25,"by_theme":{"operating":16.35,"market":1.45,"other":14.45}},{"month":"2026-07","raw":156,"weighted":84.15,"by_theme":{"operating":28.4,"market":11.4,"other":44.35}},{"month":"2026-08","raw":138,"weighted":81.8,"by_theme":{"operating":20.45,"market":7.1,"other":54.25}},{"month":"2026-09","raw":343,"weighted":200,"by_theme":{"operating":41,"market":15.65,"other":143.35}},{"month":"2026-10","raw":438,"weighted":255.8,"by_theme":{"operating":40.25,"market":11.35,"other":204.2}},{"month":"2026-11","raw":383,"weighted":219.4,"by_theme":{"operating":46.55,"market":22.7,"other":150.15}}]}],"take":{"position":"We think Apple has chosen to rent rather than own its AI capacity, and fiscal 2026 shows the trade paying: capital spending fell to $9.0 billion while operating income rose by $25,013 million. The risk has moved from the balance sheet to the income statement, so the test is whether research spending, up 32%, keeps outrunning sales.","basis":"Fiscal 2026 net sales of $479 billion, up 15.1%; incremental operating margin of 39.9%; capital spending at 1.89% of net sales against 38.3% to 52.5% of revenue for four hyperscale builders in their September quarters; research and development up 32%, mainly on infrastructure costs; licensed intangibles up to $20.9 billion from $9.2 billion. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Apple is a large, price-sensitive buyer rather than a builder. Its annual report concedes reliance on a limited set of third-party cloud providers for compute and storage, while its own capital spending fell to $9.0 billion. Capacity sellers have pricing leverage today, but Apple's work on Mac-based and on-device inference gives it an exit for inference workloads, so expect it to favour flexible, shorter terms over long anchor commitments.","cites":["S5","S1","S19"]},{"persona":"institutional_investors","implication":"The capital-light model produced a 39.9% incremental operating margin and cash from operations of $145.1 billion, enough to fund $86.4 billion of buybacks. The risk sits in operating costs: research and development grew 32% and intangible amortization is expected to reach $6.6 billion in fiscal 2027. Track research growth against sales growth every quarter; the September quarter's 26.7% incremental margin is the warning case.","cites":["S1","S5"]},{"persona":"competing_vendors","implication":"For chip, server and memory vendors Apple is both customer and competitor. It builds AI servers in Houston, reportedly co-develops a server chip with Broadcom and is reported to be evaluating Nvidia's NVLink Fusion for servers no earlier than 2029. Qualcomm's handset revenue fell 26% in its September quarter, and Apple says memory and storage costs are rising, which strengthens memory suppliers' hand in pricing.","cites":["S8","S18","S16","S13","S5"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating margin, fiscal 2026 over fiscal 2025","value":"39.9%","kind":"derived","formula":"(158,063 - 133,050) / (478,834 - 416,161) = 25,013 / 62,673","cites":["S1"]},{"key":"incremental_margin","label":"Incremental gross margin, fiscal 2026 over fiscal 2025","value":"61.3%","kind":"derived","formula":"(233,602 - 195,201) / (478,834 - 416,161)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental operating margin, September quarter year over year","value":"26.7%","kind":"derived","formula":"(35,631 - 32,427) / (114,477 - 102,466) = 3,204 / 12,011","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to net sales, fiscal 2026 (fiscal 2025: 3.06%)","value":"1.89%","kind":"derived","formula":"9,041 / 478,834; fiscal 2025 12,715 / 416,161","cites":["S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return on capital, fiscal 2026, capital spending plus growth in gross licensed intangibles","value":"~111%","kind":"estimate","formula":"gain in operating income (158,063 - 133,050) / (capital spending 9,041 + licensed intangibles gross 29,582 - 16,061); pre-tax, excludes working capital and rented compute","cites":["S1","S5"]},{"key":"incremental_roic","label":"Incremental pre-tax return on capital, fiscal 2026, capital spending only","value":"~277%","kind":"estimate","formula":"(158,063 - 133,050) / 9,041; pre-tax, same-period basis","cites":["S1"]},{"key":"customer_funding","label":"Customer or partner funding of capital spending","value":"None disclosed","kind":"reported","formula":"","cites":["S5"]},{"key":"other","label":"Research and development, fiscal 2026, up 32% mainly on infrastructure-related costs including AI","value":"$45.8 billion","kind":"derived","formula":"45,765 / 1,000","cites":["S5"]},{"key":"other","label":"Licensed intangible assets, net, end of fiscal 2026 (fiscal 2025: $9.2 billion)","value":"$20.9 billion","kind":"derived","formula":"20,943 / 1,000","cites":["S5"]}],"absorption":[{"scenario":"Net sales -10%, operating expenses and gross margin % held","sales":"$430,951 million","net_income":"$134,703 million","margin":"31.3%","kind":"estimate"},{"scenario":"Net sales -20%, operating expenses and gross margin % held","sales":"$383,067 million","net_income":"$111,343 million","margin":"29.1%","kind":"estimate"},{"scenario":"Flat net sales, research and development +32% again","sales":"$478,834 million","net_income":"$143,418 million","margin":"30.0%","kind":"estimate"}],"verdict":"The build is capital-light and the reported returns are high, but this briefing makes no accretion claim because Apple publishes no cost of capital. The proof of the model would be research and development growing more slowly than net sales again; the warning sign is the opposite, with the 26.7% September-quarter incremental margin becoming the norm as rented compute and memory get dearer.","cites":["S1","S5"]},"change_view":[{"title":"Rented compute reprices","text":"If cloud providers and memory makers keep raising prices, research and development could again grow about 32% while sales stall. On fiscal 2026 numbers that alone would take the operating margin from 33.0% to about 30.0%, and the capital-light model would start to look like a margin squeeze."},{"title":"Apple starts building in earnest","text":"If Baltra-based data centers or a commercial M8 Ultra server push capital spending toward hyperscaler levels, capital spending would leave the 1.89% band and the very high incremental returns estimated here would fall toward those of the builders."},{"title":"The record year proves a peak","text":"Fiscal 2026 rested on a strong iPhone cycle and on tariff refunds. A 10% fall in net sales with costs held would cut the operating margin to about 31.3%, and the inventory build to $14.5 billion would turn from a hedge against component prices into a write-down risk."}],"watch":[{"when":"Late January 2027, fiscal first-quarter results","date":"2027-01-29","estimated":true,"trigger":"Whether research and development again grows faster than net sales, and whether capital spending stays near the 1.89% of net sales seen in fiscal 2026.","cites":["S1"]},{"when":"2027, Baltra-based data centers","date":"2027-06-30","estimated":true,"trigger":"TrendForce expects next-generation data centers powered by the Baltra chip to enter full-scale operation from 2027; a step up in Apple's capital spending would mark a shift from renting to building.","cites":["S18"]},{"when":"Late October 2027, fiscal 2027 annual report","date":"2027-10-29","estimated":true,"trigger":"Apple expects intangible amortization of $6.6 billion in fiscal 2027, up from $4.9 billion; a further jump in licensed intangibles would confirm that AI capability is being bought through licences.","cites":["S5"]},{"when":"2029, reported M8 Ultra server","date":"2029-06-30","estimated":true,"trigger":"Tom's Hardware, citing The Information, reports an Apple AI server with two or four M8 Ultra chips; a launch would make Apple a seller into data centers rather than only a buyer.","cites":["S16"]}],"sources":[{"id":"S1","title":"Apple fourth quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm","date":"2026-11-02","tier":"VRF","used_for":"Fiscal 2026 and September-quarter results, balance sheet, cash flow"},{"id":"S2","title":"Apple third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/320193/000032019326000018/a8-kex991q3202606272026.htm","date":"2026-07-30","tier":"VRF","used_for":"June-quarter results and nine-month capital spending"},{"id":"S3","title":"Apple second quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/320193/000032019326000011/a8-kex991q2202603282026.htm","date":"2026-04-30","tier":"VRF","used_for":"March-quarter results"},{"id":"S4","title":"Apple first quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/320193/000032019326000005/a8-kex991q1202612272025.htm","date":"2026-01-29","tier":"VRF","used_for":"December-quarter results"},{"id":"S5","title":"Apple annual report on Form 10-K, fiscal year ended 26 September 2026","url":"https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm","date":"2026-11-03","tier":"VRF","used_for":"Compute reliance, obligations, margins, R&D, PP&E, intangibles"},{"id":"S6","title":"Apple Form 8-K, notes offering","url":"https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm","date":"2026-11-09","tier":"VRF","used_for":"Notes issued November 2026"},{"id":"S7","title":"Apple Form 8-K, chief executive transition","url":"https://www.sec.gov/Archives/edgar/data/320193/000114036126015711/ef20071035_8k.htm","date":"2026-04-20","tier":"VRF","used_for":"Leadership change"},{"id":"S8","title":"Apple opens Advanced Manufacturing Center in Houston (Apple Newsroom)","url":"https://www.apple.com/newsroom/2026/08/apple-opens-advanced-manufacturing-center-in-houston/","date":"2026-08-13","tier":"VRF","used_for":"Houston AI server production"},{"id":"S9","title":"Microsoft first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm","date":"2026-10-28","tier":"VRF","used_for":"Peer revenue, growth and capital spending"},{"id":"S10","title":"Alphabet third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm","date":"2026-10-28","tier":"VRF","used_for":"Peer revenue, growth and capital spending"},{"id":"S11","title":"Amazon third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm","date":"2026-10-29","tier":"VRF","used_for":"Peer revenue, growth and capital spending"},{"id":"S12","title":"Meta Reports Third Quarter 2026 Results (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm","date":"2026-10-21","tier":"VRF","used_for":"Peer revenue, growth and capital spending"},{"id":"S13","title":"Qualcomm fourth quarter and fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/804328/000080432826000127/qcom092726erex991.htm","date":"2026-11-04","tier":"VRF","used_for":"Peer revenue, handset revenue, Apple licence renewal"},{"id":"S14","title":"HP Inc. fiscal 2026 fourth quarter results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/47217/000004721726000054/hp103126exhibit991q426.htm","date":"2026-11-24","tier":"VRF","used_for":"Peer revenue and growth"},{"id":"S15","title":"Faraday evidence pack: Apple, weighted signal velocity","url":"faraday:evidence-pack/44f62bde-877b-455c-bb88-aefb0a22b7a0","date":"2026-12-02","tier":"VRF","used_for":"Headline counts and weighted velocity"},{"id":"S16","title":"Apple eyes Nvidia NVLink to power its new custom M8 Ultra AI servers (Tom's Hardware)","url":"https://www.tomshardware.com/tech-industry/artificial-intelligence/apple-eyes-nvidia-nvlink-to-power-its-new-custom-m8-ultra-ai-servers-historically-bitter-rivals-reportedly-team-up-for-2029-data-center-push","date":"2026-09-17","tier":"SRC","used_for":"Reported M8 Ultra server plan"},{"id":"S17","title":"Apple mulls move into AI server market using Nvidia gear (Mobile World Live)","url":"https://www.mobileworldlive.com/apple/apple-mulls-move-into-ai-server-market-using-nvidia-gear/","date":"2026-09-17","tier":"SRC","used_for":"Reported server plan, possible cancellation"},{"id":"S18","title":"Apple reportedly sources glass substrate samples directly, signaling further in-house AI server chip push (TrendForce)","url":"https://www.trendforce.com/news/2026/04/08/news-apple-reportedly-sources-glass-substrate-samples-directly-signaling-further-in-house-ai-server-chip-push/","date":"2026-04-08","tier":"SRC","used_for":"Baltra chip and data center plans"},{"id":"S19","title":"Harbor: Apple tests a private AI server running on clustered Macs (Cloud News)","url":"https://cloudnews.tech/harbor-apple-tests-a-private-ai-server-running-on-clustered-macs/","date":"2026-11-16","tier":"SRC","used_for":"Mac-based local inference"},{"id":"S20","title":"OpenAI's new countersuit accuses Apple of unlawfully pressuring vendors (TechCrunch)","url":"https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/","date":"2026-11-28","tier":"SRC","used_for":"OpenAI litigation"},{"id":"S21","title":"Man charged over explosion at electrical substation serving Apple data center in Mesa, Arizona (Data Center Dynamics)","url":"https://www.datacenterdynamics.com/en/news/man-charged-over-explosion-at-electrical-substation-serving-apple-data-center-in-mesa-arizona/","date":"2026-11-25","tier":"SRC","used_for":"Mesa data center substation incident"}],"derived":[{"value":"$9.0 billion","formula":"9041 / 1000","inputs":[{"value":"9,041","source":"S1"}]},{"value":"$12.7 billion","formula":"12715 / 1000","inputs":[{"value":"12,715","source":"S1"}]},{"value":"1.89%","formula":"9041 / 478834","inputs":[{"value":"9,041","source":"S1"},{"value":"478,834","source":"S1"}]},{"value":"3.06%","formula":"12715 / 416161","inputs":[{"value":"12,715","source":"S1"},{"value":"416,161","source":"S1"}]},{"value":"15.1%","formula":"(478834 - 416161) / 416161","inputs":[{"value":"478,834","source":"S1"},{"value":"416,161","source":"S1"}]},{"value":"$62,673 million","formula":"478834 - 416161","inputs":[{"value":"478,834","source":"S1"},{"value":"416,161","source":"S1"}]},{"value":"$25,013 million","formula":"158063 - 133050","inputs":[{"value":"158,063","source":"S1"},{"value":"133,050","source":"S1"}]},{"value":"39.9%","formula":"(158063 - 133050) / (478834 - 416161)","inputs":[{"value":"158,063","source":"S1"},{"value":"133,050","source":"S1"},{"value":"478,834","source":"S1"},{"value":"416,161","source":"S1"}]},{"value":"61.3%","formula":"(233602 - 195201) / (478834 - 416161)","inputs":[{"value":"233,602","source":"S1"},{"value":"195,201","source":"S1"},{"value":"478,834","source":"S1"},{"value":"416,161","source":"S1"}]},{"value":"26.7%","formula":"(35631 - 32427) / (114477 - 102466)","inputs":[{"value":"35,631","source":"S1"},{"value":"32,427","source":"S1"},{"value":"114,477","source":"S1"},{"value":"102,466","source":"S1"}]},{"value":"32.3%","formula":"(11730 - 8866) / 8866","inputs":[{"value":"11,730","source":"S1"},{"value":"8,866","source":"S1"}]},{"value":"$45.8 billion","formula":"45765 / 1000","inputs":[{"value":"45,765","source":"S5"}]},{"value":"$20.9 billion","formula":"20943 / 1000","inputs":[{"value":"20,943","source":"S5"}]},{"value":"$9.2 billion","formula":"9179 / 1000","inputs":[{"value":"9,179","source":"S5"}]},{"value":"$13,521 million","formula":"29582 - 16061","inputs":[{"value":"29,582","source":"S5"},{"value":"16,061","source":"S5"}]},{"value":"111%","formula":"(158063 - 133050) / (9041 + 29582 - 16061)","inputs":[{"value":"158,063","source":"S1"},{"value":"133,050","source":"S1"},{"value":"9,041","source":"S1"},{"value":"29,582","source":"S5"},{"value":"16,061","source":"S5"}]},{"value":"277%","formula":"(158063 - 133050) / 9041","inputs":[{"value":"158,063","source":"S1"},{"value":"133,050","source":"S1"},{"value":"9,041","source":"S1"}]},{"value":"33.0%","formula":"158063 / 478834","inputs":[{"value":"158,063","source":"S1"},{"value":"478,834","source":"S1"}]},{"value":"32.0%","formula":"133050 / 416161","inputs":[{"value":"133,050","source":"S1"},{"value":"416,161","source":"S1"}]},{"value":"$430,951 million","formula":"478834 * 0.9","inputs":[{"value":"478,834","source":"S1"}]},{"value":"$134,703 million","formula":"233602 * 0.9 - 75539","inputs":[{"value":"233,602","source":"S1"},{"value":"75,539","source":"S1"}]},{"value":"31.3%","formula":"(233602 * 0.9 - 75539) / (478834 * 0.9)","inputs":[{"value":"233,602","source":"S1"},{"value":"75,539","source":"S1"},{"value":"478,834","source":"S1"}]},{"value":"$383,067 million","formula":"478834 * 0.8","inputs":[{"value":"478,834","source":"S1"}]},{"value":"$111,343 million","formula":"233602 * 0.8 - 75539","inputs":[{"value":"233,602","source":"S1"},{"value":"75,539","source":"S1"}]},{"value":"29.1%","formula":"(233602 * 0.8 - 75539) / (478834 * 0.8)","inputs":[{"value":"233,602","source":"S1"},{"value":"75,539","source":"S1"},{"value":"478,834","source":"S1"}]},{"value":"$143,418 million","formula":"158063 - 45765 * 0.32","inputs":[{"value":"158,063","source":"S1"},{"value":"45,765","source":"S5"}]},{"value":"30.0%","formula":"(158063 - 45765 * 0.32) / 478834","inputs":[{"value":"158,063","source":"S1"},{"value":"45,765","source":"S5"},{"value":"478,834","source":"S1"}]},{"value":"$86.4 billion","formula":"86390 / 1000","inputs":[{"value":"86,390","source":"S1"}]},{"value":"$7.5 billion","formula":"(500000000 + 750000000 + 1000000000 + 1000000000 + 1000000000 + 1250000000 + 2000000000) / 1000000000","inputs":[{"value":"$500,000,000","source":"S6"},{"value":"$750,000,000","source":"S6"},{"value":"$1,000,000,000","source":"S6"},{"value":"$1,250,000,000","source":"S6"},{"value":"$2,000,000,000","source":"S6"}]},{"value":"$2,242 million","formula":"9041 - 6799","inputs":[{"value":"9,041","source":"S1"},{"value":"6,799","source":"S2"}]},{"value":"2,242","formula":"9041 - 6799","inputs":[{"value":"9,041","source":"S1"},{"value":"6,799","source":"S2"}]},{"value":"1.96%","formula":"(9041 - 6799) / 114477","inputs":[{"value":"9,041","source":"S1"},{"value":"6,799","source":"S2"},{"value":"114,477","source":"S1"}]},{"value":"42.7%","formula":"39367 / 92279","inputs":[{"value":"39,367","source":"S9"},{"value":"92,279","source":"S9"}]},{"value":"40.3%","formula":"51355 / 127577","inputs":[{"value":"51,355","source":"S10"},{"value":"127,577","source":"S10"}]},{"value":"38.3%","formula":"77259 / 201944","inputs":[{"value":"77,259","source":"S11"},{"value":"201,944","source":"S11"}]},{"value":"52.5%","formula":"33942 / 64601","inputs":[{"value":"33,942","source":"S12"},{"value":"64,601","source":"S12"}]},{"value":"18.0%","formula":"(132175 - 112010) / 112010","inputs":[{"value":"132,175","source":"S1"},{"value":"112,010","source":"S1"}]},{"value":"28.0%","formula":"(82378 - 64377) / 64377","inputs":[{"value":"82,378","source":"S1"},{"value":"64,377","source":"S1"}]},{"value":"$145.1 billion","formula":"145097 / 1000","inputs":[{"value":"145,097","source":"S1"}]},{"value":"$111.5 billion","formula":"111482 / 1000","inputs":[{"value":"111,482","source":"S1"}]},{"value":"$132.2 billion","formula":"132175 / 1000","inputs":[{"value":"132,175","source":"S1"}]},{"value":"$112.0 billion","formula":"112010 / 1000","inputs":[{"value":"112,010","source":"S1"}]},{"value":"$158.1 billion","formula":"158063 / 1000","inputs":[{"value":"158,063","source":"S1"}]},{"value":"$133.1 billion","formula":"133050 / 1000","inputs":[{"value":"133,050","source":"S1"}]},{"value":"$123.3 billion","formula":"123301 / 1000","inputs":[{"value":"123,301","source":"S1"}]},{"value":"$109.2 billion","formula":"109158 / 1000","inputs":[{"value":"109,158","source":"S1"}]},{"value":"$254.1 billion","formula":"254098 / 1000","inputs":[{"value":"254,098","source":"S1"}]},{"value":"21.2%","formula":"(254098 - 209586) / 209586","inputs":[{"value":"254,098","source":"S1"},{"value":"209,586","source":"S1"}]},{"value":"$14.5 billion","formula":"14541 / 1000","inputs":[{"value":"14,541","source":"S1"}]},{"value":"$5.7 billion","formula":"5718 / 1000","inputs":[{"value":"5,718","source":"S1"}]},{"value":"$129.9 billion","formula":"129935 / 1000","inputs":[{"value":"129,935","source":"S5"}]},{"value":"$125.8 billion","formula":"125848 / 1000","inputs":[{"value":"125,848","source":"S5"}]},{"value":"$6.6 billion","formula":"6617 / 1000","inputs":[{"value":"6,617","source":"S5"}]},{"value":"$39.4 billion","formula":"39367 / 1000","inputs":[{"value":"39,367","source":"S9"}]},{"value":"$51.4 billion","formula":"51355 / 1000","inputs":[{"value":"51,355","source":"S10"}]},{"value":"$77.3 billion","formula":"77259 / 1000","inputs":[{"value":"77,259","source":"S11"}]},{"value":"$33.9 billion","formula":"33942 / 1000","inputs":[{"value":"33,942","source":"S12"}]},{"value":"$11.7 billion","formula":"11730 / 1000","inputs":[{"value":"11,730","source":"S1"}]},{"value":"$5.1 billion","formula":"5137 / 1000","inputs":[{"value":"5,137","source":"S13"}]},{"value":"$10.3 billion","formula":"10322 / 1000","inputs":[{"value":"10,322","source":"S13"}]},{"value":"$64.6 billion","formula":"64601 / 1000","inputs":[{"value":"64,601","source":"S12"}]},{"value":"$9,041 million","formula":"9041","inputs":[{"value":"9,041","source":"S1"}]},{"value":"$145,097 million","formula":"145097","inputs":[{"value":"145,097","source":"S1"}]},{"value":"$478,834 million","formula":"478834","inputs":[{"value":"478,834","source":"S1"}]},{"value":"$158,063 million","formula":"158063","inputs":[{"value":"158,063","source":"S1"}]},{"value":"$75,539 million","formula":"75539","inputs":[{"value":"75,539","source":"S1"}]},{"value":"16","formula":"145097 / 9041","inputs":[{"value":"145,097","source":"S1"},{"value":"9,041","source":"S1"}]}],"logo":null,"change_log":"v1, 2026-12-02: BL4-06 batch spec written from BL4 evidence pack 44f62bde and SEC EDGAR primary documents."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle: the backlog is funded, the returns are not yet · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Oracle: the backlog is funded, the returns are not yet</h1>
+    <p class="csub">Customers now pay for much of the AI build; delivery and depreciation decide what Oracle earns on it</p>
+    <p class="punch">Oracle&#39;s customers now fund a large share of its chips, but not the years before revenue arrives. <b>Buyers can trade cash for capacity; investors should watch delivery and segment margins, not bookings.</b></p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>2 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-02</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Oracle</p>
+  <p class="thesis">Oracle has turned a $664 billion backlog into a capital programme larger than its revenue, and customers now pay for a large share of the chips. What they do not fund is time: only about 13% of that backlog is due within a year, capital spending runs at 147.3% of revenue, and $288 billion of leases have not started. The next eighteen months test whether delivery, not demand, sets Oracle&#39;s returns.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-02 · 18 sources: 13 primary, 5 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$664B</b><span>Remaining performance obligations at the end of August 2026, up $209 billion in a year; about 13% is due within twelve months <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>147.3%</b><span>Capital spending as a share of revenue in the August 2026 quarter: $28.5 billion against $19.3 billion of revenue <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>39.9%</b><span>Share of the quarter&#39;s capital spending covered by customer prepayments of $11.4 billion; prepaid and customer-supplied hardware totals $75 billion <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>$288B</b><span>Data center lease commitments not yet on the balance sheet, commencing between the second quarter of fiscal 2027 and fiscal 2029 <sup class="c"><a href="#s5">S5</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book</span>The backlog is enormous and now partly customer-funded, but most of it is years away from revenue.</h2>
+  <p>Oracle&#39;s demand evidence is its remaining performance obligation, the contracted revenue it has yet to recognise. It was $523 billion at the end of November 2025, up 438%, then $553 billion at the end of February, $638 billion at the end of May and $664 billion at the end of August 2026, up $209 billion in a year. The November quarter added $68 billion, which Oracle attributed to new commitments from Meta, NVIDIA and others; the May quarter added $85 billion; the August quarter booked more than $30 billion of additional AI cloud contracts. The growth is slowing in dollars, but the balance is now 8.6 times the latest quarter&#39;s revenue run rate. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>The quarterly report shows how far out that revenue sits. Of the $664 billion, Oracle expects to recognise approximately 13% over the next twelve months, 37% over months thirteen to thirty-six, 34% over months thirty-seven to sixty and the remainder after that. Thirteen percent is about $86 billion of contracted revenue for the year ahead, which compares with fiscal 2027 guidance of at least $90 billion of total revenue, although the two periods do not line up exactly. The backlog is a floor under the next five years, not under the next two quarters. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>The structure of the new contracts matters as much as their size. Oracle says most of the increase in the February and May quarters came from large AI contracts where the customer prepaid for the GPUs or bought and supplied them itself, and that the prepaid and customer-supplied portions now total $75 billion. That is 11.8% of the $638 billion backlog at the end of May. In the August quarter the cash flow statement shows the effect: an inflow of $11.4 billion of customer prepayments with a significant financing component, after $4.6 billion in the May quarter, about $16.0 billion in two quarters. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>The counterparty picture is less tidy than the totals. Microsoft is ending an agreement to rent AI computing capacity from Oracle, according to a Bloomberg report carried by Mobile World Live; neither company has disclosed the size. Separately, Oracle has pushed several data centers for OpenAI from 2027 to 2028 because of material and labour shortages, while the first Abilene, Texas site remains on schedule with over 96,000 Nvidia chips delivered. None of the large contracts publishes a minimum purchase commitment, so the backlog should be read as contracted intent with delivery conditions, not as a take-or-pay floor. <sup class="c"><a href="#s14">S14</a> <a href="#s15">S15</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Oracle" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Contracts, commitments and funding, 2025 to 2026</h3>
+    <p>Each row starts at the quarter in which Oracle disclosed it. Values are backlog additions or commitments as disclosed; no contract publishes a minimum purchase, so contract values are not take-or-pay floors. Rows from press reports are marked in the note.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Meta, NVIDIA and others</td><td>2025-11</td><td>$68 billion</td><td></td><td></td><td>Backlog added in the November 2025 quarter</td></tr><tr><td>Large AI contracts, prepaid or customer-supplied GPUs</td><td>2026-05</td><td>$75 billion</td><td></td><td></td><td>Prepaid and customer-supplied hardware portions, cumulative</td></tr><tr><td>AI cloud customers</td><td>2026-08</td><td>more than $30 billion</td><td></td><td></td><td>Additional AI cloud contracts booked in the August 2026 quarter</td></tr><tr><td>Data center lessors (unnamed)</td><td>2026-08</td><td>$288 billion</td><td>2026-09</td><td>2029-05</td><td>Leases not yet commenced; terms of fifteen to nineteen years</td></tr><tr><td>Project Jupiter, New Mexico</td><td>2026-10</td><td>$165bn</td><td></td><td></td><td>Force majeure notice preserving the right to defer rent if power misses the start (press report)</td></tr><tr><td>Microsoft</td><td>2026-11</td><td>Not disclosed</td><td></td><td></td><td>Ending its rental of AI capacity from Oracle (press report)</td></tr><tr><td>Equity and notes investors</td><td>2026-11</td><td>$10 Billion stock and $10 Billion notes</td><td></td><td></td><td>Notes coupons from 7.000% to 8.650%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S4, S5, S7, S14, S16.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Revenue growth has reached 30%, carried by cloud infrastructure that more than doubled in a year.</h2>
+  <p>In the August 2026 quarter, the first of fiscal 2027, total revenue was $19.3 billion, up 30%, and GAAP operating income was $6.7 billion, up 57%. Cloud infrastructure revenue was $7.4 billion, up 121%, after growth of 68%, 84% and 93% in the three previous quarters. It is now 38.2% of Oracle&#39;s revenue. Software license and support revenue fell 3% to $5.5 billion as customers keep moving to the cloud, so the infrastructure business is carrying all of the acceleration. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>Fiscal 2026, which ended in May, brought total revenue of $67.4 billion, up 17%, cloud revenue of $34.0 billion, up 39%, and cloud infrastructure revenue of $18.1 billion, up 77%. GAAP operating income was $20.6 billion, up 17%. Net income rose 37%, flattered by non-operating gains, including the sale of Oracle&#39;s interest in Ampere, which is why net income swings more than operating income in the chart below. <sup class="c"><a href="#s2">S2</a> <a href="#s4">S4</a></sup></p>
+  <p>The cash picture is the opposite of the income statement. Operating cash flow reached a record $23 billion in the August quarter, up 184%, but most of the jump was customer prepayments, and capital expenditures of $28.5 billion left free cash flow at negative $5.4 billion. For fiscal 2026 free cash flow was negative $23.7 billion. Management guides second-quarter revenue growth of 30% to 34% and cloud growth of 65% to 71% in dollars. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Oracle" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Oracle revenue and net income, by quarter</h3>
+    <p>$ millions, GAAP. Net income includes non-operating gains such as the sale of Oracle&#39;s interest in Ampere in the November 2025 quarter.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Net sales</th><th class="num">Net income</th><th class="num">Net income margin</th></tr></thead><tbody><tr><td>May 2025 qtr</td><td class="num">15903</td><td class="num">3427</td><td class="num">21.5%</td></tr><tr><td>Aug 2025 qtr</td><td class="num">14926</td><td class="num">2927</td><td class="num">19.6%</td></tr><tr><td>Nov 2025 qtr</td><td class="num">16058</td><td class="num">6135</td><td class="num">38.2%</td></tr><tr><td>Feb 2026 qtr</td><td class="num">17190</td><td class="num">3721</td><td class="num">21.6%</td></tr><tr><td>May 2026 qtr</td><td class="num">19184</td><td class="num">4304</td><td class="num">22.4%</td></tr><tr><td>Aug 2026 qtr</td><td class="num">19345</td><td class="num">4760</td><td class="num">24.6%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: customers fund the chips, Oracle funds the years</span>Each extra revenue dollar still earns about 55 cents of operating profit, but the capital behind it earns single digits so far.</h2>
+  <p>On a same-quarter basis Oracle&#39;s extra revenue is profitable. Between the August 2025 and August 2026 quarters revenue rose by $4.42 billion and GAAP operating income by $2.45 billion, an incremental operating margin of 55.5%. That figure is flattered by cuts elsewhere: sales and marketing, research and development, amortization and restructuring all fell in the period. The cleaner read is the cloud and software segment, whose margin before research, administration and stock compensation rose from $7.69 billion to $9.36 billion on revenue that grew from $12.91 billion to $17.16 billion. Its incremental margin was 39.2%, and its blended margin fell from 59.6% to 54.5% as infrastructure costs rose faster than revenue. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Capital intensity has gone vertical. Capital spending was 147.3% of revenue in the August quarter, against 82.6% for fiscal 2026 as a whole. Oracle&#39;s own measure of net cash outlay, which deducts customer prepayments and short-term supplier financing, was $18.0 billion, or 92.9% of revenue. Customer prepayments covered 39.9% of the quarter&#39;s capital spending. Depreciation was $3.2 billion against $1.4 billion a year earlier, and servers and networking equipment are depreciated over six years, so the charge will keep stepping up as the 850MW delivered in the quarter and its successors come into service. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>The incremental return on capital is the weak link, and it is early. Dividing the year-over-year gain in quarterly operating income by the quarter&#39;s capital spending gives roughly 8.6%; on net cash outlay it is about 13.6%. On a full-year basis the gain in operating income between fiscal 2025 and fiscal 2026 was about 5.3% of fiscal 2026 capital spending. These are pre-tax estimates on a same-period basis and understate the eventual return, because capacity paid for in one quarter earns revenue in later ones; but they show how much of the investment case rests on revenue that has not yet arrived. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>The absorption table tests the fixed costs. Holding the August quarter&#39;s operating costs constant, a 10% revenue shortfall would cut operating income to about $4,794 million and the operating margin to 27.5% from 35%; a 25% shortfall would leave $1,892 million and 13.0%. If revenue were flat while depreciation repeated its year-over-year step of $1.8 billion, operating margin would fall to about 25.4%. These are estimates, not forecasts, and they ignore the costs Oracle could cut. <sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Oracle" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Customer prepayments&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Operating income&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Left: cloud and software segment margin on the base, on the increment and blended, August quarters. Centre: August 2026 quarter capital spending against customer prepayments. Right: company operating income (in the net income column) if revenue falls with costs held fixed, or if depreciation repeats its step (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating margin, company, August quarter year over year <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">55.5%</td><td>(6,728 - 4,277) / (19,345 - 14,926)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental margin, cloud and software segment, August quarter year over year <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">39.2%</td><td>(9,358 - 7,691) / (17,157 - 12,907)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to revenue, August 2026 quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">147.3%</td><td>28,499 / 19,345</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to revenue, fiscal 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">82.6%</td><td>55,663 / 67,357</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Net cash outlay for capital spending to revenue, August 2026 quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">92.9%</td><td>17,966 / 19,345</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return on capital, August 2026 quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~8.6% est.</td><td>(6,728 - 4,277) / 28,499, same-quarter basis, before tax</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Incremental pre-tax return on net cash outlay, August 2026 quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~13.6% est.</td><td>(6,728 - 4,277) / 17,966, same-quarter basis, before tax</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Incremental pre-tax return on capital, fiscal 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">~5.3% est.</td><td>(20,606 - 17,678) / 55,663; gain in operating income over fiscal 2026 capital spending</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Customer prepayments as a share of capital spending, August 2026 quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">39.9%</td><td>11,363 / 28,499</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Prepaid and customer-supplied hardware in large AI contracts, cumulative <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">$75 billion</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Revenue</th><th class="num">Operating income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Aug 2025 quarter, base</td><td class="num">59.6%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">39.2%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Aug 2026 quarter, blended</td><td class="num">54.5%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, Aug 2026 quarter</td><td class="num">$28.5 billion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Customer prepayments</td><td class="num">$11.4 billion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Company, Aug 2026 quarter, actual</td><td class="num">35%</td><td class="num">$19,345 million</td><td class="num">$6,728 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Revenue -10% against the August 2026 quarter, operating costs held fixed</td><td class="num">27.5% (est.)</td><td class="num">$17,411 million</td><td class="num">$4,794 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue -25% against the August 2026 quarter, operating costs held fixed</td><td class="num">13.0% (est.)</td><td class="num">$14,509 million</td><td class="num">$1,892 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue flat, depreciation repeats its year-over-year step</td><td class="num">25.4% (est.)</td><td class="num">$19,345 million</td><td class="num">$4,923 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5. Method: Segment margins are before research, administration, amortization, restructuring and stock compensation, from the quarterly report. Capital spending is company-wide. Absorption holds the August 2026 quarter&#39;s operating costs fixed.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>The build is profitable at the margin but not yet shown to be value-accretive.</b> Extra revenue earns a 55.5% incremental operating margin for the company and 39.2% in the cloud and software segment, yet capital spending is 147.3% of revenue and the same-quarter return on that capital is roughly 8.6% before tax. Customer prepayments, which covered 39.9% of the quarter&#39;s spending, are what make the arithmetic workable. No cost of capital appears in the sources, so this briefing makes no accretion claim; the proof would be segment margins that stop falling as the leased sites commence. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Oracle leases the buildings, contracts the power and buys or borrows the chips; it sells the cluster and the software on top.</h2>
+  <p>Oracle&#39;s model puts most of the long-lived assets outside its balance sheet. At the end of August it had $288 billion of additional lease commitments, substantially all for data centers, expected to commence between the second quarter of fiscal 2027 and fiscal 2029 for terms of fifteen to nineteen years. It also carried unconditional purchase obligations of $34.2 billion, mainly long-term component supply and power supply arrangements for data centers. Property, plant and equipment, which is mostly servers and networking, is where Oracle&#39;s own capital goes. <sup class="c"><a href="#s5">S5</a></sup></p>
+  <p>The company is widening what runs on that capacity. Having sold its stake in Ampere, Oracle says it is committed to chip neutrality, buying the latest NVIDIA GPUs while preparing to deploy whatever chips customers want. At its October AI World event it announced multi-gigawatt plans for NVIDIA Vera Rubin superclusters, expanded RDMA networking under the Acceleron name, and plans to offer Google TPUs and Cerebras inference systems on its cloud in 2027. In the August quarter Oracle delivered more than 300,000 GPUs to AI customers. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a> <a href="#s18">S18</a></sup></p>
+  <p>Power is the binding constraint at the largest sites. Oracle has issued a force majeure notice over Project Jupiter, the $165bn Stargate campus in southern New Mexico, preserving the right to defer rent if power is not ready for its 2028 start. That clause protects Oracle&#39;s lease cost, but it also shows that the revenue schedule depends on utilities and developers Oracle does not control. <sup class="c"><a href="#s16">S16</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Oracle" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Oracle plays on an AI campus</h3>
+    <p>Oracle sells the cluster, the network and the software; developers own the buildings and utilities supply the power, under long leases and supply contracts.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Oracle plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Oracle plays</h4><ol><li><span class="tag c">1</span><span><b>GPU superclusters.</b> NVIDIA systems today, with Google TPUs and Cerebras planned; chip-neutral since the Ampere sale.</span></li><li><span class="tag c">2</span><span><b>Customer-supplied racks.</b> Some customers buy the GPUs and supply them to Oracle to run.</span></li><li><span class="tag c">3</span><span><b>Acceleron networking.</b> RDMA fabrics and multiplanar networking for large clusters.</span></li><li><span class="tag c">4</span><span><b>Database and applications.</b> Multicloud database and applications run on the same capacity.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Leased data centers.</b> Lease commitments not yet commenced, held by developers.</span></li><li><span class="tag e">B</span><span><b>Power supply.</b> Power supply arrangements sit in purchase obligations; utility readiness gates the largest campuses.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>GPU superclusters</td><td>plays</td><td>NVIDIA systems today, with Google TPUs and Cerebras planned; chip-neutral since the Ampere sale.</td></tr><tr><td>Customer-supplied racks</td><td>plays</td><td>Some customers buy the GPUs and supply them to Oracle to run.</td></tr><tr><td>Acceleron networking</td><td>plays</td><td>RDMA fabrics and multiplanar networking for large clusters.</td></tr><tr><td>Database and applications</td><td>plays</td><td>Multicloud database and applications run on the same capacity.</td></tr><tr><td>Leased data centers</td><td>adjacent</td><td>Lease commitments not yet commenced, held by developers.</td></tr><tr><td>Power supply</td><td>adjacent</td><td>Power supply arrangements sit in purchase obligations; utility readiness gates the largest campuses.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S4, S5, S16, S18.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: where the AI cloud dollars sit</h3>
+  <p>Oracle is still the smallest of the full-stack clouds by revenue. In the latest reported quarters cloud infrastructure brought Oracle $7.4 billion, against $46.0 billion for AWS, $33.2 billion for Microsoft Azure and $30.7 billion for Google Cloud. The GPU clouds are an order of magnitude smaller again: CoreWeave reported $3,661 million and Nebius $980.8 million. The customer-funded model shifts part of the hardware wallet to the buyer: the $75 billion of prepaid and customer-supplied hardware is capital Oracle would otherwise have had to raise. Revenue or capital cost per megawatt for Oracle is not sized here, because no source gives it. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Oracle" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;GPU clouds&quot;,&quot;active_system&quot;:&quot;Full-stack hyperscale clouds&quot;,&quot;compute&quot;:&quot;Compute capacity&quot;},&quot;shift&quot;:&quot;Customer-funded hardware&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:&quot;GPUs delivered&quot;}' data-pool-left="0,1,2,3,4,5" data-pool-right="7,8">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the AI cloud dollars sit, and what customer-funded hardware changes</h3>
+    <p>Revenue in the named peer set, latest reported quarter, USD; not a market size. In this briefing the passive layer is the GPU clouds that rent capacity and active/system is the full-stack hyperscale clouds. Revenue or capital cost per megawatt for Oracle is not sized: no source gives it.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind r">Reported</span><b>$75 billion</b><span class="it">Prepaid and customer-supplied hardware in Oracle&#39;s large AI contracts · Active / system</span><span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">Customer-funded hardware:</b> Hardware Oracle does not have to finance itself</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Revenue per MW of Oracle AI capacity: Not sized: no source gives Oracle&#39;s revenue or capital cost per megawatt</span></div></div><ul class="cpo-key"><li><b>CoreWeave, quarter revenue.</b> Customer-funded hardware: Customer-supplied chips turn GPU rental into a service fee rather than a balance-sheet commitment</li><li><b>Oracle cloud infrastructure, quarter revenue.</b> Customer-funded hardware: Customer prepayments covered 39.9% of the quarter&#39;s capital spending</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Customer-funded hardware effect</th></tr></thead><tbody><tr><td>Passive</td><td>CoreWeave, quarter revenue</td><td class="num">$3,661 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Customer-supplied chips turn GPU rental into a service fee rather than a balance-sheet commitment</td></tr><tr><td>Passive</td><td>Nebius, quarter revenue</td><td class="num">$980.8 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Oracle cloud infrastructure, quarter revenue</td><td class="num">$7.4 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Customer prepayments covered 39.9% of the quarter&#39;s capital spending</td></tr><tr><td>Active / system</td><td>AWS, quarter revenue</td><td class="num">$46.0 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Microsoft Azure, quarter revenue</td><td class="num">$33.2 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Google Cloud, quarter revenue</td><td class="num">$30.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Prepaid and customer-supplied hardware in Oracle&#39;s large AI contracts</td><td class="num">$75 billion</td><td>USD cumulative</td><td><span class="kind r">Reported</span></td><td>Hardware Oracle does not have to finance itself</td></tr><tr><td>Compute</td><td>GPUs delivered to Oracle AI customers, June to August 2026</td><td class="num">more than 300,000</td><td>GPUs</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Nvidia chips delivered at the first Abilene site</td><td class="num">over 96,000</td><td>GPUs</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Revenue per MW of Oracle AI capacity</td><td class="num">Not sized: no source gives Oracle&#39;s revenue or capital cost per megawatt</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S8, S9, S10, S11, S12, S15. Method: Reported quarter revenue from each company&#39;s release; Oracle&#39;s quarter ends 31 August 2026, the others 30 September 2026. GPU counts are as reported by Oracle and in a press report.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>The peers split into two layers that are not substitutes. Full-stack hyperscale clouds sell compute, storage and software from their own regions; GPU clouds rent dedicated accelerator capacity, often to the hyperscalers and model labs themselves. In the first layer Oracle&#39;s 121% growth leads Google Cloud at 103%, Azure at 48% and AWS at 39%, from a smaller base. In the second, CoreWeave grew 168.2% and Nebius 571%, and CoreWeave carries a revenue backlog of approximately $132.5 billion. Growth is reported in dollars; none of these companies gives organic growth for the segment shown, and quarters end on different dates. <sup class="c"><a href="#s1">S1</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Oracle" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;GPU clouds&quot;,&quot;active_system&quot;:&quot;Full-stack hyperscale clouds&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:369.6,&quot;active_system&quot;:75.5}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter. Layers: passive here means GPU clouds that rent dedicated accelerator capacity; active/system means full-stack hyperscale clouds. Growth is year over year in each company&#39;s reporting currency, as reported; revenue is not converted and the layers are not ranked against each other.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Oracle</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 369.6% · Active / system 75.5%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Active / system</td><td>Oracle</td><td>Cloud infrastructure</td><td>$7.4 billion</td><td>USD</td><td class="num">121%</td><td>reported</td><td>Quarter to 31 August 2026</td></tr><tr><td>Active / system</td><td>Alphabet</td><td>Google Cloud</td><td>$30.7 billion</td><td>USD</td><td class="num">103%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Microsoft</td><td>Azure</td><td>$33.2 billion</td><td>USD</td><td class="num">48%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Amazon</td><td>AWS</td><td>$46.0 billion</td><td>USD</td><td class="num">39%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>CoreWeave</td><td>Whole company</td><td>$3,661 million</td><td>USD</td><td class="num">168.2%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Nebius</td><td>Whole company</td><td>$980.8 million</td><td>USD</td><td class="num">571%</td><td>reported</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S8, S9, S10, S11, S12. Method: Layer medians use reported growth; none of these companies gives organic growth for the segment shown. CoreWeave growth is Faraday arithmetic on its reported revenue. Oracle&#39;s quarter ends 31 August 2026.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage of Oracle rose about ninefold to its October peak, and more of it is now about funding and the share price.</h2>
+  <p>Faraday&#39;s weighted signal for Oracle rose from 24.95 in January to 230.55 in October and 171.0 in November. Operating news, meaning contracts, capacity and results, still dominates, but market commentary on the share price, ratings, bonds and offerings grew from 12.0% of the weighted signal in January to 24.2% in November. The October peak coincided with the AI World announcements and the Investor Day; the November mix tilted toward financing as Oracle returned to the capital markets. <sup class="c"><a href="#s13">S13</a></sup></p>
+  <p>The financing story moved quickly. In fiscal 2026 Oracle raised $43 billion of debt and $5 billion of equity; in the August quarter it sold $20 billion of common stock through an at-the-market programme; and on 4 November 2026 it issued $10 Billion of common stock and $10 Billion of notes carrying coupons from 7.000% to 8.650%. That is about $88 billion of new capital since the start of fiscal 2026. Oracle then said the funding needed for its OpenAI contract was complete. At the Investor Day it capped further capital raises through fiscal 2030 at $20 billion, split between $10 billion of equity and $10 billion of gross debt, and set targets of positive free cash flow in the second half of fiscal 2028 and at least $30 billion of free cash flow in fiscal 2029. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s17">S17</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Oracle" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds two days of it.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">40</td><td class="num">24.95</td><td class="num">17.1</td><td class="num">3</td><td class="num">4.85</td><td></td></tr><tr><td>2026-02</td><td class="num">40</td><td class="num">27.3</td><td class="num">18.6</td><td class="num">2.9</td><td class="num">5.8</td><td></td></tr><tr><td>2026-03</td><td class="num">71</td><td class="num">44.65</td><td class="num">25.95</td><td class="num">2.9</td><td class="num">15.8</td><td></td></tr><tr><td>2026-04</td><td class="num">130</td><td class="num">75.05</td><td class="num">46.35</td><td class="num">11.95</td><td class="num">16.75</td><td></td></tr><tr><td>2026-05</td><td class="num">58</td><td class="num">31.85</td><td class="num">21</td><td class="num">4.75</td><td class="num">6.1</td><td></td></tr><tr><td>2026-06</td><td class="num">144</td><td class="num">82.85</td><td class="num">41.95</td><td class="num">14.95</td><td class="num">25.95</td><td></td></tr><tr><td>2026-07</td><td class="num">181</td><td class="num">97.8</td><td class="num">59.9</td><td class="num">14.65</td><td class="num">23.25</td><td></td></tr><tr><td>2026-08</td><td class="num">147</td><td class="num">82.65</td><td class="num">36.55</td><td class="num">17.3</td><td class="num">28.8</td><td></td></tr><tr><td>2026-09</td><td class="num">288</td><td class="num">151.95</td><td class="num">87.7</td><td class="num">29.65</td><td class="num">34.6</td><td></td></tr><tr><td>2026-10</td><td class="num">402</td><td class="num">230.55</td><td class="num">121.55</td><td class="num">29.1</td><td class="num">79.9</td><td></td></tr><tr><td>2026-11</td><td class="num">333</td><td class="num">171</td><td class="num">73.45</td><td class="num">41.3</td><td class="num">56.25</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S13. Method: Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, results), market commentary (share price, ratings, bonds, offerings) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Delivery slips again.</b> If more OpenAI sites slip beyond 2028, or power delays at New Mexico trigger the force majeure clause, backlog converts to revenue more slowly while leases and depreciation still start. The flat-revenue scenario, with operating margin near 25.4%, would then become the base case.</p>
+  <p><b>Customers stop prepaying.</b> The model works because customers fund a large share of the chips. If new contracts carry less prepayment, Oracle would need more capital than its $20 billion cap allows or would have to slow the build, and the free cash flow timeline would move out.</p>
+  <p><b>One customer&#39;s capacity shrinks.</b> The backlog is concentrated in a few model labs. Microsoft&#39;s exit from its rental shows large buyers can walk away from third-party capacity; a similar move by OpenAI, or a renegotiation of its commitments, would hit the backlog and growth at once.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Oracle has solved its funding problem and swapped it for a delivery problem. Customers are paying for a large share of the chips and the capital raising is capped, so the investment case now rests on bringing leased, power-dependent capacity into service on schedule and holding segment margins as depreciation steps up.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Oracle&#39;s capacity is increasingly sold on customer-funded terms: buyers prepay for GPUs or supply their own, and $75 billion of hardware is already structured that way. Buyers with cash can secure capacity and terms, but should price delivery risk, since several OpenAI sites have moved from 2027 to 2028 and the New Mexico campus carries a force majeure notice on power. <sup class="c"><a href="#s2">S2</a> <a href="#s15">S15</a> <a href="#s16">S16</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>Demand is contracted; the debate is returns and timing. The extra business earns a 55.5% incremental operating margin, but capital spending is 147.3% of revenue and the same-quarter pre-tax return on it is roughly 8.6%. Management targets positive free cash flow in the second half of fiscal 2028; a 10% revenue shortfall with fixed costs would cut operating margin to about 27.5% (estimate). <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Oracle&#39;s chip neutrality widens the field: it buys NVIDIA systems at multi-gigawatt scale and plans Google TPUs and Cerebras inference in 2027. GPU clouds such as CoreWeave, with a $132.5 billion backlog, compete for the same model-lab demand, and Microsoft&#39;s exit from its Oracle rental shows the largest buyers will drop third-party capacity once their own builds land. <sup class="c"><a href="#s4">S4</a> <a href="#s11">S11</a> <a href="#s14">S14</a> <a href="#s18">S18</a></sup></p></div>
+  </div>
+  <p class="basis col">Backlog of $664 billion with about 13% due within twelve months; capital spending at 147.3% of revenue, 39.9% covered by customer prepayments; $75 billion of prepaid and customer-supplied hardware; $288 billion of leases not yet commenced; cloud and software margin down from 59.6% to 54.5%; further capital raises capped at $20 billion through fiscal 2030. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Mid-December 2026, fiscal second-quarter results (est.)</span><div>Whether revenue growth lands in the guided range of 30% to 34% and cloud growth in 65% to 71%, whether the backlog grows from $664 billion, and how much of capital spending customer prepayments cover again. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">Fiscal 2027 to fiscal 2029, lease commencements (est.)</span><div>The first of the $288 billion of leases commence; watch lease cost and depreciation against cloud and software margin in each quarterly report. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">2027, Google TPU and Cerebras capacity on Oracle&#39;s cloud (est.)</span><div>Whether the non-NVIDIA accelerators arrive on schedule and win customers beyond the largest model labs. <sup class="c"><a href="#s18">S18</a></sup></div></li>
+    <li><span class="when">Second half of fiscal 2028, free cash flow turns positive (est.)</span><div>Oracle&#39;s target for positive free cash flow; a miss would test the cap of $20 billion on further capital raises through fiscal 2030. <sup class="c"><a href="#s6">S6</a></sup></div></li>
+    <li><span class="when">2028, Project Jupiter start (est.)</span><div>Whether power is ready for the New Mexico campus start, or the force majeure clause defers rent and the revenue that goes with it. <sup class="c"><a href="#s16">S16</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm">Oracle first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-10</td><td><span class="tier v">VRF</span></td><td>August 2026 quarter results, backlog, capital spending, cash flow, customer prepayments, quarterly revenue history</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526265848/orcl-ex99_1.htm">Oracle fourth quarter and fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-06-10</td><td><span class="tier v">VRF</span></td><td>May 2026 quarter and fiscal 2026 results, backlog, prepaid and customer-supplied hardware, financing</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526100148/orcl-ex99_1.htm">Oracle third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-03-10</td><td><span class="tier v">VRF</span></td><td>February 2026 quarter, backlog, February financing</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312525314207/orcl-ex99_1.htm">Oracle second quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2025-12-10</td><td><span class="tier v">VRF</span></td><td>November 2025 quarter, backlog additions from Meta and NVIDIA, chip neutrality</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm">Oracle quarterly report for the quarter ended 31 August 2026 (Form 10-Q)</a></td><td>2026-09-11</td><td><span class="tier v">VRF</span></td><td>Backlog timing, depreciation, lease and purchase commitments, segment margins, working capital</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526435853/d75538dex991.htm">Oracle Investor Day 2026 press release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Fiscal 2030 outlook, free cash flow timeline, cap on further capital raises</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526447507/d131790d8k.htm">Oracle Form 8-K, common stock and notes offerings</a></td><td>2026-11-04</td><td><span class="tier v">VRF</span></td><td>November 2026 equity and notes issuance</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm">Microsoft first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Azure revenue and growth (peer)</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm">Amazon third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>AWS revenue and growth (peer)</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm">Alphabet third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Google Cloud revenue and growth (peer)</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm">CoreWeave third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-10</td><td><span class="tier v">VRF</span></td><td>CoreWeave revenue and backlog (peer)</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm">Nebius third quarter 2026 results release (Form 6-K exhibit 99.1)</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>Nebius revenue and growth (peer)</td></tr>
+    <tr id="s13"><td>S13</td><td>Faraday evidence pack: Oracle, distinct headlines per month, tier-weighted</td><td>2026-12-02</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity (counts only)</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.mobileworldlive.com/microsoft/microsoft-walks-away-from-oracle-ai-rental-deal/">Microsoft walks away from Oracle AI rental deal (Mobile World Live)</a></td><td>2026-11-09</td><td><span class="tier">SRC</span></td><td>Microsoft ending its capacity rental from Oracle (Bloomberg report)</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.marketscreener.com/news/due-to-shortages-oracle-delays-several-data-centers-intended-for-openai-until-2028-ce7d50d8db80f62c">Oracle delays several data centers intended for OpenAI until 2028 due to shortages (MarketScreener)</a></td><td>2026-11-01</td><td><span class="tier">SRC</span></td><td>Delivery delays to 2028; Abilene on schedule (Bloomberg report)</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://capacityglobal.com/news/165bn-project-jupiter-what-oracles-force-majeure-notice-means-for-ai-data-centre-risk/">$165bn Project Jupiter: what Oracle&#39;s force majeure notice means for AI data centre risk (Capacity)</a></td><td>2026-10-02</td><td><span class="tier">SRC</span></td><td>Force majeure notice on the New Mexico campus</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.securities.io/oracle-secures-full-funding-for-openai-data-center-expansion/">Oracle Secures Full Funding for OpenAI Data Center Expansion (Securities.io)</a></td><td>2026-11-20</td><td><span class="tier">SRC</span></td><td>Funding of the OpenAI contract declared complete</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://convergedigest.com/oracle-ai-world-2026-acceleron-nvidia-google-cerebras-intel/">Oracle Unveils AI Fabric and Multi-Gigawatt Expansion, Partnerships (Converge Digest)</a></td><td>2026-10-27</td><td><span class="tier">SRC</span></td><td>AI World announcements: networking, Vera Rubin, Google TPUs, Cerebras</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>18</b><span>sources cited</span></div>
+    <div><b>13</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>1834</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">55.5% = (6728 - 4277) / (19345 - 14926) (inputs: 6,728 S1, 4,277 S1, 19,345 S1, 14,926 S1); 39.2% = (9358 - 7691) / (17157 - 12907) (inputs: 9,358 S5, 7,691 S5, 17,157 S5, 12,907 S5); 59.6% = 7691 / 12907 (inputs: 7,691 S5, 12,907 S5); 54.5% = 9358 / 17157 (inputs: 9,358 S5, 17,157 S5); 147.3% = 28499 / 19345 (inputs: 28,499 S1, 19,345 S1); 82.6% = 55663 / 67357 (inputs: 55,663 S2, 67,357 S2); 92.9% = 17966 / 19345 (inputs: 17,966 S1, 19,345 S1); ~8.6% = (6728 - 4277) / 28499 (inputs: 6,728 S1, 4,277 S1, 28,499 S1); ~13.6% = (6728 - 4277) / 17966 (inputs: 6,728 S1, 4,277 S1, 17,966 S1); ~5.3% = (20606 - 17678) / 55663 (inputs: 20,606 S2, 17,678 S2, 55,663 S2); 39.9% = 11363 / 28499 (inputs: 11,363 S1, 28,499 S1); $86 billion = 664 * 0.13 (inputs: $664 billion S5, 13% S5); $17,411 million = 19345 * 0.9 (inputs: 19,345 S1); $4,794 million = 6728 - 19345 * 0.1 (inputs: 6,728 S1, 19,345 S1); 27.5% (est.) = (6728 - 19345 * 0.1) / (19345 * 0.9) (inputs: 6,728 S1, 19,345 S1); $14,509 million = 19345 * 0.75 (inputs: 19,345 S1); $1,892 million = 6728 - 19345 * 0.25 (inputs: 6,728 S1, 19,345 S1); 13.0% (est.) = (6728 - 19345 * 0.25) / (19345 * 0.75) (inputs: 6,728 S1, 19,345 S1); $4,923 million = 6728 - (3156 - 1351) (inputs: 6,728 S1, 3,156 S1, 1,351 S1); 25.4% (est.) = (6728 - (3156 - 1351)) / 19345 (inputs: 6,728 S1, 3,156 S1, 1,351 S1, 19,345 S1); $19,345 million = 19345 (inputs: 19,345 S1); $6,728 million = 6728 (inputs: 6,728 S1); $28.5 billion = 28499 / 1000 (inputs: 28,499 S1); $11.4 billion = 11363 / 1000 (inputs: 11,363 S1); $18.0 billion = 17966 / 1000 (inputs: 17,966 S1); $5.4 billion = 5396 / 1000 (inputs: 5,396 S1); $1.8 billion = (3156 - 1351) / 1000 (inputs: 3,156 S1, 1,351 S1); 168.2% = (3661 - 1365) / 1365 (inputs: 3,661 S11, 1,365 S11); $3,661 million = 3661 (inputs: 3,661 S11); $980.8 million = 980.8 (inputs: 980.8 S12); $33.2 billion = 33165 / 1000 (inputs: 33,165 S8); $34.2 billion = 34150 / 1000 (inputs: 34,150 S5); 24.2% = 41.3 / 171.0 (inputs: 41.3 S13, 171.0 S13); 12.0% = 3.0 / 24.95 (inputs: 3.0 S13, 24.95 S13); 38.2% = 7388 / 19345 (inputs: 7,388 S1, 19,345 S1); 11.8% = 75 / 638 (inputs: $75 billion S2, $638 billion S2); $16.0 billion = (4592 + 11363) / 1000 (inputs: 4,592 S1, 11,363 S1); $88 billion = 43 + 5 + 20 + 10 + 10 (inputs: $43 billion S2, $5 billion S2, $20 billion S1, $10 Billion S7); $4.42 billion = (19345 - 14926) / 1000 (inputs: 19,345 S1, 14,926 S1); $2.45 billion = (6728 - 4277) / 1000 (inputs: 6,728 S1, 4,277 S1); $7.69 billion = 7691 / 1000 (inputs: 7,691 S5); $9.36 billion = 9358 / 1000 (inputs: 9,358 S5); $12.91 billion = 12907 / 1000 (inputs: 12,907 S5); $17.16 billion = 17157 / 1000 (inputs: 17,157 S5); $4.6 billion = 4592 / 1000 (inputs: 4,592 S1); 8.6 times = 664 / (19.345 * 4) (inputs: $664 billion S1, 19,345 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_a189c633d9995e11","title":"Oracle: the backlog is funded, the returns are not yet","subtitle":"Customers now pay for much of the AI build; delivery and depreciation decide what Oracle earns on it","punchline":"Oracle's customers now fund a large share of its chips, but not the years before revenue arrives. Buyers can trade cash for capacity; investors should watch delivery and segment margins, not bookings.","tier":"standard","as_of":"2026-12-02","byline":"Faraday Intelligence","thesis":"Oracle has turned a $664 billion backlog into a capital programme larger than its revenue, and customers now pay for a large share of the chips. What they do not fund is time: only about 13% of that backlog is due within a year, capital spending runs at 147.3% of revenue, and $288 billion of leases have not started. The next eighteen months test whether delivery, not demand, sets Oracle's returns.","logo":null,"tiles":[{"value":"$664B","label":"Remaining performance obligations at the end of August 2026, up $209 billion in a year; about 13% is due within twelve months","cites":["S1","S5"]},{"value":"147.3%","label":"Capital spending as a share of revenue in the August 2026 quarter: $28.5 billion against $19.3 billion of revenue","cites":["S1","S5"]},{"value":"39.9%","label":"Share of the quarter's capital spending covered by customer prepayments of $11.4 billion; prepaid and customer-supplied hardware totals $75 billion","cites":["S1","S2","S5"]},{"value":"$288B","label":"Data center lease commitments not yet on the balance sheet, commencing between the second quarter of fiscal 2027 and fiscal 2029","cites":["S5"]}],"sections":[{"heading":"The order book","kicker":"The backlog is enormous and now partly customer-funded, but most of it is years away from revenue.","paragraphs":[{"text":"Oracle's demand evidence is its remaining performance obligation, the contracted revenue it has yet to recognise. It was $523 billion at the end of November 2025, up 438%, then $553 billion at the end of February, $638 billion at the end of May and $664 billion at the end of August 2026, up $209 billion in a year. The November quarter added $68 billion, which Oracle attributed to new commitments from Meta, NVIDIA and others; the May quarter added $85 billion; the August quarter booked more than $30 billion of additional AI cloud contracts. The growth is slowing in dollars, but the balance is now 8.6 times the latest quarter's revenue run rate.","cites":["S1","S2","S3","S4"]},{"text":"The quarterly report shows how far out that revenue sits. Of the $664 billion, Oracle expects to recognise approximately 13% over the next twelve months, 37% over months thirteen to thirty-six, 34% over months thirty-seven to sixty and the remainder after that. Thirteen percent is about $86 billion of contracted revenue for the year ahead, which compares with fiscal 2027 guidance of at least $90 billion of total revenue, although the two periods do not line up exactly. The backlog is a floor under the next five years, not under the next two quarters.","cites":["S1","S5"]},{"text":"The structure of the new contracts matters as much as their size. Oracle says most of the increase in the February and May quarters came from large AI contracts where the customer prepaid for the GPUs or bought and supplied them itself, and that the prepaid and customer-supplied portions now total $75 billion. That is 11.8% of the $638 billion backlog at the end of May. In the August quarter the cash flow statement shows the effect: an inflow of $11.4 billion of customer prepayments with a significant financing component, after $4.6 billion in the May quarter, about $16.0 billion in two quarters.","cites":["S1","S2"]},{"text":"The counterparty picture is less tidy than the totals. Microsoft is ending an agreement to rent AI computing capacity from Oracle, according to a Bloomberg report carried by Mobile World Live; neither company has disclosed the size. Separately, Oracle has pushed several data centers for OpenAI from 2027 to 2028 because of material and labour shortages, while the first Abilene, Texas site remains on schedule with over 96,000 Nvidia chips delivered. None of the large contracts publishes a minimum purchase commitment, so the backlog should be read as contracted intent with delivery conditions, not as a take-or-pay floor.","cites":["S14","S15"]}]},{"heading":"The numbers","kicker":"Revenue growth has reached 30%, carried by cloud infrastructure that more than doubled in a year.","paragraphs":[{"text":"In the August 2026 quarter, the first of fiscal 2027, total revenue was $19.3 billion, up 30%, and GAAP operating income was $6.7 billion, up 57%. Cloud infrastructure revenue was $7.4 billion, up 121%, after growth of 68%, 84% and 93% in the three previous quarters. It is now 38.2% of Oracle's revenue. Software license and support revenue fell 3% to $5.5 billion as customers keep moving to the cloud, so the infrastructure business is carrying all of the acceleration.","cites":["S1","S2","S3","S4"]},{"text":"Fiscal 2026, which ended in May, brought total revenue of $67.4 billion, up 17%, cloud revenue of $34.0 billion, up 39%, and cloud infrastructure revenue of $18.1 billion, up 77%. GAAP operating income was $20.6 billion, up 17%. Net income rose 37%, flattered by non-operating gains, including the sale of Oracle's interest in Ampere, which is why net income swings more than operating income in the chart below.","cites":["S2","S4"]},{"text":"The cash picture is the opposite of the income statement. Operating cash flow reached a record $23 billion in the August quarter, up 184%, but most of the jump was customer prepayments, and capital expenditures of $28.5 billion left free cash flow at negative $5.4 billion. For fiscal 2026 free cash flow was negative $23.7 billion. Management guides second-quarter revenue growth of 30% to 34% and cloud growth of 65% to 71% in dollars.","cites":["S1","S2"]}]},{"heading":"Unit economics: customers fund the chips, Oracle funds the years","kicker":"Each extra revenue dollar still earns about 55 cents of operating profit, but the capital behind it earns single digits so far.","paragraphs":[{"text":"On a same-quarter basis Oracle's extra revenue is profitable. Between the August 2025 and August 2026 quarters revenue rose by $4.42 billion and GAAP operating income by $2.45 billion, an incremental operating margin of 55.5%. That figure is flattered by cuts elsewhere: sales and marketing, research and development, amortization and restructuring all fell in the period. The cleaner read is the cloud and software segment, whose margin before research, administration and stock compensation rose from $7.69 billion to $9.36 billion on revenue that grew from $12.91 billion to $17.16 billion. Its incremental margin was 39.2%, and its blended margin fell from 59.6% to 54.5% as infrastructure costs rose faster than revenue.","cites":["S1","S5"]},{"text":"Capital intensity has gone vertical. Capital spending was 147.3% of revenue in the August quarter, against 82.6% for fiscal 2026 as a whole. Oracle's own measure of net cash outlay, which deducts customer prepayments and short-term supplier financing, was $18.0 billion, or 92.9% of revenue. Customer prepayments covered 39.9% of the quarter's capital spending. Depreciation was $3.2 billion against $1.4 billion a year earlier, and servers and networking equipment are depreciated over six years, so the charge will keep stepping up as the 850MW delivered in the quarter and its successors come into service.","cites":["S1","S5"]},{"text":"The incremental return on capital is the weak link, and it is early. Dividing the year-over-year gain in quarterly operating income by the quarter's capital spending gives roughly 8.6%; on net cash outlay it is about 13.6%. On a full-year basis the gain in operating income between fiscal 2025 and fiscal 2026 was about 5.3% of fiscal 2026 capital spending. These are pre-tax estimates on a same-period basis and understate the eventual return, because capacity paid for in one quarter earns revenue in later ones; but they show how much of the investment case rests on revenue that has not yet arrived.","cites":["S1","S2"]},{"text":"The absorption table tests the fixed costs. Holding the August quarter's operating costs constant, a 10% revenue shortfall would cut operating income to about $4,794 million and the operating margin to 27.5% from 35%; a 25% shortfall would leave $1,892 million and 13.0%. If revenue were flat while depreciation repeated its year-over-year step of $1.8 billion, operating margin would fall to about 25.4%. These are estimates, not forecasts, and they ignore the costs Oracle could cut.","cites":["S1"]}]},{"heading":"Capacity and the value chain","kicker":"Oracle leases the buildings, contracts the power and buys or borrows the chips; it sells the cluster and the software on top.","paragraphs":[{"text":"Oracle's model puts most of the long-lived assets outside its balance sheet. At the end of August it had $288 billion of additional lease commitments, substantially all for data centers, expected to commence between the second quarter of fiscal 2027 and fiscal 2029 for terms of fifteen to nineteen years. It also carried unconditional purchase obligations of $34.2 billion, mainly long-term component supply and power supply arrangements for data centers. Property, plant and equipment, which is mostly servers and networking, is where Oracle's own capital goes.","cites":["S5"]},{"text":"The company is widening what runs on that capacity. Having sold its stake in Ampere, Oracle says it is committed to chip neutrality, buying the latest NVIDIA GPUs while preparing to deploy whatever chips customers want. At its October AI World event it announced multi-gigawatt plans for NVIDIA Vera Rubin superclusters, expanded RDMA networking under the Acceleron name, and plans to offer Google TPUs and Cerebras inference systems on its cloud in 2027. In the August quarter Oracle delivered more than 300,000 GPUs to AI customers.","cites":["S1","S4","S18"]},{"text":"Power is the binding constraint at the largest sites. Oracle has issued a force majeure notice over Project Jupiter, the $165bn Stargate campus in southern New Mexico, preserving the right to defer rent if power is not ready for its 2028 start. That clause protects Oracle's lease cost, but it also shows that the revenue schedule depends on utilities and developers Oracle does not control.","cites":["S16"]}]},{"heading":"The wallet: where the AI cloud dollars sit","kicker":"","paragraphs":[{"text":"Oracle is still the smallest of the full-stack clouds by revenue. In the latest reported quarters cloud infrastructure brought Oracle $7.4 billion, against $46.0 billion for AWS, $33.2 billion for Microsoft Azure and $30.7 billion for Google Cloud. The GPU clouds are an order of magnitude smaller again: CoreWeave reported $3,661 million and Nebius $980.8 million. The customer-funded model shifts part of the hardware wallet to the buyer: the $75 billion of prepaid and customer-supplied hardware is capital Oracle would otherwise have had to raise. Revenue or capital cost per megawatt for Oracle is not sized here, because no source gives it.","cites":["S1","S2","S8","S9","S10","S11","S12"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"The peers split into two layers that are not substitutes. Full-stack hyperscale clouds sell compute, storage and software from their own regions; GPU clouds rent dedicated accelerator capacity, often to the hyperscalers and model labs themselves. In the first layer Oracle's 121% growth leads Google Cloud at 103%, Azure at 48% and AWS at 39%, from a smaller base. In the second, CoreWeave grew 168.2% and Nebius 571%, and CoreWeave carries a revenue backlog of approximately $132.5 billion. Growth is reported in dollars; none of these companies gives organic growth for the segment shown, and quarters end on different dates.","cites":["S1","S8","S9","S10","S11","S12"]}]},{"heading":"Market dynamics","kicker":"Coverage of Oracle rose about ninefold to its October peak, and more of it is now about funding and the share price.","paragraphs":[{"text":"Faraday's weighted signal for Oracle rose from 24.95 in January to 230.55 in October and 171.0 in November. Operating news, meaning contracts, capacity and results, still dominates, but market commentary on the share price, ratings, bonds and offerings grew from 12.0% of the weighted signal in January to 24.2% in November. The October peak coincided with the AI World announcements and the Investor Day; the November mix tilted toward financing as Oracle returned to the capital markets.","cites":["S13"]},{"text":"The financing story moved quickly. In fiscal 2026 Oracle raised $43 billion of debt and $5 billion of equity; in the August quarter it sold $20 billion of common stock through an at-the-market programme; and on 4 November 2026 it issued $10 Billion of common stock and $10 Billion of notes carrying coupons from 7.000% to 8.650%. That is about $88 billion of new capital since the start of fiscal 2026. Oracle then said the funding needed for its OpenAI contract was complete. At the Investor Day it capped further capital raises through fiscal 2030 at $20 billion, split between $10 billion of equity and $10 billion of gross debt, and set targets of positive free cash flow in the second half of fiscal 2028 and at least $30 billion of free cash flow in fiscal 2029.","cites":["S1","S2","S6","S7","S17"]}]}],"figures":[{"type":"agreements_timeline","title":"Contracts, commitments and funding, 2025 to 2026","caption":"Each row starts at the quarter in which Oracle disclosed it. Values are backlog additions or commitments as disclosed; no contract publishes a minimum purchase, so contract values are not take-or-pay floors. Rows from press reports are marked in the note.","cites":["S1","S2","S4","S5","S7","S14","S16"],"rows":[{"who":"Meta, NVIDIA and others","date":"2025-11","value":"$68 billion","note":"Backlog added in the November 2025 quarter","start":null,"end":null,"kind":"contract"},{"who":"Large AI contracts, prepaid or customer-supplied GPUs","date":"2026-05","value":"$75 billion","note":"Prepaid and customer-supplied hardware portions, cumulative","start":null,"end":null,"kind":"contract"},{"who":"AI cloud customers","date":"2026-08","value":"more than $30 billion","note":"Additional AI cloud contracts booked in the August 2026 quarter","start":null,"end":null,"kind":"contract"},{"who":"Data center lessors (unnamed)","date":"2026-08","value":"$288 billion","note":"Leases not yet commenced; terms of fifteen to nineteen years","start":"2026-09","end":"2029-05","kind":"capex"},{"who":"Project Jupiter, New Mexico","date":"2026-10","value":"$165bn","note":"Force majeure notice preserving the right to defer rent if power misses the start (press report)","start":null,"end":null,"kind":"capex"},{"who":"Microsoft","date":"2026-11","value":"Not disclosed","note":"Ending its rental of AI capacity from Oracle (press report)","start":null,"end":null,"kind":"contract"},{"who":"Equity and notes investors","date":"2026-11","value":"$10 Billion stock and $10 Billion notes","note":"Notes coupons from 7.000% to 8.650%","start":null,"end":null,"kind":"capex"}]},{"type":"financials","title":"Oracle revenue and net income, by quarter","caption":"$ millions, GAAP. Net income includes non-operating gains such as the sale of Oracle's interest in Ampere in the November 2025 quarter.","cites":["S1","S2"],"rows":[{"period":"May 2025 qtr","sales":15903,"net_income":3427},{"period":"Aug 2025 qtr","sales":14926,"net_income":2927},{"period":"Nov 2025 qtr","sales":16058,"net_income":6135},{"period":"Feb 2026 qtr","sales":17190,"net_income":3721},{"period":"May 2026 qtr","sales":19184,"net_income":4304},{"period":"Aug 2026 qtr","sales":19345,"net_income":4760}]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: cloud and software segment margin on the base, on the increment and blended, August quarters. Centre: August 2026 quarter capital spending against customer prepayments. Right: company operating income (in the net income column) if revenue falls with costs held fixed, or if depreciation repeats its step (estimates).","method":"Segment margins are before research, administration, amortization, restructuring and stock compensation, from the quarterly report. Capital spending is company-wide. Absorption holds the August 2026 quarter's operating costs fixed.","labels":{"funding":"Customer prepayments","series":{"sales":"Revenue","net_income":"Operating income"},"margin":"operating margin"},"cites":["S1","S5"],"rows":[{"panel":"margin","label":"Aug 2025 quarter, base","value":"59.6%","kind":"derived"},{"panel":"margin","label":"Year-over-year increment","value":"39.2%","kind":"derived"},{"panel":"margin","label":"Aug 2026 quarter, blended","value":"54.5%","kind":"derived"},{"panel":"capital","role":"capex","label":"Capital spending, Aug 2026 quarter","value":"$28.5 billion","kind":"reported"},{"panel":"capital","role":"funding","label":"Customer prepayments","value":"$11.4 billion","kind":"reported"},{"panel":"absorption","label":"Company, Aug 2026 quarter, actual","sales":"$19,345 million","net_income":"$6,728 million","margin":"35%","kind":"reported"}]},{"type":"where_they_play","title":"Where Oracle plays on an AI campus","caption":"Oracle sells the cluster, the network and the software; developers own the buildings and utilities supply the power, under long leases and supply contracts.","cites":["S1","S4","S5","S16","S18"],"rows":[{"area":"compute","role":"plays","label":"GPU superclusters","note":"NVIDIA systems today, with Google TPUs and Cerebras planned; chip-neutral since the Ampere sale."},{"area":"rack_row","role":"plays","label":"Customer-supplied racks","note":"Some customers buy the GPUs and supply them to Oracle to run."},{"area":"campus_backbone","role":"plays","label":"Acceleron networking","note":"RDMA fabrics and multiplanar networking for large clusters."},{"area":"storage","role":"plays","label":"Database and applications","note":"Multicloud database and applications run on the same capacity."},{"area":"building_shell","role":"adjacent","label":"Leased data centers","note":"Lease commitments not yet commenced, held by developers."},{"area":"power_train","role":"adjacent","label":"Power supply","note":"Power supply arrangements sit in purchase obligations; utility readiness gates the largest campuses."}]},{"type":"profit_pool","title":"Where the AI cloud dollars sit, and what customer-funded hardware changes","caption":"Revenue in the named peer set, latest reported quarter, USD; not a market size. In this briefing the passive layer is the GPU clouds that rent capacity and active/system is the full-stack hyperscale clouds. Revenue or capital cost per megawatt for Oracle is not sized: no source gives it.","method":"Reported quarter revenue from each company's release; Oracle's quarter ends 31 August 2026, the others 30 September 2026. GPU counts are as reported by Oracle and in a press report.","labels":{"layers":{"passive":"GPU clouds","active_system":"Full-stack hyperscale clouds","compute":"Compute capacity"},"shift":"Customer-funded hardware","per_unit_head":"GPUs delivered"},"cites":["S1","S2","S8","S9","S10","S11","S12","S15"],"rows":[{"layer":"passive","item":"CoreWeave, quarter revenue","value":"$3,661 million","unit":"USD","kind":"reported","cpo_effect":"Customer-supplied chips turn GPU rental into a service fee rather than a balance-sheet commitment"},{"layer":"passive","item":"Nebius, quarter revenue","value":"$980.8 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Oracle cloud infrastructure, quarter revenue","value":"$7.4 billion","unit":"USD","kind":"reported","cpo_effect":"Customer prepayments covered 39.9% of the quarter's capital spending"},{"layer":"active_system","item":"AWS, quarter revenue","value":"$46.0 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Microsoft Azure, quarter revenue","value":"$33.2 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Google Cloud, quarter revenue","value":"$30.7 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Prepaid and customer-supplied hardware in Oracle's large AI contracts","value":"$75 billion","unit":"USD cumulative","kind":"reported","cpo_effect":"Hardware Oracle does not have to finance itself"},{"layer":"compute","item":"GPUs delivered to Oracle AI customers, June to August 2026","value":"more than 300,000","unit":"GPUs","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Nvidia chips delivered at the first Abilene site","value":"over 96,000","unit":"GPUs","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Revenue per MW of Oracle AI capacity","value":"Not sized: no source gives Oracle's revenue or capital cost per megawatt","unit":"USD per MW","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter. Layers: passive here means GPU clouds that rent dedicated accelerator capacity; active/system means full-stack hyperscale clouds. Growth is year over year in each company's reporting currency, as reported; revenue is not converted and the layers are not ranked against each other.","method":"Layer medians use reported growth; none of these companies gives organic growth for the segment shown. CoreWeave growth is Faraday arithmetic on its reported revenue. Oracle's quarter ends 31 August 2026.","labels":{"layers":{"passive":"GPU clouds","active_system":"Full-stack hyperscale clouds"}},"cites":["S1","S8","S9","S10","S11","S12"],"rows":[{"company":"Oracle","segment":"Cloud infrastructure","layer":"active_system","currency":"USD","growth":121,"growth_basis":"reported","revenue":"$7.4 billion","note":"Quarter to 31 August 2026"},{"company":"Alphabet","segment":"Google Cloud","layer":"active_system","currency":"USD","growth":103,"growth_basis":"reported","revenue":"$30.7 billion"},{"company":"Microsoft","segment":"Azure","layer":"active_system","currency":"USD","growth":48,"growth_basis":"reported","revenue":"$33.2 billion"},{"company":"Amazon","segment":"AWS","layer":"active_system","currency":"USD","growth":39,"growth_basis":"reported","revenue":"$46.0 billion"},{"company":"CoreWeave","segment":"Whole company","layer":"passive","currency":"USD","growth":168.2,"growth_basis":"reported","revenue":"$3,661 million"},{"company":"Nebius","segment":"Whole company","layer":"passive","currency":"USD","growth":571,"growth_basis":"reported","revenue":"$980.8 million"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds two days of it.","method":"Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, results), market commentary (share price, ratings, bonds, offerings) or other.","cites":["S13"],"rows":[{"month":"2026-01","raw":40,"weighted":24.95,"by_theme":{"operating":17.1,"market":3,"other":4.85}},{"month":"2026-02","raw":40,"weighted":27.3,"by_theme":{"operating":18.6,"market":2.9,"other":5.8}},{"month":"2026-03","raw":71,"weighted":44.65,"by_theme":{"operating":25.95,"market":2.9,"other":15.8}},{"month":"2026-04","raw":130,"weighted":75.05,"by_theme":{"operating":46.35,"market":11.95,"other":16.75}},{"month":"2026-05","raw":58,"weighted":31.85,"by_theme":{"operating":21,"market":4.75,"other":6.1}},{"month":"2026-06","raw":144,"weighted":82.85,"by_theme":{"operating":41.95,"market":14.95,"other":25.95}},{"month":"2026-07","raw":181,"weighted":97.8,"by_theme":{"operating":59.9,"market":14.65,"other":23.25}},{"month":"2026-08","raw":147,"weighted":82.65,"by_theme":{"operating":36.55,"market":17.3,"other":28.8}},{"month":"2026-09","raw":288,"weighted":151.95,"by_theme":{"operating":87.7,"market":29.65,"other":34.6}},{"month":"2026-10","raw":402,"weighted":230.55,"by_theme":{"operating":121.55,"market":29.1,"other":79.9}},{"month":"2026-11","raw":333,"weighted":171,"by_theme":{"operating":73.45,"market":41.3,"other":56.25}}]}],"take":{"position":"We think Oracle has solved its funding problem and swapped it for a delivery problem. Customers are paying for a large share of the chips and the capital raising is capped, so the investment case now rests on bringing leased, power-dependent capacity into service on schedule and holding segment margins as depreciation steps up.","basis":"Backlog of $664 billion with about 13% due within twelve months; capital spending at 147.3% of revenue, 39.9% covered by customer prepayments; $75 billion of prepaid and customer-supplied hardware; $288 billion of leases not yet commenced; cloud and software margin down from 59.6% to 54.5%; further capital raises capped at $20 billion through fiscal 2030.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Oracle's capacity is increasingly sold on customer-funded terms: buyers prepay for GPUs or supply their own, and $75 billion of hardware is already structured that way. Buyers with cash can secure capacity and terms, but should price delivery risk, since several OpenAI sites have moved from 2027 to 2028 and the New Mexico campus carries a force majeure notice on power.","cites":["S2","S15","S16"]},{"persona":"institutional_investors","implication":"Demand is contracted; the debate is returns and timing. The extra business earns a 55.5% incremental operating margin, but capital spending is 147.3% of revenue and the same-quarter pre-tax return on it is roughly 8.6%. Management targets positive free cash flow in the second half of fiscal 2028; a 10% revenue shortfall with fixed costs would cut operating margin to about 27.5% (estimate).","cites":["S1","S6"]},{"persona":"competing_vendors","implication":"Oracle's chip neutrality widens the field: it buys NVIDIA systems at multi-gigawatt scale and plans Google TPUs and Cerebras inference in 2027. GPU clouds such as CoreWeave, with a $132.5 billion backlog, compete for the same model-lab demand, and Microsoft's exit from its Oracle rental shows the largest buyers will drop third-party capacity once their own builds land.","cites":["S4","S11","S14","S18"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating margin, company, August quarter year over year","value":"55.5%","kind":"derived","formula":"(6,728 - 4,277) / (19,345 - 14,926)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental margin, cloud and software segment, August quarter year over year","value":"39.2%","kind":"derived","formula":"(9,358 - 7,691) / (17,157 - 12,907)","cites":["S5"]},{"key":"capex_to_sales","label":"Capital spending to revenue, August 2026 quarter","value":"147.3%","kind":"derived","formula":"28,499 / 19,345","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to revenue, fiscal 2026","value":"82.6%","kind":"derived","formula":"55,663 / 67,357","cites":["S2"]},{"key":"capex_to_sales","label":"Net cash outlay for capital spending to revenue, August 2026 quarter","value":"92.9%","kind":"derived","formula":"17,966 / 19,345","cites":["S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return on capital, August 2026 quarter","value":"~8.6%","kind":"estimate","formula":"(6,728 - 4,277) / 28,499, same-quarter basis, before tax","cites":["S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return on net cash outlay, August 2026 quarter","value":"~13.6%","kind":"estimate","formula":"(6,728 - 4,277) / 17,966, same-quarter basis, before tax","cites":["S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return on capital, fiscal 2026","value":"~5.3%","kind":"estimate","formula":"(20,606 - 17,678) / 55,663; gain in operating income over fiscal 2026 capital spending","cites":["S2"]},{"key":"customer_funding","label":"Customer prepayments as a share of capital spending, August 2026 quarter","value":"39.9%","kind":"derived","formula":"11,363 / 28,499","cites":["S1"]},{"key":"other","label":"Prepaid and customer-supplied hardware in large AI contracts, cumulative","value":"$75 billion","kind":"reported","formula":"","cites":["S2"]}],"absorption":[{"scenario":"Revenue -10% against the August 2026 quarter, operating costs held fixed","sales":"$17,411 million","net_income":"$4,794 million","margin":"27.5% (est.)","kind":"estimate"},{"scenario":"Revenue -25% against the August 2026 quarter, operating costs held fixed","sales":"$14,509 million","net_income":"$1,892 million","margin":"13.0% (est.)","kind":"estimate"},{"scenario":"Revenue flat, depreciation repeats its year-over-year step","sales":"$19,345 million","net_income":"$4,923 million","margin":"25.4% (est.)","kind":"estimate"}],"verdict":"The build is profitable at the margin but not yet shown to be value-accretive. Extra revenue earns a 55.5% incremental operating margin for the company and 39.2% in the cloud and software segment, yet capital spending is 147.3% of revenue and the same-quarter return on that capital is roughly 8.6% before tax. Customer prepayments, which covered 39.9% of the quarter's spending, are what make the arithmetic workable. No cost of capital appears in the sources, so this briefing makes no accretion claim; the proof would be segment margins that stop falling as the leased sites commence.","cites":["S1","S2","S5"]},"change_view":[{"title":"Delivery slips again","text":"If more OpenAI sites slip beyond 2028, or power delays at New Mexico trigger the force majeure clause, backlog converts to revenue more slowly while leases and depreciation still start. The flat-revenue scenario, with operating margin near 25.4%, would then become the base case."},{"title":"Customers stop prepaying","text":"The model works because customers fund a large share of the chips. If new contracts carry less prepayment, Oracle would need more capital than its $20 billion cap allows or would have to slow the build, and the free cash flow timeline would move out."},{"title":"One customer's capacity shrinks","text":"The backlog is concentrated in a few model labs. Microsoft's exit from its rental shows large buyers can walk away from third-party capacity; a similar move by OpenAI, or a renegotiation of its commitments, would hit the backlog and growth at once."}],"watch":[{"when":"Mid-December 2026, fiscal second-quarter results","date":"2026-12-10","estimated":true,"trigger":"Whether revenue growth lands in the guided range of 30% to 34% and cloud growth in 65% to 71%, whether the backlog grows from $664 billion, and how much of capital spending customer prepayments cover again.","cites":["S1"]},{"when":"Fiscal 2027 to fiscal 2029, lease commencements","date":"2027-05-31","estimated":true,"trigger":"The first of the $288 billion of leases commence; watch lease cost and depreciation against cloud and software margin in each quarterly report.","cites":["S5"]},{"when":"2027, Google TPU and Cerebras capacity on Oracle's cloud","date":"2027-06-30","estimated":true,"trigger":"Whether the non-NVIDIA accelerators arrive on schedule and win customers beyond the largest model labs.","cites":["S18"]},{"when":"Second half of fiscal 2028, free cash flow turns positive","date":"2027-12-01","estimated":true,"trigger":"Oracle's target for positive free cash flow; a miss would test the cap of $20 billion on further capital raises through fiscal 2030.","cites":["S6"]},{"when":"2028, Project Jupiter start","date":"2028-06-30","estimated":true,"trigger":"Whether power is ready for the New Mexico campus start, or the force majeure clause defers rent and the revenue that goes with it.","cites":["S16"]}],"sources":[{"id":"S1","title":"Oracle first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm","date":"2026-09-10","tier":"VRF","used_for":"August 2026 quarter results, backlog, capital spending, cash flow, customer prepayments, quarterly revenue history"},{"id":"S2","title":"Oracle fourth quarter and fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526265848/orcl-ex99_1.htm","date":"2026-06-10","tier":"VRF","used_for":"May 2026 quarter and fiscal 2026 results, backlog, prepaid and customer-supplied hardware, financing"},{"id":"S3","title":"Oracle third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526100148/orcl-ex99_1.htm","date":"2026-03-10","tier":"VRF","used_for":"February 2026 quarter, backlog, February financing"},{"id":"S4","title":"Oracle second quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312525314207/orcl-ex99_1.htm","date":"2025-12-10","tier":"VRF","used_for":"November 2025 quarter, backlog additions from Meta and NVIDIA, chip neutrality"},{"id":"S5","title":"Oracle quarterly report for the quarter ended 31 August 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm","date":"2026-09-11","tier":"VRF","used_for":"Backlog timing, depreciation, lease and purchase commitments, segment margins, working capital"},{"id":"S6","title":"Oracle Investor Day 2026 press release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526435853/d75538dex991.htm","date":"2026-10-28","tier":"VRF","used_for":"Fiscal 2030 outlook, free cash flow timeline, cap on further capital raises"},{"id":"S7","title":"Oracle Form 8-K, common stock and notes offerings","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526447507/d131790d8k.htm","date":"2026-11-04","tier":"VRF","used_for":"November 2026 equity and notes issuance"},{"id":"S8","title":"Microsoft first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm","date":"2026-10-28","tier":"VRF","used_for":"Azure revenue and growth (peer)"},{"id":"S9","title":"Amazon third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm","date":"2026-10-29","tier":"VRF","used_for":"AWS revenue and growth (peer)"},{"id":"S10","title":"Alphabet third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm","date":"2026-10-28","tier":"VRF","used_for":"Google Cloud revenue and growth (peer)"},{"id":"S11","title":"CoreWeave third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm","date":"2026-11-10","tier":"VRF","used_for":"CoreWeave revenue and backlog (peer)"},{"id":"S12","title":"Nebius third quarter 2026 results release (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm","date":"2026-11-12","tier":"VRF","used_for":"Nebius revenue and growth (peer)"},{"id":"S13","title":"Faraday evidence pack: Oracle, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/1ae8b433-ce69-474d-a688-bc3b800b4063","date":"2026-12-02","tier":"VRF","used_for":"Weighted signal velocity (counts only)"},{"id":"S14","title":"Microsoft walks away from Oracle AI rental deal (Mobile World Live)","url":"https://www.mobileworldlive.com/microsoft/microsoft-walks-away-from-oracle-ai-rental-deal/","date":"2026-11-09","tier":"SRC","used_for":"Microsoft ending its capacity rental from Oracle (Bloomberg report)"},{"id":"S15","title":"Oracle delays several data centers intended for OpenAI until 2028 due to shortages (MarketScreener)","url":"https://www.marketscreener.com/news/due-to-shortages-oracle-delays-several-data-centers-intended-for-openai-until-2028-ce7d50d8db80f62c","date":"2026-11-01","tier":"SRC","used_for":"Delivery delays to 2028; Abilene on schedule (Bloomberg report)"},{"id":"S16","title":"$165bn Project Jupiter: what Oracle's force majeure notice means for AI data centre risk (Capacity)","url":"https://capacityglobal.com/news/165bn-project-jupiter-what-oracles-force-majeure-notice-means-for-ai-data-centre-risk/","date":"2026-10-02","tier":"SRC","used_for":"Force majeure notice on the New Mexico campus"},{"id":"S17","title":"Oracle Secures Full Funding for OpenAI Data Center Expansion (Securities.io)","url":"https://www.securities.io/oracle-secures-full-funding-for-openai-data-center-expansion/","date":"2026-11-20","tier":"SRC","used_for":"Funding of the OpenAI contract declared complete"},{"id":"S18","title":"Oracle Unveils AI Fabric and Multi-Gigawatt Expansion, Partnerships (Converge Digest)","url":"https://convergedigest.com/oracle-ai-world-2026-acceleron-nvidia-google-cerebras-intel/","date":"2026-10-27","tier":"SRC","used_for":"AI World announcements: networking, Vera Rubin, Google TPUs, Cerebras"}],"derived":[{"value":"55.5%","formula":"(6728 - 4277) / (19345 - 14926)","inputs":[{"value":"6,728","source":"S1"},{"value":"4,277","source":"S1"},{"value":"19,345","source":"S1"},{"value":"14,926","source":"S1"}]},{"value":"39.2%","formula":"(9358 - 7691) / (17157 - 12907)","inputs":[{"value":"9,358","source":"S5"},{"value":"7,691","source":"S5"},{"value":"17,157","source":"S5"},{"value":"12,907","source":"S5"}]},{"value":"59.6%","formula":"7691 / 12907","inputs":[{"value":"7,691","source":"S5"},{"value":"12,907","source":"S5"}]},{"value":"54.5%","formula":"9358 / 17157","inputs":[{"value":"9,358","source":"S5"},{"value":"17,157","source":"S5"}]},{"value":"147.3%","formula":"28499 / 19345","inputs":[{"value":"28,499","source":"S1"},{"value":"19,345","source":"S1"}]},{"value":"82.6%","formula":"55663 / 67357","inputs":[{"value":"55,663","source":"S2"},{"value":"67,357","source":"S2"}]},{"value":"92.9%","formula":"17966 / 19345","inputs":[{"value":"17,966","source":"S1"},{"value":"19,345","source":"S1"}]},{"value":"~8.6%","formula":"(6728 - 4277) / 28499","inputs":[{"value":"6,728","source":"S1"},{"value":"4,277","source":"S1"},{"value":"28,499","source":"S1"}]},{"value":"~13.6%","formula":"(6728 - 4277) / 17966","inputs":[{"value":"6,728","source":"S1"},{"value":"4,277","source":"S1"},{"value":"17,966","source":"S1"}]},{"value":"~5.3%","formula":"(20606 - 17678) / 55663","inputs":[{"value":"20,606","source":"S2"},{"value":"17,678","source":"S2"},{"value":"55,663","source":"S2"}]},{"value":"39.9%","formula":"11363 / 28499","inputs":[{"value":"11,363","source":"S1"},{"value":"28,499","source":"S1"}]},{"value":"$86 billion","formula":"664 * 0.13","inputs":[{"value":"$664 billion","source":"S5"},{"value":"13%","source":"S5"}]},{"value":"$17,411 million","formula":"19345 * 0.9","inputs":[{"value":"19,345","source":"S1"}]},{"value":"$4,794 million","formula":"6728 - 19345 * 0.1","inputs":[{"value":"6,728","source":"S1"},{"value":"19,345","source":"S1"}]},{"value":"27.5% (est.)","formula":"(6728 - 19345 * 0.1) / (19345 * 0.9)","inputs":[{"value":"6,728","source":"S1"},{"value":"19,345","source":"S1"}]},{"value":"$14,509 million","formula":"19345 * 0.75","inputs":[{"value":"19,345","source":"S1"}]},{"value":"$1,892 million","formula":"6728 - 19345 * 0.25","inputs":[{"value":"6,728","source":"S1"},{"value":"19,345","source":"S1"}]},{"value":"13.0% (est.)","formula":"(6728 - 19345 * 0.25) / (19345 * 0.75)","inputs":[{"value":"6,728","source":"S1"},{"value":"19,345","source":"S1"}]},{"value":"$4,923 million","formula":"6728 - (3156 - 1351)","inputs":[{"value":"6,728","source":"S1"},{"value":"3,156","source":"S1"},{"value":"1,351","source":"S1"}]},{"value":"25.4% (est.)","formula":"(6728 - (3156 - 1351)) / 19345","inputs":[{"value":"6,728","source":"S1"},{"value":"3,156","source":"S1"},{"value":"1,351","source":"S1"},{"value":"19,345","source":"S1"}]},{"value":"$19,345 million","formula":"19345","inputs":[{"value":"19,345","source":"S1"}]},{"value":"$6,728 million","formula":"6728","inputs":[{"value":"6,728","source":"S1"}]},{"value":"$28.5 billion","formula":"28499 / 1000","inputs":[{"value":"28,499","source":"S1"}]},{"value":"$11.4 billion","formula":"11363 / 1000","inputs":[{"value":"11,363","source":"S1"}]},{"value":"$18.0 billion","formula":"17966 / 1000","inputs":[{"value":"17,966","source":"S1"}]},{"value":"$5.4 billion","formula":"5396 / 1000","inputs":[{"value":"5,396","source":"S1"}]},{"value":"$1.8 billion","formula":"(3156 - 1351) / 1000","inputs":[{"value":"3,156","source":"S1"},{"value":"1,351","source":"S1"}]},{"value":"168.2%","formula":"(3661 - 1365) / 1365","inputs":[{"value":"3,661","source":"S11"},{"value":"1,365","source":"S11"}]},{"value":"$3,661 million","formula":"3661","inputs":[{"value":"3,661","source":"S11"}]},{"value":"$980.8 million","formula":"980.8","inputs":[{"value":"980.8","source":"S12"}]},{"value":"$33.2 billion","formula":"33165 / 1000","inputs":[{"value":"33,165","source":"S8"}]},{"value":"$34.2 billion","formula":"34150 / 1000","inputs":[{"value":"34,150","source":"S5"}]},{"value":"24.2%","formula":"41.3 / 171.0","inputs":[{"value":"41.3","source":"S13"},{"value":"171.0","source":"S13"}]},{"value":"12.0%","formula":"3.0 / 24.95","inputs":[{"value":"3.0","source":"S13"},{"value":"24.95","source":"S13"}]},{"value":"38.2%","formula":"7388 / 19345","inputs":[{"value":"7,388","source":"S1"},{"value":"19,345","source":"S1"}]},{"value":"11.8%","formula":"75 / 638","inputs":[{"value":"$75 billion","source":"S2"},{"value":"$638 billion","source":"S2"}]},{"value":"$16.0 billion","formula":"(4592 + 11363) / 1000","inputs":[{"value":"4,592","source":"S1"},{"value":"11,363","source":"S1"}]},{"value":"$88 billion","formula":"43 + 5 + 20 + 10 + 10","inputs":[{"value":"$43 billion","source":"S2"},{"value":"$5 billion","source":"S2"},{"value":"$20 billion","source":"S1"},{"value":"$10 Billion","source":"S7"}]},{"value":"$4.42 billion","formula":"(19345 - 14926) / 1000","inputs":[{"value":"19,345","source":"S1"},{"value":"14,926","source":"S1"}]},{"value":"$2.45 billion","formula":"(6728 - 4277) / 1000","inputs":[{"value":"6,728","source":"S1"},{"value":"4,277","source":"S1"}]},{"value":"$7.69 billion","formula":"7691 / 1000","inputs":[{"value":"7,691","source":"S5"}]},{"value":"$9.36 billion","formula":"9358 / 1000","inputs":[{"value":"9,358","source":"S5"}]},{"value":"$12.91 billion","formula":"12907 / 1000","inputs":[{"value":"12,907","source":"S5"}]},{"value":"$17.16 billion","formula":"17157 / 1000","inputs":[{"value":"17,157","source":"S5"}]},{"value":"$4.6 billion","formula":"4592 / 1000","inputs":[{"value":"4,592","source":"S1"}]},{"value":"8.6 times","formula":"664 / (19.345 * 4)","inputs":[{"value":"$664 billion","source":"S1"},{"value":"19,345","source":"S1"}]}],"change_log":"v1, 2026-12-02: BL4-06 day-1 spec written from BL4 evidence pack 1ae8b433-ce69-474d-a688-bc3b800b4063 and SEC EDGAR primary documents."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

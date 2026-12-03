@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertiv: customers fund the build, power is the next bet · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Vertiv: customers fund the build, power is the next bet</h1>
+    <p class="csub">Orders more than doubled, prepayments cover the capital, and Vertiv has bought its way to the utility meter</p>
+    <p class="punch">Vertiv&#39;s customers prepay for capacity faster than Vertiv spends on it, so growth costs it almost no capital. <b>Buyers lose pricing leverage; the risk has moved to execution and an unproven onsite-power bet.</b></p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>2 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-02</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Vertiv</p>
+  <p class="thesis">Vertiv is the rare AI infrastructure supplier whose customers finance its growth. Third-quarter sales rose 61% and organic orders more than doubled, yet customer deferred revenue brought in 5.44 times what Vertiv spent on capital in nine months, and each extra sales dollar earned 28.5 cents of operating profit. The open questions are execution and power: Vertiv has stopped printing a backlog figure, and it has paid about $1.45 billion to move upstream into onsite generation.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-02 · 24 sources: 20 primary, 4 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>more than 100%</b><span>Organic orders growth in the third quarter of 2026, year over year; net sales rose 61% to $4,313 million <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$4,120.5M</b><span>Deferred revenue at the end of September 2026, against $1,814.7 million at the end of 2025 <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>28.5%</b><span>Incremental operating margin, third quarter 2026 against third quarter 2025 (derived) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>5.44 times</b><span>Nine-month deferred revenue inflow of $2,312.9 million against capital spending of $425.0 million (derived) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book</span>Orders more than doubled again; the backlog figure has gone quiet, and deferred revenue now does its job.</h2>
+  <p>Vertiv&#39;s demand evidence is its order intake. In the fourth quarter of 2025 organic orders rose approximately 252% from a year earlier and 117% from the third quarter, the book-to-bill ratio was about 2.9 times, and backlog reached $15.0 billion, up 109%. A quarter earlier backlog had been $9.5 billion on a book-to-bill of about 1.4 times. The Americas and hyperscale and colocation data centers were the main drivers of the jump, according to the company. <sup class="c"><a href="#s4">S4</a> <a href="#s13">S13</a></sup></p>
+  <p>In 2026 the disclosure changed. The third-quarter release reports organic orders growth of more than 100% year over year, but none of the three 2026 quarterly releases gives a backlog figure or a book-to-bill ratio. The year-end 2025 backlog of $15.0 billion was already 1.02 times the full-year 2026 sales guidance of $14,650 million, so the company has the visibility; it has simply stopped quantifying it. Buyers and investors now have to read demand from other lines. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>The best of those lines is deferred revenue, money customers pay before Vertiv delivers. It stood at $4,120.5 million at the end of September 2026 against $1,814.7 million at the end of 2025, up $2,305.8 million or 127% in nine months, and equal to 95.5% of a full quarter&#39;s sales. That is not a backlog, but it is cash in hand against orders, and it is the reason the cash flow statement looks the way it does. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Guidance has tracked the orders. In February Vertiv guided 2026 sales of $13,250 to $13,750 million; in April $13,500 to $14,000 million; in July a midpoint of $14,000 million; and in October a midpoint of $14,650 million with organic growth of 38%, raising full-year sales guidance by $650 million in one step. From the first midpoint of $13,500 million that is $1,150 million, or 8.5%, added during the year. No customer contract in these filings publishes a minimum purchase, so the orders are commitments to buy, not take-or-pay floors. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Vertiv" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Acquisitions, financing and capacity, 2025 to 2026</h3>
+    <p>Each row starts in the month Vertiv disclosed it. Values are as disclosed; the UIG earnout is a ceiling payable only if EBITDA targets are met, not a commitment. No customer agreement in these filings publishes a minimum purchase.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>PurgeRite</td><td>2025-12</td><td>approximately $1.0 billion</td><td></td><td></td><td>Fluid management services for liquid cooling</td></tr><tr><td>Senior unsecured notes and revolving facility</td><td>2026-03</td><td>$2.1 billion notes; $2.5 billion revolver</td><td></td><td></td><td>After inaugural investment grade ratings</td></tr><tr><td>Strategic Thermal Labs</td><td>2026-04</td><td>Not disclosed</td><td></td><td></td><td>Cold-plate and server-side liquid cooling design</td></tr><tr><td>ThermoKey</td><td>2026-06</td><td>Not disclosed</td><td></td><td></td><td>Heat rejection, EMEA manufacturing</td></tr><tr><td>Tognana chiller campus</td><td>2026-07</td><td>double regional chiller capacity</td><td></td><td></td><td>By the end of the year; test laboratory to follow (press report)</td></tr><tr><td>UtilityInnovation Group</td><td>2026-10</td><td>approximately $1.45 billion; up to $1.15 billion earnout</td><td>2026-10</td><td></td><td>Microgrids and behind-the-meter power; earnout is a ceiling</td></tr><tr><td>King Environmental Services</td><td>2026-10</td><td>Not material</td><td></td><td></td><td>Fluid management services in EMEA</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S3, S6, S7, S8, S9, S10, S11, S22.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Growth accelerated to 61% in the third quarter and margins rose with it.</h2>
+  <p>In millions of dollars, quarterly net sales went from 2,036.0 in the first quarter of 2025 to 2,880.0 in the fourth, then 2,649.5, 3,274.3 and 4,312.8 across the first three quarters of 2026. Growth was 30% in the first quarter, 24% in the second and 61% in the third. The second quarter was held back by what Vertiv called minor timing shifts from temporary supply chain congestion and multi-phased projects; the third quarter rebounded, with 55% organic growth and about 6% from acquisitions. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>Profitability rose faster than sales. Adjusted operating margin was 20.8% in the first quarter, 22.6% in the second and 25.2% in the third, up 290 basis points from a year earlier. The Americas earned a 29.4% adjusted operating margin in the third quarter, EMEA 28.0% and APAC 17.0%. Net income in the third quarter was $764.5 million against $398.5 million a year earlier, and diluted earnings per share rose 91% to $1.95. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>Cash followed. Operating cash flow was $767 million in the first quarter, $1,100 million in the second and $794 million in the third, and Vertiv guides adjusted free cash flow of $2,600M - $2,800M for the year. Liquidity reached $6.2 billion with a net cash position. Vertiv won its first investment grade ratings in February 2026, Baa3 from Moody&#39;s and BBB- from S&amp;P, then issued $2.1 billion of senior unsecured notes and put in place a $2.5 billion revolving credit facility. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Vertiv" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Vertiv net sales and net income, by quarter</h3>
+    <p>$ millions, GAAP, as reported in each quarter&#39;s results release. 2025 quarters are the prior-year columns of the 2026 releases.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Net sales</th><th class="num">Net income</th><th class="num">Net income margin</th></tr></thead><tbody><tr><td>Q1 2025</td><td class="num">2036</td><td class="num">164.5</td><td class="num">8.1%</td></tr><tr><td>Q2 2025</td><td class="num">2638.1</td><td class="num">324.2</td><td class="num">12.3%</td></tr><tr><td>Q3 2025</td><td class="num">2675.8</td><td class="num">398.5</td><td class="num">14.9%</td></tr><tr><td>Q4 2025</td><td class="num">2880</td><td class="num">445.6</td><td class="num">15.5%</td></tr><tr><td>Q1 2026</td><td class="num">2649.5</td><td class="num">390.1</td><td class="num">14.7%</td></tr><tr><td>Q2 2026</td><td class="num">3274.3</td><td class="num">497.8</td><td class="num">15.2%</td></tr><tr><td>Q3 2026</td><td class="num">4312.8</td><td class="num">764.5</td><td class="num">17.7%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: customers fund the build</span>Each extra sales dollar earns about 28.5 cents of operating profit, and customer prepayments cover the capital several times over.</h2>
+  <p>On a same-quarter basis the increment is rich. Third-quarter net sales rose by $1,637.0 million from a year earlier and operating profit by $467 million, an incremental operating margin of 28.5%; on the adjusted basis it is 30.0%. The base business earned a 19.3% operating margin in the third quarter of 2025 and the blended business 22.8% in the third quarter of 2026, so growth is lifting margins rather than diluting them. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Capital intensity is low. Capital spending was $139.1 million in the third quarter, 3.23% of sales, and $425.0 million in the first nine months, 4.15% of sales, against $126.7 million a year earlier. The quarterly report plans $575.0 to $600.0 for the full year, including software, and the release guides capital spending at approximately 4.0% of revenue. The Americas took 65.6% of the nine-month spend, where the company says sales growth came from capacity expansion and large project execution. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>The funding is the striking part. The cash flow statement shows $2,312.9 million of inflow from deferred revenue in the first nine months, 5.44 times the $425.0 million of capital spending. Net operating capital, receivables plus inventories less payables and deferred revenue, fell from $994.4 million at the end of 2025 to $302.9 million at the end of September, even as inventories rose 126% to $3,288.4 million. Customers are paying for the inventory Vertiv is building for them. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>That makes the return on new capital hard to fault on the evidence so far. The nine-month gain in operating profit of $812.0 million against capital spending plus acquisitions of $703.1 million is a pre-tax return of roughly 115.5% (estimate, same-period basis). Counting the roughly $1.45 billion paid for UtilityInnovation Group after the quarter, the same arithmetic gives about 37.7% (estimate). The absorption scenarios show the downside: if third-quarter sales fell 10% and profit fell at the 28.5% incremental rate, operating margin would be about 22.2%; a fall of a quarter gives about 20.9%; a 10% fall with operating expenses fixed gives about 21.1% (all estimates). <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Vertiv" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Customer deferred revenue inflow&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Operating profit&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Left: operating margin on the base, on the increment and blended, third quarters. Centre: nine-month capital spending against the deferred revenue inflow from customers. Right: operating profit (in the net income column) if third-quarter sales fall (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating margin, Q3 2026 against Q3 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">28.5%</td><td>(983.8 - 516.7) / (4,312.8 - 2,675.8)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental adjusted operating margin, Q3 2026 against Q3 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">30.0%</td><td>(1,086.9 - 595.6) / (4,312.8 - 2,675.8)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to sales, Q3 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">3.23%</td><td>139.1 / 4,312.8</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to sales, first nine months of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">4.15%</td><td>425.0 / 10,236.6</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Full-year 2026 capital spending guidance, share of revenue <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">approximately 4.0%</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Incremental pre-tax return on capital spending plus acquisitions, first nine months of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~115.5% est.</td><td>(2,061.8 - 1,249.8) / (425.0 + 278.1); nine-month gain in operating profit over nine-month capital spending and acquisition cash, same-period basis, before tax</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>The same, counting the UIG upfront price paid after the quarter <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a></sup></td><td class="num">~37.7% est.</td><td>(2,061.8 - 1,249.8) / (425.0 + 278.1 + 1,450); UIG earnings not yet included</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Deferred revenue inflow over capital spending, first nine months of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">5.44 times</td><td>2,312.9 / 425.0</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Net operating capital (receivables plus inventories less payables and deferred revenue), end of September 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">$302.9 million</td><td>4,379.7 + 3,288.4 - 3,244.7 - 4,120.5; it was $994.4 million at the end of 2025</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Net sales</th><th class="num">Operating profit</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Q3 2025, base</td><td class="num">19.3%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">28.5%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Q3 2026, blended</td><td class="num">22.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, nine months 2026</td><td class="num">$425.0 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Deferred revenue inflow, nine months 2026</td><td class="num">$2,312.9 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Q3 2026, actual</td><td class="num">22.8%</td><td class="num">$4,312.8 million</td><td class="num">$983.8 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Sales -10% against Q3 2026, profit falls at the incremental margin</td><td class="num">22.2% (est.)</td><td class="num">$3,881.5 million</td><td class="num">$860.7 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Sales -25% against Q3 2026, profit falls at the incremental margin</td><td class="num">20.9% (est.)</td><td class="num">$3,234.6 million</td><td class="num">$676.2 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Sales -10% against Q3 2026, operating expenses held fixed</td><td class="num">21.1% (est.)</td><td class="num">$3,881.5 million</td><td class="num">$819.5 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1. Method: GAAP operating profit and net sales from the third-quarter 2026 release. Deferred revenue inflow is the nine-month change in operating working capital line. Absorption cuts operating profit at the 28.5% incremental margin, or by gross profit only with operating expenses held fixed.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On the evidence the build looks value-accretive in operating terms, but this briefing makes no accretion claim because no cost of capital appears in the sources.</b> Extra sales earn a 28.5% incremental operating margin, capital spending is only 4.15% of sales, and customers&#39; deferred revenue inflow covered capital spending 5.44 times in nine months, so growth has consumed almost no capital of Vertiv&#39;s own. The test is whether that holds as prepayments are worked off: a 10% fall in sales would still leave an operating margin of about 22.2% (estimate). The proof would be deferred revenue that stays near $4,120.5 million while UIG earns its estimated $112 million. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Vertiv is filling out the thermal chain and has bought its way upstream to the utility meter.</h2>
+  <p>Vertiv sells the power train inside the data center, from uninterruptible power systems to rack power panels, and the thermal chain, from chillers and heat rejection to coolant distribution and liquid cooling. It is adding capacity on both sides. The Tognana campus near Padua will double regional chiller production by the end of 2026 and add a large test laboratory, and the new PowerNexus medium-voltage UPS, rated at 3.0 MVA, moves UPS protection out to the utility connection, with shipments expected from mid-2027. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s21">S21</a> <a href="#s22">S22</a></sup></p>
+  <p>Acquisitions fill the gaps in the thermal chain. PurgeRite, bought for approximately $1.0 billion in December 2025, brought fluid flushing and filtration services for liquid cooling; Strategic Thermal Labs added cold-plate and server-side design; ThermoKey added heat rejection and EMEA manufacturing; King Environmental Services took the fluid services business into EMEA on terms not expected to be material. Acquisitions used $278.1 million of cash in the first nine months. <sup class="c"><a href="#s1">S1</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a></sup></p>
+  <p>The largest move is upstream. UtilityInnovation Group, closed in October 2026 for approximately $1.45 billion in upfront cash, adds microgrid controls, onsite generation and storage orchestration and behind-the-meter power design. The price is approximately 13x expected UIG 2027 EBITDA, implying about $112 million (est.) of 2027 EBITDA, and up to $1.15 billion more is payable if EBITDA targets are met over 12- and 24-month periods, a ceiling, not a commitment. Paid in full, the total would be about $2.6 billion. The bet is that power, not cooling, is now the constraint on AI campuses. <sup class="c"><a href="#s6">S6</a> <a href="#s7">S7</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Vertiv" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Vertiv plays on an AI campus</h3>
+    <p>Vertiv supplies the power train and the thermal chain and services them; developers own the buildings and chip makers&#39; partners integrate the compute.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Vertiv plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Vertiv plays</h4><ol><li><span class="tag c">1</span><span><b>Onsite power to UPS.</b> Microgrid controls and behind-the-meter design from UIG, medium-voltage and low-voltage UPS, switchgear.</span></li><li><span class="tag c">2</span><span><b>Rack power distribution.</b> High-density remote power panels for AI data halls.</span></li><li><span class="tag c">3</span><span><b>Thermal chain.</b> Chillers, heat rejection, coolant distribution and liquid cooling.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Fluid and lifecycle services.</b> Flushing, filtration, commissioning and load testing for liquid-cooled halls.</span></li><li><span class="tag e">B</span><span><b>GPU systems.</b> Vertiv is a partner in factory-built AI factory designs; it does not sell compute.</span></li><li><span class="tag e">C</span><span><b>Buildings.</b> Developers and operators own the shells Vertiv equips.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Onsite power to UPS</td><td>plays</td><td>Microgrid controls and behind-the-meter design from UIG, medium-voltage and low-voltage UPS, switchgear.</td></tr><tr><td>Rack power distribution</td><td>plays</td><td>High-density remote power panels for AI data halls.</td></tr><tr><td>Thermal chain</td><td>plays</td><td>Chillers, heat rejection, coolant distribution and liquid cooling.</td></tr><tr><td>Fluid and lifecycle services</td><td>adjacent</td><td>Flushing, filtration, commissioning and load testing for liquid-cooled halls.</td></tr><tr><td>GPU systems</td><td>adjacent</td><td>Vertiv is a partner in factory-built AI factory designs; it does not sell compute.</td></tr><tr><td>Buildings</td><td>adjacent</td><td>Developers and operators own the shells Vertiv equips.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S8, S10, S21, S22, S24.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: where the power and cooling dollars sit</h3>
+  <p>The peers that disclose data-center-heavy segments show how much profit sits in the power chain. Eaton&#39;s Electrical Americas segment had record sales of $4.2 billion in the quarter, operating profit of $1.2 billion and a 29.8% margin. Vertiv&#39;s Americas segment earned $877.3 million of adjusted operating profit at 29.4%. Hubbell&#39;s Electrical Solutions earned 19.8% of net sales, and Modine&#39;s Data Centers segment, the closest pure thermal peer, reported sales of $439.7 million at a gross margin of 19.7 percent. <sup class="c"><a href="#s1">S1</a> <a href="#s14">S14</a> <a href="#s16">S16</a> <a href="#s18">S18</a></sup></p>
+  <p>The architecture shift to watch is 800-volt direct current with solid-state transformers. Heron&#39;s design converts medium voltage directly to 800 VDC in modular 4.2 MW blocks and is intended to replace the medium-voltage transformer, low-voltage switchboard, uninterruptible power supply and power-distribution unit of a conventional 480 VAC hall. That is Vertiv&#39;s core power content. Vertiv is among the suppliers developing 800 VDC systems, and its move into medium-voltage UPS and onsite power is a hedge against losing the low-voltage room. Revenue or content per megawatt for Vertiv is not sized here: no source gives it. <sup class="c"><a href="#s21">S21</a> <a href="#s23">S23</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Vertiv" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Power-chain equipment&quot;,&quot;active_system&quot;:&quot;Thermal and integrated systems&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;800 VDC and onsite power&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,2,3,4" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the power and cooling profit sits, and what 800 VDC changes</h3>
+    <p>Latest reported quarter, USD; peer segments are the most data-center-heavy each company discloses, not a market size. In this briefing the passive layer is power-chain equipment and active/system is thermal and integrated systems. Content per megawatt for Vertiv is not sized: no source gives it.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind e">Estimate</span><b>about $112 million (est.)</b><span class="it">UIG expected 2027 EBITDA · Active / system</span><span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">800 VDC and onsite power:</b> Behind-the-meter power earnings Vertiv has bought</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Vertiv content per MW of AI capacity: Not sized: no source gives Vertiv&#39;s revenue per megawatt</span></div></div><ul class="cpo-key"><li><b>Eaton Electrical Americas, quarter operating profit.</b> 800 VDC and onsite power: Solid-state 800 VDC designs aim to fold transformer, switchboard, UPS and distribution into one block</li><li><b>Vertiv Americas, quarter adjusted operating profit.</b> 800 VDC and onsite power: Onsite power and medium-voltage UPS move Vertiv&#39;s content upstream of the low-voltage room</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>800 VDC and onsite power effect</th></tr></thead><tbody><tr><td>Passive</td><td>Eaton Electrical Americas, quarter operating profit</td><td class="num">$1.2 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Solid-state 800 VDC designs aim to fold transformer, switchboard, UPS and distribution into one block</td></tr><tr><td>Passive</td><td>Eaton Electrical Americas, quarter sales</td><td class="num">$4.2 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Hubbell Electrical Solutions, quarter operating income</td><td class="num">$168 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Vertiv Americas, quarter adjusted operating profit</td><td class="num">$877.3 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Onsite power and medium-voltage UPS move Vertiv&#39;s content upstream of the low-voltage room</td></tr><tr><td>Active / system</td><td>Modine Data Centers, quarter sales</td><td class="num">$439.7 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>UIG expected 2027 EBITDA</td><td class="num">about $112 million (est.)</td><td>USD</td><td><span class="kind e">Estimate</span></td><td>Behind-the-meter power earnings Vertiv has bought</td></tr><tr><td>Compute</td><td>Vertiv content per MW of AI capacity</td><td class="num">Not sized: no source gives Vertiv&#39;s revenue per megawatt</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S7, S14, S16, S18, S23. Method: Operating profit or sales from each company&#39;s release; Modine&#39;s quarter is its fiscal second quarter to 30 September 2026. The UIG EBITDA estimate divides the upfront price by the disclosed multiple.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Grouped by layer, Vertiv leads its thermal and integrated-systems group with 55% organic growth in the third quarter, behind only Modine&#39;s much smaller Data Centers segment at 95% reported growth; Johnson Controls grew 12% organically across a broader building portfolio. In the power-chain group nVent grew 44% organically, Eaton&#39;s Electrical Americas and Hubbell&#39;s Electrical Solutions 22% each, and GE Vernova 18%. The groups are not substitutes, and the segments differ in scope, so the comparison is of direction, not share. <sup class="c"><a href="#s1">S1</a> <a href="#s14">S14</a> <a href="#s15">S15</a> <a href="#s16">S16</a> <a href="#s17">S17</a> <a href="#s18">S18</a> <a href="#s19">S19</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Vertiv" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Power-chain equipment&quot;,&quot;active_system&quot;:&quot;Thermal and integrated systems&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:22,&quot;active_system&quot;:55}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter. Layers: passive here means power-chain equipment; active/system means thermal and integrated systems. Growth is year over year in each company&#39;s reporting currency, organic where the company gives it; revenue is not converted and the layers are not ranked against each other.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Vertiv</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 22% · Active / system 55%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Active / system</td><td>Vertiv</td><td>Company</td><td>$4,313 million</td><td>USD</td><td class="num">55%</td><td>organic</td><td></td></tr><tr><td>Active / system</td><td>Modine</td><td>Data Centers</td><td>$439.7 million</td><td>USD</td><td class="num">95%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Johnson Controls</td><td>Company</td><td>$7.1 billion</td><td>USD</td><td class="num">12%</td><td>organic</td><td>Fiscal fourth quarter</td></tr><tr><td>Passive</td><td>nVent</td><td>Company</td><td>$1.5 billion</td><td>USD</td><td class="num">44%</td><td>organic</td><td></td></tr><tr><td>Passive</td><td>Eaton</td><td>Electrical Americas</td><td>$4.2 billion</td><td>USD</td><td class="num">22%</td><td>organic</td><td></td></tr><tr><td>Passive</td><td>Hubbell</td><td>Electrical Solutions</td><td>$845 million</td><td>USD</td><td class="num">22%</td><td>organic</td><td></td></tr><tr><td>Passive</td><td>GE Vernova</td><td>Company</td><td>$12.6 billion</td><td>USD</td><td class="num">18%</td><td>organic</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S14, S15, S16, S17, S18, S19. Method: Organic growth where given; Modine&#39;s Data Centers growth is reported. Segment scope differs: Eaton, Hubbell and Modine are segments, the rest whole companies.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage rose about fourteenfold from January to October, and more of it is now about the stock.</h2>
+  <p>Faraday&#39;s record of distinct headlines about Vertiv rose from 14 in January 2026 to 197 in October, 14.1 times, and stayed at 195 in November. Weighted by source tier, the signal rose 8.5 times, from 10.45 to 89.0. Operating news still leads, 56.0% of the weighted November total, but market commentary rose from 5.7% of the weighted signal in January to 31.2% in November, and aggregator or stock-commentary sites supplied 51.7% of the year&#39;s headlines. <sup class="c"><a href="#s20">S20</a></sup></p>
+  <p>The issuer&#39;s own milestones explain part of the attention: Vertiv joined the S&amp;P 500 in March 2026, won investment grade ratings in February, and in November raised its annual dividend by 60%, from $0.25 to $0.40 per share. The operating record has kept pace with the commentary so far, with guidance raised three times after February. The risk in a market read this crowded is that a quarter of slower orders, now harder to see without a backlog figure, is judged by the commentary rather than by the cash. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s12">S12</a> <a href="#s20">S20</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Vertiv" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds two days of it.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">14</td><td class="num">10.45</td><td class="num">9.85</td><td class="num">0.6</td><td class="num">0</td><td></td></tr><tr><td>2026-02</td><td class="num">27</td><td class="num">17.9</td><td class="num">9.85</td><td class="num">5.45</td><td class="num">2.6</td><td></td></tr><tr><td>2026-03</td><td class="num">73</td><td class="num">41.1</td><td class="num">27.4</td><td class="num">8.95</td><td class="num">4.75</td><td></td></tr><tr><td>2026-04</td><td class="num">106</td><td class="num">38.95</td><td class="num">21.15</td><td class="num">4.55</td><td class="num">13.25</td><td></td></tr><tr><td>2026-05</td><td class="num">76</td><td class="num">27.55</td><td class="num">6.85</td><td class="num">3.45</td><td class="num">17.25</td><td></td></tr><tr><td>2026-06</td><td class="num">103</td><td class="num">43.85</td><td class="num">25.7</td><td class="num">6.9</td><td class="num">11.25</td><td></td></tr><tr><td>2026-07</td><td class="num">118</td><td class="num">51.6</td><td class="num">29.6</td><td class="num">17.6</td><td class="num">4.4</td><td></td></tr><tr><td>2026-08</td><td class="num">82</td><td class="num">34.5</td><td class="num">18.6</td><td class="num">11.2</td><td class="num">4.7</td><td></td></tr><tr><td>2026-09</td><td class="num">118</td><td class="num">52.15</td><td class="num">29.1</td><td class="num">15.25</td><td class="num">7.8</td><td></td></tr><tr><td>2026-10</td><td class="num">197</td><td class="num">89</td><td class="num">46.9</td><td class="num">26.2</td><td class="num">15.9</td><td></td></tr><tr><td>2026-11</td><td class="num">195</td><td class="num">84.6</td><td class="num">47.35</td><td class="num">26.4</td><td class="num">10.85</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S20. Method: Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Orders slow and the cushion unwinds.</b> If orders stop growing, deferred revenue would shrink as projects ship and the cash flow that has funded the build would reverse. Without a published backlog the first sign may be a fall in that balance. A 10% fall in quarterly sales at the incremental margin would take operating margin to about 22.2%; a 25% fall to about 20.9% (estimates).</p>
+  <p><b>800 VDC strips out the UPS room.</b> If hyperscale campuses adopt solid-state transformers and 800 VDC distribution at scale, the conventional transformer, switchboard, UPS and distribution chain that Vertiv sells could shrink to one block made by others. Vertiv&#39;s medium-voltage UPS and onsite power work would then need to replace that content.</p>
+  <p><b>The onsite power bet disappoints.</b> UIG was bought at about 13x expected 2027 EBITDA. If AI campuses secure grid power faster than expected, or customers buy generation directly, the earnings behind that multiple may not appear; the earnout of up to $1.15 billion would then go unpaid, but the $1.45 billion would have been spent.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Vertiv is the best-funded supplier in the AI power and cooling build: customers prepay, capital needs are small and margins are still rising. The risk has moved from funding to visibility and execution, because the company no longer quantifies its backlog and has made a $1.45 billion bet that onsite power is the next bottleneck.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Vertiv&#39;s customers are already paying ahead: deferred revenue rose to $4,120.5 million, 95.5% of a quarter&#39;s sales. Buyers who need slots should expect prepayment to be the price of priority, and should use Vertiv&#39;s onsite-power design work from UIG early, before equipment choices lock in, rather than buying boxes late. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s7">S7</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>Growth is self-funding: the deferred revenue inflow covered capital spending 5.44 times and the extra sales earn a 28.5% incremental margin. The watch item is disclosure, since backlog was last reported at $15.0 billion, and the UIG earnout of up to $1.15 billion, which would take the total price to about $2.6 billion. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a> <a href="#s7">S7</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Vertiv grew 55% organically against 22% for Eaton&#39;s Electrical Americas and 18% for GE Vernova, and it now competes upstream of the utility meter. Rivals with 800 VDC or solid-state transformer designs can attack its low-voltage UPS content, which is the opening for Eaton, Schneider Electric and newer entrants. <sup class="c"><a href="#s1">S1</a> <a href="#s14">S14</a> <a href="#s15">S15</a> <a href="#s23">S23</a></sup></p></div>
+  </div>
+  <p class="basis col">Third-quarter 2026 sales up 61% with organic orders up more than 100%; incremental operating margin 28.5%; capital spending 4.15% of nine-month sales; deferred revenue inflow 5.44 times capital spending; net operating capital down to $302.9 million; year-end 2025 backlog of $15.0 billion, with no backlog figure in 2026 releases; UIG bought for about $1.45 billion plus an earnout of up to $1.15 billion. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Mid-February 2027, fourth-quarter 2026 results (est.)</span><div>Whether fourth-quarter sales land near the $4,413 million guidance midpoint and full-year sales near $14,650 million, whether orders growth holds above 100%, and whether Vertiv returns to publishing a backlog figure. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">Early 2027, Tognana test laboratory opens (est.)</span><div>Whether the doubled chiller capacity in Italy is running and the new laboratory opens on schedule. <sup class="c"><a href="#s22">S22</a></sup></div></li>
+    <li><span class="when">Early 2027, NVIDIA DSX POD partner deliveries (est.)</span><div>Whether factory-built AI factory pods ship with Vertiv power and cooling inside, and how much site work they remove from conventional builds. <sup class="c"><a href="#s24">S24</a></sup></div></li>
+    <li><span class="when">Mid-2027, PowerNexus medium-voltage UPS shipments (est.)</span><div>Whether the 3.0 MVA medium-voltage UPS ships on time and wins named hyperscale or colocation orders. <sup class="c"><a href="#s21">S21</a></sup></div></li>
+    <li><span class="when">Late October 2027, first UIG earnout period ends (est.)</span><div>Whether UIG meets the first 12-month EBITDA target and how much of the up to $1.15 billion earnout becomes payable. <sup class="c"><a href="#s7">S7</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000162828026067707/q32026exhibit991vrt10282026.htm">Vertiv third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Third-quarter 2026 results, orders, guidance, statements of earnings, balance sheet, cash flow and segment results</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000162828026050323/q22026exhibit991vrt07292026.htm">Vertiv second quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-29</td><td><span class="tier v">VRF</span></td><td>Second-quarter 2026 results, guidance, capital spending</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000162828026026379/q12026exhibit991vrt04222026.htm">Vertiv first quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-04-22</td><td><span class="tier v">VRF</span></td><td>First-quarter 2026 results, guidance, credit ratings and refinancing</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000167410126000006/exhibit991vrt02112026.htm">Vertiv fourth quarter and full year 2025 results release (Form 8-K exhibit 99.1)</a></td><td>2026-02-11</td><td><span class="tier v">VRF</span></td><td>Fourth-quarter 2025 orders, book-to-bill, backlog and first 2026 guidance</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm">Vertiv quarterly report for the period ended 30 September 2026 (Form 10-Q)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Capacity expansion, capital spending by segment and full-year plan, debt, UIG closing</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000119312526379306/d472406dex991.htm">Vertiv announces agreement to acquire UtilityInnovation Group (Form 8-K exhibit 99.1)</a></td><td>2026-09-02</td><td><span class="tier v">VRF</span></td><td>UIG price, earnout ceiling, EBITDA multiple and strategy</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000162828026067393/exhibit991vrt-q42026102720.htm">Vertiv completes acquisition of UtilityInnovation Group (Form 8-K exhibit 99.1)</a></td><td>2026-10-27</td><td><span class="tier v">VRF</span></td><td>UIG completion, upfront cash, earnout ceiling and EBITDA multiple</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000167410125000031/exhibit991vrt-12042025.htm">Vertiv completes acquisition of PurgeRite (Form 8-K exhibit 99.1)</a></td><td>2025-12-04</td><td><span class="tier v">VRF</span></td><td>Fluid management services acquisition</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000162828026067127/exhibit991vrt-q42026102620.htm">Vertiv completes acquisition of King Environmental Services (Form 8-K exhibit 99.1)</a></td><td>2026-10-26</td><td><span class="tier v">VRF</span></td><td>EMEA fluid management services acquisition</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000162828026042641/exhibit991vrt-q220266122026.htm">Vertiv completes acquisition of ThermoKey (Form 8-K exhibit 99.1)</a></td><td>2026-06-12</td><td><span class="tier v">VRF</span></td><td>Heat rejection acquisition and EMEA manufacturing</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000162828026027297/exhibit991vrt-q220264272026.htm">Vertiv acquires Strategic Thermal Labs (Form 8-K exhibit 99.1)</a></td><td>2026-04-27</td><td><span class="tier v">VRF</span></td><td>Cold-plate and server-side liquid cooling engineering</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000162828026073564/exhibit991vrt-q42026divide.htm">Vertiv declares quarterly dividend (Form 8-K exhibit 99.1)</a></td><td>2026-11-13</td><td><span class="tier v">VRF</span></td><td>Dividend increase</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000167410125000020/q32025exhibit991vrt10222025.htm">Vertiv third quarter 2025 results release (Form 8-K exhibit 99.1)</a></td><td>2025-10-22</td><td><span class="tier v">VRF</span></td><td>Third-quarter 2025 orders, book-to-bill and backlog</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.sec.gov/Archives/edgar/data/1551182/000155118226000037/etn09302026exhibit99.htm">Eaton third quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Peer: Electrical Americas sales, organic growth, operating profit and margin</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm">GE Vernova third quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Peer: revenue and organic growth</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://www.sec.gov/Archives/edgar/data/48898/000162828026067421/exhibit991_10272026.htm">Hubbell third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-27</td><td><span class="tier v">VRF</span></td><td>Peer: Electrical Solutions sales, organic growth and margin</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.sec.gov/Archives/edgar/data/1720635/000162828026068391/q32026nvtpressrelease.htm">nVent third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-30</td><td><span class="tier v">VRF</span></td><td>Peer: sales and organic growth</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://www.sec.gov/Archives/edgar/data/67347/000110465926122032/mod-ex99d1.htm">Modine second quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Peer: Data Centers segment sales, growth and gross margin</td></tr>
+    <tr id="s19"><td>S19</td><td><a href="https://www.sec.gov/Archives/edgar/data/833444/000083344426000101/q4exh991xq4fy26earningsrel.htm">Johnson Controls fourth quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-27</td><td><span class="tier v">VRF</span></td><td>Peer: sales, organic growth and backlog</td></tr>
+    <tr id="s20"><td>S20</td><td>Faraday evidence pack: Vertiv, distinct headlines per month, tier-weighted</td><td>2026-12-02</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity (counts only)</td></tr>
+    <tr id="s21"><td>S21</td><td><a href="https://convergedigest.com/vertiv-powernexus-mv-ups-powerstation-3100-ai-data-centers/">Converge Digest: Vertiv expands AI data center power portfolio</a></td><td>2026-11-15</td><td><span class="tier">SRC</span></td><td>Medium-voltage UPS ratings and shipment timing</td></tr>
+    <tr id="s22"><td>S22</td><td><a href="https://convergedigest.com/vertiv-doubles-chiller-manufacturing-capacity-in-italy/">Converge Digest: Vertiv doubles chiller manufacturing capacity in Italy</a></td><td>2026-07-21</td><td><span class="tier">SRC</span></td><td>Tognana chiller capacity and test laboratory</td></tr>
+    <tr id="s23"><td>S23</td><td><a href="https://convergedigest.com/vantage-heron-1gw-800-vdc-power-capacity/">Converge Digest: Vantage reserves more than 1 GW of Heron 800 VDC power</a></td><td>2026-10-21</td><td><span class="tier">SRC</span></td><td>800 VDC architecture and the equipment it may replace</td></tr>
+    <tr id="s24"><td>S24</td><td><a href="https://convergedigest.com/nvidia-dsx-pod-vera-rubin-ai-factory-14-day-deployment/">Converge Digest: NVIDIA&#39;s factory-built DSX POD targets 14-day deployment</a></td><td>2026-10-21</td><td><span class="tier">SRC</span></td><td>Factory-built AI factory reference design and partners</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>24</b><span>sources cited</span></div>
+    <div><b>20</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>1109</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">28.5% = (983.8 - 516.7) / (4312.8 - 2675.8) (inputs: 983.8 S1, 516.7 S1, 4,312.8 S1, 2,675.8 S1); 30.0% = (1086.9 - 595.6) / (4312.8 - 2675.8) (inputs: 1,086.9 S1, 595.6 S1, 4,312.8 S1, 2,675.8 S1); 19.3% = 516.7 / 2675.8 (inputs: 516.7 S1, 2,675.8 S1); 22.8% = 983.8 / 4312.8 (inputs: 983.8 S1, 4,312.8 S1); 3.23% = 139.1 / 4312.8 (inputs: 139.1 S1, 4,312.8 S1); 4.15% = 425.0 / 10236.6 (inputs: 425.0 S1, 10,236.6 S1); 5.44 times = 2312.9 / 425.0 (inputs: 2,312.9 S1, 425.0 S1); ~115.5% = (2061.8 - 1249.8) / (425.0 + 278.1) (inputs: 2,061.8 S1, 1,249.8 S1, 425.0 S1, 278.1 S1); ~37.7% = (2061.8 - 1249.8) / (425.0 + 278.1 + 1450) (inputs: 2,061.8 S1, 1,249.8 S1, 425.0 S1, 278.1 S1, $1.45 billion S7); $812.0 million = 2061.8 - 1249.8 (inputs: 2,061.8 S1, 1,249.8 S1); $2,305.8 million = 4120.5 - 1814.7 (inputs: 4,120.5 S1, 1,814.7 S1); 127% = (4120.5 - 1814.7) / 1814.7 (inputs: 4,120.5 S1, 1,814.7 S1); 95.5% = 4120.5 / 4312.8 (inputs: 4,120.5 S1, 4,312.8 S1); $302.9 million = 4379.7 + 3288.4 - 3244.7 - 4120.5 (inputs: 4,379.7 S1, 3,288.4 S1, 3,244.7 S1, 4,120.5 S1); $994.4 million = 3109.0 + 1456.5 - 1756.4 - 1814.7 (inputs: 3,109.0 S1, 1,456.5 S1, 1,756.4 S1, 1,814.7 S1); 126% = (3288.4 - 1456.5) / 1456.5 (inputs: 3,288.4 S1, 1,456.5 S1); $13,500 million = (13250 + 13750) / 2 (inputs: $13,250 S4, $13,750 million S4); $1,150 million = 14650 - (13250 + 13750) / 2 (inputs: $14,650 million S1, $13,250 S4, $13,750 million S4); 8.5% = (14650 - (13250 + 13750) / 2) / ((13250 + 13750) / 2) (inputs: $14,650 million S1, $13,250 S4, $13,750 million S4); 1.02 times = 15.0 / 14.650 (inputs: $15.0 billion S4, $14,650 million S1); $587.5 million = (575.0 + 600.0) / 2 (inputs: 575.0 S5, 600.0 S5); 4.0% = ((575.0 + 600.0) / 2) / 14650 (inputs: 575.0 S5, 600.0 S5, $14,650 million S1); about $112 million (est.) = 1450 / 13 (inputs: $1.45 billion S7, 13x S7); $2.6 billion = 1.45 + 1.15 (inputs: $1.45 billion S7, $1.15 billion S7); 65.6% = 278.7 / 425.0 (inputs: 278.7 S5, 425.0 S5); $4.3 billion = 4312.8 / 1000 (inputs: 4,312.8 S1); $4,312.8 million = 4312.8 (inputs: 4,312.8 S1); $983.8 million = 983.8 (inputs: 983.8 S1); $877.3 million = 877.3 (inputs: 877.3 S1); $4,120.5 million = 4120.5 (inputs: 4,120.5 S1); $1,814.7 million = 1814.7 (inputs: 1,814.7 S1); $425.0 million = 425.0 (inputs: 425.0 S1); $2,312.9 million = 2312.9 (inputs: 2,312.9 S1); $126.7 million = 126.7 (inputs: 126.7 S1); $3,288.4 million = 3288.4 (inputs: 3,288.4 S1); $1,456.5 million = 1456.5 (inputs: 1,456.5 S1); $139.1 million = 139.1 (inputs: 139.1 S1); $764.5 million = 764.5 (inputs: 764.5 S1); $278.1 million = 278.1 (inputs: 278.1 S1); $398.5 million = 398.5 (inputs: 398.5 S1); $703.1 million = 425.0 + 278.1 (inputs: 425.0 S1, 278.1 S1); $3,881.5 million = 4312.8 * 0.9 (inputs: 4,312.8 S1); $860.7 million = 983.8 - (983.8 - 516.7) / (4312.8 - 2675.8) * 4312.8 * 0.1 (inputs: 983.8 S1, 516.7 S1, 4,312.8 S1, 2,675.8 S1); 22.2% (est.) = (983.8 - (983.8 - 516.7) / (4312.8 - 2675.8) * 4312.8 * 0.1) / (4312.8 * 0.9) (inputs: 983.8 S1, 516.7 S1, 4,312.8 S1, 2,675.8 S1); $3,234.6 million = 4312.8 * 0.75 (inputs: 4,312.8 S1); $676.2 million = 983.8 - (983.8 - 516.7) / (4312.8 - 2675.8) * 4312.8 * 0.25 (inputs: 983.8 S1, 516.7 S1, 4,312.8 S1, 2,675.8 S1); 20.9% (est.) = (983.8 - (983.8 - 516.7) / (4312.8 - 2675.8) * 4312.8 * 0.25) / (4312.8 * 0.75) (inputs: 983.8 S1, 516.7 S1, 4,312.8 S1, 2,675.8 S1); $819.5 million = 983.8 - (4312.8 - 2669.4) * 0.1 (inputs: 983.8 S1, 4,312.8 S1, 2,669.4 S1); 21.1% (est.) = (983.8 - (4312.8 - 2669.4) * 0.1) / (4312.8 * 0.9) (inputs: 983.8 S1, 4,312.8 S1, 2,669.4 S1); 14.1 times = 197 / 14 (inputs: 197 S20, 14 S20); 8.5 times = 89.0 / 10.45 (inputs: 89.0 S20, 10.45 S20); 31.2% = 26.4 / 84.6 (inputs: 26.4 S20, 84.6 S20); 5.7% = 0.6 / 10.45 (inputs: 0.6 S20, 10.45 S20); 56.0% = 47.35 / 84.6 (inputs: 47.35 S20, 84.6 S20); 51.7% = 573 / 1109 (inputs: 573 S20, 1,109 S20).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_c05939f26a0a038d","title":"Vertiv: customers fund the build, power is the next bet","subtitle":"Orders more than doubled, prepayments cover the capital, and Vertiv has bought its way to the utility meter","punchline":"Vertiv's customers prepay for capacity faster than Vertiv spends on it, so growth costs it almost no capital. Buyers lose pricing leverage; the risk has moved to execution and an unproven onsite-power bet.","tier":"standard","as_of":"2026-12-02","byline":"Faraday Intelligence","thesis":"Vertiv is the rare AI infrastructure supplier whose customers finance its growth. Third-quarter sales rose 61% and organic orders more than doubled, yet customer deferred revenue brought in 5.44 times what Vertiv spent on capital in nine months, and each extra sales dollar earned 28.5 cents of operating profit. The open questions are execution and power: Vertiv has stopped printing a backlog figure, and it has paid about $1.45 billion to move upstream into onsite generation.","logo":null,"tiles":[{"value":"more than 100%","label":"Organic orders growth in the third quarter of 2026, year over year; net sales rose 61% to $4,313 million","cites":["S1"]},{"value":"$4,120.5M","label":"Deferred revenue at the end of September 2026, against $1,814.7 million at the end of 2025","cites":["S1"]},{"value":"28.5%","label":"Incremental operating margin, third quarter 2026 against third quarter 2025 (derived)","cites":["S1"]},{"value":"5.44 times","label":"Nine-month deferred revenue inflow of $2,312.9 million against capital spending of $425.0 million (derived)","cites":["S1"]}],"sections":[{"heading":"The order book","kicker":"Orders more than doubled again; the backlog figure has gone quiet, and deferred revenue now does its job.","paragraphs":[{"text":"Vertiv's demand evidence is its order intake. In the fourth quarter of 2025 organic orders rose approximately 252% from a year earlier and 117% from the third quarter, the book-to-bill ratio was about 2.9 times, and backlog reached $15.0 billion, up 109%. A quarter earlier backlog had been $9.5 billion on a book-to-bill of about 1.4 times. The Americas and hyperscale and colocation data centers were the main drivers of the jump, according to the company.","cites":["S4","S13"]},{"text":"In 2026 the disclosure changed. The third-quarter release reports organic orders growth of more than 100% year over year, but none of the three 2026 quarterly releases gives a backlog figure or a book-to-bill ratio. The year-end 2025 backlog of $15.0 billion was already 1.02 times the full-year 2026 sales guidance of $14,650 million, so the company has the visibility; it has simply stopped quantifying it. Buyers and investors now have to read demand from other lines.","cites":["S1","S2","S3","S4"]},{"text":"The best of those lines is deferred revenue, money customers pay before Vertiv delivers. It stood at $4,120.5 million at the end of September 2026 against $1,814.7 million at the end of 2025, up $2,305.8 million or 127% in nine months, and equal to 95.5% of a full quarter's sales. That is not a backlog, but it is cash in hand against orders, and it is the reason the cash flow statement looks the way it does.","cites":["S1"]},{"text":"Guidance has tracked the orders. In February Vertiv guided 2026 sales of $13,250 to $13,750 million; in April $13,500 to $14,000 million; in July a midpoint of $14,000 million; and in October a midpoint of $14,650 million with organic growth of 38%, raising full-year sales guidance by $650 million in one step. From the first midpoint of $13,500 million that is $1,150 million, or 8.5%, added during the year. No customer contract in these filings publishes a minimum purchase, so the orders are commitments to buy, not take-or-pay floors.","cites":["S1","S2","S3","S4"]}]},{"heading":"The numbers","kicker":"Growth accelerated to 61% in the third quarter and margins rose with it.","paragraphs":[{"text":"In millions of dollars, quarterly net sales went from 2,036.0 in the first quarter of 2025 to 2,880.0 in the fourth, then 2,649.5, 3,274.3 and 4,312.8 across the first three quarters of 2026. Growth was 30% in the first quarter, 24% in the second and 61% in the third. The second quarter was held back by what Vertiv called minor timing shifts from temporary supply chain congestion and multi-phased projects; the third quarter rebounded, with 55% organic growth and about 6% from acquisitions.","cites":["S1","S2","S3","S4"]},{"text":"Profitability rose faster than sales. Adjusted operating margin was 20.8% in the first quarter, 22.6% in the second and 25.2% in the third, up 290 basis points from a year earlier. The Americas earned a 29.4% adjusted operating margin in the third quarter, EMEA 28.0% and APAC 17.0%. Net income in the third quarter was $764.5 million against $398.5 million a year earlier, and diluted earnings per share rose 91% to $1.95.","cites":["S1","S2","S3"]},{"text":"Cash followed. Operating cash flow was $767 million in the first quarter, $1,100 million in the second and $794 million in the third, and Vertiv guides adjusted free cash flow of $2,600M - $2,800M for the year. Liquidity reached $6.2 billion with a net cash position. Vertiv won its first investment grade ratings in February 2026, Baa3 from Moody's and BBB- from S&P, then issued $2.1 billion of senior unsecured notes and put in place a $2.5 billion revolving credit facility.","cites":["S1","S2","S3"]}]},{"heading":"Unit economics: customers fund the build","kicker":"Each extra sales dollar earns about 28.5 cents of operating profit, and customer prepayments cover the capital several times over.","paragraphs":[{"text":"On a same-quarter basis the increment is rich. Third-quarter net sales rose by $1,637.0 million from a year earlier and operating profit by $467 million, an incremental operating margin of 28.5%; on the adjusted basis it is 30.0%. The base business earned a 19.3% operating margin in the third quarter of 2025 and the blended business 22.8% in the third quarter of 2026, so growth is lifting margins rather than diluting them.","cites":["S1"]},{"text":"Capital intensity is low. Capital spending was $139.1 million in the third quarter, 3.23% of sales, and $425.0 million in the first nine months, 4.15% of sales, against $126.7 million a year earlier. The quarterly report plans $575.0 to $600.0 for the full year, including software, and the release guides capital spending at approximately 4.0% of revenue. The Americas took 65.6% of the nine-month spend, where the company says sales growth came from capacity expansion and large project execution.","cites":["S1","S5"]},{"text":"The funding is the striking part. The cash flow statement shows $2,312.9 million of inflow from deferred revenue in the first nine months, 5.44 times the $425.0 million of capital spending. Net operating capital, receivables plus inventories less payables and deferred revenue, fell from $994.4 million at the end of 2025 to $302.9 million at the end of September, even as inventories rose 126% to $3,288.4 million. Customers are paying for the inventory Vertiv is building for them.","cites":["S1"]},{"text":"That makes the return on new capital hard to fault on the evidence so far. The nine-month gain in operating profit of $812.0 million against capital spending plus acquisitions of $703.1 million is a pre-tax return of roughly 115.5% (estimate, same-period basis). Counting the roughly $1.45 billion paid for UtilityInnovation Group after the quarter, the same arithmetic gives about 37.7% (estimate). The absorption scenarios show the downside: if third-quarter sales fell 10% and profit fell at the 28.5% incremental rate, operating margin would be about 22.2%; a fall of a quarter gives about 20.9%; a 10% fall with operating expenses fixed gives about 21.1% (all estimates).","cites":["S1","S7"]}]},{"heading":"Capacity and the value chain","kicker":"Vertiv is filling out the thermal chain and has bought its way upstream to the utility meter.","paragraphs":[{"text":"Vertiv sells the power train inside the data center, from uninterruptible power systems to rack power panels, and the thermal chain, from chillers and heat rejection to coolant distribution and liquid cooling. It is adding capacity on both sides. The Tognana campus near Padua will double regional chiller production by the end of 2026 and add a large test laboratory, and the new PowerNexus medium-voltage UPS, rated at 3.0 MVA, moves UPS protection out to the utility connection, with shipments expected from mid-2027.","cites":["S1","S5","S21","S22"]},{"text":"Acquisitions fill the gaps in the thermal chain. PurgeRite, bought for approximately $1.0 billion in December 2025, brought fluid flushing and filtration services for liquid cooling; Strategic Thermal Labs added cold-plate and server-side design; ThermoKey added heat rejection and EMEA manufacturing; King Environmental Services took the fluid services business into EMEA on terms not expected to be material. Acquisitions used $278.1 million of cash in the first nine months.","cites":["S1","S8","S9","S10","S11"]},{"text":"The largest move is upstream. UtilityInnovation Group, closed in October 2026 for approximately $1.45 billion in upfront cash, adds microgrid controls, onsite generation and storage orchestration and behind-the-meter power design. The price is approximately 13x expected UIG 2027 EBITDA, implying about $112 million (est.) of 2027 EBITDA, and up to $1.15 billion more is payable if EBITDA targets are met over 12- and 24-month periods, a ceiling, not a commitment. Paid in full, the total would be about $2.6 billion. The bet is that power, not cooling, is now the constraint on AI campuses.","cites":["S6","S7"]}]},{"heading":"The wallet: where the power and cooling dollars sit","kicker":"","paragraphs":[{"text":"The peers that disclose data-center-heavy segments show how much profit sits in the power chain. Eaton's Electrical Americas segment had record sales of $4.2 billion in the quarter, operating profit of $1.2 billion and a 29.8% margin. Vertiv's Americas segment earned $877.3 million of adjusted operating profit at 29.4%. Hubbell's Electrical Solutions earned 19.8% of net sales, and Modine's Data Centers segment, the closest pure thermal peer, reported sales of $439.7 million at a gross margin of 19.7 percent.","cites":["S1","S14","S16","S18"]},{"text":"The architecture shift to watch is 800-volt direct current with solid-state transformers. Heron's design converts medium voltage directly to 800 VDC in modular 4.2 MW blocks and is intended to replace the medium-voltage transformer, low-voltage switchboard, uninterruptible power supply and power-distribution unit of a conventional 480 VAC hall. That is Vertiv's core power content. Vertiv is among the suppliers developing 800 VDC systems, and its move into medium-voltage UPS and onsite power is a hedge against losing the low-voltage room. Revenue or content per megawatt for Vertiv is not sized here: no source gives it.","cites":["S21","S23"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"Grouped by layer, Vertiv leads its thermal and integrated-systems group with 55% organic growth in the third quarter, behind only Modine's much smaller Data Centers segment at 95% reported growth; Johnson Controls grew 12% organically across a broader building portfolio. In the power-chain group nVent grew 44% organically, Eaton's Electrical Americas and Hubbell's Electrical Solutions 22% each, and GE Vernova 18%. The groups are not substitutes, and the segments differ in scope, so the comparison is of direction, not share.","cites":["S1","S14","S15","S16","S17","S18","S19"]}]},{"heading":"Market dynamics","kicker":"Coverage rose about fourteenfold from January to October, and more of it is now about the stock.","paragraphs":[{"text":"Faraday's record of distinct headlines about Vertiv rose from 14 in January 2026 to 197 in October, 14.1 times, and stayed at 195 in November. Weighted by source tier, the signal rose 8.5 times, from 10.45 to 89.0. Operating news still leads, 56.0% of the weighted November total, but market commentary rose from 5.7% of the weighted signal in January to 31.2% in November, and aggregator or stock-commentary sites supplied 51.7% of the year's headlines.","cites":["S20"]},{"text":"The issuer's own milestones explain part of the attention: Vertiv joined the S&P 500 in March 2026, won investment grade ratings in February, and in November raised its annual dividend by 60%, from $0.25 to $0.40 per share. The operating record has kept pace with the commentary so far, with guidance raised three times after February. The risk in a market read this crowded is that a quarter of slower orders, now harder to see without a backlog figure, is judged by the commentary rather than by the cash.","cites":["S1","S3","S12","S20"]}]}],"figures":[{"type":"agreements_timeline","title":"Acquisitions, financing and capacity, 2025 to 2026","caption":"Each row starts in the month Vertiv disclosed it. Values are as disclosed; the UIG earnout is a ceiling payable only if EBITDA targets are met, not a commitment. No customer agreement in these filings publishes a minimum purchase.","cites":["S3","S6","S7","S8","S9","S10","S11","S22"],"rows":[{"who":"PurgeRite","date":"2025-12","value":"approximately $1.0 billion","note":"Fluid management services for liquid cooling","start":null,"end":null,"kind":"capex"},{"who":"Senior unsecured notes and revolving facility","date":"2026-03","value":"$2.1 billion notes; $2.5 billion revolver","note":"After inaugural investment grade ratings","start":null,"end":null,"kind":"contract"},{"who":"Strategic Thermal Labs","date":"2026-04","value":"Not disclosed","note":"Cold-plate and server-side liquid cooling design","start":null,"end":null,"kind":"capex"},{"who":"ThermoKey","date":"2026-06","value":"Not disclosed","note":"Heat rejection, EMEA manufacturing","start":null,"end":null,"kind":"capex"},{"who":"Tognana chiller campus","date":"2026-07","value":"double regional chiller capacity","note":"By the end of the year; test laboratory to follow (press report)","start":null,"end":null,"kind":"capex"},{"who":"UtilityInnovation Group","date":"2026-10","value":"approximately $1.45 billion; up to $1.15 billion earnout","note":"Microgrids and behind-the-meter power; earnout is a ceiling","start":"2026-10","end":null,"kind":"capex"},{"who":"King Environmental Services","date":"2026-10","value":"Not material","note":"Fluid management services in EMEA","start":null,"end":null,"kind":"capex"}]},{"type":"financials","title":"Vertiv net sales and net income, by quarter","caption":"$ millions, GAAP, as reported in each quarter's results release. 2025 quarters are the prior-year columns of the 2026 releases.","cites":["S1","S2","S3","S4"],"rows":[{"period":"Q1 2025","sales":2036,"net_income":164.5},{"period":"Q2 2025","sales":2638.1,"net_income":324.2},{"period":"Q3 2025","sales":2675.8,"net_income":398.5},{"period":"Q4 2025","sales":2880,"net_income":445.6},{"period":"Q1 2026","sales":2649.5,"net_income":390.1},{"period":"Q2 2026","sales":3274.3,"net_income":497.8},{"period":"Q3 2026","sales":4312.8,"net_income":764.5}]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: operating margin on the base, on the increment and blended, third quarters. Centre: nine-month capital spending against the deferred revenue inflow from customers. Right: operating profit (in the net income column) if third-quarter sales fall (estimates).","method":"GAAP operating profit and net sales from the third-quarter 2026 release. Deferred revenue inflow is the nine-month change in operating working capital line. Absorption cuts operating profit at the 28.5% incremental margin, or by gross profit only with operating expenses held fixed.","labels":{"funding":"Customer deferred revenue inflow","series":{"sales":"Net sales","net_income":"Operating profit"},"margin":"operating margin"},"cites":["S1"],"rows":[{"panel":"margin","label":"Q3 2025, base","value":"19.3%","kind":"derived"},{"panel":"margin","label":"Year-over-year increment","value":"28.5%","kind":"derived"},{"panel":"margin","label":"Q3 2026, blended","value":"22.8%","kind":"derived"},{"panel":"capital","role":"capex","label":"Capital spending, nine months 2026","value":"$425.0 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Deferred revenue inflow, nine months 2026","value":"$2,312.9 million","kind":"reported"},{"panel":"absorption","label":"Q3 2026, actual","sales":"$4,312.8 million","net_income":"$983.8 million","margin":"22.8%","kind":"reported"}]},{"type":"where_they_play","title":"Where Vertiv plays on an AI campus","caption":"Vertiv supplies the power train and the thermal chain and services them; developers own the buildings and chip makers' partners integrate the compute.","cites":["S1","S6","S8","S10","S21","S22","S24"],"rows":[{"area":"power_train","role":"plays","label":"Onsite power to UPS","note":"Microgrid controls and behind-the-meter design from UIG, medium-voltage and low-voltage UPS, switchgear."},{"area":"rack_row","role":"plays","label":"Rack power distribution","note":"High-density remote power panels for AI data halls."},{"area":"cooling","role":"plays","label":"Thermal chain","note":"Chillers, heat rejection, coolant distribution and liquid cooling."},{"area":"storage","role":"adjacent","label":"Fluid and lifecycle services","note":"Flushing, filtration, commissioning and load testing for liquid-cooled halls."},{"area":"compute","role":"adjacent","label":"GPU systems","note":"Vertiv is a partner in factory-built AI factory designs; it does not sell compute."},{"area":"building_shell","role":"adjacent","label":"Buildings","note":"Developers and operators own the shells Vertiv equips."}]},{"type":"profit_pool","title":"Where the power and cooling profit sits, and what 800 VDC changes","caption":"Latest reported quarter, USD; peer segments are the most data-center-heavy each company discloses, not a market size. In this briefing the passive layer is power-chain equipment and active/system is thermal and integrated systems. Content per megawatt for Vertiv is not sized: no source gives it.","method":"Operating profit or sales from each company's release; Modine's quarter is its fiscal second quarter to 30 September 2026. The UIG EBITDA estimate divides the upfront price by the disclosed multiple.","labels":{"layers":{"passive":"Power-chain equipment","active_system":"Thermal and integrated systems","compute":"Compute"},"shift":"800 VDC and onsite power"},"cites":["S1","S7","S14","S16","S18","S23"],"rows":[{"layer":"passive","item":"Eaton Electrical Americas, quarter operating profit","value":"$1.2 billion","unit":"USD","kind":"reported","cpo_effect":"Solid-state 800 VDC designs aim to fold transformer, switchboard, UPS and distribution into one block"},{"layer":"passive","item":"Eaton Electrical Americas, quarter sales","value":"$4.2 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"Hubbell Electrical Solutions, quarter operating income","value":"$168 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Vertiv Americas, quarter adjusted operating profit","value":"$877.3 million","unit":"USD","kind":"reported","cpo_effect":"Onsite power and medium-voltage UPS move Vertiv's content upstream of the low-voltage room"},{"layer":"active_system","item":"Modine Data Centers, quarter sales","value":"$439.7 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"UIG expected 2027 EBITDA","value":"about $112 million (est.)","unit":"USD","kind":"estimate","cpo_effect":"Behind-the-meter power earnings Vertiv has bought"},{"layer":"compute","item":"Vertiv content per MW of AI capacity","value":"Not sized: no source gives Vertiv's revenue per megawatt","unit":"USD per MW","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter. Layers: passive here means power-chain equipment; active/system means thermal and integrated systems. Growth is year over year in each company's reporting currency, organic where the company gives it; revenue is not converted and the layers are not ranked against each other.","method":"Organic growth where given; Modine's Data Centers growth is reported. Segment scope differs: Eaton, Hubbell and Modine are segments, the rest whole companies.","labels":{"layers":{"passive":"Power-chain equipment","active_system":"Thermal and integrated systems"}},"cites":["S1","S14","S15","S16","S17","S18","S19"],"rows":[{"company":"Vertiv","segment":"Company","layer":"active_system","currency":"USD","growth":55,"growth_basis":"organic","revenue":"$4,313 million"},{"company":"Modine","segment":"Data Centers","layer":"active_system","currency":"USD","growth":95,"growth_basis":"reported","revenue":"$439.7 million"},{"company":"Johnson Controls","segment":"Company","layer":"active_system","currency":"USD","growth":12,"growth_basis":"organic","revenue":"$7.1 billion","note":"Fiscal fourth quarter"},{"company":"nVent","segment":"Company","layer":"passive","currency":"USD","growth":44,"growth_basis":"organic","revenue":"$1.5 billion"},{"company":"Eaton","segment":"Electrical Americas","layer":"passive","currency":"USD","growth":22,"growth_basis":"organic","revenue":"$4.2 billion"},{"company":"Hubbell","segment":"Electrical Solutions","layer":"passive","currency":"USD","growth":22,"growth_basis":"organic","revenue":"$845 million"},{"company":"GE Vernova","segment":"Company","layer":"passive","currency":"USD","growth":18,"growth_basis":"organic","revenue":"$12.6 billion"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds two days of it.","method":"Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.","cites":["S20"],"rows":[{"month":"2026-01","raw":14,"weighted":10.45,"by_theme":{"operating":9.85,"market":0.6,"other":0}},{"month":"2026-02","raw":27,"weighted":17.9,"by_theme":{"operating":9.85,"market":5.45,"other":2.6}},{"month":"2026-03","raw":73,"weighted":41.1,"by_theme":{"operating":27.4,"market":8.95,"other":4.75}},{"month":"2026-04","raw":106,"weighted":38.95,"by_theme":{"operating":21.15,"market":4.55,"other":13.25}},{"month":"2026-05","raw":76,"weighted":27.55,"by_theme":{"operating":6.85,"market":3.45,"other":17.25}},{"month":"2026-06","raw":103,"weighted":43.85,"by_theme":{"operating":25.7,"market":6.9,"other":11.25}},{"month":"2026-07","raw":118,"weighted":51.6,"by_theme":{"operating":29.6,"market":17.6,"other":4.4}},{"month":"2026-08","raw":82,"weighted":34.5,"by_theme":{"operating":18.6,"market":11.2,"other":4.7}},{"month":"2026-09","raw":118,"weighted":52.15,"by_theme":{"operating":29.1,"market":15.25,"other":7.8}},{"month":"2026-10","raw":197,"weighted":89,"by_theme":{"operating":46.9,"market":26.2,"other":15.9}},{"month":"2026-11","raw":195,"weighted":84.6,"by_theme":{"operating":47.35,"market":26.4,"other":10.85}}]}],"take":{"position":"We think Vertiv is the best-funded supplier in the AI power and cooling build: customers prepay, capital needs are small and margins are still rising. The risk has moved from funding to visibility and execution, because the company no longer quantifies its backlog and has made a $1.45 billion bet that onsite power is the next bottleneck.","basis":"Third-quarter 2026 sales up 61% with organic orders up more than 100%; incremental operating margin 28.5%; capital spending 4.15% of nine-month sales; deferred revenue inflow 5.44 times capital spending; net operating capital down to $302.9 million; year-end 2025 backlog of $15.0 billion, with no backlog figure in 2026 releases; UIG bought for about $1.45 billion plus an earnout of up to $1.15 billion. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Vertiv's customers are already paying ahead: deferred revenue rose to $4,120.5 million, 95.5% of a quarter's sales. Buyers who need slots should expect prepayment to be the price of priority, and should use Vertiv's onsite-power design work from UIG early, before equipment choices lock in, rather than buying boxes late.","cites":["S1","S6","S7"]},{"persona":"institutional_investors","implication":"Growth is self-funding: the deferred revenue inflow covered capital spending 5.44 times and the extra sales earn a 28.5% incremental margin. The watch item is disclosure, since backlog was last reported at $15.0 billion, and the UIG earnout of up to $1.15 billion, which would take the total price to about $2.6 billion.","cites":["S1","S4","S7"]},{"persona":"competing_vendors","implication":"Vertiv grew 55% organically against 22% for Eaton's Electrical Americas and 18% for GE Vernova, and it now competes upstream of the utility meter. Rivals with 800 VDC or solid-state transformer designs can attack its low-voltage UPS content, which is the opening for Eaton, Schneider Electric and newer entrants.","cites":["S1","S14","S15","S23"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating margin, Q3 2026 against Q3 2025","value":"28.5%","kind":"derived","formula":"(983.8 - 516.7) / (4,312.8 - 2,675.8)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental adjusted operating margin, Q3 2026 against Q3 2025","value":"30.0%","kind":"derived","formula":"(1,086.9 - 595.6) / (4,312.8 - 2,675.8)","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to sales, Q3 2026","value":"3.23%","kind":"derived","formula":"139.1 / 4,312.8","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to sales, first nine months of 2026","value":"4.15%","kind":"derived","formula":"425.0 / 10,236.6","cites":["S1"]},{"key":"capex_to_sales","label":"Full-year 2026 capital spending guidance, share of revenue","value":"approximately 4.0%","kind":"reported","formula":"","cites":["S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return on capital spending plus acquisitions, first nine months of 2026","value":"~115.5%","kind":"estimate","formula":"(2,061.8 - 1,249.8) / (425.0 + 278.1); nine-month gain in operating profit over nine-month capital spending and acquisition cash, same-period basis, before tax","cites":["S1"]},{"key":"incremental_roic","label":"The same, counting the UIG upfront price paid after the quarter","value":"~37.7%","kind":"estimate","formula":"(2,061.8 - 1,249.8) / (425.0 + 278.1 + 1,450); UIG earnings not yet included","cites":["S1","S7"]},{"key":"customer_funding","label":"Deferred revenue inflow over capital spending, first nine months of 2026","value":"5.44 times","kind":"derived","formula":"2,312.9 / 425.0","cites":["S1"]},{"key":"other","label":"Net operating capital (receivables plus inventories less payables and deferred revenue), end of September 2026","value":"$302.9 million","kind":"derived","formula":"4,379.7 + 3,288.4 - 3,244.7 - 4,120.5; it was $994.4 million at the end of 2025","cites":["S1"]}],"absorption":[{"scenario":"Sales -10% against Q3 2026, profit falls at the incremental margin","sales":"$3,881.5 million","net_income":"$860.7 million","margin":"22.2% (est.)","kind":"estimate"},{"scenario":"Sales -25% against Q3 2026, profit falls at the incremental margin","sales":"$3,234.6 million","net_income":"$676.2 million","margin":"20.9% (est.)","kind":"estimate"},{"scenario":"Sales -10% against Q3 2026, operating expenses held fixed","sales":"$3,881.5 million","net_income":"$819.5 million","margin":"21.1% (est.)","kind":"estimate"}],"verdict":"On the evidence the build looks value-accretive in operating terms, but this briefing makes no accretion claim because no cost of capital appears in the sources. Extra sales earn a 28.5% incremental operating margin, capital spending is only 4.15% of sales, and customers' deferred revenue inflow covered capital spending 5.44 times in nine months, so growth has consumed almost no capital of Vertiv's own. The test is whether that holds as prepayments are worked off: a 10% fall in sales would still leave an operating margin of about 22.2% (estimate). The proof would be deferred revenue that stays near $4,120.5 million while UIG earns its estimated $112 million.","cites":["S1","S7"]},"change_view":[{"title":"Orders slow and the cushion unwinds","text":"If orders stop growing, deferred revenue would shrink as projects ship and the cash flow that has funded the build would reverse. Without a published backlog the first sign may be a fall in that balance. A 10% fall in quarterly sales at the incremental margin would take operating margin to about 22.2%; a 25% fall to about 20.9% (estimates)."},{"title":"800 VDC strips out the UPS room","text":"If hyperscale campuses adopt solid-state transformers and 800 VDC distribution at scale, the conventional transformer, switchboard, UPS and distribution chain that Vertiv sells could shrink to one block made by others. Vertiv's medium-voltage UPS and onsite power work would then need to replace that content."},{"title":"The onsite power bet disappoints","text":"UIG was bought at about 13x expected 2027 EBITDA. If AI campuses secure grid power faster than expected, or customers buy generation directly, the earnings behind that multiple may not appear; the earnout of up to $1.15 billion would then go unpaid, but the $1.45 billion would have been spent."}],"watch":[{"when":"Mid-February 2027, fourth-quarter 2026 results","date":"2027-02-10","estimated":true,"trigger":"Whether fourth-quarter sales land near the $4,413 million guidance midpoint and full-year sales near $14,650 million, whether orders growth holds above 100%, and whether Vertiv returns to publishing a backlog figure.","cites":["S1"]},{"when":"Early 2027, Tognana test laboratory opens","date":"2027-03-31","estimated":true,"trigger":"Whether the doubled chiller capacity in Italy is running and the new laboratory opens on schedule.","cites":["S22"]},{"when":"Early 2027, NVIDIA DSX POD partner deliveries","date":"2027-03-31","estimated":true,"trigger":"Whether factory-built AI factory pods ship with Vertiv power and cooling inside, and how much site work they remove from conventional builds.","cites":["S24"]},{"when":"Mid-2027, PowerNexus medium-voltage UPS shipments","date":"2027-06-30","estimated":true,"trigger":"Whether the 3.0 MVA medium-voltage UPS ships on time and wins named hyperscale or colocation orders.","cites":["S21"]},{"when":"Late October 2027, first UIG earnout period ends","date":"2027-10-26","estimated":true,"trigger":"Whether UIG meets the first 12-month EBITDA target and how much of the up to $1.15 billion earnout becomes payable.","cites":["S7"]}],"sources":[{"id":"S1","title":"Vertiv third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026067707/q32026exhibit991vrt10282026.htm","date":"2026-10-28","tier":"VRF","used_for":"Third-quarter 2026 results, orders, guidance, statements of earnings, balance sheet, cash flow and segment results"},{"id":"S2","title":"Vertiv second quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026050323/q22026exhibit991vrt07292026.htm","date":"2026-07-29","tier":"VRF","used_for":"Second-quarter 2026 results, guidance, capital spending"},{"id":"S3","title":"Vertiv first quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026026379/q12026exhibit991vrt04222026.htm","date":"2026-04-22","tier":"VRF","used_for":"First-quarter 2026 results, guidance, credit ratings and refinancing"},{"id":"S4","title":"Vertiv fourth quarter and full year 2025 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000167410126000006/exhibit991vrt02112026.htm","date":"2026-02-11","tier":"VRF","used_for":"Fourth-quarter 2025 orders, book-to-bill, backlog and first 2026 guidance"},{"id":"S5","title":"Vertiv quarterly report for the period ended 30 September 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm","date":"2026-10-28","tier":"VRF","used_for":"Capacity expansion, capital spending by segment and full-year plan, debt, UIG closing"},{"id":"S6","title":"Vertiv announces agreement to acquire UtilityInnovation Group (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000119312526379306/d472406dex991.htm","date":"2026-09-02","tier":"VRF","used_for":"UIG price, earnout ceiling, EBITDA multiple and strategy"},{"id":"S7","title":"Vertiv completes acquisition of UtilityInnovation Group (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026067393/exhibit991vrt-q42026102720.htm","date":"2026-10-27","tier":"VRF","used_for":"UIG completion, upfront cash, earnout ceiling and EBITDA multiple"},{"id":"S8","title":"Vertiv completes acquisition of PurgeRite (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000167410125000031/exhibit991vrt-12042025.htm","date":"2025-12-04","tier":"VRF","used_for":"Fluid management services acquisition"},{"id":"S9","title":"Vertiv completes acquisition of King Environmental Services (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026067127/exhibit991vrt-q42026102620.htm","date":"2026-10-26","tier":"VRF","used_for":"EMEA fluid management services acquisition"},{"id":"S10","title":"Vertiv completes acquisition of ThermoKey (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026042641/exhibit991vrt-q220266122026.htm","date":"2026-06-12","tier":"VRF","used_for":"Heat rejection acquisition and EMEA manufacturing"},{"id":"S11","title":"Vertiv acquires Strategic Thermal Labs (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026027297/exhibit991vrt-q220264272026.htm","date":"2026-04-27","tier":"VRF","used_for":"Cold-plate and server-side liquid cooling engineering"},{"id":"S12","title":"Vertiv declares quarterly dividend (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026073564/exhibit991vrt-q42026divide.htm","date":"2026-11-13","tier":"VRF","used_for":"Dividend increase"},{"id":"S13","title":"Vertiv third quarter 2025 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000167410125000020/q32025exhibit991vrt10222025.htm","date":"2025-10-22","tier":"VRF","used_for":"Third-quarter 2025 orders, book-to-bill and backlog"},{"id":"S14","title":"Eaton third quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/1551182/000155118226000037/etn09302026exhibit99.htm","date":"2026-11-03","tier":"VRF","used_for":"Peer: Electrical Americas sales, organic growth, operating profit and margin"},{"id":"S15","title":"GE Vernova third quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm","date":"2026-10-28","tier":"VRF","used_for":"Peer: revenue and organic growth"},{"id":"S16","title":"Hubbell third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/48898/000162828026067421/exhibit991_10272026.htm","date":"2026-10-27","tier":"VRF","used_for":"Peer: Electrical Solutions sales, organic growth and margin"},{"id":"S17","title":"nVent third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1720635/000162828026068391/q32026nvtpressrelease.htm","date":"2026-10-30","tier":"VRF","used_for":"Peer: sales and organic growth"},{"id":"S18","title":"Modine second quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/67347/000110465926122032/mod-ex99d1.htm","date":"2026-11-03","tier":"VRF","used_for":"Peer: Data Centers segment sales, growth and gross margin"},{"id":"S19","title":"Johnson Controls fourth quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/833444/000083344426000101/q4exh991xq4fy26earningsrel.htm","date":"2026-10-27","tier":"VRF","used_for":"Peer: sales, organic growth and backlog"},{"id":"S20","title":"Faraday evidence pack: Vertiv, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/e1716495-9c64-41b8-91bd-f5f0f9e237f4","date":"2026-12-02","tier":"VRF","used_for":"Weighted signal velocity (counts only)"},{"id":"S21","title":"Converge Digest: Vertiv expands AI data center power portfolio","url":"https://convergedigest.com/vertiv-powernexus-mv-ups-powerstation-3100-ai-data-centers/","date":"2026-11-15","tier":"SRC","used_for":"Medium-voltage UPS ratings and shipment timing"},{"id":"S22","title":"Converge Digest: Vertiv doubles chiller manufacturing capacity in Italy","url":"https://convergedigest.com/vertiv-doubles-chiller-manufacturing-capacity-in-italy/","date":"2026-07-21","tier":"SRC","used_for":"Tognana chiller capacity and test laboratory"},{"id":"S23","title":"Converge Digest: Vantage reserves more than 1 GW of Heron 800 VDC power","url":"https://convergedigest.com/vantage-heron-1gw-800-vdc-power-capacity/","date":"2026-10-21","tier":"SRC","used_for":"800 VDC architecture and the equipment it may replace"},{"id":"S24","title":"Converge Digest: NVIDIA's factory-built DSX POD targets 14-day deployment","url":"https://convergedigest.com/nvidia-dsx-pod-vera-rubin-ai-factory-14-day-deployment/","date":"2026-10-21","tier":"SRC","used_for":"Factory-built AI factory reference design and partners"}],"derived":[{"value":"28.5%","formula":"(983.8 - 516.7) / (4312.8 - 2675.8)","inputs":[{"value":"983.8","source":"S1"},{"value":"516.7","source":"S1"},{"value":"4,312.8","source":"S1"},{"value":"2,675.8","source":"S1"}]},{"value":"30.0%","formula":"(1086.9 - 595.6) / (4312.8 - 2675.8)","inputs":[{"value":"1,086.9","source":"S1"},{"value":"595.6","source":"S1"},{"value":"4,312.8","source":"S1"},{"value":"2,675.8","source":"S1"}]},{"value":"19.3%","formula":"516.7 / 2675.8","inputs":[{"value":"516.7","source":"S1"},{"value":"2,675.8","source":"S1"}]},{"value":"22.8%","formula":"983.8 / 4312.8","inputs":[{"value":"983.8","source":"S1"},{"value":"4,312.8","source":"S1"}]},{"value":"3.23%","formula":"139.1 / 4312.8","inputs":[{"value":"139.1","source":"S1"},{"value":"4,312.8","source":"S1"}]},{"value":"4.15%","formula":"425.0 / 10236.6","inputs":[{"value":"425.0","source":"S1"},{"value":"10,236.6","source":"S1"}]},{"value":"5.44 times","formula":"2312.9 / 425.0","inputs":[{"value":"2,312.9","source":"S1"},{"value":"425.0","source":"S1"}]},{"value":"~115.5%","formula":"(2061.8 - 1249.8) / (425.0 + 278.1)","inputs":[{"value":"2,061.8","source":"S1"},{"value":"1,249.8","source":"S1"},{"value":"425.0","source":"S1"},{"value":"278.1","source":"S1"}]},{"value":"~37.7%","formula":"(2061.8 - 1249.8) / (425.0 + 278.1 + 1450)","inputs":[{"value":"2,061.8","source":"S1"},{"value":"1,249.8","source":"S1"},{"value":"425.0","source":"S1"},{"value":"278.1","source":"S1"},{"value":"$1.45 billion","source":"S7"}]},{"value":"$812.0 million","formula":"2061.8 - 1249.8","inputs":[{"value":"2,061.8","source":"S1"},{"value":"1,249.8","source":"S1"}]},{"value":"$2,305.8 million","formula":"4120.5 - 1814.7","inputs":[{"value":"4,120.5","source":"S1"},{"value":"1,814.7","source":"S1"}]},{"value":"127%","formula":"(4120.5 - 1814.7) / 1814.7","inputs":[{"value":"4,120.5","source":"S1"},{"value":"1,814.7","source":"S1"}]},{"value":"95.5%","formula":"4120.5 / 4312.8","inputs":[{"value":"4,120.5","source":"S1"},{"value":"4,312.8","source":"S1"}]},{"value":"$302.9 million","formula":"4379.7 + 3288.4 - 3244.7 - 4120.5","inputs":[{"value":"4,379.7","source":"S1"},{"value":"3,288.4","source":"S1"},{"value":"3,244.7","source":"S1"},{"value":"4,120.5","source":"S1"}]},{"value":"$994.4 million","formula":"3109.0 + 1456.5 - 1756.4 - 1814.7","inputs":[{"value":"3,109.0","source":"S1"},{"value":"1,456.5","source":"S1"},{"value":"1,756.4","source":"S1"},{"value":"1,814.7","source":"S1"}]},{"value":"126%","formula":"(3288.4 - 1456.5) / 1456.5","inputs":[{"value":"3,288.4","source":"S1"},{"value":"1,456.5","source":"S1"}]},{"value":"$13,500 million","formula":"(13250 + 13750) / 2","inputs":[{"value":"$13,250","source":"S4"},{"value":"$13,750 million","source":"S4"}]},{"value":"$1,150 million","formula":"14650 - (13250 + 13750) / 2","inputs":[{"value":"$14,650 million","source":"S1"},{"value":"$13,250","source":"S4"},{"value":"$13,750 million","source":"S4"}]},{"value":"8.5%","formula":"(14650 - (13250 + 13750) / 2) / ((13250 + 13750) / 2)","inputs":[{"value":"$14,650 million","source":"S1"},{"value":"$13,250","source":"S4"},{"value":"$13,750 million","source":"S4"}]},{"value":"1.02 times","formula":"15.0 / 14.650","inputs":[{"value":"$15.0 billion","source":"S4"},{"value":"$14,650 million","source":"S1"}]},{"value":"$587.5 million","formula":"(575.0 + 600.0) / 2","inputs":[{"value":"575.0","source":"S5"},{"value":"600.0","source":"S5"}]},{"value":"4.0%","formula":"((575.0 + 600.0) / 2) / 14650","inputs":[{"value":"575.0","source":"S5"},{"value":"600.0","source":"S5"},{"value":"$14,650 million","source":"S1"}]},{"value":"about $112 million (est.)","formula":"1450 / 13","inputs":[{"value":"$1.45 billion","source":"S7"},{"value":"13x","source":"S7"}]},{"value":"$2.6 billion","formula":"1.45 + 1.15","inputs":[{"value":"$1.45 billion","source":"S7"},{"value":"$1.15 billion","source":"S7"}]},{"value":"65.6%","formula":"278.7 / 425.0","inputs":[{"value":"278.7","source":"S5"},{"value":"425.0","source":"S5"}]},{"value":"$4.3 billion","formula":"4312.8 / 1000","inputs":[{"value":"4,312.8","source":"S1"}]},{"value":"$4,312.8 million","formula":"4312.8","inputs":[{"value":"4,312.8","source":"S1"}]},{"value":"$983.8 million","formula":"983.8","inputs":[{"value":"983.8","source":"S1"}]},{"value":"$877.3 million","formula":"877.3","inputs":[{"value":"877.3","source":"S1"}]},{"value":"$4,120.5 million","formula":"4120.5","inputs":[{"value":"4,120.5","source":"S1"}]},{"value":"$1,814.7 million","formula":"1814.7","inputs":[{"value":"1,814.7","source":"S1"}]},{"value":"$425.0 million","formula":"425.0","inputs":[{"value":"425.0","source":"S1"}]},{"value":"$2,312.9 million","formula":"2312.9","inputs":[{"value":"2,312.9","source":"S1"}]},{"value":"$126.7 million","formula":"126.7","inputs":[{"value":"126.7","source":"S1"}]},{"value":"$3,288.4 million","formula":"3288.4","inputs":[{"value":"3,288.4","source":"S1"}]},{"value":"$1,456.5 million","formula":"1456.5","inputs":[{"value":"1,456.5","source":"S1"}]},{"value":"$139.1 million","formula":"139.1","inputs":[{"value":"139.1","source":"S1"}]},{"value":"$764.5 million","formula":"764.5","inputs":[{"value":"764.5","source":"S1"}]},{"value":"$278.1 million","formula":"278.1","inputs":[{"value":"278.1","source":"S1"}]},{"value":"$398.5 million","formula":"398.5","inputs":[{"value":"398.5","source":"S1"}]},{"value":"$703.1 million","formula":"425.0 + 278.1","inputs":[{"value":"425.0","source":"S1"},{"value":"278.1","source":"S1"}]},{"value":"$3,881.5 million","formula":"4312.8 * 0.9","inputs":[{"value":"4,312.8","source":"S1"}]},{"value":"$860.7 million","formula":"983.8 - (983.8 - 516.7) / (4312.8 - 2675.8) * 4312.8 * 0.1","inputs":[{"value":"983.8","source":"S1"},{"value":"516.7","source":"S1"},{"value":"4,312.8","source":"S1"},{"value":"2,675.8","source":"S1"}]},{"value":"22.2% (est.)","formula":"(983.8 - (983.8 - 516.7) / (4312.8 - 2675.8) * 4312.8 * 0.1) / (4312.8 * 0.9)","inputs":[{"value":"983.8","source":"S1"},{"value":"516.7","source":"S1"},{"value":"4,312.8","source":"S1"},{"value":"2,675.8","source":"S1"}]},{"value":"$3,234.6 million","formula":"4312.8 * 0.75","inputs":[{"value":"4,312.8","source":"S1"}]},{"value":"$676.2 million","formula":"983.8 - (983.8 - 516.7) / (4312.8 - 2675.8) * 4312.8 * 0.25","inputs":[{"value":"983.8","source":"S1"},{"value":"516.7","source":"S1"},{"value":"4,312.8","source":"S1"},{"value":"2,675.8","source":"S1"}]},{"value":"20.9% (est.)","formula":"(983.8 - (983.8 - 516.7) / (4312.8 - 2675.8) * 4312.8 * 0.25) / (4312.8 * 0.75)","inputs":[{"value":"983.8","source":"S1"},{"value":"516.7","source":"S1"},{"value":"4,312.8","source":"S1"},{"value":"2,675.8","source":"S1"}]},{"value":"$819.5 million","formula":"983.8 - (4312.8 - 2669.4) * 0.1","inputs":[{"value":"983.8","source":"S1"},{"value":"4,312.8","source":"S1"},{"value":"2,669.4","source":"S1"}]},{"value":"21.1% (est.)","formula":"(983.8 - (4312.8 - 2669.4) * 0.1) / (4312.8 * 0.9)","inputs":[{"value":"983.8","source":"S1"},{"value":"4,312.8","source":"S1"},{"value":"2,669.4","source":"S1"}]},{"value":"14.1 times","formula":"197 / 14","inputs":[{"value":"197","source":"S20"},{"value":"14","source":"S20"}]},{"value":"8.5 times","formula":"89.0 / 10.45","inputs":[{"value":"89.0","source":"S20"},{"value":"10.45","source":"S20"}]},{"value":"31.2%","formula":"26.4 / 84.6","inputs":[{"value":"26.4","source":"S20"},{"value":"84.6","source":"S20"}]},{"value":"5.7%","formula":"0.6 / 10.45","inputs":[{"value":"0.6","source":"S20"},{"value":"10.45","source":"S20"}]},{"value":"56.0%","formula":"47.35 / 84.6","inputs":[{"value":"47.35","source":"S20"},{"value":"84.6","source":"S20"}]},{"value":"51.7%","formula":"573 / 1109","inputs":[{"value":"573","source":"S20"},{"value":"1,109","source":"S20"}]}],"change_log":"v1, 2026-12-02: BL4-06 day-1 spec written from BL4 evidence pack e1716495-9c64-41b8-91bd-f5f0f9e237f4 and SEC EDGAR primary documents."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

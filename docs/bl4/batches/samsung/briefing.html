@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samsung Electronics: a memory shortage, priced and paid out · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Samsung Electronics: a memory shortage, priced and paid out</h1>
+    <p class="csub">Operating profit rose nearly ninefold on memory prices; the capital to meet demand is only now ramping</p>
+    <p class="punch">Samsung keeps nearly nine of every ten extra won as operating profit because memory is rationed, so buyers should lock multi-year volume now; the earnings are only as durable as memory prices.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>2 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-02</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Samsung Electronics</p>
+  <p class="thesis">Samsung Electronics has become a memory-price company. Third-quarter operating profit was KRW 107.4 trillion on revenue of KRW 195.3 trillion, and 87.18% of the extra revenue against a year earlier reached operating profit, almost all of it in semiconductors. Faraday&#39;s view: the shortage is real and buyers should contract now, but the profit rests on price, and the capital programme is only now catching up.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-02 · 16 sources: 12 primary, 4 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>87.18%</b><span>Incremental operating margin, third quarter of 2026 against the third quarter of 2025 <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a></sup></span></div>
+  <div class="tile"><b>KRW 107.4 trillion</b><span>Third-quarter 2026 operating profit, on revenue of KRW 195.3 trillion <sup class="c"><a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>99.2%</b><span>Share of third-quarter operating profit earned by the Device Solutions (semiconductor) division <sup class="c"><a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>KRW 84.4 trillion</b><span>Expected 2026 capital expenditure, KRW 76.8 trillion of it in semiconductors <sup class="c"><a href="#s5">S5</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book: AI memory that Samsung cannot fully supply</span>Demand is visible in record results and in sold-out language, not in published contracts: no agreement in these sources states a value or a minimum purchase.</h2>
+  <p>Samsung&#39;s demand evidence this year is a story of rationing. In the first quarter it began the industry&#39;s first mass product sales of HBM4 and SOCAMM2 for NVIDIA&#39;s Vera Rubin platform. In the second quarter it scaled up HBM4 sales and shipped the industry&#39;s first HBM4E samples to major customers, and it said that despite efforts to increase production, supply constraints are expected to continue. In the third quarter the Memory Business again set records &#39;amid capacity constraints&#39;, and strong server demand led to higher market prices across all applications. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s5">S5</a></sup></p>
+  <p>The forward signal is stronger still. Samsung expects AI infrastructure capital expenditure to reach a historic level in 2027 and says AI-driven demand will far exceed the industry supply in comparison with 2026. It plans to build a stable sales base by securing multi-year contracts. A trade publisher reports that Samsung&#39;s 2027 HBM supply is already sold out; Samsung&#39;s own release does not use those words, so we treat it as a secondary report. <sup class="c"><a href="#s5">S5</a> <a href="#s12">S12</a></sup></p>
+  <p>The named commitments are not priced. Korean media, as reported by Cloudnews, say Apple is closing in on a four-to-five-year DRAM supply deal starting in 2027 with guaranteed minimum volumes and market-tracking prices, but neither company has confirmed it. The Foundry Business reports continued order wins centered on 2nm HPC customers, including major hyperscalers, and the custom SoC business secured projects with new customer partners. None of these statements gives a volume, a value or a floor, so none should be read as a take-or-pay order book. <sup class="c"><a href="#s13">S13</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Samsung" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Customers, capacity and capital moves</h3>
+    <p>Announced milestones and capital decisions. No customer agreement here publishes a value or a minimum purchase; the Apple agreement is a media report neither company has confirmed.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>FläktGroup</td><td>2026-01</td><td>Acquisition; value not given in the release</td><td>2026-01</td><td></td><td>European HVAC company, cited in the full-year 2025 release as a recent acquisition</td></tr><tr><td>NVIDIA</td><td>2026-Q1</td><td>Value not disclosed</td><td>2026-Q1</td><td></td><td>Industry&#39;s first mass product sales of HBM4 and SOCAMM2 for the Vera Rubin platform</td></tr><tr><td>Major customers</td><td>2026-Q2</td><td>Samples; value not disclosed</td><td>2026-Q2</td><td></td><td>Industry&#39;s first HBM4E sample shipments</td></tr><tr><td>Major hyperscalers (foundry)</td><td>2026-Q3</td><td>Value not disclosed</td><td>2026-Q3</td><td></td><td>Continued order wins centered on 2nm HPC customers</td></tr><tr><td>Capital expenditure plan</td><td>2026-10</td><td>About KRW 84.4 trillion for 2026</td><td>2026-10</td><td></td><td>KRW 76.8 trillion to the DS division for new fabs and infrastructure</td></tr><tr><td>Shareholder returns</td><td>2026-10</td><td>KRW 90~110 trillion estimated for 2026</td><td>2026-10</td><td></td><td>Includes a substantial share repurchase and cancellation program</td></tr><tr><td>Apple (reported, unconfirmed)</td><td>2026-11</td><td>Four-to-five-year DRAM supply; value not reported</td><td>2027</td><td></td><td>Guaranteed minimum volumes and market-tracking prices, per Korean media</td></tr><tr><td>Taylor, Texas fab</td><td>2026-10</td><td>Value not disclosed</td><td>2027</td><td></td><td>Commencement of operations expected in 2027</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S5, S13.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Five quarters show revenue more than doubling and operating profit rising nearly ninefold, with the semiconductor division carrying almost all of it.</h2>
+  <p>Third-quarter revenue was KRW 195.3 trillion, a quarter-on-quarter increase of 14%, and operating profit reached KRW 107.4 trillion; Samsung calls itself the world&#39;s first tech company to exceed KRW 100 trillion in quarterly operating profit. A year earlier the figures were 86.06 and 12.17 (in trillion won), so revenue rose 126.9% and operating profit 8.8x. Operating margin went from 14.1% to 55.0%. The result matched the guidance issued three weeks earlier of approximately 195 trillion Korean won in sales and 107.40 trillion in operating profit. <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a></sup></p>
+  <p>The Device Solutions division posted KRW 147.1 trillion of revenue and KRW 106.5 trillion of operating profit, a 72.4% margin. That is 75.3% of revenue and 99.2% of operating profit. In the fourth quarter of 2025 the same division earned KRW 16.4 trillion on KRW 44.0 trillion, a margin of 37.3%. The Device eXperience division recorded an operating loss of KRW 0.8 trillion in the third quarter: the MX and Networks businesses lost KRW 0.6 trillion and VD and DA lost KRW 0.2 trillion, as rising component costs squeezed the phone and television businesses that Samsung also owns. <sup class="c"><a href="#s5">S5</a> <a href="#s1">S1</a></sup></p>
+  <p>The run of records began before this year. For the fourth quarter of 2025 Samsung reported KRW 93.8 trillion of revenue and KRW 20.1 trillion of operating profit, then KRW 133.9 trillion and KRW 57.2 trillion in the first quarter, and KRW 171.5 trillion and KRW 89.5 trillion in the second. Full-year 2025 revenue was KRW 333.6 trillion with operating profit of KRW 43.6 trillion. The releases report operating profit, not net income, by segment; the chart uses operating profit throughout. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Samsung" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Operating profit&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Revenue and operating profit, by quarter (KRW trillion)</h3>
+    <p>Consolidated revenue and operating profit from Samsung&#39;s releases, in trillion won as published, not converted. Operating profit is used because the releases do not report net income by quarter.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Revenue</span><span><i style="background:var(--series-b)"></i>Operating profit</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Revenue</th><th class="num">Operating profit</th><th class="num">Operating margin</th></tr></thead><tbody><tr><td>Q3 2025</td><td class="num">86.06</td><td class="num">12.17</td><td class="num">14.1%</td></tr><tr><td>Q4 2025</td><td class="num">93.8</td><td class="num">20.1</td><td class="num">21.4%</td></tr><tr><td>Q1 2026</td><td class="num">133.9</td><td class="num">57.2</td><td class="num">42.7%</td></tr><tr><td>Q2 2026</td><td class="num">171.5</td><td class="num">89.5</td><td class="num">52.2%</td></tr><tr><td>Q3 2026</td><td class="num">195.3</td><td class="num">107.4</td><td class="num">55.0%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4, S5.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: price did the work, capital is catching up</span>Nearly nine of every ten extra won of revenue reached operating profit, on a plant whose spending ran at about a seventh of revenue in the third quarter.</h2>
+  <p>On a same-quarter basis the increment is extraordinary. Operating profit rose from 12.17 to 107.4 (in trillion won) while revenue rose from 86.06 to 195.3, an incremental operating margin of 87.18%. Sequentially, from the second quarter, the company kept 75.21% of the extra revenue and the Device Solutions division 88.27%. Samsung attributes the gains to managing its product mix amid capacity constraints and to higher market prices across all applications: price and mix, not new capacity, are doing most of the work. <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a> <a href="#s3">S3</a></sup></p>
+  <p>The capital side is rising fast but from a low base. Capital expenditure reached KRW 29 trillion in the third quarter, 14.85% of revenue, up KRW 12.2 trillion from the second quarter and KRW 19.8 trillion from a year earlier, which implies KRW 16.8 trillion in the second quarter and KRW 9.2 trillion a year earlier. For January to September spending was KRW 56.9 trillion, 11.36% of KRW 500.7 trillion of revenue and 76.7% above the same period of 2025. Samsung expects about KRW 84.4 trillion for the full year, which leaves KRW 27.5 trillion for the fourth quarter; the DS division takes KRW 76.8 trillion, 91.0%, for new fabs and other infrastructure. <sup class="c"><a href="#s5">S5</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>No customer funding of capital spending is disclosed. Instead, cash flows the other way: the third-quarter dividend totals KRW 30 trillion, 1.03x the quarter&#39;s capital expenditure, and Samsung estimates KRW 90~110 trillion in total shareholder returns for 2026, of which KRW 35 trillion is already planned or completed. A company returning about as much to shareholders as it invests is signalling that it sees the cycle, not a contract book, as the source of its cash. <sup class="c"><a href="#s5">S5</a></sup></p>
+  <p>Our estimate of incremental return on capital divides the rise in nine-month operating profit, KRW 254.1 trillion in 2026 against KRW 23.5 trillion a year earlier, an increase of KRW 230.6 trillion, by the KRW 56.9 trillion spent in the same nine months: about 405.3% before tax. Annualising the third-quarter increase and dividing by the full-year capex plan gives 451.3%. These are not returns on the new fabs, which are not yet running; they show that existing plant repriced. If sales fell a tenth from the third-quarter level and profit fell at the rate it rose, operating margin would drop to about 51.4%; two fifths lower would leave about 33.5%. <sup class="c"><a href="#s5">S5</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Samsung" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Customer funding (none disclosed)&quot;,&quot;capital_head&quot;:&quot;Capital: third-quarter capex by division&quot;,&quot;absorption_head&quot;:&quot;Absorption: operating margin if prices fall&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Operating profit&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Margins are consolidated operating margins; capital is third-quarter capital expenditure by division, in KRW trillion. No customer or partner funding is disclosed. Absorption scenarios are estimates.</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating margin, third quarter year over year <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a></sup></td><td class="num">87.18%</td><td>(107.4 - 12.17) / (195.3 - 86.06), KRW trillion</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental operating margin, third quarter against second <sup class="c"><a href="#s5">S5</a> <a href="#s3">S3</a></sup></td><td class="num">75.21%</td><td>(107.4 - 89.5) / (195.3 - 171.5)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Device Solutions incremental operating margin, third quarter against second <sup class="c"><a href="#s5">S5</a> <a href="#s3">S3</a></sup></td><td class="num">88.27%</td><td>(106.5 - 89.2) / (147.1 - 127.5)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital expenditure to revenue, third quarter <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">14.85%</td><td>29 / 195.3</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital expenditure to revenue, January to September <sup class="c"><a href="#s5">S5</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></td><td class="num">11.36%</td><td>56.9 / (133.9 + 171.5 + 195.3)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return: nine-month rise in operating profit over nine-month capex <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s5">S5</a> <a href="#s1">S1</a></sup></td><td class="num">405.3% est.</td><td>(57.2 + 89.5 + 107.4 - (43.6 - 20.1)) / 56.9; pre-tax, no tax rate in the sources; measures repricing of existing plant</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Incremental pre-tax return: annualised third-quarter increase over the 2026 capex plan <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a></sup></td><td class="num">451.3% est.</td><td>(107.4 - 12.17) x 4 / 84.4; assumes the quarter&#39;s increment persists</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Customer or partner funding of capital spending <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">None disclosed</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Third-quarter dividend to third-quarter capital expenditure <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">1.03x</td><td>30 / 29</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Revenue</th><th class="num">Operating profit</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Q3 2025 operating margin</td><td class="num">14.1%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Q3 2026 operating margin</td><td class="num">55.0%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Incremental operating margin</td><td class="num">87.18%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital expenditure, Q3 2026</td><td class="num">29</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Q3 2026 reported</td><td class="num">55.0%</td><td class="num">195.3</td><td class="num">107.4</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Sales -10% from the third-quarter level, operating profit falls at the incremental rate</td><td class="num">51.4% (est.)</td><td class="num">175.8</td><td class="num">90.4</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Sales -20% from the third-quarter level, operating profit falls at the incremental rate</td><td class="num">46.9% (est.)</td><td class="num">156.2</td><td class="num">73.3</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Sales -40% from the third-quarter level, a memory down-cycle, operating profit falls at the incremental rate</td><td class="num">33.5% (est.)</td><td class="num">117.2</td><td class="num">39.3</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S5, S4. Method: Incremental margin = change in operating profit over change in revenue, third quarter year over year (87.18%). The absorption scenarios assume operating profit falls at that rate as sales fall; the income column is operating profit.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On its own terms the year is highly accretive: about 405.3% pre-tax on nine months of capital spending, though no source gives a cost of capital to test that formally, and the return comes from existing plant repricing rather than new capacity.</b> The exposure is operating leverage in reverse: a fifth off sales would leave a margin near 46.9%. Proof would be multi-year contracts with volumes and the Taylor fab running on committed demand. <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s1">S1</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Samsung supplies the memory and storage around every AI accelerator and a foundry that makes the HBM base die; the capital plan targets new fabs.</h2>
+  <p>Samsung plays in two places in an AI data center. Its Memory Business sells HBM4, server DDR5, SOCAMM2 and enterprise SSDs that sit next to GPUs and CPUs; server revenue reached a record share of the memory sales mix in the second quarter, and the business is increasing the supply of high-speed server DDR5 and QLC SSDs. Its Foundry Business makes logic chips and the base die beneath HBM stacks: third-quarter foundry revenue improved on HBM base-die sales growth and advanced-node sales, and the fourth quarter brings the mass production ramp-up of 4nm NPUs. <sup class="c"><a href="#s3">S3</a> <a href="#s5">S5</a></sup></p>
+  <p>Capacity is the binding constraint. The DS division has KRW 76.8 trillion of the full-year KRW 84.4 trillion plan, and Samsung says DS investments are for new fabs and other infrastructure to meet strong AI and HPC demand. It expects operations to begin at its new fab in Taylor, Texas, in 2027, strengthening global supply capabilities. Display spending is small by comparison, KRW 3.9 trillion for the year, focused on upgrades to existing lines. Export controls are a constraint of a different kind: Mobile World Live reports that Samsung and TSMC put a halt on some chip shipments to Chinese companies after new US rules. <sup class="c"><a href="#s5">S5</a> <a href="#s14">S14</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Samsung" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Samsung plays in an AI data center</h3>
+    <p>Areas where Samsung sells products today, and adjacent areas it does not supply in these sources.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Samsung Electronics plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Samsung Electronics plays</h4><ol><li><span class="tag c">1</span><span><b>Memory beside accelerators and CPUs.</b> HBM4 and HBM4E, server DDR5, SOCAMM2; HBM base die and 4nm NPUs from the foundry</span></li><li><span class="tag c">2</span><span><b>Server storage.</b> Enterprise and server SSDs, PCIe Gen6 eSSD, QLC SSDs</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Rack systems.</b> Not supplied by Samsung in these sources</span></li><li><span class="tag e">B</span><span><b>Power train.</b> Not supplied by Samsung</span></li><li><span class="tag e">C</span><span><b>Cooling.</b> Samsung owns HVAC maker FläktGroup; data center cooling sales are not stated in these sources</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Memory beside accelerators and CPUs</td><td>plays</td><td>HBM4 and HBM4E, server DDR5, SOCAMM2; HBM base die and 4nm NPUs from the foundry</td></tr><tr><td>Server storage</td><td>plays</td><td>Enterprise and server SSDs, PCIe Gen6 eSSD, QLC SSDs</td></tr><tr><td>Rack systems</td><td>adjacent</td><td>Not supplied by Samsung in these sources</td></tr><tr><td>Power train</td><td>adjacent</td><td>Not supplied by Samsung</td></tr><tr><td>Cooling</td><td>adjacent</td><td>Samsung owns HVAC maker FläktGroup; data center cooling sales are not stated in these sources</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S3, S5, S1.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet Samsung captures</h3>
+  <p>Memory is now one of the largest pools of data center silicon. heise online reports that memory makers took in 193 billion US dollars in three months and that Samsung led with almost $73 billion; that is a third-party estimate. Micron reported fiscal fourth-quarter revenue of $54.23 billion, and Sandisk $11.0 billion. For scale, NVIDIA&#39;s Data Center revenue was $107.6 billion in its latest quarter and TSMC&#39;s third-quarter revenue was $46.72 billion. <sup class="c"><a href="#s15">S15</a> <a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s11">S11</a> <a href="#s8">S8</a></sup></p>
+  <p>The architecture shift that matters for Samsung&#39;s wallet is the move to HBM with a logic base die. Samsung&#39;s foundry began shipping 4nm HBM base-die products in the fourth quarter of 2025, which pulls memory revenue into its own foundry: the Foundry Business cites HBM base-die demand in the second quarter and HBM base-die sales growth in the third. Samsung does not report foundry revenue or memory content per accelerator separately, so those cells are left unsized. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Samsung" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Memory and storage&quot;,&quot;active_system&quot;:&quot;Foundry and logic&quot;,&quot;compute&quot;:&quot;GPU accelerators&quot;},&quot;shift&quot;:&quot;HBM with a logic base die&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,2,3,4,5,7" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the quarter&#39;s AI silicon revenue sits, and what HBM does to it</h3>
+    <p>Latest reported quarter for each company; periods and currencies differ and are not converted. Here the passive layer is memory and storage, the active / system layer is foundry and logic, compute is GPU accelerators.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind e">Estimate</span><b>almost $73 billion (third-party est.)</b><span class="it">Samsung memory revenue, quarter (heise) · Passive</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Samsung Foundry revenue: Missing input: Samsung does not report foundry revenue separately</span><span class="cpo">Base dies for HBM4 on the 4nm process</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Samsung memory content per accelerator: Missing inputs: HBM price and stacks per accelerator</span></div></div><ul class="cpo-key"><li><b>Samsung Device Solutions, third-quarter revenue.</b> HBM with a logic base die: HBM base-die demand pulls memory revenue into Samsung&#39;s own foundry</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>HBM with a logic base die effect</th></tr></thead><tbody><tr><td>Passive</td><td>Samsung Device Solutions, third-quarter revenue</td><td class="num">KRW 147.1 trillion</td><td>KRW</td><td><span class="kind r">Reported</span></td><td>HBM base-die demand pulls memory revenue into Samsung&#39;s own foundry</td></tr><tr><td>Passive</td><td>Samsung memory revenue, quarter (heise)</td><td class="num">almost $73 billion (third-party est.)</td><td>USD</td><td><span class="kind e">Estimate</span></td><td></td></tr><tr><td>Passive</td><td>Micron, fiscal fourth-quarter revenue</td><td class="num">$54.23 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Sandisk, fiscal first-quarter revenue</td><td class="num">$11.0 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>TSMC, third-quarter revenue</td><td class="num">$46.72 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>GlobalFoundries, third-quarter revenue</td><td class="num">$1.899 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Samsung Foundry revenue</td><td class="num">Missing input: Samsung does not report foundry revenue separately</td><td>KRW</td><td><span class="kind u">Not sized</span></td><td>Base dies for HBM4 on the 4nm process</td></tr><tr><td>Compute</td><td>NVIDIA Data Center revenue, latest quarter</td><td class="num">$107.6 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Samsung memory content per accelerator</td><td class="num">Missing inputs: HBM price and stacks per accelerator</td><td>USD</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S5, S6, S7, S8, S9, S11, S15. Method: Quarter revenue as each company reports it. Samsung&#39;s Device Solutions revenue is in KRW trillion as published. The heise figure is a third-party estimate of Samsung&#39;s memory revenue. Samsung foundry revenue and memory content per accelerator are not disclosed and are left unsized.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Peers are grouped by layer: memory and storage makers, and foundries that manufacture logic. Growth is year over year in each company&#39;s reporting currency, and periods differ. Samsung&#39;s whole-company growth of 126.9% trails the pure memory makers: Micron&#39;s revenue rose 379.3% to $54.23 billion and Sandisk&#39;s was up 378%. Samsung&#39;s mix of phones, televisions and displays dilutes the memory boom. Among foundries, TSMC grew 50.9% in New Taiwan dollars, Intel Foundry 58%, mostly on intersegment revenue, and GlobalFoundries 13%. <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a> <a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s10">S10</a> <a href="#s9">S9</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Samsung" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Memory and storage&quot;,&quot;active_system&quot;:&quot;Foundry and logic&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:378,&quot;active_system&quot;:50.9}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter for each company; periods differ. Growth year over year in each company&#39;s reporting currency; revenue in its own currency and not converted. Samsung is shown as a whole company; its semiconductor division is 75.3% of revenue. Intel Foundry revenue is mostly intersegment.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Samsung Electronics</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 378% · Active / system 50.9%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>Samsung Electronics</td><td>Whole company</td><td>KRW 195.3 trillion</td><td>KRW</td><td class="num">126.9%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Micron</td><td>Whole company</td><td>$54.23 billion</td><td>USD</td><td class="num">379.3%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Sandisk</td><td>Whole company</td><td>$11.0 billion</td><td>USD</td><td class="num">378%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>TSMC</td><td>Whole company</td><td>NT$1,494.24 billion</td><td>TWD</td><td class="num">50.9%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Intel Foundry</td><td>Foundry segment, mostly intersegment</td><td>6,697 (in millions)</td><td>USD</td><td class="num">58%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>GlobalFoundries</td><td>Whole company</td><td>$1.899 billion</td><td>USD</td><td class="num">13%</td><td>reported</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S4, S5, S6, S7, S8, S9, S10. Method: Growth is each company&#39;s reported year-over-year figure, or Faraday&#39;s arithmetic on the two reported quarters where no percentage is printed (Samsung, Micron). No organic figures are given.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics: coverage follows the results</span>Coverage of Samsung jumped in July and stayed high, and it remains mostly operating news rather than share-price commentary.</h2>
+  <p>Faraday&#39;s weighted signal tracks 2,260 distinct headlines from January to November. Weighted coverage rose from 36.9 in January to 217.8 in July, the month of second-quarter results, and stood at 216.95 in November. Operating news dominates: in November it scored 128.2 against 27.5 for market commentary, and 332 of 394 headlines came from named trade or business publishers. <sup class="c"><a href="#s16">S16</a></sup></p>
+  <p>The market&#39;s read has been to reward the cycle and ask for the cash. Second-quarter earnings per share rose 52% to KRW 10,849. In the third-quarter release Samsung acknowledged growing market interest in the price gap between common and preferred shares, and said the remaining KRW 55~75 trillion of 2026 returns will include a substantial share repurchase and cancellation program, to be finalised at a Board meeting in late January 2027. The operating record supports the returns; their size assumes prices stay high long enough for the new fabs to arrive. <sup class="c"><a href="#s3">S3</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Samsung" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Distinct headlines about Samsung per month in the Faraday evidence pack, January to November 2026; December is a partial month and excluded.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">60</td><td class="num">36.9</td><td class="num">27.25</td><td class="num">1.8</td><td class="num">7.85</td><td></td></tr><tr><td>2026-02</td><td class="num">33</td><td class="num">19.5</td><td class="num">11.1</td><td class="num">3</td><td class="num">5.4</td><td></td></tr><tr><td>2026-03</td><td class="num">85</td><td class="num">50.85</td><td class="num">36.95</td><td class="num">2.4</td><td class="num">11.5</td><td></td></tr><tr><td>2026-04</td><td class="num">114</td><td class="num">63.95</td><td class="num">50.1</td><td class="num">6.65</td><td class="num">7.2</td><td></td></tr><tr><td>2026-05</td><td class="num">117</td><td class="num">63.05</td><td class="num">47.65</td><td class="num">11.05</td><td class="num">4.35</td><td></td></tr><tr><td>2026-06</td><td class="num">149</td><td class="num">86.55</td><td class="num">67.3</td><td class="num">9.75</td><td class="num">9.5</td><td></td></tr><tr><td>2026-07</td><td class="num">403</td><td class="num">217.8</td><td class="num">146.65</td><td class="num">38.35</td><td class="num">32.8</td><td>Second-quarter results</td></tr><tr><td>2026-08</td><td class="num">270</td><td class="num">155.05</td><td class="num">107.8</td><td class="num">18.3</td><td class="num">28.95</td><td></td></tr><tr><td>2026-09</td><td class="num">321</td><td class="num">185.65</td><td class="num">132.55</td><td class="num">12.05</td><td class="num">41.05</td><td></td></tr><tr><td>2026-10</td><td class="num">314</td><td class="num">178.9</td><td class="num">125</td><td class="num">16.3</td><td class="num">37.6</td><td>Third-quarter results</td></tr><tr><td>2026-11</td><td class="num">394</td><td class="num">216.95</td><td class="num">128.2</td><td class="num">27.5</td><td class="num">61.25</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S16. Method: Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator, stock-commentary site or social post 0.25. Each is classed by theme from its headline: market commentary (share price, ratings, analysts, dividends, buybacks) first, then operating (contracts, capacity, products, results), else other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Memory prices turn before capacity arrives.</b> The profit is price-led. If server demand pauses and prices fall, sales a fifth lower with profit falling at the rate it rose would cut operating margin to about 46.9% (estimate), and a down-cycle of two fifths to about 33.5%, while capital spending near KRW 84.4 trillion a year keeps running.</p>
+  <p><b>HBM share slips to rivals.</b> Samsung&#39;s stated aim this year was to reestablish a leadership position in the high-end HBM market. If HBM4 and HBM4E qualification at the main accelerator customers lags SK hynix or Micron, the most profitable part of the mix shifts away, and conventional DRAM pricing carries more of the load.</p>
+  <p><b>Export controls and the device business widen the drag.</b> Mobile World Live reports halted shipments to some Chinese customers under new US rules. If those controls widen, and the device divisions keep losing money on rising component costs, as the KRW 0.8 trillion third-quarter DX loss shows, the group result depends even more on one division.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Samsung&#39;s memory boom is real and will run into 2027, but it is a priced shortage, not a contracted franchise; buyers should lock multi-year volume now, and the earnings are only as durable as memory prices until the new fabs and contracts arrive.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Samsung says supply constraints will continue and 2027 demand will far exceed supply, and it is offering multi-year contracts. Buyers should secure HBM, server DDR5 and SSD volume in multi-year terms now, and press for volume floors rather than price promises, since prices have risen across all applications. <sup class="c"><a href="#s3">S3</a> <a href="#s5">S5</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>The incremental operating margin of 87.18% is a pricing result: 99.2% of profit comes from one division while phones and televisions lose money on rising component costs. Shareholder returns of KRW 90~110 trillion for 2026 rival capital spending of KRW 84.4 trillion, so the payout assumes prices hold; a fifth off sales would cut the margin to about 46.9%. <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Micron grew 379.3% and Sandisk 378%, faster than Samsung&#39;s 126.9%, because they are pure memory makers. Samsung&#39;s edge is breadth: its foundry makes the HBM base die and wins 2nm work from hyperscalers, so rival memory makers face a competitor that can sell both the memory stack and the logic die beneath it. <sup class="c"><a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s5">S5</a> <a href="#s4">S4</a></sup></p></div>
+  </div>
+  <p class="basis col">Third-quarter operating profit of KRW 107.4 trillion on revenue of KRW 195.3 trillion; incremental operating margin of 87.18%; 99.2% of profit from semiconductors; capital expenditure of about KRW 84.4 trillion for 2026; Samsung&#39;s own statement that 2027 demand will far exceed industry supply; no customer agreement with a published value or minimum. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Early January 2027, fourth-quarter earnings guidance (est.)</span><div>The first read on whether operating profit holds above the KRW 107.4 trillion third-quarter level; a sequential fall would signal prices peaking. <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a></sup></div></li>
+    <li><span class="when">Late January 2027, Board meeting and fourth-quarter results (est.)</span><div>The final 2026 shareholder return, the remaining KRW 55~75 trillion and the next return policy; watch whether multi-year memory contracts are disclosed with volumes. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">Late April 2027, first-quarter results (est.)</span><div>Whether memory prices and the Device Solutions margin hold into 2027, and whether foundry revenue growth from HBM base dies and 2nm continues. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">2027, Taylor, Texas fab (est.)</span><div>Commencement of operations at the new Taylor fab, the first test of whether new capacity arrives while prices are still high. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://news.samsung.com/global/samsung-electronics-announces-fourth-quarter-and-fy-2025-results">Samsung Electronics fourth-quarter and full-year 2025 results release</a></td><td>2026-01-29</td><td><span class="tier v">VRF</span></td><td>results, segments, 2026 plans</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://news.samsung.com/global/samsung-electronics-announces-first-quarter-2026-results">Samsung Electronics first-quarter 2026 results release</a></td><td>2026-04-30</td><td><span class="tier v">VRF</span></td><td>results, HBM4 for NVIDIA Vera Rubin</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://news.samsung.com/global/samsung-electronics-announces-second-quarter-2026-results">Samsung Electronics second-quarter 2026 results release</a></td><td>2026-07-30</td><td><span class="tier v">VRF</span></td><td>results, HBM4E samples, supply constraints</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://news.samsung.com/global/samsung-electronics-announces-earnings-guidance-for-third-quarter-2026">Samsung Electronics earnings guidance for the third quarter of 2026</a></td><td>2026-10-08</td><td><span class="tier v">VRF</span></td><td>guidance, year-earlier quarter</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results">Samsung Electronics third-quarter 2026 results release</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>results, capital expenditure, shareholder returns, outlook</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm">Micron fiscal fourth-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-30</td><td><span class="tier v">VRF</span></td><td>peer, memory layer</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm">Sandisk fiscal first-quarter 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>peer, memory layer</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm">TSMC third-quarter 2026 results release (Form 6-K exhibit 99.1)</a></td><td>2026-10-15</td><td><span class="tier v">VRF</span></td><td>peer, foundry layer</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1709048/000170904826000259/globalfoundries3q2026earni.htm">GlobalFoundries third-quarter 2026 results release (Form 6-K exhibit 99.1)</a></td><td>2026-11-04</td><td><span class="tier v">VRF</span></td><td>peer, foundry layer</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm">Intel third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>peer, foundry layer</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">NVIDIA third-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-17</td><td><span class="tier v">VRF</span></td><td>customer, compute layer</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.manufacturingmag.com/article/where-sk-hynix-samsung-and-micron-are-adding-hbm4-capacity">Manufacturing Magazine: HBM4 capacity expansion at SK Hynix, Samsung, Micron</a></td><td>2026-11-25</td><td><span class="tier">SRC</span></td><td>HBM supply position</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://cloudnews.tech/apple-reportedly-negotiating-a-five-year-dram-supply-deal-with-samsung/">Cloudnews: Apple reportedly negotiating a five-year DRAM supply deal with Samsung</a></td><td>2026-11-19</td><td><span class="tier">SRC</span></td><td>reported customer agreement</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.mobileworldlive.com/samsung/samsung-tsmc-suspend-some-china-chip-shipments/">Mobile World Live: Samsung, TSMC suspend some China chip shipments</a></td><td>2026-11-19</td><td><span class="tier">SRC</span></td><td>export controls</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.heise.de/news/Speicherhersteller-nehmen-193-Milliarden-US-Dollar-in-nur-drei-Monaten-ein-11544815.html">heise online: memory makers take in 193 billion US dollars in three months</a></td><td>2026-12-01</td><td><span class="tier">SRC</span></td><td>memory market size</td></tr>
+    <tr id="s16"><td>S16</td><td>Faraday evidence pack: Samsung, distinct headlines per month, weighted</td><td>2026-12-02</td><td><span class="tier v">VRF</span></td><td>signal velocity</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>16</b><span>sources cited</span></div>
+    <div><b>12</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>2260</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">93.8 = 93.8 (inputs: KRW 93.8 trillion S1); 20.1 = 20.1 (inputs: KRW 20.1 trillion S1); 133.9 = 133.9 (inputs: KRW 133.9 trillion S2); 57.2 = 57.2 (inputs: KRW 57.2 trillion S2); 89.5 = 89.5 (inputs: KRW 89.5 trillion S3); 195.3 = 195.3 (inputs: KRW 195.3 trillion S5); 107.4 = 107.4 (inputs: KRW 107.4 trillion S5); 29 = 29 (inputs: KRW 29 trillion S5); 27.2 = 27.2 (inputs: KRW 27.2 trillion S5); 1.1 = 1.1 (inputs: KRW 1.1 trillion S5); 86.06 trillion = 86.06 (inputs: 86.06 S4); 12.17 trillion = 12.17 (inputs: 12.17 S4); $73 billion = 73 (inputs: 73 S15); 193 billion = 193 (inputs: 193 S15); 126.9% = (195.3 - 86.06) / 86.06 (inputs: KRW 195.3 trillion S5, 86.06 S4); 8.8x = 107.4 / 12.17 (inputs: KRW 107.4 trillion S5, 12.17 S4); 87.18% = (107.4 - 12.17) / (195.3 - 86.06) (inputs: KRW 107.4 trillion S5, 12.17 S4, KRW 195.3 trillion S5, 86.06 S4); 75.21% = (107.4 - 89.5) / (195.3 - 171.5) (inputs: KRW 107.4 trillion S5, KRW 89.5 trillion S3, KRW 195.3 trillion S5, KRW 171.5 trillion S3); 88.27% = (106.5 - 89.2) / (147.1 - 127.5) (inputs: KRW 106.5 trillion S5, KRW 89.2 trillion S3, KRW 147.1 trillion S5, KRW 127.5 trillion S3); 55.0% = 107.4 / 195.3 (inputs: KRW 107.4 trillion S5, KRW 195.3 trillion S5); 14.1% = 12.17 / 86.06 (inputs: 12.17 S4, 86.06 S4); 72.4% = 106.5 / 147.1 (inputs: KRW 106.5 trillion S5, KRW 147.1 trillion S5); 37.3% = 16.4 / 44.0 (inputs: KRW 16.4 trillion S1, KRW 44.0 trillion S1); 99.2% = 106.5 / 107.4 (inputs: KRW 106.5 trillion S5, KRW 107.4 trillion S5); 75.3% = 147.1 / 195.3 (inputs: KRW 147.1 trillion S5, KRW 195.3 trillion S5); 14.85% = 29 / 195.3 (inputs: KRW 29 trillion S5, KRW 195.3 trillion S5); 500.7 trillion = 133.9 + 171.5 + 195.3 (inputs: KRW 133.9 trillion S2, KRW 171.5 trillion S3, KRW 195.3 trillion S5); 11.36% = 56.9 / (133.9 + 171.5 + 195.3) (inputs: KRW 56.9 trillion S5, KRW 133.9 trillion S2, KRW 171.5 trillion S3, KRW 195.3 trillion S5); 254.1 trillion = 57.2 + 89.5 + 107.4 (inputs: KRW 57.2 trillion S2, KRW 89.5 trillion S3, KRW 107.4 trillion S5); 23.5 trillion = 43.6 - 20.1 (inputs: KRW 43.6 trillion S1, KRW 20.1 trillion S1); 230.6 trillion = 57.2 + 89.5 + 107.4 - (43.6 - 20.1) (inputs: KRW 57.2 trillion S2, KRW 89.5 trillion S3, KRW 107.4 trillion S5, KRW 43.6 trillion S1, KRW 20.1 trillion S1); 405.3% = (57.2 + 89.5 + 107.4 - (43.6 - 20.1)) / 56.9 (inputs: KRW 57.2 trillion S2, KRW 89.5 trillion S3, KRW 107.4 trillion S5, KRW 43.6 trillion S1, KRW 20.1 trillion S1, KRW 56.9 trillion S5); 451.3% = (107.4 - 12.17) * 4 / 84.4 (inputs: KRW 107.4 trillion S5, 12.17 S4, KRW 84.4 trillion S5); 16.8 trillion = 29 - 12.2 (inputs: KRW 29 trillion S5, KRW 12.2 trillion S5); 9.2 trillion = 29 - 19.8 (inputs: KRW 29 trillion S5, KRW 19.8 trillion S5); 11.1 trillion = 56.9 - 29 - (29 - 12.2) (inputs: KRW 56.9 trillion S5, KRW 29 trillion S5, KRW 12.2 trillion S5); 32.2 trillion = 56.9 - 24.7 (inputs: KRW 56.9 trillion S5, KRW 24.7 trillion S5); 76.7% = 24.7 / (56.9 - 24.7) (inputs: KRW 24.7 trillion S5, KRW 56.9 trillion S5); 27.5 trillion = 84.4 - 56.9 (inputs: KRW 84.4 trillion S5, KRW 56.9 trillion S5); 91.0% = 76.8 / 84.4 (inputs: KRW 76.8 trillion S5, KRW 84.4 trillion S5); 1.03x = 30 / 29 (inputs: KRW 30 trillion S5, KRW 29 trillion S5); 379.3% = (54229 - 11315) / 11315 (inputs: 54,229 S6, 11,315 S6); 175.8 = 195.3 * 0.9 (inputs: KRW 195.3 trillion S5); 90.4 = 107.4 - 195.3 * 0.1 * (107.4 - 12.17) / (195.3 - 86.06) (inputs: KRW 107.4 trillion S5, 12.17 S4, KRW 195.3 trillion S5, 86.06 S4); 51.4% = (107.4 - 195.3 * 0.1 * (107.4 - 12.17) / (195.3 - 86.06)) / (195.3 * 0.9) (inputs: KRW 107.4 trillion S5, 12.17 S4, KRW 195.3 trillion S5, 86.06 S4); 156.2 = 195.3 * 0.8 (inputs: KRW 195.3 trillion S5); 73.3 = 107.4 - 195.3 * 0.2 * (107.4 - 12.17) / (195.3 - 86.06) (inputs: KRW 107.4 trillion S5, 12.17 S4, KRW 195.3 trillion S5, 86.06 S4); 46.9% = (107.4 - 195.3 * 0.2 * (107.4 - 12.17) / (195.3 - 86.06)) / (195.3 * 0.8) (inputs: KRW 107.4 trillion S5, 12.17 S4, KRW 195.3 trillion S5, 86.06 S4); 117.2 = 195.3 * 0.6 (inputs: KRW 195.3 trillion S5); 39.3 = 107.4 - 195.3 * 0.4 * (107.4 - 12.17) / (195.3 - 86.06) (inputs: KRW 107.4 trillion S5, 12.17 S4, KRW 195.3 trillion S5, 86.06 S4); 33.5% = (107.4 - 195.3 * 0.4 * (107.4 - 12.17) / (195.3 - 86.06)) / (195.3 * 0.6) (inputs: KRW 107.4 trillion S5, 12.17 S4, KRW 195.3 trillion S5, 86.06 S4).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_fe546279a62683de","title":"Samsung Electronics: a memory shortage, priced and paid out","subtitle":"Operating profit rose nearly ninefold on memory prices; the capital to meet demand is only now ramping","punchline":"Samsung keeps nearly nine of every ten extra won as operating profit because memory is rationed, so buyers should lock multi-year volume now; the earnings are only as durable as memory prices.","tier":"standard","as_of":"2026-12-02","byline":"Faraday Intelligence","thesis":"Samsung Electronics has become a memory-price company. Third-quarter operating profit was KRW 107.4 trillion on revenue of KRW 195.3 trillion, and 87.18% of the extra revenue against a year earlier reached operating profit, almost all of it in semiconductors. Faraday's view: the shortage is real and buyers should contract now, but the profit rests on price, and the capital programme is only now catching up.","tiles":[{"value":"87.18%","label":"Incremental operating margin, third quarter of 2026 against the third quarter of 2025","cites":["S5","S4"]},{"value":"KRW 107.4 trillion","label":"Third-quarter 2026 operating profit, on revenue of KRW 195.3 trillion","cites":["S5"]},{"value":"99.2%","label":"Share of third-quarter operating profit earned by the Device Solutions (semiconductor) division","cites":["S5"]},{"value":"KRW 84.4 trillion","label":"Expected 2026 capital expenditure, KRW 76.8 trillion of it in semiconductors","cites":["S5"]}],"sections":[{"heading":"The order book: AI memory that Samsung cannot fully supply","kicker":"Demand is visible in record results and in sold-out language, not in published contracts: no agreement in these sources states a value or a minimum purchase.","paragraphs":[{"text":"Samsung's demand evidence this year is a story of rationing. In the first quarter it began the industry's first mass product sales of HBM4 and SOCAMM2 for NVIDIA's Vera Rubin platform. In the second quarter it scaled up HBM4 sales and shipped the industry's first HBM4E samples to major customers, and it said that despite efforts to increase production, supply constraints are expected to continue. In the third quarter the Memory Business again set records 'amid capacity constraints', and strong server demand led to higher market prices across all applications.","cites":["S2","S3","S5"]},{"text":"The forward signal is stronger still. Samsung expects AI infrastructure capital expenditure to reach a historic level in 2027 and says AI-driven demand will far exceed the industry supply in comparison with 2026. It plans to build a stable sales base by securing multi-year contracts. A trade publisher reports that Samsung's 2027 HBM supply is already sold out; Samsung's own release does not use those words, so we treat it as a secondary report.","cites":["S5","S12"]},{"text":"The named commitments are not priced. Korean media, as reported by Cloudnews, say Apple is closing in on a four-to-five-year DRAM supply deal starting in 2027 with guaranteed minimum volumes and market-tracking prices, but neither company has confirmed it. The Foundry Business reports continued order wins centered on 2nm HPC customers, including major hyperscalers, and the custom SoC business secured projects with new customer partners. None of these statements gives a volume, a value or a floor, so none should be read as a take-or-pay order book.","cites":["S13","S5"]}]},{"heading":"The numbers","kicker":"Five quarters show revenue more than doubling and operating profit rising nearly ninefold, with the semiconductor division carrying almost all of it.","paragraphs":[{"text":"Third-quarter revenue was KRW 195.3 trillion, a quarter-on-quarter increase of 14%, and operating profit reached KRW 107.4 trillion; Samsung calls itself the world's first tech company to exceed KRW 100 trillion in quarterly operating profit. A year earlier the figures were 86.06 and 12.17 (in trillion won), so revenue rose 126.9% and operating profit 8.8x. Operating margin went from 14.1% to 55.0%. The result matched the guidance issued three weeks earlier of approximately 195 trillion Korean won in sales and 107.40 trillion in operating profit.","cites":["S5","S4"]},{"text":"The Device Solutions division posted KRW 147.1 trillion of revenue and KRW 106.5 trillion of operating profit, a 72.4% margin. That is 75.3% of revenue and 99.2% of operating profit. In the fourth quarter of 2025 the same division earned KRW 16.4 trillion on KRW 44.0 trillion, a margin of 37.3%. The Device eXperience division recorded an operating loss of KRW 0.8 trillion in the third quarter: the MX and Networks businesses lost KRW 0.6 trillion and VD and DA lost KRW 0.2 trillion, as rising component costs squeezed the phone and television businesses that Samsung also owns.","cites":["S5","S1"]},{"text":"The run of records began before this year. For the fourth quarter of 2025 Samsung reported KRW 93.8 trillion of revenue and KRW 20.1 trillion of operating profit, then KRW 133.9 trillion and KRW 57.2 trillion in the first quarter, and KRW 171.5 trillion and KRW 89.5 trillion in the second. Full-year 2025 revenue was KRW 333.6 trillion with operating profit of KRW 43.6 trillion. The releases report operating profit, not net income, by segment; the chart uses operating profit throughout.","cites":["S1","S2","S3"]}]},{"heading":"Unit economics: price did the work, capital is catching up","kicker":"Nearly nine of every ten extra won of revenue reached operating profit, on a plant whose spending ran at about a seventh of revenue in the third quarter.","paragraphs":[{"text":"On a same-quarter basis the increment is extraordinary. Operating profit rose from 12.17 to 107.4 (in trillion won) while revenue rose from 86.06 to 195.3, an incremental operating margin of 87.18%. Sequentially, from the second quarter, the company kept 75.21% of the extra revenue and the Device Solutions division 88.27%. Samsung attributes the gains to managing its product mix amid capacity constraints and to higher market prices across all applications: price and mix, not new capacity, are doing most of the work.","cites":["S5","S4","S3"]},{"text":"The capital side is rising fast but from a low base. Capital expenditure reached KRW 29 trillion in the third quarter, 14.85% of revenue, up KRW 12.2 trillion from the second quarter and KRW 19.8 trillion from a year earlier, which implies KRW 16.8 trillion in the second quarter and KRW 9.2 trillion a year earlier. For January to September spending was KRW 56.9 trillion, 11.36% of KRW 500.7 trillion of revenue and 76.7% above the same period of 2025. Samsung expects about KRW 84.4 trillion for the full year, which leaves KRW 27.5 trillion for the fourth quarter; the DS division takes KRW 76.8 trillion, 91.0%, for new fabs and other infrastructure.","cites":["S5","S2","S3"]},{"text":"No customer funding of capital spending is disclosed. Instead, cash flows the other way: the third-quarter dividend totals KRW 30 trillion, 1.03x the quarter's capital expenditure, and Samsung estimates KRW 90~110 trillion in total shareholder returns for 2026, of which KRW 35 trillion is already planned or completed. A company returning about as much to shareholders as it invests is signalling that it sees the cycle, not a contract book, as the source of its cash.","cites":["S5"]},{"text":"Our estimate of incremental return on capital divides the rise in nine-month operating profit, KRW 254.1 trillion in 2026 against KRW 23.5 trillion a year earlier, an increase of KRW 230.6 trillion, by the KRW 56.9 trillion spent in the same nine months: about 405.3% before tax. Annualising the third-quarter increase and dividing by the full-year capex plan gives 451.3%. These are not returns on the new fabs, which are not yet running; they show that existing plant repriced. If sales fell a tenth from the third-quarter level and profit fell at the rate it rose, operating margin would drop to about 51.4%; two fifths lower would leave about 33.5%.","cites":["S5","S2","S3","S1","S4"]}]},{"heading":"Capacity and the value chain","kicker":"Samsung supplies the memory and storage around every AI accelerator and a foundry that makes the HBM base die; the capital plan targets new fabs.","paragraphs":[{"text":"Samsung plays in two places in an AI data center. Its Memory Business sells HBM4, server DDR5, SOCAMM2 and enterprise SSDs that sit next to GPUs and CPUs; server revenue reached a record share of the memory sales mix in the second quarter, and the business is increasing the supply of high-speed server DDR5 and QLC SSDs. Its Foundry Business makes logic chips and the base die beneath HBM stacks: third-quarter foundry revenue improved on HBM base-die sales growth and advanced-node sales, and the fourth quarter brings the mass production ramp-up of 4nm NPUs.","cites":["S3","S5"]},{"text":"Capacity is the binding constraint. The DS division has KRW 76.8 trillion of the full-year KRW 84.4 trillion plan, and Samsung says DS investments are for new fabs and other infrastructure to meet strong AI and HPC demand. It expects operations to begin at its new fab in Taylor, Texas, in 2027, strengthening global supply capabilities. Display spending is small by comparison, KRW 3.9 trillion for the year, focused on upgrades to existing lines. Export controls are a constraint of a different kind: Mobile World Live reports that Samsung and TSMC put a halt on some chip shipments to Chinese companies after new US rules.","cites":["S5","S14"]}]},{"heading":"The wallet Samsung captures","kicker":"","paragraphs":[{"text":"Memory is now one of the largest pools of data center silicon. heise online reports that memory makers took in 193 billion US dollars in three months and that Samsung led with almost $73 billion; that is a third-party estimate. Micron reported fiscal fourth-quarter revenue of $54.23 billion, and Sandisk $11.0 billion. For scale, NVIDIA's Data Center revenue was $107.6 billion in its latest quarter and TSMC's third-quarter revenue was $46.72 billion.","cites":["S15","S6","S7","S11","S8"]},{"text":"The architecture shift that matters for Samsung's wallet is the move to HBM with a logic base die. Samsung's foundry began shipping 4nm HBM base-die products in the fourth quarter of 2025, which pulls memory revenue into its own foundry: the Foundry Business cites HBM base-die demand in the second quarter and HBM base-die sales growth in the third. Samsung does not report foundry revenue or memory content per accelerator separately, so those cells are left unsized.","cites":["S1","S3","S5"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"Peers are grouped by layer: memory and storage makers, and foundries that manufacture logic. Growth is year over year in each company's reporting currency, and periods differ. Samsung's whole-company growth of 126.9% trails the pure memory makers: Micron's revenue rose 379.3% to $54.23 billion and Sandisk's was up 378%. Samsung's mix of phones, televisions and displays dilutes the memory boom. Among foundries, TSMC grew 50.9% in New Taiwan dollars, Intel Foundry 58%, mostly on intersegment revenue, and GlobalFoundries 13%.","cites":["S5","S4","S6","S7","S8","S10","S9"]}]},{"heading":"Market dynamics: coverage follows the results","kicker":"Coverage of Samsung jumped in July and stayed high, and it remains mostly operating news rather than share-price commentary.","paragraphs":[{"text":"Faraday's weighted signal tracks 2,260 distinct headlines from January to November. Weighted coverage rose from 36.9 in January to 217.8 in July, the month of second-quarter results, and stood at 216.95 in November. Operating news dominates: in November it scored 128.2 against 27.5 for market commentary, and 332 of 394 headlines came from named trade or business publishers.","cites":["S16"]},{"text":"The market's read has been to reward the cycle and ask for the cash. Second-quarter earnings per share rose 52% to KRW 10,849. In the third-quarter release Samsung acknowledged growing market interest in the price gap between common and preferred shares, and said the remaining KRW 55~75 trillion of 2026 returns will include a substantial share repurchase and cancellation program, to be finalised at a Board meeting in late January 2027. The operating record supports the returns; their size assumes prices stay high long enough for the new fabs to arrive.","cites":["S3","S5"]}]}],"figures":[{"type":"agreements_timeline","title":"Customers, capacity and capital moves","caption":"Announced milestones and capital decisions. No customer agreement here publishes a value or a minimum purchase; the Apple agreement is a media report neither company has confirmed.","cites":["S1","S2","S3","S5","S13"],"rows":[{"who":"FläktGroup","date":"2026-01","value":"Acquisition; value not given in the release","note":"European HVAC company, cited in the full-year 2025 release as a recent acquisition","start":"2026-01","end":null,"kind":"capex"},{"who":"NVIDIA","date":"2026-Q1","value":"Value not disclosed","note":"Industry's first mass product sales of HBM4 and SOCAMM2 for the Vera Rubin platform","start":"2026-Q1","end":null,"kind":"customer"},{"who":"Major customers","date":"2026-Q2","value":"Samples; value not disclosed","note":"Industry's first HBM4E sample shipments","start":"2026-Q2","end":null,"kind":"customer"},{"who":"Major hyperscalers (foundry)","date":"2026-Q3","value":"Value not disclosed","note":"Continued order wins centered on 2nm HPC customers","start":"2026-Q3","end":null,"kind":"customer"},{"who":"Capital expenditure plan","date":"2026-10","value":"About KRW 84.4 trillion for 2026","note":"KRW 76.8 trillion to the DS division for new fabs and infrastructure","start":"2026-10","end":null,"kind":"capex"},{"who":"Shareholder returns","date":"2026-10","value":"KRW 90~110 trillion estimated for 2026","note":"Includes a substantial share repurchase and cancellation program","start":"2026-10","end":null,"kind":"financing"},{"who":"Apple (reported, unconfirmed)","date":"2026-11","value":"Four-to-five-year DRAM supply; value not reported","note":"Guaranteed minimum volumes and market-tracking prices, per Korean media","start":"2027","end":null,"kind":"customer"},{"who":"Taylor, Texas fab","date":"2026-10","value":"Value not disclosed","note":"Commencement of operations expected in 2027","start":"2027","end":null,"kind":"capex"}]},{"type":"financials","title":"Revenue and operating profit, by quarter (KRW trillion)","caption":"Consolidated revenue and operating profit from Samsung's releases, in trillion won as published, not converted. Operating profit is used because the releases do not report net income by quarter.","cites":["S1","S2","S3","S4","S5"],"labels":{"series":{"sales":"Revenue","net_income":"Operating profit"},"margin":"operating margin"},"rows":[{"period":"Q3 2025","sales":86.06,"net_income":12.17},{"period":"Q4 2025","sales":93.8,"net_income":20.1},{"period":"Q1 2026","sales":133.9,"net_income":57.2},{"period":"Q2 2026","sales":171.5,"net_income":89.5},{"period":"Q3 2026","sales":195.3,"net_income":107.4}]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Margins are consolidated operating margins; capital is third-quarter capital expenditure by division, in KRW trillion. No customer or partner funding is disclosed. Absorption scenarios are estimates.","method":"Incremental margin = change in operating profit over change in revenue, third quarter year over year (87.18%). The absorption scenarios assume operating profit falls at that rate as sales fall; the income column is operating profit.","cites":["S5","S4"],"labels":{"funding":"Customer funding (none disclosed)","capital_head":"Capital: third-quarter capex by division","absorption_head":"Absorption: operating margin if prices fall","series":{"sales":"Revenue","net_income":"Operating profit"},"margin":"operating margin"},"rows":[{"panel":"margin","label":"Q3 2025 operating margin","value":"14.1%","kind":"derived"},{"panel":"margin","label":"Q3 2026 operating margin","value":"55.0%","kind":"derived"},{"panel":"margin","label":"Incremental operating margin","value":"87.18%","kind":"derived"},{"panel":"capital","label":"Capital expenditure, Q3 2026","value":29,"role":"capex","kind":"reported"},{"panel":"absorption","label":"Q3 2026 reported","sales":195.3,"net_income":107.4,"margin":"55.0%","kind":"reported"}]},{"type":"where_they_play","title":"Where Samsung plays in an AI data center","caption":"Areas where Samsung sells products today, and adjacent areas it does not supply in these sources.","cites":["S3","S5","S1"],"rows":[{"area":"compute","role":"plays","label":"Memory beside accelerators and CPUs","note":"HBM4 and HBM4E, server DDR5, SOCAMM2; HBM base die and 4nm NPUs from the foundry"},{"area":"storage","role":"plays","label":"Server storage","note":"Enterprise and server SSDs, PCIe Gen6 eSSD, QLC SSDs"},{"area":"rack_row","role":"adjacent","label":"Rack systems","note":"Not supplied by Samsung in these sources"},{"area":"power_train","role":"adjacent","label":"Power train","note":"Not supplied by Samsung"},{"area":"cooling","role":"adjacent","label":"Cooling","note":"Samsung owns HVAC maker FläktGroup; data center cooling sales are not stated in these sources"}]},{"type":"profit_pool","title":"Where the quarter's AI silicon revenue sits, and what HBM does to it","caption":"Latest reported quarter for each company; periods and currencies differ and are not converted. Here the passive layer is memory and storage, the active / system layer is foundry and logic, compute is GPU accelerators.","method":"Quarter revenue as each company reports it. Samsung's Device Solutions revenue is in KRW trillion as published. The heise figure is a third-party estimate of Samsung's memory revenue. Samsung foundry revenue and memory content per accelerator are not disclosed and are left unsized.","cites":["S5","S6","S7","S8","S9","S11","S15"],"labels":{"layers":{"passive":"Memory and storage","active_system":"Foundry and logic","compute":"GPU accelerators"},"shift":"HBM with a logic base die"},"rows":[{"layer":"passive","item":"Samsung Device Solutions, third-quarter revenue","value":"KRW 147.1 trillion","unit":"KRW","kind":"reported","cpo_effect":"HBM base-die demand pulls memory revenue into Samsung's own foundry"},{"layer":"passive","item":"Samsung memory revenue, quarter (heise)","value":"almost $73 billion (third-party est.)","unit":"USD","kind":"estimate","cpo_effect":""},{"layer":"passive","item":"Micron, fiscal fourth-quarter revenue","value":"$54.23 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"Sandisk, fiscal first-quarter revenue","value":"$11.0 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"TSMC, third-quarter revenue","value":"$46.72 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"GlobalFoundries, third-quarter revenue","value":"$1.899 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Samsung Foundry revenue","value":"Missing input: Samsung does not report foundry revenue separately","unit":"KRW","kind":"unsized","cpo_effect":"Base dies for HBM4 on the 4nm process"},{"layer":"compute","item":"NVIDIA Data Center revenue, latest quarter","value":"$107.6 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"Samsung memory content per accelerator","value":"Missing inputs: HBM price and stacks per accelerator","unit":"USD","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter for each company; periods differ. Growth year over year in each company's reporting currency; revenue in its own currency and not converted. Samsung is shown as a whole company; its semiconductor division is 75.3% of revenue. Intel Foundry revenue is mostly intersegment.","method":"Growth is each company's reported year-over-year figure, or Faraday's arithmetic on the two reported quarters where no percentage is printed (Samsung, Micron). No organic figures are given.","cites":["S4","S5","S6","S7","S8","S9","S10"],"labels":{"layers":{"passive":"Memory and storage","active_system":"Foundry and logic"}},"rows":[{"company":"Samsung Electronics","segment":"Whole company","layer":"passive","currency":"KRW","growth":126.9,"growth_basis":"reported","revenue":"KRW 195.3 trillion"},{"company":"Micron","segment":"Whole company","layer":"passive","currency":"USD","growth":379.3,"growth_basis":"reported","revenue":"$54.23 billion"},{"company":"Sandisk","segment":"Whole company","layer":"passive","currency":"USD","growth":378,"growth_basis":"reported","revenue":"$11.0 billion"},{"company":"TSMC","segment":"Whole company","layer":"active_system","currency":"TWD","growth":50.9,"growth_basis":"reported","revenue":"NT$1,494.24 billion"},{"company":"Intel Foundry","segment":"Foundry segment, mostly intersegment","layer":"active_system","currency":"USD","growth":58,"growth_basis":"reported","revenue":"6,697 (in millions)"},{"company":"GlobalFoundries","segment":"Whole company","layer":"active_system","currency":"USD","growth":13,"growth_basis":"reported","revenue":"$1.899 billion"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Distinct headlines about Samsung per month in the Faraday evidence pack, January to November 2026; December is a partial month and excluded.","method":"Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator, stock-commentary site or social post 0.25. Each is classed by theme from its headline: market commentary (share price, ratings, analysts, dividends, buybacks) first, then operating (contracts, capacity, products, results), else other.","cites":["S16"],"rows":[{"month":"2026-01","raw":60,"weighted":36.9,"by_theme":{"operating":27.25,"market":1.8,"other":7.85}},{"month":"2026-02","raw":33,"weighted":19.5,"by_theme":{"operating":11.1,"market":3,"other":5.4}},{"month":"2026-03","raw":85,"weighted":50.85,"by_theme":{"operating":36.95,"market":2.4,"other":11.5}},{"month":"2026-04","raw":114,"weighted":63.95,"by_theme":{"operating":50.1,"market":6.65,"other":7.2}},{"month":"2026-05","raw":117,"weighted":63.05,"by_theme":{"operating":47.65,"market":11.05,"other":4.35}},{"month":"2026-06","raw":149,"weighted":86.55,"by_theme":{"operating":67.3,"market":9.75,"other":9.5}},{"month":"2026-07","raw":403,"weighted":217.8,"by_theme":{"operating":146.65,"market":38.35,"other":32.8},"event":"Second-quarter results"},{"month":"2026-08","raw":270,"weighted":155.05,"by_theme":{"operating":107.8,"market":18.3,"other":28.95}},{"month":"2026-09","raw":321,"weighted":185.65,"by_theme":{"operating":132.55,"market":12.05,"other":41.05}},{"month":"2026-10","raw":314,"weighted":178.9,"by_theme":{"operating":125,"market":16.3,"other":37.6},"event":"Third-quarter results"},{"month":"2026-11","raw":394,"weighted":216.95,"by_theme":{"operating":128.2,"market":27.5,"other":61.25}}]}],"take":{"position":"We think Samsung's memory boom is real and will run into 2027, but it is a priced shortage, not a contracted franchise; buyers should lock multi-year volume now, and the earnings are only as durable as memory prices until the new fabs and contracts arrive.","basis":"Third-quarter operating profit of KRW 107.4 trillion on revenue of KRW 195.3 trillion; incremental operating margin of 87.18%; 99.2% of profit from semiconductors; capital expenditure of about KRW 84.4 trillion for 2026; Samsung's own statement that 2027 demand will far exceed industry supply; no customer agreement with a published value or minimum.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Samsung says supply constraints will continue and 2027 demand will far exceed supply, and it is offering multi-year contracts. Buyers should secure HBM, server DDR5 and SSD volume in multi-year terms now, and press for volume floors rather than price promises, since prices have risen across all applications.","cites":["S3","S5"]},{"persona":"institutional_investors","implication":"The incremental operating margin of 87.18% is a pricing result: 99.2% of profit comes from one division while phones and televisions lose money on rising component costs. Shareholder returns of KRW 90~110 trillion for 2026 rival capital spending of KRW 84.4 trillion, so the payout assumes prices hold; a fifth off sales would cut the margin to about 46.9%.","cites":["S5","S4"]},{"persona":"competing_vendors","implication":"Micron grew 379.3% and Sandisk 378%, faster than Samsung's 126.9%, because they are pure memory makers. Samsung's edge is breadth: its foundry makes the HBM base die and wins 2nm work from hyperscalers, so rival memory makers face a competitor that can sell both the memory stack and the logic die beneath it.","cites":["S6","S7","S5","S4"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating margin, third quarter year over year","value":"87.18%","kind":"derived","formula":"(107.4 - 12.17) / (195.3 - 86.06), KRW trillion","cites":["S5","S4"]},{"key":"incremental_margin","label":"Incremental operating margin, third quarter against second","value":"75.21%","kind":"derived","formula":"(107.4 - 89.5) / (195.3 - 171.5)","cites":["S5","S3"]},{"key":"incremental_margin","label":"Device Solutions incremental operating margin, third quarter against second","value":"88.27%","kind":"derived","formula":"(106.5 - 89.2) / (147.1 - 127.5)","cites":["S5","S3"]},{"key":"capex_to_sales","label":"Capital expenditure to revenue, third quarter","value":"14.85%","kind":"derived","formula":"29 / 195.3","cites":["S5"]},{"key":"capex_to_sales","label":"Capital expenditure to revenue, January to September","value":"11.36%","kind":"derived","formula":"56.9 / (133.9 + 171.5 + 195.3)","cites":["S5","S2","S3"]},{"key":"incremental_roic","label":"Incremental pre-tax return: nine-month rise in operating profit over nine-month capex","value":"405.3%","kind":"estimate","formula":"(57.2 + 89.5 + 107.4 - (43.6 - 20.1)) / 56.9; pre-tax, no tax rate in the sources; measures repricing of existing plant","cites":["S2","S3","S5","S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return: annualised third-quarter increase over the 2026 capex plan","value":"451.3%","kind":"estimate","formula":"(107.4 - 12.17) x 4 / 84.4; assumes the quarter's increment persists","cites":["S5","S4"]},{"key":"customer_funding","label":"Customer or partner funding of capital spending","value":"None disclosed","kind":"reported","formula":"","cites":["S5"]},{"key":"other","label":"Third-quarter dividend to third-quarter capital expenditure","value":"1.03x","kind":"derived","formula":"30 / 29","cites":["S5"]}],"absorption":[{"scenario":"Sales -10% from the third-quarter level, operating profit falls at the incremental rate","sales":"175.8","net_income":"90.4","margin":"51.4% (est.)","kind":"estimate"},{"scenario":"Sales -20% from the third-quarter level, operating profit falls at the incremental rate","sales":"156.2","net_income":"73.3","margin":"46.9% (est.)","kind":"estimate"},{"scenario":"Sales -40% from the third-quarter level, a memory down-cycle, operating profit falls at the incremental rate","sales":"117.2","net_income":"39.3","margin":"33.5% (est.)","kind":"estimate"}],"verdict":"On its own terms the year is highly accretive: about 405.3% pre-tax on nine months of capital spending, though no source gives a cost of capital to test that formally, and the return comes from existing plant repricing rather than new capacity. The exposure is operating leverage in reverse: a fifth off sales would leave a margin near 46.9%. Proof would be multi-year contracts with volumes and the Taylor fab running on committed demand.","cites":["S5","S4","S2","S3","S1"]},"change_view":[{"title":"Memory prices turn before capacity arrives","text":"The profit is price-led. If server demand pauses and prices fall, sales a fifth lower with profit falling at the rate it rose would cut operating margin to about 46.9% (estimate), and a down-cycle of two fifths to about 33.5%, while capital spending near KRW 84.4 trillion a year keeps running."},{"title":"HBM share slips to rivals","text":"Samsung's stated aim this year was to reestablish a leadership position in the high-end HBM market. If HBM4 and HBM4E qualification at the main accelerator customers lags SK hynix or Micron, the most profitable part of the mix shifts away, and conventional DRAM pricing carries more of the load."},{"title":"Export controls and the device business widen the drag","text":"Mobile World Live reports halted shipments to some Chinese customers under new US rules. If those controls widen, and the device divisions keep losing money on rising component costs, as the KRW 0.8 trillion third-quarter DX loss shows, the group result depends even more on one division."}],"watch":[{"when":"Early January 2027, fourth-quarter earnings guidance","date":"2027-01-08","estimated":true,"trigger":"The first read on whether operating profit holds above the KRW 107.4 trillion third-quarter level; a sequential fall would signal prices peaking.","cites":["S5","S4"]},{"when":"Late January 2027, Board meeting and fourth-quarter results","date":"2027-01-28","estimated":true,"trigger":"The final 2026 shareholder return, the remaining KRW 55~75 trillion and the next return policy; watch whether multi-year memory contracts are disclosed with volumes.","cites":["S5"]},{"when":"Late April 2027, first-quarter results","date":"2027-04-30","estimated":true,"trigger":"Whether memory prices and the Device Solutions margin hold into 2027, and whether foundry revenue growth from HBM base dies and 2nm continues.","cites":["S5"]},{"when":"2027, Taylor, Texas fab","date":"2027-12-31","estimated":true,"trigger":"Commencement of operations at the new Taylor fab, the first test of whether new capacity arrives while prices are still high.","cites":["S5"]}],"sources":[{"id":"S1","title":"Samsung Electronics fourth-quarter and full-year 2025 results release","url":"https://news.samsung.com/global/samsung-electronics-announces-fourth-quarter-and-fy-2025-results","date":"2026-01-29","tier":"VRF","used_for":"results, segments, 2026 plans"},{"id":"S2","title":"Samsung Electronics first-quarter 2026 results release","url":"https://news.samsung.com/global/samsung-electronics-announces-first-quarter-2026-results","date":"2026-04-30","tier":"VRF","used_for":"results, HBM4 for NVIDIA Vera Rubin"},{"id":"S3","title":"Samsung Electronics second-quarter 2026 results release","url":"https://news.samsung.com/global/samsung-electronics-announces-second-quarter-2026-results","date":"2026-07-30","tier":"VRF","used_for":"results, HBM4E samples, supply constraints"},{"id":"S4","title":"Samsung Electronics earnings guidance for the third quarter of 2026","url":"https://news.samsung.com/global/samsung-electronics-announces-earnings-guidance-for-third-quarter-2026","date":"2026-10-08","tier":"VRF","used_for":"guidance, year-earlier quarter"},{"id":"S5","title":"Samsung Electronics third-quarter 2026 results release","url":"https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results","date":"2026-10-29","tier":"VRF","used_for":"results, capital expenditure, shareholder returns, outlook"},{"id":"S6","title":"Micron fiscal fourth-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm","date":"2026-09-30","tier":"VRF","used_for":"peer, memory layer"},{"id":"S7","title":"Sandisk fiscal first-quarter 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm","date":"2026-10-29","tier":"VRF","used_for":"peer, memory layer"},{"id":"S8","title":"TSMC third-quarter 2026 results release (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm","date":"2026-10-15","tier":"VRF","used_for":"peer, foundry layer"},{"id":"S9","title":"GlobalFoundries third-quarter 2026 results release (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1709048/000170904826000259/globalfoundries3q2026earni.htm","date":"2026-11-04","tier":"VRF","used_for":"peer, foundry layer"},{"id":"S10","title":"Intel third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm","date":"2026-10-29","tier":"VRF","used_for":"peer, foundry layer"},{"id":"S11","title":"NVIDIA third-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm","date":"2026-11-17","tier":"VRF","used_for":"customer, compute layer"},{"id":"S12","title":"Manufacturing Magazine: HBM4 capacity expansion at SK Hynix, Samsung, Micron","url":"https://www.manufacturingmag.com/article/where-sk-hynix-samsung-and-micron-are-adding-hbm4-capacity","date":"2026-11-25","tier":"SRC","used_for":"HBM supply position"},{"id":"S13","title":"Cloudnews: Apple reportedly negotiating a five-year DRAM supply deal with Samsung","url":"https://cloudnews.tech/apple-reportedly-negotiating-a-five-year-dram-supply-deal-with-samsung/","date":"2026-11-19","tier":"SRC","used_for":"reported customer agreement"},{"id":"S14","title":"Mobile World Live: Samsung, TSMC suspend some China chip shipments","url":"https://www.mobileworldlive.com/samsung/samsung-tsmc-suspend-some-china-chip-shipments/","date":"2026-11-19","tier":"SRC","used_for":"export controls"},{"id":"S15","title":"heise online: memory makers take in 193 billion US dollars in three months","url":"https://www.heise.de/news/Speicherhersteller-nehmen-193-Milliarden-US-Dollar-in-nur-drei-Monaten-ein-11544815.html","date":"2026-12-01","tier":"SRC","used_for":"memory market size"},{"id":"S16","title":"Faraday evidence pack: Samsung, distinct headlines per month, weighted","url":"faraday:evidence-pack/a217863e-987d-400b-80ed-de6ded2d2561","date":"2026-12-02","tier":"VRF","used_for":"signal velocity"}],"derived":[{"value":"93.8","formula":"93.8","inputs":[{"value":"KRW 93.8 trillion","source":"S1"}]},{"value":"20.1","formula":"20.1","inputs":[{"value":"KRW 20.1 trillion","source":"S1"}]},{"value":"133.9","formula":"133.9","inputs":[{"value":"KRW 133.9 trillion","source":"S2"}]},{"value":"57.2","formula":"57.2","inputs":[{"value":"KRW 57.2 trillion","source":"S2"}]},{"value":"89.5","formula":"89.5","inputs":[{"value":"KRW 89.5 trillion","source":"S3"}]},{"value":"195.3","formula":"195.3","inputs":[{"value":"KRW 195.3 trillion","source":"S5"}]},{"value":"107.4","formula":"107.4","inputs":[{"value":"KRW 107.4 trillion","source":"S5"}]},{"value":"29","formula":"29","inputs":[{"value":"KRW 29 trillion","source":"S5"}]},{"value":"27.2","formula":"27.2","inputs":[{"value":"KRW 27.2 trillion","source":"S5"}]},{"value":"1.1","formula":"1.1","inputs":[{"value":"KRW 1.1 trillion","source":"S5"}]},{"value":"86.06 trillion","formula":"86.06","inputs":[{"value":"86.06","source":"S4"}]},{"value":"12.17 trillion","formula":"12.17","inputs":[{"value":"12.17","source":"S4"}]},{"value":"$73 billion","formula":"73","inputs":[{"value":"73","source":"S15"}]},{"value":"193 billion","formula":"193","inputs":[{"value":"193","source":"S15"}]},{"value":"126.9%","formula":"(195.3 - 86.06) / 86.06","inputs":[{"value":"KRW 195.3 trillion","source":"S5"},{"value":"86.06","source":"S4"}]},{"value":"8.8x","formula":"107.4 / 12.17","inputs":[{"value":"KRW 107.4 trillion","source":"S5"},{"value":"12.17","source":"S4"}]},{"value":"87.18%","formula":"(107.4 - 12.17) / (195.3 - 86.06)","inputs":[{"value":"KRW 107.4 trillion","source":"S5"},{"value":"12.17","source":"S4"},{"value":"KRW 195.3 trillion","source":"S5"},{"value":"86.06","source":"S4"}]},{"value":"75.21%","formula":"(107.4 - 89.5) / (195.3 - 171.5)","inputs":[{"value":"KRW 107.4 trillion","source":"S5"},{"value":"KRW 89.5 trillion","source":"S3"},{"value":"KRW 195.3 trillion","source":"S5"},{"value":"KRW 171.5 trillion","source":"S3"}]},{"value":"88.27%","formula":"(106.5 - 89.2) / (147.1 - 127.5)","inputs":[{"value":"KRW 106.5 trillion","source":"S5"},{"value":"KRW 89.2 trillion","source":"S3"},{"value":"KRW 147.1 trillion","source":"S5"},{"value":"KRW 127.5 trillion","source":"S3"}]},{"value":"55.0%","formula":"107.4 / 195.3","inputs":[{"value":"KRW 107.4 trillion","source":"S5"},{"value":"KRW 195.3 trillion","source":"S5"}]},{"value":"14.1%","formula":"12.17 / 86.06","inputs":[{"value":"12.17","source":"S4"},{"value":"86.06","source":"S4"}]},{"value":"72.4%","formula":"106.5 / 147.1","inputs":[{"value":"KRW 106.5 trillion","source":"S5"},{"value":"KRW 147.1 trillion","source":"S5"}]},{"value":"37.3%","formula":"16.4 / 44.0","inputs":[{"value":"KRW 16.4 trillion","source":"S1"},{"value":"KRW 44.0 trillion","source":"S1"}]},{"value":"99.2%","formula":"106.5 / 107.4","inputs":[{"value":"KRW 106.5 trillion","source":"S5"},{"value":"KRW 107.4 trillion","source":"S5"}]},{"value":"75.3%","formula":"147.1 / 195.3","inputs":[{"value":"KRW 147.1 trillion","source":"S5"},{"value":"KRW 195.3 trillion","source":"S5"}]},{"value":"14.85%","formula":"29 / 195.3","inputs":[{"value":"KRW 29 trillion","source":"S5"},{"value":"KRW 195.3 trillion","source":"S5"}]},{"value":"500.7 trillion","formula":"133.9 + 171.5 + 195.3","inputs":[{"value":"KRW 133.9 trillion","source":"S2"},{"value":"KRW 171.5 trillion","source":"S3"},{"value":"KRW 195.3 trillion","source":"S5"}]},{"value":"11.36%","formula":"56.9 / (133.9 + 171.5 + 195.3)","inputs":[{"value":"KRW 56.9 trillion","source":"S5"},{"value":"KRW 133.9 trillion","source":"S2"},{"value":"KRW 171.5 trillion","source":"S3"},{"value":"KRW 195.3 trillion","source":"S5"}]},{"value":"254.1 trillion","formula":"57.2 + 89.5 + 107.4","inputs":[{"value":"KRW 57.2 trillion","source":"S2"},{"value":"KRW 89.5 trillion","source":"S3"},{"value":"KRW 107.4 trillion","source":"S5"}]},{"value":"23.5 trillion","formula":"43.6 - 20.1","inputs":[{"value":"KRW 43.6 trillion","source":"S1"},{"value":"KRW 20.1 trillion","source":"S1"}]},{"value":"230.6 trillion","formula":"57.2 + 89.5 + 107.4 - (43.6 - 20.1)","inputs":[{"value":"KRW 57.2 trillion","source":"S2"},{"value":"KRW 89.5 trillion","source":"S3"},{"value":"KRW 107.4 trillion","source":"S5"},{"value":"KRW 43.6 trillion","source":"S1"},{"value":"KRW 20.1 trillion","source":"S1"}]},{"value":"405.3%","formula":"(57.2 + 89.5 + 107.4 - (43.6 - 20.1)) / 56.9","inputs":[{"value":"KRW 57.2 trillion","source":"S2"},{"value":"KRW 89.5 trillion","source":"S3"},{"value":"KRW 107.4 trillion","source":"S5"},{"value":"KRW 43.6 trillion","source":"S1"},{"value":"KRW 20.1 trillion","source":"S1"},{"value":"KRW 56.9 trillion","source":"S5"}]},{"value":"451.3%","formula":"(107.4 - 12.17) * 4 / 84.4","inputs":[{"value":"KRW 107.4 trillion","source":"S5"},{"value":"12.17","source":"S4"},{"value":"KRW 84.4 trillion","source":"S5"}]},{"value":"16.8 trillion","formula":"29 - 12.2","inputs":[{"value":"KRW 29 trillion","source":"S5"},{"value":"KRW 12.2 trillion","source":"S5"}]},{"value":"9.2 trillion","formula":"29 - 19.8","inputs":[{"value":"KRW 29 trillion","source":"S5"},{"value":"KRW 19.8 trillion","source":"S5"}]},{"value":"11.1 trillion","formula":"56.9 - 29 - (29 - 12.2)","inputs":[{"value":"KRW 56.9 trillion","source":"S5"},{"value":"KRW 29 trillion","source":"S5"},{"value":"KRW 12.2 trillion","source":"S5"}]},{"value":"32.2 trillion","formula":"56.9 - 24.7","inputs":[{"value":"KRW 56.9 trillion","source":"S5"},{"value":"KRW 24.7 trillion","source":"S5"}]},{"value":"76.7%","formula":"24.7 / (56.9 - 24.7)","inputs":[{"value":"KRW 24.7 trillion","source":"S5"},{"value":"KRW 56.9 trillion","source":"S5"}]},{"value":"27.5 trillion","formula":"84.4 - 56.9","inputs":[{"value":"KRW 84.4 trillion","source":"S5"},{"value":"KRW 56.9 trillion","source":"S5"}]},{"value":"91.0%","formula":"76.8 / 84.4","inputs":[{"value":"KRW 76.8 trillion","source":"S5"},{"value":"KRW 84.4 trillion","source":"S5"}]},{"value":"1.03x","formula":"30 / 29","inputs":[{"value":"KRW 30 trillion","source":"S5"},{"value":"KRW 29 trillion","source":"S5"}]},{"value":"379.3%","formula":"(54229 - 11315) / 11315","inputs":[{"value":"54,229","source":"S6"},{"value":"11,315","source":"S6"}]},{"value":"175.8","formula":"195.3 * 0.9","inputs":[{"value":"KRW 195.3 trillion","source":"S5"}]},{"value":"90.4","formula":"107.4 - 195.3 * 0.1 * (107.4 - 12.17) / (195.3 - 86.06)","inputs":[{"value":"KRW 107.4 trillion","source":"S5"},{"value":"12.17","source":"S4"},{"value":"KRW 195.3 trillion","source":"S5"},{"value":"86.06","source":"S4"}]},{"value":"51.4%","formula":"(107.4 - 195.3 * 0.1 * (107.4 - 12.17) / (195.3 - 86.06)) / (195.3 * 0.9)","inputs":[{"value":"KRW 107.4 trillion","source":"S5"},{"value":"12.17","source":"S4"},{"value":"KRW 195.3 trillion","source":"S5"},{"value":"86.06","source":"S4"}]},{"value":"156.2","formula":"195.3 * 0.8","inputs":[{"value":"KRW 195.3 trillion","source":"S5"}]},{"value":"73.3","formula":"107.4 - 195.3 * 0.2 * (107.4 - 12.17) / (195.3 - 86.06)","inputs":[{"value":"KRW 107.4 trillion","source":"S5"},{"value":"12.17","source":"S4"},{"value":"KRW 195.3 trillion","source":"S5"},{"value":"86.06","source":"S4"}]},{"value":"46.9%","formula":"(107.4 - 195.3 * 0.2 * (107.4 - 12.17) / (195.3 - 86.06)) / (195.3 * 0.8)","inputs":[{"value":"KRW 107.4 trillion","source":"S5"},{"value":"12.17","source":"S4"},{"value":"KRW 195.3 trillion","source":"S5"},{"value":"86.06","source":"S4"}]},{"value":"117.2","formula":"195.3 * 0.6","inputs":[{"value":"KRW 195.3 trillion","source":"S5"}]},{"value":"39.3","formula":"107.4 - 195.3 * 0.4 * (107.4 - 12.17) / (195.3 - 86.06)","inputs":[{"value":"KRW 107.4 trillion","source":"S5"},{"value":"12.17","source":"S4"},{"value":"KRW 195.3 trillion","source":"S5"},{"value":"86.06","source":"S4"}]},{"value":"33.5%","formula":"(107.4 - 195.3 * 0.4 * (107.4 - 12.17) / (195.3 - 86.06)) / (195.3 * 0.6)","inputs":[{"value":"KRW 107.4 trillion","source":"S5"},{"value":"12.17","source":"S4"},{"value":"KRW 195.3 trillion","source":"S5"},{"value":"86.06","source":"S4"}]}],"logo":null,"change_log":"v1, 2026-12-02: BL4-06 briefing written from BL4 evidence pack a217863e, Samsung Electronics' issuer releases and peer documents on SEC EDGAR."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>
