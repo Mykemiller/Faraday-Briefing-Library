@@ -51,5 +51,5 @@ is sixth.
 | `capital-concentration` | T-004 theater | ok | 148 | 1,612 | 1,572 | 367 | `47642ac7d15b97b4889669f68b43046f` |
 | `chips-density` | D1 sector | ok | 147 | 1,385 | 1,336 | 313 | `3da0bc03e02b8b0304849e31862e4e29` |
 
-`signals_12m` equals `signals_180d` for both: the signals table holds no rows older than the 180-day window
-yet, so the 12-month velocity series has leading zero months by construction, not because the topic was quiet.
+`signals_12m` equals `signals_180d` for both: the earliest `signals` row is 2026-06-20, inside the 180-day
+window, so the 12-month velocity series has leading zero months by construction, not because the topic was quiet.
