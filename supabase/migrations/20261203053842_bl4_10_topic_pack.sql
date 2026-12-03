@@ -208,7 +208,7 @@ begin
   agg as (
     select uid, count(distinct id) n, max(fired_at) last_at from tagged group by uid
   ),
-  top as (
+  topc as (
     select * from agg order by n desc, last_at desc, uid limit 25
   )
   select (select count(*) from agg),
@@ -220,7 +220,7 @@ begin
                                                                                'usable_sources', ep.counts->'usable_sources') end)
            order by tp.n desc, tp.last_at desc, tp.uid), '[]'::jsonb)
     into v_ncos, v_cos
-  from top tp
+  from topc tp
   left join public.companies c on c.company_uid = tp.uid
   left join lateral (select a.signal_envelope->>'title' as title, coalesce(a.source_url, s.source_url) as url
                      from public.signals s left join public.artifacts a on a.artifact_id = s.artifact_id
