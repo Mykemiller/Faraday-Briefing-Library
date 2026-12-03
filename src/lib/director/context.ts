@@ -28,3 +28,19 @@ const nullClient = {
   from: () => { throw new Error("director room closed"); },
   rpc: () => { throw new Error("director room closed"); },
 };
+
+/**
+ * Should the shelf show the "Director Room" rail link to this visitor? Exactly the room's own gate
+ * (switch on + verified identity + allow-list), so the link appears only for people the room would
+ * admit. Room off ⇒ false before any Clerk or database read. Never throws: any failure hides the
+ * link rather than breaking the shelf.
+ */
+export async function directorEntryVisible(): Promise<boolean> {
+  try {
+    if (!directorConfig().enabled) return false;
+    const { access } = await directorGate();
+    return access.allowed;
+  } catch {
+    return false;
+  }
+}

@@ -23,7 +23,16 @@ import { useReserved } from "@/store/reserved-client";
  * "More from the shelf" shows only while Available rows remain to load.
  */
 type PlannedRun = { items: CatalogBriefing[]; cursor: string | null; done: boolean };
-export function LibraryShell({ initial, theaters }: { initial: ShelfPage; theaters: string[] }) {
+export function LibraryShell({
+  initial,
+  theaters,
+  directorHref = null,
+}: {
+  initial: ShelfPage;
+  theaters: string[];
+  /** FDY-579: Director Room link for admitted reviewers; null hides it. */
+  directorHref?: string | null;
+}) {
   const [navKey, setNavKey] = useState<NavKey>("all");
   const [chip, setChip] = useState<BriefingType | "all">("all");
   const [q, setQ] = useState("");
@@ -145,6 +154,7 @@ export function LibraryShell({ initial, theaters }: { initial: ShelfPage; theate
       <aside className="w-[248px] shrink-0 bg-sidebar border-r border-hairline pt-7 pb-12 max-md:hidden">
         <FacetRail
           theaters={theaters}
+          directorHref={directorHref}
           navKey={navKey}
           onNav={(key) => {
             setNavKey(key);
