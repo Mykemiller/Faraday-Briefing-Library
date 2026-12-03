@@ -3,7 +3,8 @@
 /**
  * The Shelf's left sidebar (Academy-style), 248px fixed: "The Full Shelf", THEATERS
  * (one item per faraday_themes theme, in briefings theater row order, whatever the status of
- * its briefs (BL3-02); names only — the COUNT-FREE brand rule supersedes the old facet count badges), YOUR SHELF ("Reserved Briefings" filters to selected).
+ * its briefs (BL3-02); names only — the COUNT-FREE brand rule supersedes the old facet count badges), YOUR SHELF ("Reserved Briefings" filters to selected;
+ * "Director Room" links to /library/director for admitted reviewers only, FDY-579).
  * Active item: forest text, weight 600, 3px gold left rule.
  */
 export type NavKey = "all" | "reserved" | `t:${string}`;
@@ -33,8 +34,11 @@ export function FacetRail({
   theaters,
   navKey,
   onNav,
+  directorHref = null,
 }: {
   theaters: string[];
+  /** Director Room link, passed only when the room's own gate admits this visitor. */
+  directorHref?: string | null;
   navKey: NavKey;
   onNav: (key: NavKey) => void;
 }) {
@@ -47,6 +51,15 @@ export function FacetRail({
       ))}
       <Header label="Your Shelf" />
       <Item active={navKey === "reserved"} label="Reserved Briefings" onClick={() => onNav("reserved")} />
+      {directorHref ? (
+        <a
+          href={directorHref}
+          data-testid="director-room-link"
+          className="block w-full text-left text-sm leading-[1.4] py-[5px] pl-[10px] border-l-[3px] border-transparent text-ink-soft hover:text-forest"
+        >
+          Director Room
+        </a>
+      ) : null}
     </nav>
   );
 }
