@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broadcom: the backlog is firm, and Broadcom now backs it · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Broadcom: the backlog is firm, and Broadcom now backs it</h1>
+    <p class="csub">Custom accelerators made Broadcom an AI compute supplier; financing the racks puts its balance sheet behind its customers</p>
+    <p class="punch">Broadcom&#39;s custom-chip backlog is firm and highly profitable, but it now underwrites customer leases to win it. <b>Buyers can get financed capacity; investors should track backstop exposure and customer concentration, not just AI revenue.</b></p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>2 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-02</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Broadcom</p>
+  <p class="thesis">Broadcom has become a principal alternative to merchant GPUs for frontier AI compute, and its order book shows it: firm obligations rose from $33.3 billion to $179.2 billion in nine months. The new risk is not demand but the balance sheet behind it. To get racks deployed, Broadcom now backs its customers&#39; leases, with up to about $72 billion of residual value support. Profit on each extra dollar is exceptional; dependence on a few labs is the price.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-02 · 25 sources: 17 primary, 8 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$179.2B</b><span>Firm remaining performance obligations at 2 August 2026, up from $33.3 billion in November 2025; approximately 25% due within 12 months <sup class="c"><a href="#s5">S5</a> <a href="#s7">S7</a></sup></span></div>
+  <div class="tile"><b>$16.7B</b><span>AI semiconductor revenue in the August 2026 quarter, up 221%; guided to $21.7 billion for the next quarter <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>73.8%</b><span>Incremental operating margin, August quarter year over year: operating income up $10.1 billion on $13.6 billion more revenue <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$72B</b><span>Maximum undiscounted residual value support across the two disclosed rack-lease backstops; a ceiling, not an expected loss <sup class="c"><a href="#s5">S5</a> <a href="#s11">S11</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book</span>Firm obligations rose more than fivefold in nine months, led by one custom accelerator contract and long agreements with Google, Anthropic and Apple.</h2>
+  <p>Broadcom&#39;s demand evidence is its remaining performance obligation on contracts that customers cannot terminate. It stood at $33.3 billion on 2 November 2025, $45.0 billion on 1 February 2026, $164.6 billion on 3 May 2026 and $179.2 billion on 2 August 2026, 5.4 times the year-end level. The step came in the quarter to May, when obligations rose by $119.6 billion and Broadcom disclosed a long-term contract for custom AI accelerators entered in that quarter. The filing does not name the customer. <sup class="c"><a href="#s5">S5</a> <a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s8">S8</a></sup></p>
+  <p>The backlog is also lengthening. Broadcom expected about 35% of the November 2025 figure to become revenue within 12 months, then 33%, 30% and, in August, approximately 25%. A quarter of $179.2 billion is about $44.8 billion of revenue over the next year from firm contracts alone, against $16.7 billion of AI semiconductor revenue in the August quarter. The supply side shows the same shape: of $126.8 billion of unconditional purchase commitments, $52.7 billion falls in fiscal 2027 and $73.0 billion in fiscal 2028. Purchase commitments equal 70.8% of the firm backlog, so supply is contracted on a scale comparable to what has been sold. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s8">S8</a></sup></p>
+  <p>Three disclosed agreements put names on the backlog. In April Broadcom signed a Long Term Agreement to develop and supply custom TPUs for Google&#39;s future generations, and a Supply Assurance Agreement for networking and other components in Google&#39;s next-generation AI racks through up to 2031. In the same filing Anthropic agreed to access approximately 3.5 gigawatts of TPU-based compute through Broadcom beginning in 2027, which Broadcom says is dependent on Anthropic&#39;s continued commercial success. In July Apple extended its collaboration through 2031 with new multi-year agreements for custom ASICs across multiple product generations. <sup class="c"><a href="#s9">S9</a> <a href="#s10">S10</a></sup></p>
+  <p>None of these filings publishes a minimum purchase value, so the gigawatt and multi-year figures are capacity ceilings and terms, not take-or-pay floors; the firm-commitment number is the remaining performance obligation. Secondary reporting adds the customer&#39;s side. Converge Digest&#39;s reading of Anthropic&#39;s registration statement shows approximately $161.2 billion of equipment lease payments over five years associated with Broadcom-supplied TPU hardware, excluding interest. That is Anthropic&#39;s obligation to its lessors, not Broadcom revenue, but it shows how much of the capacity is being paid for through leases rather than purchases. <sup class="c"><a href="#s5">S5</a> <a href="#s9">S9</a> <a href="#s20">S20</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Broadcom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Agreements, capacity and financing, 2026</h3>
+    <p>Each row starts in the month Broadcom or the counterparty disclosed it. No agreement publishes a minimum purchase, so gigawatt and multi-year terms are ceilings, not take-or-pay floors. The backstop row is a maximum contingent exposure. The Samsung row is a memorandum reported by a secondary publisher.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Google</td><td>2026-04</td><td>Custom TPUs and rack components</td><td>2026</td><td>2031</td><td>Long Term Agreement for future TPU generations; Supply Assurance Agreement through up to 2031</td></tr><tr><td>Anthropic, through Google TPUs</td><td>2026-04</td><td>approximately 3.5 gigawatts</td><td>2027</td><td></td><td>Access beginning in 2027; dependent on Anthropic&#39;s continued commercial success</td></tr><tr><td>Unnamed customer, custom AI accelerators</td><td>2026-05</td><td>$119.6 billion</td><td></td><td></td><td>Rise in firm obligations in the quarter the long-term contract was entered, from $45.0 billion to $164.6 billion</td></tr><tr><td>Financial partners, AI XPV platform</td><td>2026-06</td><td>$35 billion</td><td>2026</td><td>2028</td><td>Initial tranche for more than 1 gigawatt; the platform targets more than 20 gigawatts through 2028</td></tr><tr><td>Apple</td><td>2026-07</td><td>Custom ASICs</td><td>2026</td><td>2031</td><td>Multi-year agreements across multiple product generations</td></tr><tr><td>Samsung</td><td>2026-07</td><td>more than $200 billion</td><td>2026</td><td>2030</td><td>Memorandum of understanding on memory, foundry and packaging; an estimate, not a commitment</td></tr><tr><td>Financial partners, rack-lease backstop</td><td>2026-10</td><td>approximately $43 billion</td><td></td><td></td><td>Maximum residual value support at 72.5% of the outstanding lease, undiscounted</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S5, S6, S8, S9, S10, S11, S24.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Revenue grew 86% in the August quarter and AI semiconductors became more than half of the company.</h2>
+  <p>In the quarter to 2 August 2026, the third of fiscal 2026, revenue was $29.6 billion, up 86%. GAAP operating income was $16.0 billion, up 171%, and GAAP net income $13.1 billion, up 216%. AI semiconductor revenue was $16.7 billion, up 221% from a year earlier and 54% from the previous quarter, about 56.4% of the total. Semiconductor solutions revenue rose 127% and infrastructure software, the VMware business, 29%. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The acceleration is recent. Revenue grew 28% in the November 2025 quarter, 29% in the February quarter and 48% in the May quarter before the 86% step. AI semiconductor revenue went from $8.4 billion to $10.8 billion to $16.7 billion over the last three reported quarters, each time above the forecast given a quarter earlier: $8.2 billion, $10.7 billion and $16.0 billion. For the quarter to 1 November 2026 Broadcom guided to revenue of approximately $34.8 billion, up 93%, AI semiconductor revenue of $21.7 billion, up 236%, and non-GAAP operating income of approximately 66 percent of revenue. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>Cash kept pace with profit. Cash from operations was $14.2 billion in the August quarter and free cash flow $13.7 billion, or 46 percent of revenue, after capital expenditures of $0.5 billion. Cash and equivalents rose to $24.0 billion from $19.6 billion at the end of the prior quarter, after a dividend of $3.1 billion. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The balance sheet shows the build behind the revenue. Inventory reached $4.52 billion at 2 August 2026, from $2.27 billion at the fiscal year end, and trade receivables $13.7 billion, from $7.1 billion. Concentration rose with growth: direct sales to one semiconductor customer, a distributor, were 50% of the quarter&#39;s revenue against 32% a year earlier, and Broadcom believes its top five end customers took approximately 55% of revenue, against approximately 40% a year earlier. <sup class="c"><a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Broadcom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Broadcom revenue and net income, by quarter</h3>
+    <p>$ millions, GAAP. Fiscal quarters end on the Sunday nearest the end of January, April, July and October.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Net sales</th><th class="num">Net income</th><th class="num">Net income margin</th></tr></thead><tbody><tr><td>Q4 FY24</td><td class="num">14054</td><td class="num">4324</td><td class="num">30.8%</td></tr><tr><td>Q1 FY25</td><td class="num">14916</td><td class="num">5503</td><td class="num">36.9%</td></tr><tr><td>Q2 FY25</td><td class="num">15004</td><td class="num">4965</td><td class="num">33.1%</td></tr><tr><td>Q3 FY25</td><td class="num">15952</td><td class="num">4140</td><td class="num">26.0%</td></tr><tr><td>Q4 FY25</td><td class="num">18015</td><td class="num">8518</td><td class="num">47.3%</td></tr><tr><td>Q1 FY26</td><td class="num">19311</td><td class="num">7349</td><td class="num">38.1%</td></tr><tr><td>Q2 FY26</td><td class="num">22187</td><td class="num">9310</td><td class="num">42.0%</td></tr><tr><td>Q3 FY26</td><td class="num">29591</td><td class="num">13088</td><td class="num">44.2%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: almost no capex, a lot of contingent capital</span>Each extra revenue dollar earned about 74 cents of operating profit; the capital at stake is working capital and lease guarantees, not factories.</h2>
+  <p>On a same-quarter basis the growth is highly profitable. Between the August 2025 and August 2026 quarters revenue rose by $13.6 billion and GAAP operating income by $10.1 billion, an incremental operating margin of 73.8%. In the semiconductor solutions segment, operating income rose by $7.55 billion on $11.67 billion of extra revenue, an incremental segment margin of 64.7%; the company figure is higher because unallocated costs such as amortization fell. Sequentially, from the May quarter, the incremental margin was 69.8%, and the operating margin rose from 36.9% to 53.9% over the year. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a></sup></p>
+  <p>Gross margin has held so far: 69.1% of revenue in the August quarter, against 69.5% in May and 67.1% a year earlier. The direction from here is down. In Converge Digest&#39;s account of the results, higher XPU volumes and more HBM and memory content are expected to reduce consolidated gross margin, while operating leverage lets Broadcom target a roughly 66% non-GAAP operating margin. Memory bought in and passed through earns revenue at a lower margin, so mix, not price, is the main margin risk. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s18">S18</a></sup></p>
+  <p>Broadcom&#39;s own capital intensity is negligible. Capital expenditures were 1.8% of revenue in the August quarter and 1.42% over the first three quarters of fiscal 2026, and property, plant and equipment was $3.14 billion. The capital that matters sits in working capital: inventory, receivables and plant together rose by $9.4 billion from the fiscal year end, while quarterly operating income was $8.4 billion higher than in the November 2025 quarter. That is a same-period pre-tax return of roughly 89.6% a quarter on the increment, before payables, which is an estimate rather than a reported measure. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a> <a href="#s5">S5</a></sup></p>
+  <p>The larger commitment is off the balance sheet. Under the AI XPV platform, launched in June with an initial tranche of $35 billion led by a financial partner, partners buy racks built on Broadcom&#39;s custom accelerators and lease them to a customer over five-year terms. Broadcom backstops those leases: on a default it covers any gap between 85% of the amount owed and the value of the racks, with a maximum of approximately $29 billion once all racks are deployed. A second arrangement on 26 October 2026 gives residual value support to a new vehicle at 72.5% of the outstanding lease, with a maximum of approximately $43 billion. The two disclosed maximums add to about $72 billion, or 72.2% of stockholders&#39; equity of $99.7 billion at 2 August 2026. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s11">S11</a></sup></p>
+  <p>Because most costs move with revenue, a demand shortfall hurts less than it would a capacity owner. Holding the August quarter&#39;s gross margin rate and operating expenses fixed, a 10% revenue shortfall still leaves an operating margin of about 52.2% and a 25% shortfall about 48.8%. A three-point fall in gross margin from the memory-heavy mix, at flat revenue, gives about 50.9%. These are estimates, and the absorption table states each assumption. What they do not capture is a lease default, which would hit the backstops rather than the income statement&#39;s run rate. <sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Broadcom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Cash from operations&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs cash from operations&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Operating income&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Left: company operating margin on the base, on the increment and blended, August quarters. Centre: August 2026 quarter capital expenditures against cash from operations. Right: operating income (in the net income column) if revenue falls with the gross margin rate and operating expenses held fixed, or if mix lowers gross margin (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating margin, company, August quarter year over year <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">73.8%</td><td>(15,955 - 5,887) / (29,591 - 15,952)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental margin, semiconductor solutions segment, August quarter year over year <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">64.7%</td><td>(12,770 - 5,217) / (20,839 - 9,166)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental operating margin, May to August 2026 quarter <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></td><td class="num">69.8%</td><td>(15,955 - 10,788) / (29,591 - 22,187)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital expenditures to revenue, August 2026 quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">1.8%</td><td>532 / 29,591</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital expenditures to revenue, first three quarters of fiscal 2026 <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></td><td class="num">1.42%</td><td>1,013 / (29,591 + 22,187 + 19,311)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Pre-tax return on added operating capital, August 2026 quarter against the November 2025 quarter <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a> <a href="#s5">S5</a></sup></td><td class="num">~89.6% est.</td><td>(15,955 - 7,508) / ((4,523 - 2,270) + (13,707 - 7,145) + (3,144 - 2,530)); quarterly operating income gain over the rise in inventory, receivables and plant, before payables and tax, not annualised</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Annualised operating income gain against the two backstop maximums <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s11">S11</a></sup></td><td class="num">~55.9% est.</td><td>(15,955 - 5,887) x 4 / (29,000 + 43,000); treats the maximum contingent exposure as capital at risk</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Partner funding for customer racks, AI XPV initial tranche <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">$35 billion</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Maximum residual value support across the two disclosed backstops, undiscounted <sup class="c"><a href="#s5">S5</a> <a href="#s11">S11</a></sup></td><td class="num">$72 billion</td><td>29 + 43 ($ billions)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Unconditional purchase commitments at 2 August 2026 <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">$126.8 billion</td><td>126,821 / 1,000</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Revenue</th><th class="num">Operating income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Aug 2025 quarter, base</td><td class="num">36.9%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">73.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Aug 2026 quarter, blended</td><td class="num">53.9%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital expenditures, Aug 2026 quarter</td><td class="num">$0.5 billion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Cash from operations, Aug 2026 quarter</td><td class="num">$14.2 billion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Aug 2026 quarter, actual</td><td class="num">53.9%</td><td class="num">$29,591 million</td><td class="num">$15,955 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Revenue -10% against the August 2026 quarter, gross margin rate and operating expenses held fixed</td><td class="num">52.2% (est.)</td><td class="num">$26,632 million</td><td class="num">$13,909 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue -25% against the August 2026 quarter, gross margin rate and operating expenses held fixed</td><td class="num">48.8% (est.)</td><td class="num">$22,193 million</td><td class="num">$10,841 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue flat, gross margin three points lower from memory-heavy mix</td><td class="num">50.9% (est.)</td><td class="num">$29,591 million</td><td class="num">$15,067 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5. Method: GAAP figures from the results releases and the quarterly report. Absorption holds the August 2026 quarter gross margin rate and operating expenses fixed. Lease backstops are contingent and appear in the metrics table, not the bars.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>The growth is value-creating on the income statement: a 73.8% incremental operating margin, capital expenditures of 1.8% of revenue and a pre-tax return on added working capital that is a multiple of any plausible hurdle.</b> No cost of capital appears in the sources, so this briefing makes no formal accretion claim. The open question is the contingent capital: about $72 billion of maximum backstop exposure, equal to 72.2% of equity. The proof would be lease payments from the labs arriving on schedule as racks deploy, with no draw on the backstops. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s11">S11</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Broadcom designs the accelerator and the network, buys in fabs and memory, and now arranges the money for the racks.</h2>
+  <p>Broadcom sells the compute device and the data movement around it. In the August quarter, according to Converge Digest&#39;s account of the call, it delivered Google&#39;s Ironwood TPU in high volume, began production shipments of the next TPU generation and shipped OpenAI&#39;s first custom inference accelerator, with further generations for OpenAI and Meta in development. Custom accelerators were the majority of AI semiconductor revenue, alongside Ethernet switching, PCIe switches, optical components and co-packaged optics. <sup class="c"><a href="#s18">S18</a></sup></p>
+  <p>It owns little of the physical chain. Manufacturing and memory are bought in: Samsung and Broadcom signed a memorandum of understanding for collaboration estimated at more than $200 billion through 2030, covering High Bandwidth Memory for future accelerators, 2nm foundry work and advanced packaging. That is an estimate of collaboration, not a purchase commitment; the binding figure is the $126.8 billion of purchase commitments in the quarterly report. Buildings, power and sites belong to developers such as Fluidstack, whose sites host Anthropic&#39;s first gigawatt under the AI XPV platform. <sup class="c"><a href="#s5">S5</a> <a href="#s19">S19</a> <a href="#s24">S24</a></sup></p>
+  <p>The architecture shift that matters for Broadcom&#39;s share of the wallet is optics moving onto the package. At the PECC Summit Broadcom presented LightStream optical SerDes with fibers attached directly to the ASIC assembly and optical integration on the interposer, on a roadmap from 1.6T modules to 12.8T near-packaged optics and a fully integrated 102.4T switch. These were company projections without availability dates. If they ship, optical content that today sits in pluggable modules from other suppliers moves into Broadcom&#39;s own switch and accelerator packages. <sup class="c"><a href="#s22">S22</a></sup></p>
+  <p>Ethernet is gaining inside the cluster at the same time. Dell&#39;Oro reports that Ethernet switch sales for AI back-end networks more than doubled in the third quarter of 2026, that Ethernet switches entered volume deployment in scale-up networks, and that shipments of 1.6 Tbps Ethernet switch ports exceeded 1 million in their first volume quarter. Celestica and NVIDIA tied for first in those sales, with Arista third. The report ranks system vendors, not chip suppliers, so Broadcom&#39;s share of that market is not visible in it. <sup class="c"><a href="#s23">S23</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Broadcom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Broadcom plays on an AI campus</h3>
+    <p>Broadcom supplies the accelerators, the network silicon and the optics, and arranges financing for racks; developers own the buildings and power.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Broadcom plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Broadcom plays</h4><ol><li><span class="tag c">1</span><span><b>Custom accelerators.</b> Google TPUs and custom accelerators for OpenAI and Meta, designed with each customer.</span></li><li><span class="tag c">2</span><span><b>Partner-financed racks.</b> Racks bought by financial partners and leased to a lab, with Broadcom residual value support.</span></li><li><span class="tag c">3</span><span><b>Ethernet switching.</b> Tomahawk switching for scale-out and Ethernet-based scale-up.</span></li><li><span class="tag c">4</span><span><b>Optics and PCIe.</b> Optical components, PCIe switches and co-packaged optics.</span></li><li><span class="tag c">5</span><span><b>VMware private cloud.</b> Infrastructure software that runs on the same estates.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Power and sites.</b> Provided by data center developers such as Fluidstack.</span></li><li><span class="tag e">B</span><span><b>Buildings.</b> Owned and financed outside Broadcom.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Custom accelerators</td><td>plays</td><td>Google TPUs and custom accelerators for OpenAI and Meta, designed with each customer.</td></tr><tr><td>Partner-financed racks</td><td>plays</td><td>Racks bought by financial partners and leased to a lab, with Broadcom residual value support.</td></tr><tr><td>Ethernet switching</td><td>plays</td><td>Tomahawk switching for scale-out and Ethernet-based scale-up.</td></tr><tr><td>Optics and PCIe</td><td>plays</td><td>Optical components, PCIe switches and co-packaged optics.</td></tr><tr><td>VMware private cloud</td><td>plays</td><td>Infrastructure software that runs on the same estates.</td></tr><tr><td>Power and sites</td><td>adjacent</td><td>Provided by data center developers such as Fluidstack.</td></tr><tr><td>Buildings</td><td>adjacent</td><td>Owned and financed outside Broadcom.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S5, S18, S19, S22.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: where the AI silicon dollars sit</h3>
+  <p>Measured by the latest reported quarter, merchant GPUs still hold most of the accelerator wallet. NVIDIA&#39;s Data Center revenue was $107.6 billion and AMD&#39;s Data Center segment $8.5 billion. Broadcom&#39;s AI semiconductor revenue of $16.7 billion is about 15.5% of NVIDIA&#39;s figure. In connectivity, Marvell&#39;s data center revenue was $2.65 billion, Arista&#39;s total revenue $3.66 billion and Credo&#39;s $540.2 million. The quarters end on different dates and these are not market sizes. <sup class="c"><a href="#s1">S1</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s14">S14</a> <a href="#s15">S15</a> <a href="#s16">S16</a></sup></p>
+  <p>Broadcom&#39;s take per unit of capacity is not sized. The AI XPV initial tranche of $35 billion supports more than 1 gigawatt, so partner funding runs up to about $35 billion per gigawatt for that first deployment, but no source gives Broadcom&#39;s share of the rack value. What the platform targets is volume: more than 20 gigawatts of compute capacity using Broadcom&#39;s accelerators and networking through 2028. <sup class="c"><a href="#s5">S5</a> <a href="#s19">S19</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Broadcom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Custom silicon and connectivity&quot;,&quot;active_system&quot;:&quot;Merchant accelerators and switch systems&quot;,&quot;compute&quot;:&quot;Compute capacity&quot;},&quot;shift&quot;:&quot;Optics on the package&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:&quot;Gigawatts&quot;}' data-pool-left="0,1,2,3,4,5" data-pool-right="6,7">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the AI silicon dollars sit, and what optics on the package changes</h3>
+    <p>Revenue in the named peer set, latest reported quarter, USD; not a market size. In this briefing the passive layer is custom silicon and connectivity suppliers and active/system is merchant accelerator and switch system vendors. Broadcom revenue per gigawatt is not sized.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind r">Reported</span><b>$161.2 billion</b><span class="it">Anthropic lease payments for Broadcom-supplied TPU hardware, five years · Compute</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Broadcom revenue per gigawatt: Not sized: no source gives Broadcom&#39;s share of rack value per gigawatt</span></div></div><ul class="cpo-key"><li><b>Broadcom AI semiconductor revenue, quarter.</b> Optics on the package: LightStream puts optical SerDes on the package interposer, moving optical content into Broadcom&#39;s own switch and accelerator packages</li><li><b>Credo revenue, quarter.</b> Optics on the package: Fibers attached directly to the ASIC compete with separate cables and pluggable links</li><li><b>Arista revenue, quarter.</b> Optics on the package: Ethernet scale-up widens the switch market as optics integrate into switch silicon</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Optics on the package effect</th></tr></thead><tbody><tr><td>Passive</td><td>Broadcom AI semiconductor revenue, quarter</td><td class="num">$16.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>LightStream puts optical SerDes on the package interposer, moving optical content into Broadcom&#39;s own switch and accelerator packages</td></tr><tr><td>Passive</td><td>Marvell data center revenue, quarter</td><td class="num">$2.65 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Credo revenue, quarter</td><td class="num">$540.2 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Fibers attached directly to the ASIC compete with separate cables and pluggable links</td></tr><tr><td>Active / system</td><td>NVIDIA Data Center revenue, quarter</td><td class="num">$107.6 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>AMD Data Center segment revenue, quarter</td><td class="num">$8.5 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Arista revenue, quarter</td><td class="num">$3.66 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Ethernet scale-up widens the switch market as optics integrate into switch silicon</td></tr><tr><td>Compute</td><td>Anthropic capacity accessed through Broadcom, from 2027</td><td class="num">approximately 3.5</td><td>gigawatts</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>AI XPV platform target through 2028</td><td class="num">more than 20</td><td>gigawatts</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Anthropic lease payments for Broadcom-supplied TPU hardware, five years</td><td class="num">$161.2 billion</td><td>USD, customer obligation</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Broadcom revenue per gigawatt</td><td class="num">Not sized: no source gives Broadcom&#39;s share of rack value per gigawatt</td><td>USD per GW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5, S9, S12, S13, S14, S15, S16, S20, S22, S23. Method: Reported quarter revenue from each company&#39;s release; quarters end between August and October 2026. Gigawatt figures are Broadcom&#39;s disclosed capacity terms, which are ceilings.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>The peers split into two layers that are not substitutes. Custom silicon and connectivity suppliers design chips to a customer&#39;s specification or sell the links between accelerators; merchant accelerator and switch system vendors sell standard GPUs or finished switches. Broadcom&#39;s semiconductor solutions segment grew 127%, Credo 101.5% and Marvell&#39;s data center business 75%. Among merchant vendors NVIDIA&#39;s Data Center revenue grew 110%, AMD&#39;s Data Center segment 97% and Arista 58.5%. Growth is as each company reports it, in US dollars, for quarters ending between August and October 2026. <sup class="c"><a href="#s1">S1</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s14">S14</a> <a href="#s15">S15</a> <a href="#s16">S16</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Broadcom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Custom silicon and connectivity&quot;,&quot;active_system&quot;:&quot;Merchant accelerators and switch systems&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:101.5,&quot;active_system&quot;:97}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter. Layers: passive here means custom silicon and connectivity suppliers; active/system means merchant accelerator and switch system vendors. Growth is year over year in each company&#39;s reporting currency, as reported; the layers are not ranked against each other.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Broadcom</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 101.5% · Active / system 97%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>Broadcom</td><td>Semiconductor solutions</td><td>$20.8 billion</td><td>USD</td><td class="num">127%</td><td>reported</td><td>Quarter to 2 August 2026</td></tr><tr><td>Passive</td><td>Credo</td><td>Company</td><td>$540.2 million</td><td>USD</td><td class="num">101.5%</td><td>reported</td><td>Quarter to 31 October 2026</td></tr><tr><td>Passive</td><td>Marvell</td><td>Data center</td><td>$2.65 billion</td><td>USD</td><td class="num">75%</td><td>reported</td><td>Quarter to 31 October 2026</td></tr><tr><td>Active / system</td><td>NVIDIA</td><td>Data Center</td><td>$107.6 billion</td><td>USD</td><td class="num">110%</td><td>reported</td><td>Quarter to 25 October 2026</td></tr><tr><td>Active / system</td><td>AMD</td><td>Data Center</td><td>$8.5 billion</td><td>USD</td><td class="num">97%</td><td>reported</td><td>Third quarter of 2026</td></tr><tr><td>Active / system</td><td>Arista</td><td>Company</td><td>$3.66 billion</td><td>USD</td><td class="num">58.5%</td><td>reported</td><td>Quarter to 30 September 2026</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S12, S13, S14, S15, S16. Method: Layer medians use reported growth; none of these companies gives organic growth for the segment shown. Quarters end between August and October 2026.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage of Broadcom grew about twentyfold to October, and by November market commentary weighed as much as operating news.</h2>
+  <p>Faraday&#39;s weighted signal for Broadcom rose from 6.05 in January to 121.75 in October, then eased to 79.8 in November. In October operating news carried 77.5 of the weighted total and market commentary 32.3; in November operating news fell to 33.95 while market commentary rose to 33.35. The sources shifted down-tier as well: 132 of November&#39;s 206 headlines came from aggregators, stock-commentary sites or social posts, against 115 of 264 in October. <sup class="c"><a href="#s17">S17</a></sup></p>
+  <p>The market&#39;s read turned more cautious at the end of October. On 30 October 2026, as investors reassessed spending, financing and delivery schedules across AI infrastructure, Broadcom closed at $326.08, down 5.48%, a smaller fall than Marvell&#39;s 10.0% or Arista&#39;s 8.3%. Converge Digest notes that share-price moves do not establish changes in customer orders, and Broadcom&#39;s filings over the same months show orders rising. <sup class="c"><a href="#s21">S21</a> <a href="#s5">S5</a></sup></p>
+  <p>Broadcom has also moved closer to its customers&#39; capital structures. Meta named it, with NVIDIA and AMD, among cornerstone investors indicating interest in up to an aggregate $5.0 billion of Meta&#39;s Class A stock; Broadcom&#39;s individual amount was not disclosed and the indications are not binding. Together with the lease backstops, the pattern is a supplier willing to put its own balance sheet behind demand, which is what the market commentary has started to price. <sup class="c"><a href="#s25">S25</a> <a href="#s5">S5</a> <a href="#s11">S11</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Broadcom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">10</td><td class="num">6.05</td><td class="num">2.4</td><td class="num">2.05</td><td class="num">1.6</td><td></td></tr><tr><td>2026-02</td><td class="num">11</td><td class="num">7.85</td><td class="num">7</td><td class="num">0.25</td><td class="num">0.6</td><td></td></tr><tr><td>2026-03</td><td class="num">33</td><td class="num">18.75</td><td class="num">13.6</td><td class="num">1.35</td><td class="num">3.8</td><td></td></tr><tr><td>2026-04</td><td class="num">55</td><td class="num">26.7</td><td class="num">16</td><td class="num">1.95</td><td class="num">8.75</td><td></td></tr><tr><td>2026-05</td><td class="num">76</td><td class="num">39.4</td><td class="num">29.35</td><td class="num">2.05</td><td class="num">8</td><td></td></tr><tr><td>2026-06</td><td class="num">82</td><td class="num">45.15</td><td class="num">34.05</td><td class="num">5.75</td><td class="num">5.35</td><td></td></tr><tr><td>2026-07</td><td class="num">93</td><td class="num">44.45</td><td class="num">26.1</td><td class="num">7.8</td><td class="num">10.55</td><td></td></tr><tr><td>2026-08</td><td class="num">133</td><td class="num">58.65</td><td class="num">36.45</td><td class="num">13.95</td><td class="num">8.25</td><td></td></tr><tr><td>2026-09</td><td class="num">167</td><td class="num">74.9</td><td class="num">45.45</td><td class="num">18.25</td><td class="num">11.2</td><td></td></tr><tr><td>2026-10</td><td class="num">264</td><td class="num">121.75</td><td class="num">77.5</td><td class="num">32.3</td><td class="num">11.95</td><td></td></tr><tr><td>2026-11</td><td class="num">206</td><td class="num">79.8</td><td class="num">33.95</td><td class="num">33.35</td><td class="num">12.5</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S17. Method: Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator, stock-commentary site or social post 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, offerings, debt) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>A frontier lab stumbles.</b> Anthropic&#39;s capacity is explicitly dependent on its continued commercial success, and the top five end customers already take approximately 55% of revenue. A lab that slows deployment or defaults would cut revenue and could trigger the backstops, whose disclosed maximums total about $72 billion.</p>
+  <p><b>Mix erodes the margin faster than volume grows.</b> Memory and HBM content are expected to pull gross margin down. If the decline exceeds three points at flat revenue, the operating margin falls below the 50.9% scenario, and the incremental margin, now 73.8%, would no longer carry the story.</p>
+  <p><b>The backlog converts slowly.</b> Only approximately 25% of the firm backlog is due within 12 months, while $73.0 billion of purchase commitments fall in fiscal 2028. If power, sites or customer funding delay deployments, inventory and commitments build ahead of revenue; a 25% revenue shortfall would still leave a margin near 48.8%, but cash would be tied up.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Broadcom&#39;s contracted backlog makes its next two years of AI growth unusually visible for a chip supplier, and the incremental economics are exceptional. The trade-off is new: Broadcom now helps finance its customers&#39; racks, so its main risk has shifted from chip demand to the credit of a few frontier labs.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Labs that cannot pay for racks up front can now take Broadcom capacity through partner-financed leases, as Anthropic&#39;s approximately 3.5 gigawatts shows. Expect the cost of that financing in lease terms. Broadcom has committed $52.7 billion and $73.0 billion of supply purchases for fiscal 2027 and 2028 against contracted demand, so capacity outside existing contracts may be scarce. <sup class="c"><a href="#s5">S5</a> <a href="#s9">S9</a> <a href="#s19">S19</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>The operating case is strong: a 73.8% incremental operating margin, free cash flow at 46 percent of revenue and $179.2 billion of firm obligations. The variables to watch sit off the income statement: backstop maximums of about $29 billion and $43 billion, 50% of revenue through one distributor customer, and gross margin as memory content rises. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s11">S11</a> <a href="#s18">S18</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Merchant GPU vendors face a rival that now competes on financing as well as design, arranging partner capital for racks built on its accelerators. Connectivity suppliers face Broadcom moving optics onto the package while Ethernet takes scale-up, where back-end Ethernet switch sales more than doubled in the third quarter. Pluggable-link suppliers such as Credo are exposed to that shift. <sup class="c"><a href="#s5">S5</a> <a href="#s16">S16</a> <a href="#s22">S22</a> <a href="#s23">S23</a></sup></p></div>
+  </div>
+  <p class="basis col">Firm obligations of $179.2 billion, up from $33.3 billion in nine months; AI semiconductor revenue of $16.7 billion, guided to $21.7 billion; a 73.8% incremental operating margin with capital expenditures at 1.8% of revenue; maximum backstop exposure of about $72 billion, 72.2% of equity; one distributor customer at 50% of revenue and the top five end customers at approximately 55%. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Around 11 December 2026, fourth-quarter fiscal 2026 results (est.)</span><div>Whether revenue reaches the guided $34.8 billion and AI semiconductor revenue $21.7 billion, and how far firm obligations move from $179.2 billion. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">Mid-December 2026, annual report (est.)</span><div>Updated backstop exposure across the AI XPV platform and the October arrangement, purchase commitments by year and top-five customer concentration. <sup class="c"><a href="#s5">S5</a> <a href="#s11">S11</a></sup></div></li>
+    <li><span class="when">2027, Anthropic capacity through Broadcom (est.)</span><div>Whether the approximately 3.5 gigawatts of TPU-based capacity begins to deploy, and whether it draws on further partner financing. <sup class="c"><a href="#s9">S9</a></sup></div></li>
+    <li><span class="when">Fiscal 2028, peak purchase commitments (est.)</span><div>The $73.0 billion of purchase commitments for the year fall due; watch inventory against firm obligations. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">Through 2028, AI XPV platform (est.)</span><div>Progress toward more than 20 gigawatts of partner-funded compute capacity, and any losses under the backstops. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm">Broadcom third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-02</td><td><span class="tier v">VRF</span></td><td>August 2026 quarter results, AI semiconductor revenue, guidance, statements of operations, cash flow</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000051/avgo-05032026x8kxex99.htm">Broadcom second quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-06-03</td><td><span class="tier v">VRF</span></td><td>May 2026 quarter results and guidance</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000011/avgo-02012026x8kxex99.htm">Broadcom first quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-03-04</td><td><span class="tier v">VRF</span></td><td>February 2026 quarter results and guidance</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016825000116/avgo-11022025x8kxex99.htm">Broadcom fourth quarter and fiscal 2025 results release (Form 8-K exhibit 99.1)</a></td><td>2025-12-11</td><td><span class="tier v">VRF</span></td><td>November 2025 quarter results and guidance</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm">Broadcom quarterly report for the quarter ended 2 August 2026 (Form 10-Q)</a></td><td>2026-09-10</td><td><span class="tier v">VRF</span></td><td>Remaining performance obligations, segment operating income, purchase commitments, AI XPV platform, backstop, customer concentration, balance sheet</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000054/avgo-20260503.htm">Broadcom quarterly report for the quarter ended 3 May 2026 (Form 10-Q)</a></td><td>2026-06-09</td><td><span class="tier v">VRF</span></td><td>Remaining performance obligations at May 2026</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm">Broadcom annual report for fiscal 2025 (Form 10-K)</a></td><td>2025-12-18</td><td><span class="tier v">VRF</span></td><td>Remaining performance obligations and customer concentration at fiscal 2025 year end</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000016/avgo-20260201.htm">Broadcom quarterly report for the quarter ended 1 February 2026 (Form 10-Q)</a></td><td>2026-03-11</td><td><span class="tier v">VRF</span></td><td>Remaining performance obligations at February 2026</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000119312526144028/d87999d8k.htm">Broadcom current report: Google and Anthropic agreements (Form 8-K)</a></td><td>2026-04-06</td><td><span class="tier v">VRF</span></td><td>Google TPU and supply assurance agreements; Anthropic capacity</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000119312526295589/d84378d8k.htm">Broadcom current report: Apple custom ASIC agreements (Form 8-K)</a></td><td>2026-07-06</td><td><span class="tier v">VRF</span></td><td>Apple agreements through 2031</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm">Broadcom current report: residual value support for AI rack leases (Form 8-K)</a></td><td>2026-10-27</td><td><span class="tier v">VRF</span></td><td>October 2026 backstop and maximum exposure</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">NVIDIA third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-17</td><td><span class="tier v">VRF</span></td><td>Peer: Data Center revenue and growth</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm">AMD third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Peer: Data Center segment revenue and growth</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm">Marvell third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-12-01</td><td><span class="tier v">VRF</span></td><td>Peer: data center revenue and growth</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.sec.gov/Archives/edgar/data/1596532/000159653226000252/ex991q326-earningsrelease.htm">Arista Networks third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Peer: revenue and growth</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm">Credo second quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-12-01</td><td><span class="tier v">VRF</span></td><td>Peer: revenue and growth</td></tr>
+    <tr id="s17"><td>S17</td><td>Faraday evidence pack: Broadcom, distinct headlines per month, tier-weighted</td><td>2026-12-02</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity (counts only)</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://convergedigest.com/broadcom-q3-2026-ai-semiconductor-xpu-networking/">Converge Digest: Broadcom’s AI business hits $16.7B as XPUs, Ethernet and optics accelerate</a></td><td>2026-09-03</td><td><span class="tier">SRC</span></td><td>Customer programmes shipped in the quarter; gross margin outlook from the call</td></tr>
+    <tr id="s19"><td>S19</td><td><a href="https://www.datacenterdynamics.com/en/news/broadcom-apollo-and-blackstone-launch-20gw-xpu-platform/">DatacenterDynamics: Broadcom, Apollo, and Blackstone launch 20GW XPU platform</a></td><td>2026-06-09</td><td><span class="tier">SRC</span></td><td>AI XPV anchor investors and first deployment</td></tr>
+    <tr id="s20"><td>S20</td><td><a href="https://convergedigest.com/anthropic-infrastructure-roadmap-s1-filing/">Converge Digest: What Anthropic’s S-1 reveals about data centers, chips and networking</a></td><td>2026-10-27</td><td><span class="tier">SRC</span></td><td>Anthropic lease payments tied to Broadcom-supplied TPU hardware</td></tr>
+    <tr id="s21"><td>S21</td><td><a href="https://convergedigest.com/ai-infrastructure-stocks-networking-neocloud-selloff-october-30-2026/">Converge Digest: AI infrastructure stocks slide as selloff hits networking, optics, neoclouds</a></td><td>2026-10-30</td><td><span class="tier">SRC</span></td><td>Share-price moves on 30 October 2026</td></tr>
+    <tr id="s22"><td>S22</td><td><a href="https://convergedigest.com/pecc-summit-broadcom-lightstream-oci-million-xpu-ai-fabrics/">Converge Digest: PECC Summit, Broadcom maps optical path to million-XPU fabrics</a></td><td>2026-10-22</td><td><span class="tier">SRC</span></td><td>LightStream optical SerDes roadmap</td></tr>
+    <tr id="s23"><td>S23</td><td><a href="https://convergedigest.com/delloro-ai-back-end-ethernet-switch-sales-3q26-1-6t/">Converge Digest: Dell’Oro, back-end Ethernet switch sales more than double</a></td><td>2026-11-30</td><td><span class="tier">SRC</span></td><td>AI back-end Ethernet switch market</td></tr>
+    <tr id="s24"><td>S24</td><td><a href="https://convergedigest.com/samsung-broadcom-target-200b-collaboration-through-2030/">Converge Digest: Samsung, Broadcom target $200B collaboration through 2030</a></td><td>2026-07-27</td><td><span class="tier">SRC</span></td><td>Memory, foundry and packaging memorandum</td></tr>
+    <tr id="s25"><td>S25</td><td><a href="https://convergedigest.com/meta-35b-equity-raise-nvidia-amd-ai-infrastructure-2026/">Converge Digest: Meta lines up big equity raise as AMD, Broadcom and NVIDIA deepen ties</a></td><td>2026-10-27</td><td><span class="tier">SRC</span></td><td>Broadcom among cornerstone investors in Meta equity</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>25</b><span>sources cited</span></div>
+    <div><b>17</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>1130</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">73.8% = (15955 - 5887) / (29591 - 15952) (inputs: 15,955 S1, 5,887 S1, 29,591 S1, 15,952 S1); 74 cents = 100 * (15955 - 5887) / (29591 - 15952) (inputs: 15,955 S1, 5,887 S1, 29,591 S1, 15,952 S1); $10.1 billion = (15955 - 5887) / 1000 (inputs: 15,955 S1, 5,887 S1); $13.6 billion = (29591 - 15952) / 1000 (inputs: 29,591 S1, 15,952 S1); 64.7% = (12770 - 5217) / (20839 - 9166) (inputs: 12,770 S5, 5,217 S5, 20,839 S1, 9,166 S1); $7.55 billion = (12770 - 5217) / 1000 (inputs: 12,770 S5, 5,217 S5); $11.67 billion = (20839 - 9166) / 1000 (inputs: 20,839 S1, 9,166 S1); 69.8% = (15955 - 10788) / (29591 - 22187) (inputs: 15,955 S1, 10,788 S2, 29,591 S1, 22,187 S2); 36.9% = 5887 / 15952 (inputs: 5,887 S1, 15,952 S1); 53.9% = 15955 / 29591 (inputs: 15,955 S1, 29,591 S1); 69.1% = 20456 / 29591 (inputs: 20,456 S1, 29,591 S1); 69.5% = 15415 / 22187 (inputs: 15,415 S2, 22,187 S2); 67.1% = 10703 / 15952 (inputs: 10,703 S1, 15,952 S1); 1.8% = 532 / 29591 (inputs: 532 S1, 29,591 S1); 1.42% = 1013 / (29591 + 22187 + 19311) (inputs: 1,013 S1, 29,591 S1, 22,187 S2, 19,311 S3); $3.14 billion = 3144 / 1000 (inputs: 3,144 S5); $9.4 billion = ((4523 - 2270) + (13707 - 7145) + (3144 - 2530)) / 1000 (inputs: 4,523 S5, 2,270 S5, 13,707 S5, 7,145 S5, 3,144 S5, 2,530 S5); $8.4 billion = (15955 - 7508) / 1000 (inputs: 15,955 S1, 7,508 S4); ~89.6% = (15955 - 7508) / ((4523 - 2270) + (13707 - 7145) + (3144 - 2530)) (inputs: 15,955 S1, 7,508 S4, 4,523 S5, 2,270 S5, 13,707 S5, 7,145 S5, 3,144 S5, 2,530 S5); ~55.9% = (15955 - 5887) * 4 / (29000 + 43000) (inputs: 15,955 S1, 5,887 S1, $ 29 billion S5, $43 billion S11); $72 billion = 29 + 43 (inputs: $ 29 billion S5, $43 billion S11); $99.7 billion = 99690 / 1000 (inputs: 99,690 S1); 72.2% = (29 + 43) / 99.69 (inputs: $ 29 billion S5, $43 billion S11, 99,690 S1); 5.4 times = 179.2 / 33.3 (inputs: $ 179.2 billion S5, $ 33.3 billion S7); $119.6 billion = 164.6 - 45.0 (inputs: $ 164.6 billion S6, $ 45.0 billion S8); $44.8 billion = 179.2 * 0.25 (inputs: $ 179.2 billion S5, 25 % S5); $126.8 billion = 126821 / 1000 (inputs: 126,821 S5); $52.7 billion = 52674 / 1000 (inputs: 52,674 S5); $73.0 billion = 72952 / 1000 (inputs: 72,952 S5); 70.8% = 126.821 / 179.2 (inputs: 126,821 S5, $ 179.2 billion S5); $4.52 billion = 4523 / 1000 (inputs: 4,523 S5); $2.27 billion = 2270 / 1000 (inputs: 2,270 S5); $13.7 billion = 13707 / 1000 (inputs: 13,707 S5); $7.1 billion = 7145 / 1000 (inputs: 7,145 S5); $13.1 billion = 13088 / 1000 (inputs: 13,088 S1); 56.4% = 16.7 / 29.6 (inputs: $16.7 billion S1, $29.6 billion S1); $20.8 billion = 20839 / 1000 (inputs: 20,839 S1); $2.65 billion = 2650.4 / 1000 (inputs: 2,650.4 S14); 15.5% = 16.7 / 107.6 (inputs: $16.7 billion S1, $107.6 billion S12); $29,591 million = 29591 (inputs: 29,591 S1); $15,955 million = 15955 (inputs: 15,955 S1); $26,632 million = 29591 * 0.9 (inputs: 29,591 S1); $13,909 million = 20456 * 0.9 - 4501 (inputs: 20,456 S1, 4,501 S1); 52.2% (est.) = (20456 * 0.9 - 4501) / (29591 * 0.9) (inputs: 20,456 S1, 4,501 S1, 29,591 S1); $22,193 million = 29591 * 0.75 (inputs: 29,591 S1); $10,841 million = 20456 * 0.75 - 4501 (inputs: 20,456 S1, 4,501 S1); 48.8% (est.) = (20456 * 0.75 - 4501) / (29591 * 0.75) (inputs: 20,456 S1, 4,501 S1, 29,591 S1); $15,067 million = 20456 - 29591 * 0.03 - 4501 (inputs: 20,456 S1, 29,591 S1, 4,501 S1); 50.9% (est.) = (20456 - 29591 * 0.03 - 4501) / 29591 (inputs: 20,456 S1, 29,591 S1, 4,501 S1); 10% = (29591 - 29591 * 0.9) / 29591 (inputs: 29,591 S1); 25% = (29591 - 29591 * 0.75) / 29591 (inputs: 29,591 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_e7fe7b2de018e182","title":"Broadcom: the backlog is firm, and Broadcom now backs it","subtitle":"Custom accelerators made Broadcom an AI compute supplier; financing the racks puts its balance sheet behind its customers","punchline":"Broadcom's custom-chip backlog is firm and highly profitable, but it now underwrites customer leases to win it. Buyers can get financed capacity; investors should track backstop exposure and customer concentration, not just AI revenue.","tier":"standard","as_of":"2026-12-02","byline":"Faraday Intelligence","thesis":"Broadcom has become a principal alternative to merchant GPUs for frontier AI compute, and its order book shows it: firm obligations rose from $33.3 billion to $179.2 billion in nine months. The new risk is not demand but the balance sheet behind it. To get racks deployed, Broadcom now backs its customers' leases, with up to about $72 billion of residual value support. Profit on each extra dollar is exceptional; dependence on a few labs is the price.","logo":null,"tiles":[{"value":"$179.2B","label":"Firm remaining performance obligations at 2 August 2026, up from $33.3 billion in November 2025; approximately 25% due within 12 months","cites":["S5","S7"]},{"value":"$16.7B","label":"AI semiconductor revenue in the August 2026 quarter, up 221%; guided to $21.7 billion for the next quarter","cites":["S1"]},{"value":"73.8%","label":"Incremental operating margin, August quarter year over year: operating income up $10.1 billion on $13.6 billion more revenue","cites":["S1"]},{"value":"$72B","label":"Maximum undiscounted residual value support across the two disclosed rack-lease backstops; a ceiling, not an expected loss","cites":["S5","S11"]}],"sections":[{"heading":"The order book","kicker":"Firm obligations rose more than fivefold in nine months, led by one custom accelerator contract and long agreements with Google, Anthropic and Apple.","paragraphs":[{"text":"Broadcom's demand evidence is its remaining performance obligation on contracts that customers cannot terminate. It stood at $33.3 billion on 2 November 2025, $45.0 billion on 1 February 2026, $164.6 billion on 3 May 2026 and $179.2 billion on 2 August 2026, 5.4 times the year-end level. The step came in the quarter to May, when obligations rose by $119.6 billion and Broadcom disclosed a long-term contract for custom AI accelerators entered in that quarter. The filing does not name the customer.","cites":["S5","S6","S7","S8"]},{"text":"The backlog is also lengthening. Broadcom expected about 35% of the November 2025 figure to become revenue within 12 months, then 33%, 30% and, in August, approximately 25%. A quarter of $179.2 billion is about $44.8 billion of revenue over the next year from firm contracts alone, against $16.7 billion of AI semiconductor revenue in the August quarter. The supply side shows the same shape: of $126.8 billion of unconditional purchase commitments, $52.7 billion falls in fiscal 2027 and $73.0 billion in fiscal 2028. Purchase commitments equal 70.8% of the firm backlog, so supply is contracted on a scale comparable to what has been sold.","cites":["S1","S5","S6","S7","S8"]},{"text":"Three disclosed agreements put names on the backlog. In April Broadcom signed a Long Term Agreement to develop and supply custom TPUs for Google's future generations, and a Supply Assurance Agreement for networking and other components in Google's next-generation AI racks through up to 2031. In the same filing Anthropic agreed to access approximately 3.5 gigawatts of TPU-based compute through Broadcom beginning in 2027, which Broadcom says is dependent on Anthropic's continued commercial success. In July Apple extended its collaboration through 2031 with new multi-year agreements for custom ASICs across multiple product generations.","cites":["S9","S10"]},{"text":"None of these filings publishes a minimum purchase value, so the gigawatt and multi-year figures are capacity ceilings and terms, not take-or-pay floors; the firm-commitment number is the remaining performance obligation. Secondary reporting adds the customer's side. Converge Digest's reading of Anthropic's registration statement shows approximately $161.2 billion of equipment lease payments over five years associated with Broadcom-supplied TPU hardware, excluding interest. That is Anthropic's obligation to its lessors, not Broadcom revenue, but it shows how much of the capacity is being paid for through leases rather than purchases.","cites":["S5","S9","S20"]}]},{"heading":"The numbers","kicker":"Revenue grew 86% in the August quarter and AI semiconductors became more than half of the company.","paragraphs":[{"text":"In the quarter to 2 August 2026, the third of fiscal 2026, revenue was $29.6 billion, up 86%. GAAP operating income was $16.0 billion, up 171%, and GAAP net income $13.1 billion, up 216%. AI semiconductor revenue was $16.7 billion, up 221% from a year earlier and 54% from the previous quarter, about 56.4% of the total. Semiconductor solutions revenue rose 127% and infrastructure software, the VMware business, 29%.","cites":["S1"]},{"text":"The acceleration is recent. Revenue grew 28% in the November 2025 quarter, 29% in the February quarter and 48% in the May quarter before the 86% step. AI semiconductor revenue went from $8.4 billion to $10.8 billion to $16.7 billion over the last three reported quarters, each time above the forecast given a quarter earlier: $8.2 billion, $10.7 billion and $16.0 billion. For the quarter to 1 November 2026 Broadcom guided to revenue of approximately $34.8 billion, up 93%, AI semiconductor revenue of $21.7 billion, up 236%, and non-GAAP operating income of approximately 66 percent of revenue.","cites":["S1","S2","S3","S4"]},{"text":"Cash kept pace with profit. Cash from operations was $14.2 billion in the August quarter and free cash flow $13.7 billion, or 46 percent of revenue, after capital expenditures of $0.5 billion. Cash and equivalents rose to $24.0 billion from $19.6 billion at the end of the prior quarter, after a dividend of $3.1 billion.","cites":["S1"]},{"text":"The balance sheet shows the build behind the revenue. Inventory reached $4.52 billion at 2 August 2026, from $2.27 billion at the fiscal year end, and trade receivables $13.7 billion, from $7.1 billion. Concentration rose with growth: direct sales to one semiconductor customer, a distributor, were 50% of the quarter's revenue against 32% a year earlier, and Broadcom believes its top five end customers took approximately 55% of revenue, against approximately 40% a year earlier.","cites":["S5"]}]},{"heading":"Unit economics: almost no capex, a lot of contingent capital","kicker":"Each extra revenue dollar earned about 74 cents of operating profit; the capital at stake is working capital and lease guarantees, not factories.","paragraphs":[{"text":"On a same-quarter basis the growth is highly profitable. Between the August 2025 and August 2026 quarters revenue rose by $13.6 billion and GAAP operating income by $10.1 billion, an incremental operating margin of 73.8%. In the semiconductor solutions segment, operating income rose by $7.55 billion on $11.67 billion of extra revenue, an incremental segment margin of 64.7%; the company figure is higher because unallocated costs such as amortization fell. Sequentially, from the May quarter, the incremental margin was 69.8%, and the operating margin rose from 36.9% to 53.9% over the year.","cites":["S1","S2","S5"]},{"text":"Gross margin has held so far: 69.1% of revenue in the August quarter, against 69.5% in May and 67.1% a year earlier. The direction from here is down. In Converge Digest's account of the results, higher XPU volumes and more HBM and memory content are expected to reduce consolidated gross margin, while operating leverage lets Broadcom target a roughly 66% non-GAAP operating margin. Memory bought in and passed through earns revenue at a lower margin, so mix, not price, is the main margin risk.","cites":["S1","S2","S18"]},{"text":"Broadcom's own capital intensity is negligible. Capital expenditures were 1.8% of revenue in the August quarter and 1.42% over the first three quarters of fiscal 2026, and property, plant and equipment was $3.14 billion. The capital that matters sits in working capital: inventory, receivables and plant together rose by $9.4 billion from the fiscal year end, while quarterly operating income was $8.4 billion higher than in the November 2025 quarter. That is a same-period pre-tax return of roughly 89.6% a quarter on the increment, before payables, which is an estimate rather than a reported measure.","cites":["S1","S4","S5"]},{"text":"The larger commitment is off the balance sheet. Under the AI XPV platform, launched in June with an initial tranche of $35 billion led by a financial partner, partners buy racks built on Broadcom's custom accelerators and lease them to a customer over five-year terms. Broadcom backstops those leases: on a default it covers any gap between 85% of the amount owed and the value of the racks, with a maximum of approximately $29 billion once all racks are deployed. A second arrangement on 26 October 2026 gives residual value support to a new vehicle at 72.5% of the outstanding lease, with a maximum of approximately $43 billion. The two disclosed maximums add to about $72 billion, or 72.2% of stockholders' equity of $99.7 billion at 2 August 2026.","cites":["S1","S5","S11"]},{"text":"Because most costs move with revenue, a demand shortfall hurts less than it would a capacity owner. Holding the August quarter's gross margin rate and operating expenses fixed, a 10% revenue shortfall still leaves an operating margin of about 52.2% and a 25% shortfall about 48.8%. A three-point fall in gross margin from the memory-heavy mix, at flat revenue, gives about 50.9%. These are estimates, and the absorption table states each assumption. What they do not capture is a lease default, which would hit the backstops rather than the income statement's run rate.","cites":["S1"]}]},{"heading":"Capacity and the value chain","kicker":"Broadcom designs the accelerator and the network, buys in fabs and memory, and now arranges the money for the racks.","paragraphs":[{"text":"Broadcom sells the compute device and the data movement around it. In the August quarter, according to Converge Digest's account of the call, it delivered Google's Ironwood TPU in high volume, began production shipments of the next TPU generation and shipped OpenAI's first custom inference accelerator, with further generations for OpenAI and Meta in development. Custom accelerators were the majority of AI semiconductor revenue, alongside Ethernet switching, PCIe switches, optical components and co-packaged optics.","cites":["S18"]},{"text":"It owns little of the physical chain. Manufacturing and memory are bought in: Samsung and Broadcom signed a memorandum of understanding for collaboration estimated at more than $200 billion through 2030, covering High Bandwidth Memory for future accelerators, 2nm foundry work and advanced packaging. That is an estimate of collaboration, not a purchase commitment; the binding figure is the $126.8 billion of purchase commitments in the quarterly report. Buildings, power and sites belong to developers such as Fluidstack, whose sites host Anthropic's first gigawatt under the AI XPV platform.","cites":["S5","S19","S24"]},{"text":"The architecture shift that matters for Broadcom's share of the wallet is optics moving onto the package. At the PECC Summit Broadcom presented LightStream optical SerDes with fibers attached directly to the ASIC assembly and optical integration on the interposer, on a roadmap from 1.6T modules to 12.8T near-packaged optics and a fully integrated 102.4T switch. These were company projections without availability dates. If they ship, optical content that today sits in pluggable modules from other suppliers moves into Broadcom's own switch and accelerator packages.","cites":["S22"]},{"text":"Ethernet is gaining inside the cluster at the same time. Dell'Oro reports that Ethernet switch sales for AI back-end networks more than doubled in the third quarter of 2026, that Ethernet switches entered volume deployment in scale-up networks, and that shipments of 1.6 Tbps Ethernet switch ports exceeded 1 million in their first volume quarter. Celestica and NVIDIA tied for first in those sales, with Arista third. The report ranks system vendors, not chip suppliers, so Broadcom's share of that market is not visible in it.","cites":["S23"]}]},{"heading":"The wallet: where the AI silicon dollars sit","kicker":"","paragraphs":[{"text":"Measured by the latest reported quarter, merchant GPUs still hold most of the accelerator wallet. NVIDIA's Data Center revenue was $107.6 billion and AMD's Data Center segment $8.5 billion. Broadcom's AI semiconductor revenue of $16.7 billion is about 15.5% of NVIDIA's figure. In connectivity, Marvell's data center revenue was $2.65 billion, Arista's total revenue $3.66 billion and Credo's $540.2 million. The quarters end on different dates and these are not market sizes.","cites":["S1","S12","S13","S14","S15","S16"]},{"text":"Broadcom's take per unit of capacity is not sized. The AI XPV initial tranche of $35 billion supports more than 1 gigawatt, so partner funding runs up to about $35 billion per gigawatt for that first deployment, but no source gives Broadcom's share of the rack value. What the platform targets is volume: more than 20 gigawatts of compute capacity using Broadcom's accelerators and networking through 2028.","cites":["S5","S19"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"The peers split into two layers that are not substitutes. Custom silicon and connectivity suppliers design chips to a customer's specification or sell the links between accelerators; merchant accelerator and switch system vendors sell standard GPUs or finished switches. Broadcom's semiconductor solutions segment grew 127%, Credo 101.5% and Marvell's data center business 75%. Among merchant vendors NVIDIA's Data Center revenue grew 110%, AMD's Data Center segment 97% and Arista 58.5%. Growth is as each company reports it, in US dollars, for quarters ending between August and October 2026.","cites":["S1","S12","S13","S14","S15","S16"]}]},{"heading":"Market dynamics","kicker":"Coverage of Broadcom grew about twentyfold to October, and by November market commentary weighed as much as operating news.","paragraphs":[{"text":"Faraday's weighted signal for Broadcom rose from 6.05 in January to 121.75 in October, then eased to 79.8 in November. In October operating news carried 77.5 of the weighted total and market commentary 32.3; in November operating news fell to 33.95 while market commentary rose to 33.35. The sources shifted down-tier as well: 132 of November's 206 headlines came from aggregators, stock-commentary sites or social posts, against 115 of 264 in October.","cites":["S17"]},{"text":"The market's read turned more cautious at the end of October. On 30 October 2026, as investors reassessed spending, financing and delivery schedules across AI infrastructure, Broadcom closed at $326.08, down 5.48%, a smaller fall than Marvell's 10.0% or Arista's 8.3%. Converge Digest notes that share-price moves do not establish changes in customer orders, and Broadcom's filings over the same months show orders rising.","cites":["S21","S5"]},{"text":"Broadcom has also moved closer to its customers' capital structures. Meta named it, with NVIDIA and AMD, among cornerstone investors indicating interest in up to an aggregate $5.0 billion of Meta's Class A stock; Broadcom's individual amount was not disclosed and the indications are not binding. Together with the lease backstops, the pattern is a supplier willing to put its own balance sheet behind demand, which is what the market commentary has started to price.","cites":["S25","S5","S11"]}]}],"figures":[{"type":"agreements_timeline","title":"Agreements, capacity and financing, 2026","caption":"Each row starts in the month Broadcom or the counterparty disclosed it. No agreement publishes a minimum purchase, so gigawatt and multi-year terms are ceilings, not take-or-pay floors. The backstop row is a maximum contingent exposure. The Samsung row is a memorandum reported by a secondary publisher.","cites":["S5","S6","S8","S9","S10","S11","S24"],"rows":[{"who":"Google","date":"2026-04","value":"Custom TPUs and rack components","note":"Long Term Agreement for future TPU generations; Supply Assurance Agreement through up to 2031","start":"2026","end":"2031","kind":"contract"},{"who":"Anthropic, through Google TPUs","date":"2026-04","value":"approximately 3.5 gigawatts","note":"Access beginning in 2027; dependent on Anthropic's continued commercial success","start":"2027","end":null,"kind":"contract"},{"who":"Unnamed customer, custom AI accelerators","date":"2026-05","value":"$119.6 billion","note":"Rise in firm obligations in the quarter the long-term contract was entered, from $45.0 billion to $164.6 billion","start":null,"end":null,"kind":"contract"},{"who":"Financial partners, AI XPV platform","date":"2026-06","value":"$35 billion","note":"Initial tranche for more than 1 gigawatt; the platform targets more than 20 gigawatts through 2028","start":"2026","end":"2028","kind":"contract"},{"who":"Apple","date":"2026-07","value":"Custom ASICs","note":"Multi-year agreements across multiple product generations","start":"2026","end":"2031","kind":"contract"},{"who":"Samsung","date":"2026-07","value":"more than $200 billion","note":"Memorandum of understanding on memory, foundry and packaging; an estimate, not a commitment","start":"2026","end":"2030","kind":"contract"},{"who":"Financial partners, rack-lease backstop","date":"2026-10","value":"approximately $43 billion","note":"Maximum residual value support at 72.5% of the outstanding lease, undiscounted","start":null,"end":null,"kind":"contract"}]},{"type":"financials","title":"Broadcom revenue and net income, by quarter","caption":"$ millions, GAAP. Fiscal quarters end on the Sunday nearest the end of January, April, July and October.","cites":["S1","S2","S3","S4"],"rows":[{"period":"Q4 FY24","sales":14054,"net_income":4324},{"period":"Q1 FY25","sales":14916,"net_income":5503},{"period":"Q2 FY25","sales":15004,"net_income":4965},{"period":"Q3 FY25","sales":15952,"net_income":4140},{"period":"Q4 FY25","sales":18015,"net_income":8518},{"period":"Q1 FY26","sales":19311,"net_income":7349},{"period":"Q2 FY26","sales":22187,"net_income":9310},{"period":"Q3 FY26","sales":29591,"net_income":13088}]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: company operating margin on the base, on the increment and blended, August quarters. Centre: August 2026 quarter capital expenditures against cash from operations. Right: operating income (in the net income column) if revenue falls with the gross margin rate and operating expenses held fixed, or if mix lowers gross margin (estimates).","method":"GAAP figures from the results releases and the quarterly report. Absorption holds the August 2026 quarter gross margin rate and operating expenses fixed. Lease backstops are contingent and appear in the metrics table, not the bars.","labels":{"funding":"Cash from operations","capital_head":"Capital: capex vs cash from operations","series":{"sales":"Revenue","net_income":"Operating income"},"margin":"operating margin"},"cites":["S1","S5"],"rows":[{"panel":"margin","label":"Aug 2025 quarter, base","value":"36.9%","kind":"derived"},{"panel":"margin","label":"Year-over-year increment","value":"73.8%","kind":"derived"},{"panel":"margin","label":"Aug 2026 quarter, blended","value":"53.9%","kind":"derived"},{"panel":"capital","role":"capex","label":"Capital expenditures, Aug 2026 quarter","value":"$0.5 billion","kind":"reported"},{"panel":"capital","role":"funding","label":"Cash from operations, Aug 2026 quarter","value":"$14.2 billion","kind":"reported"},{"panel":"absorption","label":"Aug 2026 quarter, actual","sales":"$29,591 million","net_income":"$15,955 million","margin":"53.9%","kind":"reported"}]},{"type":"where_they_play","title":"Where Broadcom plays on an AI campus","caption":"Broadcom supplies the accelerators, the network silicon and the optics, and arranges financing for racks; developers own the buildings and power.","cites":["S5","S18","S19","S22"],"rows":[{"area":"compute","role":"plays","label":"Custom accelerators","note":"Google TPUs and custom accelerators for OpenAI and Meta, designed with each customer."},{"area":"rack_row","role":"plays","label":"Partner-financed racks","note":"Racks bought by financial partners and leased to a lab, with Broadcom residual value support."},{"area":"campus_backbone","role":"plays","label":"Ethernet switching","note":"Tomahawk switching for scale-out and Ethernet-based scale-up."},{"area":"indoor_trunks","role":"plays","label":"Optics and PCIe","note":"Optical components, PCIe switches and co-packaged optics."},{"area":"storage","role":"plays","label":"VMware private cloud","note":"Infrastructure software that runs on the same estates."},{"area":"power_train","role":"adjacent","label":"Power and sites","note":"Provided by data center developers such as Fluidstack."},{"area":"building_shell","role":"adjacent","label":"Buildings","note":"Owned and financed outside Broadcom."}]},{"type":"profit_pool","title":"Where the AI silicon dollars sit, and what optics on the package changes","caption":"Revenue in the named peer set, latest reported quarter, USD; not a market size. In this briefing the passive layer is custom silicon and connectivity suppliers and active/system is merchant accelerator and switch system vendors. Broadcom revenue per gigawatt is not sized.","method":"Reported quarter revenue from each company's release; quarters end between August and October 2026. Gigawatt figures are Broadcom's disclosed capacity terms, which are ceilings.","labels":{"layers":{"passive":"Custom silicon and connectivity","active_system":"Merchant accelerators and switch systems","compute":"Compute capacity"},"shift":"Optics on the package","per_unit_head":"Gigawatts"},"cites":["S1","S5","S9","S12","S13","S14","S15","S16","S20","S22","S23"],"rows":[{"layer":"passive","item":"Broadcom AI semiconductor revenue, quarter","value":"$16.7 billion","unit":"USD","kind":"reported","cpo_effect":"LightStream puts optical SerDes on the package interposer, moving optical content into Broadcom's own switch and accelerator packages"},{"layer":"passive","item":"Marvell data center revenue, quarter","value":"$2.65 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"Credo revenue, quarter","value":"$540.2 million","unit":"USD","kind":"reported","cpo_effect":"Fibers attached directly to the ASIC compete with separate cables and pluggable links"},{"layer":"active_system","item":"NVIDIA Data Center revenue, quarter","value":"$107.6 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"AMD Data Center segment revenue, quarter","value":"$8.5 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Arista revenue, quarter","value":"$3.66 billion","unit":"USD","kind":"reported","cpo_effect":"Ethernet scale-up widens the switch market as optics integrate into switch silicon"},{"layer":"compute","item":"Anthropic capacity accessed through Broadcom, from 2027","value":"approximately 3.5","unit":"gigawatts","kind":"reported","cpo_effect":""},{"layer":"compute","item":"AI XPV platform target through 2028","value":"more than 20","unit":"gigawatts","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Anthropic lease payments for Broadcom-supplied TPU hardware, five years","value":"$161.2 billion","unit":"USD, customer obligation","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Broadcom revenue per gigawatt","value":"Not sized: no source gives Broadcom's share of rack value per gigawatt","unit":"USD per GW","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter. Layers: passive here means custom silicon and connectivity suppliers; active/system means merchant accelerator and switch system vendors. Growth is year over year in each company's reporting currency, as reported; the layers are not ranked against each other.","method":"Layer medians use reported growth; none of these companies gives organic growth for the segment shown. Quarters end between August and October 2026.","labels":{"layers":{"passive":"Custom silicon and connectivity","active_system":"Merchant accelerators and switch systems"}},"cites":["S1","S12","S13","S14","S15","S16"],"rows":[{"company":"Broadcom","segment":"Semiconductor solutions","layer":"passive","currency":"USD","growth":127,"growth_basis":"reported","revenue":"$20.8 billion","note":"Quarter to 2 August 2026"},{"company":"Credo","segment":"Company","layer":"passive","currency":"USD","growth":101.5,"growth_basis":"reported","revenue":"$540.2 million","note":"Quarter to 31 October 2026"},{"company":"Marvell","segment":"Data center","layer":"passive","currency":"USD","growth":75,"growth_basis":"reported","revenue":"$2.65 billion","note":"Quarter to 31 October 2026"},{"company":"NVIDIA","segment":"Data Center","layer":"active_system","currency":"USD","growth":110,"growth_basis":"reported","revenue":"$107.6 billion","note":"Quarter to 25 October 2026"},{"company":"AMD","segment":"Data Center","layer":"active_system","currency":"USD","growth":97,"growth_basis":"reported","revenue":"$8.5 billion","note":"Third quarter of 2026"},{"company":"Arista","segment":"Company","layer":"active_system","currency":"USD","growth":58.5,"growth_basis":"reported","revenue":"$3.66 billion","note":"Quarter to 30 September 2026"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator, stock-commentary site or social post 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, offerings, debt) or other.","cites":["S17"],"rows":[{"month":"2026-01","raw":10,"weighted":6.05,"by_theme":{"operating":2.4,"market":2.05,"other":1.6}},{"month":"2026-02","raw":11,"weighted":7.85,"by_theme":{"operating":7,"market":0.25,"other":0.6}},{"month":"2026-03","raw":33,"weighted":18.75,"by_theme":{"operating":13.6,"market":1.35,"other":3.8}},{"month":"2026-04","raw":55,"weighted":26.7,"by_theme":{"operating":16,"market":1.95,"other":8.75}},{"month":"2026-05","raw":76,"weighted":39.4,"by_theme":{"operating":29.35,"market":2.05,"other":8}},{"month":"2026-06","raw":82,"weighted":45.15,"by_theme":{"operating":34.05,"market":5.75,"other":5.35}},{"month":"2026-07","raw":93,"weighted":44.45,"by_theme":{"operating":26.1,"market":7.8,"other":10.55}},{"month":"2026-08","raw":133,"weighted":58.65,"by_theme":{"operating":36.45,"market":13.95,"other":8.25}},{"month":"2026-09","raw":167,"weighted":74.9,"by_theme":{"operating":45.45,"market":18.25,"other":11.2}},{"month":"2026-10","raw":264,"weighted":121.75,"by_theme":{"operating":77.5,"market":32.3,"other":11.95}},{"month":"2026-11","raw":206,"weighted":79.8,"by_theme":{"operating":33.95,"market":33.35,"other":12.5}}]}],"take":{"position":"We think Broadcom's contracted backlog makes its next two years of AI growth unusually visible for a chip supplier, and the incremental economics are exceptional. The trade-off is new: Broadcom now helps finance its customers' racks, so its main risk has shifted from chip demand to the credit of a few frontier labs.","basis":"Firm obligations of $179.2 billion, up from $33.3 billion in nine months; AI semiconductor revenue of $16.7 billion, guided to $21.7 billion; a 73.8% incremental operating margin with capital expenditures at 1.8% of revenue; maximum backstop exposure of about $72 billion, 72.2% of equity; one distributor customer at 50% of revenue and the top five end customers at approximately 55%. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Labs that cannot pay for racks up front can now take Broadcom capacity through partner-financed leases, as Anthropic's approximately 3.5 gigawatts shows. Expect the cost of that financing in lease terms. Broadcom has committed $52.7 billion and $73.0 billion of supply purchases for fiscal 2027 and 2028 against contracted demand, so capacity outside existing contracts may be scarce.","cites":["S5","S9","S19"]},{"persona":"institutional_investors","implication":"The operating case is strong: a 73.8% incremental operating margin, free cash flow at 46 percent of revenue and $179.2 billion of firm obligations. The variables to watch sit off the income statement: backstop maximums of about $29 billion and $43 billion, 50% of revenue through one distributor customer, and gross margin as memory content rises.","cites":["S1","S5","S11","S18"]},{"persona":"competing_vendors","implication":"Merchant GPU vendors face a rival that now competes on financing as well as design, arranging partner capital for racks built on its accelerators. Connectivity suppliers face Broadcom moving optics onto the package while Ethernet takes scale-up, where back-end Ethernet switch sales more than doubled in the third quarter. Pluggable-link suppliers such as Credo are exposed to that shift.","cites":["S5","S16","S22","S23"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating margin, company, August quarter year over year","value":"73.8%","kind":"derived","formula":"(15,955 - 5,887) / (29,591 - 15,952)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental margin, semiconductor solutions segment, August quarter year over year","value":"64.7%","kind":"derived","formula":"(12,770 - 5,217) / (20,839 - 9,166)","cites":["S1","S5"]},{"key":"incremental_margin","label":"Incremental operating margin, May to August 2026 quarter","value":"69.8%","kind":"derived","formula":"(15,955 - 10,788) / (29,591 - 22,187)","cites":["S1","S2"]},{"key":"capex_to_sales","label":"Capital expenditures to revenue, August 2026 quarter","value":"1.8%","kind":"derived","formula":"532 / 29,591","cites":["S1"]},{"key":"capex_to_sales","label":"Capital expenditures to revenue, first three quarters of fiscal 2026","value":"1.42%","kind":"derived","formula":"1,013 / (29,591 + 22,187 + 19,311)","cites":["S1","S2","S3"]},{"key":"incremental_roic","label":"Pre-tax return on added operating capital, August 2026 quarter against the November 2025 quarter","value":"~89.6%","kind":"estimate","formula":"(15,955 - 7,508) / ((4,523 - 2,270) + (13,707 - 7,145) + (3,144 - 2,530)); quarterly operating income gain over the rise in inventory, receivables and plant, before payables and tax, not annualised","cites":["S1","S4","S5"]},{"key":"incremental_roic","label":"Annualised operating income gain against the two backstop maximums","value":"~55.9%","kind":"estimate","formula":"(15,955 - 5,887) x 4 / (29,000 + 43,000); treats the maximum contingent exposure as capital at risk","cites":["S1","S5","S11"]},{"key":"customer_funding","label":"Partner funding for customer racks, AI XPV initial tranche","value":"$35 billion","kind":"reported","formula":"","cites":["S5"]},{"key":"other","label":"Maximum residual value support across the two disclosed backstops, undiscounted","value":"$72 billion","kind":"derived","formula":"29 + 43 ($ billions)","cites":["S5","S11"]},{"key":"other","label":"Unconditional purchase commitments at 2 August 2026","value":"$126.8 billion","kind":"derived","formula":"126,821 / 1,000","cites":["S5"]}],"absorption":[{"scenario":"Revenue -10% against the August 2026 quarter, gross margin rate and operating expenses held fixed","sales":"$26,632 million","net_income":"$13,909 million","margin":"52.2% (est.)","kind":"estimate"},{"scenario":"Revenue -25% against the August 2026 quarter, gross margin rate and operating expenses held fixed","sales":"$22,193 million","net_income":"$10,841 million","margin":"48.8% (est.)","kind":"estimate"},{"scenario":"Revenue flat, gross margin three points lower from memory-heavy mix","sales":"$29,591 million","net_income":"$15,067 million","margin":"50.9% (est.)","kind":"estimate"}],"verdict":"The growth is value-creating on the income statement: a 73.8% incremental operating margin, capital expenditures of 1.8% of revenue and a pre-tax return on added working capital that is a multiple of any plausible hurdle. No cost of capital appears in the sources, so this briefing makes no formal accretion claim. The open question is the contingent capital: about $72 billion of maximum backstop exposure, equal to 72.2% of equity. The proof would be lease payments from the labs arriving on schedule as racks deploy, with no draw on the backstops.","cites":["S1","S5","S11"]},"change_view":[{"title":"A frontier lab stumbles","text":"Anthropic's capacity is explicitly dependent on its continued commercial success, and the top five end customers already take approximately 55% of revenue. A lab that slows deployment or defaults would cut revenue and could trigger the backstops, whose disclosed maximums total about $72 billion."},{"title":"Mix erodes the margin faster than volume grows","text":"Memory and HBM content are expected to pull gross margin down. If the decline exceeds three points at flat revenue, the operating margin falls below the 50.9% scenario, and the incremental margin, now 73.8%, would no longer carry the story."},{"title":"The backlog converts slowly","text":"Only approximately 25% of the firm backlog is due within 12 months, while $73.0 billion of purchase commitments fall in fiscal 2028. If power, sites or customer funding delay deployments, inventory and commitments build ahead of revenue; a 25% revenue shortfall would still leave a margin near 48.8%, but cash would be tied up."}],"watch":[{"when":"Around 11 December 2026, fourth-quarter fiscal 2026 results","date":"2026-12-11","estimated":true,"trigger":"Whether revenue reaches the guided $34.8 billion and AI semiconductor revenue $21.7 billion, and how far firm obligations move from $179.2 billion.","cites":["S1","S5"]},{"when":"Mid-December 2026, annual report","date":"2026-12-18","estimated":true,"trigger":"Updated backstop exposure across the AI XPV platform and the October arrangement, purchase commitments by year and top-five customer concentration.","cites":["S5","S11"]},{"when":"2027, Anthropic capacity through Broadcom","date":"2027-06-30","estimated":true,"trigger":"Whether the approximately 3.5 gigawatts of TPU-based capacity begins to deploy, and whether it draws on further partner financing.","cites":["S9"]},{"when":"Fiscal 2028, peak purchase commitments","date":"2028-10-31","estimated":true,"trigger":"The $73.0 billion of purchase commitments for the year fall due; watch inventory against firm obligations.","cites":["S5"]},{"when":"Through 2028, AI XPV platform","date":"2028-12-31","estimated":true,"trigger":"Progress toward more than 20 gigawatts of partner-funded compute capacity, and any losses under the backstops.","cites":["S5"]}],"sources":[{"id":"S1","title":"Broadcom third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm","date":"2026-09-02","tier":"VRF","used_for":"August 2026 quarter results, AI semiconductor revenue, guidance, statements of operations, cash flow"},{"id":"S2","title":"Broadcom second quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000051/avgo-05032026x8kxex99.htm","date":"2026-06-03","tier":"VRF","used_for":"May 2026 quarter results and guidance"},{"id":"S3","title":"Broadcom first quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000011/avgo-02012026x8kxex99.htm","date":"2026-03-04","tier":"VRF","used_for":"February 2026 quarter results and guidance"},{"id":"S4","title":"Broadcom fourth quarter and fiscal 2025 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016825000116/avgo-11022025x8kxex99.htm","date":"2025-12-11","tier":"VRF","used_for":"November 2025 quarter results and guidance"},{"id":"S5","title":"Broadcom quarterly report for the quarter ended 2 August 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm","date":"2026-09-10","tier":"VRF","used_for":"Remaining performance obligations, segment operating income, purchase commitments, AI XPV platform, backstop, customer concentration, balance sheet"},{"id":"S6","title":"Broadcom quarterly report for the quarter ended 3 May 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000054/avgo-20260503.htm","date":"2026-06-09","tier":"VRF","used_for":"Remaining performance obligations at May 2026"},{"id":"S7","title":"Broadcom annual report for fiscal 2025 (Form 10-K)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm","date":"2025-12-18","tier":"VRF","used_for":"Remaining performance obligations and customer concentration at fiscal 2025 year end"},{"id":"S8","title":"Broadcom quarterly report for the quarter ended 1 February 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000016/avgo-20260201.htm","date":"2026-03-11","tier":"VRF","used_for":"Remaining performance obligations at February 2026"},{"id":"S9","title":"Broadcom current report: Google and Anthropic agreements (Form 8-K)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000119312526144028/d87999d8k.htm","date":"2026-04-06","tier":"VRF","used_for":"Google TPU and supply assurance agreements; Anthropic capacity"},{"id":"S10","title":"Broadcom current report: Apple custom ASIC agreements (Form 8-K)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000119312526295589/d84378d8k.htm","date":"2026-07-06","tier":"VRF","used_for":"Apple agreements through 2031"},{"id":"S11","title":"Broadcom current report: residual value support for AI rack leases (Form 8-K)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm","date":"2026-10-27","tier":"VRF","used_for":"October 2026 backstop and maximum exposure"},{"id":"S12","title":"NVIDIA third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm","date":"2026-11-17","tier":"VRF","used_for":"Peer: Data Center revenue and growth"},{"id":"S13","title":"AMD third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm","date":"2026-11-03","tier":"VRF","used_for":"Peer: Data Center segment revenue and growth"},{"id":"S14","title":"Marvell third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm","date":"2026-12-01","tier":"VRF","used_for":"Peer: data center revenue and growth"},{"id":"S15","title":"Arista Networks third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1596532/000159653226000252/ex991q326-earningsrelease.htm","date":"2026-11-03","tier":"VRF","used_for":"Peer: revenue and growth"},{"id":"S16","title":"Credo second quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm","date":"2026-12-01","tier":"VRF","used_for":"Peer: revenue and growth"},{"id":"S17","title":"Faraday evidence pack: Broadcom, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/99d3e3b8-6f61-4260-845b-4a01b21ef1f6","date":"2026-12-02","tier":"VRF","used_for":"Weighted signal velocity (counts only)"},{"id":"S18","title":"Converge Digest: Broadcom’s AI business hits $16.7B as XPUs, Ethernet and optics accelerate","url":"https://convergedigest.com/broadcom-q3-2026-ai-semiconductor-xpu-networking/","date":"2026-09-03","tier":"SRC","used_for":"Customer programmes shipped in the quarter; gross margin outlook from the call"},{"id":"S19","title":"DatacenterDynamics: Broadcom, Apollo, and Blackstone launch 20GW XPU platform","url":"https://www.datacenterdynamics.com/en/news/broadcom-apollo-and-blackstone-launch-20gw-xpu-platform/","date":"2026-06-09","tier":"SRC","used_for":"AI XPV anchor investors and first deployment"},{"id":"S20","title":"Converge Digest: What Anthropic’s S-1 reveals about data centers, chips and networking","url":"https://convergedigest.com/anthropic-infrastructure-roadmap-s1-filing/","date":"2026-10-27","tier":"SRC","used_for":"Anthropic lease payments tied to Broadcom-supplied TPU hardware"},{"id":"S21","title":"Converge Digest: AI infrastructure stocks slide as selloff hits networking, optics, neoclouds","url":"https://convergedigest.com/ai-infrastructure-stocks-networking-neocloud-selloff-october-30-2026/","date":"2026-10-30","tier":"SRC","used_for":"Share-price moves on 30 October 2026"},{"id":"S22","title":"Converge Digest: PECC Summit, Broadcom maps optical path to million-XPU fabrics","url":"https://convergedigest.com/pecc-summit-broadcom-lightstream-oci-million-xpu-ai-fabrics/","date":"2026-10-22","tier":"SRC","used_for":"LightStream optical SerDes roadmap"},{"id":"S23","title":"Converge Digest: Dell’Oro, back-end Ethernet switch sales more than double","url":"https://convergedigest.com/delloro-ai-back-end-ethernet-switch-sales-3q26-1-6t/","date":"2026-11-30","tier":"SRC","used_for":"AI back-end Ethernet switch market"},{"id":"S24","title":"Converge Digest: Samsung, Broadcom target $200B collaboration through 2030","url":"https://convergedigest.com/samsung-broadcom-target-200b-collaboration-through-2030/","date":"2026-07-27","tier":"SRC","used_for":"Memory, foundry and packaging memorandum"},{"id":"S25","title":"Converge Digest: Meta lines up big equity raise as AMD, Broadcom and NVIDIA deepen ties","url":"https://convergedigest.com/meta-35b-equity-raise-nvidia-amd-ai-infrastructure-2026/","date":"2026-10-27","tier":"SRC","used_for":"Broadcom among cornerstone investors in Meta equity"}],"derived":[{"value":"73.8%","formula":"(15955 - 5887) / (29591 - 15952)","inputs":[{"value":"15,955","source":"S1"},{"value":"5,887","source":"S1"},{"value":"29,591","source":"S1"},{"value":"15,952","source":"S1"}]},{"value":"74 cents","formula":"100 * (15955 - 5887) / (29591 - 15952)","inputs":[{"value":"15,955","source":"S1"},{"value":"5,887","source":"S1"},{"value":"29,591","source":"S1"},{"value":"15,952","source":"S1"}]},{"value":"$10.1 billion","formula":"(15955 - 5887) / 1000","inputs":[{"value":"15,955","source":"S1"},{"value":"5,887","source":"S1"}]},{"value":"$13.6 billion","formula":"(29591 - 15952) / 1000","inputs":[{"value":"29,591","source":"S1"},{"value":"15,952","source":"S1"}]},{"value":"64.7%","formula":"(12770 - 5217) / (20839 - 9166)","inputs":[{"value":"12,770","source":"S5"},{"value":"5,217","source":"S5"},{"value":"20,839","source":"S1"},{"value":"9,166","source":"S1"}]},{"value":"$7.55 billion","formula":"(12770 - 5217) / 1000","inputs":[{"value":"12,770","source":"S5"},{"value":"5,217","source":"S5"}]},{"value":"$11.67 billion","formula":"(20839 - 9166) / 1000","inputs":[{"value":"20,839","source":"S1"},{"value":"9,166","source":"S1"}]},{"value":"69.8%","formula":"(15955 - 10788) / (29591 - 22187)","inputs":[{"value":"15,955","source":"S1"},{"value":"10,788","source":"S2"},{"value":"29,591","source":"S1"},{"value":"22,187","source":"S2"}]},{"value":"36.9%","formula":"5887 / 15952","inputs":[{"value":"5,887","source":"S1"},{"value":"15,952","source":"S1"}]},{"value":"53.9%","formula":"15955 / 29591","inputs":[{"value":"15,955","source":"S1"},{"value":"29,591","source":"S1"}]},{"value":"69.1%","formula":"20456 / 29591","inputs":[{"value":"20,456","source":"S1"},{"value":"29,591","source":"S1"}]},{"value":"69.5%","formula":"15415 / 22187","inputs":[{"value":"15,415","source":"S2"},{"value":"22,187","source":"S2"}]},{"value":"67.1%","formula":"10703 / 15952","inputs":[{"value":"10,703","source":"S1"},{"value":"15,952","source":"S1"}]},{"value":"1.8%","formula":"532 / 29591","inputs":[{"value":"532","source":"S1"},{"value":"29,591","source":"S1"}]},{"value":"1.42%","formula":"1013 / (29591 + 22187 + 19311)","inputs":[{"value":"1,013","source":"S1"},{"value":"29,591","source":"S1"},{"value":"22,187","source":"S2"},{"value":"19,311","source":"S3"}]},{"value":"$3.14 billion","formula":"3144 / 1000","inputs":[{"value":"3,144","source":"S5"}]},{"value":"$9.4 billion","formula":"((4523 - 2270) + (13707 - 7145) + (3144 - 2530)) / 1000","inputs":[{"value":"4,523","source":"S5"},{"value":"2,270","source":"S5"},{"value":"13,707","source":"S5"},{"value":"7,145","source":"S5"},{"value":"3,144","source":"S5"},{"value":"2,530","source":"S5"}]},{"value":"$8.4 billion","formula":"(15955 - 7508) / 1000","inputs":[{"value":"15,955","source":"S1"},{"value":"7,508","source":"S4"}]},{"value":"~89.6%","formula":"(15955 - 7508) / ((4523 - 2270) + (13707 - 7145) + (3144 - 2530))","inputs":[{"value":"15,955","source":"S1"},{"value":"7,508","source":"S4"},{"value":"4,523","source":"S5"},{"value":"2,270","source":"S5"},{"value":"13,707","source":"S5"},{"value":"7,145","source":"S5"},{"value":"3,144","source":"S5"},{"value":"2,530","source":"S5"}]},{"value":"~55.9%","formula":"(15955 - 5887) * 4 / (29000 + 43000)","inputs":[{"value":"15,955","source":"S1"},{"value":"5,887","source":"S1"},{"value":"$ 29 billion","source":"S5"},{"value":"$43 billion","source":"S11"}]},{"value":"$72 billion","formula":"29 + 43","inputs":[{"value":"$ 29 billion","source":"S5"},{"value":"$43 billion","source":"S11"}]},{"value":"$99.7 billion","formula":"99690 / 1000","inputs":[{"value":"99,690","source":"S1"}]},{"value":"72.2%","formula":"(29 + 43) / 99.69","inputs":[{"value":"$ 29 billion","source":"S5"},{"value":"$43 billion","source":"S11"},{"value":"99,690","source":"S1"}]},{"value":"5.4 times","formula":"179.2 / 33.3","inputs":[{"value":"$ 179.2 billion","source":"S5"},{"value":"$ 33.3 billion","source":"S7"}]},{"value":"$119.6 billion","formula":"164.6 - 45.0","inputs":[{"value":"$ 164.6 billion","source":"S6"},{"value":"$ 45.0 billion","source":"S8"}]},{"value":"$44.8 billion","formula":"179.2 * 0.25","inputs":[{"value":"$ 179.2 billion","source":"S5"},{"value":"25 %","source":"S5"}]},{"value":"$126.8 billion","formula":"126821 / 1000","inputs":[{"value":"126,821","source":"S5"}]},{"value":"$52.7 billion","formula":"52674 / 1000","inputs":[{"value":"52,674","source":"S5"}]},{"value":"$73.0 billion","formula":"72952 / 1000","inputs":[{"value":"72,952","source":"S5"}]},{"value":"70.8%","formula":"126.821 / 179.2","inputs":[{"value":"126,821","source":"S5"},{"value":"$ 179.2 billion","source":"S5"}]},{"value":"$4.52 billion","formula":"4523 / 1000","inputs":[{"value":"4,523","source":"S5"}]},{"value":"$2.27 billion","formula":"2270 / 1000","inputs":[{"value":"2,270","source":"S5"}]},{"value":"$13.7 billion","formula":"13707 / 1000","inputs":[{"value":"13,707","source":"S5"}]},{"value":"$7.1 billion","formula":"7145 / 1000","inputs":[{"value":"7,145","source":"S5"}]},{"value":"$13.1 billion","formula":"13088 / 1000","inputs":[{"value":"13,088","source":"S1"}]},{"value":"56.4%","formula":"16.7 / 29.6","inputs":[{"value":"$16.7 billion","source":"S1"},{"value":"$29.6 billion","source":"S1"}]},{"value":"$20.8 billion","formula":"20839 / 1000","inputs":[{"value":"20,839","source":"S1"}]},{"value":"$2.65 billion","formula":"2650.4 / 1000","inputs":[{"value":"2,650.4","source":"S14"}]},{"value":"15.5%","formula":"16.7 / 107.6","inputs":[{"value":"$16.7 billion","source":"S1"},{"value":"$107.6 billion","source":"S12"}]},{"value":"$29,591 million","formula":"29591","inputs":[{"value":"29,591","source":"S1"}]},{"value":"$15,955 million","formula":"15955","inputs":[{"value":"15,955","source":"S1"}]},{"value":"$26,632 million","formula":"29591 * 0.9","inputs":[{"value":"29,591","source":"S1"}]},{"value":"$13,909 million","formula":"20456 * 0.9 - 4501","inputs":[{"value":"20,456","source":"S1"},{"value":"4,501","source":"S1"}]},{"value":"52.2% (est.)","formula":"(20456 * 0.9 - 4501) / (29591 * 0.9)","inputs":[{"value":"20,456","source":"S1"},{"value":"4,501","source":"S1"},{"value":"29,591","source":"S1"}]},{"value":"$22,193 million","formula":"29591 * 0.75","inputs":[{"value":"29,591","source":"S1"}]},{"value":"$10,841 million","formula":"20456 * 0.75 - 4501","inputs":[{"value":"20,456","source":"S1"},{"value":"4,501","source":"S1"}]},{"value":"48.8% (est.)","formula":"(20456 * 0.75 - 4501) / (29591 * 0.75)","inputs":[{"value":"20,456","source":"S1"},{"value":"4,501","source":"S1"},{"value":"29,591","source":"S1"}]},{"value":"$15,067 million","formula":"20456 - 29591 * 0.03 - 4501","inputs":[{"value":"20,456","source":"S1"},{"value":"29,591","source":"S1"},{"value":"4,501","source":"S1"}]},{"value":"50.9% (est.)","formula":"(20456 - 29591 * 0.03 - 4501) / 29591","inputs":[{"value":"20,456","source":"S1"},{"value":"29,591","source":"S1"},{"value":"4,501","source":"S1"}]},{"value":"10%","formula":"(29591 - 29591 * 0.9) / 29591","inputs":[{"value":"29,591","source":"S1"}]},{"value":"25%","formula":"(29591 - 29591 * 0.75) / 29591","inputs":[{"value":"29,591","source":"S1"}]}],"change_log":"v1, 2026-12-02: BL4-06 day-1 spec written from BL4 evidence pack 99d3e3b8-6f61-4260-845b-4a01b21ef1f6 and SEC EDGAR primary documents."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

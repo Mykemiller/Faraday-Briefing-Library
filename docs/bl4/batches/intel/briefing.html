@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intel: a priced CPU shortage, funded by shareholders · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Intel: a priced CPU shortage, funded by shareholders</h1>
+    <p class="csub">Data center revenue rose 78% on higher server prices; the foundry still sells little outside Intel</p>
+    <p class="punch">Intel&#39;s Xeon shortage now earns about two thirds of each extra sales dollar as operating profit, so buyers should lock allocation now; the foundry has not yet landed the outside volume that would justify its capital.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>2 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-02</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Intel</p>
+  <p class="thesis">Intel&#39;s turnaround is now a supply problem rather than a demand problem. Data Center and AI revenue rose 78% in the third quarter on server prices up 54%, and 64.30% of each extra sales dollar reached operating profit. Faraday&#39;s view: the increment is real, but Intel paid for it with shareholders&#39; money, not customers&#39;, and the next leg depends on substrates, a weak PC market and a foundry that still sells little outside Intel.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-02 · 14 sources: 14 primary, 0 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>78%</b><span>Data Center and AI revenue growth in the third quarter of 2026, year over year, on server prices up 54% <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>64.30%</b><span>Incremental operating margin, third quarter of 2026 against the third quarter of 2025 <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>25.55%</b><span>Gross capital spending to revenue in the third quarter (4,219 over 16,513, in millions) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$411 million</b><span>Intel Foundry external revenue in the third quarter, mainly one non-recurring contract <sup class="c"><a href="#s5">S5</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book: Xeon demand Intel cannot fully supply</span>Buyers are queuing for server CPUs; the commitments that are public are collaborations and selections, not priced purchase contracts.</h2>
+  <p>Intel&#39;s demand evidence this year is a pricing and allocation story. In the third quarter Data Center and AI revenue increased $3.2 billion from a year earlier, driven by server revenue that rose $2.5 billion on average selling prices up 54%, while server volume grew only 10% on higher hyperscaler demand. Intel says industry-wide supply constraints stopped it from fully meeting demand for certain products, and that it expects the shortage of substrates, memory and other components to persist into next year. In plain terms, buyers are paying more for a rationed product. <sup class="c"><a href="#s5">S5</a></sup></p>
+  <p>The named commitments behind that demand are real but unpriced. In the first quarter Intel and Google announced a multiyear collaboration to keep deploying Xeon processors across Google&#39;s instances and to co-develop custom infrastructure processing units, and NVIDIA selected Xeon as the host CPU for its DGX Rubin NVL8 systems. In the third quarter Intel announced a multiyear collaboration with Oracle to expand Xeon-based computing on Oracle Cloud Infrastructure, including planned offerings on the next-generation Diamond Rapids server processor. None of these releases states a volume, a value or a minimum purchase, so none should be read as a take-or-pay order. <sup class="c"><a href="#s3">S3</a> <a href="#s1">S1</a></sup></p>
+  <p>On the foundry side the order book is thinner. Intel joined the Terafab project as a strategic partner alongside SpaceX, xAI and Tesla, and in July it agreed to develop Fortinet Security Processor 6 using Intel&#39;s design, packaging and manufacturing capabilities. Neither announcement discloses a value. The 10-Q is candid that the scale and pace of the Intel 14A build will be dictated by the committed demand Intel can obtain from its own roadmap and from design wins with potential significant external customers. Until one of those customers is named with a volume, the foundry&#39;s order book is mostly Intel itself. <sup class="c"><a href="#s3">S3</a> <a href="#s8">S8</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Intel" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Customers, partners, capacity and financing</h3>
+    <p>Announced agreements and capital moves. No customer agreement here publishes a minimum purchase; values are shown only where a source states them.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>NVIDIA</td><td>2025-12</td><td>$5.0 billion of Intel common stock</td><td>2025-12</td><td></td><td>Share sale completed in the fourth quarter of 2025</td></tr><tr><td>Google</td><td>2026-Q1</td><td>Multiyear; value not disclosed</td><td>2026-Q1</td><td></td><td>Xeon deployment across Google instances and co-developed custom infrastructure processing units</td></tr><tr><td>NVIDIA</td><td>2026-Q1</td><td>Host CPU selection; value not disclosed</td><td>2026-Q1</td><td></td><td>Xeon selected as host CPU for DGX Rubin NVL8 systems</td></tr><tr><td>Apollo (Fab 34)</td><td>2026-04</td><td>$14.2 billion repurchase of a 49% interest</td><td>2026-04</td><td></td><td>Financed with cash and a $6.5 billion bridge loan; Intel owns 100% of the venture</td></tr><tr><td>Ireland capacity</td><td>2026-Q2</td><td>€5 billion</td><td>2026-Q2</td><td></td><td>Capacity for current and next-generation Xeon processors</td></tr><tr><td>Fortinet</td><td>2026-07</td><td>Value not disclosed</td><td>2026-07</td><td></td><td>Security Processor 6 using Intel design, packaging and manufacturing</td></tr><tr><td>Equity offering</td><td>2026-08</td><td>$20 billion at $95 per share, upsized from $15 billion</td><td>2026-08</td><td></td><td>Underwriters&#39; option exercised in full</td></tr><tr><td>Oracle</td><td>2026-10</td><td>Multiyear; value not disclosed</td><td>2026-10</td><td></td><td>Reported in the third-quarter results release: Xeon-based computing on Oracle Cloud Infrastructure, including Diamond Rapids offerings</td></tr><tr><td>Substrate suppliers</td><td>2026-Q4</td><td>$5.3 billion to $6.1 billion funding requirement</td><td>2026-Q4</td><td>2027</td><td>About $3.3 billion to be paid by the end of 2027</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4, S5, S6, S7, S8.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Seven quarters show revenue stepping up in the second quarter of 2026 and operating income turning positive, with net income swamped by one-off items.</h2>
+  <p>Third-quarter revenue was $16.5 billion, up 21% from a year earlier, and GAAP gross margin rose to 43.0% from 38.2%. Operating margin reached 15.3% against 5.0% a year earlier, and the company generated $5.1 billion in cash from operations. Management called it the strongest data center revenue growth in 15 years. Data Center and AI revenue of 7,318 (in millions) is now 44.3% of the total, while the client group fell 5% to 8,097. Intel Foundry revenue rose 58% to 6,697, almost all of it charged to Intel&#39;s own product groups. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The chart uses operating income rather than net income because the bottom line is distorted. Second-quarter net income attributable to Intel was a loss of 11,033 (in millions), driven by a 12,576 charge in interest and other, which reflects the mark-to-market of shares held in escrow for the U.S. Department of Commerce. First-quarter operating income was a loss of 3,136 after restructuring and other charges of 4,070. Stripping those out, the operating line has improved each quarter this year: from the first-quarter loss to 1,796 in the second quarter and 2,522 in the third. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s1">S1</a></sup></p>
+  <p>The outlook is softer. Intel guided fourth-quarter revenue to $15.0 billion to $16.0 billion, a midpoint of $15.5 billion that is 6.1% below the third quarter, and GAAP gross margin of 37.1%, a 5.9 points step down from 43.0%. The 10-Q links part of that to a mid-October accident at the Kiryat Gat plant in Israel, which halted manufacturing for about two weeks and is expected to weigh on costs in the fourth quarter and through the first half of 2027. The CFO expects the PC slowdown to continue at least through the first half of next year. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Intel" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net revenue&quot;,&quot;net_income&quot;:&quot;Operating income&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Revenue and operating income, by quarter ($ millions)</h3>
+    <p>GAAP net revenue and operating income from the quarterly results releases. Operating income is used because net income includes escrowed-share mark-to-market swings; first-quarter 2026 includes 4,070 of restructuring and other charges.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net revenue</span><span><i style="background:var(--series-b)"></i>Operating income</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Net revenue</th><th class="num">Operating income</th><th class="num">Operating margin</th></tr></thead><tbody><tr><td>Q1 2025</td><td class="num">12667</td><td class="num">-301</td><td class="num">-2.4%</td></tr><tr><td>Q2 2025</td><td class="num">12859</td><td class="num">-3176</td><td class="num">-24.7%</td></tr><tr><td>Q3 2025</td><td class="num">13653</td><td class="num">683</td><td class="num">5.0%</td></tr><tr><td>Q4 2025</td><td class="num">13674</td><td class="num">580</td><td class="num">4.2%</td></tr><tr><td>Q1 2026</td><td class="num">13577</td><td class="num">-3136</td><td class="num">-23.1%</td></tr><tr><td>Q2 2026</td><td class="num">16128</td><td class="num">1796</td><td class="num">11.1%</td></tr><tr><td>Q3 2026</td><td class="num">16513</td><td class="num">2522</td><td class="num">15.3%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: steep increments, paid for by shareholders</span>The extra sales dollar earns about two thirds in operating profit, on a plant that consumes a quarter of revenue in capital spending.</h2>
+  <p>On a same-quarter basis the increment is very profitable. Operating income rose from 683 to 2,522 (in millions) while revenue rose from 13,653 to 16,513, an incremental operating margin of 64.30%. The Data Center and AI segment alone shows 64.82%, and its own operating margin is 41.5%. The foundry&#39;s increment is much weaker: its loss narrowed from 2,321 to 1,853 on revenue up from 4,235 to 6,697, so only 19.01% of the extra revenue reached the operating line. Price, not volume or factory efficiency, is doing most of the work. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The capital side is heavy. Gross capital expenditures were 4,219 in the quarter, 25.55% of revenue; net of 48 of government incentives and 847 of partner contributions the figure is 3,324, or 20.13%. In 2025 gross spending was 33.44% of revenue and co-investment partners funded 27.68% of it. No customer prepays Intel for capacity in the filings we read; the funding has come from partners such as Apollo and, this year, from shareholders. In April Intel paid $14.2 billion to buy back Apollo&#39;s 49% interest in the Fab 34 venture, and in August it sold stock at $95 per share; nine-month net proceeds from the public offering were 22,617. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a> <a href="#s6">S6</a> <a href="#s7">S7</a></sup></p>
+  <p>Our estimate of incremental return on capital takes the annualised rise in third-quarter operating income, taxes it at the quarter&#39;s 11.6% GAAP rate, and divides by the 15,855 of gross capital spending over the last four quarters: about 41.0%, or 46.4% before tax. That flatters the build, because nine-month depreciation of 8,933 was 87.4% of capital additions of 10,216, so most spending replaces plant rather than adds it, and the price gains may not last. If sales fell a tenth from the third-quarter run rate and profit fell at the rate it rose, operating margin would drop to about 9.83%; a fifth lower would leave about 3.02%. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Intel" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Partner and government funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs partner funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: operating margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net revenue&quot;,&quot;net_income&quot;:&quot;Operating income&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Margins are GAAP operating margins; capital is the third quarter&#39;s gross capital expenditures against partner contributions and government incentives. Absorption scenarios are estimates.</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating margin, third quarter year over year <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">64.30%</td><td>(2,522 - 683) / (16,513 - 13,653)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Data Center and AI incremental operating margin, third quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">64.82%</td><td>(3,039 - 964) / (7,318 - 4,117)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Intel Foundry: share of extra revenue that reduced its loss <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">19.01%</td><td>(2,321 - 1,853) / (6,697 - 4,235)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Gross capital spending to revenue, third quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">25.55%</td><td>4,219 / 16,513</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Net capital spending to revenue, third quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">20.13%</td><td>(4,219 - 48 - 847) / 16,513</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Gross capital spending to revenue, full year 2025 <sup class="c"><a href="#s4">S4</a></sup></td><td class="num">33.44%</td><td>17,672 / 52,853</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental after-tax return on trailing capital spending <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></td><td class="num">~41.0% est.</td><td>(2,522 - 683) x 4 x (1 - 11.6%) / 15,855 trailing four-quarter gross capex; assumes the quarter&#39;s increment persists</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Incremental pre-tax return on trailing capital spending <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></td><td class="num">~46.4% est.</td><td>(2,522 - 683) x 4 / 15,855</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Customer funding of capital spending: none disclosed; co-investment partners funded this share in 2025 <sup class="c"><a href="#s4">S4</a></sup></td><td class="num">27.68%</td><td>4,891 partner contributions / 17,672 gross capex</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Depreciation to capital additions, nine months <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">87.4%</td><td>8,933 / 10,216</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Net revenue</th><th class="num">Operating income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Q3 2025 operating margin</td><td class="num">5.0%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Margin</td><td>Q3 2026 operating margin</td><td class="num">15.3%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Margin</td><td>Incremental operating margin</td><td class="num">64.30%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Gross capital expenditures, Q3 2026</td><td class="num">4219</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Partner contributions, net</td><td class="num">847</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Government incentives</td><td class="num">48</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Q3 2026 reported</td><td class="num">15.3%</td><td class="num">16513</td><td class="num">2522</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Sales -10% from the third-quarter run rate, operating income falls at the incremental rate</td><td class="num">9.83% (est.)</td><td class="num">14,862</td><td class="num">1,460</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Sales -20% from the third-quarter run rate, operating income falls at the incremental rate</td><td class="num">3.02% (est.)</td><td class="num">13,210</td><td class="num">398</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1. Method: Incremental margin = change in operating income over change in revenue, third quarter year over year (64.30%). The absorption scenarios assume operating income falls at that rate as sales fall; the income column is operating income.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>The increment looks value-accretive on its own terms: about 41.0% after tax on trailing capital spending, though no source gives a cost of capital to test that formally and the estimate assumes price gains persist.</b> The risk is operating leverage in reverse: a fifth off sales would leave a margin near 3.02%. Proof would be server volume, not price, carrying growth, and an external 14A customer that commits volume. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Intel sells the host CPU in AI servers and is spending to make more of them, while trying to sell its fabs to others.</h2>
+  <p>Intel plays in two places in an AI data center. Its Xeon processors are the host and orchestration CPUs in servers built around accelerators, including NVIDIA&#39;s DGX Rubin NVL8, and it now shows Xeon-based rack designs and an inference accelerator, the Intel GPU D-series, at industry events. It also sells networking: the Ethernet E835 portfolio scales from 10GbE to 200GbE. It does not supply the accelerators that dominate AI spending in this peer set. <sup class="c"><a href="#s3">S3</a> <a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>Capacity is being added where the shortage bites. Intel announced a €5 billion investment to expand manufacturing capacity for Xeon processors, expanded assembly and test capacity in Penang, and after the quarter signed two substrate supply agreements with total funding requirements of about $5.3 billion to $6.1 billion, of which about $3.3 billion is due by the end of 2027. Commitments for capital expenditures reached $19.6 billion at quarter end against $12.8 billion at the end of 2025, up 53.1%. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Intel" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Intel plays in an AI data center</h3>
+    <p>Areas where Intel sells products today, and adjacent areas it does not supply.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Intel plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Intel plays</h4><ol><li><span class="tag c">1</span><span><b>Host and orchestration CPUs.</b> Xeon processors, including host CPU for NVIDIA DGX Rubin NVL8; Intel GPU D-series for inference</span></li><li><span class="tag c">2</span><span><b>Rack designs and networking.</b> Xeon-based rack designs shown at OCP Global Summit; Ethernet E835 from 10GbE to 200GbE</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Storage.</b> Not supplied by Intel in these sources</span></li><li><span class="tag e">B</span><span><b>Power train.</b> Not supplied by Intel</span></li><li><span class="tag e">C</span><span><b>Cooling.</b> Not supplied by Intel</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Host and orchestration CPUs</td><td>plays</td><td>Xeon processors, including host CPU for NVIDIA DGX Rubin NVL8; Intel GPU D-series for inference</td></tr><tr><td>Rack designs and networking</td><td>plays</td><td>Xeon-based rack designs shown at OCP Global Summit; Ethernet E835 from 10GbE to 200GbE</td></tr><tr><td>Storage</td><td>adjacent</td><td>Not supplied by Intel in these sources</td></tr><tr><td>Power train</td><td>adjacent</td><td>Not supplied by Intel</td></tr><tr><td>Cooling</td><td>adjacent</td><td>Not supplied by Intel</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet Intel captures</h3>
+  <p>Measured by quarterly revenue, Intel&#39;s data center business is small beside the accelerator vendors. NVIDIA reported Data Center revenue of $107.6 billion in its latest quarter, 14.7x Intel&#39;s 7,318 (in millions); Broadcom&#39;s AI semiconductor revenue was $16.7 billion and AMD&#39;s Data Center segment $8.5 billion. In manufacturing, TSMC&#39;s third-quarter revenue of $46.72 billion is 7.0x Intel Foundry&#39;s 6,697, and only $411 million of Intel Foundry&#39;s quarter came from outside customers, 6.1% of its revenue. <sup class="c"><a href="#s12">S12</a> <a href="#s1">S1</a> <a href="#s13">S13</a> <a href="#s11">S11</a> <a href="#s9">S9</a> <a href="#s5">S5</a></sup></p>
+  <p>The 10-Q adds that the external figure, up $379 million from a year earlier, was primarily due to revenue recognised under a non-recurring foundry contract. The architecture shift that matters for Intel&#39;s wallet is advanced packaging: the substrates its data center CPUs depend on are the binding constraint today, and its packaging work with Fortinet and Lens Technology is how the foundry is trying to earn outside revenue before 14A. No source gives Intel&#39;s content per accelerator server, so that cell is left unsized. <sup class="c"><a href="#s5">S5</a> <a href="#s8">S8</a> <a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Intel" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Manufacturing (foundry)&quot;,&quot;active_system&quot;:&quot;CPU and custom silicon&quot;,&quot;compute&quot;:&quot;GPU accelerators&quot;},&quot;shift&quot;:&quot;Advanced packaging and substrates&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,2,3,4,5,6" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the quarter&#39;s AI silicon revenue sits, and what packaging does to it</h3>
+    <p>Latest reported quarter for each company; periods differ. Here the passive layer is manufacturing (foundry), the active / system layer is CPU and custom silicon, compute is GPU accelerators.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Intel CPU content per accelerator server: Missing inputs: Intel host CPU price and attach rate per accelerator server</span></div></div><ul class="cpo-key"><li><b>TSMC, third-quarter revenue.</b> Advanced packaging and substrates: Packaging capacity is shared with the leading-edge wafer business; no TSMC figure for it in this release</li><li><b>Intel Foundry external revenue, third quarter.</b> Advanced packaging and substrates: Fortinet and Lens Technology packaging work is the route to outside revenue before 14A</li><li><b>Intel Data Center and AI, third-quarter revenue ($ millions).</b> Advanced packaging and substrates: Substrates for advanced packaging limit how many data center CPUs Intel can ship</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Advanced packaging and substrates effect</th></tr></thead><tbody><tr><td>Passive</td><td>TSMC, third-quarter revenue</td><td class="num">$46.72 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Packaging capacity is shared with the leading-edge wafer business; no TSMC figure for it in this release</td></tr><tr><td>Passive</td><td>GlobalFoundries, third-quarter revenue</td><td class="num">$1.899 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Intel Foundry external revenue, third quarter</td><td class="num">$411 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Fortinet and Lens Technology packaging work is the route to outside revenue before 14A</td></tr><tr><td>Active / system</td><td>Intel Data Center and AI, third-quarter revenue ($ millions)</td><td class="num">7,318</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Substrates for advanced packaging limit how many data center CPUs Intel can ship</td></tr><tr><td>Active / system</td><td>AMD Data Center segment, third-quarter revenue</td><td class="num">$8.5 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Broadcom AI semiconductor revenue, third quarter</td><td class="num">$16.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>NVIDIA Data Center revenue, latest quarter</td><td class="num">$107.6 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Intel CPU content per accelerator server</td><td class="num">Missing inputs: Intel host CPU price and attach rate per accelerator server</td><td>USD</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5, S9, S10, S11, S12, S13. Method: Quarter revenue as each company reports it; TSMC in US dollars as its release states. Intel figures in $ millions. Intel&#39;s content per accelerator server is not given by any source and is left unsized.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Peers are grouped by layer: compute vendors that sell CPUs, GPUs or custom AI silicon, and foundries that manufacture them. Growth is year over year in each company&#39;s reporting currency, and periods differ. In compute, Intel&#39;s Data Center and AI growth of 78% trails AMD&#39;s 97%, NVIDIA&#39;s 110% and Broadcom&#39;s AI semiconductor growth of 221%. In manufacturing, Intel Foundry&#39;s 58% beats TSMC&#39;s 50.9% in New Taiwan dollars and GlobalFoundries&#39; 13%, but Intel&#39;s figure is mostly internal transfer pricing, while TSMC&#39;s is external sales. <sup class="c"><a href="#s1">S1</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s9">S9</a> <a href="#s10">S10</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Intel" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Manufacturing (foundry)&quot;,&quot;active_system&quot;:&quot;Compute (CPU, GPU, custom AI silicon)&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:50.9,&quot;active_system&quot;:103.5}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter for each company; periods differ. Growth year over year in each company&#39;s reporting currency; revenue in its own currency and not converted. Intel Foundry revenue is mostly intersegment.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Intel</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 50.9% · Active / system 103.5%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Active / system</td><td>Intel</td><td>Data Center and AI</td><td>7,318 (in millions)</td><td>USD</td><td class="num">78%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>AMD</td><td>Data Center segment</td><td>$8.5 billion</td><td>USD</td><td class="num">97%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>NVIDIA</td><td>Data Center</td><td>$107.6 billion</td><td>USD</td><td class="num">110%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Broadcom</td><td>AI semiconductor revenue</td><td>$16.7 billion</td><td>USD</td><td class="num">221%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Intel Foundry</td><td>Foundry segment, mostly intersegment</td><td>6,697 (in millions)</td><td>USD</td><td class="num">58%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>TSMC</td><td>Whole company</td><td>NT$1,494.24 billion</td><td>TWD</td><td class="num">50.9%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>GlobalFoundries</td><td>Whole company</td><td>$1.899 billion</td><td>USD</td><td class="num">13%</td><td>reported</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S9, S10, S11, S12, S13. Method: Growth is each company&#39;s reported year-over-year figure for the named segment. No organic figures are used because none is given.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics: the market moved first</span>Coverage of Intel rose through the year and turned towards share-price commentary after the equity raise and the third-quarter results.</h2>
+  <p>Faraday&#39;s weighted signal tracks 1,731 distinct headlines from January to November. Weighted coverage climbed from 13.8 in January to a peak of 192.85 in October, the month of third-quarter results, and fell to 146.05 in November. The mix shifted: operating coverage halved from 107.5 to 56.3 while market commentary held at 39.85, and in November aggregator and stock-commentary items made up 141 of 319 headlines. <sup class="c"><a href="#s14">S14</a></sup></p>
+  <p>The market&#39;s read has been to fund Intel. The August offering was upsized to $20 billion from $15 billion at $95 per share, the underwriters exercised their option for 31,578,947 additional shares, and Intel described the result as a $23 billion public equity offering supporting growth while maintaining an investment-grade rating. Earlier, NVIDIA bought $5.0 billion of Intel common stock. The operating record supports a recovery case; the price at which investors bought in assumes the shortage converts into durable volume. <sup class="c"><a href="#s7">S7</a> <a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Intel" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Distinct headlines about Intel per month in the Faraday evidence pack, January to November 2026; December is a partial month and excluded.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">24</td><td class="num">13.8</td><td class="num">8.6</td><td class="num">2.3</td><td class="num">2.9</td><td></td></tr><tr><td>2026-02</td><td class="num">38</td><td class="num">20.4</td><td class="num">16.9</td><td class="num">1.45</td><td class="num">2.05</td><td></td></tr><tr><td>2026-03</td><td class="num">38</td><td class="num">23.85</td><td class="num">15.1</td><td class="num">0.75</td><td class="num">8</td><td></td></tr><tr><td>2026-04</td><td class="num">111</td><td class="num">62.15</td><td class="num">45.55</td><td class="num">3.3</td><td class="num">13.3</td><td></td></tr><tr><td>2026-05</td><td class="num">44</td><td class="num">23.15</td><td class="num">14.85</td><td class="num">1.25</td><td class="num">7.05</td><td></td></tr><tr><td>2026-06</td><td class="num">112</td><td class="num">67.15</td><td class="num">48.25</td><td class="num">9.7</td><td class="num">9.2</td><td></td></tr><tr><td>2026-07</td><td class="num">250</td><td class="num">123</td><td class="num">74.6</td><td class="num">21.1</td><td class="num">27.3</td><td></td></tr><tr><td>2026-08</td><td class="num">214</td><td class="num">111.6</td><td class="num">60.45</td><td class="num">22.85</td><td class="num">28.3</td><td></td></tr><tr><td>2026-09</td><td class="num">208</td><td class="num">106.1</td><td class="num">54.6</td><td class="num">16.95</td><td class="num">34.55</td><td></td></tr><tr><td>2026-10</td><td class="num">373</td><td class="num">192.85</td><td class="num">107.5</td><td class="num">47.6</td><td class="num">37.75</td><td>Third-quarter results</td></tr><tr><td>2026-11</td><td class="num">319</td><td class="num">146.05</td><td class="num">56.3</td><td class="num">39.85</td><td class="num">49.9</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S14. Method: Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator, stock-commentary site or social post 0.25. Each is classed by theme from its headline: market commentary (share price, ratings, analysts, offering) first, then operating (contracts, capacity, products, results), else other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>The shortage ends before volume arrives.</b> If substrate supply loosens and server prices fall back, the 54% price gain unwinds. With sales a tenth lower and profit falling at the rate it rose, operating margin would drop to about 9.83% (estimate), and capital spending near a quarter of revenue would look heavy.</p>
+  <p><b>No external 14A customer commits.</b> Intel says the pace of the 14A build depends on committed demand from potential significant external customers. If none commits, the foundry stays an internal cost centre that lost 1,853 (in millions) in the third quarter, and the capital commitments of $19.6 billion would be harder to justify.</p>
+  <p><b>The PC slowdown and Israel costs run longer.</b> Management expects the PC slowdown to last at least through the first half of next year, and the Kiryat Gat disruption to affect costs through the first half of 2027. If both extend, the client group&#39;s 8,097 of quarterly revenue falls further and the fourth-quarter margin dip becomes the run rate.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Intel&#39;s data center recovery is genuine and highly profitable at the margin, but it is a priced shortage, not yet a volume franchise; buyers should lock allocation now, and the foundry case stays unproven until an external 14A customer commits volume.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Intel is allocating, not discounting: server prices rose 54% while volume rose 10%, and it expects substrate and memory shortages to persist into next year. Buyers should secure Xeon allocation in multiyear terms like Google&#39;s and Oracle&#39;s now, and ask for volume commitments rather than pricing promises. <sup class="c"><a href="#s5">S5</a> <a href="#s3">S3</a> <a href="#s1">S1</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>The incremental operating margin of 64.30% is real, but it rests on price, and the fourth-quarter guide of 37.1% gross margin shows how fast it can reverse. Shareholders, not customers, funded this year&#39;s capital programme: the $14.2 billion Fab 34 buyback and the $23 billion offering. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>AMD&#39;s Data Center segment grew 97% against Intel&#39;s 78%, so in a supply-limited market the rival is still growing faster. For substrate and packaging suppliers Intel is a long-term buyer, with $5.3 billion to $6.1 billion of new substrate funding agreed after the quarter. <sup class="c"><a href="#s11">S11</a> <a href="#s1">S1</a> <a href="#s5">S5</a></sup></p></div>
+  </div>
+  <p class="basis col">Data Center and AI revenue up 78% on server prices up 54% and volume up 10%; incremental operating margin of 64.30%; gross capital spending at 25.55% of revenue; $411 million of external foundry revenue, mostly one non-recurring contract; fourth-quarter outlook of $15.0 billion to $16.0 billion and GAAP gross margin of 37.1%. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Late January 2027, fourth-quarter results (est.)</span><div>Revenue against the $15.0 billion to $16.0 billion outlook and GAAP gross margin against 37.1%; watch whether Data Center and AI growth holds as supply loosens. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">Late April 2027, first-quarter results (est.)</span><div>Intel Foundry external revenue against the $411 million third-quarter figure, now that the non-recurring contract has been recognised; a named 14A customer would change the foundry case. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">First half of 2027 (est.)</span><div>The end of the period through which management expects the PC slowdown and the Kiryat Gat cost effects to last; client revenue and gross margin show whether both have passed. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">End of 2027, substrate payments (est.)</span><div>About $3.3 billion of the new substrate commitments is due by then; shipments of data center CPUs should rise if the supply bottleneck is being bought out. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm">Intel third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>results, segments, cash flow, capital spending, outlook</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/50863/000005086326000155/q226earningsrelease.htm">Intel second-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-23</td><td><span class="tier v">VRF</span></td><td>results, Ireland investment, Fortinet, capital spending</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/50863/000005086326000077/q126earningsrelease.htm">Intel first-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-04-23</td><td><span class="tier v">VRF</span></td><td>results, Google and NVIDIA selections, Terafab, capital spending</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/50863/000005086326000009/q425earningsrelease.htm">Intel fourth-quarter and full-year 2025 results release (Form 8-K exhibit 99.1)</a></td><td>2026-01-22</td><td><span class="tier v">VRF</span></td><td>results, 2025 capital spending and partner funding, NVIDIA share sale</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm">Intel quarterly report for the period ended September 26, 2026 (Form 10-Q)</a></td><td>2026-10-30</td><td><span class="tier v">VRF</span></td><td>server prices, supply constraints, foundry, commitments, Israel disruption</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/50863/000005086326000072/intc-20260408.htm">Intel Form 8-K: repurchase of the Fab 34 joint-venture interest</a></td><td>2026-04-08</td><td><span class="tier v">VRF</span></td><td>Fab 34 repurchase</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/50863/000119312526346806/d117670dex992.htm">Intel pricing release and Form 8-K: $20 billion common stock offering</a></td><td>2026-08-10</td><td><span class="tier v">VRF</span></td><td>equity offering</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://newsroom.intel.com/manufacturing/intel-and-fortinet-collaborate-to-advance-cybersecurity-innovation-and-strengthen-global-supply-chain-resilience">Intel and Fortinet release: Fortinet Security Processor 6 collaboration</a></td><td>2026-07-21</td><td><span class="tier v">VRF</span></td><td>foundry and custom silicon customer</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm">TSMC third-quarter 2026 results release (Form 6-K exhibit 99.1)</a></td><td>2026-10-15</td><td><span class="tier v">VRF</span></td><td>peer, foundry layer</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1709048/000170904826000259/globalfoundries3q2026earni.htm">GlobalFoundries third-quarter 2026 results release (Form 6-K exhibit 99.1)</a></td><td>2026-11-04</td><td><span class="tier v">VRF</span></td><td>peer, foundry layer</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm">AMD third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>peer, compute layer</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">NVIDIA third-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-17</td><td><span class="tier v">VRF</span></td><td>peer, compute layer</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm">Broadcom third-quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-02</td><td><span class="tier v">VRF</span></td><td>peer, compute layer</td></tr>
+    <tr id="s14"><td>S14</td><td>Faraday evidence pack: Intel, distinct headlines per month, weighted</td><td>2026-12-02</td><td><span class="tier v">VRF</span></td><td>signal velocity</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>14</b><span>sources cited</span></div>
+    <div><b>14</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>1731</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">64.30% = (2522 - 683) / (16513 - 13653) (inputs: 2,522 S1, 683 S1, 16,513 S1, 13,653 S1); 64.82% = (3039 - 964) / (7318 - 4117) (inputs: 3,039 S1, 964 S1, 7,318 S1, 4,117 S1); 19.01% = (2321 - 1853) / (6697 - 4235) (inputs: 2,321 S1, 1,853 S1, 6,697 S1, 4,235 S1); 25.55% = 4219 / 16513 (inputs: 4,219 S1, 16,513 S1); 20.13% = (4219 - 48 - 847) / 16513 (inputs: 4,219 S1, 48 S1, 847 S1, 16,513 S1); 3,324 = 4219 - 48 - 847 (inputs: 4,219 S1, 48 S1, 847 S1); 33.44% = 17672 / 52853 (inputs: 17,672 S4, 52,853 S4); 27.68% = 4891 / 17672 (inputs: 4,891 S4, 17,672 S4); 20.08% = 847 / 4219 (inputs: 847 S1, 4,219 S1); 15,855 = 4021 + 4963 + 2652 + 4219 (inputs: 4,021 S4, 4,963 S3, 2,652 S2, 4,219 S1); ~41.0% = (2522 - 683) * 4 * (1 - 11.6 / 100) / (4021 + 4963 + 2652 + 4219) (inputs: 2,522 S1, 683 S1, 11.6% S1, 4,021 S4, 4,963 S3, 2,652 S2, 4,219 S1); ~46.4% = (2522 - 683) * 4 / (4021 + 4963 + 2652 + 4219) (inputs: 2,522 S1, 683 S1, 4,021 S4, 4,963 S3, 2,652 S2, 4,219 S1); 87.4% = 8933 / 10216 (inputs: 8,933 S1, 10,216 S1); 14,862 = 16513 * 0.9 (inputs: 16,513 S1); 1,460 = 2522 - 16513 * 0.1 * (2522 - 683) / (16513 - 13653) (inputs: 2,522 S1, 683 S1, 16,513 S1, 13,653 S1); 9.83% = (2522 - 16513 * 0.1 * (2522 - 683) / (16513 - 13653)) / (16513 * 0.9) (inputs: 2,522 S1, 683 S1, 16,513 S1, 13,653 S1); 13,210 = 16513 * 0.8 (inputs: 16,513 S1); 398 = 2522 - 16513 * 0.2 * (2522 - 683) / (16513 - 13653) (inputs: 2,522 S1, 683 S1, 16,513 S1, 13,653 S1); 3.02% = (2522 - 16513 * 0.2 * (2522 - 683) / (16513 - 13653)) / (16513 * 0.8) (inputs: 2,522 S1, 683 S1, 16,513 S1, 13,653 S1); $15.5 billion = (15.0 + 16.0) / 2 (inputs: $15.0 billion S1, $16.0 billion S1); 6.1% = (16.5 - (15.0 + 16.0) / 2) / 16.5 (inputs: $16.5 billion S1, $15.0 billion S1, $16.0 billion S1); 5.9 points = 43.0 - 37.1 (inputs: 43.0% S1, 37.1% S1); 44.3% = 7318 / 16513 (inputs: 7,318 S1, 16,513 S1); 6.1% = 411 / 6697 (inputs: $411 million S5, 6,697 S5); 53.1% = (19.6 - 12.8) / 12.8 (inputs: $19.6 billion S5, $12.8 billion S5); 14.7x = 107600 / 7318 (inputs: $107.6 billion S12, 7,318 S1); 7.0x = 46720 / 6697 (inputs: $46.72 billion S9, 6,697 S1); 41.5% = 3039 / 7318 (inputs: 3,039 S1, 7,318 S1); 242,105,262 = 210526315 + 31578947 (inputs: 210,526,315 S7, 31,578,947 S7).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_4e5bbaeafc82ab7a","title":"Intel: a priced CPU shortage, funded by shareholders","subtitle":"Data center revenue rose 78% on higher server prices; the foundry still sells little outside Intel","punchline":"Intel's Xeon shortage now earns about two thirds of each extra sales dollar as operating profit, so buyers should lock allocation now; the foundry has not yet landed the outside volume that would justify its capital.","tier":"standard","as_of":"2026-12-02","byline":"Faraday Intelligence","thesis":"Intel's turnaround is now a supply problem rather than a demand problem. Data Center and AI revenue rose 78% in the third quarter on server prices up 54%, and 64.30% of each extra sales dollar reached operating profit. Faraday's view: the increment is real, but Intel paid for it with shareholders' money, not customers', and the next leg depends on substrates, a weak PC market and a foundry that still sells little outside Intel.","tiles":[{"value":"78%","label":"Data Center and AI revenue growth in the third quarter of 2026, year over year, on server prices up 54%","cites":["S1","S5"]},{"value":"64.30%","label":"Incremental operating margin, third quarter of 2026 against the third quarter of 2025","cites":["S1"]},{"value":"25.55%","label":"Gross capital spending to revenue in the third quarter (4,219 over 16,513, in millions)","cites":["S1"]},{"value":"$411 million","label":"Intel Foundry external revenue in the third quarter, mainly one non-recurring contract","cites":["S5"]}],"sections":[{"heading":"The order book: Xeon demand Intel cannot fully supply","kicker":"Buyers are queuing for server CPUs; the commitments that are public are collaborations and selections, not priced purchase contracts.","paragraphs":[{"text":"Intel's demand evidence this year is a pricing and allocation story. In the third quarter Data Center and AI revenue increased $3.2 billion from a year earlier, driven by server revenue that rose $2.5 billion on average selling prices up 54%, while server volume grew only 10% on higher hyperscaler demand. Intel says industry-wide supply constraints stopped it from fully meeting demand for certain products, and that it expects the shortage of substrates, memory and other components to persist into next year. In plain terms, buyers are paying more for a rationed product.","cites":["S5"]},{"text":"The named commitments behind that demand are real but unpriced. In the first quarter Intel and Google announced a multiyear collaboration to keep deploying Xeon processors across Google's instances and to co-develop custom infrastructure processing units, and NVIDIA selected Xeon as the host CPU for its DGX Rubin NVL8 systems. In the third quarter Intel announced a multiyear collaboration with Oracle to expand Xeon-based computing on Oracle Cloud Infrastructure, including planned offerings on the next-generation Diamond Rapids server processor. None of these releases states a volume, a value or a minimum purchase, so none should be read as a take-or-pay order.","cites":["S3","S1"]},{"text":"On the foundry side the order book is thinner. Intel joined the Terafab project as a strategic partner alongside SpaceX, xAI and Tesla, and in July it agreed to develop Fortinet Security Processor 6 using Intel's design, packaging and manufacturing capabilities. Neither announcement discloses a value. The 10-Q is candid that the scale and pace of the Intel 14A build will be dictated by the committed demand Intel can obtain from its own roadmap and from design wins with potential significant external customers. Until one of those customers is named with a volume, the foundry's order book is mostly Intel itself.","cites":["S3","S8","S5"]}]},{"heading":"The numbers","kicker":"Seven quarters show revenue stepping up in the second quarter of 2026 and operating income turning positive, with net income swamped by one-off items.","paragraphs":[{"text":"Third-quarter revenue was $16.5 billion, up 21% from a year earlier, and GAAP gross margin rose to 43.0% from 38.2%. Operating margin reached 15.3% against 5.0% a year earlier, and the company generated $5.1 billion in cash from operations. Management called it the strongest data center revenue growth in 15 years. Data Center and AI revenue of 7,318 (in millions) is now 44.3% of the total, while the client group fell 5% to 8,097. Intel Foundry revenue rose 58% to 6,697, almost all of it charged to Intel's own product groups.","cites":["S1"]},{"text":"The chart uses operating income rather than net income because the bottom line is distorted. Second-quarter net income attributable to Intel was a loss of 11,033 (in millions), driven by a 12,576 charge in interest and other, which reflects the mark-to-market of shares held in escrow for the U.S. Department of Commerce. First-quarter operating income was a loss of 3,136 after restructuring and other charges of 4,070. Stripping those out, the operating line has improved each quarter this year: from the first-quarter loss to 1,796 in the second quarter and 2,522 in the third.","cites":["S2","S3","S1"]},{"text":"The outlook is softer. Intel guided fourth-quarter revenue to $15.0 billion to $16.0 billion, a midpoint of $15.5 billion that is 6.1% below the third quarter, and GAAP gross margin of 37.1%, a 5.9 points step down from 43.0%. The 10-Q links part of that to a mid-October accident at the Kiryat Gat plant in Israel, which halted manufacturing for about two weeks and is expected to weigh on costs in the fourth quarter and through the first half of 2027. The CFO expects the PC slowdown to continue at least through the first half of next year.","cites":["S1","S5"]}]},{"heading":"Unit economics: steep increments, paid for by shareholders","kicker":"The extra sales dollar earns about two thirds in operating profit, on a plant that consumes a quarter of revenue in capital spending.","paragraphs":[{"text":"On a same-quarter basis the increment is very profitable. Operating income rose from 683 to 2,522 (in millions) while revenue rose from 13,653 to 16,513, an incremental operating margin of 64.30%. The Data Center and AI segment alone shows 64.82%, and its own operating margin is 41.5%. The foundry's increment is much weaker: its loss narrowed from 2,321 to 1,853 on revenue up from 4,235 to 6,697, so only 19.01% of the extra revenue reached the operating line. Price, not volume or factory efficiency, is doing most of the work.","cites":["S1"]},{"text":"The capital side is heavy. Gross capital expenditures were 4,219 in the quarter, 25.55% of revenue; net of 48 of government incentives and 847 of partner contributions the figure is 3,324, or 20.13%. In 2025 gross spending was 33.44% of revenue and co-investment partners funded 27.68% of it. No customer prepays Intel for capacity in the filings we read; the funding has come from partners such as Apollo and, this year, from shareholders. In April Intel paid $14.2 billion to buy back Apollo's 49% interest in the Fab 34 venture, and in August it sold stock at $95 per share; nine-month net proceeds from the public offering were 22,617.","cites":["S1","S4","S6","S7"]},{"text":"Our estimate of incremental return on capital takes the annualised rise in third-quarter operating income, taxes it at the quarter's 11.6% GAAP rate, and divides by the 15,855 of gross capital spending over the last four quarters: about 41.0%, or 46.4% before tax. That flatters the build, because nine-month depreciation of 8,933 was 87.4% of capital additions of 10,216, so most spending replaces plant rather than adds it, and the price gains may not last. If sales fell a tenth from the third-quarter run rate and profit fell at the rate it rose, operating margin would drop to about 9.83%; a fifth lower would leave about 3.02%.","cites":["S1","S2","S3","S4"]}]},{"heading":"Capacity and the value chain","kicker":"Intel sells the host CPU in AI servers and is spending to make more of them, while trying to sell its fabs to others.","paragraphs":[{"text":"Intel plays in two places in an AI data center. Its Xeon processors are the host and orchestration CPUs in servers built around accelerators, including NVIDIA's DGX Rubin NVL8, and it now shows Xeon-based rack designs and an inference accelerator, the Intel GPU D-series, at industry events. It also sells networking: the Ethernet E835 portfolio scales from 10GbE to 200GbE. It does not supply the accelerators that dominate AI spending in this peer set.","cites":["S3","S1","S2"]},{"text":"Capacity is being added where the shortage bites. Intel announced a €5 billion investment to expand manufacturing capacity for Xeon processors, expanded assembly and test capacity in Penang, and after the quarter signed two substrate supply agreements with total funding requirements of about $5.3 billion to $6.1 billion, of which about $3.3 billion is due by the end of 2027. Commitments for capital expenditures reached $19.6 billion at quarter end against $12.8 billion at the end of 2025, up 53.1%.","cites":["S2","S3","S5"]}]},{"heading":"The wallet Intel captures","kicker":"","paragraphs":[{"text":"Measured by quarterly revenue, Intel's data center business is small beside the accelerator vendors. NVIDIA reported Data Center revenue of $107.6 billion in its latest quarter, 14.7x Intel's 7,318 (in millions); Broadcom's AI semiconductor revenue was $16.7 billion and AMD's Data Center segment $8.5 billion. In manufacturing, TSMC's third-quarter revenue of $46.72 billion is 7.0x Intel Foundry's 6,697, and only $411 million of Intel Foundry's quarter came from outside customers, 6.1% of its revenue.","cites":["S12","S1","S13","S11","S9","S5"]},{"text":"The 10-Q adds that the external figure, up $379 million from a year earlier, was primarily due to revenue recognised under a non-recurring foundry contract. The architecture shift that matters for Intel's wallet is advanced packaging: the substrates its data center CPUs depend on are the binding constraint today, and its packaging work with Fortinet and Lens Technology is how the foundry is trying to earn outside revenue before 14A. No source gives Intel's content per accelerator server, so that cell is left unsized.","cites":["S5","S8","S1"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"Peers are grouped by layer: compute vendors that sell CPUs, GPUs or custom AI silicon, and foundries that manufacture them. Growth is year over year in each company's reporting currency, and periods differ. In compute, Intel's Data Center and AI growth of 78% trails AMD's 97%, NVIDIA's 110% and Broadcom's AI semiconductor growth of 221%. In manufacturing, Intel Foundry's 58% beats TSMC's 50.9% in New Taiwan dollars and GlobalFoundries' 13%, but Intel's figure is mostly internal transfer pricing, while TSMC's is external sales.","cites":["S1","S11","S12","S13","S9","S10"]}]},{"heading":"Market dynamics: the market moved first","kicker":"Coverage of Intel rose through the year and turned towards share-price commentary after the equity raise and the third-quarter results.","paragraphs":[{"text":"Faraday's weighted signal tracks 1,731 distinct headlines from January to November. Weighted coverage climbed from 13.8 in January to a peak of 192.85 in October, the month of third-quarter results, and fell to 146.05 in November. The mix shifted: operating coverage halved from 107.5 to 56.3 while market commentary held at 39.85, and in November aggregator and stock-commentary items made up 141 of 319 headlines.","cites":["S14"]},{"text":"The market's read has been to fund Intel. The August offering was upsized to $20 billion from $15 billion at $95 per share, the underwriters exercised their option for 31,578,947 additional shares, and Intel described the result as a $23 billion public equity offering supporting growth while maintaining an investment-grade rating. Earlier, NVIDIA bought $5.0 billion of Intel common stock. The operating record supports a recovery case; the price at which investors bought in assumes the shortage converts into durable volume.","cites":["S7","S1","S4"]}]}],"figures":[{"type":"agreements_timeline","title":"Customers, partners, capacity and financing","caption":"Announced agreements and capital moves. No customer agreement here publishes a minimum purchase; values are shown only where a source states them.","cites":["S1","S2","S3","S4","S5","S6","S7","S8"],"rows":[{"who":"NVIDIA","date":"2025-12","value":"$5.0 billion of Intel common stock","note":"Share sale completed in the fourth quarter of 2025","start":"2025-12","end":null,"kind":"financing"},{"who":"Google","date":"2026-Q1","value":"Multiyear; value not disclosed","note":"Xeon deployment across Google instances and co-developed custom infrastructure processing units","start":"2026-Q1","end":null,"kind":"customer"},{"who":"NVIDIA","date":"2026-Q1","value":"Host CPU selection; value not disclosed","note":"Xeon selected as host CPU for DGX Rubin NVL8 systems","start":"2026-Q1","end":null,"kind":"customer"},{"who":"Apollo (Fab 34)","date":"2026-04","value":"$14.2 billion repurchase of a 49% interest","note":"Financed with cash and a $6.5 billion bridge loan; Intel owns 100% of the venture","start":"2026-04","end":null,"kind":"capex"},{"who":"Ireland capacity","date":"2026-Q2","value":"€5 billion","note":"Capacity for current and next-generation Xeon processors","start":"2026-Q2","end":null,"kind":"capex"},{"who":"Fortinet","date":"2026-07","value":"Value not disclosed","note":"Security Processor 6 using Intel design, packaging and manufacturing","start":"2026-07","end":null,"kind":"customer"},{"who":"Equity offering","date":"2026-08","value":"$20 billion at $95 per share, upsized from $15 billion","note":"Underwriters' option exercised in full","start":"2026-08","end":null,"kind":"financing"},{"who":"Oracle","date":"2026-10","value":"Multiyear; value not disclosed","note":"Reported in the third-quarter results release: Xeon-based computing on Oracle Cloud Infrastructure, including Diamond Rapids offerings","start":"2026-10","end":null,"kind":"customer"},{"who":"Substrate suppliers","date":"2026-Q4","value":"$5.3 billion to $6.1 billion funding requirement","note":"About $3.3 billion to be paid by the end of 2027","start":"2026-Q4","end":"2027","kind":"capex"}]},{"type":"financials","title":"Revenue and operating income, by quarter ($ millions)","caption":"GAAP net revenue and operating income from the quarterly results releases. Operating income is used because net income includes escrowed-share mark-to-market swings; first-quarter 2026 includes 4,070 of restructuring and other charges.","cites":["S1","S2","S3","S4"],"labels":{"series":{"sales":"Net revenue","net_income":"Operating income"},"margin":"operating margin"},"rows":[{"period":"Q1 2025","sales":12667,"net_income":-301},{"period":"Q2 2025","sales":12859,"net_income":-3176},{"period":"Q3 2025","sales":13653,"net_income":683},{"period":"Q4 2025","sales":13674,"net_income":580},{"period":"Q1 2026","sales":13577,"net_income":-3136},{"period":"Q2 2026","sales":16128,"net_income":1796},{"period":"Q3 2026","sales":16513,"net_income":2522}]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Margins are GAAP operating margins; capital is the third quarter's gross capital expenditures against partner contributions and government incentives. Absorption scenarios are estimates.","method":"Incremental margin = change in operating income over change in revenue, third quarter year over year (64.30%). The absorption scenarios assume operating income falls at that rate as sales fall; the income column is operating income.","cites":["S1"],"labels":{"funding":"Partner and government funding","capital_head":"Capital: capex vs partner funding","absorption_head":"Absorption: operating margin if demand lags","series":{"sales":"Net revenue","net_income":"Operating income"},"margin":"operating margin"},"rows":[{"panel":"margin","label":"Q3 2025 operating margin","value":"5.0%","kind":"reported"},{"panel":"margin","label":"Q3 2026 operating margin","value":"15.3%","kind":"reported"},{"panel":"margin","label":"Incremental operating margin","value":"64.30%","kind":"derived"},{"panel":"capital","label":"Gross capital expenditures, Q3 2026","value":4219,"role":"capex","kind":"reported"},{"panel":"capital","label":"Partner contributions, net","value":847,"role":"funding","kind":"reported"},{"panel":"capital","label":"Government incentives","value":48,"role":"funding","kind":"reported"},{"panel":"absorption","label":"Q3 2026 reported","sales":16513,"net_income":2522,"margin":"15.3%","kind":"reported"}]},{"type":"where_they_play","title":"Where Intel plays in an AI data center","caption":"Areas where Intel sells products today, and adjacent areas it does not supply.","cites":["S1","S2","S3"],"rows":[{"area":"compute","role":"plays","label":"Host and orchestration CPUs","note":"Xeon processors, including host CPU for NVIDIA DGX Rubin NVL8; Intel GPU D-series for inference"},{"area":"rack_row","role":"plays","label":"Rack designs and networking","note":"Xeon-based rack designs shown at OCP Global Summit; Ethernet E835 from 10GbE to 200GbE"},{"area":"storage","role":"adjacent","label":"Storage","note":"Not supplied by Intel in these sources"},{"area":"power_train","role":"adjacent","label":"Power train","note":"Not supplied by Intel"},{"area":"cooling","role":"adjacent","label":"Cooling","note":"Not supplied by Intel"}]},{"type":"profit_pool","title":"Where the quarter's AI silicon revenue sits, and what packaging does to it","caption":"Latest reported quarter for each company; periods differ. Here the passive layer is manufacturing (foundry), the active / system layer is CPU and custom silicon, compute is GPU accelerators.","method":"Quarter revenue as each company reports it; TSMC in US dollars as its release states. Intel figures in $ millions. Intel's content per accelerator server is not given by any source and is left unsized.","cites":["S1","S5","S9","S10","S11","S12","S13"],"labels":{"layers":{"passive":"Manufacturing (foundry)","active_system":"CPU and custom silicon","compute":"GPU accelerators"},"shift":"Advanced packaging and substrates"},"rows":[{"layer":"passive","item":"TSMC, third-quarter revenue","value":"$46.72 billion","unit":"USD","kind":"reported","cpo_effect":"Packaging capacity is shared with the leading-edge wafer business; no TSMC figure for it in this release"},{"layer":"passive","item":"GlobalFoundries, third-quarter revenue","value":"$1.899 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"Intel Foundry external revenue, third quarter","value":"$411 million","unit":"USD","kind":"reported","cpo_effect":"Fortinet and Lens Technology packaging work is the route to outside revenue before 14A"},{"layer":"active_system","item":"Intel Data Center and AI, third-quarter revenue ($ millions)","value":"7,318","unit":"USD","kind":"reported","cpo_effect":"Substrates for advanced packaging limit how many data center CPUs Intel can ship"},{"layer":"active_system","item":"AMD Data Center segment, third-quarter revenue","value":"$8.5 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Broadcom AI semiconductor revenue, third quarter","value":"$16.7 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"NVIDIA Data Center revenue, latest quarter","value":"$107.6 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Intel CPU content per accelerator server","value":"Missing inputs: Intel host CPU price and attach rate per accelerator server","unit":"USD","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter for each company; periods differ. Growth year over year in each company's reporting currency; revenue in its own currency and not converted. Intel Foundry revenue is mostly intersegment.","method":"Growth is each company's reported year-over-year figure for the named segment. No organic figures are used because none is given.","cites":["S1","S9","S10","S11","S12","S13"],"labels":{"layers":{"passive":"Manufacturing (foundry)","active_system":"Compute (CPU, GPU, custom AI silicon)"}},"rows":[{"company":"Intel","segment":"Data Center and AI","layer":"active_system","currency":"USD","growth":78,"growth_basis":"reported","revenue":"7,318 (in millions)"},{"company":"AMD","segment":"Data Center segment","layer":"active_system","currency":"USD","growth":97,"growth_basis":"reported","revenue":"$8.5 billion"},{"company":"NVIDIA","segment":"Data Center","layer":"active_system","currency":"USD","growth":110,"growth_basis":"reported","revenue":"$107.6 billion"},{"company":"Broadcom","segment":"AI semiconductor revenue","layer":"active_system","currency":"USD","growth":221,"growth_basis":"reported","revenue":"$16.7 billion"},{"company":"Intel Foundry","segment":"Foundry segment, mostly intersegment","layer":"passive","currency":"USD","growth":58,"growth_basis":"reported","revenue":"6,697 (in millions)"},{"company":"TSMC","segment":"Whole company","layer":"passive","currency":"TWD","growth":50.9,"growth_basis":"reported","revenue":"NT$1,494.24 billion"},{"company":"GlobalFoundries","segment":"Whole company","layer":"passive","currency":"USD","growth":13,"growth_basis":"reported","revenue":"$1.899 billion"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Distinct headlines about Intel per month in the Faraday evidence pack, January to November 2026; December is a partial month and excluded.","method":"Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator, stock-commentary site or social post 0.25. Each is classed by theme from its headline: market commentary (share price, ratings, analysts, offering) first, then operating (contracts, capacity, products, results), else other.","cites":["S14"],"rows":[{"month":"2026-01","raw":24,"weighted":13.8,"by_theme":{"operating":8.6,"market":2.3,"other":2.9}},{"month":"2026-02","raw":38,"weighted":20.4,"by_theme":{"operating":16.9,"market":1.45,"other":2.05}},{"month":"2026-03","raw":38,"weighted":23.85,"by_theme":{"operating":15.1,"market":0.75,"other":8}},{"month":"2026-04","raw":111,"weighted":62.15,"by_theme":{"operating":45.55,"market":3.3,"other":13.3}},{"month":"2026-05","raw":44,"weighted":23.15,"by_theme":{"operating":14.85,"market":1.25,"other":7.05}},{"month":"2026-06","raw":112,"weighted":67.15,"by_theme":{"operating":48.25,"market":9.7,"other":9.2}},{"month":"2026-07","raw":250,"weighted":123,"by_theme":{"operating":74.6,"market":21.1,"other":27.3}},{"month":"2026-08","raw":214,"weighted":111.6,"by_theme":{"operating":60.45,"market":22.85,"other":28.3}},{"month":"2026-09","raw":208,"weighted":106.1,"by_theme":{"operating":54.6,"market":16.95,"other":34.55}},{"month":"2026-10","raw":373,"weighted":192.85,"by_theme":{"operating":107.5,"market":47.6,"other":37.75},"event":"Third-quarter results"},{"month":"2026-11","raw":319,"weighted":146.05,"by_theme":{"operating":56.3,"market":39.85,"other":49.9}}]}],"take":{"position":"We think Intel's data center recovery is genuine and highly profitable at the margin, but it is a priced shortage, not yet a volume franchise; buyers should lock allocation now, and the foundry case stays unproven until an external 14A customer commits volume.","basis":"Data Center and AI revenue up 78% on server prices up 54% and volume up 10%; incremental operating margin of 64.30%; gross capital spending at 25.55% of revenue; $411 million of external foundry revenue, mostly one non-recurring contract; fourth-quarter outlook of $15.0 billion to $16.0 billion and GAAP gross margin of 37.1%.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Intel is allocating, not discounting: server prices rose 54% while volume rose 10%, and it expects substrate and memory shortages to persist into next year. Buyers should secure Xeon allocation in multiyear terms like Google's and Oracle's now, and ask for volume commitments rather than pricing promises.","cites":["S5","S3","S1"]},{"persona":"institutional_investors","implication":"The incremental operating margin of 64.30% is real, but it rests on price, and the fourth-quarter guide of 37.1% gross margin shows how fast it can reverse. Shareholders, not customers, funded this year's capital programme: the $14.2 billion Fab 34 buyback and the $23 billion offering.","cites":["S1","S6"]},{"persona":"competing_vendors","implication":"AMD's Data Center segment grew 97% against Intel's 78%, so in a supply-limited market the rival is still growing faster. For substrate and packaging suppliers Intel is a long-term buyer, with $5.3 billion to $6.1 billion of new substrate funding agreed after the quarter.","cites":["S11","S1","S5"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating margin, third quarter year over year","value":"64.30%","kind":"derived","formula":"(2,522 - 683) / (16,513 - 13,653)","cites":["S1"]},{"key":"incremental_margin","label":"Data Center and AI incremental operating margin, third quarter","value":"64.82%","kind":"derived","formula":"(3,039 - 964) / (7,318 - 4,117)","cites":["S1"]},{"key":"incremental_margin","label":"Intel Foundry: share of extra revenue that reduced its loss","value":"19.01%","kind":"derived","formula":"(2,321 - 1,853) / (6,697 - 4,235)","cites":["S1"]},{"key":"capex_to_sales","label":"Gross capital spending to revenue, third quarter","value":"25.55%","kind":"derived","formula":"4,219 / 16,513","cites":["S1"]},{"key":"capex_to_sales","label":"Net capital spending to revenue, third quarter","value":"20.13%","kind":"derived","formula":"(4,219 - 48 - 847) / 16,513","cites":["S1"]},{"key":"capex_to_sales","label":"Gross capital spending to revenue, full year 2025","value":"33.44%","kind":"derived","formula":"17,672 / 52,853","cites":["S4"]},{"key":"incremental_roic","label":"Incremental after-tax return on trailing capital spending","value":"~41.0%","kind":"estimate","formula":"(2,522 - 683) x 4 x (1 - 11.6%) / 15,855 trailing four-quarter gross capex; assumes the quarter's increment persists","cites":["S1","S2","S3","S4"]},{"key":"incremental_roic","label":"Incremental pre-tax return on trailing capital spending","value":"~46.4%","kind":"estimate","formula":"(2,522 - 683) x 4 / 15,855","cites":["S1","S2","S3","S4"]},{"key":"customer_funding","label":"Customer funding of capital spending: none disclosed; co-investment partners funded this share in 2025","value":"27.68%","kind":"derived","formula":"4,891 partner contributions / 17,672 gross capex","cites":["S4"]},{"key":"other","label":"Depreciation to capital additions, nine months","value":"87.4%","kind":"derived","formula":"8,933 / 10,216","cites":["S1"]}],"absorption":[{"scenario":"Sales -10% from the third-quarter run rate, operating income falls at the incremental rate","sales":"14,862","net_income":"1,460","margin":"9.83% (est.)","kind":"estimate"},{"scenario":"Sales -20% from the third-quarter run rate, operating income falls at the incremental rate","sales":"13,210","net_income":"398","margin":"3.02% (est.)","kind":"estimate"}],"verdict":"The increment looks value-accretive on its own terms: about 41.0% after tax on trailing capital spending, though no source gives a cost of capital to test that formally and the estimate assumes price gains persist. The risk is operating leverage in reverse: a fifth off sales would leave a margin near 3.02%. Proof would be server volume, not price, carrying growth, and an external 14A customer that commits volume.","cites":["S1","S2","S3","S4"]},"change_view":[{"title":"The shortage ends before volume arrives","text":"If substrate supply loosens and server prices fall back, the 54% price gain unwinds. With sales a tenth lower and profit falling at the rate it rose, operating margin would drop to about 9.83% (estimate), and capital spending near a quarter of revenue would look heavy."},{"title":"No external 14A customer commits","text":"Intel says the pace of the 14A build depends on committed demand from potential significant external customers. If none commits, the foundry stays an internal cost centre that lost 1,853 (in millions) in the third quarter, and the capital commitments of $19.6 billion would be harder to justify."},{"title":"The PC slowdown and Israel costs run longer","text":"Management expects the PC slowdown to last at least through the first half of next year, and the Kiryat Gat disruption to affect costs through the first half of 2027. If both extend, the client group's 8,097 of quarterly revenue falls further and the fourth-quarter margin dip becomes the run rate."}],"watch":[{"when":"Late January 2027, fourth-quarter results","date":"2027-01-28","estimated":true,"trigger":"Revenue against the $15.0 billion to $16.0 billion outlook and GAAP gross margin against 37.1%; watch whether Data Center and AI growth holds as supply loosens.","cites":["S1"]},{"when":"Late April 2027, first-quarter results","date":"2027-04-22","estimated":true,"trigger":"Intel Foundry external revenue against the $411 million third-quarter figure, now that the non-recurring contract has been recognised; a named 14A customer would change the foundry case.","cites":["S5"]},{"when":"First half of 2027","date":"2027-06-30","estimated":true,"trigger":"The end of the period through which management expects the PC slowdown and the Kiryat Gat cost effects to last; client revenue and gross margin show whether both have passed.","cites":["S1","S5"]},{"when":"End of 2027, substrate payments","date":"2027-12-31","estimated":true,"trigger":"About $3.3 billion of the new substrate commitments is due by then; shipments of data center CPUs should rise if the supply bottleneck is being bought out.","cites":["S5"]}],"sources":[{"id":"S1","title":"Intel third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm","date":"2026-10-29","tier":"VRF","used_for":"results, segments, cash flow, capital spending, outlook"},{"id":"S2","title":"Intel second-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/50863/000005086326000155/q226earningsrelease.htm","date":"2026-07-23","tier":"VRF","used_for":"results, Ireland investment, Fortinet, capital spending"},{"id":"S3","title":"Intel first-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/50863/000005086326000077/q126earningsrelease.htm","date":"2026-04-23","tier":"VRF","used_for":"results, Google and NVIDIA selections, Terafab, capital spending"},{"id":"S4","title":"Intel fourth-quarter and full-year 2025 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/50863/000005086326000009/q425earningsrelease.htm","date":"2026-01-22","tier":"VRF","used_for":"results, 2025 capital spending and partner funding, NVIDIA share sale"},{"id":"S5","title":"Intel quarterly report for the period ended September 26, 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm","date":"2026-10-30","tier":"VRF","used_for":"server prices, supply constraints, foundry, commitments, Israel disruption"},{"id":"S6","title":"Intel Form 8-K: repurchase of the Fab 34 joint-venture interest","url":"https://www.sec.gov/Archives/edgar/data/50863/000005086326000072/intc-20260408.htm","date":"2026-04-08","tier":"VRF","used_for":"Fab 34 repurchase"},{"id":"S7","title":"Intel pricing release and Form 8-K: $20 billion common stock offering","url":"https://www.sec.gov/Archives/edgar/data/50863/000119312526346806/d117670dex992.htm","date":"2026-08-10","tier":"VRF","used_for":"equity offering"},{"id":"S8","title":"Intel and Fortinet release: Fortinet Security Processor 6 collaboration","url":"https://newsroom.intel.com/manufacturing/intel-and-fortinet-collaborate-to-advance-cybersecurity-innovation-and-strengthen-global-supply-chain-resilience","date":"2026-07-21","tier":"VRF","used_for":"foundry and custom silicon customer"},{"id":"S9","title":"TSMC third-quarter 2026 results release (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm","date":"2026-10-15","tier":"VRF","used_for":"peer, foundry layer"},{"id":"S10","title":"GlobalFoundries third-quarter 2026 results release (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1709048/000170904826000259/globalfoundries3q2026earni.htm","date":"2026-11-04","tier":"VRF","used_for":"peer, foundry layer"},{"id":"S11","title":"AMD third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm","date":"2026-11-03","tier":"VRF","used_for":"peer, compute layer"},{"id":"S12","title":"NVIDIA third-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm","date":"2026-11-17","tier":"VRF","used_for":"peer, compute layer"},{"id":"S13","title":"Broadcom third-quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm","date":"2026-09-02","tier":"VRF","used_for":"peer, compute layer"},{"id":"S14","title":"Faraday evidence pack: Intel, distinct headlines per month, weighted","url":"faraday:evidence-pack/3ee9764c-2d4c-4735-a1ac-3b185bcd364f","date":"2026-12-02","tier":"VRF","used_for":"signal velocity"}],"derived":[{"value":"64.30%","formula":"(2522 - 683) / (16513 - 13653)","inputs":[{"value":"2,522","source":"S1"},{"value":"683","source":"S1"},{"value":"16,513","source":"S1"},{"value":"13,653","source":"S1"}]},{"value":"64.82%","formula":"(3039 - 964) / (7318 - 4117)","inputs":[{"value":"3,039","source":"S1"},{"value":"964","source":"S1"},{"value":"7,318","source":"S1"},{"value":"4,117","source":"S1"}]},{"value":"19.01%","formula":"(2321 - 1853) / (6697 - 4235)","inputs":[{"value":"2,321","source":"S1"},{"value":"1,853","source":"S1"},{"value":"6,697","source":"S1"},{"value":"4,235","source":"S1"}]},{"value":"25.55%","formula":"4219 / 16513","inputs":[{"value":"4,219","source":"S1"},{"value":"16,513","source":"S1"}]},{"value":"20.13%","formula":"(4219 - 48 - 847) / 16513","inputs":[{"value":"4,219","source":"S1"},{"value":"48","source":"S1"},{"value":"847","source":"S1"},{"value":"16,513","source":"S1"}]},{"value":"3,324","formula":"4219 - 48 - 847","inputs":[{"value":"4,219","source":"S1"},{"value":"48","source":"S1"},{"value":"847","source":"S1"}]},{"value":"33.44%","formula":"17672 / 52853","inputs":[{"value":"17,672","source":"S4"},{"value":"52,853","source":"S4"}]},{"value":"27.68%","formula":"4891 / 17672","inputs":[{"value":"4,891","source":"S4"},{"value":"17,672","source":"S4"}]},{"value":"20.08%","formula":"847 / 4219","inputs":[{"value":"847","source":"S1"},{"value":"4,219","source":"S1"}]},{"value":"15,855","formula":"4021 + 4963 + 2652 + 4219","inputs":[{"value":"4,021","source":"S4"},{"value":"4,963","source":"S3"},{"value":"2,652","source":"S2"},{"value":"4,219","source":"S1"}]},{"value":"~41.0%","formula":"(2522 - 683) * 4 * (1 - 11.6 / 100) / (4021 + 4963 + 2652 + 4219)","inputs":[{"value":"2,522","source":"S1"},{"value":"683","source":"S1"},{"value":"11.6%","source":"S1"},{"value":"4,021","source":"S4"},{"value":"4,963","source":"S3"},{"value":"2,652","source":"S2"},{"value":"4,219","source":"S1"}]},{"value":"~46.4%","formula":"(2522 - 683) * 4 / (4021 + 4963 + 2652 + 4219)","inputs":[{"value":"2,522","source":"S1"},{"value":"683","source":"S1"},{"value":"4,021","source":"S4"},{"value":"4,963","source":"S3"},{"value":"2,652","source":"S2"},{"value":"4,219","source":"S1"}]},{"value":"87.4%","formula":"8933 / 10216","inputs":[{"value":"8,933","source":"S1"},{"value":"10,216","source":"S1"}]},{"value":"14,862","formula":"16513 * 0.9","inputs":[{"value":"16,513","source":"S1"}]},{"value":"1,460","formula":"2522 - 16513 * 0.1 * (2522 - 683) / (16513 - 13653)","inputs":[{"value":"2,522","source":"S1"},{"value":"683","source":"S1"},{"value":"16,513","source":"S1"},{"value":"13,653","source":"S1"}]},{"value":"9.83%","formula":"(2522 - 16513 * 0.1 * (2522 - 683) / (16513 - 13653)) / (16513 * 0.9)","inputs":[{"value":"2,522","source":"S1"},{"value":"683","source":"S1"},{"value":"16,513","source":"S1"},{"value":"13,653","source":"S1"}]},{"value":"13,210","formula":"16513 * 0.8","inputs":[{"value":"16,513","source":"S1"}]},{"value":"398","formula":"2522 - 16513 * 0.2 * (2522 - 683) / (16513 - 13653)","inputs":[{"value":"2,522","source":"S1"},{"value":"683","source":"S1"},{"value":"16,513","source":"S1"},{"value":"13,653","source":"S1"}]},{"value":"3.02%","formula":"(2522 - 16513 * 0.2 * (2522 - 683) / (16513 - 13653)) / (16513 * 0.8)","inputs":[{"value":"2,522","source":"S1"},{"value":"683","source":"S1"},{"value":"16,513","source":"S1"},{"value":"13,653","source":"S1"}]},{"value":"$15.5 billion","formula":"(15.0 + 16.0) / 2","inputs":[{"value":"$15.0 billion","source":"S1"},{"value":"$16.0 billion","source":"S1"}]},{"value":"6.1%","formula":"(16.5 - (15.0 + 16.0) / 2) / 16.5","inputs":[{"value":"$16.5 billion","source":"S1"},{"value":"$15.0 billion","source":"S1"},{"value":"$16.0 billion","source":"S1"}]},{"value":"5.9 points","formula":"43.0 - 37.1","inputs":[{"value":"43.0%","source":"S1"},{"value":"37.1%","source":"S1"}]},{"value":"44.3%","formula":"7318 / 16513","inputs":[{"value":"7,318","source":"S1"},{"value":"16,513","source":"S1"}]},{"value":"6.1%","formula":"411 / 6697","inputs":[{"value":"$411 million","source":"S5"},{"value":"6,697","source":"S5"}]},{"value":"53.1%","formula":"(19.6 - 12.8) / 12.8","inputs":[{"value":"$19.6 billion","source":"S5"},{"value":"$12.8 billion","source":"S5"}]},{"value":"14.7x","formula":"107600 / 7318","inputs":[{"value":"$107.6 billion","source":"S12"},{"value":"7,318","source":"S1"}]},{"value":"7.0x","formula":"46720 / 6697","inputs":[{"value":"$46.72 billion","source":"S9"},{"value":"6,697","source":"S1"}]},{"value":"41.5%","formula":"3039 / 7318","inputs":[{"value":"3,039","source":"S1"},{"value":"7,318","source":"S1"}]},{"value":"242,105,262","formula":"210526315 + 31578947","inputs":[{"value":"210,526,315","source":"S7"},{"value":"31,578,947","source":"S7"}]}],"logo":null,"change_log":"v1, 2026-12-02: BL4-06 briefing written from BL4 evidence pack 3ee9764c and Intel, peer and counterparty documents on SEC EDGAR and the Intel newsroom."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>
