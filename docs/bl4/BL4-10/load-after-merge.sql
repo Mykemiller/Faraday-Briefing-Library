@@ -60,13 +60,13 @@ with v (subject_type, subject_key, briefing_id, version, tier, as_of, g1_result,
    null::text, null::text, null::text, null::text)   -- placeholder: filtered out below; delete once rows are added
 ),
 cfg as (select 'https://raw.githubusercontent.com/Mykemiller/Faraday-Briefing-Library/main/'::text as v_base),
-rows as (
+vrows as (
   select v.* from v
   where v.subject_type is not null
     and v.subject_type in ('jurisdiction', 'theater', 'sector')
 ),
 todo as (
-  select r.* from rows r
+  select r.* from vrows r
   where not exists (select 1 from public.bl4_briefs b
                      where b.subject_type = r.subject_type and b.subject_key = r.subject_key
                        and b.briefing_id = r.briefing_id and b.version = r.version)
@@ -86,7 +86,7 @@ ins as (
 ),
 link as (
   update public.briefing_reviews br set bl4_brief_id = i.id
-  from ins i join rows r using (subject_type, subject_key, briefing_id, version)
+  from ins i join vrows r using (subject_type, subject_key, briefing_id, version)
   where r.briefing_review_id is not null and br.id = r.briefing_review_id and br.bl4_brief_id is null
   returning br.id as review_id, i.id as bl4_brief_id
 )
@@ -98,7 +98,7 @@ select r.subject_type, r.subject_key, r.briefing_id, r.version,
             else 'md5 mismatch (spec)' end as outcome,
        i.id as bl4_brief_id,
        (select l.review_id from link l where l.bl4_brief_id = i.id) as linked_review_id
-from rows r
+from vrows r
 left join fetched f using (subject_type, subject_key, briefing_id, version)
 left join ins i using (subject_type, subject_key, briefing_id, version)
 order by r.subject_type, r.subject_key;
