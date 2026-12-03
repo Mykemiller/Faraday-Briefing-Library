@@ -20,7 +20,7 @@ They exist because this run is in a cloud container, not on Myke's Mac.
   with r as (select public.artifact_body_sec_http_get('<https://www.sec.gov/Archives/...>') j)
   select j->>'status' st, length(t) len, substr(t, <skip>+1, 60000) body from r,
   lateral (select btrim(regexp_replace(replace(replace(replace(regexp_replace(regexp_replace(regexp_replace(
-     j->>'content','(?is)<script[^>]*>.*?</script>',' ','g'),'(?is)<style[^>]*>.*?</style>',' ','g'),'<[^>]+>',' ','g'),
+     j->>'content','(?is)<script.*?</script>',' ','g'),'(?is)<style.*?</style>',' ','g'),'<[^>]+>',' ','g'),
      '&nbsp;',' '),'&#160;',' '),'&amp;','&'),'\s+',' ','g')) t) x;
   ```
   Page through long documents with `<skip>` in 60,000-character steps. Filing URLs: `public.sec_filings`
