@@ -1,0 +1,66 @@
+{
+ "round": 1,
+ "model": "google/gemini-2.5-flash",
+ "generationId": "gen_01M8XQTSPB28PG0C95R4DMX99W",
+ "called_at": "2026-12-03 04:45 CT",
+ "input_note": "system = albert-rubric.md SYSTEM block verbatim; user = 'BRIEFING TYPE: jurisdiction-state' + albert-text.mjs output. Prose, take, personas, watch and change-view verbatim; figure rows condensed (entity/basis/as_of/source_ref fields dropped from energy and water rows; footprint and momentum rows summarised in one line each).",
+ "reply": {
+  "score": 95,
+  "subscores": {
+   "insight": 23,
+   "evidence": 18,
+   "structure": 15,
+   "actionability": 15,
+   "balance": 10,
+   "clarity": 9,
+   "figures": 5
+  },
+  "verdict": "This briefing provides a highly insightful and actionable analysis of Arizona's data center market, clearly articulating the converging constraints and local regulatory divergences for a professional audience.",
+  "top_fixes": [
+   {
+    "section": "01 Energy posture",
+    "issue": "Critical evidence gap on utility interconnection queues, which are central to the 'binding constraint is supply' argument.",
+    "fix": "Prioritize efforts to obtain or estimate data for APS, SRP, and TEP queues. Even qualitative insights on queue length/wait times would strengthen the argument. If not possible, explicitly state *why* this data is unavailable (e.g., proprietary, not publicly reported) and what proxy might be used."
+   },
+   {
+    "section": "02 Water posture",
+    "issue": "Lack of real-time drought monitor data, which would strengthen the 'shrinking surface supply' and 'managed groundwater' arguments.",
+    "fix": "Integrate a reliable drought monitor feed (e.g., US Drought Monitor) to provide a more dynamic and current view of water stress, especially for the Colorado River and local groundwater."
+   },
+   {
+    "section": "01 Energy posture",
+    "issue": "While the APS rate case is mentioned, the potential financial impact of the proposed cost allocation on data centers is not quantified or estimated.",
+    "fix": "Provide an estimated range or example of how the proposed cost allocation (e.g., direct assignment of costs, universal large load tariff) might impact the per-MW or per-kWh cost for a typical hyperscale data center."
+   },
+   {
+    "section": "02 Water posture",
+    "issue": "The specific implications of Pinal County's groundwater management goal ('preserve its agricultural economy') for data center development in that area are not fully explored.",
+    "fix": "Elaborate on how Pinal County's agricultural focus and groundwater management goals might specifically impact data center water access or permitting compared to Maricopa, especially given the significant pipeline there."
+   },
+   {
+    "section": "TAKE",
+    "issue": "The 'TAKE' section is comprehensive for key client types but could briefly touch on implications for vendors.",
+    "fix": "Add a short bullet point under 'TAKE' for 'vendors' or 'technology providers,' suggesting what the Arizona market's constraints (power, water, regulatory) mean for their product development or sales strategy (e.g., focus on water-efficient cooling, grid-resilient power solutions)."
+   },
+   {
+    "section": "Figures",
+    "issue": "The JPAS scores are listed, but the practical implications of a 'strong' vs. 'weak' score for each category could be more explicitly stated for readers less familiar with the scoring system.",
+    "fix": "In the `[jpas_profile]` figure caption or the introductory text, briefly explain what the score ranges signify (e.g., 'Scores above 70 indicate favorable conditions, while scores below 60 suggest significant challenges')."
+   },
+   {
+    "section": "General",
+    "issue": "A few sentences are overly long and complex, potentially reducing readability for busy executives.",
+    "fix": "Review the briefing for sentences with multiple clauses or complex structures and break them into two or more shorter, clearer sentences, particularly in the 'Legislative momentum' section."
+   }
+  ],
+  "keep": [
+   "The clear, concise Punchline and Thesis.",
+   "The structured, point-first section headings.",
+   "The specific, actionable advice in the 'TAKE' section for different client types.",
+   "The 'WHAT WOULD CHANGE THIS VIEW' and 'WATCH' sections for balance and forward-looking triggers.",
+   "The detailed quantification and sourcing throughout the briefing.",
+   "The honesty about data gaps (e.g., utility queues, drought monitor).",
+   "The integration of local, state, and federal actions in the 'Legislative momentum' and 'MOMENTUM CALL' sections."
+  ]
+ }
+}

@@ -57,12 +57,18 @@ with v (subject_type, subject_key, briefing_id, version, tier, as_of, g1_result,
   --  null, 'docs/bl4/topics/chips-density/chips-density.html',
   --  'docs/bl4/topics/chips-density/spec.json', '<html md5>', '<spec md5>'),
   -- BEGIN generated rows (scripts/bl4/fill-load-after-merge.mjs)
+  ('jurisdiction', 'US-AZ', '90ad95a5-e30e-4486-858c-4a965c3d6261'::uuid, 1, 'standard', '2026-12-03'::date, 'PASS',
+   'e5c88aac-b6e6-4297-86e0-0bbd901419d0'::uuid, 'docs/bl4/states/az/az.html', 'docs/bl4/states/az/spec.json', '9e4353ee2615182f487190b3f0f8e135', '3a0f7916010aaca11cb8ea9e1ff71a45'),
   ('jurisdiction', 'US-GA', 'c76af9f3-2767-40e1-ae51-594a06395f4e'::uuid, 1, 'standard', '2026-12-03'::date, 'PASS',
    'd9bcbd93-4b21-4217-97cc-3632eb4515df'::uuid, 'docs/bl4/states/ga/ga.html', 'docs/bl4/states/ga/spec.json', 'cbfa767cb146d7d9b347f437d92fa555', '26fa12303a150c3a36e2bf0d7e5c3715'),
   ('jurisdiction', 'US-TX', '0f7921e2-9d6e-40c4-b578-452f272be459'::uuid, 1, 'standard', '2026-12-03'::date, 'PASS',
    'fe8e5c48-2d44-43af-86b5-39b29029a16b'::uuid, 'docs/bl4/states/tx/tx.html', 'docs/bl4/states/tx/spec.json', '74e1ab0f6c85b3c16afe41f63b09afbb', '237a2c47aa473f6a318a31d8d4228157'),
   ('jurisdiction', 'US-VA', 'dc4a5cb3-d1e1-4f80-9338-e652480576e5'::uuid, 1, 'standard', '2026-12-03'::date, 'PASS',
    '5a2f2518-a277-434d-9337-9b537d8728be'::uuid, 'docs/bl4/states/va/va.html', 'docs/bl4/states/va/spec.json', 'bbb0fd5d7f9a990adc206a4e54f3f906', '0f38d0aaba46765fa7bfb9d52d596284'),
+  ('theater', 'T-004', '4ec70963-92f9-45ee-afed-499f8a6feec9'::uuid, 1, 'deep', '2026-12-03'::date, 'PASS',
+   '5b887928-86e9-47e8-93d5-56ffd321878c'::uuid, 'docs/bl4/topics/capital-concentration/capital-concentration.html', 'docs/bl4/topics/capital-concentration/spec.json', '2b579cdd5c34d9a87f034609a0982303', '9da8b9f491a59532c2b4f8903e7117b9'),
+  ('sector', 'D1', 'fabbed91-2811-4664-b2e7-1e3ac8015377'::uuid, 1, 'standard', '2026-12-03'::date, 'PASS',
+   'df3612ba-3d00-46c7-bcf7-898524bbc7d5'::uuid, 'docs/bl4/topics/chips-density/chips-density.html', 'docs/bl4/topics/chips-density/spec.json', '4dc484c71ccc50ad0ce8a26c030c085c', '9fbfe889a072a1ea2533d5cfc82da398'),
   -- END generated rows
   (null::text, null::text, null::uuid, null::int, null::text, null::date, null::text, null::uuid,
    null::text, null::text, null::text, null::text)   -- placeholder: filtered out below; delete once rows are added
