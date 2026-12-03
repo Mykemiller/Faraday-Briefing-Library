@@ -32,9 +32,13 @@ export function profileRender(spec) {
   if (!xr) throw new Error(`${path} has no x-render block`);
   return xr;
 }
-/** Extra figure libraries for profiles: scripts/bl4/figures.<name>.client.js, sorted by file name. */
-export function extraClientFiles(dir = HERE) {
-  return readdirSync(dir).filter((f) => /^figures\.[a-z0-9-]+\.client\.js$/.test(f)).sort().map((f) => resolve(dir, f));
+/** Extra figure libraries for profiles: scripts/bl4/figures.<name>.client.js, sorted by file name. When the
+ *  profile's x-render names its own `client_files`, only those are inlined (so adding a profile's drawer never
+ *  changes another profile's page); without it, every figures.<name>.client.js is inlined. */
+export function extraClientFiles(dir = HERE, only = null) {
+  const all = readdirSync(dir).filter((f) => /^figures\.[a-z0-9-]+\.client\.js$/.test(f)).sort();
+  const pick = Array.isArray(only) ? all.filter((f) => only.includes(f)) : all;
+  return pick.map((f) => resolve(dir, f));
 }
 
 export const esc = (s) =>
@@ -611,6 +615,23 @@ export function tierCallsHtml(callout, value) {
   return `\n<section class="col" data-callout="${esc(callout.field)}">\n  <h3>${esc(callout.title)}</h3>\n  <div class="calls">${cells}</div>\n</section>`;
 }
 
+/** Static block for an x-render callout of kind "call" (one {call, because, cites}); callout.classes maps the
+ *  call to a .call colour class (tailwind / mixed / headwind). Topic profiles (BL4-10 Lane C). */
+export function singleCallHtml(callout, value) {
+  if (!value || typeof value !== "object" || !value.call) return "";
+  const cls = ["tailwind", "mixed", "headwind"].includes(callout.classes?.[value.call]) ? callout.classes[value.call] : "mixed";
+  return `\n<section class="col" data-callout="${esc(callout.field)}">\n  <h3>${esc(callout.title)}</h3>\n  <div class="calls"><div class="call ${cls}" data-call="${esc(value.call)}"><h4>${esc(callout.label ?? callout.title)}</h4><b>${esc(value.call)}</b><span>${esc(value.because)}${cites(value.cites)}</span></div></div>\n</section>`;
+}
+
+/** Static table for an x-render callout of kind "table" (rows = spec[field], columns = [[key, header], ...]),
+ *  with each row's cites in a last column. Topic profiles (BL4-10 Lane C). */
+export function calloutTableHtml(callout, rows) {
+  if (!Array.isArray(rows) || !rows.length) return "";
+  const head = (callout.columns ?? []).map(([, hd]) => `<th>${esc(hd)}</th>`).join("") + "<th>Source</th>";
+  const body = rows.map((x) => `<tr>${(callout.columns ?? []).map(([k]) => `<td>${esc(k === "stance" ? String(x?.[k] ?? "").replace(/_/g, " ") : x?.[k])}</td>`).join("")}<td>${cites(x?.cites ?? [])}</td></tr>`).join("\n");
+  return `\n<section class="col" data-callout="${esc(callout.field)}">\n  <h3>${esc(callout.title)}</h3>\n  <div class="tw"><table data-callout-table="${esc(callout.field)}"><thead><tr>${head}</tr></thead><tbody>\n${body}\n</tbody></table></div>\n</section>`;
+}
+
 /** A profile briefing: same template, stylesheet, figures and Take as a company page, with the profile's cover
  *  mark (subject name + code, never a logo), section numbering, figure placement by section key, personas,
  *  callouts and registries from the profile schema's x-render block. */
@@ -621,7 +642,7 @@ export function renderProfileBriefing(spec, pr, { draft = true, assets = templat
     primary: spec.cover_mark?.primary || subj.name || name,
     secondary: spec.cover_mark?.secondary || subj.code || "",
   };
-  const extras = extraClientFiles().map((f) => readFileSync(f, "utf8")).join("\n");
+  const extras = extraClientFiles(HERE, pr.client_files ?? null).map((f) => readFileSync(f, "utf8")).join("\n");
   const { figures, warnings } = selectFigures(spec, "standard");
   const vrf = (spec.sources ?? []).filter((s) => s.tier === "VRF").length;
   const src = (spec.sources ?? []).length;
@@ -700,7 +721,12 @@ ${paras}
     }
     for (const fig of placed.get(k) ?? []) body += figBlock(fig);
     if (k === lastOfKey(s.key)) {
-      for (const c of pr.callouts ?? []) if (c.after_section === s.key && c.kind === "tier_calls") body += tierCallsHtml(c, spec[c.field]);
+      for (const c of pr.callouts ?? []) {
+        if (c.after_section !== s.key) continue;
+        if (c.kind === "tier_calls") body += tierCallsHtml(c, spec[c.field]);
+        else if (c.kind === "call") body += singleCallHtml(c, spec[c.field]);
+        else if (c.kind === "table") body += calloutTableHtml(c, spec[c.field]);
+      }
     }
   });
 
