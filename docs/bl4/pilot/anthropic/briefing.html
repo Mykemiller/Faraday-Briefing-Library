@@ -145,6 +145,24 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
 .cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
 .cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
 @media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
 </style>
 </head>
 <body class="standard">
@@ -170,7 +188,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
 <header class="lead col">
   <p class="kicker">Company Briefing · Anthropic</p>
   <p class="thesis">We think Anthropic&#39;s prospectus gives a rare audited view of a frontier model developer&#39;s unit economics: revenue of $17.0 billion in the third quarter of 2026, compute costing 58% of it, and an operating loss of only $567 million. What matters now is the other side of the ledger: about $900.9 billion of compute and infrastructure commitments, most of them non-cancelable, that turn Claude demand into multi-year orders for chips, clouds and data centers.</p>
-  <p class="byline">Faraday Intelligence desk · Faraday Intelligence · Evidence cut-off 2026-12-02 · 15 sources: 13 primary, 2 secondary · Estimates are labelled</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-02 · 15 sources: 13 primary, 2 secondary · Estimates are labelled</p>
 </header>
 
 <section class="tiles" aria-label="At a glance">
@@ -188,7 +206,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Concentration is falling. No customer represented more than 10% of revenue in the first nine months of 2026, and about 79% of third-quarter revenue came from outside the top five customers, up from about 64% in the first quarter. Price is moving the other way: from the second to the third quarter of 2026, price reductions in new model versions and contractual discounts cut revenue by approximately $600 million. Usage growth outran the cut. <sup class="c"><a href="#s1">S1</a></sup></p>
   <p>For the supply chain, the orders are the commitments. As of the prospectus date Anthropic had purchase commitments and leases with aggregate committed spend of approximately $900.9 billion, substantially all for compute and infrastructure, plus an estimated $150 billion to $175 billion under arrangements without a fixed dollar amount. The largest named contracts are a Google hosting agreement of at least approximately $121.3 billion, SpaceXAI arrangements for NVIDIA GPU compute of up to $120.5 billion, an Amazon agreement of at least $110.0 billion, Broadcom equipment leases with rent of approximately $161.2 billion, and a Microsoft agreement of at least $47.2 billion and up to $49.2 billion. Several are ceilings or have exit rights: approximately $186.2 billion is subject to termination rights or conditions before commencement, and the SpaceXAI arrangements can be cancelled on 90 days&#39; notice after their initial periods. <sup class="c"><a href="#s1">S1</a></sup></p>
 </section>
-<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Anthropic">
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Anthropic" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 1. Compute and infrastructure agreements</h3>
     <p>Each row starts at the agreement or term start the prospectus gives. Solid bars show a disclosed term; fading bars mark terms not published. Values are minimums, ceilings or estimates exactly as the prospectus states them, not take-or-pay totals unless it says so.</p></div>
@@ -207,7 +225,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Net loss is not a guide to operations here. The nine-month net loss of $104.0 billion includes $94.3 billion of losses from the change in fair value of convertible notes, derivative liabilities and simple agreements for future equity, 90.7% of the total, which the company says were driven mainly by its rising valuation. Those instruments converted at the offering. Operating cash flow was positive at $6.6 billion for the nine months, against an outflow of $2,024 million a year earlier. <sup class="c"><a href="#s1">S1</a></sup></p>
   <p>The balance sheet changed with the offering. Cash, cash equivalents and short-term investments were $131.8 billion at September 30, 2026, and $232.4 billion on a pro forma as adjusted basis after the offering and the concurrent private placement. Anthropic sold 956,351,354 Class A shares at $83.00, and seven suppliers and partners bought $26.0 billion of non-voting Class N stock at the same price. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
 </section>
-<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Anthropic">
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Anthropic" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 2. Revenue and net loss, by quarter</h3>
     <p>$ millions, calendar quarters. Net loss is shown as reported; most of it is the change in fair value of convertible notes and similar instruments, not operations. Operating income or loss by quarter is in the text and the unit economics block. The figure under each quarter is net margin, Faraday arithmetic on the reported figures.</p></div>
@@ -227,7 +245,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Measured on the cash flow statement, capital intensity looks low: purchases of property and equipment were $925 million in the first nine months of 2026, 2.8% of revenue, or 8.7% including $1,955 million of prepayments for leased assets and equipment. That understates the real commitment, because most capacity is rented: the company had $451.2 billion of leases signed but not yet commenced at September 30, 2026, and approximately $70.7 billion of obligations due in the following 12 months, 87.3% of the October run-rate. <sup class="c"><a href="#s1">S1</a></sup></p>
   <p>Partners are funding part of it. Google, NVIDIA, AMD, Broadcom, Micron, Microsoft and TSMC bought $26.0 billion of Class N stock alongside the offering, equal to 36.8% of the 12-month obligations; Amazon invested $5 billion in April with up to $20 billion more. Several of these investors are also Anthropic&#39;s suppliers, so part of that equity may return to them as orders. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
 </section>
-<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Anthropic">
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Anthropic" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
     <p>Left: operating margin on the base, the increment and the blend, first nine months. Centre: nine-month capital spending and prepayments against the partners&#39; Class N purchase at the offering (a later period). Right: third-quarter operating margin if revenue falls with costs held (estimates).</p></div>
@@ -248,7 +266,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
     <tr><td>Committed spend to October run-rate revenue <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">11.1x</td><td>900.9 / 81 ($ billions)</td><td><span class="kind d">Derived</span></td></tr>
     </tbody>
   </table></div>
-  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Nine months 2025, base</td><td class="num">-205.3%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months 2026, increment</td><td class="num">12.9%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months 2026, blended</td><td class="num">-3.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Purchases of property and equipment, nine months</td><td class="num">$925 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Prepayments for leased assets and equipment, nine months</td><td class="num">$1,955 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Class N purchase by seven partners at the offering</td><td class="num">$26.0 billion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Third quarter 2026, actual</td><td class="num">-3.34%</td><td class="num">$16,956 million</td><td class="num">Operating loss $567 million</td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Usage dips: third-quarter revenue -10%, all operating expenses held</td><td class="num">-14.8% (est.)</td><td class="num">$15,260 million</td><td class="num">Operating loss $2,263 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Deeper dip: third-quarter revenue -25%, all operating expenses held</td><td class="num">-37.8% (est.)</td><td class="num">$12,717 million</td><td class="num">Operating loss $4,806 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>October run-rate for a full quarter, third-quarter expenses held</td><td class="num">13.5% (est.)</td><td class="num">$20,250 million</td><td class="num">Operating income $2,727 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Net sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Nine months 2025, base</td><td class="num">-205.3%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months 2026, increment</td><td class="num">12.9%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months 2026, blended</td><td class="num">-3.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Purchases of property and equipment, nine months</td><td class="num">$925 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Prepayments for leased assets and equipment, nine months</td><td class="num">$1,955 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Class N purchase by seven partners at the offering</td><td class="num">$26.0 billion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Third quarter 2026, actual</td><td class="num">-3.34%</td><td class="num">$16,956 million</td><td class="num">Operating loss $567 million</td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Usage dips: third-quarter revenue -10%, all operating expenses held</td><td class="num">-14.8% (est.)</td><td class="num">$15,260 million</td><td class="num">Operating loss $2,263 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Deeper dip: third-quarter revenue -25%, all operating expenses held</td><td class="num">-37.8% (est.)</td><td class="num">$12,717 million</td><td class="num">Operating loss $4,806 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>October run-rate for a full quarter, third-quarter expenses held</td><td class="num">13.5% (est.)</td><td class="num">$20,250 million</td><td class="num">Operating income $2,727 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
   <figcaption>Sources: S1, S2. Method: Margins are operating income over revenue from the prospectus; operating income is used because net loss is dominated by fair-value changes. The absorption scenarios hold all third-quarter 2026 operating expenses fixed, since the company says compute is generally fixed in the near term; the run-rate scenario divides the October run-rate by four.</figcaption>
 </figure>
 <section class="col">
@@ -260,7 +278,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Anthropic runs one compute pool across AWS Trainium, Google TPUs, NVIDIA GPUs and AMD GPUs and moves workloads to wherever the marginal unit is most productive. In data centers, partners such as Fluidstack procure the land, power and buildings while Anthropic leases the capacity and contracts operators, and it has relied in some cases on partners who guarantee lease obligations for capacity that hosts their chips. Physically, it is a tenant and a buyer, not an owner. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
   <p>The Amazon agreement secures up to 5 gigawatts of new capacity and commits more than $100 billion over ten years to AWS technologies, with nearly 1GW of Trainium2 and Trainium3 capacity due by the end of 2026. The earlier Fluidstack program was a $50 billion investment in custom data centers in Texas and New York. Anthropic has also said it will pay 100% of the grid upgrades needed to interconnect its own data centers. <sup class="c"><a href="#s3">S3</a> <a href="#s4">S4</a> <a href="#s6">S6</a></sup></p>
 </section>
-<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Anthropic">
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Anthropic" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 4. Where Anthropic sits in an AI data center</h3>
     <p>Anthropic fills compute it rents or leases; buildings, power and most hardware belong to partners and lessors.</p></div>
@@ -276,7 +294,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <h3>The wallet Anthropic feeds</h3>
   <p>Anthropic&#39;s quarterly revenue of $17.0 billion now compares with the businesses it buys from: NVIDIA&#39;s Data Center revenue of $107.6 billion, Broadcom&#39;s AI semiconductor revenue of $16.7 billion and AMD&#39;s Data Center segment at $8.5 billion. On the platform side, AWS sold $46.0 billion and Google Cloud $30.7 billion in their latest quarters. These are revenues, not Anthropic&#39;s share of them; no source discloses what any supplier earns from Anthropic, so that wallet is left unsized. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a></sup></p>
 </section>
-<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Anthropic" data-pool-left="0,1,2,3,4,5" data-pool-right="6,7">
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Anthropic" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:&quot;USD, multi-year per unit&quot;}' data-pool-left="0,1,2,3,4,5" data-pool-right="6,7">
   <div class="fig-head">
     <div><h3>Figure 5. Where the AI dollars sit around Anthropic</h3>
     <p>Latest reported quarter revenue for the named companies, US dollar reporters; segments as each reports them; not a market size and not Anthropic&#39;s spend with them. Anthropic&#39;s commitments are multi-year stocks, shown as cells.</p></div>
@@ -284,15 +302,15 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   </div>
   <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
   <div class="plot" id="plot-4"></div>
-  <div class="cells"><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Supplier revenue from Anthropic: Not sized: no supplier or the prospectus discloses revenue earned from Anthropic</span></div></div><ul class="cpo-key"><li><b>NVIDIA Data Center, quarter revenue.</b> Co-packaged optics: No source sizes a co-packaged optics effect for a model developer; the shift that matters to Anthropic is its multi-chip pool across Trainium, TPU, NVIDIA and AMD GPUs.</li></ul>
-  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Co-packaged optics effect</th></tr></thead><tbody><tr><td>Active / system</td><td>Anthropic, quarter revenue</td><td class="num">$17.0 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>AWS segment, quarter revenue</td><td class="num">$46.0 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Google Cloud, quarter revenue</td><td class="num">$30.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>NVIDIA Data Center, quarter revenue</td><td class="num">$107.6 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>No source sizes a co-packaged optics effect for a model developer; the shift that matters to Anthropic is its multi-chip pool across Trainium, TPU, NVIDIA and AMD GPUs.</td></tr><tr><td>Passive</td><td>Broadcom AI semiconductors, quarter revenue</td><td class="num">$16.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>AMD Data Center segment, quarter revenue</td><td class="num">$8.5 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Anthropic committed compute and infrastructure spend</td><td class="num">$900.9 billion</td><td>USD, multi-year</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Anthropic leases signed, not yet commenced</td><td class="num">$451.2 billion</td><td>USD, multi-year</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Supplier revenue from Anthropic</td><td class="num">Not sized: no supplier or the prospectus discloses revenue earned from Anthropic</td><td></td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <div class="cells"><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Supplier revenue from Anthropic: Not sized: no supplier or the prospectus discloses revenue earned from Anthropic</span></div></div><ul class="cpo-key"><li><b>NVIDIA Data Center, quarter revenue.</b> Architecture shift: No source sizes a co-packaged optics effect for a model developer; the shift that matters to Anthropic is its multi-chip pool across Trainium, TPU, NVIDIA and AMD GPUs.</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Architecture shift effect</th></tr></thead><tbody><tr><td>Active / system</td><td>Anthropic, quarter revenue</td><td class="num">$17.0 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>AWS segment, quarter revenue</td><td class="num">$46.0 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Google Cloud, quarter revenue</td><td class="num">$30.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>NVIDIA Data Center, quarter revenue</td><td class="num">$107.6 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>No source sizes a co-packaged optics effect for a model developer; the shift that matters to Anthropic is its multi-chip pool across Trainium, TPU, NVIDIA and AMD GPUs.</td></tr><tr><td>Passive</td><td>Broadcom AI semiconductors, quarter revenue</td><td class="num">$16.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>AMD Data Center segment, quarter revenue</td><td class="num">$8.5 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Anthropic committed compute and infrastructure spend</td><td class="num">$900.9 billion</td><td>USD, multi-year</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Anthropic leases signed, not yet commenced</td><td class="num">$451.2 billion</td><td>USD, multi-year</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Supplier revenue from Anthropic</td><td class="num">Not sized: no supplier or the prospectus discloses revenue earned from Anthropic</td><td></td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
   <figcaption>Sources: S1, S7, S8, S9, S10, S11. Method: Here the passive layer is the compute supply chain Anthropic buys from, the active / system layer is model and cloud platforms that sell AI services, and the compute row holds Anthropic&#39;s own contracted capacity.</figcaption>
 </figure>
 <section class="col">
   <h3>Against the peer set</h3>
   <p>We group the peers in two layers that fit a model developer rather than an optical supplier. The model and cloud platform layer sells AI services to enterprises: Anthropic, which grew third-quarter revenue 1,127%, and the three clouds that resell Claude and sell rival models, AWS up 39%, Google Cloud up 103% and Azure up 48%. The compute supply layer is the silicon Anthropic rents: NVIDIA Data Center up 110%, Broadcom AI semiconductors up 221% and AMD Data Center up 97%. Anthropic&#39;s growth rate reflects a far smaller base and is not like for like. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a></sup></p>
 </section>
-<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Anthropic" data-medians='{&quot;passive&quot;:110,&quot;active_system&quot;:75.5}'>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Anthropic" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:110,&quot;active_system&quot;:75.5}'>
   <div class="fig-head">
     <div><h3>Figure 6. Peers by layer</h3>
     <p>Latest reported quarter for each company; periods differ. Growth year over year in US dollars as reported; revenue not converted and not ranked. Here the active / system layer is model and cloud platforms and the passive layer is the compute supply chain Anthropic buys from.</p></div>
@@ -311,7 +329,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Faraday&#39;s weighted signal shows the same shift. Tier-weighted coverage rose from 7.75 in January to 425.9 in November 2026. Operating coverage peaked at 181.05 in October and eased to 165.05 in November, while market commentary rose from 86.1 to 146.8 and made up 34.5% of weighted November coverage. Across the eleven months the pack holds 3,246 distinct headlines. <sup class="c"><a href="#s15">S15</a></sup></p>
   <p>Control is concentrated by design. A founder entity holds Class F stock carrying 50.1% of the votes, a long-term benefit trust elects a board majority, and Amazon and Google will hold 14.6% and 13.4% of capital stock. Investors are buying economics without control, and the largest economic holders are also suppliers. <sup class="c"><a href="#s1">S1</a></sup></p>
 </section>
-<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Anthropic">
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Anthropic" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 7. Signal velocity, weighted</h3>
     <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded as a partial month.</p></div>
@@ -458,6 +476,24 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
     if (/thousand|\dk\b/.test(s)) return n / 1000;
     return n;
   }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
   /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
   function yr(s, edge) {
     if (s == null || s === '') return null;
@@ -516,9 +552,11 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   }
 
   /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
-  function financials(fig, plot, f) {
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
     const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
-    const W = 940, H = 380, L = 52, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
     const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
     for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
@@ -534,16 +572,15 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
       el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
       el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
       const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
-      hover(hit, `<b>${esc(d.p)}</b><br>Net sales $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>Net income $${fmt(Math.round(d.n))}M<br>Net income margin ${m}%` : ''}`);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
       anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
       if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
       anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
     });
-    el('text', { x: L - 8, y: base + 36, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, 'margin');
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
   }
 
   /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
-  const LAYERS = [['passive', 'Passive layer: fiber, cable, connectivity'], ['active_system', 'Active / system layer: transceivers, lasers, optical systems']];
   const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
   function peers(fig, plot, f, node) {
     const self = (node.getAttribute('data-self') || '').toLowerCase();
@@ -552,7 +589,8 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
       const g = num(p.growth), rep = reportedOf(p);
       return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
     });
-    const groups = LAYERS.filter(([k]) => d.some((p) => p.layer === k));
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
     const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
     const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
     const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
@@ -624,12 +662,13 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
 
   /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
-  function bridge(fig, plot, f) {
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
     const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
     const panelX = (i) => i * (pw + gap);
     const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
-    head(0, 'Margin: base vs increment'); head(1, 'Capital: capex vs customer cash'); head(2, 'Absorption: margin if draws lag');
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
     const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
     const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
     const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
@@ -647,7 +686,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
         const short = String(r.k).replace(/:.*$/, '');
         wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
         const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
-        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% segment net income margin${r.ni ? `<br>Net income ${esc(r.ni)} on sales ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
         anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
       });
     }
@@ -673,13 +712,14 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
         acc += v;
       });
       if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
-      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Customer cash');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
     }
     el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
   }
 
   /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
   function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
     const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
     const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
     const unsized = f.rows.filter((r) => r.kind === 'unsized');
@@ -699,23 +739,23 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
         const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
         el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
         const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
-        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(r.layer)}${r.cpo_effect ? '<br>Co-packaged optics: ' + esc(r.cpo_effect) : ''}`);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
         anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
       });
     }
     const X0 = 600;
     if (right.length) {
       const unit = right[0].unit;
-      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `${unit.charAt(0).toUpperCase() + unit.slice(1)} per unit (company estimates)`.replace('Fibers per unit', 'Fibers per GPU'));
-      const vmax = Math.max(...right.map((r) => num(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
       right.forEach((r, i) => {
-        const cx = X0 + 62 + i * 115, v = num(r.value), top = yv(v);
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
         const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
         if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
         rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
-        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, String(v));
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
         wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
-        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(r.cpo_effect) : ''}`);
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
         anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
       });
     }

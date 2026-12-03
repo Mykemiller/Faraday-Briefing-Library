@@ -145,6 +145,24 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
 .cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
 .cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
 @media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
 </style>
 </head>
 <body class="standard">
@@ -170,7 +188,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
 <header class="lead col">
   <p class="kicker">Company Briefing · NVIDIA</p>
   <p class="thesis">NVIDIA&#39;s AI franchise is still compounding: third-quarter revenue doubled and each incremental dollar carried roughly three quarters of a dollar of operating profit. What has changed is how the demand is secured. NVIDIA now pre-buys years of memory, guarantees data center leases for customers that cannot yet borrow on their own, and invests in the labs it sells to. Its order book is increasingly its own balance sheet.</p>
-  <p class="byline">Faraday Intelligence desk · Faraday Intelligence · Evidence cut-off 2026-12-02 · 18 sources: 18 primary, 0 secondary · Estimates are labelled</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-02 · 18 sources: 18 primary, 0 secondary · Estimates are labelled</p>
 </header>
 
 <section class="tiles" aria-label="At a glance">
@@ -190,7 +208,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>The guarantees phase in building by building as each becomes ready for service, with the first expected in fiscal 2029, and each declines over its 20-year lease as OpenAI pays rent. An obligation ends at the earliest of the 20th anniversary of its lease, OpenAI reaching a satisfactory credit rating, or other customary events. NVIDIA also agreed to invest $1.5B in SB Energy. Across all arrangements the maximum gross exposure is $118.0 billion, and NVIDIA says it has made no payments under its guarantees to date. <sup class="c"><a href="#s2">S2</a> <a href="#s6">S6</a> <a href="#s7">S7</a></sup></p>
   <p>Neocloud agreements add up to $32 billion of further commitments, which take effect only if the neoclouds secure financing and the related capacity is deployed and accepted. Under them NVIDIA earns revenue on the upfront sale of infrastructure and may share in the revenue the neoclouds earn from their own customers. Every one of these numbers is a ceiling: the $105 billion is a cap, the neocloud figure is a maximum that can be reduced or eliminated, and no customer agreement in these filings publishes a minimum purchase obligation. <sup class="c"><a href="#s2">S2</a></sup></p>
 </section>
-<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="NVIDIA">
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="NVIDIA" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 1. Commitments, guarantees and deals</h3>
     <p>Each row starts at its announcement or measurement date. Solid bars show a disclosed term; fading bars mark terms not published. Dollar values are ceilings or totals as disclosed, not minimum purchases.</p></div>
@@ -209,7 +227,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Operating income was $77.5 billion in the quarter, an operating margin of 66.9%, up from $36.0 billion a year earlier. Operating expenses grew 57% from a year ago, driven by compute infrastructure and employee costs, but far more slowly than revenue. Net income is a noisier measure: gains from equity securities in the first nine months equalled 13.9% of nine-month GAAP net income, profit from marking investments rather than selling products. This briefing uses operating income for the unit economics for that reason. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
   <p>Cash generation is enormous but is now being recycled. Free cash flow was $43.8 billion in the quarter. NVIDIA returned a record $28.1 billion to shareholders through buybacks and dividends, raised its repurchase authorization by $150 billion in September, and had $227.3 billion remaining, which it plans to use through fiscal 2028. It also raised debt: a June notes offering included tranches at coupons from 4.250% to 4.950%. Cash, cash equivalents and marketable debt securities were $53.5 billion, down from $56.7 billion a year earlier. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s11">S11</a></sup></p>
 </section>
-<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="NVIDIA">
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="NVIDIA" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 2. Revenue and net income, by fiscal quarter</h3>
     <p>$ millions. Fiscal quarters end in late April, July, October and January. Net income from the first quarter of fiscal 2027 includes large gains from equity securities, so it overstates operating profit growth; the figure under each quarter is net income margin, Faraday arithmetic on the reported figures.</p></div>
@@ -229,7 +247,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Taking capital spending plus the receivables and inventory build as the incremental capital, the nine-month gain in operating income of $108.7 billion implies a pre-tax incremental return of about 156%, or about 129% after tax at the nine-month effective rate. These are estimates on a same-period basis and exclude the guarantees, which are off balance sheet and have not been drawn. Customer funding of NVIDIA&#39;s capital spending is not disclosed and there is no sign of it; the flow runs the other way. Purchases of equity securities were $58.1 billion over nine months, 6.6x capital spending. <sup class="c"><a href="#s1">S1</a></sup></p>
   <p>The absorption scenarios test what happens if demand stalls against fixed operating costs. If third-quarter sales fell 10% and profit fell at the 74.5% rate at which it rose, operating margin would drop to about 66.1% (estimate); a 25% fall would take it to about 64.4% (estimate). Separately, the fourth-quarter guidance midpoint, with gross margin at 71.5% and operating expenses of $11.0 billion, implies an operating margin of about 63.0% (estimate). The real downside is less the margin than the commitments: supply commitments now equal 1.08x the last four quarters of revenue, and maximum guarantee exposure is 32.6% of it. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
 </section>
-<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="NVIDIA">
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="NVIDIA" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
     <p>Left: operating margin on the base and on the increment, first nine months. Centre: nine-month capital spending; no customer or partner funding is disclosed. Right: operating margin if sales fall against the third-quarter run rate (estimates).</p></div>
@@ -250,7 +268,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
     <tr><td>Purchases of equity securities to capital spending, nine months <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">6.6x</td><td>58,100 / 8,856</td><td><span class="kind d">Derived</span></td></tr>
     </tbody>
   </table></div>
-  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Nine months fiscal 2026, base</td><td class="num">58.2%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months fiscal 2027, increment</td><td class="num">74.5%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months fiscal 2027, blended</td><td class="num">66.3%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, nine months ($ millions)</td><td class="num">8856</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Third quarter fiscal 2027, actual (operating income)</td><td class="num">66.9%</td><td class="num">115844</td><td class="num">77520</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Demand pauses: sales -10% against the third-quarter run rate, operating income in the income column</td><td class="num">66.1% (est.)</td><td class="num">$104,260 million</td><td class="num">$68,887 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Deeper pause: sales -25% against the third-quarter run rate, operating income in the income column</td><td class="num">64.4% (est.)</td><td class="num">$86,883 million</td><td class="num">$55,938 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Fourth-quarter guidance midpoint: gross margin 71.5%, operating expenses as guided</td><td class="num">63.0% (est.)</td><td class="num">$130.0 billion</td><td class="num">$81.95 billion</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Net sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Nine months fiscal 2026, base</td><td class="num">58.2%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months fiscal 2027, increment</td><td class="num">74.5%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months fiscal 2027, blended</td><td class="num">66.3%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, nine months ($ millions)</td><td class="num">8856</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Third quarter fiscal 2027, actual (operating income)</td><td class="num">66.9%</td><td class="num">115844</td><td class="num">77520</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Demand pauses: sales -10% against the third-quarter run rate, operating income in the income column</td><td class="num">66.1% (est.)</td><td class="num">$104,260 million</td><td class="num">$68,887 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Deeper pause: sales -25% against the third-quarter run rate, operating income in the income column</td><td class="num">64.4% (est.)</td><td class="num">$86,883 million</td><td class="num">$55,938 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Fourth-quarter guidance midpoint: gross margin 71.5%, operating expenses as guided</td><td class="num">63.0% (est.)</td><td class="num">$130.0 billion</td><td class="num">$81.95 billion</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
   <figcaption>Sources: S1. Method: Margins are operating income over revenue from the quarterly releases; operating income is used because net income includes equity-security gains. The absorption scenarios assume operating income falls at the 74.5% nine-month incremental rate at which it rose; the guidance scenario uses the midpoint of guided gross margin and guided operating expenses. Absorption rows show operating income in the income column.</figcaption>
 </figure>
 <section class="col">
@@ -263,7 +281,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Capacity is being secured upstream. NVIDIA announced plans with Amkor Technology, IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics, Siliconware Precision Industries and Unimicron to scale packaging, substrate and test capacity, and with Cisco on USFP, a new optical-module form factor for AI networks. Inventory rose to $39.7 billion from $31.6 billion in a quarter to support the Rubin ramp, and the $390 billion supply book is mostly memory, the input most likely to constrain shipments. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
   <p>Downstream, NVIDIA has stepped into the building itself. At PORTS-Pike it has secured land, power and shell for 4.25 gigawatts that will exclusively host NVIDIA infrastructure, and it describes securing land, power and shell as the next critical phase of the buildout. NVIDIA does not build the power train, cooling plant or shell; it sets the reference design and, where a customer&#39;s balance sheet is too thin, guarantees the lease. <sup class="c"><a href="#s2">S2</a> <a href="#s6">S6</a> <a href="#s7">S7</a></sup></p>
 </section>
-<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="NVIDIA">
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="NVIDIA" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 4. Where NVIDIA plays in an AI factory</h3>
     <p>NVIDIA supplies the compute, the rack-scale fabric and the network, and now guarantees some of the buildings; power, cooling, fiber and the shell come from others.</p></div>
@@ -280,7 +298,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>In the named peer set NVIDIA&#39;s Data Center revenue of $107.6 billion in a single quarter dwarfs every adjacent pool: Broadcom&#39;s AI semiconductor revenue was $16.7 billion, Micron&#39;s Cloud Memory business unit $16.3 billion, AMD&#39;s Data Center segment $8.5 billion, Amphenol&#39;s Communications Solutions segment $6.58 billion and Corning&#39;s Optical Communications segment $2.38 billion. Revenue per gigawatt of AI factory is not sized: no source gives NVIDIA&#39;s content per gigawatt, although the PORTS-Pike filings give both the gigawatts and the guarantee cap. <sup class="c"><a href="#s1">S1</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s15">S15</a> <a href="#s16">S16</a> <a href="#s17">S17</a></sup></p>
   <p>Co-packaged optics is the architecture shift to watch at the edges of this wallet. As scale-up links move from copper to optics, optical content per rack rises, which favours fiber and module suppliers, while moving the optical engine into the switch package shifts part of the pluggable-module value toward whoever sells the switch. NVIDIA sells the switch and is co-defining the next module form factor with Cisco, so it is positioned to capture rather than cede that value. <sup class="c"><a href="#s1">S1</a> <a href="#s17">S17</a></sup></p>
 </section>
-<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="NVIDIA" data-pool-left="0,1,2,3,6" data-pool-right="7">
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="NVIDIA" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:&quot;USD, multi-year commitment per unit&quot;}' data-pool-left="0,1,2,3,6" data-pool-right="7">
   <div class="fig-head">
     <div><h3>Figure 5. Where the AI infrastructure dollars sit, and what co-packaged optics does to them</h3>
     <p>Latest reported quarter revenue in the named peer set, US dollar reporters; segments as each company reports them; not a market size. Content per gigawatt is not sized: no source gives NVIDIA revenue per gigawatt.</p></div>
@@ -288,8 +306,8 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   </div>
   <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
   <div class="plot" id="plot-4"></div>
-  <div class="cells"><div class="cell"><span class="kind d">Derived</span><b>$16.3 billion</b><span class="it">Micron Cloud Memory business unit, quarter revenue · Passive</span></div><div class="cell"><span class="kind d">Derived</span><b>$6.58 billion</b><span class="it">Amphenol Communications Solutions, quarter revenue · Passive</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">NVIDIA content per gigawatt of AI factory: not sized: no source gives NVIDIA revenue per gigawatt</span></div></div><ul class="cpo-key"><li><b>NVIDIA Data Center, quarter revenue.</b> Co-packaged optics: Scale-up links move to optics; NVIDIA sells the switch the optical engine moves into</li><li><b>Broadcom AI semiconductor, quarter revenue.</b> Co-packaged optics: Custom accelerators and Ethernet switching compete for the same rack budget</li><li><b>Corning Optical Communications, quarter revenue.</b> Co-packaged optics: Fiber count rises with optical links; part of pluggable-module value moves into the switch package</li></ul>
-  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Co-packaged optics effect</th></tr></thead><tbody><tr><td>Compute</td><td>NVIDIA Data Center, quarter revenue</td><td class="num">$107.6 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Scale-up links move to optics; NVIDIA sells the switch the optical engine moves into</td></tr><tr><td>Compute</td><td>AMD Data Center segment, quarter revenue</td><td class="num">$8.5 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Broadcom AI semiconductor, quarter revenue</td><td class="num">$16.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Custom accelerators and Ethernet switching compete for the same rack budget</td></tr><tr><td>Active / system</td><td>Marvell, quarter revenue (whole company)</td><td class="num">$3.155 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Micron Cloud Memory business unit, quarter revenue</td><td class="num">$16.3 billion</td><td>USD</td><td><span class="kind d">Derived</span></td><td></td></tr><tr><td>Passive</td><td>Amphenol Communications Solutions, quarter revenue</td><td class="num">$6.58 billion</td><td>USD</td><td><span class="kind d">Derived</span></td><td></td></tr><tr><td>Passive</td><td>Corning Optical Communications, quarter revenue</td><td class="num">$2.38 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Fiber count rises with optical links; part of pluggable-module value moves into the switch package</td></tr><tr><td>Passive</td><td>NVIDIA supply and capacity commitments to suppliers</td><td class="num">$390 billion</td><td>USD, multi-year commitment</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>NVIDIA content per gigawatt of AI factory</td><td class="num">not sized: no source gives NVIDIA revenue per gigawatt</td><td>USD per GW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <div class="cells"><div class="cell"><span class="kind d">Derived</span><b>$16.3 billion</b><span class="it">Micron Cloud Memory business unit, quarter revenue · Passive</span></div><div class="cell"><span class="kind d">Derived</span><b>$6.58 billion</b><span class="it">Amphenol Communications Solutions, quarter revenue · Passive</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">NVIDIA content per gigawatt of AI factory: not sized: no source gives NVIDIA revenue per gigawatt</span></div></div><ul class="cpo-key"><li><b>NVIDIA Data Center, quarter revenue.</b> Architecture shift: Scale-up links move to optics; NVIDIA sells the switch the optical engine moves into</li><li><b>Broadcom AI semiconductor, quarter revenue.</b> Architecture shift: Custom accelerators and Ethernet switching compete for the same rack budget</li><li><b>Corning Optical Communications, quarter revenue.</b> Architecture shift: Fiber count rises with optical links; part of pluggable-module value moves into the switch package</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Architecture shift effect</th></tr></thead><tbody><tr><td>Compute</td><td>NVIDIA Data Center, quarter revenue</td><td class="num">$107.6 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Scale-up links move to optics; NVIDIA sells the switch the optical engine moves into</td></tr><tr><td>Compute</td><td>AMD Data Center segment, quarter revenue</td><td class="num">$8.5 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Broadcom AI semiconductor, quarter revenue</td><td class="num">$16.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Custom accelerators and Ethernet switching compete for the same rack budget</td></tr><tr><td>Active / system</td><td>Marvell, quarter revenue (whole company)</td><td class="num">$3.155 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Micron Cloud Memory business unit, quarter revenue</td><td class="num">$16.3 billion</td><td>USD</td><td><span class="kind d">Derived</span></td><td></td></tr><tr><td>Passive</td><td>Amphenol Communications Solutions, quarter revenue</td><td class="num">$6.58 billion</td><td>USD</td><td><span class="kind d">Derived</span></td><td></td></tr><tr><td>Passive</td><td>Corning Optical Communications, quarter revenue</td><td class="num">$2.38 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Fiber count rises with optical links; part of pluggable-module value moves into the switch package</td></tr><tr><td>Passive</td><td>NVIDIA supply and capacity commitments to suppliers</td><td class="num">$390 billion</td><td>USD, multi-year commitment</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>NVIDIA content per gigawatt of AI factory</td><td class="num">not sized: no source gives NVIDIA revenue per gigawatt</td><td>USD per GW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
   <figcaption>Sources: S1, S2, S12, S13, S14, S15, S16, S17. Method: Reported quarter revenue from each company&#39;s results release; Micron and Amphenol converted from $ millions to $ billions. Supply commitments are a multi-year stock, shown as a cell, not a bar.</figcaption>
 </figure>
 <section class="col">
@@ -297,7 +315,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Peers are grouped by layer: compute and system vendors that compete for the accelerator and switch budget, and the supply layer of memory, interconnect and fiber that sells into NVIDIA-class systems. In the compute layer NVIDIA&#39;s Data Center growth of 110% compares with 97% for AMD&#39;s Data Center segment, 221% for Broadcom&#39;s AI semiconductor revenue and 75% for Marvell&#39;s data center business. Broadcom guides AI semiconductor revenue to $21.7 billion next quarter, up 236%, the clearest evidence that custom accelerators are taking a growing share of incremental spend even as NVIDIA grows. <sup class="c"><a href="#s1">S1</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s14">S14</a></sup></p>
   <p>The supply layer is growing faster still where it is scarce. Micron&#39;s Cloud Memory business unit grew 258.4% and its total quarterly revenue reached $54.23 billion against $11.32 billion a year earlier; Amphenol&#39;s Communications Solutions segment grew 98.9%, and Corning&#39;s Optical Communications segment 44%. That is the other side of NVIDIA&#39;s $390 billion supply book: memory makers are capturing pricing power that NVIDIA&#39;s guided gross margin step-down partly reflects. Growth rates are each company&#39;s latest reported quarter and are not like-for-like periods. <sup class="c"><a href="#s2">S2</a> <a href="#s15">S15</a> <a href="#s16">S16</a> <a href="#s17">S17</a></sup></p>
 </section>
-<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="NVIDIA" data-medians='{&quot;passive&quot;:98.9,&quot;active_system&quot;:103.5}'>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="NVIDIA" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:98.9,&quot;active_system&quot;:103.5}'>
   <div class="fig-head">
     <div><h3>Figure 6. Peers by layer</h3>
     <p>Latest reported quarter for each company; periods differ. Growth year over year in US dollars as reported; revenue not converted and not ranked. Here the passive layer is the supply layer (memory, interconnect, fiber) and the active / system layer is compute and accelerator vendors.</p></div>
@@ -316,7 +334,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>The matter is not closed. A committee of independent directors, formed after reporting that Mr. Huang had been the target of a foreign intelligence effort, will proceed to conclusion with independent counsel. The board has also formed a National Security and Export Control Committee and is searching for a new Chief Compliance Officer, and NVIDIA says it continues to cooperate with ongoing government investigations and inquiries. China remains outside the outlook: third-quarter Hopper shipments to China were $2.4 billion and guidance assumes no China Data Center compute revenue. <sup class="c"><a href="#s10">S10</a> <a href="#s2">S2</a></sup></p>
   <p>Faraday&#39;s signal record shows the shift. Distinct headlines about NVIDIA rose from 325 in January to 2,281 in November. Weighted by source tier, operating news still dominates, but the ratio of operating to market commentary fell from 7.6x in January to 2.42x in November, as market commentary climbed from 15.5 to 180.6 weighted items. Attention has moved from what NVIDIA ships to how it is governed and financed. <sup class="c"><a href="#s18">S18</a></sup></p>
 </section>
-<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="NVIDIA">
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="NVIDIA" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 7. Signal velocity, weighted</h3>
     <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded as a partial month.</p></div>
@@ -346,7 +364,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
     <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>The operating case is intact: a 74.5% incremental operating margin and capital spending of 3.0% of revenue. The risk has moved to the balance sheet and governance. Maximum guarantee exposure of $118.0 billion equals 32.6% of trailing revenue, 13.9% of nine-month net income came from equity gains, and the independent investigation has no published end date. A 25% sales fall would still leave about 64.4% operating margin (estimate). <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s10">S10</a></sup></p></div>
     <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>NVIDIA&#39;s growth of 110% is not the fastest in the stack: Broadcom&#39;s AI semiconductors grew 221% and Micron&#39;s Cloud Memory unit 258.4%. The opening for rivals is buyers who want a second source or cannot get NVIDIA financing; the threat is that NVLink Fusion and DSX reference designs pull custom silicon, optics and buildings into NVIDIA&#39;s system, where NVIDIA sets the specification and takes a share. <sup class="c"><a href="#s1">S1</a> <a href="#s13">S13</a> <a href="#s15">S15</a></sup></p></div>
   </div>
-  <p class="basis col">Incremental operating margin of 74.5% over nine months; capital spending of 3.0% of revenue; supply commitments of 1.08x trailing revenue; guarantees not yet drawn; CEO resigned and was reinstated within eleven days while an independent committee investigation continues. This is market intelligence, not investment advice. Confidence: moderate. This is market intelligence, not investment advice.</p>
+  <p class="basis col">Incremental operating margin of 74.5% over nine months; capital spending of 3.0% of revenue; supply commitments of 1.08x trailing revenue; guarantees not yet drawn; CEO resigned and was reinstated within eleven days while an independent committee investigation continues. Confidence: moderate. This is market intelligence, not investment advice.</p>
 </section>
 
 <div class="dbl"></div>
@@ -466,6 +484,24 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
     if (/thousand|\dk\b/.test(s)) return n / 1000;
     return n;
   }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
   /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
   function yr(s, edge) {
     if (s == null || s === '') return null;
@@ -524,9 +560,11 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   }
 
   /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
-  function financials(fig, plot, f) {
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
     const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
-    const W = 940, H = 380, L = 52, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
     const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
     for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
@@ -542,16 +580,15 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
       el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
       el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
       const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
-      hover(hit, `<b>${esc(d.p)}</b><br>Net sales $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>Net income $${fmt(Math.round(d.n))}M<br>Net income margin ${m}%` : ''}`);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
       anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
       if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
       anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
     });
-    el('text', { x: L - 8, y: base + 36, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, 'margin');
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
   }
 
   /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
-  const LAYERS = [['passive', 'Passive layer: fiber, cable, connectivity'], ['active_system', 'Active / system layer: transceivers, lasers, optical systems']];
   const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
   function peers(fig, plot, f, node) {
     const self = (node.getAttribute('data-self') || '').toLowerCase();
@@ -560,7 +597,8 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
       const g = num(p.growth), rep = reportedOf(p);
       return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
     });
-    const groups = LAYERS.filter(([k]) => d.some((p) => p.layer === k));
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
     const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
     const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
     const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
@@ -632,12 +670,13 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
 
   /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
-  function bridge(fig, plot, f) {
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
     const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
     const panelX = (i) => i * (pw + gap);
     const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
-    head(0, 'Margin: base vs increment'); head(1, 'Capital: capex vs customer cash'); head(2, 'Absorption: margin if draws lag');
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
     const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
     const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
     const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
@@ -655,7 +694,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
         const short = String(r.k).replace(/:.*$/, '');
         wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
         const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
-        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% segment net income margin${r.ni ? `<br>Net income ${esc(r.ni)} on sales ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
         anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
       });
     }
@@ -681,13 +720,14 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
         acc += v;
       });
       if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
-      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Customer cash');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
     }
     el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
   }
 
   /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
   function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
     const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
     const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
     const unsized = f.rows.filter((r) => r.kind === 'unsized');
@@ -707,23 +747,23 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
         const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
         el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
         const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
-        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(r.layer)}${r.cpo_effect ? '<br>Co-packaged optics: ' + esc(r.cpo_effect) : ''}`);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
         anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
       });
     }
     const X0 = 600;
     if (right.length) {
       const unit = right[0].unit;
-      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `${unit.charAt(0).toUpperCase() + unit.slice(1)} per unit (company estimates)`.replace('Fibers per unit', 'Fibers per GPU'));
-      const vmax = Math.max(...right.map((r) => num(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
       right.forEach((r, i) => {
-        const cx = X0 + 62 + i * 115, v = num(r.value), top = yv(v);
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
         const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
         if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
         rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
-        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, String(v));
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
         wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
-        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(r.cpo_effect) : ''}`);
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
         anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
       });
     }
