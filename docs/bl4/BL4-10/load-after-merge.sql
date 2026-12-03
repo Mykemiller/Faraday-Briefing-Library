@@ -56,6 +56,14 @@ with v (subject_type, subject_key, briefing_id, version, tier, as_of, g1_result,
   -- ('sector', 'D1', 'fabbed91-2811-4664-b2e7-1e3ac8015377'::uuid, 1, 'standard', '2026-12-03'::date, 'PASS',
   --  null, 'docs/bl4/topics/chips-density/chips-density.html',
   --  'docs/bl4/topics/chips-density/spec.json', '<html md5>', '<spec md5>'),
+  -- BEGIN generated rows (scripts/bl4/fill-load-after-merge.mjs)
+  ('jurisdiction', 'US-GA', 'c76af9f3-2767-40e1-ae51-594a06395f4e'::uuid, 1, 'standard', '2026-12-03'::date, 'PASS',
+   'd9bcbd93-4b21-4217-97cc-3632eb4515df'::uuid, 'docs/bl4/states/ga/ga.html', 'docs/bl4/states/ga/spec.json', 'cbfa767cb146d7d9b347f437d92fa555', '26fa12303a150c3a36e2bf0d7e5c3715'),
+  ('jurisdiction', 'US-TX', '0f7921e2-9d6e-40c4-b578-452f272be459'::uuid, 1, 'standard', '2026-12-03'::date, 'PASS',
+   'fe8e5c48-2d44-43af-86b5-39b29029a16b'::uuid, 'docs/bl4/states/tx/tx.html', 'docs/bl4/states/tx/spec.json', '74e1ab0f6c85b3c16afe41f63b09afbb', '237a2c47aa473f6a318a31d8d4228157'),
+  ('jurisdiction', 'US-VA', 'dc4a5cb3-d1e1-4f80-9338-e652480576e5'::uuid, 1, 'standard', '2026-12-03'::date, 'PASS',
+   '5a2f2518-a277-434d-9337-9b537d8728be'::uuid, 'docs/bl4/states/va/va.html', 'docs/bl4/states/va/spec.json', 'bbb0fd5d7f9a990adc206a4e54f3f906', '0f38d0aaba46765fa7bfb9d52d596284'),
+  -- END generated rows
   (null::text, null::text, null::uuid, null::int, null::text, null::date, null::text, null::uuid,
    null::text, null::text, null::text, null::text)   -- placeholder: filtered out below; delete once rows are added
 ),
