@@ -298,3 +298,21 @@ type `jurisdiction`, tier `standard`, and gates in order `PACK`, `SPEC`, `G1-AUT
 
 Follow `agent-brief-cloud.md` § Report back (≤ 250 words). Add the momentum call per tier, and which officials
 sources you fetched (with http status).
+
+## Overnight lessons (from VA 96, TX 96, GA 89 — 2026-12-03)
+Each of these cost a first G1 attempt; get them right the first time.
+- `source_unusable`: never cite a site home page or any `/search/` URL (PUC/PSC docket search pages count).
+  Fetch the filed document itself (docket item PDF via `r.jina.ai` / `abf_http_get`) and cite that.
+- `number_mismatch`: every dollar figure, MW figure and rounded percentage in prose needs an excerpt that
+  prints it or a derived entry within 1%. Road names and dates read as numbers too ("Interstate 95",
+  "November 24") — put them in an excerpt or reword.
+- `future_dated`: no prose date after `as_of`; scheduled events are written as "scheduled for …" only when
+  an excerpt says so.
+- `scaffolding_in_body`: no template placeholders or editor notes left in body text.
+- `rb_fetch_text` often returns only a title on state government sites: fall back to `extensions.http_get`
+  (curlopt timeout), the legislature's public API, or the `r.jina.ai` reader. Say which in `_note`.
+- Renderer known issues (do not try to fix; mention in run.md): the energy figure labels capacity shares as
+  "share of in-state output"; the water figure's share column renders empty; footprint shows 0 where the
+  source has no yearly values.
+- Send Albert the exact `albert-text.mjs` output. Prefix every scratch file with your state code.
+- Do not call Notion: write gate lines to run.md under "## Notion lines" and repeat them in your report.
