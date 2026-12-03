@@ -50,16 +50,44 @@ export function anchoredNumbers(spec) {
   return out;
 }
 
+// Unit and written precision of one extracted figure, read from its raw spelling.
+const CURRENCY = { $: "USD", "€": "EUR", "£": "GBP" };
+const SCALE_OF = /\s?(%|percent|[Tt]rillion|[Bb]illion|[Mm]illion|[Tt]housand|bn|mn|tn|B|M|K|T|k|x|×)$/;
+function figureShape(n) {
+  const raw = String(n.raw);
+  const cur = CURRENCY[raw.trim()[0]];
+  const suf = (raw.match(SCALE_OF) ?? [])[1];
+  const unit = cur ?? (suf === "%" || suf === "percent" ? "%" : suf === "x" || suf === "×" ? "x" : "");
+  const digits = raw.replace(SCALE_OF, "").replace(/[^0-9.]/g, "");
+  const [int, dec = ""] = digits.split(".");
+  const scale = n.base ? n.value / n.base : 1;
+  const sig = (int.replace(/^0+/, "") + dec).replace(/^0+/, "").length;
+  // step = the value of the last written digit, in the figure's scaled units ($2.38B -> 1e7, $2,379 million -> 1e6)
+  return { unit, step: 10 ** -dec.length * scale, sig };
+}
+
+/** Two figures mean the same number: the same bare figure (so "$585M" equals "$585 million" and a financials
+ *  row of 1355 equals "$1,355 million"), or, when they share a unit, the more precise one rounded to the
+ *  precision of the rounder one ($2,379 million -> $2.38B; 79.1% -> 79%). Rounding only applies when the
+ *  rounder figure keeps at least two significant digits, so "$2B" vs "$2.4B" still shows as a change. */
+export function sameFigure(x, y) {
+  if (Number(x.base.toPrecision(6)) === Number(y.base.toPrecision(6))) return true;
+  const fx = figureShape(x), fy = figureShape(y);
+  if (fx.unit !== fy.unit) return false;
+  const coarse = fx.step >= fy.step ? fx : fy;
+  if (coarse.sig < 2) return false;
+  const q = (v) => Math.round(v / coarse.step + Math.sign(v) * 1e-9);
+  return q(x.value) === q(y.value);
+}
+
 /** Every number that differs between two specs: anchored first, then the overall leftovers. */
 export function numberDiff(prev, cur) {
   const a = anchoredNumbers(prev), b = anchoredNumbers(cur);
   const changed = [];
   for (const [k, nb] of b) {
     const na = a.get(k);
-    // Compared on the bare figure (scale words and units dropped), so "$585M" equals "$585 million" and a
-    // financials row of 1355 equals "$1,355 million"; a real change in the figure still shows.
-    const sig = (ns) => ns.map((n) => String(Number(n.base.toPrecision(6)))).join("|");
-    if (na && sig(na) !== sig(nb)) changed.push({ anchor: k, before: na.map((n) => n.raw).join(", "), after: nb.map((n) => n.raw).join(", ") });
+    const same = na && na.length === nb.length && na.every((n, i) => sameFigure(n, nb[i]));
+    if (na && !same) changed.push({ anchor: k, before: na.map((n) => n.raw).join(", "), after: nb.map((n) => n.raw).join(", ") });
   }
   const bag = (spec) => {
     const m = new Map();
