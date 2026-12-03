@@ -64,6 +64,9 @@ export async function directorAccess(ctx: DirectorContext): Promise<DirectorAcce
 
 async function guarded(ctx: DirectorContext, id: string, act: (email: string) => Promise<ActionResult>): Promise<ActionResult> {
   const access = await directorAccess(ctx);
+  // A signed-out (or expired-session) click is not a reviewer refusal: say so, so a real reviewer
+  // knows to reload instead of being told they are off the list.
+  if (access.reason === "no_identity") return { ok: false, reason: "signed_out" };
   if (!access.allowed || !access.email) return { ok: false, reason: "not_authorized" };
   if (!UUID_RE.test(id ?? "")) return { ok: false, reason: "bad_id" };
   try {

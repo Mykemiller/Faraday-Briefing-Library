@@ -79,6 +79,7 @@ export const STATE_LABEL: Record<DirectorState, string> = {
 export function reasonText(reason: string): string {
   const map: Record<string, string> = {
     not_authorized: "You are not on the reviewer list for this room.",
+    signed_out: "Your sign-in expired before this reached the server. Reload the page and try again; nothing was changed.",
     not_confirmed: "Publishing needs an explicit confirmation.",
     not_found: "That briefing is no longer in the queue.",
     no_briefing_row: "This briefing has no library row to publish yet.",
