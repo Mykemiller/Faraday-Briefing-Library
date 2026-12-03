@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chips &amp; Density: memory, not logic, now sets the pace of the AI build · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+
+.cover-mark{width:3.5in;max-width:100%;display:grid;align-content:center;justify-items:start;gap:6px;border-left:3px solid var(--gold);padding:10px 0 10px 18px}
+.cover-mark .mk-code{font:600 64px/1 var(--serif);letter-spacing:.06em;color:var(--gold-light)}
+.cover-mark .mk-name{font:500 14px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#C9D6C7}
+.calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0 6px}
+.call{border:1px solid var(--hair);background:var(--surface);padding:12px 14px;font-size:14px}
+.call h4{margin:0 0 4px;font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.call b{display:block;font:600 20px/1.2 var(--serif);margin-bottom:6px;text-transform:capitalize}
+.call.tailwind b{color:var(--series-a)}.call.mixed b{color:var(--series-b)}.call.headwind b{color:var(--amber)}
+</style>
+</head>
+<body class="standard profile-topic-sector">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Sector Briefing · Standard tier</p>
+    <h1>Chips &amp; Density: memory, not logic, now sets the pace of the AI build</h1>
+    <p class="csub">Accelerators are sold by the gigawatt, memory is sold out, and the chip makers are financing their own demand</p>
+    <p class="punch">NVIDIA&#39;s supply commitments jumped to $390 billion, mostly memory, as buyers contract for accelerators by the gigawatt, so whoever controls memory and leading-edge wafers now decides how fast capacity arrives.</p>
+   </div>
+   <div class="cover-mark" id="cover-mark" aria-label="Chips &amp; Density"><span class="mk-name">Chips &amp; Density</span></div>
+  </div>
+  <div class="cover-foot"><span><b>3 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-03</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">01 · Thesis · Sector Briefing · Chips &amp; Density</p>
+  <p class="thesis">The pace of the AI build is now set by chips, and increasingly by the memory and wafers around them. Through 2027 the suppliers that hold long-dated supply and capacity contracts, led by NVIDIA, the memory makers and Broadcom&#39;s custom silicon, should keep their pricing power, while buyers without allocations wait. The view fails if HBM supply loosens before 2027 or if the largest buyers slow their gigawatt commitments.</p>
+  <p class="byline">Faraday Intelligence topics desk · Evidence cut-off 2026-12-03 · 25 sources: 22 primary, 3 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$107.6 billion</b><span>NVIDIA Data Center revenue in one quarter, up 110% <sup class="c"><a href="#s2">S2</a></sup></span></div>
+  <div class="tile"><b>$390 billion</b><span>NVIDIA supply commitments, mostly memory, up from $279 billion a quarter earlier <sup class="c"><a href="#s3">S3</a></sup></span></div>
+  <div class="tile"><b>$16.7 billion</b><span>Broadcom AI semiconductor revenue in one quarter, up 221% <sup class="c"><a href="#s9">S9</a></sup></span></div>
+  <div class="tile"><b>6 gigawatts</b><span>each of AMD&#39;s deployment agreements with Meta and with OpenAI <sup class="c"><a href="#s7">S7</a> <a href="#s8">S8</a></sup></span></div>
+</section>
+
+
+<div class="dbl"></div>
+<section class="col" data-section="market">
+  <h2><span class="n">02 · The market</span>Data center chip spending runs through a handful of suppliers</h2>
+  <p>Chips &amp; Density is the Sector where the AI build starts. Every data center decision downstream, from power per rack to cooling to the size of a campus, follows from which accelerators are installed and how many. The spending is already very large. In their latest quarters NVIDIA reported Data Center revenue of $107.6 billion, Broadcom AI semiconductor revenue of $16.7 billion, AMD Data Center revenue of $8.5 billion and Intel Data Center and AI revenue of $7.3 billion. Together that is $140.1 billion of quarterly data center chip revenue at four companies, and NVIDIA alone accounts for about 76.8% of it. The quarters do not line up exactly, because the four companies keep different fiscal calendars, but the ranking is clear. <sup class="c"><a href="#s2">S2</a> <a href="#s9">S9</a> <a href="#s4">S4</a> <a href="#s17">S17</a></sup></p>
+  <p>Growth is fastest where the challenger and custom silicon sits. NVIDIA&#39;s Data Center revenue grew 110% year over year, AMD&#39;s 97%, Intel&#39;s Data Center and AI revenue 78% and Marvell&#39;s data center revenue 75%. Broadcom&#39;s AI semiconductor revenue grew 221%, and it guided to $21.7 billion for the next quarter, up 236%. NVIDIA guided to $130.0 billion of total revenue and AMD to approximately $17 billion. The leader is still compounding from a very large base, while the challengers grow faster from smaller ones. <sup class="c"><a href="#s2">S2</a> <a href="#s4">S4</a> <a href="#s9">S9</a> <a href="#s17">S17</a> <a href="#s19">S19</a></sup></p>
+  <p>Behind the accelerator makers sit the foundry and memory suppliers, whose revenue now moves with the same cycle. TSMC reported third-quarter revenue of $46.72 billion, up 41.2% in US dollars, with 7-nanometer and more advanced technologies at 79% of wafer revenue. Micron&#39;s fiscal fourth-quarter revenue was $54.23 billion against $11.32 billion a year earlier, and Samsung&#39;s Memory Business set all-time highs for quarterly revenue and operating profit. The upstream suppliers are no longer a cost line in this Sector; they are a second profit pool. <sup class="c"><a href="#s15">S15</a> <a href="#s14">S14</a> <a href="#s16">S16</a></sup></p>
+  <p>Faraday recorded 1,161 signals in this Sector in the 90 days to 3 December 2026. GPU Architecture &amp; Roadmap dominates with 728, followed by Competing Silicon &amp; Merchant Accelerators with 88 and Hyperscaler-Class Silicon &amp; Custom Accelerators with 45. Memory (HBM &amp; Next-Gen) has 36 and Advanced Packaging &amp; Substrate Capacity 16, which understates how much those Threads now matter to cost and timing. <sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col" data-section="shift">
+  <h2><span class="n">03 · The shift</span>From chips to racks, gigawatts and memory</h2>
+  <p>The unit of purchase has changed. Buyers no longer order accelerators by the thousand; they sign for capacity by the gigawatt. Meta agreed to deploy up to 6 gigawatts of AMD Instinct GPUs, OpenAI signed its own 6 gigawatt agreement with AMD, Anthropic will access approximately 3.5 gigawatts of TPU-based capacity through Broadcom beginning in 2027, and Anthropic&#39;s agreement with Amazon covers up to 5 gigawatts built partly on Amazon&#39;s own Trainium chips. NVIDIA has shipped Vera Rubin NVL72, and AMD is scaling production of its Helios rack-scale system. A rack, not a chip, is now the product, which pulls power density and cooling decisions into the chip supplier&#39;s roadmap. <sup class="c"><a href="#s2">S2</a> <a href="#s4">S4</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s11">S11</a> <a href="#s22">S22</a></sup></p>
+  <p>Memory has become the binding constraint. NVIDIA&#39;s supply commitments rose from $279 billion to $390 billion in one quarter, primarily for the multi-year procurement of memory. Micron&#39;s gross margin reached 86.8% of revenue, up from 44.7% a year earlier. Samsung says it significantly scaled up sales of HBM4, and a trade report says its 2027 HBM supply is already sold out, with demand expected to far exceed industry supply. When the scarce part is memory rather than logic, pricing power moves to the memory makers, and the accelerator makers protect their roadmaps by committing years ahead. <sup class="c"><a href="#s3">S3</a> <a href="#s14">S14</a> <a href="#s16">S16</a> <a href="#s20">S20</a></sup></p>
+  <p>Custom silicon is the second shift. Broadcom has a long-term agreement to develop and supply custom TPUs for Google&#39;s future generations, new multi-year agreements to supply custom ASICs to Apple through 2031, and remaining performance obligations of approximately $179.2 billion, including a long-term contract for custom AI accelerators. Anthropic has committed more than $100 billion over the next ten years to AWS technologies, including Trainium. Hyperscalers want a second source and a lower cost per unit of compute; custom accelerators give them both, at the price of a long design commitment with one partner. <sup class="c"><a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s22">S22</a></sup></p>
+  <p>Process technology is the third. TSMC&#39;s 2-nanometer node already accounts for 8% of wafer revenue and 3-nanometer for 33%, and Intel has released its 14A process design kit while its Foundry revenue grew 58% to $6.7 billion. Leading-edge wafers set how many accelerators can be built in a year, whatever the order book says, and TSMC expects a steep ramp-up of 2-nanometer in the fourth quarter. <sup class="c"><a href="#s15">S15</a> <a href="#s17">S17</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="signal_velocity" data-self="Chips" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Signal velocity: attention to chips keeps rising</h3>
+    <p>Monthly signals in this Sector, August to November 2026.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-08</td><td class="num">85</td><td class="num">49</td><td class="num">28</td><td class="num">5</td><td class="num">16</td><td></td></tr><tr><td>2026-09</td><td class="num">264</td><td class="num">140.5</td><td class="num">68</td><td class="num">14.5</td><td class="num">58</td><td></td></tr><tr><td>2026-10</td><td class="num">444</td><td class="num">241</td><td class="num">109.5</td><td class="num">24.5</td><td class="num">107</td><td></td></tr><tr><td>2026-11</td><td class="num">414</td><td class="num">236</td><td class="num">109</td><td class="num">24.5</td><td class="num">102.5</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1. Method: Each signal counts once per source document per month; High conviction weighs 1.0, Medium 0.5 and Low 0.25, split by framing into operating news, market commentary and other. July is excluded because it carries only four distinct source documents and cannot be de-duplicated.</figcaption>
+</figure>
+<figure id="fig-2" data-fig-index="2" data-fig-type="agreements_timeline" data-self="Chips" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Capacity is now contracted by the gigawatt</h3>
+    <p>Supply agreements and support arrangements, by announcement date. Gigawatt figures are ceilings; only Meta&#39;s initial gigawatt is a disclosed binding commitment.</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-2"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>AMD</td><td>2025-10</td><td>up to 6 gigawatts with OpenAI</td><td>2026-07</td><td></td><td>First 1 gigawatt of MI450 GPUs from the second half of 2026</td></tr><tr><td>AMD</td><td>2026-02</td><td>up to 6 gigawatts with Meta; warrant for up to 160 million shares</td><td>2026-07</td><td>2031-02</td><td>Binding commitment for the initial 1 gigawatt; warrant exercisable until February 2031</td></tr><tr><td>Broadcom</td><td>2026-04</td><td>custom TPUs for Google; approximately 3.5 gigawatts for Anthropic</td><td>2027</td><td>2031</td><td>Anthropic access begins in 2027 and depends on its commercial success; Google supply assurance up to 2031</td></tr><tr><td>Broadcom</td><td>2026-07</td><td>custom ASICs for Apple</td><td>2026-07</td><td>2031</td><td>Multi-year agreements extending the collaboration through 2031</td></tr><tr><td>Broadcom</td><td>2026-10</td><td>residual value support of up to approximately $43 billion</td><td>2026-10</td><td></td><td>Covers the gap between 72.5% of amounts owed on rack leases and the racks&#39; resale value</td></tr><tr><td>NVIDIA</td><td>2026-11</td><td>supply commitments of $390 billion</td><td>2026-11</td><td></td><td>Up from $279 billion a quarter earlier, primarily multi-year memory procurement</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S8, S7, S6, S11, S12, S13, S3.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col" data-section="companies">
+  <h2><span class="n">04 · The companies that matter</span>One leader, two challengers and the suppliers they all depend on</h2>
+  <p>NVIDIA remains the reference point. Its Data Center revenue of $107.6 billion rose 110%, its gross margin was 74.8%, and its customers range from the largest clouds to Meta, OpenAI, CoreWeave, Nebius and Anthropic. It has used its cash to lock in supply, with $390 billion of supply commitments and $102 billion of cloud service agreements and data center lease commitments. That scale is its advantage: no rival can secure memory and leading-edge capacity on the same terms or at the same volume. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>AMD is the merchant challenger with the most momentum. Data Center revenue reached a record $8.5 billion, up 97%, and the company expects fourth-quarter revenue of approximately $17 billion. Its two 6 gigawatt agreements, with OpenAI and Meta, each come with a warrant for up to 160 million AMD shares that vests as purchases reach milestones, so AMD has in effect paid in equity for anchor demand. Anthropic, Meta, Microsoft, OpenAI and Oracle Cloud Infrastructure are already running workloads on its first Helios systems. <sup class="c"><a href="#s4">S4</a> <a href="#s5">S5</a> <a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s8">S8</a></sup></p>
+  <p>Broadcom is the custom-silicon winner. AI semiconductor revenue was $16.7 billion, up 221%, inside total revenue of $29.6 billion, and it expects $21.7 billion of AI revenue next quarter. Its customers include Google and Apple, and Anthropic through Google&#39;s TPUs. It is also lending its balance sheet: Broadcom has agreed to provide residual value support for AI racks leased to a customer, with a maximum potential liability of approximately $43 billion. <sup class="c"><a href="#s9">S9</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s13">S13</a></sup></p>
+  <p>TSMC is the enabler every accelerator maker shares. Its third-quarter revenue rose 41.2% in US dollars to $46.72 billion, its gross margin was 66.4%, and it guided to $52.3 billion to $54.3 billion for the fourth quarter. Intel is the turnaround to watch: its Data Center and AI revenue rose 78% to $7.3 billion and Foundry revenue rose 58%, but it guided fourth-quarter revenue to $15.0 billion to $16.0 billion, below the third quarter&#39;s $16.5 billion, and raised $20 billion of equity in August to fund its plan. <sup class="c"><a href="#s15">S15</a> <a href="#s17">S17</a> <a href="#s18">S18</a></sup></p>
+  <p>Micron and Samsung are the memory side of the trade. Micron&#39;s fiscal fourth-quarter revenue rose to $54.23 billion from $11.32 billion, a 379.3% increase, with net income of $37.70 billion. Samsung&#39;s Device Solutions Division posted KRW 147.1 trillion of revenue and KRW 106.5 trillion of operating profit in the third quarter. SK Hynix expects HBM4 to surpass HBM3E in shipments and revenue in the fourth quarter. All three are adding capacity, but the same trade report expects demand to far exceed industry supply. <sup class="c"><a href="#s14">S14</a> <a href="#s16">S16</a> <a href="#s20">S20</a></sup></p>
+  <p>Marvell is the networking and custom-silicon specialist on the edge of the group. Revenue was a record $3.155 billion, up 52%, with data center revenue growth accelerating to 75%, and it has agreed to acquire Lumentum in an all-stock transaction to add lasers, optical transceivers and optical circuit switching. As clusters grow to gigawatt scale, the links between chips matter almost as much as the chips themselves. <sup class="c"><a href="#s19">S19</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="peers" data-self="Chips" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Foundry and memory&quot;,&quot;active_system&quot;:&quot;Accelerators and networking&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:41.2,&quot;active_system&quot;:97}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. Growth among the companies that matter</h3>
+    <p>Latest reported year-over-year growth, by layer; Samsung&#39;s figure is quarter on quarter, the only basis it reports.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Chips &amp; Density</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-1"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 41.2% · Active / system 97%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Active / system</td><td>Broadcom</td><td>AI semiconductors</td><td></td><td>USD</td><td class="num">221%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>NVIDIA</td><td>Data Center</td><td></td><td>USD</td><td class="num">110%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>AMD</td><td>Data Center</td><td></td><td>USD</td><td class="num">97%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Intel</td><td>Data Center and AI</td><td></td><td>USD</td><td class="num">78%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Marvell</td><td>Data center</td><td></td><td>USD</td><td class="num">75%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Micron</td><td>Fiscal Q4 revenue</td><td></td><td>USD</td><td class="num">379.3%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>TSMC</td><td>Revenue in US dollars</td><td></td><td>USD</td><td class="num">41.2%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Samsung</td><td>Device Solutions, quarter on quarter</td><td></td><td>KRW</td><td class="num">15%</td><td>reported</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S2, S4, S9, S17, S19, S14, S15, S16.</figcaption>
+</figure>
+<section class="col" data-callout="companies">
+  <h3>The companies that matter</h3>
+  <div class="tw"><table data-callout-table="companies"><thead><tr><th>Company</th><th>Role</th><th>Stance</th><th>Exposure</th><th>Source</th></tr></thead><tbody>
+<tr><td>NVIDIA</td><td>Merchant accelerator leader</td><td>winner</td><td>Data Center revenue of $107.6 billion, up 110%; supply commitments of $390 billion, mostly memory.</td><td> <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></td></tr>
+<tr><td>AMD</td><td>Merchant accelerator challenger</td><td>winner</td><td>Data Center revenue of $8.5 billion, up 97%; two 6 gigawatt agreements backed by warrants for up to 160 million shares each.</td><td> <sup class="c"><a href="#s4">S4</a> <a href="#s5">S5</a></sup></td></tr>
+<tr><td>Broadcom</td><td>Custom accelerator and networking supplier</td><td>winner</td><td>AI semiconductor revenue of $16.7 billion, up 221%; residual value support of up to approximately $43 billion.</td><td> <sup class="c"><a href="#s9">S9</a> <a href="#s13">S13</a></sup></td></tr>
+<tr><td>TSMC</td><td>Leading-edge foundry</td><td>enabler</td><td>Revenue of $46.72 billion, up 41.2%; advanced technologies at 79% of wafer revenue.</td><td> <sup class="c"><a href="#s15">S15</a></sup></td></tr>
+<tr><td>Micron</td><td>Memory maker</td><td>winner</td><td>Fiscal fourth-quarter revenue of $54.23 billion against $11.32 billion a year earlier; gross margin 86.8%.</td><td> <sup class="c"><a href="#s14">S14</a></sup></td></tr>
+<tr><td>Samsung</td><td>Memory maker and foundry</td><td>enabler</td><td>Record memory revenue; scaled up HBM4 sales; 2026 capital expenditure of approximately KRW 84.4 trillion.</td><td> <sup class="c"><a href="#s16">S16</a></sup></td></tr>
+<tr><td>Intel</td><td>Processor maker and foundry</td><td>watch</td><td>Data Center and AI revenue up 78%; Foundry up 58%; $20 billion equity offering.</td><td> <sup class="c"><a href="#s17">S17</a> <a href="#s18">S18</a></sup></td></tr>
+<tr><td>Marvell</td><td>Networking and custom silicon</td><td>watch</td><td>Revenue of $3.155 billion, up 52%; data center growth of 75%; all-stock deal for Lumentum.</td><td> <sup class="c"><a href="#s19">S19</a></sup></td></tr>
+</tbody></table></div>
+</section>
+<div class="dbl"></div>
+<section class="col" data-section="money">
+  <h2><span class="n">05 · Where the money is going</span>Suppliers are financing their own demand</h2>
+  <p>The money now flows backwards as well as forwards. NVIDIA&#39;s supply commitments of $390 billion are more than three times its latest quarterly revenue of $115.8 billion. Broadcom has purchase commitments of $126.8 billion, of which $73.0 billion falls in fiscal 2028. Micron invested $27.37 billion in capital expenditures in fiscal 2026, and Samsung expects full-year 2026 capital expenditure of approximately KRW 84.4 trillion, KRW 76.8 trillion of it in the Device Solutions Division. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s10">S10</a> <a href="#s14">S14</a> <a href="#s16">S16</a></sup></p>
+  <p>Suppliers are also paying for demand. AMD issued warrants for up to 160 million shares each to two customers, and the Meta warrant&#39;s final tranche needs both a $600 share price and Meta purchasing six gigawatt equivalents of GPUs. Broadcom&#39;s residual value support covers the gap between 72.5% of the amount owed on a customer&#39;s rack leases and the value of the racks, up to approximately $43 billion. These arrangements win orders, but they put part of the buyer&#39;s risk on the supplier&#39;s balance sheet. <sup class="c"><a href="#s5">S5</a> <a href="#s6">S6</a> <a href="#s13">S13</a></sup></p>
+  <p>Acquisitions and equity raises round out the flows. AMD agreed to buy Taalas, a developer of specialized inference silicon, for approximately $2.9 billion and World Labs for approximately $8.2 billion, both expected to close by the end of 2026. Marvell is buying Lumentum for stock. Intel sold $20 billion of common stock, with net proceeds of approximately $19.7 billion before the underwriters exercised their option in full. <sup class="c"><a href="#s5">S5</a> <a href="#s19">S19</a> <a href="#s18">S18</a></sup></p>
+  <p>On the buying side, the commitments are just as large. Anthropic lists aggregate committed spend of approximately $900.9 billion, substantially all of it related to compute and infrastructure, and CoreWeave, one of the largest GPU buyers, carries $132.3 billion of unsatisfied performance obligations. Those commitments are what the chip makers&#39; supply contracts are built on. <sup class="c"><a href="#s23">S23</a> <a href="#s24">S24</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="capital_flows" data-self="Chips" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where the money is going</h3>
+    <p>Commitments, investment and deals, US$ millions.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Closed, completed or reported</span><span><i style="background:var(--series-b)"></i>Announced or committed</span></div>
+  <div class="plot" id="plot-3"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>From</th><th>To</th><th class="num">US$ m</th><th>Period</th><th>Type</th><th>Status</th><th class="num">Deals</th><th>Source</th></tr></thead><tbody><tr><td>NVIDIA</td><td>Component suppliers, mainly memory</td><td class="num">390000</td><td>Fiscal 2027 Q3</td><td>offtake</td><td>committed</td><td class="num"></td><td>S3</td></tr><tr><td>Broadcom</td><td>Unconditional purchase commitments</td><td class="num">126821</td><td>Fiscal 2026 Q3</td><td>offtake</td><td>committed</td><td class="num"></td><td>S10</td></tr><tr><td>Broadcom</td><td>Residual value support for AI rack leases</td><td class="num">43000</td><td>2026 Q4</td><td>other</td><td>committed</td><td class="num"></td><td>S13</td></tr><tr><td>Micron</td><td>Capital expenditures</td><td class="num">27370</td><td>Fiscal 2026</td><td>capex_commitment</td><td>reported</td><td class="num"></td><td>S14</td></tr><tr><td>Equity investors</td><td>Intel</td><td class="num">20000</td><td>2026 Q3</td><td>equity</td><td>committed</td><td class="num"></td><td>S18</td></tr><tr><td>AMD</td><td>World Labs</td><td class="num">8200</td><td>2026 Q3</td><td>m_and_a</td><td>announced</td><td class="num"></td><td>S5</td></tr><tr><td>AMD</td><td>Taalas</td><td class="num">2900</td><td>2026 Q3</td><td>m_and_a</td><td>announced</td><td class="num"></td><td>S5</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S3, S10, S14, S5, S18, S13.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col" data-section="risks">
+  <h2><span class="n">06 · The risks</span>Memory, financing and export controls</h2>
+  <p>Three risks matter most. The first is memory: if HBM supply stays sold out into 2027, accelerator shipments will be set by memory allocation rather than demand, and the suppliers with the deepest commitments will take share. The second is financing: warrants, residual value support and multi-year supply commitments leave the chip makers partly exposed to their customers&#39; credit, and Broadcom&#39;s backstop alone runs to approximately $43 billion. The third is policy: TSMC and Samsung reportedly halted some chip shipments to Chinese companies in response to new US export controls, a reminder that allocation can change by rule as well as by price. <sup class="c"><a href="#s20">S20</a> <a href="#s13">S13</a> <a href="#s21">S21</a></sup></p>
+  <p>A quieter risk is substitution. Every custom accelerator a hyperscaler designs with Broadcom, and every rack bought from AMD, is capacity that does not go to the leader. Anthropic&#39;s capacity through Broadcom is, in Broadcom&#39;s own words, dependent on Anthropic&#39;s continued commercial success, so even the custom-silicon pipeline carries customer risk. <sup class="c"><a href="#s11">S11</a></sup></p>
+</section>
+<section class="col" data-callout="momentum_call">
+  <h3>Momentum call</h3>
+  <div class="calls"><div class="call tailwind" data-call="accelerating"><h4>Signal momentum</h4><b>accelerating</b><span>Weighted signal volume rose from 49.0 in August to 236.0 in November, and operating news on orders, capacity and results grew from 28.0 to 109.0 weighted signals. <sup class="c"><a href="#s1">S1</a></sup></span></div></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">07 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Memory supply loosens.</b> If HBM capacity additions outrun demand before 2027, memory margins fall, allocation stops deciding shipments and the advantage of NVIDIA&#39;s large supply commitments narrows, giving smaller accelerator makers more room.</p>
+  <p><b>Custom silicon wins faster.</b> If hyperscalers move most new capacity to their own accelerators, Broadcom and the foundries gain while merchant GPU growth slows, and the Sector&#39;s profit pool shifts from one leader to several design partners.</p>
+  <p><b>Buyers pull back.</b> If the largest buyers slow their gigawatt commitments or cannot finance them, the warrants, guarantees and supply commitments that supported growth become exposure, and the Sector turns from shortage to surplus quickly.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We expect chip and memory suppliers with long-dated contracts to keep their pricing power through 2027, because HBM supply is sold out, gigawatt-scale agreements are signed and custom silicon is so far adding to demand rather than replacing it.</p>
+  <div class="personas">
+    <div class="persona" id="take-design" data-persona="datacenter_design_engineering"><h3>Data center design and engineering</h3><p>Design for the rack, not the chip: with Vera Rubin NVL72 shipping, AMD scaling its Helios rack-scale system and buyers contracting by the gigawatt, power density, liquid cooling and floor loading need to be fixed together with the chip supplier&#39;s roadmap rather than after it. <sup class="c"><a href="#s2">S2</a> <a href="#s4">S4</a> <a href="#s7">S7</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="component_vendors"><h3>Component vendors</h3><p>Memory, leading-edge wafers and optical links are where the shortage sits, so vendors in those layers can negotiate multi-year terms and prepayments now; NVIDIA&#39;s supply commitments rising to $390 billion show that buyers will commit years ahead to secure them. <sup class="c"><a href="#s3">S3</a> <a href="#s19">S19</a></sup></p></div>
+    <div class="persona" id="take-growth" data-persona="growth_investors"><h3>Growth investors</h3><p>The fastest growth is at the challengers and the memory makers, but part of it is underwritten by warrants, guarantees and customer commitments; weigh AMD&#39;s 97% Data Center growth and Broadcom&#39;s 221% AI growth against the equity and balance-sheet support behind them. <sup class="c"><a href="#s4">S4</a> <a href="#s9">S9</a> <a href="#s6">S6</a> <a href="#s13">S13</a></sup></p></div>
+  </div>
+  <p class="basis col">Based on the company filings and releases cited above, one trade report on memory capacity, and Faraday&#39;s signal counts for this Sector. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">08 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">1 April 2027</span><div><b>Interest on CoreWeave&#39;s 2.875% convertible notes starts to fall due.</b> How easily one of the largest GPU buyers keeps raising money is a direct read on demand for accelerators bought on credit. <sup class="c"><a href="#s25">S25</a></sup></div></li>
+    <li><span class="when">30 September 2028</span><div>End of the 24-month window in which CoreWeave expects to recognise 36% of its $132.3 billion backlog; slippage would signal slower deployment of the GPUs behind it. <sup class="c"><a href="#s24">S24</a></sup></div></li>
+    <li><span class="when">31 December 2030</span><div>Date by which Anthropic expects approximately $451.6 billion of its committed spend, substantially all compute and infrastructure, to be incurred, the largest single test of buyer demand. <sup class="c"><a href="#s23">S23</a></sup></div></li>
+    <li><span class="when">23 February 2031</span><div><b>Meta&#39;s warrant for up to 160 million AMD shares expires.</b> Full vesting requires Meta to buy six gigawatt equivalents of AMD GPUs, so how much vests before then measures AMD&#39;s progress against the leader. <sup class="c"><a href="#s6">S6</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the primary record: the company's own filing or release, the standard or reference design, the regulator's order or the agency's report. <span class="tier">SRC</span> means sourced to a named secondary publisher, analyst or database and not independently verified. Market sizes marked est. are the named publisher's estimate or forecast, not a reported figure.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Type</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td>Faraday signals and Threads, Chips &amp; Density, queried 3 December 2026</td><td>2026-12-03</td><td><span class="tier">SRC</span></td><td>database</td><td>Thread counts and monthly signal velocity</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">NVIDIA third-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-17</td><td><span class="tier v">VRF</span></td><td>company release</td><td>NVIDIA quarter: Data Center revenue, margin, outlook, platforms, customers</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">NVIDIA CFO commentary on third-quarter fiscal 2027 results (Form 8-K exhibit 99.2)</a></td><td>2026-11-17</td><td><span class="tier v">VRF</span></td><td>company release</td><td>NVIDIA supply, cloud and lease commitments</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm">AMD third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>company release</td><td>AMD quarter: Data Center revenue, outlook, Helios customers</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm">AMD quarterly report for the period ended September 26, 2026 (Form 10-Q)</a></td><td>2026-11-04</td><td><span class="tier v">VRF</span></td><td>filing</td><td>AMD acquisitions and customer warrants</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/2488/000000248826000045/amd-20260223.htm">AMD Form 8-K, warrant issued to Meta Platforms</a></td><td>2026-02-24</td><td><span class="tier v">VRF</span></td><td>filing</td><td>AMD warrant terms for Meta</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/2488/000000248826000045/pressreleasedatedfebruary2.htm">AMD and Meta release: 6-gigawatt agreement (Form 8-K exhibit 99.1)</a></td><td>2026-02-24</td><td><span class="tier v">VRF</span></td><td>company release</td><td>AMD and Meta 6 gigawatt agreement</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/2488/000119312525230895/d28189dex991.htm">AMD and OpenAI release: 6-gigawatt partnership (Form 8-K exhibit 99.1)</a></td><td>2025-10-06</td><td><span class="tier v">VRF</span></td><td>company release</td><td>AMD and OpenAI 6 gigawatt agreement</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm">Broadcom third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-02</td><td><span class="tier v">VRF</span></td><td>company release</td><td>Broadcom quarter: AI semiconductor revenue and outlook</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm">Broadcom quarterly report for the quarter ended 2 August 2026 (Form 10-Q)</a></td><td>2026-09-10</td><td><span class="tier v">VRF</span></td><td>filing</td><td>Broadcom remaining performance obligations and purchase commitments</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000119312526144028/d87999d8k.htm">Broadcom current report: Google and Anthropic agreements (Form 8-K)</a></td><td>2026-04-06</td><td><span class="tier v">VRF</span></td><td>filing</td><td>Broadcom agreements with Google and Anthropic</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000119312526295589/d84378d8k.htm">Broadcom current report: Apple custom ASIC agreements (Form 8-K)</a></td><td>2026-07-06</td><td><span class="tier v">VRF</span></td><td>filing</td><td>Broadcom agreements with Apple</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm">Broadcom current report: residual value support for AI rack leases (Form 8-K)</a></td><td>2026-10-27</td><td><span class="tier v">VRF</span></td><td>filing</td><td>Broadcom residual value support for AI rack leases</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm">Micron fiscal fourth-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-30</td><td><span class="tier v">VRF</span></td><td>company release</td><td>Micron fiscal fourth quarter: revenue, margin, capital expenditure</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm">TSMC third-quarter 2026 results release (Form 6-K exhibit 99.1)</a></td><td>2026-10-15</td><td><span class="tier v">VRF</span></td><td>company release</td><td>TSMC quarter: revenue, node mix, outlook</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results">Samsung Electronics third-quarter 2026 results release</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>company release</td><td>Samsung quarter: memory, HBM4, capital expenditure</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm">Intel third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>company release</td><td>Intel quarter: Data Center and AI, Foundry, outlook</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://www.sec.gov/Archives/edgar/data/50863/000119312526346806/d117670dex992.htm">Intel pricing release and Form 8-K: $20 billion common stock offering</a></td><td>2026-08-10</td><td><span class="tier v">VRF</span></td><td>company release</td><td>Intel common stock offering</td></tr>
+    <tr id="s19"><td>S19</td><td><a href="https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm">Marvell third-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-12-01</td><td><span class="tier v">VRF</span></td><td>company release</td><td>Marvell quarter and Lumentum acquisition</td></tr>
+    <tr id="s20"><td>S20</td><td><a href="https://www.manufacturingmag.com/article/where-sk-hynix-samsung-and-micron-are-adding-hbm4-capacity">Manufacturing Magazine: HBM4 capacity expansion at SK Hynix, Samsung, Micron</a></td><td>2026-11-25</td><td><span class="tier">SRC</span></td><td>news</td><td>HBM4 capacity and sold-out supply</td></tr>
+    <tr id="s21"><td>S21</td><td><a href="https://www.mobileworldlive.com/samsung/samsung-tsmc-suspend-some-china-chip-shipments/">Mobile World Live: Samsung, TSMC suspend some China chip shipments</a></td><td>2026-11-19</td><td><span class="tier">SRC</span></td><td>news</td><td>Chip shipments to China halted under export controls</td></tr>
+    <tr id="s22"><td>S22</td><td><a href="https://www.anthropic.com/news/anthropic-amazon-compute">Anthropic: Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute</a></td><td>2026-04-20</td><td><span class="tier v">VRF</span></td><td>company release</td><td>Anthropic and Amazon capacity and Trainium commitment</td></tr>
+    <tr id="s23"><td>S23</td><td><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">Anthropic, PBC final prospectus (Rule 424(b)(4)), initial public offering, dated November 18, 2026</a></td><td>2026-11-19</td><td><span class="tier v">VRF</span></td><td>filing</td><td>Anthropic committed compute spend</td></tr>
+    <tr id="s24"><td>S24</td><td><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm">CoreWeave quarterly report for the quarter ended 30 September 2026 (Form 10-Q)</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>filing</td><td>CoreWeave backlog and its timing</td></tr>
+    <tr id="s25"><td>S25</td><td><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000432/ex991pricing.htm">CoreWeave prices upsized convertible senior notes offering (Form 8-K exhibit 99.1)</a></td><td>2026-09-18</td><td><span class="tier v">VRF</span></td><td>company release</td><td>CoreWeave convertible notes</td></tr>
+    </tbody>
+  </table></div>
+
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>25</b><span>sources cited</span></div>
+    <div><b>22</b><span>primary records: filings, company releases, standards, orders and agency reports (VRF)</span></div>
+    <div><b>1207</b><span>distinct headlines, 2026-08 to 2026-11, weighted by source tier</span></div>
+    <div><b>4</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic.</p>
+  <details class="col"><summary>Calculated and queried figures</summary><p class="thin">$140.1 billion = 107.6 + 16.7 + 8.5 + 7.3 (inputs: $107.6 billion S2, $16.7 billion S9, $8.5 billion S4, 7.3 S17); 76.8% = 107.6 / (107.6 + 16.7 + 8.5 + 7.3) * 100 (inputs: $107.6 billion S2, $16.7 billion S9, $8.5 billion S4, 7.3 S17); $7.3 billion = 7.3 (inputs: 7.3 S17); $6.7 billion = 6.7 (inputs: 6.7 S17); 379.3% = (54229 / 11315 - 1) * 100 (inputs: 54,229 S14, 11,315 S14); $126.8 billion = 126821 / 1000 (inputs: 126,821 S10); $73.0 billion = 72952 / 1000 (inputs: 72,952 S10); 390,000 = 390 * 1000 (inputs: $390 billion S3); 43,000 = 43 * 1000 (inputs: $43 billion S13); 27,370 = 27.37 * 1000 (inputs: $27.37 billion S14); 20,000 = 20 * 1000 (inputs: $20 billion S18); 8,200 = 8.2 * 1000 (inputs: $ 8.2 billion S5); 2,900 = 2.9 * 1000 (inputs: $ 2.9 billion S5).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the companies, agencies and publishers named; forecasts and market sizes marked &quot;est.&quot; are those publishers&#39; estimates or Faraday&#39;s. Companies are named for their exposure, not as recommendations. Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"profile":"topic-sector","subject":{"type":"sector","key":"D1","name":"Chips & Density","briefing_id":"fabbed91-2811-4664-b2e7-1e3ac8015377"},"title":"Chips & Density: memory, not logic, now sets the pace of the AI build","subtitle":"Accelerators are sold by the gigawatt, memory is sold out, and the chip makers are financing their own demand","punchline":"NVIDIA's supply commitments jumped to $390 billion, mostly memory, as buyers contract for accelerators by the gigawatt, so whoever controls memory and leading-edge wafers now decides how fast capacity arrives.","tier":"standard","as_of":"2026-12-03","byline":"Faraday Intelligence topics desk","thesis":"The pace of the AI build is now set by chips, and increasingly by the memory and wafers around them. Through 2027 the suppliers that hold long-dated supply and capacity contracts, led by NVIDIA, the memory makers and Broadcom's custom silicon, should keep their pricing power, while buyers without allocations wait. The view fails if HBM supply loosens before 2027 or if the largest buyers slow their gigawatt commitments.","tiles":[{"value":"$107.6 billion","label":"NVIDIA Data Center revenue in one quarter, up 110%","cites":["S2"]},{"value":"$390 billion","label":"NVIDIA supply commitments, mostly memory, up from $279 billion a quarter earlier","cites":["S3"]},{"value":"$16.7 billion","label":"Broadcom AI semiconductor revenue in one quarter, up 221%","cites":["S9"]},{"value":"6 gigawatts","label":"each of AMD's deployment agreements with Meta and with OpenAI","cites":["S7","S8"]}],"sections":[{"key":"market","heading":"The market","kicker":"Data center chip spending runs through a handful of suppliers","paragraphs":[{"text":"Chips & Density is the Sector where the AI build starts. Every data center decision downstream, from power per rack to cooling to the size of a campus, follows from which accelerators are installed and how many. The spending is already very large. In their latest quarters NVIDIA reported Data Center revenue of $107.6 billion, Broadcom AI semiconductor revenue of $16.7 billion, AMD Data Center revenue of $8.5 billion and Intel Data Center and AI revenue of $7.3 billion. Together that is $140.1 billion of quarterly data center chip revenue at four companies, and NVIDIA alone accounts for about 76.8% of it. The quarters do not line up exactly, because the four companies keep different fiscal calendars, but the ranking is clear.","cites":["S2","S9","S4","S17"]},{"text":"Growth is fastest where the challenger and custom silicon sits. NVIDIA's Data Center revenue grew 110% year over year, AMD's 97%, Intel's Data Center and AI revenue 78% and Marvell's data center revenue 75%. Broadcom's AI semiconductor revenue grew 221%, and it guided to $21.7 billion for the next quarter, up 236%. NVIDIA guided to $130.0 billion of total revenue and AMD to approximately $17 billion. The leader is still compounding from a very large base, while the challengers grow faster from smaller ones.","cites":["S2","S4","S9","S17","S19"]},{"text":"Behind the accelerator makers sit the foundry and memory suppliers, whose revenue now moves with the same cycle. TSMC reported third-quarter revenue of $46.72 billion, up 41.2% in US dollars, with 7-nanometer and more advanced technologies at 79% of wafer revenue. Micron's fiscal fourth-quarter revenue was $54.23 billion against $11.32 billion a year earlier, and Samsung's Memory Business set all-time highs for quarterly revenue and operating profit. The upstream suppliers are no longer a cost line in this Sector; they are a second profit pool.","cites":["S15","S14","S16"]},{"text":"Faraday recorded 1,161 signals in this Sector in the 90 days to 3 December 2026. GPU Architecture & Roadmap dominates with 728, followed by Competing Silicon & Merchant Accelerators with 88 and Hyperscaler-Class Silicon & Custom Accelerators with 45. Memory (HBM & Next-Gen) has 36 and Advanced Packaging & Substrate Capacity 16, which understates how much those Threads now matter to cost and timing.","cites":["S1"]}]},{"key":"shift","heading":"The shift","kicker":"From chips to racks, gigawatts and memory","paragraphs":[{"text":"The unit of purchase has changed. Buyers no longer order accelerators by the thousand; they sign for capacity by the gigawatt. Meta agreed to deploy up to 6 gigawatts of AMD Instinct GPUs, OpenAI signed its own 6 gigawatt agreement with AMD, Anthropic will access approximately 3.5 gigawatts of TPU-based capacity through Broadcom beginning in 2027, and Anthropic's agreement with Amazon covers up to 5 gigawatts built partly on Amazon's own Trainium chips. NVIDIA has shipped Vera Rubin NVL72, and AMD is scaling production of its Helios rack-scale system. A rack, not a chip, is now the product, which pulls power density and cooling decisions into the chip supplier's roadmap.","cites":["S2","S4","S7","S8","S11","S22"]},{"text":"Memory has become the binding constraint. NVIDIA's supply commitments rose from $279 billion to $390 billion in one quarter, primarily for the multi-year procurement of memory. Micron's gross margin reached 86.8% of revenue, up from 44.7% a year earlier. Samsung says it significantly scaled up sales of HBM4, and a trade report says its 2027 HBM supply is already sold out, with demand expected to far exceed industry supply. When the scarce part is memory rather than logic, pricing power moves to the memory makers, and the accelerator makers protect their roadmaps by committing years ahead.","cites":["S3","S14","S16","S20"]},{"text":"Custom silicon is the second shift. Broadcom has a long-term agreement to develop and supply custom TPUs for Google's future generations, new multi-year agreements to supply custom ASICs to Apple through 2031, and remaining performance obligations of approximately $179.2 billion, including a long-term contract for custom AI accelerators. Anthropic has committed more than $100 billion over the next ten years to AWS technologies, including Trainium. Hyperscalers want a second source and a lower cost per unit of compute; custom accelerators give them both, at the price of a long design commitment with one partner.","cites":["S10","S11","S12","S22"]},{"text":"Process technology is the third. TSMC's 2-nanometer node already accounts for 8% of wafer revenue and 3-nanometer for 33%, and Intel has released its 14A process design kit while its Foundry revenue grew 58% to $6.7 billion. Leading-edge wafers set how many accelerators can be built in a year, whatever the order book says, and TSMC expects a steep ramp-up of 2-nanometer in the fourth quarter.","cites":["S15","S17"]}]},{"key":"companies","heading":"The companies that matter","kicker":"One leader, two challengers and the suppliers they all depend on","paragraphs":[{"text":"NVIDIA remains the reference point. Its Data Center revenue of $107.6 billion rose 110%, its gross margin was 74.8%, and its customers range from the largest clouds to Meta, OpenAI, CoreWeave, Nebius and Anthropic. It has used its cash to lock in supply, with $390 billion of supply commitments and $102 billion of cloud service agreements and data center lease commitments. That scale is its advantage: no rival can secure memory and leading-edge capacity on the same terms or at the same volume.","cites":["S2","S3"]},{"text":"AMD is the merchant challenger with the most momentum. Data Center revenue reached a record $8.5 billion, up 97%, and the company expects fourth-quarter revenue of approximately $17 billion. Its two 6 gigawatt agreements, with OpenAI and Meta, each come with a warrant for up to 160 million AMD shares that vests as purchases reach milestones, so AMD has in effect paid in equity for anchor demand. Anthropic, Meta, Microsoft, OpenAI and Oracle Cloud Infrastructure are already running workloads on its first Helios systems.","cites":["S4","S5","S6","S7","S8"]},{"text":"Broadcom is the custom-silicon winner. AI semiconductor revenue was $16.7 billion, up 221%, inside total revenue of $29.6 billion, and it expects $21.7 billion of AI revenue next quarter. Its customers include Google and Apple, and Anthropic through Google's TPUs. It is also lending its balance sheet: Broadcom has agreed to provide residual value support for AI racks leased to a customer, with a maximum potential liability of approximately $43 billion.","cites":["S9","S11","S12","S13"]},{"text":"TSMC is the enabler every accelerator maker shares. Its third-quarter revenue rose 41.2% in US dollars to $46.72 billion, its gross margin was 66.4%, and it guided to $52.3 billion to $54.3 billion for the fourth quarter. Intel is the turnaround to watch: its Data Center and AI revenue rose 78% to $7.3 billion and Foundry revenue rose 58%, but it guided fourth-quarter revenue to $15.0 billion to $16.0 billion, below the third quarter's $16.5 billion, and raised $20 billion of equity in August to fund its plan.","cites":["S15","S17","S18"]},{"text":"Micron and Samsung are the memory side of the trade. Micron's fiscal fourth-quarter revenue rose to $54.23 billion from $11.32 billion, a 379.3% increase, with net income of $37.70 billion. Samsung's Device Solutions Division posted KRW 147.1 trillion of revenue and KRW 106.5 trillion of operating profit in the third quarter. SK Hynix expects HBM4 to surpass HBM3E in shipments and revenue in the fourth quarter. All three are adding capacity, but the same trade report expects demand to far exceed industry supply.","cites":["S14","S16","S20"]},{"text":"Marvell is the networking and custom-silicon specialist on the edge of the group. Revenue was a record $3.155 billion, up 52%, with data center revenue growth accelerating to 75%, and it has agreed to acquire Lumentum in an all-stock transaction to add lasers, optical transceivers and optical circuit switching. As clusters grow to gigawatt scale, the links between chips matter almost as much as the chips themselves.","cites":["S19"]}]},{"key":"money","heading":"Where the money is going","kicker":"Suppliers are financing their own demand","paragraphs":[{"text":"The money now flows backwards as well as forwards. NVIDIA's supply commitments of $390 billion are more than three times its latest quarterly revenue of $115.8 billion. Broadcom has purchase commitments of $126.8 billion, of which $73.0 billion falls in fiscal 2028. Micron invested $27.37 billion in capital expenditures in fiscal 2026, and Samsung expects full-year 2026 capital expenditure of approximately KRW 84.4 trillion, KRW 76.8 trillion of it in the Device Solutions Division.","cites":["S2","S3","S10","S14","S16"]},{"text":"Suppliers are also paying for demand. AMD issued warrants for up to 160 million shares each to two customers, and the Meta warrant's final tranche needs both a $600 share price and Meta purchasing six gigawatt equivalents of GPUs. Broadcom's residual value support covers the gap between 72.5% of the amount owed on a customer's rack leases and the value of the racks, up to approximately $43 billion. These arrangements win orders, but they put part of the buyer's risk on the supplier's balance sheet.","cites":["S5","S6","S13"]},{"text":"Acquisitions and equity raises round out the flows. AMD agreed to buy Taalas, a developer of specialized inference silicon, for approximately $2.9 billion and World Labs for approximately $8.2 billion, both expected to close by the end of 2026. Marvell is buying Lumentum for stock. Intel sold $20 billion of common stock, with net proceeds of approximately $19.7 billion before the underwriters exercised their option in full.","cites":["S5","S19","S18"]},{"text":"On the buying side, the commitments are just as large. Anthropic lists aggregate committed spend of approximately $900.9 billion, substantially all of it related to compute and infrastructure, and CoreWeave, one of the largest GPU buyers, carries $132.3 billion of unsatisfied performance obligations. Those commitments are what the chip makers' supply contracts are built on.","cites":["S23","S24"]}]},{"key":"risks","heading":"The risks","kicker":"Memory, financing and export controls","paragraphs":[{"text":"Three risks matter most. The first is memory: if HBM supply stays sold out into 2027, accelerator shipments will be set by memory allocation rather than demand, and the suppliers with the deepest commitments will take share. The second is financing: warrants, residual value support and multi-year supply commitments leave the chip makers partly exposed to their customers' credit, and Broadcom's backstop alone runs to approximately $43 billion. The third is policy: TSMC and Samsung reportedly halted some chip shipments to Chinese companies in response to new US export controls, a reminder that allocation can change by rule as well as by price.","cites":["S20","S13","S21"]},{"text":"A quieter risk is substitution. Every custom accelerator a hyperscaler designs with Broadcom, and every rack bought from AMD, is capacity that does not go to the leader. Anthropic's capacity through Broadcom is, in Broadcom's own words, dependent on Anthropic's continued commercial success, so even the custom-silicon pipeline carries customer risk.","cites":["S11"]}]}],"figures":[{"type":"signal_velocity","title":"Signal velocity: attention to chips keeps rising","caption":"Monthly signals in this Sector, August to November 2026.","method":"Each signal counts once per source document per month; High conviction weighs 1.0, Medium 0.5 and Low 0.25, split by framing into operating news, market commentary and other. July is excluded because it carries only four distinct source documents and cannot be de-duplicated.","cites":["S1"],"rows":[{"month":"2026-08","raw":85,"weighted":49,"by_theme":{"operating":28,"market":5,"other":16}},{"month":"2026-09","raw":264,"weighted":140.5,"by_theme":{"operating":68,"market":14.5,"other":58}},{"month":"2026-10","raw":444,"weighted":241,"by_theme":{"operating":109.5,"market":24.5,"other":107}},{"month":"2026-11","raw":414,"weighted":236,"by_theme":{"operating":109,"market":24.5,"other":102.5}}]},{"type":"peers","title":"Growth among the companies that matter","caption":"Latest reported year-over-year growth, by layer; Samsung's figure is quarter on quarter, the only basis it reports.","cites":["S2","S4","S9","S17","S19","S14","S15","S16"],"labels":{"layers":{"passive":"Foundry and memory","active_system":"Accelerators and networking"}},"rows":[{"company":"Broadcom","layer":"active_system","currency":"USD","growth":221,"growth_basis":"reported","segment":"AI semiconductors"},{"company":"NVIDIA","layer":"active_system","currency":"USD","growth":110,"growth_basis":"reported","segment":"Data Center"},{"company":"AMD","layer":"active_system","currency":"USD","growth":97,"growth_basis":"reported","segment":"Data Center"},{"company":"Intel","layer":"active_system","currency":"USD","growth":78,"growth_basis":"reported","segment":"Data Center and AI"},{"company":"Marvell","layer":"active_system","currency":"USD","growth":75,"growth_basis":"reported","segment":"Data center"},{"company":"Micron","layer":"passive","currency":"USD","growth":379.3,"growth_basis":"reported","segment":"Fiscal Q4 revenue"},{"company":"TSMC","layer":"passive","currency":"USD","growth":41.2,"growth_basis":"reported","segment":"Revenue in US dollars"},{"company":"Samsung","layer":"passive","currency":"KRW","growth":15,"growth_basis":"reported","segment":"Device Solutions, quarter on quarter"}]},{"type":"agreements_timeline","title":"Capacity is now contracted by the gigawatt","caption":"Supply agreements and support arrangements, by announcement date. Gigawatt figures are ceilings; only Meta's initial gigawatt is a disclosed binding commitment.","cites":["S8","S7","S6","S11","S12","S13","S3"],"rows":[{"who":"AMD","date":"2025-10","value":"up to 6 gigawatts with OpenAI","note":"First 1 gigawatt of MI450 GPUs from the second half of 2026","start":"2026-07","end":null,"kind":"customer"},{"who":"AMD","date":"2026-02","value":"up to 6 gigawatts with Meta; warrant for up to 160 million shares","note":"Binding commitment for the initial 1 gigawatt; warrant exercisable until February 2031","start":"2026-07","end":"2031-02","kind":"customer"},{"who":"Broadcom","date":"2026-04","value":"custom TPUs for Google; approximately 3.5 gigawatts for Anthropic","note":"Anthropic access begins in 2027 and depends on its commercial success; Google supply assurance up to 2031","start":"2027","end":"2031","kind":"customer"},{"who":"Broadcom","date":"2026-07","value":"custom ASICs for Apple","note":"Multi-year agreements extending the collaboration through 2031","start":"2026-07","end":"2031","kind":"customer"},{"who":"Broadcom","date":"2026-10","value":"residual value support of up to approximately $43 billion","note":"Covers the gap between 72.5% of amounts owed on rack leases and the racks' resale value","start":"2026-10","end":null,"kind":"capex"},{"who":"NVIDIA","date":"2026-11","value":"supply commitments of $390 billion","note":"Up from $279 billion a quarter earlier, primarily multi-year memory procurement","start":"2026-11","end":null,"kind":"capex"}]},{"type":"capital_flows","title":"Where the money is going","caption":"Commitments, investment and deals, US$ millions.","cites":["S3","S10","S14","S5","S18","S13"],"rows":[{"from":"NVIDIA","to":"Component suppliers, mainly memory","amount_usd_m":390000,"period":"Fiscal 2027 Q3","flow_type":"offtake","status":"committed","source_ref":"S3"},{"from":"Broadcom","to":"Unconditional purchase commitments","amount_usd_m":126821,"period":"Fiscal 2026 Q3","flow_type":"offtake","status":"committed","source_ref":"S10"},{"from":"Broadcom","to":"Residual value support for AI rack leases","amount_usd_m":43000,"period":"2026 Q4","flow_type":"other","status":"committed","source_ref":"S13"},{"from":"Micron","to":"Capital expenditures","amount_usd_m":27370,"period":"Fiscal 2026","flow_type":"capex_commitment","status":"reported","source_ref":"S14"},{"from":"Equity investors","to":"Intel","amount_usd_m":20000,"period":"2026 Q3","flow_type":"equity","status":"committed","source_ref":"S18"},{"from":"AMD","to":"World Labs","amount_usd_m":8200,"period":"2026 Q3","flow_type":"m_and_a","status":"announced","source_ref":"S5"},{"from":"AMD","to":"Taalas","amount_usd_m":2900,"period":"2026 Q3","flow_type":"m_and_a","status":"announced","source_ref":"S5"}]}],"take":{"position":"We expect chip and memory suppliers with long-dated contracts to keep their pricing power through 2027, because HBM supply is sold out, gigawatt-scale agreements are signed and custom silicon is so far adding to demand rather than replacing it.","basis":"Based on the company filings and releases cited above, one trade report on memory capacity, and Faraday's signal counts for this Sector.","confidence":"moderate","personas":[{"persona":"datacenter_design_engineering","implication":"Design for the rack, not the chip: with Vera Rubin NVL72 shipping, AMD scaling its Helios rack-scale system and buyers contracting by the gigawatt, power density, liquid cooling and floor loading need to be fixed together with the chip supplier's roadmap rather than after it.","cites":["S2","S4","S7"]},{"persona":"component_vendors","implication":"Memory, leading-edge wafers and optical links are where the shortage sits, so vendors in those layers can negotiate multi-year terms and prepayments now; NVIDIA's supply commitments rising to $390 billion show that buyers will commit years ahead to secure them.","cites":["S3","S19"]},{"persona":"growth_investors","implication":"The fastest growth is at the challengers and the memory makers, but part of it is underwritten by warrants, guarantees and customer commitments; weigh AMD's 97% Data Center growth and Broadcom's 221% AI growth against the equity and balance-sheet support behind them.","cites":["S4","S9","S6","S13"]}]},"unit_economics":null,"change_view":[{"title":"Memory supply loosens","text":"If HBM capacity additions outrun demand before 2027, memory margins fall, allocation stops deciding shipments and the advantage of NVIDIA's large supply commitments narrows, giving smaller accelerator makers more room."},{"title":"Custom silicon wins faster","text":"If hyperscalers move most new capacity to their own accelerators, Broadcom and the foundries gain while merchant GPU growth slows, and the Sector's profit pool shifts from one leader to several design partners."},{"title":"Buyers pull back","text":"If the largest buyers slow their gigawatt commitments or cannot finance them, the warrants, guarantees and supply commitments that supported growth become exposure, and the Sector turns from shortage to surplus quickly."}],"watch":[{"when":"1 April 2027","date":"2027-04-01","estimated":false,"trigger":"Interest on CoreWeave's 2.875% convertible notes starts to fall due. How easily one of the largest GPU buyers keeps raising money is a direct read on demand for accelerators bought on credit.","cites":["S25"]},{"when":"30 September 2028","date":"2028-09-30","estimated":false,"trigger":"End of the 24-month window in which CoreWeave expects to recognise 36% of its $132.3 billion backlog; slippage would signal slower deployment of the GPUs behind it.","cites":["S24"]},{"when":"31 December 2030","date":"2030-12-31","estimated":false,"trigger":"Date by which Anthropic expects approximately $451.6 billion of its committed spend, substantially all compute and infrastructure, to be incurred, the largest single test of buyer demand.","cites":["S23"]},{"when":"23 February 2031","date":"2031-02-23","estimated":false,"trigger":"Meta's warrant for up to 160 million AMD shares expires. Full vesting requires Meta to buy six gigawatt equivalents of AMD GPUs, so how much vests before then measures AMD's progress against the leader.","cites":["S6"]}],"sources":[{"id":"S1","title":"Faraday signals and Threads, Chips & Density, queried 3 December 2026","url":"faraday:evidence-pack/fabbed91-2811-4664-b2e7-1e3ac8015377","date":"2026-12-03","tier":"SRC","used_for":"Thread counts and monthly signal velocity","kind":"database"},{"id":"S2","title":"NVIDIA third-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm","date":"2026-11-17","tier":"VRF","used_for":"NVIDIA quarter: Data Center revenue, margin, outlook, platforms, customers","kind":"company_release"},{"id":"S3","title":"NVIDIA CFO commentary on third-quarter fiscal 2027 results (Form 8-K exhibit 99.2)","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm","date":"2026-11-17","tier":"VRF","used_for":"NVIDIA supply, cloud and lease commitments","kind":"company_release"},{"id":"S4","title":"AMD third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm","date":"2026-11-03","tier":"VRF","used_for":"AMD quarter: Data Center revenue, outlook, Helios customers","kind":"company_release"},{"id":"S5","title":"AMD quarterly report for the period ended September 26, 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm","date":"2026-11-04","tier":"VRF","used_for":"AMD acquisitions and customer warrants","kind":"filing"},{"id":"S6","title":"AMD Form 8-K, warrant issued to Meta Platforms","url":"https://www.sec.gov/Archives/edgar/data/2488/000000248826000045/amd-20260223.htm","date":"2026-02-24","tier":"VRF","used_for":"AMD warrant terms for Meta","kind":"filing"},{"id":"S7","title":"AMD and Meta release: 6-gigawatt agreement (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/2488/000000248826000045/pressreleasedatedfebruary2.htm","date":"2026-02-24","tier":"VRF","used_for":"AMD and Meta 6 gigawatt agreement","kind":"company_release"},{"id":"S8","title":"AMD and OpenAI release: 6-gigawatt partnership (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/2488/000119312525230895/d28189dex991.htm","date":"2025-10-06","tier":"VRF","used_for":"AMD and OpenAI 6 gigawatt agreement","kind":"company_release"},{"id":"S9","title":"Broadcom third quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm","date":"2026-09-02","tier":"VRF","used_for":"Broadcom quarter: AI semiconductor revenue and outlook","kind":"company_release"},{"id":"S10","title":"Broadcom quarterly report for the quarter ended 2 August 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm","date":"2026-09-10","tier":"VRF","used_for":"Broadcom remaining performance obligations and purchase commitments","kind":"filing"},{"id":"S11","title":"Broadcom current report: Google and Anthropic agreements (Form 8-K)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000119312526144028/d87999d8k.htm","date":"2026-04-06","tier":"VRF","used_for":"Broadcom agreements with Google and Anthropic","kind":"filing"},{"id":"S12","title":"Broadcom current report: Apple custom ASIC agreements (Form 8-K)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000119312526295589/d84378d8k.htm","date":"2026-07-06","tier":"VRF","used_for":"Broadcom agreements with Apple","kind":"filing"},{"id":"S13","title":"Broadcom current report: residual value support for AI rack leases (Form 8-K)","url":"https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm","date":"2026-10-27","tier":"VRF","used_for":"Broadcom residual value support for AI rack leases","kind":"filing"},{"id":"S14","title":"Micron fiscal fourth-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm","date":"2026-09-30","tier":"VRF","used_for":"Micron fiscal fourth quarter: revenue, margin, capital expenditure","kind":"company_release"},{"id":"S15","title":"TSMC third-quarter 2026 results release (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm","date":"2026-10-15","tier":"VRF","used_for":"TSMC quarter: revenue, node mix, outlook","kind":"company_release"},{"id":"S16","title":"Samsung Electronics third-quarter 2026 results release","url":"https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results","date":"2026-10-29","tier":"VRF","used_for":"Samsung quarter: memory, HBM4, capital expenditure","kind":"company_release"},{"id":"S17","title":"Intel third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/q326earningsrelease.htm","date":"2026-10-29","tier":"VRF","used_for":"Intel quarter: Data Center and AI, Foundry, outlook","kind":"company_release"},{"id":"S18","title":"Intel pricing release and Form 8-K: $20 billion common stock offering","url":"https://www.sec.gov/Archives/edgar/data/50863/000119312526346806/d117670dex992.htm","date":"2026-08-10","tier":"VRF","used_for":"Intel common stock offering","kind":"company_release"},{"id":"S19","title":"Marvell third-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm","date":"2026-12-01","tier":"VRF","used_for":"Marvell quarter and Lumentum acquisition","kind":"company_release"},{"id":"S20","title":"Manufacturing Magazine: HBM4 capacity expansion at SK Hynix, Samsung, Micron","url":"https://www.manufacturingmag.com/article/where-sk-hynix-samsung-and-micron-are-adding-hbm4-capacity","date":"2026-11-25","tier":"SRC","used_for":"HBM4 capacity and sold-out supply","kind":"news"},{"id":"S21","title":"Mobile World Live: Samsung, TSMC suspend some China chip shipments","url":"https://www.mobileworldlive.com/samsung/samsung-tsmc-suspend-some-china-chip-shipments/","date":"2026-11-19","tier":"SRC","used_for":"Chip shipments to China halted under export controls","kind":"news"},{"id":"S22","title":"Anthropic: Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute","url":"https://www.anthropic.com/news/anthropic-amazon-compute","date":"2026-04-20","tier":"VRF","used_for":"Anthropic and Amazon capacity and Trainium commitment","kind":"company_release"},{"id":"S23","title":"Anthropic, PBC final prospectus (Rule 424(b)(4)), initial public offering, dated November 18, 2026","url":"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm","date":"2026-11-19","tier":"VRF","used_for":"Anthropic committed compute spend","kind":"filing"},{"id":"S24","title":"CoreWeave quarterly report for the quarter ended 30 September 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm","date":"2026-11-12","tier":"VRF","used_for":"CoreWeave backlog and its timing","kind":"filing"},{"id":"S25","title":"CoreWeave prices upsized convertible senior notes offering (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000432/ex991pricing.htm","date":"2026-09-18","tier":"VRF","used_for":"CoreWeave convertible notes","kind":"company_release"}],"derived":[{"value":"$140.1 billion","formula":"107.6 + 16.7 + 8.5 + 7.3","inputs":[{"value":"$107.6 billion","source":"S2"},{"value":"$16.7 billion","source":"S9"},{"value":"$8.5 billion","source":"S4"},{"value":"7.3","source":"S17"}]},{"value":"76.8%","formula":"107.6 / (107.6 + 16.7 + 8.5 + 7.3) * 100","inputs":[{"value":"$107.6 billion","source":"S2"},{"value":"$16.7 billion","source":"S9"},{"value":"$8.5 billion","source":"S4"},{"value":"7.3","source":"S17"}]},{"value":"$7.3 billion","formula":"7.3","inputs":[{"value":"7.3","source":"S17"}]},{"value":"$6.7 billion","formula":"6.7","inputs":[{"value":"6.7","source":"S17"}]},{"value":"379.3%","formula":"(54229 / 11315 - 1) * 100","inputs":[{"value":"54,229","source":"S14"},{"value":"11,315","source":"S14"}]},{"value":"$126.8 billion","formula":"126821 / 1000","inputs":[{"value":"126,821","source":"S10"}]},{"value":"$73.0 billion","formula":"72952 / 1000","inputs":[{"value":"72,952","source":"S10"}]},{"value":"390,000","formula":"390 * 1000","inputs":[{"value":"$390 billion","source":"S3"}]},{"value":"43,000","formula":"43 * 1000","inputs":[{"value":"$43 billion","source":"S13"}]},{"value":"27,370","formula":"27.37 * 1000","inputs":[{"value":"$27.37 billion","source":"S14"}]},{"value":"20,000","formula":"20 * 1000","inputs":[{"value":"$20 billion","source":"S18"}]},{"value":"8,200","formula":"8.2 * 1000","inputs":[{"value":"$ 8.2 billion","source":"S5"}]},{"value":"2,900","formula":"2.9 * 1000","inputs":[{"value":"$ 2.9 billion","source":"S5"}]}],"companies":[{"name":"NVIDIA","company_uid":"cmp_540df7f83845146f","role":"Merchant accelerator leader","stance":"winner","mechanism":"Data Center revenue of $107.6 billion, up 110%; supply commitments of $390 billion, mostly memory.","cites":["S2","S3"]},{"name":"AMD","company_uid":"cmp_5dc984e2aef527ea","role":"Merchant accelerator challenger","stance":"winner","mechanism":"Data Center revenue of $8.5 billion, up 97%; two 6 gigawatt agreements backed by warrants for up to 160 million shares each.","cites":["S4","S5"]},{"name":"Broadcom","company_uid":"cmp_e7fe7b2de018e182","role":"Custom accelerator and networking supplier","stance":"winner","mechanism":"AI semiconductor revenue of $16.7 billion, up 221%; residual value support of up to approximately $43 billion.","cites":["S9","S13"]},{"name":"TSMC","company_uid":"cmp_dbcb5386990857bf","role":"Leading-edge foundry","stance":"enabler","mechanism":"Revenue of $46.72 billion, up 41.2%; advanced technologies at 79% of wafer revenue.","cites":["S15"]},{"name":"Micron","company_uid":null,"role":"Memory maker","stance":"winner","mechanism":"Fiscal fourth-quarter revenue of $54.23 billion against $11.32 billion a year earlier; gross margin 86.8%.","cites":["S14"]},{"name":"Samsung","company_uid":"cmp_fe546279a62683de","role":"Memory maker and foundry","stance":"enabler","mechanism":"Record memory revenue; scaled up HBM4 sales; 2026 capital expenditure of approximately KRW 84.4 trillion.","cites":["S16"]},{"name":"Intel","company_uid":"cmp_4e5bbaeafc82ab7a","role":"Processor maker and foundry","stance":"watch","mechanism":"Data Center and AI revenue up 78%; Foundry up 58%; $20 billion equity offering.","cites":["S17","S18"]},{"name":"Marvell","company_uid":null,"role":"Networking and custom silicon","stance":"watch","mechanism":"Revenue of $3.155 billion, up 52%; data center growth of 75%; all-stock deal for Lumentum.","cites":["S19"]}],"momentum_call":{"call":"accelerating","because":"Weighted signal volume rose from 49.0 in August to 236.0 in November, and operating news on orders, capacity and results grew from 28.0 to 109.0 weighted signals.","cites":["S1"]},"change_log":"2026-12-03: first edition, BL4-10 topic-sector pilot."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+<script>
+/* BL4-10 (FDY-581) Lane C topic profile figures (Theater and Sector): theater_map, capital_flows, market_size.
+   Inlined by scripts/bl4/render.mjs AFTER figures.client.js, for the profiles whose x-render.client_files names
+   this file (topic-theater, topic-sector); company and state pages never carry it. peers, signal_velocity and
+   agreements_timeline are drawn by figures.client.js. Self-contained: its own helpers, replay buttons and entry
+   motion. Browser-only, no dependencies, no network. Row contracts: docs/bl4/profiles/topic-*.schema.json $defs.
+   Estimates and forecasts are drawn grey and labelled "est."; announced money is drawn apart from closed money. */
+(function () {
+  const specNode = document.getElementById('brief-spec');
+  if (!specNode) return;
+  const spec = JSON.parse(specNode.textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a') || '#2A7A50', B = css('--series-b') || '#C4922A', INK = css('--ink') || '#141210',
+    INK2 = css('--ink-2') || '#4A4740', HAIR = css('--hair') || '#DDD5C8', AMBER = css('--amber') || '#B8710A', SURF = '#FCFAF6';
+  const GREY = '#C3C9BC';
+  const SANS = 'Inter, system-ui, sans-serif', MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const trunc = (s, n) => { const t = String(s == null ? '' : s); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+  const human = (s) => String(s == null ? '' : s).replace(/_/g, ' ');
+  function wrap(s, n, max) {
+    const out = []; let cur = '';
+    String(s == null ? '' : s).split(/\s+/).forEach((w) => {
+      if (!cur) cur = w; else if ((cur + ' ' + w).length <= n) cur += ' ' + w; else { out.push(cur); cur = w; }
+    });
+    if (cur) out.push(cur);
+    if (out.length > max) { const keep = out.slice(0, max); keep[max - 1] = trunc(out.slice(max - 1).join(' '), n); return keep; }
+    return out;
+  }
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    if (!tip) return;
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+  const grow = (fig, node, x, delay) => { node.style.transformOrigin = x + 'px 0'; anim(fig, node, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: delay || 0 }); };
+  const rise = (fig, node, y, delay) => { node.style.transformOrigin = '0 ' + y + 'px'; anim(fig, node, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: delay || 0 }); };
+  const fade = (fig, node, delay) => anim(fig, node, [{ opacity: 0, transform: 'translateX(-6px)' }, { opacity: 1, transform: 'translateX(0)' }], { duration: 450, delay: delay || 0 });
+  const svgOf = (plot, w, h, label) => el('svg', { viewBox: `0 0 ${w} ${h}`, width: '100%', role: 'img', 'aria-label': label || '' }, plot);
+  const txt = (svg, x, y, s, o) => el('text', Object.assign({ x, y, 'font-size': 12, fill: INK2, 'font-family': SANS }, o || {}), svg, s);
+
+  /* ---------- theater_map: Theater -> Sectors -> Threads, three columns joined by curves ---------- */
+  function theaterMap(fig, plot, f) {
+    const rows = f.rows.filter(Boolean);
+    const root = rows.find((r) => r.node_type === 'theater');
+    const sectors = rows.filter((r) => r.node_type === 'sector');
+    const threadsOf = (s) => rows.filter((r) => r.node_type === 'thread' && r.parent_id === s.node_id);
+    const orphans = rows.filter((r) => r.node_type === 'thread' && !sectors.some((s) => s.node_id === r.parent_id));
+    const lines = [];
+    sectors.forEach((s) => { const th = threadsOf(s); lines.push({ s, th: th.length ? th : [null] }); });
+    const slot = 40, W = 720, X0 = 0, X1 = 230, X2 = 470, BW = 200, BH = 30;
+    const nThreads = lines.reduce((a, l) => a + l.th.length, 0) + orphans.length;
+    const H = Math.max(120, nThreads * slot + 30);
+    const svg = svgOf(plot, W, H, f.title);
+    const EXP = { high: AMBER, medium: B, low: GREY };
+    const box = (x, y, r, fill, ink, bold) => {
+      const g = el('g', {}, svg);
+      const rect = el('rect', { x, y: y - BH / 2, width: BW, height: BH, rx: 3, fill, stroke: r && r.exposure ? EXP[r.exposure] : HAIR, 'stroke-width': r && r.exposure ? 2 : 1 }, g);
+      el('text', { x: x + 8, y: y + 4, 'font-size': 12, fill: ink, 'font-family': SANS, 'font-weight': bold ? 700 : 500 }, g, trunc(r ? r.label : '', 30));
+      if (r && r.signal_count_90d != null) el('text', { x: x + BW - 6, y: y + 4, 'font-size': 10.5, fill: ink, 'font-family': MONO, 'text-anchor': 'end' }, g, fmt(r.signal_count_90d));
+      if (r) hover(rect, `<b>${esc(r.label)}</b><br>${esc(human(r.node_type))}${r.force ? '<br>Force: ' + esc(r.force) : ''}${r.signal_count_90d != null ? '<br>' + fmt(r.signal_count_90d) + ' signals, last 90 days' : ''}${r.exposure ? '<br>Exposure: ' + esc(r.exposure) : ''}${r.companies && r.companies.length ? '<br>' + esc(r.companies.join(', ')) : ''}${r.note ? '<br>' + esc(r.note) : ''}`);
+      return g;
+    };
+    const curve = (x1, y1, x2, y2) => el('path', { d: `M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}`, fill: 'none', stroke: HAIR, 'stroke-width': 1.5 }, svg);
+    txt(svg, X0, 12, 'Theater', { 'font-weight': 600, fill: INK });
+    txt(svg, X1, 12, 'Sectors', { 'font-weight': 600, fill: INK });
+    txt(svg, X2, 12, 'Threads (signals, 90 days)', { 'font-weight': 600, fill: INK });
+    let y = 30 + slot / 2;
+    const rootY = 30 + (nThreads * slot) / 2;
+    lines.forEach((l, i) => {
+      const sy = y + ((l.th.length - 1) * slot) / 2;
+      curve(X0 + BW, rootY, X1, sy);
+      const sg = box(X1, sy, l.s, A, SURF, true);
+      fade(fig, sg, 150 + i * 90);
+      l.th.forEach((t, k) => {
+        const ty = y + k * slot;
+        if (t) { curve(X1 + BW, sy, X2, ty); const tg = box(X2, ty, t, SURF, INK, false); fade(fig, tg, 350 + i * 90 + k * 50); }
+      });
+      y += l.th.length * slot;
+    });
+    orphans.forEach((t) => { const tg = box(X2, y, t, SURF, INK, false); fade(fig, tg, 600); y += slot; });
+    const rg = box(X0, rootY, root || { label: spec.subject && spec.subject.name, node_type: 'theater' }, INK, SURF, true);
+    fade(fig, rg, 0);
+  }
+
+  /* ---------- capital_flows: horizontal bars, from -> to, closed money solid, announced money hatched ---------- */
+  function capitalFlows(fig, plot, f) {
+    const rows = f.rows.filter(Boolean).slice().sort((a, b) => (+b.amount_usd_m || 0) - (+a.amount_usd_m || 0));
+    const W = 720, L = 290, R = 120, rh = 34, H = 26 + rows.length * rh + 6;
+    const svg = svgOf(plot, W, H, f.title);
+    const defs = el('defs', {}, svg);
+    const pat = el('pattern', { id: 'cf-hatch-' + fig, width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    el('rect', { width: 6, height: 6, fill: B, opacity: 0.35 }, pat);
+    el('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: B, 'stroke-width': 3 }, pat);
+    const max = Math.max.apply(null, rows.map((r) => +r.amount_usd_m || 0)) || 1;
+    txt(svg, 0, 14, 'From → to', { 'font-weight': 600, fill: INK });
+    txt(svg, L, 14, 'US$ millions', { 'font-weight': 600, fill: INK });
+    rows.forEach((r, i) => {
+      const y = 24 + i * rh, firm = ['closed', 'completed', 'reported'].indexOf(r.status) >= 0;
+      txt(svg, 0, y + 13, trunc(r.from + ' → ' + r.to, 44), { fill: INK });
+      txt(svg, 0, y + 26, trunc(human(r.flow_type) + ' · ' + human(r.status) + ' · ' + r.period, 48), { 'font-size': 10.5 });
+      const w = ((W - L - R) * (+r.amount_usd_m || 0)) / max;
+      const rect = el('rect', { x: L, y: y + 4, width: Math.max(1, w), height: 18, fill: firm ? A : 'url(#cf-hatch-' + fig + ')', stroke: firm ? 'none' : B }, svg);
+      txt(svg, L + w + 6, y + 17, fmt(r.amount_usd_m) + (r.deal_count != null ? ' · ' + r.deal_count + ' deals' : ''), { 'font-family': MONO, 'font-size': 11, fill: INK });
+      hover(rect, `<b>${esc(r.from)} → ${esc(r.to)}</b><br>US$ ${fmt(r.amount_usd_m)} million · ${esc(human(r.flow_type))}<br>Status: ${esc(human(r.status))} · ${esc(r.period)}${r.deal_count != null ? '<br>' + esc(r.deal_count) + ' deals' : ''}${r.note ? '<br>' + esc(r.note) : ''}`);
+      grow(fig, rect, L, i * 80);
+    });
+  }
+
+  /* ---------- market_size: bars by year per segment, range whiskers, estimates grey and labelled est. ---------- */
+  function marketSize(fig, plot, f) {
+    const rows = f.rows.filter(Boolean).slice().sort((a, b) => (a.segment === b.segment ? a.year - b.year : a.segment < b.segment ? -1 : 1));
+    const segs = []; rows.forEach((r) => { if (segs.indexOf(r.segment) < 0) segs.push(r.segment); });
+    const W = 720, H = 290, L = 56, T = 24, base = 236;
+    const svg = svgOf(plot, W, H, f.title);
+    const max = Math.max.apply(null, rows.map((r) => Math.max(+r.value_usd_bn || 0, +r.value_high || 0))) || 1;
+    const sc = (base - T) / (max * 1.08);
+    for (let k = 0; k <= 4; k++) {
+      const v = (max * 1.08 * k) / 4, yy = base - v * sc;
+      el('line', { x1: L, x2: W, y1: yy, y2: yy, stroke: HAIR }, svg);
+      txt(svg, L - 6, yy + 4, (Math.round(v * 10) / 10).toString(), { 'text-anchor': 'end', 'font-family': MONO, 'font-size': 10.5 });
+    }
+    txt(svg, 0, 12, 'US$ billions', { 'font-size': 10.5 });
+    const slot = (W - L - 10) / Math.max(1, rows.length), bw = Math.min(56, slot * 0.6);
+    rows.forEach((r, i) => {
+      const x = L + i * slot + (slot - bw) / 2, v = +r.value_usd_bn || 0, est = r.kind !== 'actual';
+      const g = el('g', {}, svg);
+      const rect = el('rect', { x, y: base - v * sc, width: bw, height: v * sc, fill: est ? GREY : A, stroke: est ? INK2 : 'none', 'stroke-dasharray': est ? '3 2' : '' }, g);
+      if (r.value_low != null && r.value_high != null) {
+        el('line', { x1: x + bw / 2, x2: x + bw / 2, y1: base - r.value_high * sc, y2: base - r.value_low * sc, stroke: INK, 'stroke-width': 1.5 }, g);
+        el('line', { x1: x + bw / 2 - 6, x2: x + bw / 2 + 6, y1: base - r.value_high * sc, y2: base - r.value_high * sc, stroke: INK }, g);
+        el('line', { x1: x + bw / 2 - 6, x2: x + bw / 2 + 6, y1: base - r.value_low * sc, y2: base - r.value_low * sc, stroke: INK }, g);
+      }
+      el('text', { x: x + bw / 2, y: base - v * sc - 6, 'font-size': 11, fill: INK, 'font-family': MONO, 'text-anchor': 'middle' }, g, v + (est ? ' est.' : ''));
+      rise(fig, g, base, i * 80);
+      txt(svg, x + bw / 2, base + 16, String(r.year), { 'text-anchor': 'middle', 'font-family': MONO, 'font-size': 11, fill: INK });
+      if (segs.length > 1) wrap(r.segment, Math.max(8, Math.floor(slot / 6.5)), 2).forEach((ln, q) => txt(svg, x + bw / 2, base + 30 + q * 12, ln, { 'text-anchor': 'middle', 'font-size': 10 }));
+      hover(rect, `<b>${esc(r.segment)} · ${esc(r.year)}</b><br>US$ ${esc(v)} billion${est ? ' (est., ' + esc(r.kind) + ')' : ''}${r.value_low != null ? '<br>Range ' + esc(r.value_low) + '–' + esc(r.value_high) : ''}${r.cagr_pct != null ? '<br>CAGR ' + esc(r.cagr_pct) + '% from ' + esc(r.base_year) : ''}${r.method ? '<br>Method: ' + esc(human(r.method)) : ''}${r.publisher ? '<br>' + esc(r.publisher) : ''}`);
+    });
+    el('line', { x1: L, x2: W, y1: base, y2: base, stroke: INK2 }, svg);
+  }
+
+  const DRAW = { theater_map: theaterMap, capital_flows: capitalFlows, market_size: marketSize };
+  const mine = [];
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    mine.push(node);
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 topic figure ' + f.type + ' failed: ' + e.message); }
+    const b = node.querySelector('button.play');
+    if (b) { b.addEventListener('click', () => play(i)); if (reduce) b.hidden = true; }
+  });
+  if ('IntersectionObserver' in window && !reduce && mine.length) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    mine.forEach((n) => io.observe(n));
+  }
+})();
+
+</script>
+</body>
+</html>

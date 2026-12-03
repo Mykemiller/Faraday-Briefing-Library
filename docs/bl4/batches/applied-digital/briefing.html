@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied Digital: the bitcoin host that became an AI landlord · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Applied Digital: the bitcoin host that became an AI landlord</h1>
+    <p class="csub">Leases for more than 1.6 GW and over $41 billion of base-term revenue, built with secured notes, partner equity and a bridge loan while the halls go up.</p>
+    <p class="punch">Applied Digital has sold the capacity; what it has not yet shown is that it can build and finance more than 1.6 GW cheaply enough for long leases to earn well above their debt costs.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>3 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-03</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Applied Digital</p>
+  <p class="thesis">Applied Digital has turned from a host for bitcoin miners into a landlord for AI. It holds leases for more than 1.6 GW and over $41 billion of base-term revenue, about 75% from investment-grade tenants, and its newest lease is priced higher. But fit-out pass-through holds the HPC segment margin near 13%, capital spending runs at six times revenue, and stated project costs imply operating yields only about three points above its cheapest secured debt.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-03 · 17 sources: 13 primary, 4 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$41 billion</b><span>Contracted base-term lease revenue after the November 2026 lease; about $100 billion with all renewal options <sup class="c"><a href="#s6">S6</a></sup></span></div>
+  <div class="tile"><b>$341.9 million</b><span>Fiscal first-quarter 2027 revenue, the quarter to August 2026, up 322% year over year <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>15.0%</b><span>Incremental HPC segment margin, fiscal Q1 2027 against a year earlier (derived); fit-out services earned 4.04% <sup class="c"><a href="#s2">S2</a></sup></span></div>
+  <div class="tile"><b>6.1 times</b><span>Capital spending to revenue in fiscal Q1 2027 (derived: $2,074.7 million of purchases over $341.9 million of revenue) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book</span>Applied Digital has signed long take-or-pay leases for more than 1.6 GW, mostly with investment-grade hyperscalers, and its newest lease is priced above the ones before it.</h2>
+  <p>Applied Digital&#39;s demand evidence is a short list of long leases. At 31 August 2026 it had leases for about 1.41 GW of critical IT load across five campuses: Polaris Forge 1, 2 and 3 in North Dakota, Delta Forge 1 in Louisiana and Delta Forge 2 in Alabama. Those leases represented about $36 billion of contracted revenue over their initial base terms, or about $86 billion if every renewal option is exercised. In November 2026 the company added a 150 MW, 18-year lease with a tier-one investment-grade hyperscaler, worth about $5.4 billion over the base term and about $12.7 billion over a 33-year total term. Contracted base-term lease revenue now exceeds $41 billion, or about $100 billion with all renewals, across more than 1.6 GW of contracted critical IT load and 2.2 GW of grid-connected peak load. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a></sup></p>
+  <p>The counterparties are few. Polaris Forge 1 is leased to CoreWeave, Polaris Forge 2 to an investment-grade hyperscaler, and Delta Forge 1, Polaris Forge 3 and Delta Forge 2 to a single tier-one investment-grade hyperscaler, which signed all three, each in a different state, between March and June 2026. The two 300 MW leases at Delta Forge 1 and Polaris Forge 3 each provide about $7.5 billion of base-term revenue, and the 210 MW Delta Forge 2 lease about $5.2 billion; each runs 15 years. The first two are described as take-or-pay. The company says about 75% of its contracted base-term lease revenue is now attributable to investment-grade tenants. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s6">S6</a></sup></p>
+  <p>The newest lease matters more for price than for volume. The company says it contains improved commercial terms over its prior leases, including higher pricing. Dividing contract value by term and capacity gives about $2.0 million per megawatt-year for the November lease, against about $1.67 million for Delta Forge 1 and Polaris Forge 3 and about $1.65 million for Delta Forge 2, an implied rise of about 20%. These are estimates: contract revenue may include items other than base rent, and the newer lease starts later. Delivery is expected to begin in the first half of calendar 2028, subject to development milestones and utility arrangements. <sup class="c"><a href="#s6">S6</a> <a href="#s3">S3</a> <a href="#s1">S1</a></sup></p>
+  <p>The weakest credit in the book has been reinforced rather than replaced. CoreWeave holds 400 MW at Polaris Forge 1, about $11 billion of prospective lease revenue over the term of its leases. By its fiscal third-quarter report Applied Digital had restructured those leases through a CoreWeave subsidiary whose refinanced debt received an investment-grade A3 rating, against CoreWeave Inc.&#39;s BB rating, and CoreWeave posted a $50 million letter of credit securing one building&#39;s lease. The first 100 MW building at the campus became operational in October 2025; the second, of 150 MW, was delivered in two 75 MW phases, the second on 1 October 2026, taking live capacity at the campus to 250 MW. A third 150 MW building there is under construction. <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a> <a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Applied" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Leases and financings, as reported</h3>
+    <p>Each row is dated to the month the lease or financing was signed where the filings give it, otherwise to the month of the filing that reports it. Contract values are approximate base-term amounts as disclosed.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Investment-grade hyperscaler: Polaris Forge 2, 200 MW</td><td>2025-10</td><td>~$5 billion over about 15 years</td><td></td><td></td><td>Campus described as a $3 billion, 200 MW project</td></tr><tr><td>CoreWeave: Polaris Forge 1, 400 MW</td><td>2026-01</td><td>~$11 billion of prospective lease revenue</td><td></td><td></td><td>Leases later restructured through a CoreWeave subsidiary; $50 million letter of credit</td></tr><tr><td>9.25% senior secured notes due 2030</td><td>2026-01</td><td>$2.35 billion</td><td></td><td></td><td>Issued at 97% of par</td></tr><tr><td>Tier-one hyperscaler: Delta Forge 1, 300 MW</td><td>2026-07</td><td>~$7.5 billion base term</td><td></td><td></td><td>15-year take-or-pay; Boyce, Louisiana</td></tr><tr><td>Tier-one hyperscaler: Polaris Forge 3, 300 MW</td><td>2026-07</td><td>~$7.5 billion base term</td><td></td><td></td><td>15-year take-or-pay; North Dakota</td></tr><tr><td>6.750% senior secured notes due 2031</td><td>2026-07</td><td>$2.15 billion</td><td></td><td></td><td>Issued at 98% of par</td></tr><tr><td>Tier-one hyperscaler: Delta Forge 2, 210 MW</td><td>2026-06</td><td>~$5.2 billion base term</td><td></td><td></td><td>15-year lease; Alabama</td></tr><tr><td>7.000% senior secured notes due 2031</td><td>2026-10</td><td>$1.59 billion</td><td></td><td></td><td>Issued at par; funds the third 150 MW building at Polaris Forge 1</td></tr><tr><td>Tier-one investment-grade hyperscaler: new lease, 150 MW</td><td>2026-11</td><td>~$5.4 billion base term; ~$12.7 billion with renewals</td><td></td><td></td><td>18-year term; delivery expected from the first half of calendar 2028</td></tr><tr><td>Senior secured bridge facility</td><td>2026-11</td><td>$300 million</td><td></td><td></td><td>364-day delayed draw term loan at SOFR plus 300 basis points</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S3, S4, S5, S6, S7.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Revenue has risen more than sixfold in five quarters, but most of the new HPC revenue is construction billed to tenants at a thin margin, and the loss has widened as interest costs arrive.</h2>
+  <p>Revenue for the fiscal first quarter of 2027, the three months to 31 August 2026, was $341.9 million, up 322% from a year earlier, after $258.7 million in the fiscal fourth quarter, itself up 407%. Revenue for the fiscal year to May 2026 was $611.3 million, up 167%. The net loss attributable to common stockholders from continuing operations widened to $221.0 million in the latest quarter from $18.5 million a year earlier. Interest expense rose to $77.4 million from $8.0 million, or 22.6% of revenue, and the quarter also carried $59.4 million of stock-based compensation and a $49.5 million loss on the fair value of derivatives. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+  <p>The HPC Hosting segment, which leases AI capacity, produced $262.6 million of the quarter&#39;s revenue: $65.8 million of base rent, $183.5 million of tenant fit-out services and $13.3 million of tenant recoveries. Fit-out services, the building of tenant-specific plant billed to the tenant, were 69.9% of segment revenue. In the quarterly report&#39;s segment table, $183.5 million of services revenue carried $176.1 million of cost, a margin of 4.04%, while $79.1 million of rental revenue earned 44.6% after rental costs. The segment as a whole earned $33.4 million of operating profit, a 12.7% margin, against 12.9% in the fiscal fourth quarter. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>Net operating income, the company&#39;s measure of property-level profit on base rent, was $58.8 million at an 89% margin, and adjusted EBITDA was $64.4 million. Both exclude ChronoScale, the accelerated-compute subsidiary in which Applied Digital owns about 96% and whose results remain in the GAAP figures; adjusted revenue was $300.4 million. The legacy Data Center Hosting business, which supplies energized space to bitcoin miners from a 106 MW site in Jamestown and a 180 MW site in Ellendale, North Dakota, earned $13.3 million of segment profit on $37.8 million of revenue, a 35.3% margin. Management calls it the highest return-on-assets business in the company. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>The quarters are not on one basis. The fiscal second-quarter release treated the cloud business as discontinued, the third-quarter release did not, and later releases exclude ChronoScale only from the non-GAAP measures. The financials figure therefore shows each quarter as printed in its own release, and the trend should be read as a direction rather than a like-for-like series. <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a> <a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Applied" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Net loss attributable, continuing&quot;},&quot;margin&quot;:&quot;net margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Applied Digital revenue and net loss, by fiscal quarter</h3>
+    <p>$ millions, GAAP, as printed in each quarter&#39;s results release; the net figure is the net loss attributable to common stockholders from continuing operations. The fiscal year ends 31 May. Bases differ between releases: the fiscal second quarter of 2026 treated the cloud business as discontinued and later releases do not.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Revenue</span><span><i style="background:var(--series-b)"></i>Net loss attributable, continuing</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Revenue</th><th class="num">Net loss attributable, continuing</th><th class="num">Net margin</th></tr></thead><tbody><tr><td>FQ4 2025</td><td class="num">51.1</td><td class="num">-53.1</td><td class="num">-103.9%</td></tr><tr><td>FQ1 2026</td><td class="num">80.9</td><td class="num">-18.5</td><td class="num">-22.9%</td></tr><tr><td>FQ2 2026</td><td class="num">126.6</td><td class="num">-31.2</td><td class="num">-24.6%</td></tr><tr><td>FQ3 2026</td><td class="num">126.6</td><td class="num">-100.9</td><td class="num">-79.7%</td></tr><tr><td>FQ4 2026</td><td class="num">258.7</td><td class="num">-110.6</td><td class="num">-42.8%</td></tr><tr><td>FQ1 2027</td><td class="num">341.9</td><td class="num">-221</td><td class="num">-64.6%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S3, S4, S5.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: a thin margin now, a lease yield later</span>On the latest quarter each extra dollar of HPC revenue earned about 15 cents of segment profit because pass-through fit-out dominates; the real test is the yield on build cost once only rent remains.</h2>
+  <p>Year over year, HPC segment revenue rose from $26.3 million to $262.6 million and segment results swung from a $2.0 million loss to a $33.4 million profit, an incremental margin of 15.0% (derived). On adjusted operating income, which excludes ChronoScale and stock compensation, the increment was 17.5%. Those ratios understate the leases&#39; economics, because fit-out revenue, recognized as each hall is fitted out for its tenant, earns almost nothing: 4.04% in the quarter, against 44.6% on rental revenue. <sup class="c"><a href="#s2">S2</a> <a href="#s1">S1</a></sup></p>
+  <p>Capital intensity is extreme while the campuses are being built. Purchases of property and equipment were $2,074.7 million in the quarter, 6.1 times revenue, and $2,865.8 million in fiscal 2026, 4.7 times revenue. HPC segment assets rose by $1.8 billion in the quarter, to $10.8 billion. Annualizing the sequential rise in HPC segment profit, from $26.2 million to $33.4 million, over that rise in assets gives an incremental pre-tax return of about 1.6% (estimate), and annualized base rent of $263.2 million equals 2.44% of HPC assets. Both are low because most of those assets are buildings not yet earning rent. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>The leases point to a better answer once the halls are handed over. The company describes Polaris Forge 2 as a $3 billion, 200 MW campus, leased for about $5 billion over about 15 years, and Delta Forge 2 has been reported as a $3.2 billion project for a 210 MW lease worth about $5.2 billion. Spreading contract value evenly over the term gives a revenue yield on stated project cost of about 11.1% at Polaris Forge 2 and 10.8% at Delta Forge 2, or 9.9% and 9.6% after applying the latest 89% NOI margin (estimates). Those yields assume the stated costs are complete and that contract value is mostly rent; some of it may be fit-out billed separately. <sup class="c"><a href="#s4">S4</a> <a href="#s5">S5</a> <a href="#s14">S14</a> <a href="#s3">S3</a> <a href="#s1">S1</a></sup></p>
+  <p>Against that, the project debt is not cheap. The company issued $2.35 billion of 9.25% senior secured notes due 2030 at 97% of par, $2.15 billion of 6.750% notes due 2031 at 98% of par and $1.59 billion of 7.000% notes due 2031 at par, and its November bridge facility bears interest at SOFR plus 300 basis points. The NOI-adjusted yields of 9.6% to 9.9% sit roughly three percentage points above the 6.750% and 7.000% coupons and only slightly above the 9.25% coupon. No cost of equity is disclosed, so the spread over secured debt is as far as the evidence goes. <sup class="c"><a href="#s5">S5</a> <a href="#s3">S3</a> <a href="#s1">S1</a> <a href="#s7">S7</a></sup></p>
+  <p>Partners have filled most of the funding gap so far. In fiscal 2026 operating cash flow was $89.7 million against capital spending of $2,865.8 million; contributions from redeemable noncontrolling interests, partner equity at the project level, were $1,825.0 million, covering 63.7% of that spending, and the two together 66.8%. Macquarie Asset Management provides a preferred equity facility of up to $5.0 billion for the North Dakota campuses. Debt filled the rest: at 31 August 2026 the company held $3.7 billion of cash, cash equivalents and restricted cash against $6.4 billion of debt, and total liabilities were 67.5% of total assets. The quarterly report says the company expects sufficient liquidity for at least the next 12 months. <sup class="c"><a href="#s3">S3</a> <a href="#s5">S5</a> <a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Applied" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Operating cash flow plus partner equity&quot;,&quot;capital_head&quot;:&quot;Capital: fiscal 2026 capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: HPC segment profit&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;HPC revenue&quot;,&quot;net_income&quot;:&quot;HPC segment profit&quot;},&quot;margin&quot;:&quot;segment margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Left: HPC segment margins in the fiscal first quarter of 2027, by revenue type, and the year-over-year increment. Centre: fiscal 2026 capital spending against operating cash flow and partner equity. Right: HPC segment profit under three stress cases (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental HPC segment margin, fiscal Q1 2027 against fiscal Q1 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">15.0%</td><td>(33,431 + 2,022) / (262,638 - 26,296)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental adjusted operating margin, same quarters <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">17.5%</td><td>(37,816 + 3,616) / (300,393 - 64,216)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Fit-out services margin, HPC segment, fiscal Q1 2027 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">4.04%</td><td>(183,518 - 176,100) / 183,518</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Rental revenue margin after rental costs, HPC segment, fiscal Q1 2027 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">44.6%</td><td>(79,120 - 43,861) / 79,120</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to revenue, fiscal Q1 2027 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">6.1 times</td><td>2,074,698 / 341,875</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to revenue, fiscal 2026 <sup class="c"><a href="#s3">S3</a></sup></td><td class="num">4.7 times</td><td>2,865,765 / 611,311</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return on HPC assets, fiscal Q1 2027, annualized <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></td><td class="num">1.6% est.</td><td>(33.431 - 26.2) x 4 / (10,805.831 - 8,999.081), $ millions; most new assets are not yet earning rent</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Revenue yield on stated project cost, Polaris Forge 2 and Delta Forge 2 <sup class="c"><a href="#s4">S4</a> <a href="#s5">S5</a> <a href="#s14">S14</a> <a href="#s3">S3</a> <a href="#s1">S1</a></sup></td><td class="num">11.1% and 10.8% est.</td><td>contract value / term / stated cost: 5 / 15 / 3 and 5.2 / 15 / 3.2; 9.9% and 9.6% after the 89% NOI margin</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Annualized base rent over HPC segment assets, fiscal Q1 2027 <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></td><td class="num">2.44%</td><td>65.8 x 4 / 10,805.831, $ millions</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Partner equity share of fiscal 2026 capital spending <sup class="c"><a href="#s3">S3</a></sup></td><td class="num">63.7%</td><td>1,825,000 / 2,865,765; redeemable noncontrolling interest contributions over purchases of property and equipment</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Data Center Hosting segment return on segment assets, annualized <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">47.7%</td><td>13,327 x 4 / 111,850</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">HPC revenue</th><th class="num">HPC segment profit</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Fit-out services</td><td class="num">4.04%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Rental revenue</td><td class="num">44.6%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>HPC segment, blended</td><td class="num">12.7%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">15.0%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, fiscal 2026</td><td class="num">$2,865.8 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Operating cash flow, fiscal 2026</td><td class="num">$89.7 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Redeemable noncontrolling interest contributions, fiscal 2026</td><td class="num">$1,825.0 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>FQ1 2027, actual</td><td class="num">12.7%</td><td class="num">$262.6 million</td><td class="num">$33.4 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Fit-out ends, rent only: rental revenue less rental costs and segment overhead, FQ1 2027 basis</td><td class="num">32.9% (est.)</td><td class="num">$79.1 million</td><td class="num">$26.0 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Rent only, rent -25% with costs held fixed</td><td class="num">10.5% (est.)</td><td class="num">$59.3 million</td><td class="num">$6.2 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Rent only, half the segment&#39;s depreciation deducted again</td><td class="num">18.4% (est.)</td><td class="num">$79.1 million</td><td class="num">$14.6 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3. Method: Segment revenue, costs and profit from the 10-Q segment table for the quarter to 31 August 2026. Capital spending is purchases of property and equipment and other assets; funding is net cash from operating activities plus redeemable noncontrolling interest contributions, fiscal 2026. Stress cases start from rental revenue alone (fit-out ended), then cut rent by 25% with costs fixed, or deduct half of the segment&#39;s disclosed depreciation again.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On the evidence, the lease book can create value but has not yet done so in cash.</b> The latest incremental margin is 15.0% only because fit-out is passed through at 4.04%; rental revenue earns 44.6%, and stated project costs imply revenue yields of about 10.8% to 11.1%, or 9.6% to 9.9% at the NOI margin (estimates). The latter sit roughly three points above the 6.750% and 7.000% notes, while capital spending runs at 6.1 times revenue. No cost of equity is disclosed, so we make no accretion claim. The proof would be rent rising as buildings open, with net operating income growing faster than interest expense. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a> <a href="#s5">S5</a> <a href="#s14">S14</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Applied Digital builds and runs the shell, the power train and the cooling plant; the GPUs belong to its tenants, except in the ChronoScale cloud it still controls.</h2>
+  <p>The product is a powered, liquid-cooled building leased whole to one tenant. Applied Digital secures grid capacity, builds the shell and the electrical and cooling plant, and fits out each hall to the tenant&#39;s design; the tenant installs and operates the compute. Management has described Polaris Forge 1&#39;s first building as one of the only 100 MW direct-to-chip liquid-cooled data centers online. Live capacity at that campus reached 250 MW in October, and the company expects to deliver 300 MW of critical IT load across its North Dakota campuses by the end of calendar 2026. In November it completed base-build commissioning of the first 75 MW of an initial 150 MW building at Polaris Forge 2. <sup class="c"><a href="#s4">S4</a> <a href="#s1">S1</a> <a href="#s15">S15</a></sup></p>
+  <p>Power is the scarce input, and the company is reaching beyond the grid for it. It has signed a power purchase agreement with Base Electron for capacity and energy from an approximately 1,200 MW gas-fired plant to be developed in North Dakota, a producer in which it holds about a 10% equity interest, and it has secured up to about 1 GW of potential power capacity in Finland. It is marketing an additional 1.7 GW across several states. Local acceptance is part of the asset: at Polaris Forge 1 the company says its use of excess regional grid capacity has returned more than $45 million in electricity credits to local ratepayers, and Delta Forge 2 carries a $270 million community benefits commitment in Tuscaloosa County. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s14">S14</a></sup></p>
+  <p>ChronoScale is the exception to the landlord model. The publicly traded accelerated-compute platform, about 96% owned, announced plans with Microsoft for a 50 MW AI compute deployment featuring NVIDIA GB300 NVL72 systems. Its $41.5 million of quarterly revenue is consolidated but excluded from adjusted revenue, and its operating loss of $25.4 million is added back in the non-GAAP measures, so the core business the company asks investors to judge is the landlord business alone. <sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Applied" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Applied Digital plays on a data center campus</h3>
+    <p>Applied Digital owns the land, power, shell and cooling plant and leases whole buildings; tenants own and run the compute, except in its ChronoScale subsidiary.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Applied Digital plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Applied Digital plays</h4><ol><li><span class="tag c">1</span><span><b>Grid capacity and power supply.</b> 2.2 GW of grid-connected peak load; a 1,200 MW gas plant PPA with Base Electron; up to about 1 GW of potential capacity in Finland.</span></li><li><span class="tag c">2</span><span><b>AI Factory campuses.</b> Five leased campuses in North Dakota, Louisiana and Alabama; more than 1.6 GW contracted.</span></li><li><span class="tag c">3</span><span><b>Direct-to-chip liquid cooling.</b> Polaris Forge 1&#39;s first building is a 100 MW direct-to-chip liquid-cooled facility.</span></li><li><span class="tag c">4</span><span><b>Bitcoin-mining hosting.</b> 106 MW in Jamestown and 180 MW in Ellendale, North Dakota, operating at full capacity.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Tenant GPUs and ChronoScale.</b> Tenants install the compute; ChronoScale, about 96% owned, plans a 50 MW deployment with Microsoft.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Grid capacity and power supply</td><td>plays</td><td>2.2 GW of grid-connected peak load; a 1,200 MW gas plant PPA with Base Electron; up to about 1 GW of potential capacity in Finland.</td></tr><tr><td>AI Factory campuses</td><td>plays</td><td>Five leased campuses in North Dakota, Louisiana and Alabama; more than 1.6 GW contracted.</td></tr><tr><td>Direct-to-chip liquid cooling</td><td>plays</td><td>Polaris Forge 1&#39;s first building is a 100 MW direct-to-chip liquid-cooled facility.</td></tr><tr><td>Bitcoin-mining hosting</td><td>plays</td><td>106 MW in Jamestown and 180 MW in Ellendale, North Dakota, operating at full capacity.</td></tr><tr><td>Tenant GPUs and ChronoScale</td><td>adjacent</td><td>Tenants install the compute; ChronoScale, about 96% owned, plans a 50 MW deployment with Microsoft.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S3, S4, S6.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: what each layer earns</h3>
+  <p>Applied Digital sits in the landlord layer of the AI build-out, between the hyperscalers that spend the capital and the GPU clouds that rent out compute. Its HPC segment earned $33.4 million on $262.6 million of revenue in the fiscal first quarter. CoreWeave, its largest tenant by contracted capacity, reported $3,661 million of third-quarter revenue, and Nebius $980.8 million. Applied Digital&#39;s chief executive has cited reports that annual capital spending by the largest US hyperscalers rose from about $400 billion to nearly $700 billion. <sup class="c"><a href="#s1">S1</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s4">S4</a></sup></p>
+  <p>The landlord&#39;s share is set by contract. At about $1.65 million to $2.0 million of contract revenue per megawatt-year (estimates), a 15-year to 18-year lease turns that spending into a long, fixed stream. What the landlord does not capture is the upside in compute pricing, which accrues to its tenants; what it cannot avoid is the construction and financing risk that sits with the builder until each hall is handed over and rent starts. <sup class="c"><a href="#s6">S6</a> <a href="#s3">S3</a> <a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Applied" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Leased AI campuses (landlord)&quot;,&quot;active_system&quot;:&quot;GPU clouds (tenants)&quot;,&quot;compute&quot;:&quot;Hyperscaler capital spending&quot;},&quot;shift&quot;:&quot;Long-term hyperscale leases&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:&quot;USD per MW-year per unit&quot;}' data-pool-left="0,1,4,5" data-pool-right="2,3">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the AI campus profit sits, and what long leases change</h3>
+    <p>Latest reported quarter, USD. Applied Digital&#39;s quarter is its fiscal first quarter to 31 August 2026; CoreWeave&#39;s and Nebius&#39;s are calendar third quarters. Per-megawatt figures are Faraday estimates from contract value, term and capacity. In this briefing the passive layer is the landlord&#39;s leased campus and active/system is the GPU cloud renting it.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind e">Company estimate</span><b>nearly $700 billion (company est., citing reports)</b><span class="it">Largest US hyperscalers, annual capital spending · Compute</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Equity return per megawatt: Not sized: no source gives all-in build cost per megawatt or the cost of equity</span></div></div><ul class="cpo-key"><li><b>Applied Digital HPC segment profit, quarter.</b> Long-term hyperscale leases: Long take-or-pay leases fix the landlord&#39;s share; fit-out is passed through at a 4.04% margin</li><li><b>Contract revenue per MW-year, November 2026 lease.</b> Long-term hyperscale leases: The newest lease carries higher pricing</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Long-term hyperscale leases effect</th></tr></thead><tbody><tr><td>Passive</td><td>Applied Digital HPC segment profit, quarter</td><td class="num">$33.4 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Long take-or-pay leases fix the landlord&#39;s share; fit-out is passed through at a 4.04% margin</td></tr><tr><td>Passive</td><td>Applied Digital Data Center Hosting segment profit, quarter</td><td class="num">$13.3 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Contract revenue per MW-year, November 2026 lease</td><td class="num">$2.0 million (est.)</td><td>USD per MW-year</td><td><span class="kind e">Estimate</span></td><td>The newest lease carries higher pricing</td></tr><tr><td>Passive</td><td>Contract revenue per MW-year, Delta Forge 1 and Polaris Forge 3</td><td class="num">$1.67 million (est.)</td><td>USD per MW-year</td><td><span class="kind e">Estimate</span></td><td></td></tr><tr><td>Active / system</td><td>CoreWeave, quarter revenue</td><td class="num">$3,661 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Nebius, quarter revenue</td><td class="num">$980.8 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Largest US hyperscalers, annual capital spending</td><td class="num">nearly $700 billion (company est., citing reports)</td><td>USD</td><td><span class="kind e">Company estimate</span></td><td></td></tr><tr><td>Passive</td><td>Equity return per megawatt</td><td class="num">Not sized: no source gives all-in build cost per megawatt or the cost of equity</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4, S6, S10, S11. Method: Segment profit from the 10-Q; peer revenue from each company&#39;s release. Contract revenue per megawatt-year is base-term contract value divided by term and leased capacity.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Applied Digital is growing far faster than the established landlords because it starts from a small base. Its 322% revenue growth compares with 11% as reported, and 12% on a normalized and constant-currency basis, at Equinix, 21% at Digital Realty and 16.3% cash revenue growth in American Tower&#39;s data center business. Among the GPU clouds that rent such capacity, CoreWeave grew 168.2% (derived) and Nebius 571%. The comparison flatters Applied Digital: much of its growth is fit-out revenue that ends when construction does, and its fiscal quarter ends in August while the peers&#39; quarters end in September. <sup class="c"><a href="#s1">S1</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s12">S12</a> <a href="#s10">S10</a> <a href="#s11">S11</a></sup></p>
+  <p>The difference in model is sharper than the difference in growth. Equinix sells retail colocation and interconnection on short, renewing contracts to thousands of customers; Applied Digital signs a handful of 15-year to 18-year leases for whole buildings with three named tenant relationships. It therefore carries far more customer concentration and far less re-leasing risk than a retail landlord, and its results will move in steps as each building is handed over. <sup class="c"><a href="#s8">S8</a> <a href="#s1">S1</a> <a href="#s6">S6</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Applied" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Data center developers and landlords&quot;,&quot;active_system&quot;:&quot;GPU clouds: tenants and rivals&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:18.7,&quot;active_system&quot;:369.6}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter, year-over-year revenue growth in reporting currency. Layers: passive here means data center developers and landlords; active/system means GPU clouds that rent such capacity. Fiscal periods differ, so the comparison is not like for like.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Applied Digital</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 18.7% · Active / system 369.6%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>Applied Digital</td><td>Company, fiscal Q1 2027</td><td>$341.9 million</td><td>USD</td><td class="num">322%</td><td>reported</td><td>Includes tenant fit-out revenue</td></tr><tr><td>Passive</td><td>Equinix</td><td>Company</td><td>$2.571 billion</td><td>USD</td><td class="num">12%</td><td>organic</td><td>Normalized and constant currency; 11% as reported</td></tr><tr><td>Passive</td><td>Digital Realty</td><td>Company</td><td>$1.9 billion</td><td>USD</td><td class="num">21%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>American Tower</td><td>Data Centers</td><td></td><td>USD</td><td class="num">16.3%</td><td>reported</td><td>Cash revenue growth</td></tr><tr><td>Active / system</td><td>CoreWeave</td><td>Company</td><td>$3,661 million</td><td>USD</td><td class="num">168.2%</td><td>reported</td><td>Derived from the revenue table</td></tr><tr><td>Active / system</td><td>Nebius</td><td>Company</td><td>$980.8 million</td><td>USD</td><td class="num">571%</td><td>reported</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S8, S9, S10, S11, S12. Method: Organic or constant-currency growth where given; Equinix uses its normalized and constant currency rate. American Tower&#39;s is Data Centers cash revenue growth. CoreWeave&#39;s growth is derived from its revenue table.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage of Applied Digital rose about tenfold through 2026, peaking in October, and market commentary briefly outweighed operating news over the summer.</h2>
+  <p>In the evidence pack, distinct headlines about Applied Digital rose from 12 in January 2026 to 207 in October and 170 in November. Weighted by source tier, the series rose from 8.05 to 92.95 in October and 80.45 in November. Market commentary outweighed operating news from July to September, as the share price became a story in its own right; operating news regained the lead in October, at 50.00 against 37.30, and held it narrowly in November, at 38.65 against 36.70. Of 670 distinct headlines from January to November, 43 came from company releases, filings and newswires, 378 from named trade and business publishers and 249 from aggregators and stock-commentary sites. <sup class="c"><a href="#s13">S13</a></sup></p>
+  <p>The market narrative has moved with the wider AI infrastructure trade. On 30 October 2026 a sell-off across networking and neocloud stocks took Applied Digital&#39;s shares down 8.22% to $17.82, among 17 selected stocks that all declined. Trade coverage has also framed the company around community acceptance: one headline said it is building in the only US town to say yes to data centers, and quoted its chief executive saying firms must earn the right to launch new projects as it plots expansion into Europe. <sup class="c"><a href="#s16">S16</a> <a href="#s17">S17</a></sup></p>
+  <p>On the evidence the momentum is in contracting more than in operations. Leased capacity rose from 600 MW at the fiscal second quarter to more than 1.6 GW by November, while live capacity at the first campus reached 250 MW. The next year tests conversion: financing, building and handing over capacity on schedule, with the project financings the company expects in early calendar 2027 as the first markers. <sup class="c"><a href="#s5">S5</a> <a href="#s6">S6</a> <a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Applied" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">12</td><td class="num">8.05</td><td class="num">3.85</td><td class="num">3.2</td><td class="num">1</td><td></td></tr><tr><td>2026-02</td><td class="num">2</td><td class="num">0.5</td><td class="num">0</td><td class="num">0.5</td><td class="num">0</td><td></td></tr><tr><td>2026-03</td><td class="num">12</td><td class="num">6.2</td><td class="num">3.85</td><td class="num">2.35</td><td class="num">0</td><td></td></tr><tr><td>2026-04</td><td class="num">20</td><td class="num">12.95</td><td class="num">7.1</td><td class="num">3.65</td><td class="num">2.2</td><td></td></tr><tr><td>2026-05</td><td class="num">16</td><td class="num">10.85</td><td class="num">5.4</td><td class="num">4.45</td><td class="num">1</td><td></td></tr><tr><td>2026-06</td><td class="num">44</td><td class="num">28.25</td><td class="num">16</td><td class="num">10.65</td><td class="num">1.6</td><td></td></tr><tr><td>2026-07</td><td class="num">68</td><td class="num">32.6</td><td class="num">14.75</td><td class="num">15.75</td><td class="num">2.1</td><td></td></tr><tr><td>2026-08</td><td class="num">47</td><td class="num">23.3</td><td class="num">8.65</td><td class="num">13.8</td><td class="num">0.85</td><td></td></tr><tr><td>2026-09</td><td class="num">72</td><td class="num">35.95</td><td class="num">14.45</td><td class="num">18.85</td><td class="num">2.65</td><td></td></tr><tr><td>2026-10</td><td class="num">207</td><td class="num">92.95</td><td class="num">50</td><td class="num">37.3</td><td class="num">5.65</td><td></td></tr><tr><td>2026-11</td><td class="num">170</td><td class="num">80.45</td><td class="num">38.65</td><td class="num">36.7</td><td class="num">5.1</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S13. Method: Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Fit-out revenue fades before rent arrives.</b> If construction finishes faster than new rent starts, reported HPC revenue would fall sharply. Our estimate on the latest quarter: with fit-out gone, segment revenue would be $79.1 million and segment profit about $26.0 million, a higher 32.9% margin on far lower revenue, while interest expense of $77.4 million a quarter keeps running.</p>
+  <p><b>A tenant weakens or rents reset.</b> Concentration cuts both ways. If rent on the rental base fell 25% with costs held fixed, our estimate is that HPC segment profit would drop to about $6.2 million on $59.3 million of revenue, a 10.5% margin, which would not cover the company&#39;s interest bill.</p>
+  <p><b>Depreciation and financing costs arrive first.</b> New buildings depreciate from the day they open. Deducting half of the segment&#39;s $22.9 million of quarterly depreciation again would cut rent-only segment profit to about $14.6 million (estimate), and any project financing priced near the 9.25% coupon rather than 6.750% would close most of the spread over the lease yields.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Applied Digital has won the hard part, long leases with investment-grade tenants at rising prices, but has not yet shown the economics: on our estimates the leases yield about 10.8% to 11.1% of stated build cost, a thin spread over 6.750% to 9.25% secured debt that delays or cost overruns could erase.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Applied Digital&#39;s newest lease carries what it calls higher pricing, about $2.0 million of contract revenue per megawatt-year against about $1.67 million on its earlier 15-year leases (estimates), so earlier terms are unlikely to be repeated. Its CoreWeave restructuring, backed by a $50 million letter of credit, shows it will ask weaker tenants for credit support. <sup class="c"><a href="#s6">S6</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>Track net operating income, $58.8 million in the fiscal first quarter at an 89% margin on base rent, against interest expense of $77.4 million and $6.4 billion of debt. Management targets $1 billion of NOI within five years; reaching it needs most of the 1.41 GW in service and financed at close to the 6.750% and 7.000% coupons. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a> <a href="#s3">S3</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Rival developers face a builder that signed three campuses with one tier-one hyperscaler in three states in roughly four months and is marketing an additional 1.7 GW. Its edge is power: 2.2 GW of grid-connected peak load in hand and a 1,200 MW gas plant agreement in North Dakota, where few rivals have sites. <sup class="c"><a href="#s3">S3</a> <a href="#s6">S6</a> <a href="#s1">S1</a></sup></p></div>
+  </div>
+  <p class="basis col">Leases for about 1.41 GW and more than $41 billion of base-term revenue; HPC segment margin of 12.7% with fit-out at 4.04%; capital spending at 6.1 times quarterly revenue; $6.4 billion of debt against $3.7 billion of cash. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">End of calendar 2026</span><div>Whether delivered critical IT load across the North Dakota campuses reaches the 300 MW the company expects by year end. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">Early January 2027, fiscal second-quarter results (est.)</span><div>Whether base rent rises from $65.8 million as Polaris Forge 1&#39;s second building earns a full quarter, and whether net operating income keeps its 89% margin. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">First quarter of calendar 2027, project financing (est.)</span><div>Project financing the company expects for Delta Forge 1 and Polaris Forge 3, with Delta Forge 2 to follow in the second quarter; the coupon will set the spread over the lease yields. <sup class="c"><a href="#s6">S6</a></sup></div></li>
+    <li><span class="when">Late 2027, bridge maturity (est.)</span><div>The 364-day maturity of the $300 million bridge facility, whose draws depend on state commission approval of electrical rates. <sup class="c"><a href="#s7">S7</a></sup></div></li>
+    <li><span class="when">First half of calendar 2028, delivery of the newest lease (est.)</span><div>Whether delivery of the 150 MW, 18-year lease begins on schedule, subject to development milestones and utility arrangements. <sup class="c"><a href="#s6">S6</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apldq127earningsrelease.htm">Applied Digital fiscal first quarter 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-07</td><td><span class="tier v">VRF</span></td><td>Fiscal Q1 2027 results, leases, capacity, financing, ChronoScale, statements of operations and cash flows, non-GAAP reconciliations</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm">Applied Digital quarterly report on Form 10-Q for the quarter ended 31 August 2026</a></td><td>2026-10-08</td><td><span class="tier v">VRF</span></td><td>Segment revenue, costs, profit, depreciation and assets; liquidity and financing</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000044/apldq426earningsreleaseasf.htm">Applied Digital fiscal fourth quarter and fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-27</td><td><span class="tier v">VRF</span></td><td>Delta Forge 1, Polaris Forge 3 and Delta Forge 2 leases; fiscal 2026 results and cash flows; 6.750% notes</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000029/apldq326earningsrelease.htm">Applied Digital fiscal third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-04-08</td><td><span class="tier v">VRF</span></td><td>Polaris Forge 2 cost and lease, CoreWeave credit enhancement, NOI goal, hyperscaler capital spending comment</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000002/apldq226earningsrelease.htm">Applied Digital fiscal second quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-01-07</td><td><span class="tier v">VRF</span></td><td>CoreWeave and Polaris Forge 2 leases, 9.25% notes, Macquarie preferred equity facility</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-1.htm">Applied Digital announces new 150 MW, 18-year lease (Form 8-K exhibit 99.1)</a></td><td>2026-11-23</td><td><span class="tier v">VRF</span></td><td>Newest lease terms, contracted base-term revenue, contracted and grid-connected capacity, planned project financings</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-2.htm">Applied Digital announces $300 million senior secured bridge facility (Form 8-K exhibit 99.2)</a></td><td>2026-11-23</td><td><span class="tier v">VRF</span></td><td>Bridge facility size, maturity, pricing and draw conditions</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/1101239/000110123926000178/a991eqix-q326xpr.htm">Equinix third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Equinix revenue growth and model</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1297996/000110465926120212/dlr-ex99d1.htm">Digital Realty third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>Digital Realty revenue growth</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm">CoreWeave third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-10</td><td><span class="tier v">VRF</span></td><td>CoreWeave revenue</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm">Nebius third quarter 2026 results release (Form 6-K exhibit 99.1)</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>Nebius revenue growth</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1053507/000105350726000154/pressreleaseq32026.htm">American Tower third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-27</td><td><span class="tier v">VRF</span></td><td>American Tower Data Centers growth</td></tr>
+    <tr id="s13"><td>S13</td><td>Faraday evidence pack for Applied Digital, signal velocity computation</td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>Signal velocity figure and market dynamics</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.datacenterdynamics.com/en/news/applied-digital-reveals-32bn-delta-forge-2-ai-data-center-will-be-built-in-alabama/">DCD: Applied Digital reveals $3.2bn Delta Forge 2 AI data center will be built in Alabama</a></td><td>2026-09-25</td><td><span class="tier">SRC</span></td><td>Delta Forge 2 project cost, location and community benefits</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://w.media/applied-digital-completes-75-mw-commissioning-at-polaris-forge-2/">W.Media: Applied Digital completes 75 MW commissioning at Polaris Forge 2</a></td><td>2026-11-25</td><td><span class="tier">SRC</span></td><td>Polaris Forge 2 commissioning</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://convergedigest.com/ai-infrastructure-stocks-networking-neocloud-selloff-october-30-2026/">Converge Digest: AI infrastructure stocks, networking and neocloud sell-off</a></td><td>2026-10-30</td><td><span class="tier">SRC</span></td><td>Share-price move in the sector sell-off</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.datacenterdynamics.com/en/analysis/data-center-harwood-north-dakota-applied-digital-us-midterm-elections/">DCD: Applied Digital is building in the only US town to say yes to data centers</a></td><td>2026-11-10</td><td><span class="tier">SRC</span></td><td>Community-acceptance framing (headline and standfirst)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>17</b><span>sources cited</span></div>
+    <div><b>13</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>670</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">15.0% = (33431 + 2022) / (262638 - 26296) (inputs: 33,431 S2, 2,022 S2, 262,638 S2, 26,296 S2); 17.5% = (37816 + 3616) / (300393 - 64216) (inputs: 37,816 S1, 3,616 S1, 300,393 S1, 64,216 S1); 4.04% = (183518 - 176100) / 183518 (inputs: 183,518 S2, 176,100 S2); 44.6% = (79120 - 43861) / 79120 (inputs: 79,120 S2, 43,861 S2); 35.3% = 13327 / 37755 (inputs: 13,327 S2, 37,755 S2); 47.7% = 13327 * 4 / 111850 (inputs: 13,327 S2, 111,850 S2); 12.7% = 33431 / 262638 (inputs: 33,431 S2, 262,638 S2); 12.9% = 26.2 / 203.0 (inputs: $26.2 million S3, $203.0 million S3); 6.1 times = 2074698 / 341875 (inputs: 2,074,698 S1, 341,875 S1); 4.7 times = 2865765 / 611311 (inputs: 2,865,765 S3, 611,311 S3); 1.6% = (33.431 - 26.2) * 4 / (10805.831 - 8999.081) (inputs: 33,431 S2, $26.2 million S3, 10,805,831 S2, 8,999,081 S2); 2.44% = 65.8 * 4 / 10805.831 (inputs: $65.8 million S1, 10,805,831 S2); $263.2 million = 65.8 * 4 (inputs: $65.8 million S1); $10.8 billion = 10805831 / 1000000 (inputs: 10,805,831 S2); $1.8 billion = (10805831 - 8999081) / 1000000 (inputs: 10,805,831 S2, 8,999,081 S2); 10.8% = 5.2 / 15 / 3.2 (inputs: 5.2 billion S3, 15-year S1, 3.2 billion S14); 11.1% = 5 / 15 / 3 (inputs: 5 billion S5, 15-year S4, 3 billion S4); 9.6% = 5.2 / 15 / 3.2 * 0.89 (inputs: 5.2 billion S3, 15-year S1, 3.2 billion S14, 89 % S1); 9.9% = 5 / 15 / 3 * 0.89 (inputs: 5 billion S5, 15-year S4, 3 billion S4, 89 % S1); $2.0 million = 5400 / 18 / 150 (inputs: 5.4 billion S6, 18-year S6, 150 MW S6); $1.67 million = 7500 / 15 / 300 (inputs: 7.5 billion S3, 15-year S3, 300 MW S3); $1.65 million = 5200 / 15 / 210 (inputs: 5.2 billion S3, 15-year S1, 210 MW S1); 20% = (5400 / 18 / 150) / (7500 / 15 / 300) - 1 (inputs: 5.4 billion S6, 18-year S6, 150 MW S6, 7.5 billion S3, 15-year S3, 300 MW S3); 63.7% = 1825000 / 2865765 (inputs: 1,825,000 S3, 2,865,765 S3); 66.8% = (89685 + 1825000) / 2865765 (inputs: 89,685 S3, 1,825,000 S3, 2,865,765 S3); 69.9% = 183518 / 262638 (inputs: 183,518 S2, 262,638 S2); 22.6% = 77383 / 341875 (inputs: 77,383 S1, 341,875 S1); 67.5% = 7906845 / 11707176 (inputs: 7,906,845 S1, 11,707,176 S1); 168.2% = 3661 / 1365 - 1 (inputs: 3,661 S10, 1,365 S10); $2,074.7 million = 2074698 / 1000 (inputs: 2,074,698 S1); $2,865.8 million = 2865765 / 1000 (inputs: 2,865,765 S3); $89.7 million = 89685 / 1000 (inputs: 89,685 S3); $1,825.0 million = 1825000 / 1000 (inputs: 1,825,000 S3); $176.1 million = 176100 / 1000 (inputs: 176,100 S2); $79.1 million = 79120 / 1000 (inputs: 79,120 S2); $26.3 million = 26296 / 1000 (inputs: 26,296 S2); $77.4 million = 77383 / 1000 (inputs: 77,383 S1); $8.0 million = 8013 / 1000 (inputs: 8,013 S1); $59.4 million = 59391 / 1000 (inputs: 59,391 S1); $49.5 million = 49511 / 1000 (inputs: 49,511 S1); $41.5 million = 41482 / 1000 (inputs: 41,482 S1); $25.4 million = 25354 / 1000 (inputs: 25,354 S1); $22.9 million = 22900 / 1000 (inputs: 22,900 S2); $3,661 million = 3661 (inputs: 3,661 S10); $980.8 million = 980.8 (inputs: 980.8 S11); $26.0 million = (79120 - 43861 - 9246) / 1000 (inputs: 79,120 S2, 43,861 S2, 9,246 S2); 32.9% = (79120 - 43861 - 9246) / 79120 (inputs: 79,120 S2, 43,861 S2, 9,246 S2); $59.3 million = 79120 * 0.75 / 1000 (inputs: 79,120 S2); $6.2 million = (79120 * 0.75 - 43861 - 9246) / 1000 (inputs: 79,120 S2, 43,861 S2, 9,246 S2); 10.5% = (79120 * 0.75 - 43861 - 9246) / (79120 * 0.75) (inputs: 79,120 S2, 43,861 S2, 9,246 S2); $14.6 million = (79120 - 43861 - 9246 - 22900 * 0.5) / 1000 (inputs: 79,120 S2, 43,861 S2, 9,246 S2, 22,900 S2); 18.4% = (79120 - 43861 - 9246 - 22900 * 0.5) / 79120 (inputs: 79,120 S2, 43,861 S2, 9,246 S2, 22,900 S2); 51.1 = 51076 / 1000 (inputs: 51,076 S3); 53.1 = 53076 / 1000 (inputs: 53,076 S3); 80.9 = 80934 / 1000 (inputs: 80,934 S1); 18.5 = 18502 / 1000 (inputs: 18,502 S1); 126.6 = 126589 / 1000 (inputs: 126,589 S5); 31.2 = 31195 / 1000 (inputs: 31,195 S5); 126.6 = 126637 / 1000 (inputs: 126,637 S4); 100.9 = 100861 / 1000 (inputs: 100,861 S4); 258.7 = 258748 / 1000 (inputs: 258,748 S3); 110.6 = 110560 / 1000 (inputs: 110,560 S3); 341.9 = 341875 / 1000 (inputs: 341,875 S1); 221.0 = 221028 / 1000 (inputs: 221,028 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_dd683466625f4131","title":"Applied Digital: the bitcoin host that became an AI landlord","subtitle":"Leases for more than 1.6 GW and over $41 billion of base-term revenue, built with secured notes, partner equity and a bridge loan while the halls go up.","punchline":"Applied Digital has sold the capacity; what it has not yet shown is that it can build and finance more than 1.6 GW cheaply enough for long leases to earn well above their debt costs.","tier":"standard","as_of":"2026-12-03","byline":"Faraday Intelligence","thesis":"Applied Digital has turned from a host for bitcoin miners into a landlord for AI. It holds leases for more than 1.6 GW and over $41 billion of base-term revenue, about 75% from investment-grade tenants, and its newest lease is priced higher. But fit-out pass-through holds the HPC segment margin near 13%, capital spending runs at six times revenue, and stated project costs imply operating yields only about three points above its cheapest secured debt.","logo":null,"tiles":[{"value":"$41 billion","label":"Contracted base-term lease revenue after the November 2026 lease; about $100 billion with all renewal options","cites":["S6"]},{"value":"$341.9 million","label":"Fiscal first-quarter 2027 revenue, the quarter to August 2026, up 322% year over year","cites":["S1"]},{"value":"15.0%","label":"Incremental HPC segment margin, fiscal Q1 2027 against a year earlier (derived); fit-out services earned 4.04%","cites":["S2"]},{"value":"6.1 times","label":"Capital spending to revenue in fiscal Q1 2027 (derived: $2,074.7 million of purchases over $341.9 million of revenue)","cites":["S1"]}],"sections":[{"heading":"The order book","kicker":"Applied Digital has signed long take-or-pay leases for more than 1.6 GW, mostly with investment-grade hyperscalers, and its newest lease is priced above the ones before it.","paragraphs":[{"text":"Applied Digital's demand evidence is a short list of long leases. At 31 August 2026 it had leases for about 1.41 GW of critical IT load across five campuses: Polaris Forge 1, 2 and 3 in North Dakota, Delta Forge 1 in Louisiana and Delta Forge 2 in Alabama. Those leases represented about $36 billion of contracted revenue over their initial base terms, or about $86 billion if every renewal option is exercised. In November 2026 the company added a 150 MW, 18-year lease with a tier-one investment-grade hyperscaler, worth about $5.4 billion over the base term and about $12.7 billion over a 33-year total term. Contracted base-term lease revenue now exceeds $41 billion, or about $100 billion with all renewals, across more than 1.6 GW of contracted critical IT load and 2.2 GW of grid-connected peak load.","cites":["S1","S6"]},{"text":"The counterparties are few. Polaris Forge 1 is leased to CoreWeave, Polaris Forge 2 to an investment-grade hyperscaler, and Delta Forge 1, Polaris Forge 3 and Delta Forge 2 to a single tier-one investment-grade hyperscaler, which signed all three, each in a different state, between March and June 2026. The two 300 MW leases at Delta Forge 1 and Polaris Forge 3 each provide about $7.5 billion of base-term revenue, and the 210 MW Delta Forge 2 lease about $5.2 billion; each runs 15 years. The first two are described as take-or-pay. The company says about 75% of its contracted base-term lease revenue is now attributable to investment-grade tenants.","cites":["S1","S3","S6"]},{"text":"The newest lease matters more for price than for volume. The company says it contains improved commercial terms over its prior leases, including higher pricing. Dividing contract value by term and capacity gives about $2.0 million per megawatt-year for the November lease, against about $1.67 million for Delta Forge 1 and Polaris Forge 3 and about $1.65 million for Delta Forge 2, an implied rise of about 20%. These are estimates: contract revenue may include items other than base rent, and the newer lease starts later. Delivery is expected to begin in the first half of calendar 2028, subject to development milestones and utility arrangements.","cites":["S6","S3","S1"]},{"text":"The weakest credit in the book has been reinforced rather than replaced. CoreWeave holds 400 MW at Polaris Forge 1, about $11 billion of prospective lease revenue over the term of its leases. By its fiscal third-quarter report Applied Digital had restructured those leases through a CoreWeave subsidiary whose refinanced debt received an investment-grade A3 rating, against CoreWeave Inc.'s BB rating, and CoreWeave posted a $50 million letter of credit securing one building's lease. The first 100 MW building at the campus became operational in October 2025; the second, of 150 MW, was delivered in two 75 MW phases, the second on 1 October 2026, taking live capacity at the campus to 250 MW. A third 150 MW building there is under construction.","cites":["S5","S4","S1"]}]},{"heading":"The numbers","kicker":"Revenue has risen more than sixfold in five quarters, but most of the new HPC revenue is construction billed to tenants at a thin margin, and the loss has widened as interest costs arrive.","paragraphs":[{"text":"Revenue for the fiscal first quarter of 2027, the three months to 31 August 2026, was $341.9 million, up 322% from a year earlier, after $258.7 million in the fiscal fourth quarter, itself up 407%. Revenue for the fiscal year to May 2026 was $611.3 million, up 167%. The net loss attributable to common stockholders from continuing operations widened to $221.0 million in the latest quarter from $18.5 million a year earlier. Interest expense rose to $77.4 million from $8.0 million, or 22.6% of revenue, and the quarter also carried $59.4 million of stock-based compensation and a $49.5 million loss on the fair value of derivatives.","cites":["S1","S3"]},{"text":"The HPC Hosting segment, which leases AI capacity, produced $262.6 million of the quarter's revenue: $65.8 million of base rent, $183.5 million of tenant fit-out services and $13.3 million of tenant recoveries. Fit-out services, the building of tenant-specific plant billed to the tenant, were 69.9% of segment revenue. In the quarterly report's segment table, $183.5 million of services revenue carried $176.1 million of cost, a margin of 4.04%, while $79.1 million of rental revenue earned 44.6% after rental costs. The segment as a whole earned $33.4 million of operating profit, a 12.7% margin, against 12.9% in the fiscal fourth quarter.","cites":["S1","S2","S3"]},{"text":"Net operating income, the company's measure of property-level profit on base rent, was $58.8 million at an 89% margin, and adjusted EBITDA was $64.4 million. Both exclude ChronoScale, the accelerated-compute subsidiary in which Applied Digital owns about 96% and whose results remain in the GAAP figures; adjusted revenue was $300.4 million. The legacy Data Center Hosting business, which supplies energized space to bitcoin miners from a 106 MW site in Jamestown and a 180 MW site in Ellendale, North Dakota, earned $13.3 million of segment profit on $37.8 million of revenue, a 35.3% margin. Management calls it the highest return-on-assets business in the company.","cites":["S1","S2","S3"]},{"text":"The quarters are not on one basis. The fiscal second-quarter release treated the cloud business as discontinued, the third-quarter release did not, and later releases exclude ChronoScale only from the non-GAAP measures. The financials figure therefore shows each quarter as printed in its own release, and the trend should be read as a direction rather than a like-for-like series.","cites":["S5","S4","S1"]}]},{"heading":"Unit economics: a thin margin now, a lease yield later","kicker":"On the latest quarter each extra dollar of HPC revenue earned about 15 cents of segment profit because pass-through fit-out dominates; the real test is the yield on build cost once only rent remains.","paragraphs":[{"text":"Year over year, HPC segment revenue rose from $26.3 million to $262.6 million and segment results swung from a $2.0 million loss to a $33.4 million profit, an incremental margin of 15.0% (derived). On adjusted operating income, which excludes ChronoScale and stock compensation, the increment was 17.5%. Those ratios understate the leases' economics, because fit-out revenue, recognized as each hall is fitted out for its tenant, earns almost nothing: 4.04% in the quarter, against 44.6% on rental revenue.","cites":["S2","S1"]},{"text":"Capital intensity is extreme while the campuses are being built. Purchases of property and equipment were $2,074.7 million in the quarter, 6.1 times revenue, and $2,865.8 million in fiscal 2026, 4.7 times revenue. HPC segment assets rose by $1.8 billion in the quarter, to $10.8 billion. Annualizing the sequential rise in HPC segment profit, from $26.2 million to $33.4 million, over that rise in assets gives an incremental pre-tax return of about 1.6% (estimate), and annualized base rent of $263.2 million equals 2.44% of HPC assets. Both are low because most of those assets are buildings not yet earning rent.","cites":["S1","S2","S3"]},{"text":"The leases point to a better answer once the halls are handed over. The company describes Polaris Forge 2 as a $3 billion, 200 MW campus, leased for about $5 billion over about 15 years, and Delta Forge 2 has been reported as a $3.2 billion project for a 210 MW lease worth about $5.2 billion. Spreading contract value evenly over the term gives a revenue yield on stated project cost of about 11.1% at Polaris Forge 2 and 10.8% at Delta Forge 2, or 9.9% and 9.6% after applying the latest 89% NOI margin (estimates). Those yields assume the stated costs are complete and that contract value is mostly rent; some of it may be fit-out billed separately.","cites":["S4","S5","S14","S3","S1"]},{"text":"Against that, the project debt is not cheap. The company issued $2.35 billion of 9.25% senior secured notes due 2030 at 97% of par, $2.15 billion of 6.750% notes due 2031 at 98% of par and $1.59 billion of 7.000% notes due 2031 at par, and its November bridge facility bears interest at SOFR plus 300 basis points. The NOI-adjusted yields of 9.6% to 9.9% sit roughly three percentage points above the 6.750% and 7.000% coupons and only slightly above the 9.25% coupon. No cost of equity is disclosed, so the spread over secured debt is as far as the evidence goes.","cites":["S5","S3","S1","S7"]},{"text":"Partners have filled most of the funding gap so far. In fiscal 2026 operating cash flow was $89.7 million against capital spending of $2,865.8 million; contributions from redeemable noncontrolling interests, partner equity at the project level, were $1,825.0 million, covering 63.7% of that spending, and the two together 66.8%. Macquarie Asset Management provides a preferred equity facility of up to $5.0 billion for the North Dakota campuses. Debt filled the rest: at 31 August 2026 the company held $3.7 billion of cash, cash equivalents and restricted cash against $6.4 billion of debt, and total liabilities were 67.5% of total assets. The quarterly report says the company expects sufficient liquidity for at least the next 12 months.","cites":["S3","S5","S1","S2"]}]},{"heading":"Capacity and the value chain","kicker":"Applied Digital builds and runs the shell, the power train and the cooling plant; the GPUs belong to its tenants, except in the ChronoScale cloud it still controls.","paragraphs":[{"text":"The product is a powered, liquid-cooled building leased whole to one tenant. Applied Digital secures grid capacity, builds the shell and the electrical and cooling plant, and fits out each hall to the tenant's design; the tenant installs and operates the compute. Management has described Polaris Forge 1's first building as one of the only 100 MW direct-to-chip liquid-cooled data centers online. Live capacity at that campus reached 250 MW in October, and the company expects to deliver 300 MW of critical IT load across its North Dakota campuses by the end of calendar 2026. In November it completed base-build commissioning of the first 75 MW of an initial 150 MW building at Polaris Forge 2.","cites":["S4","S1","S15"]},{"text":"Power is the scarce input, and the company is reaching beyond the grid for it. It has signed a power purchase agreement with Base Electron for capacity and energy from an approximately 1,200 MW gas-fired plant to be developed in North Dakota, a producer in which it holds about a 10% equity interest, and it has secured up to about 1 GW of potential power capacity in Finland. It is marketing an additional 1.7 GW across several states. Local acceptance is part of the asset: at Polaris Forge 1 the company says its use of excess regional grid capacity has returned more than $45 million in electricity credits to local ratepayers, and Delta Forge 2 carries a $270 million community benefits commitment in Tuscaloosa County.","cites":["S1","S3","S14"]},{"text":"ChronoScale is the exception to the landlord model. The publicly traded accelerated-compute platform, about 96% owned, announced plans with Microsoft for a 50 MW AI compute deployment featuring NVIDIA GB300 NVL72 systems. Its $41.5 million of quarterly revenue is consolidated but excluded from adjusted revenue, and its operating loss of $25.4 million is added back in the non-GAAP measures, so the core business the company asks investors to judge is the landlord business alone.","cites":["S1"]}]},{"heading":"The wallet: what each layer earns","kicker":"","paragraphs":[{"text":"Applied Digital sits in the landlord layer of the AI build-out, between the hyperscalers that spend the capital and the GPU clouds that rent out compute. Its HPC segment earned $33.4 million on $262.6 million of revenue in the fiscal first quarter. CoreWeave, its largest tenant by contracted capacity, reported $3,661 million of third-quarter revenue, and Nebius $980.8 million. Applied Digital's chief executive has cited reports that annual capital spending by the largest US hyperscalers rose from about $400 billion to nearly $700 billion.","cites":["S1","S10","S11","S4"]},{"text":"The landlord's share is set by contract. At about $1.65 million to $2.0 million of contract revenue per megawatt-year (estimates), a 15-year to 18-year lease turns that spending into a long, fixed stream. What the landlord does not capture is the upside in compute pricing, which accrues to its tenants; what it cannot avoid is the construction and financing risk that sits with the builder until each hall is handed over and rent starts.","cites":["S6","S3","S1"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"Applied Digital is growing far faster than the established landlords because it starts from a small base. Its 322% revenue growth compares with 11% as reported, and 12% on a normalized and constant-currency basis, at Equinix, 21% at Digital Realty and 16.3% cash revenue growth in American Tower's data center business. Among the GPU clouds that rent such capacity, CoreWeave grew 168.2% (derived) and Nebius 571%. The comparison flatters Applied Digital: much of its growth is fit-out revenue that ends when construction does, and its fiscal quarter ends in August while the peers' quarters end in September.","cites":["S1","S8","S9","S12","S10","S11"]},{"text":"The difference in model is sharper than the difference in growth. Equinix sells retail colocation and interconnection on short, renewing contracts to thousands of customers; Applied Digital signs a handful of 15-year to 18-year leases for whole buildings with three named tenant relationships. It therefore carries far more customer concentration and far less re-leasing risk than a retail landlord, and its results will move in steps as each building is handed over.","cites":["S8","S1","S6"]}]},{"heading":"Market dynamics","kicker":"Coverage of Applied Digital rose about tenfold through 2026, peaking in October, and market commentary briefly outweighed operating news over the summer.","paragraphs":[{"text":"In the evidence pack, distinct headlines about Applied Digital rose from 12 in January 2026 to 207 in October and 170 in November. Weighted by source tier, the series rose from 8.05 to 92.95 in October and 80.45 in November. Market commentary outweighed operating news from July to September, as the share price became a story in its own right; operating news regained the lead in October, at 50.00 against 37.30, and held it narrowly in November, at 38.65 against 36.70. Of 670 distinct headlines from January to November, 43 came from company releases, filings and newswires, 378 from named trade and business publishers and 249 from aggregators and stock-commentary sites.","cites":["S13"]},{"text":"The market narrative has moved with the wider AI infrastructure trade. On 30 October 2026 a sell-off across networking and neocloud stocks took Applied Digital's shares down 8.22% to $17.82, among 17 selected stocks that all declined. Trade coverage has also framed the company around community acceptance: one headline said it is building in the only US town to say yes to data centers, and quoted its chief executive saying firms must earn the right to launch new projects as it plots expansion into Europe.","cites":["S16","S17"]},{"text":"On the evidence the momentum is in contracting more than in operations. Leased capacity rose from 600 MW at the fiscal second quarter to more than 1.6 GW by November, while live capacity at the first campus reached 250 MW. The next year tests conversion: financing, building and handing over capacity on schedule, with the project financings the company expects in early calendar 2027 as the first markers.","cites":["S5","S6","S1"]}]}],"figures":[{"type":"agreements_timeline","title":"Leases and financings, as reported","caption":"Each row is dated to the month the lease or financing was signed where the filings give it, otherwise to the month of the filing that reports it. Contract values are approximate base-term amounts as disclosed.","rows":[{"who":"Investment-grade hyperscaler: Polaris Forge 2, 200 MW","date":"2025-10","value":"~$5 billion over about 15 years","note":"Campus described as a $3 billion, 200 MW project","start":null,"end":null,"kind":"contract"},{"who":"CoreWeave: Polaris Forge 1, 400 MW","date":"2026-01","value":"~$11 billion of prospective lease revenue","note":"Leases later restructured through a CoreWeave subsidiary; $50 million letter of credit","start":null,"end":null,"kind":"contract"},{"who":"9.25% senior secured notes due 2030","date":"2026-01","value":"$2.35 billion","note":"Issued at 97% of par","start":null,"end":null,"kind":"capex"},{"who":"Tier-one hyperscaler: Delta Forge 1, 300 MW","date":"2026-07","value":"~$7.5 billion base term","note":"15-year take-or-pay; Boyce, Louisiana","start":null,"end":null,"kind":"contract"},{"who":"Tier-one hyperscaler: Polaris Forge 3, 300 MW","date":"2026-07","value":"~$7.5 billion base term","note":"15-year take-or-pay; North Dakota","start":null,"end":null,"kind":"contract"},{"who":"6.750% senior secured notes due 2031","date":"2026-07","value":"$2.15 billion","note":"Issued at 98% of par","start":null,"end":null,"kind":"capex"},{"who":"Tier-one hyperscaler: Delta Forge 2, 210 MW","date":"2026-06","value":"~$5.2 billion base term","note":"15-year lease; Alabama","start":null,"end":null,"kind":"contract"},{"who":"7.000% senior secured notes due 2031","date":"2026-10","value":"$1.59 billion","note":"Issued at par; funds the third 150 MW building at Polaris Forge 1","start":null,"end":null,"kind":"capex"},{"who":"Tier-one investment-grade hyperscaler: new lease, 150 MW","date":"2026-11","value":"~$5.4 billion base term; ~$12.7 billion with renewals","note":"18-year term; delivery expected from the first half of calendar 2028","start":null,"end":null,"kind":"contract"},{"who":"Senior secured bridge facility","date":"2026-11","value":"$300 million","note":"364-day delayed draw term loan at SOFR plus 300 basis points","start":null,"end":null,"kind":"capex"}],"cites":["S1","S3","S4","S5","S6","S7"]},{"type":"financials","title":"Applied Digital revenue and net loss, by fiscal quarter","caption":"$ millions, GAAP, as printed in each quarter's results release; the net figure is the net loss attributable to common stockholders from continuing operations. The fiscal year ends 31 May. Bases differ between releases: the fiscal second quarter of 2026 treated the cloud business as discontinued and later releases do not.","labels":{"series":{"sales":"Revenue","net_income":"Net loss attributable, continuing"},"margin":"net margin"},"rows":[{"period":"FQ4 2025","sales":51.1,"net_income":-53.1},{"period":"FQ1 2026","sales":80.9,"net_income":-18.5},{"period":"FQ2 2026","sales":126.6,"net_income":-31.2},{"period":"FQ3 2026","sales":126.6,"net_income":-100.9},{"period":"FQ4 2026","sales":258.7,"net_income":-110.6},{"period":"FQ1 2027","sales":341.9,"net_income":-221}],"cites":["S1","S3","S4","S5"]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: HPC segment margins in the fiscal first quarter of 2027, by revenue type, and the year-over-year increment. Centre: fiscal 2026 capital spending against operating cash flow and partner equity. Right: HPC segment profit under three stress cases (estimates).","method":"Segment revenue, costs and profit from the 10-Q segment table for the quarter to 31 August 2026. Capital spending is purchases of property and equipment and other assets; funding is net cash from operating activities plus redeemable noncontrolling interest contributions, fiscal 2026. Stress cases start from rental revenue alone (fit-out ended), then cut rent by 25% with costs fixed, or deduct half of the segment's disclosed depreciation again.","labels":{"funding":"Operating cash flow plus partner equity","series":{"sales":"HPC revenue","net_income":"HPC segment profit"},"margin":"segment margin","capital_head":"Capital: fiscal 2026 capex vs funding","absorption_head":"Absorption: HPC segment profit"},"rows":[{"panel":"margin","label":"Fit-out services","value":"4.04%","kind":"derived"},{"panel":"margin","label":"Rental revenue","value":"44.6%","kind":"derived"},{"panel":"margin","label":"HPC segment, blended","value":"12.7%","kind":"derived"},{"panel":"margin","label":"Year-over-year increment","value":"15.0%","kind":"derived"},{"panel":"capital","role":"capex","label":"Capital spending, fiscal 2026","value":"$2,865.8 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Operating cash flow, fiscal 2026","value":"$89.7 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Redeemable noncontrolling interest contributions, fiscal 2026","value":"$1,825.0 million","kind":"reported"},{"panel":"absorption","label":"FQ1 2027, actual","sales":"$262.6 million","net_income":"$33.4 million","margin":"12.7%","kind":"reported"}],"cites":["S1","S2","S3"]},{"type":"where_they_play","title":"Where Applied Digital plays on a data center campus","caption":"Applied Digital owns the land, power, shell and cooling plant and leases whole buildings; tenants own and run the compute, except in its ChronoScale subsidiary.","rows":[{"area":"power_train","role":"plays","label":"Grid capacity and power supply","note":"2.2 GW of grid-connected peak load; a 1,200 MW gas plant PPA with Base Electron; up to about 1 GW of potential capacity in Finland."},{"area":"building_shell","role":"plays","label":"AI Factory campuses","note":"Five leased campuses in North Dakota, Louisiana and Alabama; more than 1.6 GW contracted."},{"area":"cooling","role":"plays","label":"Direct-to-chip liquid cooling","note":"Polaris Forge 1's first building is a 100 MW direct-to-chip liquid-cooled facility."},{"area":"rack_row","role":"plays","label":"Bitcoin-mining hosting","note":"106 MW in Jamestown and 180 MW in Ellendale, North Dakota, operating at full capacity."},{"area":"compute","role":"adjacent","label":"Tenant GPUs and ChronoScale","note":"Tenants install the compute; ChronoScale, about 96% owned, plans a 50 MW deployment with Microsoft."}],"cites":["S1","S3","S4","S6"]},{"type":"profit_pool","title":"Where the AI campus profit sits, and what long leases change","caption":"Latest reported quarter, USD. Applied Digital's quarter is its fiscal first quarter to 31 August 2026; CoreWeave's and Nebius's are calendar third quarters. Per-megawatt figures are Faraday estimates from contract value, term and capacity. In this briefing the passive layer is the landlord's leased campus and active/system is the GPU cloud renting it.","method":"Segment profit from the 10-Q; peer revenue from each company's release. Contract revenue per megawatt-year is base-term contract value divided by term and leased capacity.","labels":{"layers":{"passive":"Leased AI campuses (landlord)","active_system":"GPU clouds (tenants)","compute":"Hyperscaler capital spending"},"shift":"Long-term hyperscale leases"},"rows":[{"layer":"passive","item":"Applied Digital HPC segment profit, quarter","value":"$33.4 million","unit":"USD","kind":"reported","cpo_effect":"Long take-or-pay leases fix the landlord's share; fit-out is passed through at a 4.04% margin"},{"layer":"passive","item":"Applied Digital Data Center Hosting segment profit, quarter","value":"$13.3 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"Contract revenue per MW-year, November 2026 lease","value":"$2.0 million (est.)","unit":"USD per MW-year","kind":"estimate","cpo_effect":"The newest lease carries higher pricing"},{"layer":"passive","item":"Contract revenue per MW-year, Delta Forge 1 and Polaris Forge 3","value":"$1.67 million (est.)","unit":"USD per MW-year","kind":"estimate","cpo_effect":""},{"layer":"active_system","item":"CoreWeave, quarter revenue","value":"$3,661 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Nebius, quarter revenue","value":"$980.8 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Largest US hyperscalers, annual capital spending","value":"nearly $700 billion (company est., citing reports)","unit":"USD","kind":"company_estimate","cpo_effect":""},{"layer":"passive","item":"Equity return per megawatt","value":"Not sized: no source gives all-in build cost per megawatt or the cost of equity","unit":"USD per MW","kind":"unsized","cpo_effect":""}],"cites":["S1","S2","S3","S4","S6","S10","S11"]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter, year-over-year revenue growth in reporting currency. Layers: passive here means data center developers and landlords; active/system means GPU clouds that rent such capacity. Fiscal periods differ, so the comparison is not like for like.","method":"Organic or constant-currency growth where given; Equinix uses its normalized and constant currency rate. American Tower's is Data Centers cash revenue growth. CoreWeave's growth is derived from its revenue table.","labels":{"layers":{"passive":"Data center developers and landlords","active_system":"GPU clouds: tenants and rivals"}},"rows":[{"company":"Applied Digital","segment":"Company, fiscal Q1 2027","layer":"passive","currency":"USD","growth":322,"growth_basis":"reported","revenue":"$341.9 million","note":"Includes tenant fit-out revenue"},{"company":"Equinix","segment":"Company","layer":"passive","currency":"USD","growth":12,"growth_basis":"organic","revenue":"$2.571 billion","note":"Normalized and constant currency; 11% as reported"},{"company":"Digital Realty","segment":"Company","layer":"passive","currency":"USD","growth":21,"growth_basis":"reported","revenue":"$1.9 billion"},{"company":"American Tower","segment":"Data Centers","layer":"passive","currency":"USD","growth":16.3,"growth_basis":"reported","note":"Cash revenue growth"},{"company":"CoreWeave","segment":"Company","layer":"active_system","currency":"USD","growth":168.2,"growth_basis":"reported","revenue":"$3,661 million","note":"Derived from the revenue table"},{"company":"Nebius","segment":"Company","layer":"active_system","currency":"USD","growth":571,"growth_basis":"reported","revenue":"$980.8 million"}],"cites":["S1","S8","S9","S10","S11","S12"]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.","rows":[{"month":"2026-01","raw":12,"weighted":8.05,"by_theme":{"operating":3.85,"market":3.2,"other":1}},{"month":"2026-02","raw":2,"weighted":0.5,"by_theme":{"operating":0,"market":0.5,"other":0}},{"month":"2026-03","raw":12,"weighted":6.2,"by_theme":{"operating":3.85,"market":2.35,"other":0}},{"month":"2026-04","raw":20,"weighted":12.95,"by_theme":{"operating":7.1,"market":3.65,"other":2.2}},{"month":"2026-05","raw":16,"weighted":10.85,"by_theme":{"operating":5.4,"market":4.45,"other":1}},{"month":"2026-06","raw":44,"weighted":28.25,"by_theme":{"operating":16,"market":10.65,"other":1.6}},{"month":"2026-07","raw":68,"weighted":32.6,"by_theme":{"operating":14.75,"market":15.75,"other":2.1}},{"month":"2026-08","raw":47,"weighted":23.3,"by_theme":{"operating":8.65,"market":13.8,"other":0.85}},{"month":"2026-09","raw":72,"weighted":35.95,"by_theme":{"operating":14.45,"market":18.85,"other":2.65}},{"month":"2026-10","raw":207,"weighted":92.95,"by_theme":{"operating":50,"market":37.3,"other":5.65}},{"month":"2026-11","raw":170,"weighted":80.45,"by_theme":{"operating":38.65,"market":36.7,"other":5.1}}],"cites":["S13"]}],"take":{"position":"We think Applied Digital has won the hard part, long leases with investment-grade tenants at rising prices, but has not yet shown the economics: on our estimates the leases yield about 10.8% to 11.1% of stated build cost, a thin spread over 6.750% to 9.25% secured debt that delays or cost overruns could erase.","basis":"Leases for about 1.41 GW and more than $41 billion of base-term revenue; HPC segment margin of 12.7% with fit-out at 4.04%; capital spending at 6.1 times quarterly revenue; $6.4 billion of debt against $3.7 billion of cash. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Applied Digital's newest lease carries what it calls higher pricing, about $2.0 million of contract revenue per megawatt-year against about $1.67 million on its earlier 15-year leases (estimates), so earlier terms are unlikely to be repeated. Its CoreWeave restructuring, backed by a $50 million letter of credit, shows it will ask weaker tenants for credit support.","cites":["S6","S3","S4"]},{"persona":"institutional_investors","implication":"Track net operating income, $58.8 million in the fiscal first quarter at an 89% margin on base rent, against interest expense of $77.4 million and $6.4 billion of debt. Management targets $1 billion of NOI within five years; reaching it needs most of the 1.41 GW in service and financed at close to the 6.750% and 7.000% coupons.","cites":["S1","S4","S3"]},{"persona":"competing_vendors","implication":"Rival developers face a builder that signed three campuses with one tier-one hyperscaler in three states in roughly four months and is marketing an additional 1.7 GW. Its edge is power: 2.2 GW of grid-connected peak load in hand and a 1,200 MW gas plant agreement in North Dakota, where few rivals have sites.","cites":["S3","S6","S1"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental HPC segment margin, fiscal Q1 2027 against fiscal Q1 2026","value":"15.0%","kind":"derived","formula":"(33,431 + 2,022) / (262,638 - 26,296)","cites":["S2"]},{"key":"incremental_margin","label":"Incremental adjusted operating margin, same quarters","value":"17.5%","kind":"derived","formula":"(37,816 + 3,616) / (300,393 - 64,216)","cites":["S1"]},{"key":"other","label":"Fit-out services margin, HPC segment, fiscal Q1 2027","value":"4.04%","kind":"derived","formula":"(183,518 - 176,100) / 183,518","cites":["S2"]},{"key":"other","label":"Rental revenue margin after rental costs, HPC segment, fiscal Q1 2027","value":"44.6%","kind":"derived","formula":"(79,120 - 43,861) / 79,120","cites":["S2"]},{"key":"capex_to_sales","label":"Capital spending to revenue, fiscal Q1 2027","value":"6.1 times","kind":"derived","formula":"2,074,698 / 341,875","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to revenue, fiscal 2026","value":"4.7 times","kind":"derived","formula":"2,865,765 / 611,311","cites":["S3"]},{"key":"incremental_roic","label":"Incremental pre-tax return on HPC assets, fiscal Q1 2027, annualized","value":"1.6%","kind":"estimate","formula":"(33.431 - 26.2) x 4 / (10,805.831 - 8,999.081), $ millions; most new assets are not yet earning rent","cites":["S2","S3"]},{"key":"incremental_roic","label":"Revenue yield on stated project cost, Polaris Forge 2 and Delta Forge 2","value":"11.1% and 10.8%","kind":"estimate","formula":"contract value / term / stated cost: 5 / 15 / 3 and 5.2 / 15 / 3.2; 9.9% and 9.6% after the 89% NOI margin","cites":["S4","S5","S14","S3","S1"]},{"key":"other","label":"Annualized base rent over HPC segment assets, fiscal Q1 2027","value":"2.44%","kind":"derived","formula":"65.8 x 4 / 10,805.831, $ millions","cites":["S1","S2"]},{"key":"customer_funding","label":"Partner equity share of fiscal 2026 capital spending","value":"63.7%","kind":"derived","formula":"1,825,000 / 2,865,765; redeemable noncontrolling interest contributions over purchases of property and equipment","cites":["S3"]},{"key":"other","label":"Data Center Hosting segment return on segment assets, annualized","value":"47.7%","kind":"derived","formula":"13,327 x 4 / 111,850","cites":["S2"]}],"absorption":[{"scenario":"Fit-out ends, rent only: rental revenue less rental costs and segment overhead, FQ1 2027 basis","sales":"$79.1 million","net_income":"$26.0 million","margin":"32.9% (est.)","kind":"estimate"},{"scenario":"Rent only, rent -25% with costs held fixed","sales":"$59.3 million","net_income":"$6.2 million","margin":"10.5% (est.)","kind":"estimate"},{"scenario":"Rent only, half the segment's depreciation deducted again","sales":"$79.1 million","net_income":"$14.6 million","margin":"18.4% (est.)","kind":"estimate"}],"verdict":"On the evidence, the lease book can create value but has not yet done so in cash. The latest incremental margin is 15.0% only because fit-out is passed through at 4.04%; rental revenue earns 44.6%, and stated project costs imply revenue yields of about 10.8% to 11.1%, or 9.6% to 9.9% at the NOI margin (estimates). The latter sit roughly three points above the 6.750% and 7.000% notes, while capital spending runs at 6.1 times revenue. No cost of equity is disclosed, so we make no accretion claim. The proof would be rent rising as buildings open, with net operating income growing faster than interest expense.","cites":["S1","S2","S3","S4","S5","S14"]},"change_view":[{"title":"Fit-out revenue fades before rent arrives","text":"If construction finishes faster than new rent starts, reported HPC revenue would fall sharply. Our estimate on the latest quarter: with fit-out gone, segment revenue would be $79.1 million and segment profit about $26.0 million, a higher 32.9% margin on far lower revenue, while interest expense of $77.4 million a quarter keeps running."},{"title":"A tenant weakens or rents reset","text":"Concentration cuts both ways. If rent on the rental base fell 25% with costs held fixed, our estimate is that HPC segment profit would drop to about $6.2 million on $59.3 million of revenue, a 10.5% margin, which would not cover the company's interest bill."},{"title":"Depreciation and financing costs arrive first","text":"New buildings depreciate from the day they open. Deducting half of the segment's $22.9 million of quarterly depreciation again would cut rent-only segment profit to about $14.6 million (estimate), and any project financing priced near the 9.25% coupon rather than 6.750% would close most of the spread over the lease yields."}],"watch":[{"when":"End of calendar 2026","date":"2026-12-31","estimated":false,"trigger":"Whether delivered critical IT load across the North Dakota campuses reaches the 300 MW the company expects by year end.","cites":["S1"]},{"when":"Early January 2027, fiscal second-quarter results","date":"2027-01-07","estimated":true,"trigger":"Whether base rent rises from $65.8 million as Polaris Forge 1's second building earns a full quarter, and whether net operating income keeps its 89% margin.","cites":["S1"]},{"when":"First quarter of calendar 2027, project financing","date":"2027-03-31","estimated":true,"trigger":"Project financing the company expects for Delta Forge 1 and Polaris Forge 3, with Delta Forge 2 to follow in the second quarter; the coupon will set the spread over the lease yields.","cites":["S6"]},{"when":"Late 2027, bridge maturity","date":"2027-11-22","estimated":true,"trigger":"The 364-day maturity of the $300 million bridge facility, whose draws depend on state commission approval of electrical rates.","cites":["S7"]},{"when":"First half of calendar 2028, delivery of the newest lease","date":"2028-06-30","estimated":true,"trigger":"Whether delivery of the 150 MW, 18-year lease begins on schedule, subject to development milestones and utility arrangements.","cites":["S6"]}],"sources":[{"id":"S1","title":"Applied Digital fiscal first quarter 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apldq127earningsrelease.htm","date":"2026-10-07","tier":"VRF","used_for":"Fiscal Q1 2027 results, leases, capacity, financing, ChronoScale, statements of operations and cash flows, non-GAAP reconciliations"},{"id":"S2","title":"Applied Digital quarterly report on Form 10-Q for the quarter ended 31 August 2026","url":"https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm","date":"2026-10-08","tier":"VRF","used_for":"Segment revenue, costs, profit, depreciation and assets; liquidity and financing"},{"id":"S3","title":"Applied Digital fiscal fourth quarter and fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1144879/000114487926000044/apldq426earningsreleaseasf.htm","date":"2026-07-27","tier":"VRF","used_for":"Delta Forge 1, Polaris Forge 3 and Delta Forge 2 leases; fiscal 2026 results and cash flows; 6.750% notes"},{"id":"S4","title":"Applied Digital fiscal third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1144879/000114487926000029/apldq326earningsrelease.htm","date":"2026-04-08","tier":"VRF","used_for":"Polaris Forge 2 cost and lease, CoreWeave credit enhancement, NOI goal, hyperscaler capital spending comment"},{"id":"S5","title":"Applied Digital fiscal second quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1144879/000114487926000002/apldq226earningsrelease.htm","date":"2026-01-07","tier":"VRF","used_for":"CoreWeave and Polaris Forge 2 leases, 9.25% notes, Macquarie preferred equity facility"},{"id":"S6","title":"Applied Digital announces new 150 MW, 18-year lease (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-1.htm","date":"2026-11-23","tier":"VRF","used_for":"Newest lease terms, contracted base-term revenue, contracted and grid-connected capacity, planned project financings"},{"id":"S7","title":"Applied Digital announces $300 million senior secured bridge facility (Form 8-K exhibit 99.2)","url":"https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-2.htm","date":"2026-11-23","tier":"VRF","used_for":"Bridge facility size, maturity, pricing and draw conditions"},{"id":"S8","title":"Equinix third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000178/a991eqix-q326xpr.htm","date":"2026-10-28","tier":"VRF","used_for":"Equinix revenue growth and model"},{"id":"S9","title":"Digital Realty third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1297996/000110465926120212/dlr-ex99d1.htm","date":"2026-10-29","tier":"VRF","used_for":"Digital Realty revenue growth"},{"id":"S10","title":"CoreWeave third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm","date":"2026-11-10","tier":"VRF","used_for":"CoreWeave revenue"},{"id":"S11","title":"Nebius third quarter 2026 results release (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm","date":"2026-11-12","tier":"VRF","used_for":"Nebius revenue growth"},{"id":"S12","title":"American Tower third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1053507/000105350726000154/pressreleaseq32026.htm","date":"2026-10-27","tier":"VRF","used_for":"American Tower Data Centers growth"},{"id":"S13","title":"Faraday evidence pack for Applied Digital, signal velocity computation","url":"faraday:evidence-pack/22a8f5d3-93ff-40e9-9b4d-9691bcc4c5de","date":"2026-12-03","tier":"VRF","used_for":"Signal velocity figure and market dynamics"},{"id":"S14","title":"DCD: Applied Digital reveals $3.2bn Delta Forge 2 AI data center will be built in Alabama","url":"https://www.datacenterdynamics.com/en/news/applied-digital-reveals-32bn-delta-forge-2-ai-data-center-will-be-built-in-alabama/","date":"2026-09-25","tier":"SRC","used_for":"Delta Forge 2 project cost, location and community benefits"},{"id":"S15","title":"W.Media: Applied Digital completes 75 MW commissioning at Polaris Forge 2","url":"https://w.media/applied-digital-completes-75-mw-commissioning-at-polaris-forge-2/","date":"2026-11-25","tier":"SRC","used_for":"Polaris Forge 2 commissioning"},{"id":"S16","title":"Converge Digest: AI infrastructure stocks, networking and neocloud sell-off","url":"https://convergedigest.com/ai-infrastructure-stocks-networking-neocloud-selloff-october-30-2026/","date":"2026-10-30","tier":"SRC","used_for":"Share-price move in the sector sell-off"},{"id":"S17","title":"DCD: Applied Digital is building in the only US town to say yes to data centers","url":"https://www.datacenterdynamics.com/en/analysis/data-center-harwood-north-dakota-applied-digital-us-midterm-elections/","date":"2026-11-10","tier":"SRC","used_for":"Community-acceptance framing (headline and standfirst)"}],"derived":[{"value":"15.0%","formula":"(33431 + 2022) / (262638 - 26296)","inputs":[{"value":"33,431","source":"S2"},{"value":"2,022","source":"S2"},{"value":"262,638","source":"S2"},{"value":"26,296","source":"S2"}]},{"value":"17.5%","formula":"(37816 + 3616) / (300393 - 64216)","inputs":[{"value":"37,816","source":"S1"},{"value":"3,616","source":"S1"},{"value":"300,393","source":"S1"},{"value":"64,216","source":"S1"}]},{"value":"4.04%","formula":"(183518 - 176100) / 183518","inputs":[{"value":"183,518","source":"S2"},{"value":"176,100","source":"S2"}]},{"value":"44.6%","formula":"(79120 - 43861) / 79120","inputs":[{"value":"79,120","source":"S2"},{"value":"43,861","source":"S2"}]},{"value":"35.3%","formula":"13327 / 37755","inputs":[{"value":"13,327","source":"S2"},{"value":"37,755","source":"S2"}]},{"value":"47.7%","formula":"13327 * 4 / 111850","inputs":[{"value":"13,327","source":"S2"},{"value":"111,850","source":"S2"}]},{"value":"12.7%","formula":"33431 / 262638","inputs":[{"value":"33,431","source":"S2"},{"value":"262,638","source":"S2"}]},{"value":"12.9%","formula":"26.2 / 203.0","inputs":[{"value":"$26.2 million","source":"S3"},{"value":"$203.0 million","source":"S3"}]},{"value":"6.1 times","formula":"2074698 / 341875","inputs":[{"value":"2,074,698","source":"S1"},{"value":"341,875","source":"S1"}]},{"value":"4.7 times","formula":"2865765 / 611311","inputs":[{"value":"2,865,765","source":"S3"},{"value":"611,311","source":"S3"}]},{"value":"1.6%","formula":"(33.431 - 26.2) * 4 / (10805.831 - 8999.081)","inputs":[{"value":"33,431","source":"S2"},{"value":"$26.2 million","source":"S3"},{"value":"10,805,831","source":"S2"},{"value":"8,999,081","source":"S2"}]},{"value":"2.44%","formula":"65.8 * 4 / 10805.831","inputs":[{"value":"$65.8 million","source":"S1"},{"value":"10,805,831","source":"S2"}]},{"value":"$263.2 million","formula":"65.8 * 4","inputs":[{"value":"$65.8 million","source":"S1"}]},{"value":"$10.8 billion","formula":"10805831 / 1000000","inputs":[{"value":"10,805,831","source":"S2"}]},{"value":"$1.8 billion","formula":"(10805831 - 8999081) / 1000000","inputs":[{"value":"10,805,831","source":"S2"},{"value":"8,999,081","source":"S2"}]},{"value":"10.8%","formula":"5.2 / 15 / 3.2","inputs":[{"value":"5.2 billion","source":"S3"},{"value":"15-year","source":"S1"},{"value":"3.2 billion","source":"S14"}]},{"value":"11.1%","formula":"5 / 15 / 3","inputs":[{"value":"5 billion","source":"S5"},{"value":"15-year","source":"S4"},{"value":"3 billion","source":"S4"}]},{"value":"9.6%","formula":"5.2 / 15 / 3.2 * 0.89","inputs":[{"value":"5.2 billion","source":"S3"},{"value":"15-year","source":"S1"},{"value":"3.2 billion","source":"S14"},{"value":"89 %","source":"S1"}]},{"value":"9.9%","formula":"5 / 15 / 3 * 0.89","inputs":[{"value":"5 billion","source":"S5"},{"value":"15-year","source":"S4"},{"value":"3 billion","source":"S4"},{"value":"89 %","source":"S1"}]},{"value":"$2.0 million","formula":"5400 / 18 / 150","inputs":[{"value":"5.4 billion","source":"S6"},{"value":"18-year","source":"S6"},{"value":"150 MW","source":"S6"}]},{"value":"$1.67 million","formula":"7500 / 15 / 300","inputs":[{"value":"7.5 billion","source":"S3"},{"value":"15-year","source":"S3"},{"value":"300 MW","source":"S3"}]},{"value":"$1.65 million","formula":"5200 / 15 / 210","inputs":[{"value":"5.2 billion","source":"S3"},{"value":"15-year","source":"S1"},{"value":"210 MW","source":"S1"}]},{"value":"20%","formula":"(5400 / 18 / 150) / (7500 / 15 / 300) - 1","inputs":[{"value":"5.4 billion","source":"S6"},{"value":"18-year","source":"S6"},{"value":"150 MW","source":"S6"},{"value":"7.5 billion","source":"S3"},{"value":"15-year","source":"S3"},{"value":"300 MW","source":"S3"}]},{"value":"63.7%","formula":"1825000 / 2865765","inputs":[{"value":"1,825,000","source":"S3"},{"value":"2,865,765","source":"S3"}]},{"value":"66.8%","formula":"(89685 + 1825000) / 2865765","inputs":[{"value":"89,685","source":"S3"},{"value":"1,825,000","source":"S3"},{"value":"2,865,765","source":"S3"}]},{"value":"69.9%","formula":"183518 / 262638","inputs":[{"value":"183,518","source":"S2"},{"value":"262,638","source":"S2"}]},{"value":"22.6%","formula":"77383 / 341875","inputs":[{"value":"77,383","source":"S1"},{"value":"341,875","source":"S1"}]},{"value":"67.5%","formula":"7906845 / 11707176","inputs":[{"value":"7,906,845","source":"S1"},{"value":"11,707,176","source":"S1"}]},{"value":"168.2%","formula":"3661 / 1365 - 1","inputs":[{"value":"3,661","source":"S10"},{"value":"1,365","source":"S10"}]},{"value":"$2,074.7 million","formula":"2074698 / 1000","inputs":[{"value":"2,074,698","source":"S1"}]},{"value":"$2,865.8 million","formula":"2865765 / 1000","inputs":[{"value":"2,865,765","source":"S3"}]},{"value":"$89.7 million","formula":"89685 / 1000","inputs":[{"value":"89,685","source":"S3"}]},{"value":"$1,825.0 million","formula":"1825000 / 1000","inputs":[{"value":"1,825,000","source":"S3"}]},{"value":"$176.1 million","formula":"176100 / 1000","inputs":[{"value":"176,100","source":"S2"}]},{"value":"$79.1 million","formula":"79120 / 1000","inputs":[{"value":"79,120","source":"S2"}]},{"value":"$26.3 million","formula":"26296 / 1000","inputs":[{"value":"26,296","source":"S2"}]},{"value":"$77.4 million","formula":"77383 / 1000","inputs":[{"value":"77,383","source":"S1"}]},{"value":"$8.0 million","formula":"8013 / 1000","inputs":[{"value":"8,013","source":"S1"}]},{"value":"$59.4 million","formula":"59391 / 1000","inputs":[{"value":"59,391","source":"S1"}]},{"value":"$49.5 million","formula":"49511 / 1000","inputs":[{"value":"49,511","source":"S1"}]},{"value":"$41.5 million","formula":"41482 / 1000","inputs":[{"value":"41,482","source":"S1"}]},{"value":"$25.4 million","formula":"25354 / 1000","inputs":[{"value":"25,354","source":"S1"}]},{"value":"$22.9 million","formula":"22900 / 1000","inputs":[{"value":"22,900","source":"S2"}]},{"value":"$3,661 million","formula":"3661","inputs":[{"value":"3,661","source":"S10"}]},{"value":"$980.8 million","formula":"980.8","inputs":[{"value":"980.8","source":"S11"}]},{"value":"$26.0 million","formula":"(79120 - 43861 - 9246) / 1000","inputs":[{"value":"79,120","source":"S2"},{"value":"43,861","source":"S2"},{"value":"9,246","source":"S2"}]},{"value":"32.9%","formula":"(79120 - 43861 - 9246) / 79120","inputs":[{"value":"79,120","source":"S2"},{"value":"43,861","source":"S2"},{"value":"9,246","source":"S2"}]},{"value":"$59.3 million","formula":"79120 * 0.75 / 1000","inputs":[{"value":"79,120","source":"S2"}]},{"value":"$6.2 million","formula":"(79120 * 0.75 - 43861 - 9246) / 1000","inputs":[{"value":"79,120","source":"S2"},{"value":"43,861","source":"S2"},{"value":"9,246","source":"S2"}]},{"value":"10.5%","formula":"(79120 * 0.75 - 43861 - 9246) / (79120 * 0.75)","inputs":[{"value":"79,120","source":"S2"},{"value":"43,861","source":"S2"},{"value":"9,246","source":"S2"}]},{"value":"$14.6 million","formula":"(79120 - 43861 - 9246 - 22900 * 0.5) / 1000","inputs":[{"value":"79,120","source":"S2"},{"value":"43,861","source":"S2"},{"value":"9,246","source":"S2"},{"value":"22,900","source":"S2"}]},{"value":"18.4%","formula":"(79120 - 43861 - 9246 - 22900 * 0.5) / 79120","inputs":[{"value":"79,120","source":"S2"},{"value":"43,861","source":"S2"},{"value":"9,246","source":"S2"},{"value":"22,900","source":"S2"}]},{"value":"51.1","formula":"51076 / 1000","inputs":[{"value":"51,076","source":"S3"}]},{"value":"53.1","formula":"53076 / 1000","inputs":[{"value":"53,076","source":"S3"}]},{"value":"80.9","formula":"80934 / 1000","inputs":[{"value":"80,934","source":"S1"}]},{"value":"18.5","formula":"18502 / 1000","inputs":[{"value":"18,502","source":"S1"}]},{"value":"126.6","formula":"126589 / 1000","inputs":[{"value":"126,589","source":"S5"}]},{"value":"31.2","formula":"31195 / 1000","inputs":[{"value":"31,195","source":"S5"}]},{"value":"126.6","formula":"126637 / 1000","inputs":[{"value":"126,637","source":"S4"}]},{"value":"100.9","formula":"100861 / 1000","inputs":[{"value":"100,861","source":"S4"}]},{"value":"258.7","formula":"258748 / 1000","inputs":[{"value":"258,748","source":"S3"}]},{"value":"110.6","formula":"110560 / 1000","inputs":[{"value":"110,560","source":"S3"}]},{"value":"341.9","formula":"341875 / 1000","inputs":[{"value":"341,875","source":"S1"}]},{"value":"221.0","formula":"221028 / 1000","inputs":[{"value":"221,028","source":"S1"}]}],"change_log":"v1, 2026-12-03: spec written from BL4 evidence pack 22a8f5d3-93ff-40e9-9b4d-9691bcc4c5de and SEC EDGAR primary documents fetched the same day."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

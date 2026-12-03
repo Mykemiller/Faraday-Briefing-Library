@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micron Technology: memory becomes the bottleneck of the AI build-out · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Micron Technology: memory becomes the bottleneck of the AI build-out</h1>
+    <p class="csub">HBM and data center memory now earn most of Micron&#39;s profit; take-or-pay contracts and new US fabs are its bid to make record margins outlast the cycle.</p>
+    <p class="punch">Memory is now a scarce input for AI data centers: Micron&#39;s Cloud Memory unit earned a 72% operating margin in fiscal 2026, and customers are prepaying billions to secure supply into 2031.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>3 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-03</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Micron Technology</p>
+  <p class="thesis">Micron has turned the AI build-out into the most profitable year in its history. In fiscal 2026 its two data center business units, Cloud Memory and Core Data Center, earned $60,764 million of operating income on $80,677 million of revenue, and company revenue rose 256% to $133.2 billion. Customers prepaid $12.75 billion to lock in supply under take-or-pay agreements. The question is whether those contracts, and new fabs in Idaho and New York backed by up to $6.4 billion of CHIPS Act grants, outlast the price cycle.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-03 · 12 sources: 11 primary, 1 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$43.09 billion</b><span>Cloud Memory Business Unit revenue in fiscal 2026, up from $13.52 billion; the unit sells HBM to all data center customers <sup class="c"><a href="#s3">S3</a></sup></span></div>
+  <div class="tile"><b>84.9%</b><span>Cloud Memory incremental operating margin, fiscal 2026 against fiscal 2025 (derived: $25,096 million of added operating income on $29,561 million of added revenue) <sup class="c"><a href="#s3">S3</a></sup></span></div>
+  <div class="tile"><b>$32 billion</b><span>Customer financial commitments under 26 strategic customer agreements, the vast majority cash deposits; remaining performance obligations approximately $150 billion <sup class="c"><a href="#s2">S2</a></sup></span></div>
+  <div class="tile"><b>20.5%</b><span>Net capital expenditure to revenue in fiscal 2026 (derived: $27,367 million on $133,188 million), down from 36.9% in fiscal 2025 <sup class="c"><a href="#s1">S1</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The demand evidence</span>AI servers are absorbing memory faster than the industry can build it, and HBM is pulling supply away from everything else.</h2>
+  <p>Micron&#39;s fiscal 2026, which ended on 3 September 2026, was defined by data center demand. Revenue was 3 1/2 times the prior year&#39;s, data center revenue rose fourfold and DRAM revenue passed $100 billion for the first time; the annual report puts it at $100.68 billion against $28.58 billion a year earlier. Management&#39;s diagnosis in the annual report is blunt: AI-driven memory and storage demand growth is outpacing industry supply, and the shortfall has forced decisions on supply allocation that may affect certain customers and end markets. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>The cloud memory story is HBM, the stacked DRAM that sits beside every AI accelerator. Micron&#39;s Cloud Memory Business Unit sells memory to large hyperscale cloud customers and HBM to all data center customers. HBM3E 12-high was the majority of its HBM shipments in fiscal 2026, and volume production of HBM4 36GB 12-high began during the year. By the third quarter Micron had shipped over $1 billion of HBM4 revenue, with the HBM4 12-high ramp tracking twice as fast as HBM3E 12-high. In the fourth quarter HBM revenue grew faster than total company revenue, and Micron says it has completed agreements for the vast majority of its calendar 2027 HBM bit supply, with significant price increases year over year. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s6">S6</a></sup></p>
+  <p>Each HBM generation also consumes more wafer capacity per bit, which tightens supply of conventional DRAM; in Micron&#39;s words, HBM&#39;s growth and increasing trade ratio with every new generation further pressures non-HBM supply. That spillover is why the price gains spread across the portfolio. Fourth-quarter DRAM revenue rose 343% year over year to $39.8 billion, with prices up in the high-teens percentage range sequentially, and NAND revenue rose 526% to $14.1 billion as prices rose approximately 30%. Data center SSD revenue was nearly $10 billion, more than 10 times the year-ago quarter and over two-thirds of NAND revenue, helped by AI context storage and the displacement of hard drives. <sup class="c"><a href="#s2">S2</a> <a href="#s6">S6</a></sup></p>
+  <p>Micron expects the shortage to deepen. It forecasts industry DRAM bit shipments growing in the low-20s percentage range in calendar 2027 and 2028 and NAND bits in the mid-20s, with both industries supply constrained, and server unit growth in the high-teens percentage range in calendar 2026 and 2027. Management says it has no line of sight to when supply and demand will return to balance. A leading competitor reports the same conditions: Samsung&#39;s memory business set an all-time high for quarterly revenue and operating profit in the third quarter of 2026, and Samsung said semiconductor demand is set to remain robust. <sup class="c"><a href="#s2">S2</a> <a href="#s9">S9</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Micron" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Grants, contracts and capacity moves</h3>
+    <p>Each row starts in the month Micron disclosed or signed it. Values are as disclosed. Strategic customer agreements are take-or-pay; CHIPS Act amounts are maximum direct funding, not cash received.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>U.S. Department of Commerce CHIPS Act direct funding, Boise and Clay fabs</td><td>2024-12</td><td>Up to $6.1 billion</td><td></td><td></td><td>Amended in June 2025 to add a second Boise fab; total unchanged</td></tr><tr><td>CHIPS Act direct funding, Manassas, Virginia fab</td><td>2025-06</td><td>Up to $275 million</td><td></td><td></td><td>Brings total CHIPS Act grants to up to $6.4 billion</td></tr><tr><td>Tongluo, Taiwan fab bought from Powerchip Semiconductor Manufacturing Corporation</td><td>2026-03</td><td>$1.8 billion cash</td><td></td><td></td><td>Meaningful shipments expected from mid-calendar 2027</td></tr><tr><td>Micron Research Labs, Boise</td><td>2026-08</td><td>Approximately $10 billion over the next decade</td><td></td><td></td><td>Planned investment</td></tr><tr><td>Strategic customer agreements, 26 signed</td><td>2026-09</td><td>$32 billion of customer financial commitments</td><td></td><td></td><td>Estimated at over 35% of revenue through 2030; remaining performance obligations approximately $150 billion</td></tr><tr><td>Customer cash deposits received under strategic agreements, fiscal 2026</td><td>2026-09</td><td>$12.75 billion</td><td></td><td></td><td>Nearly all scheduled to be repaid between 2029 and 2031</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S2, S3.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Revenue more than tripled, and almost all of the increase fell through to profit.</h2>
+  <p>Fiscal 2026 revenue was $133,188 million against $37,378 million, GAAP gross margin rose to 80.7% from 39.8%, and GAAP net income reached $84,969 million against $8,539 million. The acceleration came late in the year: quarterly revenue went from $13,643 million in the first quarter to $23,860 million in the second, $41,456 million in the third and $54,229 million in the fourth, which carried a GAAP gross margin of 86.8%. Net income in the fourth quarter alone, $37,701 million, was more than four times net income for the whole of fiscal 2025. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a> <a href="#s5">S5</a></sup></p>
+  <p>Every business unit shared in the gains, but the two that serve data centers now lead. In the fourth quarter Core Data Center revenue was $18,002 million, up from $1,577 million a year earlier, at a 90% gross margin and an 85% operating margin; Cloud Memory revenue was $16,283 million against $4,543 million, at 83% and 76%. Together they were 63.2% of quarterly revenue (derived). For the full year the annual report shows Cloud Memory operating income of $31,225 million, a 72% margin, and Core Data Center $29,539 million at 79%; Mobile and Client earned 80% and Automotive and Embedded 71%. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+  <p>Cloud Memory&#39;s margin is the telling exception. Its gross margin held at 83% in the fourth quarter while the other three units&#39; rose, because a higher HBM mix offset higher pricing, and its operating margin slipped to 76% from 78% in the third quarter. Micron says the price increases it has agreed for calendar 2027 HBM are narrowing the gross margin gap with conventional DRAM, which implies that HBM still carries a lower gross margin than the commodity parts it displaces. For a supplier whose strategic product is HBM, that gap is the margin risk to watch. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>Guidance points higher again. Micron guided first-quarter fiscal 2027 revenue to $61.5 billion plus or minus $1.5 billion at a GAAP gross margin of approximately 85.95%, expects sequential revenue growth in every quarter of fiscal 2027 and calls the first quarter the floor for gross margins this year. It expects operating expenses to rise by approximately $2.5 billion in fiscal 2027, mainly for research and development and incentive pay, and a tax rate of around 15.5%. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Micron" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;GAAP net income&quot;},&quot;margin&quot;:&quot;net margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Micron revenue and net income, by quarter</h3>
+    <p>$ millions, GAAP, as reported in each quarter&#39;s results release. Fiscal years end in late August or early September.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Revenue</span><span><i style="background:var(--series-b)"></i>GAAP net income</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Revenue</th><th class="num">GAAP net income</th><th class="num">Net margin</th></tr></thead><tbody><tr><td>Q2 FY25</td><td class="num">8053</td><td class="num">1583</td><td class="num">19.7%</td></tr><tr><td>Q3 FY25</td><td class="num">9301</td><td class="num">1885</td><td class="num">20.3%</td></tr><tr><td>Q4 FY25</td><td class="num">11315</td><td class="num">3201</td><td class="num">28.3%</td></tr><tr><td>Q1 FY26</td><td class="num">13643</td><td class="num">5240</td><td class="num">38.4%</td></tr><tr><td>Q2 FY26</td><td class="num">23860</td><td class="num">13785</td><td class="num">57.8%</td></tr><tr><td>Q3 FY26</td><td class="num">41456</td><td class="num">28243</td><td class="num">68.1%</td></tr><tr><td>Q4 FY26</td><td class="num">54229</td><td class="num">37701</td><td class="num">69.5%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S4, S5.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: an 84.9% incremental margin</span>An extra dollar of memory revenue is now almost all profit, which makes the downside as steep as the upside.</h2>
+  <p>Measured on Micron&#39;s own business-unit disclosures, the incremental economics are extraordinary. Cloud Memory added $29,561 million of revenue in fiscal 2026 and $25,096 million of operating income, an incremental operating margin of 84.9% (derived). Core Data Center did better, at 90.1% (derived), and the company as a whole converted 93.5% of its added revenue into GAAP operating income (derived). The annual report attributes the higher operating income in every unit primarily to higher average selling prices, with higher bit shipments also helping Cloud Memory, Core Data Center and Automotive and Embedded. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+  <p>That is the signature of a price-led cycle, not of operating leverage alone. Cloud Memory revenue rose 219% for the year on higher prices and bit shipments, and DRAM revenue grew from $28.58 billion to $100.68 billion. Because margins this high on the increment are mostly price, the arithmetic also runs in reverse. If Cloud Memory revenue fell 10% from its fiscal 2026 level and profit fell at the 84.9% incremental margin, its operating income would drop from $31,225 million to about $27,567.3 million (estimate); a return to the fiscal 2025 margin of 45% on fiscal 2026 revenue would leave about $19,388.3 million (estimate). <sup class="c"><a href="#s3">S3</a></sup></p>
+  <p>Capital intensity has fallen because revenue grew faster than spending. Net capital expenditure, after government incentives, was $27,367 million in fiscal 2026, or 20.5% of revenue (derived), against $13,804 million and 36.9% in fiscal 2025 (derived). Gross spending on property, plant and equipment was $30,712 million, 23.1% of revenue (derived), offset by $3,316 million of government incentives. Adjusted free cash flow was $62,308 million. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Customers are now helping to pay for capacity. Under its take-or-pay strategic customer agreements Micron received cash deposits of $12.75 billion in fiscal 2026, nearly all scheduled to be repaid between 2029 and 2031; the deposits equalled 46.6% of the year&#39;s net capital expenditure (derived). They are reported in financing activities, so they raise cash balances but not free cash flow, and noncurrent customer contract liabilities rose to $12,895 million from $142 million. A rough incremental return, the rise in after-tax operating income over the rise in equity plus debt, is about 101.6% (estimate); it is flattered by one peak year&#39;s retained profit and says little about returns on the fabs now under construction. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Micron" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Operating cash flow and customer deposits&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Cloud Memory revenue&quot;,&quot;net_income&quot;:&quot;Cloud Memory operating income&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the Cloud Memory unit economics bridge</h3>
+    <p>Left: Cloud Memory operating margin on the fiscal 2025 base, on the increment and blended in fiscal 2026. Centre: fiscal 2026 net capital expenditure against operating cash flow and customer deposits. Right: Cloud Memory operating income under three scenarios (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Cloud Memory incremental operating margin, fiscal 2026 against fiscal 2025 <sup class="c"><a href="#s3">S3</a></sup></td><td class="num">84.9%</td><td>(31,225 - 6,129) / (43,085 - 13,524)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Core Data Center incremental operating margin, fiscal 2026 against fiscal 2025 <sup class="c"><a href="#s3">S3</a></sup></td><td class="num">90.1%</td><td>(29,539 - 2,180) / (37,592 - 7,229)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Company incremental GAAP operating margin, fiscal 2026 against fiscal 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">93.5%</td><td>(99,340 - 9,770) / (133,188 - 37,378)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Cloud Memory incremental operating margin, fourth quarter against a year earlier <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~86.8% est.</td><td>(16,283 x 76% - 4,543 x 48%) / (16,283 - 4,543); the quarterly operating margins are printed rounded</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Net capital expenditure to revenue, fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">20.5%</td><td>27,367 / 133,188; it was 13,804 / 37,378 = 36.9% in fiscal 2025</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Gross property, plant and equipment spending to revenue, fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">23.1%</td><td>30,712 / 133,188</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental after-tax operating return on the rise in equity plus debt, fiscal 2026 against fiscal 2025 <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></td><td class="num">~101.6% est.</td><td>(99,340 x (1 - 14.8%) - 9,770 x (1 - 11.6%)) / ((138,378 + 4,688 + 491) - (54,165 + 14,017 + 560)); effective tax rates from the 10-K; inflated by one year&#39;s retained profit</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Cash deposits received under strategic customer agreements, fiscal 2026 <sup class="c"><a href="#s3">S3</a></sup></td><td class="num">$12.75 billion</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Customer deposits as a share of net capital expenditure, fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">46.6%</td><td>12,747 / 27,367</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Remaining performance obligations under strategic customer agreements <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">approximately $150 billion</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Cloud Memory revenue</th><th class="num">Cloud Memory operating income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Fiscal 2025, base</td><td class="num">45%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">84.9%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Fiscal 2026, blended</td><td class="num">72%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Net capital expenditure, fiscal 2026</td><td class="num">$27,367 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Net cash provided by operating activities, fiscal 2026</td><td class="num">$89,675 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Proceeds from customer contract liability deposits, fiscal 2026</td><td class="num">$12,747 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Fiscal 2026, actual</td><td class="num">72%</td><td class="num">$43,085 million</td><td class="num">$31,225 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Cloud Memory revenue -10% against fiscal 2026, profit falls at the 84.9% incremental margin</td><td class="num">71.1% (est.)</td><td class="num">$38,776.5 million</td><td class="num">$27,567.3 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Cloud Memory revenue -20% against fiscal 2026, profit falls at the same margin</td><td class="num">69.4% (est.)</td><td class="num">$34,468 million</td><td class="num">$23,909.5 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue holds but the margin reverts to the fiscal 2025 level</td><td class="num">45% (est.)</td><td class="num">$43,085 million</td><td class="num">$19,388.3 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S3. Method: Business-unit revenue and operating income from the fiscal 2026 annual report; net capital expenditure is spending on property, plant and equipment less proceeds from sales and government incentives, from the fourth-quarter release. Absorption scenarios move Cloud Memory operating income at the fiscal 2026 incremental margin of 84.9%, or apply the fiscal 2025 margin of 45%.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On Micron&#39;s own segment data the AI memory business is enormously profitable at the margin: Cloud Memory turned 84.9 cents of every added dollar of fiscal 2026 revenue into operating income (derived), net capital expenditure fell to 20.5% of revenue, and customers prepaid $12.75 billion toward new capacity.</b> The weakness is the source of that margin, which is price. If prices fall, profit falls at nearly the same steep rate, so the durability case rests on the floor-price bands in the strategic agreements, which Micron says still yield margins above any prior cycle peak. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the US fab buildout</span>Micron is adding cleanroom space on three continents, with its largest new DRAM fabs in Idaho and New York backed by CHIPS Act grants.</h2>
+  <p>Micron cannot meet demand from its existing plants. Its first fab in Boise, Idaho, under construction since October 2023, is projected to produce its first DRAM wafers in mid-calendar 2027, and a second Idaho fab, on which construction began in 2026, is expected to start output in late calendar 2028. In Clay, New York, where Micron plans up to four fabs over the next 20-plus years, it broke ground in January 2026, poured the first concrete in July 2026 and expects initial wafer output in calendar 2030. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>Public money underpins the US plan. Micron holds CHIPS Act direct funding agreements for up to $6.1 billion for the Idaho and New York fabs, plus up to $275 million to modernize its fab in Manassas, Virginia, for total grants of up to $6.4 billion, and it receives a 35% investment tax credit on qualified US semiconductor manufacturing investment. New York has offered up to $5.5 billion over 20-plus years under a non-binding term sheet. In August 2026 Micron also announced Micron Research Labs in Boise, backed by a planned investment of approximately $10 billion over the next decade. <sup class="c"><a href="#s3">S3</a></sup></p>
+  <p>Outside the US, new capacity arrives sooner. Micron bought a fab in Tongluo, Taiwan, from Powerchip Semiconductor Manufacturing Corporation for $1.8 billion in March 2026 and expects meaningful shipments from it in mid-calendar 2027. Its Singapore HBM advanced packaging facility, where cleanroom preparation is ahead of plan, is expected to start output in early calendar 2027, and a cleanroom expansion at Hiroshima in Japan is due in late calendar 2028. Micron cautions that new fabs become meaningful only a few quarters after initial output, which is why it plans to raise fiscal 2027 capex above prior plans, mostly construction spending to bring cleanroom space forward. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>Spending is accelerating accordingly. Micron projects net capex of around $11.5 billion in the first quarter of fiscal 2027 and approximately $25 billion in the first half, higher again in the second half, against $10,774 million in the fourth quarter of fiscal 2026, and expects construction capex to grow meaningfully faster than equipment capex. It intends to increase capital returns from the second anniversary of its definitive CHIPS agreements and, over time, to return 100% of excess cash to shareholders. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Micron" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Micron plays in a data center</h3>
+    <p>Micron sells the memory and storage inside the hall: HBM on accelerator packages, server DRAM modules and data center SSDs. It builds wafer fabs, not data centers, and supplies none of the power, cooling or networking plant.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Micron Technology plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Micron Technology plays</h4><ol><li><span class="tag c">1</span><span><b>HBM for AI accelerators.</b> HBM4 36GB 12-high in volume production; Cloud Memory revenue $16.3 billion in the fourth quarter.</span></li><li><span class="tag c">2</span><span><b>Server DRAM modules (DDR5 RDIMM, LPDDR SOCAMM).</b> Core Data Center revenue $18.0 billion in the fourth quarter; sampling 512GB DDR5 RDIMM modules.</span></li><li><span class="tag c">3</span><span><b>Data center SSDs.</b> Nearly $10 billion in the fourth quarter, over two-thirds of NAND revenue.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Networking.</b> Supplied by others.</span></li><li><span class="tag e">B</span><span><b>Power and electrical plant.</b> Supplied by others.</span></li><li><span class="tag e">C</span><span><b>Cooling plant.</b> Supplied by others.</span></li><li><span class="tag e">D</span><span><b>Data halls and shells.</b> Micron builds fabs, not data centers.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>HBM for AI accelerators</td><td>plays</td><td>HBM4 36GB 12-high in volume production; Cloud Memory revenue $16.3 billion in the fourth quarter.</td></tr><tr><td>Server DRAM modules (DDR5 RDIMM, LPDDR SOCAMM)</td><td>plays</td><td>Core Data Center revenue $18.0 billion in the fourth quarter; sampling 512GB DDR5 RDIMM modules.</td></tr><tr><td>Data center SSDs</td><td>plays</td><td>Nearly $10 billion in the fourth quarter, over two-thirds of NAND revenue.</td></tr><tr><td>Networking</td><td>adjacent</td><td>Supplied by others.</td></tr><tr><td>Power and electrical plant</td><td>adjacent</td><td>Supplied by others.</td></tr><tr><td>Cooling plant</td><td>adjacent</td><td>Supplied by others.</td></tr><tr><td>Data halls and shells</td><td>adjacent</td><td>Micron builds fabs, not data centers.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Contracts, customers and the wallet</span>Take-or-pay agreements are Micron&#39;s attempt to turn a cyclical commodity into contracted supply.</h2>
+  <p>The strategic customer agreements are the structural change. Micron has signed 26, which it estimates at over 35% of its revenue through 2030, and some now extend into 2031. All carry take-or-pay volumes. Three-quarters of the expected revenue has a defined pricing framework, mostly bands with floor and ceiling prices, and the rest is repriced periodically at market. Remaining performance obligations are approximately $150 billion, counting only agreements with a determined pricing framework, at committed volumes and minimum prices. Micron says that even at floor prices it expects margins meaningfully above any prior cycle peak. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>The agreements concentrate as well as stabilize. In each of the last three years approximately one-half of Micron&#39;s revenue came from its top ten customers. For buyers, deposits are the price of assurance: customers have committed $32 billion, the vast majority in cash, and Micron may retain all or part of a deposit if a customer misses its minimum purchase commitments. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>Within the AI hardware wallet, memory now earns margins once reserved for compute. NVIDIA&#39;s data center revenue was $107.6 billion in its third fiscal quarter, up 110%; Micron&#39;s two data center units booked $34,285 million in its quarter to early September (derived). Micron does not disclose its HBM market share. Supply-chain analysts cited by TechTimes estimated that SK Hynix held about 60–70% of the HBM4 allocation for NVIDIA&#39;s Vera Rubin platform and Samsung about 25–30%, with Micron the remainder; that is an industry estimate, not a reported figure. Samsung&#39;s Device Solutions division, which includes its memory business, posted KRW 147.1 trillion of revenue and KRW 106.5 trillion of operating profit in its third quarter. <sup class="c"><a href="#s1">S1</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s12">S12</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Micron" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Storage (SSD and hard drives)&quot;,&quot;active_system&quot;:&quot;Memory (DRAM and HBM)&quot;,&quot;compute&quot;:&quot;Accelerators&quot;},&quot;shift&quot;:&quot;AI memory demand&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,2,5,6" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the profit sits, and what AI memory demand changes</h3>
+    <p>Latest reported quarter. Micron&#39;s business-unit operating income is estimated from revenue and rounded printed operating margins; Sandisk and Western Digital rows are GAAP operating income; NVIDIA&#39;s row is revenue, not profit; Samsung&#39;s row is in won. In this briefing the passive layer is storage, active/system is memory and compute is the accelerators memory serves.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind e">Estimate</span><b>$12,375.1 million (est.)</b><span class="it">Micron Cloud Memory, quarter operating income · Active / system</span><span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">AI memory demand:</b> Gross margin flat at 83% as a higher HBM mix offset higher pricing</span></div><div class="cell"><span class="kind e">Estimate</span><b>$15,301.7 million (est.)</b><span class="it">Micron Core Data Center, quarter operating income · Active / system</span><span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">AI memory demand:</b> Revenue up from $1,577 million a year earlier</span></div></div><ul class="cpo-key"><li><b>Micron data center SSD, quarter revenue.</b> AI memory demand: More than 10 times the year-ago quarter; AI context storage and hard-drive displacement widen the SSD market</li><li><b>Sandisk, quarter GAAP operating income.</b> AI memory demand: Revenue up 378% at an 85.0% gross margin</li><li><b>Western Digital, quarter GAAP operating income.</b> AI memory demand: Hard-drive revenue up 55%, far slower than flash</li><li><b>Samsung Device Solutions division, quarter operating profit.</b> AI memory demand: Memory business at an all-time high for quarterly revenue and operating profit</li><li><b>NVIDIA data center, quarter revenue.</b> AI memory demand: Vera Rubin uses 12 HBM4 stacks per GPU, 288 GB in total, by TechTimes&#39; account</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>AI memory demand effect</th></tr></thead><tbody><tr><td>Passive</td><td>Micron data center SSD, quarter revenue</td><td class="num">nearly $10 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>More than 10 times the year-ago quarter; AI context storage and hard-drive displacement widen the SSD market</td></tr><tr><td>Passive</td><td>Sandisk, quarter GAAP operating income</td><td class="num">$8,780 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Revenue up 378% at an 85.0% gross margin</td></tr><tr><td>Passive</td><td>Western Digital, quarter GAAP operating income</td><td class="num">$2,046 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Hard-drive revenue up 55%, far slower than flash</td></tr><tr><td>Active / system</td><td>Micron Cloud Memory, quarter operating income</td><td class="num">$12,375.1 million (est.)</td><td>USD</td><td><span class="kind e">Estimate</span></td><td>Gross margin flat at 83% as a higher HBM mix offset higher pricing</td></tr><tr><td>Active / system</td><td>Micron Core Data Center, quarter operating income</td><td class="num">$15,301.7 million (est.)</td><td>USD</td><td><span class="kind e">Estimate</span></td><td>Revenue up from $1,577 million a year earlier</td></tr><tr><td>Active / system</td><td>Samsung Device Solutions division, quarter operating profit</td><td class="num">KRW 106.5 trillion</td><td>KRW</td><td><span class="kind r">Reported</span></td><td>Memory business at an all-time high for quarterly revenue and operating profit</td></tr><tr><td>Compute</td><td>NVIDIA data center, quarter revenue</td><td class="num">$107.6 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Vera Rubin uses 12 HBM4 stacks per GPU, 288 GB in total, by TechTimes&#39; account</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S7, S8, S9, S10, S12. Method: Figures from each company&#39;s results release: Micron&#39;s quarter ended 3 September 2026, Sandisk&#39;s and Western Digital&#39;s fiscal first quarters ended in early October 2026, Samsung&#39;s third quarter ended 30 September 2026 and NVIDIA&#39;s third fiscal quarter ended 25 October 2026.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · Against the peer set</span>Storage and memory peers show the same price surge, so the cycle is industry-wide rather than Micron&#39;s alone.</h2>
+  <p>Sandisk&#39;s fiscal first-quarter revenue rose 378% to $11,031 million at an 85.0% gross margin, a growth rate close to Micron&#39;s 526% in NAND. Western Digital, a hard-drive maker, grew 55% at a 57.8% gross margin, slower growth that fits Micron&#39;s account of flash displacing hard drives in data center storage. Micron&#39;s Core Data Center unit grew 1,041.5% year over year in the fourth quarter (derived), the fastest line in the peer set, from a low base of $1,577 million. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s7">S7</a> <a href="#s8">S8</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Micron" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Storage (SSD and hard drives)&quot;,&quot;active_system&quot;:&quot;Memory (DRAM and HBM)&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:378,&quot;active_system&quot;:343}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter, year-over-year revenue growth in reporting currency. Layers: passive here means storage; active/system means memory. Fiscal periods and segment definitions differ, so the comparison is not like for like.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Micron Technology</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 378% · Active / system 343%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>Micron</td><td>NAND (company total)</td><td>$14.1 billion</td><td>USD</td><td class="num">526%</td><td>reported</td><td>Fourth fiscal quarter</td></tr><tr><td>Passive</td><td>Sandisk</td><td>Company</td><td>$11.0 billion</td><td>USD</td><td class="num">378%</td><td>reported</td><td>First fiscal quarter; gross margin 85.0%</td></tr><tr><td>Passive</td><td>Western Digital</td><td>Company</td><td>$4.38 billion</td><td>USD</td><td class="num">55%</td><td>reported</td><td>First fiscal quarter; hard drives; gross margin 57.8%</td></tr><tr><td>Active / system</td><td>Micron</td><td>DRAM (company total)</td><td>$39.8 billion</td><td>USD</td><td class="num">343%</td><td>reported</td><td>Fourth fiscal quarter</td></tr><tr><td>Active / system</td><td>Micron</td><td>Cloud Memory Business Unit</td><td>$16.3 billion</td><td>USD</td><td class="num">258.4%</td><td>reported</td><td>Fourth fiscal quarter; growth derived</td></tr><tr><td>Active / system</td><td>Micron</td><td>Core Data Center Business Unit</td><td>$18.0 billion</td><td>USD</td><td class="num">1041.5%</td><td>reported</td><td>Fourth fiscal quarter; growth derived from a low base</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S7, S8. Method: Reported growth from each company&#39;s release. Micron&#39;s Cloud Memory and Core Data Center growth is derived from the business-unit revenue table in its fourth-quarter release; Core Data Center sells both server DRAM and data center SSDs.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">07 · Market dynamics</span>Coverage surged with the strategic agreements and the results, and market commentary took a large share of it.</h2>
+  <p>The evidence pack holds 523 distinct headlines from January to November 2026: 6 from issuer releases, filings or wires, 372 from named trade or business publishers and 145 from aggregators or stock-commentary sites. Weighted volume rose from 16.8 in June to 47.55 in July and peaked at 56.6 in August, when market commentary carried 50.8% of the weight (derived). Over the eleven months operating news took 55.3% of the weighted total and market commentary 35.4% (derived). The sources carry no share-price data, so this briefing draws no conclusion about valuation. <sup class="c"><a href="#s11">S11</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Micron" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">14</td><td class="num">8.05</td><td class="num">7.8</td><td class="num">0.25</td><td class="num">0</td><td></td></tr><tr><td>2026-02</td><td class="num">5</td><td class="num">3</td><td class="num">1.2</td><td class="num">1.2</td><td class="num">0.6</td><td></td></tr><tr><td>2026-03</td><td class="num">20</td><td class="num">11.3</td><td class="num">7.8</td><td class="num">2.3</td><td class="num">1.2</td><td>Second-quarter results</td></tr><tr><td>2026-04</td><td class="num">11</td><td class="num">5.25</td><td class="num">4.25</td><td class="num">0.75</td><td class="num">0.25</td><td></td></tr><tr><td>2026-05</td><td class="num">17</td><td class="num">8.8</td><td class="num">4.2</td><td class="num">3.75</td><td class="num">0.85</td><td></td></tr><tr><td>2026-06</td><td class="num">35</td><td class="num">16.8</td><td class="num">10.25</td><td class="num">5.7</td><td class="num">0.85</td><td>Third-quarter results and strategic customer agreements</td></tr><tr><td>2026-07</td><td class="num">89</td><td class="num">47.55</td><td class="num">29.05</td><td class="num">15.25</td><td class="num">3.25</td><td></td></tr><tr><td>2026-08</td><td class="num">110</td><td class="num">56.6</td><td class="num">20.95</td><td class="num">28.75</td><td class="num">6.9</td><td></td></tr><tr><td>2026-09</td><td class="num">49</td><td class="num">23.1</td><td class="num">14.8</td><td class="num">7.45</td><td class="num">0.85</td><td>Fourth-quarter results</td></tr><tr><td>2026-10</td><td class="num">83</td><td class="num">42.15</td><td class="num">28.25</td><td class="num">7.85</td><td class="num">6.05</td><td></td></tr><tr><td>2026-11</td><td class="num">90</td><td class="num">42.85</td><td class="num">18.15</td><td class="num">20.7</td><td class="num">4</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S11. Method: Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (products, capacity, fabs, contracts, results), market commentary (share price, ratings, analysts) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">08 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Prices roll over.</b> Fiscal 2026 margins rest primarily on higher average selling prices. If Cloud Memory revenue fell 20% from its fiscal 2026 level, with profit falling at the 84.9% incremental margin, its operating income would drop to about $23,909.5 million (estimate) from $31,225 million, and a return to the fiscal 2025 margin of 45% would leave about $19,388.3 million. The floor-price bands would then become the real test of the business model.</p>
+  <p><b>The HBM margin gap persists.</b> Micron says HBM price increases are narrowing, not closing, the gross margin gap with conventional DRAM. If HBM4 and HBM4E stay below conventional DRAM on margin while consuming more wafer capacity per bit, a richer HBM mix would dilute Cloud Memory&#39;s margin, as it already held its gross margin flat at 83% in the fourth quarter while the other units&#39; rose.</p>
+  <p><b>Capacity slips, or arrives all at once.</b> Micron&#39;s calendar 2027 supply rests on first wafer output from the first Idaho fab, Tongluo shipments in mid-calendar 2027 and Singapore HBM packaging in early calendar 2027. Delays would cap its share of a constrained market; equally, if industry cleanroom additions outrun the low-20s percentage DRAM bit growth Micron forecasts, the shortage that justifies record capex could end before New York output begins in calendar 2030.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Micron has become a core supplier to AI infrastructure whose fiscal 2026 margins rest mainly on price; its take-or-pay agreements and customer deposits make the next two years more predictable, but judge it on whether HBM margins converge with conventional DRAM and whether the Idaho, Tongluo and Singapore capacity arrives on schedule in calendar 2027.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Memory, not compute, may set your build schedule. Micron has sold the vast majority of its calendar 2027 HBM bit supply at significantly higher prices and is allocating scarce supply, so securing volume now means a take-or-pay agreement backed by a cash deposit, part of the $32 billion customers have committed. Negotiate the floor and ceiling price bands and the deposit repayment terms, which fall between 2029 and 2031. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>These are cycle-peak economics: with an 84.9% incremental margin, a 10% fall in Cloud Memory revenue would cut its operating income to about $27,567.3 million (estimate) from $31,225 million. Watch whether the floor-price bands behind approximately $150 billion of remaining performance obligations hold margins up, and treat the $12.75 billion of deposits as repayable liabilities, not free cash. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Micron is competing on US manufacturing and contract terms: CHIPS Act grants of up to $6.4 billion, fabs in Idaho, New York and Virginia, and the industry&#39;s first custom HBM4E implementation with NVIDIA. Rivals with larger HBM allocations, SK Hynix and Samsung on analyst estimates, should expect Micron to sell assured US-made supply rather than cut price. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s12">S12</a></sup></p></div>
+  </div>
+  <p class="basis col">Fiscal 2026 Cloud Memory operating margin of 72% and an incremental margin of 84.9% (derived), driven primarily by higher average selling prices; 26 strategic customer agreements with $32 billion of customer commitments and remaining performance obligations of approximately $150 billion; first Idaho DRAM wafer output projected for mid-calendar 2027. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">09 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">December 2026, increased capital returns</span><div>Micron&#39;s stated start of higher capital returns on the second anniversary of its definitive CHIPS agreements, and the scale it chooses against a goal of returning 100% of excess cash over time. <sup class="c"><a href="#s2">S2</a></sup></div></li>
+    <li><span class="when">Late December 2026, first-quarter fiscal 2027 results (est.)</span><div>Whether revenue lands within the $61.5 billion plus or minus $1.5 billion guided, and whether gross margin of approximately 86.25% (non-GAAP) proves to be the year&#39;s floor, as management expects. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></div></li>
+    <li><span class="when">Early calendar 2027, Singapore HBM packaging (est.)</span><div>Initial output from the Singapore HBM advanced packaging facility, which Micron expects to contribute meaningfully to its HBM packaging capacity in the first half of calendar 2027. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s6">S6</a></sup></div></li>
+    <li><span class="when">Mid-calendar 2027, Idaho and Tongluo output (est.)</span><div>First DRAM wafer output from the first Boise, Idaho fab and meaningful shipments from the Tongluo, Taiwan fab; slippage would extend the shortage, on-time output would test pricing. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></div></li>
+    <li><span class="when">Calendar 2027, HBM4E volume production (est.)</span><div>Volume production of HBM4E on 1-gamma DRAM, including the custom implementation with NVIDIA, and whether HBM&#39;s gross margin gap with conventional DRAM closes. <sup class="c"><a href="#s2">S2</a> <a href="#s4">S4</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm">Micron fiscal 2026 fourth quarter and full year results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-30</td><td><span class="tier v">VRF</span></td><td>Fourth-quarter and full-year results, business-unit results, guidance, balance sheet, cash flows, capital expenditure and free cash flow</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf">Micron fiscal fourth quarter 2026 earnings call prepared remarks</a></td><td>2026-09-30</td><td><span class="tier v">VRF</span></td><td>Strategic customer agreements, remaining performance obligations, HBM and SSD commentary, DRAM and NAND detail, fab timelines, market outlook, capex and fiscal 2027 guidance</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm">Micron annual report for the fiscal year ended 3 September 2026 (Form 10-K)</a></td><td>2026-10-09</td><td><span class="tier v">VRF</span></td><td>Business-unit revenue and operating income, HBM products, customer agreements and concentration, CHIPS Act funding, fab plans, deposits, tax rate and capex outlook</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000013/a2026q3ex991-pressrelease.htm">Micron fiscal 2026 third quarter results release (Form 8-K exhibit 99.1)</a></td><td>2026-06-24</td><td><span class="tier v">VRF</span></td><td>Third-quarter results, business-unit results and HBM4 and HBM4E product status</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000004/a2026q2ex991-pressrelease.htm">Micron fiscal 2026 second quarter results release (Form 8-K exhibit 99.1)</a></td><td>2026-03-18</td><td><span class="tier v">VRF</span></td><td>Second-quarter fiscal 2026, first-quarter fiscal 2026 and second-quarter fiscal 2025 results</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://s25.q4cdn.com/621799436/files/doc_financials/2026/q3/Q3-FY26-Prepared-Remarks.pdf">Micron fiscal third quarter 2026 earnings call prepared remarks</a></td><td>2026-06-24</td><td><span class="tier v">VRF</span></td><td>Data center revenue run rate, HBM4 ramp and revenue, HBM trade ratio</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm">Sandisk fiscal first quarter 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>Peer revenue growth, gross margin and operating income</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm">Western Digital fiscal first quarter 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-22</td><td><span class="tier v">VRF</span></td><td>Peer revenue growth, gross margin and operating income</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results">Samsung Electronics third quarter 2026 results release</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>Device Solutions division revenue and operating profit, memory business commentary</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">NVIDIA third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-17</td><td><span class="tier v">VRF</span></td><td>Data center revenue and growth</td></tr>
+    <tr id="s11"><td>S11</td><td>Faraday evidence pack for Micron Technology, weighted signal computation</td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity and headline counts</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.techtimes.com/articles/317539/20260602/nvidia-vera-rubin-enters-full-production-samsung-sk-hynix-micron-named-hbm4-suppliers.htm">TechTimes: Nvidia Vera Rubin enters full production; Samsung, SK Hynix, Micron named HBM4 suppliers</a></td><td>2026-06-02</td><td><span class="tier">SRC</span></td><td>Analyst estimates of HBM4 allocation shares and HBM content per GPU</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>12</b><span>sources cited</span></div>
+    <div><b>11</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>523</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">$60,764 million = 31225 + 29539 (inputs: 31,225 S3, 29,539 S3); $80,677 million = 43085 + 37592 (inputs: 43,085 S3, 37,592 S3); 84.9% = ((31225 - 6129) / (43085 - 13524)) (inputs: 31,225 S3, 6,129 S3, 43,085 S3, 13,524 S3); $29,561 million = 43085 - 13524 (inputs: 43,085 S3, 13,524 S3); $25,096 million = 31225 - 6129 (inputs: 31,225 S3, 6,129 S3); 90.1% = (29539 - 2180) / (37592 - 7229) (inputs: 29,539 S3, 2,180 S3, 37,592 S3, 7,229 S3); 93.5% = (99340 - 9770) / (133188 - 37378) (inputs: 99,340 S1, 9,770 S1, 133,188 S1, 37,378 S1); ~86.8% = (16283 * 0.76 - 4543 * 0.48) / (16283 - 4543) (inputs: 16,283 S1, 4,543 S1, 76 S1, 48 S1); 63.2% = (16283 + 18002) / 54229 (inputs: 16,283 S1, 18,002 S1, 54,229 S1); $34,285 million = 16283 + 18002 (inputs: 16,283 S1, 18,002 S1); 20.5% = 27367 / 133188 (inputs: 27,367 S1, 133,188 S1); 36.9% = 13804 / 37378 (inputs: 13,804 S1, 37,378 S1); 23.1% = 30712 / 133188 (inputs: 30,712 S1, 133,188 S1); 46.6% = 12747 / 27367 (inputs: 12,747 S1, 27,367 S1); ~101.6% = (99340 * (1 - 0.148) - 9770 * (1 - 0.116)) / ((138378 + 4688 + 491) - (54165 + 14017 + 560)) (inputs: 99,340 S1, 9,770 S1, 138,378 S1, 4,688 S1, 491 S1, 54,165 S1, 14,017 S1, 560 S1, 14.8 S3, 11.6 S3); 258.4% = (16283 - 4543) / 4543 (inputs: 16,283 S1, 4,543 S1); 1,041.5% = (18002 - 1577) / 1577 (inputs: 18,002 S1, 1,577 S1); $12,375.1 million (est.) = 16283 * 0.76 (inputs: 16,283 S1, 76 S1); $15,301.7 million (est.) = 18002 * 0.85 (inputs: 18,002 S1, 85 S1); $38,776.5 million = 43085 * 0.9 (inputs: 43,085 S3); $27,567.3 million = 31225 - 43085 * 0.1 * ((31225 - 6129) / (43085 - 13524)) (inputs: 31,225 S3, 6,129 S3, 43,085 S3, 13,524 S3); 71.1% (est.) = (31225 - 43085 * 0.1 * ((31225 - 6129) / (43085 - 13524))) / (43085 * 0.9) (inputs: 31,225 S3, 6,129 S3, 43,085 S3, 13,524 S3); $34,468 million = 43085 * 0.8 (inputs: 43,085 S3); $23,909.5 million = 31225 - 43085 * 0.2 * ((31225 - 6129) / (43085 - 13524)) (inputs: 31,225 S3, 6,129 S3, 43,085 S3, 13,524 S3); 69.4% (est.) = (31225 - 43085 * 0.2 * ((31225 - 6129) / (43085 - 13524))) / (43085 * 0.8) (inputs: 31,225 S3, 6,129 S3, 43,085 S3, 13,524 S3); $19,388.3 million = 43085 * 0.45 (inputs: 43,085 S3, 45 S3); 50.8% = 28.75 / 56.6 (inputs: 28.75 S11, 56.6 S11); 55.3% = 146.7 / 265.45 (inputs: 146.7 S11, 265.45 S11); 35.4% = 93.95 / 265.45 (inputs: 93.95 S11, 265.45 S11); $27,367 million = 27367 (inputs: 27,367 S1); $133,188 million = 133188 (inputs: 133,188 S1); $37,378 million = 37378 (inputs: 37,378 S1); $84,969 million = 84969 (inputs: 84,969 S1); $8,539 million = 8539 (inputs: 8,539 S1); $13,643 million = 13643 (inputs: 13,643 S5); $23,860 million = 23860 (inputs: 23,860 S4); $41,456 million = 41456 (inputs: 41,456 S1); $54,229 million = 54229 (inputs: 54,229 S1); $37,701 million = 37701 (inputs: 37,701 S1); $18,002 million = 18002 (inputs: 18,002 S1); $1,577 million = 1577 (inputs: 1,577 S1); $16,283 million = 16283 (inputs: 16,283 S1); $4,543 million = 4543 (inputs: 4,543 S1); $31,225 million = 31225 (inputs: 31,225 S3); $29,539 million = 29539 (inputs: 29,539 S3); $13,804 million = 13804 (inputs: 13,804 S1); $30,712 million = 30712 (inputs: 30,712 S1); $3,316 million = 3316 (inputs: 3,316 S1); $62,308 million = 62308 (inputs: 62,308 S1); $12,895 million = 12895 (inputs: 12,895 S1); $142 million = 142 (inputs: 142 S1); $10,774 million = 10774 (inputs: 10,774 S1); $11,031 million = 11031 (inputs: 11,031 S7); $89,675 million = 89675 (inputs: 89,675 S1); $12,747 million = 12747 (inputs: 12,747 S1); $43,085 million = 43085 (inputs: 43,085 S3); $8,780 million = 8780 (inputs: 8,780 S7); $2,046 million = 2046 (inputs: 2,046 S8).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_1a1e94a43a2ffe90","title":"Micron Technology: memory becomes the bottleneck of the AI build-out","subtitle":"HBM and data center memory now earn most of Micron's profit; take-or-pay contracts and new US fabs are its bid to make record margins outlast the cycle.","punchline":"Memory is now a scarce input for AI data centers: Micron's Cloud Memory unit earned a 72% operating margin in fiscal 2026, and customers are prepaying billions to secure supply into 2031.","tier":"standard","as_of":"2026-12-03","byline":"Faraday Intelligence","thesis":"Micron has turned the AI build-out into the most profitable year in its history. In fiscal 2026 its two data center business units, Cloud Memory and Core Data Center, earned $60,764 million of operating income on $80,677 million of revenue, and company revenue rose 256% to $133.2 billion. Customers prepaid $12.75 billion to lock in supply under take-or-pay agreements. The question is whether those contracts, and new fabs in Idaho and New York backed by up to $6.4 billion of CHIPS Act grants, outlast the price cycle.","logo":null,"tiles":[{"value":"$43.09 billion","label":"Cloud Memory Business Unit revenue in fiscal 2026, up from $13.52 billion; the unit sells HBM to all data center customers","cites":["S3"]},{"value":"84.9%","label":"Cloud Memory incremental operating margin, fiscal 2026 against fiscal 2025 (derived: $25,096 million of added operating income on $29,561 million of added revenue)","cites":["S3"]},{"value":"$32 billion","label":"Customer financial commitments under 26 strategic customer agreements, the vast majority cash deposits; remaining performance obligations approximately $150 billion","cites":["S2"]},{"value":"20.5%","label":"Net capital expenditure to revenue in fiscal 2026 (derived: $27,367 million on $133,188 million), down from 36.9% in fiscal 2025","cites":["S1"]}],"sections":[{"heading":"The demand evidence","kicker":"AI servers are absorbing memory faster than the industry can build it, and HBM is pulling supply away from everything else.","paragraphs":[{"text":"Micron's fiscal 2026, which ended on 3 September 2026, was defined by data center demand. Revenue was 3 1/2 times the prior year's, data center revenue rose fourfold and DRAM revenue passed $100 billion for the first time; the annual report puts it at $100.68 billion against $28.58 billion a year earlier. Management's diagnosis in the annual report is blunt: AI-driven memory and storage demand growth is outpacing industry supply, and the shortfall has forced decisions on supply allocation that may affect certain customers and end markets.","cites":["S2","S3"]},{"text":"The cloud memory story is HBM, the stacked DRAM that sits beside every AI accelerator. Micron's Cloud Memory Business Unit sells memory to large hyperscale cloud customers and HBM to all data center customers. HBM3E 12-high was the majority of its HBM shipments in fiscal 2026, and volume production of HBM4 36GB 12-high began during the year. By the third quarter Micron had shipped over $1 billion of HBM4 revenue, with the HBM4 12-high ramp tracking twice as fast as HBM3E 12-high. In the fourth quarter HBM revenue grew faster than total company revenue, and Micron says it has completed agreements for the vast majority of its calendar 2027 HBM bit supply, with significant price increases year over year.","cites":["S2","S3","S6"]},{"text":"Each HBM generation also consumes more wafer capacity per bit, which tightens supply of conventional DRAM; in Micron's words, HBM's growth and increasing trade ratio with every new generation further pressures non-HBM supply. That spillover is why the price gains spread across the portfolio. Fourth-quarter DRAM revenue rose 343% year over year to $39.8 billion, with prices up in the high-teens percentage range sequentially, and NAND revenue rose 526% to $14.1 billion as prices rose approximately 30%. Data center SSD revenue was nearly $10 billion, more than 10 times the year-ago quarter and over two-thirds of NAND revenue, helped by AI context storage and the displacement of hard drives.","cites":["S2","S6"]},{"text":"Micron expects the shortage to deepen. It forecasts industry DRAM bit shipments growing in the low-20s percentage range in calendar 2027 and 2028 and NAND bits in the mid-20s, with both industries supply constrained, and server unit growth in the high-teens percentage range in calendar 2026 and 2027. Management says it has no line of sight to when supply and demand will return to balance. A leading competitor reports the same conditions: Samsung's memory business set an all-time high for quarterly revenue and operating profit in the third quarter of 2026, and Samsung said semiconductor demand is set to remain robust.","cites":["S2","S9"]}]},{"heading":"The numbers","kicker":"Revenue more than tripled, and almost all of the increase fell through to profit.","paragraphs":[{"text":"Fiscal 2026 revenue was $133,188 million against $37,378 million, GAAP gross margin rose to 80.7% from 39.8%, and GAAP net income reached $84,969 million against $8,539 million. The acceleration came late in the year: quarterly revenue went from $13,643 million in the first quarter to $23,860 million in the second, $41,456 million in the third and $54,229 million in the fourth, which carried a GAAP gross margin of 86.8%. Net income in the fourth quarter alone, $37,701 million, was more than four times net income for the whole of fiscal 2025.","cites":["S1","S4","S5"]},{"text":"Every business unit shared in the gains, but the two that serve data centers now lead. In the fourth quarter Core Data Center revenue was $18,002 million, up from $1,577 million a year earlier, at a 90% gross margin and an 85% operating margin; Cloud Memory revenue was $16,283 million against $4,543 million, at 83% and 76%. Together they were 63.2% of quarterly revenue (derived). For the full year the annual report shows Cloud Memory operating income of $31,225 million, a 72% margin, and Core Data Center $29,539 million at 79%; Mobile and Client earned 80% and Automotive and Embedded 71%.","cites":["S1","S3"]},{"text":"Cloud Memory's margin is the telling exception. Its gross margin held at 83% in the fourth quarter while the other three units' rose, because a higher HBM mix offset higher pricing, and its operating margin slipped to 76% from 78% in the third quarter. Micron says the price increases it has agreed for calendar 2027 HBM are narrowing the gross margin gap with conventional DRAM, which implies that HBM still carries a lower gross margin than the commodity parts it displaces. For a supplier whose strategic product is HBM, that gap is the margin risk to watch.","cites":["S1","S2"]},{"text":"Guidance points higher again. Micron guided first-quarter fiscal 2027 revenue to $61.5 billion plus or minus $1.5 billion at a GAAP gross margin of approximately 85.95%, expects sequential revenue growth in every quarter of fiscal 2027 and calls the first quarter the floor for gross margins this year. It expects operating expenses to rise by approximately $2.5 billion in fiscal 2027, mainly for research and development and incentive pay, and a tax rate of around 15.5%.","cites":["S1","S2"]}]},{"heading":"Unit economics: an 84.9% incremental margin","kicker":"An extra dollar of memory revenue is now almost all profit, which makes the downside as steep as the upside.","paragraphs":[{"text":"Measured on Micron's own business-unit disclosures, the incremental economics are extraordinary. Cloud Memory added $29,561 million of revenue in fiscal 2026 and $25,096 million of operating income, an incremental operating margin of 84.9% (derived). Core Data Center did better, at 90.1% (derived), and the company as a whole converted 93.5% of its added revenue into GAAP operating income (derived). The annual report attributes the higher operating income in every unit primarily to higher average selling prices, with higher bit shipments also helping Cloud Memory, Core Data Center and Automotive and Embedded.","cites":["S1","S3"]},{"text":"That is the signature of a price-led cycle, not of operating leverage alone. Cloud Memory revenue rose 219% for the year on higher prices and bit shipments, and DRAM revenue grew from $28.58 billion to $100.68 billion. Because margins this high on the increment are mostly price, the arithmetic also runs in reverse. If Cloud Memory revenue fell 10% from its fiscal 2026 level and profit fell at the 84.9% incremental margin, its operating income would drop from $31,225 million to about $27,567.3 million (estimate); a return to the fiscal 2025 margin of 45% on fiscal 2026 revenue would leave about $19,388.3 million (estimate).","cites":["S3"]},{"text":"Capital intensity has fallen because revenue grew faster than spending. Net capital expenditure, after government incentives, was $27,367 million in fiscal 2026, or 20.5% of revenue (derived), against $13,804 million and 36.9% in fiscal 2025 (derived). Gross spending on property, plant and equipment was $30,712 million, 23.1% of revenue (derived), offset by $3,316 million of government incentives. Adjusted free cash flow was $62,308 million.","cites":["S1"]},{"text":"Customers are now helping to pay for capacity. Under its take-or-pay strategic customer agreements Micron received cash deposits of $12.75 billion in fiscal 2026, nearly all scheduled to be repaid between 2029 and 2031; the deposits equalled 46.6% of the year's net capital expenditure (derived). They are reported in financing activities, so they raise cash balances but not free cash flow, and noncurrent customer contract liabilities rose to $12,895 million from $142 million. A rough incremental return, the rise in after-tax operating income over the rise in equity plus debt, is about 101.6% (estimate); it is flattered by one peak year's retained profit and says little about returns on the fabs now under construction.","cites":["S1","S2","S3"]}]},{"heading":"Capacity and the US fab buildout","kicker":"Micron is adding cleanroom space on three continents, with its largest new DRAM fabs in Idaho and New York backed by CHIPS Act grants.","paragraphs":[{"text":"Micron cannot meet demand from its existing plants. Its first fab in Boise, Idaho, under construction since October 2023, is projected to produce its first DRAM wafers in mid-calendar 2027, and a second Idaho fab, on which construction began in 2026, is expected to start output in late calendar 2028. In Clay, New York, where Micron plans up to four fabs over the next 20-plus years, it broke ground in January 2026, poured the first concrete in July 2026 and expects initial wafer output in calendar 2030.","cites":["S2","S3"]},{"text":"Public money underpins the US plan. Micron holds CHIPS Act direct funding agreements for up to $6.1 billion for the Idaho and New York fabs, plus up to $275 million to modernize its fab in Manassas, Virginia, for total grants of up to $6.4 billion, and it receives a 35% investment tax credit on qualified US semiconductor manufacturing investment. New York has offered up to $5.5 billion over 20-plus years under a non-binding term sheet. In August 2026 Micron also announced Micron Research Labs in Boise, backed by a planned investment of approximately $10 billion over the next decade.","cites":["S3"]},{"text":"Outside the US, new capacity arrives sooner. Micron bought a fab in Tongluo, Taiwan, from Powerchip Semiconductor Manufacturing Corporation for $1.8 billion in March 2026 and expects meaningful shipments from it in mid-calendar 2027. Its Singapore HBM advanced packaging facility, where cleanroom preparation is ahead of plan, is expected to start output in early calendar 2027, and a cleanroom expansion at Hiroshima in Japan is due in late calendar 2028. Micron cautions that new fabs become meaningful only a few quarters after initial output, which is why it plans to raise fiscal 2027 capex above prior plans, mostly construction spending to bring cleanroom space forward.","cites":["S2","S3"]},{"text":"Spending is accelerating accordingly. Micron projects net capex of around $11.5 billion in the first quarter of fiscal 2027 and approximately $25 billion in the first half, higher again in the second half, against $10,774 million in the fourth quarter of fiscal 2026, and expects construction capex to grow meaningfully faster than equipment capex. It intends to increase capital returns from the second anniversary of its definitive CHIPS agreements and, over time, to return 100% of excess cash to shareholders.","cites":["S1","S2"]}]},{"heading":"Contracts, customers and the wallet","kicker":"Take-or-pay agreements are Micron's attempt to turn a cyclical commodity into contracted supply.","paragraphs":[{"text":"The strategic customer agreements are the structural change. Micron has signed 26, which it estimates at over 35% of its revenue through 2030, and some now extend into 2031. All carry take-or-pay volumes. Three-quarters of the expected revenue has a defined pricing framework, mostly bands with floor and ceiling prices, and the rest is repriced periodically at market. Remaining performance obligations are approximately $150 billion, counting only agreements with a determined pricing framework, at committed volumes and minimum prices. Micron says that even at floor prices it expects margins meaningfully above any prior cycle peak.","cites":["S2","S3"]},{"text":"The agreements concentrate as well as stabilize. In each of the last three years approximately one-half of Micron's revenue came from its top ten customers. For buyers, deposits are the price of assurance: customers have committed $32 billion, the vast majority in cash, and Micron may retain all or part of a deposit if a customer misses its minimum purchase commitments.","cites":["S2","S3"]},{"text":"Within the AI hardware wallet, memory now earns margins once reserved for compute. NVIDIA's data center revenue was $107.6 billion in its third fiscal quarter, up 110%; Micron's two data center units booked $34,285 million in its quarter to early September (derived). Micron does not disclose its HBM market share. Supply-chain analysts cited by TechTimes estimated that SK Hynix held about 60–70% of the HBM4 allocation for NVIDIA's Vera Rubin platform and Samsung about 25–30%, with Micron the remainder; that is an industry estimate, not a reported figure. Samsung's Device Solutions division, which includes its memory business, posted KRW 147.1 trillion of revenue and KRW 106.5 trillion of operating profit in its third quarter.","cites":["S1","S9","S10","S12"]}]},{"heading":"Against the peer set","kicker":"Storage and memory peers show the same price surge, so the cycle is industry-wide rather than Micron's alone.","paragraphs":[{"text":"Sandisk's fiscal first-quarter revenue rose 378% to $11,031 million at an 85.0% gross margin, a growth rate close to Micron's 526% in NAND. Western Digital, a hard-drive maker, grew 55% at a 57.8% gross margin, slower growth that fits Micron's account of flash displacing hard drives in data center storage. Micron's Core Data Center unit grew 1,041.5% year over year in the fourth quarter (derived), the fastest line in the peer set, from a low base of $1,577 million.","cites":["S1","S2","S7","S8"]}]},{"heading":"Market dynamics","kicker":"Coverage surged with the strategic agreements and the results, and market commentary took a large share of it.","paragraphs":[{"text":"The evidence pack holds 523 distinct headlines from January to November 2026: 6 from issuer releases, filings or wires, 372 from named trade or business publishers and 145 from aggregators or stock-commentary sites. Weighted volume rose from 16.8 in June to 47.55 in July and peaked at 56.6 in August, when market commentary carried 50.8% of the weight (derived). Over the eleven months operating news took 55.3% of the weighted total and market commentary 35.4% (derived). The sources carry no share-price data, so this briefing draws no conclusion about valuation.","cites":["S11"]}]}],"figures":[{"type":"agreements_timeline","title":"Grants, contracts and capacity moves","caption":"Each row starts in the month Micron disclosed or signed it. Values are as disclosed. Strategic customer agreements are take-or-pay; CHIPS Act amounts are maximum direct funding, not cash received.","cites":["S2","S3"],"rows":[{"who":"U.S. Department of Commerce CHIPS Act direct funding, Boise and Clay fabs","date":"2024-12","value":"Up to $6.1 billion","note":"Amended in June 2025 to add a second Boise fab; total unchanged","start":null,"end":null,"kind":"grant"},{"who":"CHIPS Act direct funding, Manassas, Virginia fab","date":"2025-06","value":"Up to $275 million","note":"Brings total CHIPS Act grants to up to $6.4 billion","start":null,"end":null,"kind":"grant"},{"who":"Tongluo, Taiwan fab bought from Powerchip Semiconductor Manufacturing Corporation","date":"2026-03","value":"$1.8 billion cash","note":"Meaningful shipments expected from mid-calendar 2027","start":null,"end":null,"kind":"acquisition"},{"who":"Micron Research Labs, Boise","date":"2026-08","value":"Approximately $10 billion over the next decade","note":"Planned investment","start":null,"end":null,"kind":"investment"},{"who":"Strategic customer agreements, 26 signed","date":"2026-09","value":"$32 billion of customer financial commitments","note":"Estimated at over 35% of revenue through 2030; remaining performance obligations approximately $150 billion","start":null,"end":null,"kind":"contract"},{"who":"Customer cash deposits received under strategic agreements, fiscal 2026","date":"2026-09","value":"$12.75 billion","note":"Nearly all scheduled to be repaid between 2029 and 2031","start":null,"end":null,"kind":"customer_funding"}]},{"type":"financials","title":"Micron revenue and net income, by quarter","caption":"$ millions, GAAP, as reported in each quarter's results release. Fiscal years end in late August or early September.","labels":{"series":{"sales":"Revenue","net_income":"GAAP net income"},"margin":"net margin"},"cites":["S1","S4","S5"],"rows":[{"period":"Q2 FY25","sales":8053,"net_income":1583},{"period":"Q3 FY25","sales":9301,"net_income":1885},{"period":"Q4 FY25","sales":11315,"net_income":3201},{"period":"Q1 FY26","sales":13643,"net_income":5240},{"period":"Q2 FY26","sales":23860,"net_income":13785},{"period":"Q3 FY26","sales":41456,"net_income":28243},{"period":"Q4 FY26","sales":54229,"net_income":37701}]},{"type":"unit_economics_bridge","title":"From margin to capital: the Cloud Memory unit economics bridge","caption":"Left: Cloud Memory operating margin on the fiscal 2025 base, on the increment and blended in fiscal 2026. Centre: fiscal 2026 net capital expenditure against operating cash flow and customer deposits. Right: Cloud Memory operating income under three scenarios (estimates).","method":"Business-unit revenue and operating income from the fiscal 2026 annual report; net capital expenditure is spending on property, plant and equipment less proceeds from sales and government incentives, from the fourth-quarter release. Absorption scenarios move Cloud Memory operating income at the fiscal 2026 incremental margin of 84.9%, or apply the fiscal 2025 margin of 45%.","labels":{"funding":"Operating cash flow and customer deposits","series":{"sales":"Cloud Memory revenue","net_income":"Cloud Memory operating income"},"margin":"operating margin"},"cites":["S1","S3"],"rows":[{"panel":"margin","label":"Fiscal 2025, base","value":"45%","kind":"reported"},{"panel":"margin","label":"Year-over-year increment","value":"84.9%","kind":"derived"},{"panel":"margin","label":"Fiscal 2026, blended","value":"72%","kind":"reported"},{"panel":"capital","role":"capex","label":"Net capital expenditure, fiscal 2026","value":"$27,367 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Net cash provided by operating activities, fiscal 2026","value":"$89,675 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Proceeds from customer contract liability deposits, fiscal 2026","value":"$12,747 million","kind":"reported"},{"panel":"absorption","label":"Fiscal 2026, actual","sales":"$43,085 million","net_income":"$31,225 million","margin":"72%","kind":"reported"}]},{"type":"where_they_play","title":"Where Micron plays in a data center","caption":"Micron sells the memory and storage inside the hall: HBM on accelerator packages, server DRAM modules and data center SSDs. It builds wafer fabs, not data centers, and supplies none of the power, cooling or networking plant.","cites":["S1","S2","S3"],"rows":[{"area":"compute","role":"plays","label":"HBM for AI accelerators","note":"HBM4 36GB 12-high in volume production; Cloud Memory revenue $16.3 billion in the fourth quarter."},{"area":"rack_row","role":"plays","label":"Server DRAM modules (DDR5 RDIMM, LPDDR SOCAMM)","note":"Core Data Center revenue $18.0 billion in the fourth quarter; sampling 512GB DDR5 RDIMM modules."},{"area":"storage","role":"plays","label":"Data center SSDs","note":"Nearly $10 billion in the fourth quarter, over two-thirds of NAND revenue."},{"area":"main_distribution","role":"adjacent","label":"Networking","note":"Supplied by others."},{"area":"power_train","role":"adjacent","label":"Power and electrical plant","note":"Supplied by others."},{"area":"cooling","role":"adjacent","label":"Cooling plant","note":"Supplied by others."},{"area":"building_shell","role":"adjacent","label":"Data halls and shells","note":"Micron builds fabs, not data centers."}]},{"type":"profit_pool","title":"Where the profit sits, and what AI memory demand changes","caption":"Latest reported quarter. Micron's business-unit operating income is estimated from revenue and rounded printed operating margins; Sandisk and Western Digital rows are GAAP operating income; NVIDIA's row is revenue, not profit; Samsung's row is in won. In this briefing the passive layer is storage, active/system is memory and compute is the accelerators memory serves.","method":"Figures from each company's results release: Micron's quarter ended 3 September 2026, Sandisk's and Western Digital's fiscal first quarters ended in early October 2026, Samsung's third quarter ended 30 September 2026 and NVIDIA's third fiscal quarter ended 25 October 2026.","labels":{"layers":{"passive":"Storage (SSD and hard drives)","active_system":"Memory (DRAM and HBM)","compute":"Accelerators"},"shift":"AI memory demand"},"cites":["S1","S2","S7","S8","S9","S10","S12"],"rows":[{"layer":"passive","item":"Micron data center SSD, quarter revenue","value":"nearly $10 billion","unit":"USD","kind":"reported","cpo_effect":"More than 10 times the year-ago quarter; AI context storage and hard-drive displacement widen the SSD market"},{"layer":"passive","item":"Sandisk, quarter GAAP operating income","value":"$8,780 million","unit":"USD","kind":"reported","cpo_effect":"Revenue up 378% at an 85.0% gross margin"},{"layer":"passive","item":"Western Digital, quarter GAAP operating income","value":"$2,046 million","unit":"USD","kind":"reported","cpo_effect":"Hard-drive revenue up 55%, far slower than flash"},{"layer":"active_system","item":"Micron Cloud Memory, quarter operating income","value":"$12,375.1 million (est.)","unit":"USD","kind":"estimate","cpo_effect":"Gross margin flat at 83% as a higher HBM mix offset higher pricing"},{"layer":"active_system","item":"Micron Core Data Center, quarter operating income","value":"$15,301.7 million (est.)","unit":"USD","kind":"estimate","cpo_effect":"Revenue up from $1,577 million a year earlier"},{"layer":"active_system","item":"Samsung Device Solutions division, quarter operating profit","value":"KRW 106.5 trillion","unit":"KRW","kind":"reported","cpo_effect":"Memory business at an all-time high for quarterly revenue and operating profit"},{"layer":"compute","item":"NVIDIA data center, quarter revenue","value":"$107.6 billion","unit":"USD","kind":"reported","cpo_effect":"Vera Rubin uses 12 HBM4 stacks per GPU, 288 GB in total, by TechTimes' account"}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter, year-over-year revenue growth in reporting currency. Layers: passive here means storage; active/system means memory. Fiscal periods and segment definitions differ, so the comparison is not like for like.","method":"Reported growth from each company's release. Micron's Cloud Memory and Core Data Center growth is derived from the business-unit revenue table in its fourth-quarter release; Core Data Center sells both server DRAM and data center SSDs.","labels":{"layers":{"passive":"Storage (SSD and hard drives)","active_system":"Memory (DRAM and HBM)"}},"cites":["S1","S2","S7","S8"],"rows":[{"company":"Micron","segment":"NAND (company total)","layer":"passive","currency":"USD","growth":526,"growth_basis":"reported","revenue":"$14.1 billion","note":"Fourth fiscal quarter"},{"company":"Sandisk","segment":"Company","layer":"passive","currency":"USD","growth":378,"growth_basis":"reported","revenue":"$11.0 billion","note":"First fiscal quarter; gross margin 85.0%"},{"company":"Western Digital","segment":"Company","layer":"passive","currency":"USD","growth":55,"growth_basis":"reported","revenue":"$4.38 billion","note":"First fiscal quarter; hard drives; gross margin 57.8%"},{"company":"Micron","segment":"DRAM (company total)","layer":"active_system","currency":"USD","growth":343,"growth_basis":"reported","revenue":"$39.8 billion","note":"Fourth fiscal quarter"},{"company":"Micron","segment":"Cloud Memory Business Unit","layer":"active_system","currency":"USD","growth":258.4,"growth_basis":"reported","revenue":"$16.3 billion","note":"Fourth fiscal quarter; growth derived"},{"company":"Micron","segment":"Core Data Center Business Unit","layer":"active_system","currency":"USD","growth":1041.5,"growth_basis":"reported","revenue":"$18.0 billion","note":"Fourth fiscal quarter; growth derived from a low base"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (products, capacity, fabs, contracts, results), market commentary (share price, ratings, analysts) or other.","cites":["S11"],"rows":[{"month":"2026-01","raw":14,"weighted":8.05,"by_theme":{"operating":7.8,"market":0.25,"other":0}},{"month":"2026-02","raw":5,"weighted":3,"by_theme":{"operating":1.2,"market":1.2,"other":0.6}},{"month":"2026-03","raw":20,"weighted":11.3,"by_theme":{"operating":7.8,"market":2.3,"other":1.2},"event":"Second-quarter results"},{"month":"2026-04","raw":11,"weighted":5.25,"by_theme":{"operating":4.25,"market":0.75,"other":0.25}},{"month":"2026-05","raw":17,"weighted":8.8,"by_theme":{"operating":4.2,"market":3.75,"other":0.85}},{"month":"2026-06","raw":35,"weighted":16.8,"by_theme":{"operating":10.25,"market":5.7,"other":0.85},"event":"Third-quarter results and strategic customer agreements"},{"month":"2026-07","raw":89,"weighted":47.55,"by_theme":{"operating":29.05,"market":15.25,"other":3.25}},{"month":"2026-08","raw":110,"weighted":56.6,"by_theme":{"operating":20.95,"market":28.75,"other":6.9}},{"month":"2026-09","raw":49,"weighted":23.1,"by_theme":{"operating":14.8,"market":7.45,"other":0.85},"event":"Fourth-quarter results"},{"month":"2026-10","raw":83,"weighted":42.15,"by_theme":{"operating":28.25,"market":7.85,"other":6.05}},{"month":"2026-11","raw":90,"weighted":42.85,"by_theme":{"operating":18.15,"market":20.7,"other":4}}]}],"take":{"position":"We think Micron has become a core supplier to AI infrastructure whose fiscal 2026 margins rest mainly on price; its take-or-pay agreements and customer deposits make the next two years more predictable, but judge it on whether HBM margins converge with conventional DRAM and whether the Idaho, Tongluo and Singapore capacity arrives on schedule in calendar 2027.","basis":"Fiscal 2026 Cloud Memory operating margin of 72% and an incremental margin of 84.9% (derived), driven primarily by higher average selling prices; 26 strategic customer agreements with $32 billion of customer commitments and remaining performance obligations of approximately $150 billion; first Idaho DRAM wafer output projected for mid-calendar 2027. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Memory, not compute, may set your build schedule. Micron has sold the vast majority of its calendar 2027 HBM bit supply at significantly higher prices and is allocating scarce supply, so securing volume now means a take-or-pay agreement backed by a cash deposit, part of the $32 billion customers have committed. Negotiate the floor and ceiling price bands and the deposit repayment terms, which fall between 2029 and 2031.","cites":["S2","S3"]},{"persona":"institutional_investors","implication":"These are cycle-peak economics: with an 84.9% incremental margin, a 10% fall in Cloud Memory revenue would cut its operating income to about $27,567.3 million (estimate) from $31,225 million. Watch whether the floor-price bands behind approximately $150 billion of remaining performance obligations hold margins up, and treat the $12.75 billion of deposits as repayable liabilities, not free cash.","cites":["S2","S3"]},{"persona":"competing_vendors","implication":"Micron is competing on US manufacturing and contract terms: CHIPS Act grants of up to $6.4 billion, fabs in Idaho, New York and Virginia, and the industry's first custom HBM4E implementation with NVIDIA. Rivals with larger HBM allocations, SK Hynix and Samsung on analyst estimates, should expect Micron to sell assured US-made supply rather than cut price.","cites":["S2","S3","S12"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Cloud Memory incremental operating margin, fiscal 2026 against fiscal 2025","value":"84.9%","kind":"derived","formula":"(31,225 - 6,129) / (43,085 - 13,524)","cites":["S3"]},{"key":"incremental_margin","label":"Core Data Center incremental operating margin, fiscal 2026 against fiscal 2025","value":"90.1%","kind":"derived","formula":"(29,539 - 2,180) / (37,592 - 7,229)","cites":["S3"]},{"key":"incremental_margin","label":"Company incremental GAAP operating margin, fiscal 2026 against fiscal 2025","value":"93.5%","kind":"derived","formula":"(99,340 - 9,770) / (133,188 - 37,378)","cites":["S1"]},{"key":"incremental_margin","label":"Cloud Memory incremental operating margin, fourth quarter against a year earlier","value":"~86.8%","kind":"estimate","formula":"(16,283 x 76% - 4,543 x 48%) / (16,283 - 4,543); the quarterly operating margins are printed rounded","cites":["S1"]},{"key":"capex_to_sales","label":"Net capital expenditure to revenue, fiscal 2026","value":"20.5%","kind":"derived","formula":"27,367 / 133,188; it was 13,804 / 37,378 = 36.9% in fiscal 2025","cites":["S1"]},{"key":"capex_to_sales","label":"Gross property, plant and equipment spending to revenue, fiscal 2026","value":"23.1%","kind":"derived","formula":"30,712 / 133,188","cites":["S1"]},{"key":"incremental_roic","label":"Incremental after-tax operating return on the rise in equity plus debt, fiscal 2026 against fiscal 2025","value":"~101.6%","kind":"estimate","formula":"(99,340 x (1 - 14.8%) - 9,770 x (1 - 11.6%)) / ((138,378 + 4,688 + 491) - (54,165 + 14,017 + 560)); effective tax rates from the 10-K; inflated by one year's retained profit","cites":["S1","S3"]},{"key":"customer_funding","label":"Cash deposits received under strategic customer agreements, fiscal 2026","value":"$12.75 billion","kind":"reported","formula":"","cites":["S3"]},{"key":"other","label":"Customer deposits as a share of net capital expenditure, fiscal 2026","value":"46.6%","kind":"derived","formula":"12,747 / 27,367","cites":["S1"]},{"key":"other","label":"Remaining performance obligations under strategic customer agreements","value":"approximately $150 billion","kind":"reported","formula":"","cites":["S2"]}],"absorption":[{"scenario":"Cloud Memory revenue -10% against fiscal 2026, profit falls at the 84.9% incremental margin","sales":"$38,776.5 million","net_income":"$27,567.3 million","margin":"71.1% (est.)","kind":"estimate"},{"scenario":"Cloud Memory revenue -20% against fiscal 2026, profit falls at the same margin","sales":"$34,468 million","net_income":"$23,909.5 million","margin":"69.4% (est.)","kind":"estimate"},{"scenario":"Revenue holds but the margin reverts to the fiscal 2025 level","sales":"$43,085 million","net_income":"$19,388.3 million","margin":"45% (est.)","kind":"estimate"}],"verdict":"On Micron's own segment data the AI memory business is enormously profitable at the margin: Cloud Memory turned 84.9 cents of every added dollar of fiscal 2026 revenue into operating income (derived), net capital expenditure fell to 20.5% of revenue, and customers prepaid $12.75 billion toward new capacity. The weakness is the source of that margin, which is price. If prices fall, profit falls at nearly the same steep rate, so the durability case rests on the floor-price bands in the strategic agreements, which Micron says still yield margins above any prior cycle peak.","cites":["S1","S2","S3"]},"change_view":[{"title":"Prices roll over","text":"Fiscal 2026 margins rest primarily on higher average selling prices. If Cloud Memory revenue fell 20% from its fiscal 2026 level, with profit falling at the 84.9% incremental margin, its operating income would drop to about $23,909.5 million (estimate) from $31,225 million, and a return to the fiscal 2025 margin of 45% would leave about $19,388.3 million. The floor-price bands would then become the real test of the business model."},{"title":"The HBM margin gap persists","text":"Micron says HBM price increases are narrowing, not closing, the gross margin gap with conventional DRAM. If HBM4 and HBM4E stay below conventional DRAM on margin while consuming more wafer capacity per bit, a richer HBM mix would dilute Cloud Memory's margin, as it already held its gross margin flat at 83% in the fourth quarter while the other units' rose."},{"title":"Capacity slips, or arrives all at once","text":"Micron's calendar 2027 supply rests on first wafer output from the first Idaho fab, Tongluo shipments in mid-calendar 2027 and Singapore HBM packaging in early calendar 2027. Delays would cap its share of a constrained market; equally, if industry cleanroom additions outrun the low-20s percentage DRAM bit growth Micron forecasts, the shortage that justifies record capex could end before New York output begins in calendar 2030."}],"watch":[{"when":"December 2026, increased capital returns","date":"2026-12-09","estimated":false,"trigger":"Micron's stated start of higher capital returns on the second anniversary of its definitive CHIPS agreements, and the scale it chooses against a goal of returning 100% of excess cash over time.","cites":["S2"]},{"when":"Late December 2026, first-quarter fiscal 2027 results","date":"2026-12-17","estimated":true,"trigger":"Whether revenue lands within the $61.5 billion plus or minus $1.5 billion guided, and whether gross margin of approximately 86.25% (non-GAAP) proves to be the year's floor, as management expects.","cites":["S1","S2"]},{"when":"Early calendar 2027, Singapore HBM packaging","date":"2027-03-31","estimated":true,"trigger":"Initial output from the Singapore HBM advanced packaging facility, which Micron expects to contribute meaningfully to its HBM packaging capacity in the first half of calendar 2027.","cites":["S2","S3","S6"]},{"when":"Mid-calendar 2027, Idaho and Tongluo output","date":"2027-06-30","estimated":true,"trigger":"First DRAM wafer output from the first Boise, Idaho fab and meaningful shipments from the Tongluo, Taiwan fab; slippage would extend the shortage, on-time output would test pricing.","cites":["S2","S3"]},{"when":"Calendar 2027, HBM4E volume production","date":"2027-12-31","estimated":true,"trigger":"Volume production of HBM4E on 1-gamma DRAM, including the custom implementation with NVIDIA, and whether HBM's gross margin gap with conventional DRAM closes.","cites":["S2","S4"]}],"sources":[{"id":"S1","title":"Micron fiscal 2026 fourth quarter and full year results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm","date":"2026-09-30","tier":"VRF","used_for":"Fourth-quarter and full-year results, business-unit results, guidance, balance sheet, cash flows, capital expenditure and free cash flow"},{"id":"S2","title":"Micron fiscal fourth quarter 2026 earnings call prepared remarks","url":"https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf","date":"2026-09-30","tier":"VRF","used_for":"Strategic customer agreements, remaining performance obligations, HBM and SSD commentary, DRAM and NAND detail, fab timelines, market outlook, capex and fiscal 2027 guidance"},{"id":"S3","title":"Micron annual report for the fiscal year ended 3 September 2026 (Form 10-K)","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm","date":"2026-10-09","tier":"VRF","used_for":"Business-unit revenue and operating income, HBM products, customer agreements and concentration, CHIPS Act funding, fab plans, deposits, tax rate and capex outlook"},{"id":"S4","title":"Micron fiscal 2026 third quarter results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000013/a2026q3ex991-pressrelease.htm","date":"2026-06-24","tier":"VRF","used_for":"Third-quarter results, business-unit results and HBM4 and HBM4E product status"},{"id":"S5","title":"Micron fiscal 2026 second quarter results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000004/a2026q2ex991-pressrelease.htm","date":"2026-03-18","tier":"VRF","used_for":"Second-quarter fiscal 2026, first-quarter fiscal 2026 and second-quarter fiscal 2025 results"},{"id":"S6","title":"Micron fiscal third quarter 2026 earnings call prepared remarks","url":"https://s25.q4cdn.com/621799436/files/doc_financials/2026/q3/Q3-FY26-Prepared-Remarks.pdf","date":"2026-06-24","tier":"VRF","used_for":"Data center revenue run rate, HBM4 ramp and revenue, HBM trade ratio"},{"id":"S7","title":"Sandisk fiscal first quarter 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm","date":"2026-10-29","tier":"VRF","used_for":"Peer revenue growth, gross margin and operating income"},{"id":"S8","title":"Western Digital fiscal first quarter 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm","date":"2026-10-22","tier":"VRF","used_for":"Peer revenue growth, gross margin and operating income"},{"id":"S9","title":"Samsung Electronics third quarter 2026 results release","url":"https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results","date":"2026-10-29","tier":"VRF","used_for":"Device Solutions division revenue and operating profit, memory business commentary"},{"id":"S10","title":"NVIDIA third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm","date":"2026-11-17","tier":"VRF","used_for":"Data center revenue and growth"},{"id":"S11","title":"Faraday evidence pack for Micron Technology, weighted signal computation","url":"faraday:evidence-pack/87947fe8-9a93-4dd9-bb21-a3877a6dd887","date":"2026-12-03","tier":"VRF","used_for":"Weighted signal velocity and headline counts"},{"id":"S12","title":"TechTimes: Nvidia Vera Rubin enters full production; Samsung, SK Hynix, Micron named HBM4 suppliers","url":"https://www.techtimes.com/articles/317539/20260602/nvidia-vera-rubin-enters-full-production-samsung-sk-hynix-micron-named-hbm4-suppliers.htm","date":"2026-06-02","tier":"SRC","used_for":"Analyst estimates of HBM4 allocation shares and HBM content per GPU"}],"derived":[{"value":"$60,764 million","formula":"31225 + 29539","inputs":[{"value":"31,225","source":"S3"},{"value":"29,539","source":"S3"}]},{"value":"$80,677 million","formula":"43085 + 37592","inputs":[{"value":"43,085","source":"S3"},{"value":"37,592","source":"S3"}]},{"value":"84.9%","formula":"((31225 - 6129) / (43085 - 13524))","inputs":[{"value":"31,225","source":"S3"},{"value":"6,129","source":"S3"},{"value":"43,085","source":"S3"},{"value":"13,524","source":"S3"}]},{"value":"$29,561 million","formula":"43085 - 13524","inputs":[{"value":"43,085","source":"S3"},{"value":"13,524","source":"S3"}]},{"value":"$25,096 million","formula":"31225 - 6129","inputs":[{"value":"31,225","source":"S3"},{"value":"6,129","source":"S3"}]},{"value":"90.1%","formula":"(29539 - 2180) / (37592 - 7229)","inputs":[{"value":"29,539","source":"S3"},{"value":"2,180","source":"S3"},{"value":"37,592","source":"S3"},{"value":"7,229","source":"S3"}]},{"value":"93.5%","formula":"(99340 - 9770) / (133188 - 37378)","inputs":[{"value":"99,340","source":"S1"},{"value":"9,770","source":"S1"},{"value":"133,188","source":"S1"},{"value":"37,378","source":"S1"}]},{"value":"~86.8%","formula":"(16283 * 0.76 - 4543 * 0.48) / (16283 - 4543)","inputs":[{"value":"16,283","source":"S1"},{"value":"4,543","source":"S1"},{"value":"76","source":"S1"},{"value":"48","source":"S1"}]},{"value":"63.2%","formula":"(16283 + 18002) / 54229","inputs":[{"value":"16,283","source":"S1"},{"value":"18,002","source":"S1"},{"value":"54,229","source":"S1"}]},{"value":"$34,285 million","formula":"16283 + 18002","inputs":[{"value":"16,283","source":"S1"},{"value":"18,002","source":"S1"}]},{"value":"20.5%","formula":"27367 / 133188","inputs":[{"value":"27,367","source":"S1"},{"value":"133,188","source":"S1"}]},{"value":"36.9%","formula":"13804 / 37378","inputs":[{"value":"13,804","source":"S1"},{"value":"37,378","source":"S1"}]},{"value":"23.1%","formula":"30712 / 133188","inputs":[{"value":"30,712","source":"S1"},{"value":"133,188","source":"S1"}]},{"value":"46.6%","formula":"12747 / 27367","inputs":[{"value":"12,747","source":"S1"},{"value":"27,367","source":"S1"}]},{"value":"~101.6%","formula":"(99340 * (1 - 0.148) - 9770 * (1 - 0.116)) / ((138378 + 4688 + 491) - (54165 + 14017 + 560))","inputs":[{"value":"99,340","source":"S1"},{"value":"9,770","source":"S1"},{"value":"138,378","source":"S1"},{"value":"4,688","source":"S1"},{"value":"491","source":"S1"},{"value":"54,165","source":"S1"},{"value":"14,017","source":"S1"},{"value":"560","source":"S1"},{"value":"14.8","source":"S3"},{"value":"11.6","source":"S3"}]},{"value":"258.4%","formula":"(16283 - 4543) / 4543","inputs":[{"value":"16,283","source":"S1"},{"value":"4,543","source":"S1"}]},{"value":"1,041.5%","formula":"(18002 - 1577) / 1577","inputs":[{"value":"18,002","source":"S1"},{"value":"1,577","source":"S1"}]},{"value":"$12,375.1 million (est.)","formula":"16283 * 0.76","inputs":[{"value":"16,283","source":"S1"},{"value":"76","source":"S1"}]},{"value":"$15,301.7 million (est.)","formula":"18002 * 0.85","inputs":[{"value":"18,002","source":"S1"},{"value":"85","source":"S1"}]},{"value":"$38,776.5 million","formula":"43085 * 0.9","inputs":[{"value":"43,085","source":"S3"}]},{"value":"$27,567.3 million","formula":"31225 - 43085 * 0.1 * ((31225 - 6129) / (43085 - 13524))","inputs":[{"value":"31,225","source":"S3"},{"value":"6,129","source":"S3"},{"value":"43,085","source":"S3"},{"value":"13,524","source":"S3"}]},{"value":"71.1% (est.)","formula":"(31225 - 43085 * 0.1 * ((31225 - 6129) / (43085 - 13524))) / (43085 * 0.9)","inputs":[{"value":"31,225","source":"S3"},{"value":"6,129","source":"S3"},{"value":"43,085","source":"S3"},{"value":"13,524","source":"S3"}]},{"value":"$34,468 million","formula":"43085 * 0.8","inputs":[{"value":"43,085","source":"S3"}]},{"value":"$23,909.5 million","formula":"31225 - 43085 * 0.2 * ((31225 - 6129) / (43085 - 13524))","inputs":[{"value":"31,225","source":"S3"},{"value":"6,129","source":"S3"},{"value":"43,085","source":"S3"},{"value":"13,524","source":"S3"}]},{"value":"69.4% (est.)","formula":"(31225 - 43085 * 0.2 * ((31225 - 6129) / (43085 - 13524))) / (43085 * 0.8)","inputs":[{"value":"31,225","source":"S3"},{"value":"6,129","source":"S3"},{"value":"43,085","source":"S3"},{"value":"13,524","source":"S3"}]},{"value":"$19,388.3 million","formula":"43085 * 0.45","inputs":[{"value":"43,085","source":"S3"},{"value":"45","source":"S3"}]},{"value":"50.8%","formula":"28.75 / 56.6","inputs":[{"value":"28.75","source":"S11"},{"value":"56.6","source":"S11"}]},{"value":"55.3%","formula":"146.7 / 265.45","inputs":[{"value":"146.7","source":"S11"},{"value":"265.45","source":"S11"}]},{"value":"35.4%","formula":"93.95 / 265.45","inputs":[{"value":"93.95","source":"S11"},{"value":"265.45","source":"S11"}]},{"value":"$27,367 million","formula":"27367","inputs":[{"value":"27,367","source":"S1"}]},{"value":"$133,188 million","formula":"133188","inputs":[{"value":"133,188","source":"S1"}]},{"value":"$37,378 million","formula":"37378","inputs":[{"value":"37,378","source":"S1"}]},{"value":"$84,969 million","formula":"84969","inputs":[{"value":"84,969","source":"S1"}]},{"value":"$8,539 million","formula":"8539","inputs":[{"value":"8,539","source":"S1"}]},{"value":"$13,643 million","formula":"13643","inputs":[{"value":"13,643","source":"S5"}]},{"value":"$23,860 million","formula":"23860","inputs":[{"value":"23,860","source":"S4"}]},{"value":"$41,456 million","formula":"41456","inputs":[{"value":"41,456","source":"S1"}]},{"value":"$54,229 million","formula":"54229","inputs":[{"value":"54,229","source":"S1"}]},{"value":"$37,701 million","formula":"37701","inputs":[{"value":"37,701","source":"S1"}]},{"value":"$18,002 million","formula":"18002","inputs":[{"value":"18,002","source":"S1"}]},{"value":"$1,577 million","formula":"1577","inputs":[{"value":"1,577","source":"S1"}]},{"value":"$16,283 million","formula":"16283","inputs":[{"value":"16,283","source":"S1"}]},{"value":"$4,543 million","formula":"4543","inputs":[{"value":"4,543","source":"S1"}]},{"value":"$31,225 million","formula":"31225","inputs":[{"value":"31,225","source":"S3"}]},{"value":"$29,539 million","formula":"29539","inputs":[{"value":"29,539","source":"S3"}]},{"value":"$13,804 million","formula":"13804","inputs":[{"value":"13,804","source":"S1"}]},{"value":"$30,712 million","formula":"30712","inputs":[{"value":"30,712","source":"S1"}]},{"value":"$3,316 million","formula":"3316","inputs":[{"value":"3,316","source":"S1"}]},{"value":"$62,308 million","formula":"62308","inputs":[{"value":"62,308","source":"S1"}]},{"value":"$12,895 million","formula":"12895","inputs":[{"value":"12,895","source":"S1"}]},{"value":"$142 million","formula":"142","inputs":[{"value":"142","source":"S1"}]},{"value":"$10,774 million","formula":"10774","inputs":[{"value":"10,774","source":"S1"}]},{"value":"$11,031 million","formula":"11031","inputs":[{"value":"11,031","source":"S7"}]},{"value":"$89,675 million","formula":"89675","inputs":[{"value":"89,675","source":"S1"}]},{"value":"$12,747 million","formula":"12747","inputs":[{"value":"12,747","source":"S1"}]},{"value":"$43,085 million","formula":"43085","inputs":[{"value":"43,085","source":"S3"}]},{"value":"$8,780 million","formula":"8780","inputs":[{"value":"8,780","source":"S7"}]},{"value":"$2,046 million","formula":"2046","inputs":[{"value":"2,046","source":"S8"}]}],"change_log":"v1, 2026-12-03: spec written from BL4 evidence pack 87947fe8-9a93-4dd9-bb21-a3877a6dd887, SEC EDGAR primary documents and Micron's investor-relations prepared remarks fetched the same day."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

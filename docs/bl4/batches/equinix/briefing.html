@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equinix: the interconnection franchise turns builder · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Equinix: the interconnection franchise turns builder</h1>
+    <p class="csub">Record bookings and a $15.9 billion contracted backlog have lifted 2026 capital spending to $5 to $6 billion, with joint-venture partners carrying the hyperscale halls.</p>
+    <p class="punch">Equinix now spends more than half of every revenue dollar on new capacity; the bet pays only if interconnection keeps compounding and partners keep funding the big halls, because its own free cash flow no longer does.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>3 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-03</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Equinix</p>
+  <p class="thesis">Equinix has turned from a self-funding interconnection franchise into a builder. It raised 2026 capital spending guidance from $3.655 to $4.155 billion in February to $5 to $6 billion, and lifted its 2027 to 2029 range to $5 billion to $7 billion a year, to meet record bookings and a $15.9 billion contracted backlog. Extra revenue still earns about 49 cents of operating income per dollar, but nine-month free cash flow was negative $801 million, so debt and xScale partners now carry the growth.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-03 · 15 sources: 11 primary, 4 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$533 million</b><span>Record annualized gross bookings in the third quarter of 2026, up 35% year over year <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$15.9 billion</b><span>Remaining performance obligations at the end of September 2026; about 65% expected within two years <sup class="c"><a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>$5 to $6 billion</b><span>Total 2026 capital expenditure guidance, raised from $3.655 to $4.155 billion in February <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></span></div>
+  <div class="tile"><b>57.5%</b><span>Capital spending as a share of revenue, first nine months of 2026 (derived: $4,392 million over $7,640 million) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book</span>Bookings set a record and the contracted backlog equals about one and a half years of 2026 revenue guidance, but it is a book of short, renewing retail contracts, not hyperscale take-or-pay volume.</h2>
+  <p>Equinix&#39;s demand evidence is its bookings line, and it is accelerating. Annualized gross bookings reached a record $533 million in the third quarter of 2026, up 35% year over year, and $1.3 billion over the first nine months, up 23%. The company attributes the gain to robust demand and strengthening pricing, and it has raised full-year guidance for the third consecutive quarter. Monthly recurring revenue has now grown by double digits for four consecutive quarters, which is the steadiest sign that the demand is recurring rather than one-off. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>The backlog is large but contractual in a colocation sense, not in a hyperscale take-or-pay sense. Remaining performance obligations were approximately $15.9 billion at the end of September, with about 65% expected to be recognized as revenue over the next two years. Most contracts have an initial term of one to five years and then renew automatically in one-year increments, so the figure describes a book of short, renewing retail contracts rather than a multi-decade commitment from a handful of buyers. No source here publishes a minimum purchase obligation from any single customer, and this briefing does not treat the backlog as a floor. <sup class="c"><a href="#s5">S5</a></sup></p>
+  <p>AI is now a large share of the new business. In the first quarter Equinix said approximately 60% of its largest deals were AI-related, record annualized presales reached approximately $140 million, and eight of the top 10 AI model providers and four of the top five neoclouds were expanding with it. Those are the company&#39;s own characterisations, not audited counts. The second quarter added a record 9,700 net interconnections, and the company had 52 projects underway across 33 markets. <sup class="c"><a href="#s3">S3</a> <a href="#s2">S2</a></sup></p>
+  <p>Utilization says the new capacity is needed rather than speculative. Cabinet utilization was approximately 78% at the end of September, the same as a year earlier, even as Equinix accelerated delivery: nearly 40% more cabinets are planned for delivery in 2026 than it first anticipated. New IBX data centers are being built to support power and cooling needs twice those of earlier sites, which raises the electrical and thermal content of every new hall and, with it, the capital each cabinet consumes. <sup class="c"><a href="#s5">S5</a> <a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Equinix" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Joint ventures, financing and power commitments, 2026</h3>
+    <p>Each row starts in the month Equinix disclosed or completed it. Values are as disclosed; no minimum purchase or lease amount is published for any of them.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>AMER 3 xScale joint venture: Hampton campus sale</td><td>2026-01</td><td>$459 million total consideration</td><td></td><td></td><td>$129 million cash, $184 million receivables and $146 million retained equity</td></tr><tr><td>Revolving credit facility</td><td>2026-07</td><td>$5.5 billion</td><td></td><td></td><td>Replaced the $4.0 billion facility</td></tr><tr><td>atNorth joint venture with CPP Investments</td><td>2026-09</td><td>$869 million for approximately 34%</td><td></td><td></td><td>Cumulative 12% preference dividend; minimum lease commitment by the end of 2030, amount not determinable</td></tr><tr><td>Senior notes, first three quarters</td><td>2026-09</td><td>$5.4 billion</td><td></td><td></td><td>US and Canadian dollar notes due between 2029 and 2036</td></tr><tr><td>Asia-Pacific 4 joint venture</td><td>2026-10</td><td>$133 million for 10%</td><td></td><td></td><td>Purchase of 10% of the ownership interests</td></tr><tr><td>Georgia grid infrastructure commitment, Hampton</td><td>2026-10</td><td>Not disclosed</td><td></td><td></td><td>Equinix funds all grid infrastructure costs through a 20-year commitment</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5, S12.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Third-quarter revenue grew 11% and operating income 27%; the quarterly line is lumpy because joint-venture fees flattered the second quarter and an atNorth fee the third.</h2>
+  <p>Third-quarter revenue was $2.571 billion, up 11% as reported and 12% on a normalized and constant currency basis. Operating income rose 27% to $600 million, and adjusted EBITDA rose 15% to $1.321 billion, a 51% margin. Net income attributable to common stockholders rose 31% to $489 million, helped by a non-recurring fee earned on the atNorth joint venture investment. AFFO, the cash-earnings measure REITs report, was $1.156 billion, or $11.64 per share, up 20% and 18% as reported. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The quarterly line is lumpy because Equinix earns fees from its joint ventures. Second-quarter revenue of $2.625 billion, up 16%, included one-time xScale fees and produced a record adjusted EBITDA margin of 53%; third-quarter revenue then dipped back. Recurring revenue is the cleaner series: it rose from $2,215 million to $2,442 million year over year in the third quarter, growth of about 10.2% (derived), which is the rate the capital program ultimately has to sustain. <sup class="c"><a href="#s2">S2</a> <a href="#s1">S1</a></sup></p>
+  <p>Interconnection is the franchise. Worldwide interconnection revenue was $465 million in the quarter against $422 million a year earlier, growth of 10% on both an as-reported and a constant currency basis, with Fabric, the software-defined interconnection service, up 24%. Interconnection is about 19.0% of recurring revenue (derived). In our view it is the line least exposed to hyperscale price competition, because a cross-connect inside a dense exchange has no easy substitute in a building down the road. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Guidance has moved up every quarter. Full-year 2026 revenue is now guided to $10.325 to $10.365 billion, growth of approximately 12%, with adjusted EBITDA of $5.290 to $5.330 billion at a margin of approximately 51% and AFFO of $4.340 to $4.380 billion. For comparison, fiscal 2025 revenue was $9.217 billion and adjusted EBITDA $4.530 billion, a 49% margin, so the margin is expanding while the company builds. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Equinix" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Net income attributable&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Equinix revenue and net income, by quarter</h3>
+    <p>$ millions, GAAP, as reported in each quarter&#39;s results release; net income is net income attributable to common stockholders. The second quarter of 2026 includes one-time xScale fees and the third quarter a non-recurring atNorth fee.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Revenue</span><span><i style="background:var(--series-b)"></i>Net income attributable</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Revenue</th><th class="num">Net income attributable</th><th class="num">Net income margin</th></tr></thead><tbody><tr><td>Q1 2025</td><td class="num">2225</td><td class="num">343</td><td class="num">15.4%</td></tr><tr><td>Q2 2025</td><td class="num">2256</td><td class="num">368</td><td class="num">16.3%</td></tr><tr><td>Q3 2025</td><td class="num">2316</td><td class="num">374</td><td class="num">16.1%</td></tr><tr><td>Q4 2025</td><td class="num">2420</td><td class="num">265</td><td class="num">11.0%</td></tr><tr><td>Q1 2026</td><td class="num">2444</td><td class="num">415</td><td class="num">17.0%</td></tr><tr><td>Q2 2026</td><td class="num">2625</td><td class="num">479</td><td class="num">18.2%</td></tr><tr><td>Q3 2026</td><td class="num">2571</td><td class="num">489</td><td class="num">19.0%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: a 49% incremental margin, financed by others</span>Each extra revenue dollar earns about 49 cents of operating income, but capital spending now runs at 57.5% of revenue and the nine-month pre-tax return on it is about 9.5% (estimate).</h2>
+  <p>The increment is highly profitable. Operating income rose $126 million on $255 million of extra third-quarter revenue, an incremental operating margin of 49.4% (derived), and 49.3% over nine months (derived). On adjusted EBITDA, which adds back depreciation, the third-quarter incremental margin is 67.8% (derived). The blended operating margin rose from 20.5% to 23.3% (derived) in a year, so scale is visibly working through the cost base. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Capital intensity is the problem. Purchases of property, plant and equipment were $4,392 million in the first nine months against $2,875 million a year earlier, 57.5% of revenue (derived) against 42.3% (derived). Third-quarter segment capital expenditure was $1,558 million, about 60.6% of revenue (derived). Full-year guidance of $5 to $6 billion is about 53.2% of the revenue guidance midpoint (derived), and the 2027 to 2029 outlook of $5 billion to $7 billion a year excludes xScale joint-venture investment and real estate. Recurring capital expenditure is only about 3% of revenue, so almost all of the spending is growth capital. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s2">S2</a></sup></p>
+  <p>The return on that capital is the open question. Nine-month operating income rose $416 million year over year on $4,392 million of capital spending, a pre-tax incremental return of about 9.5% (estimate; same-period basis, before tax, and much of the spend is not yet earning). Measured on adjusted EBITDA the figure is about 14.1% (estimate). Against that, Equinix says its stabilized assets generate attractive 26% cash-on-cash returns, with stabilized revenue up 9% in the first quarter. The gap between mature sites and the new increment is mostly timing, because halls built in 2026 fill over several years. No cost of capital appears in the sources, so this briefing makes no accretion claim. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+  <p>Partners carry the hyperscale end. Equinix holds 20% of each xScale joint venture and an effective 25% of AMER 3, so partners fund about 80% (derived) of the halls in those vehicles. In January it sold the Hampton, Georgia campus to AMER 3 for $459 million of total consideration, of which $129 million was cash, $184 million receivables and $146 million retained equity, and booked a $19 million gain; it described the contribution as a first step to deploying $15 billion of capital with its JV partners. Retail colocation, by contrast, is funded on Equinix&#39;s own balance sheet: nine-month free cash flow was negative $801 million and senior notes raised $5,399 million. <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a> <a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Equinix" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Operating cash flow after dividends&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Operating income&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Left: operating margin on the base, on the increment and blended, third quarters. Centre: nine-month capital spending against operating cash flow left after dividends. Right: operating income (in the net income column) under three stress cases (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating margin, Q3 2026 against Q3 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">49.4%</td><td>(600 - 474) / (2,571 - 2,316)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental operating margin, first nine months of 2026 against 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">49.3%</td><td>(1,842 - 1,426) / (7,640 - 6,797)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental adjusted EBITDA margin, Q3 2026 against Q3 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">67.8%</td><td>(1,321 - 1,148) / (2,571 - 2,316)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to revenue, first nine months of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">57.5%</td><td>4,392 / 7,640; it was 42.3% in the same period of 2025</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Segment capital expenditure to revenue, Q3 2026 <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">60.6%</td><td>1,558 / 2,571</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>2026 total capital guidance midpoint to revenue guidance midpoint <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">53.2%</td><td>midpoint of $5 to $6 billion over midpoint of $10,325 to $10,365 million</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Recurring capital expenditure guidance, share of 2026 revenue <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~3%</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Incremental pre-tax return on capital spending, first nine months of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~9.5% est.</td><td>(1,842 - 1,426) / 4,392; nine-month gain in operating income over nine-month capital spending, same-period basis, before tax, with much of the spend not yet earning</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>The same, on adjusted EBITDA <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~14.1% est.</td><td>(3,962 - 3,344) / 4,392; before depreciation and tax</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Cash-on-cash return on stabilized assets, as reported for Q1 2026 <sup class="c"><a href="#s3">S3</a></sup></td><td class="num">26%</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Partners&#39; share of xScale joint-venture equity <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">80%</td><td>100 - 20; Equinix holds 20% of each xScale joint venture and an effective 25% of AMER 3</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Cash share of the $459 million Hampton sale consideration <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">28.1%</td><td>129 / 459; the rest was receivables and retained equity</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Operating cash flow after dividends over capital spending, first nine months of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">0.34 times</td><td>(3,027 - 1,547) / 4,392</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Revenue</th><th class="num">Operating income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Q3 2025, base</td><td class="num">20.5%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">49.4%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Q3 2026, blended</td><td class="num">23.3%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, nine months 2026</td><td class="num">$4,392 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Operating cash flow after dividends, nine months 2026</td><td class="num">$1,480 million</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Q3 2026, actual</td><td class="num">23.3%</td><td class="num">$2,571 million</td><td class="num">$600 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Revenue -5% against Q3 2026, operating income falls at the incremental margin</td><td class="num">22.0% (est.)</td><td class="num">$2,442.5 million</td><td class="num">$536.5 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue -5% against Q3 2026, costs held fixed</td><td class="num">19.3% (est.)</td><td class="num">$2,442.5 million</td><td class="num">$471.5 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Depreciation +10% against Q3 2026, revenue unchanged</td><td class="num">21.2% (est.)</td><td class="num">$2,571 million</td><td class="num">$545.2 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1. Method: GAAP operating income and revenue from the third-quarter 2026 release. Capital spending is purchases of other property, plant and equipment; funding is net cash from operating activities less dividends paid, nine months. Absorption cuts operating income at the 49.4% incremental margin, by the full revenue loss with costs held fixed, or by a 10% rise in quarterly depreciation.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On the evidence the build looks value-accretive at maturity but not yet in cash.</b> Extra revenue earns a 49.4% incremental operating margin and stabilized sites return 26% cash-on-cash, yet capital spending runs at 57.5% of revenue and the nine-month pre-tax return on it is about 9.5% (estimate). No cost of capital appears in the sources, so this briefing makes no accretion claim. The proof would be recurring revenue growth holding near 10% as the 2026 halls open, with free cash flow turning positive without new senior notes. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Equinix plays the meet-me room and the retail hall, rents hyperscale shells through partners, and is now paying for grid power to get campuses built.</h2>
+  <p>The footprint is 282 data centers, including 24 xScale data centers, across 77 markets. In 2025 Equinix delivered 23,250 retail cabinets and 90+ MW of xScale capacity, had 52 major expansion projects underway at year end and added approximately 1 GW to its powered land under control, which is the raw material for the next decade of building. <sup class="c"><a href="#s5">S5</a> <a href="#s4">S4</a></sup></p>
+  <p>Power is becoming part of the product. In Georgia, Equinix agreed to fund all grid infrastructure costs associated with its Hampton project through a 20-year commitment, and in Texas it cited more than $1.6 billion of long-term investment while backing state standards on grid costs and water. It has run Bloom Energy fuel cells across operating data centers for about a decade under long-term financing, and in Singapore it powered on SG6, its sixth IBX there and the first built under the government&#39;s call-for-application process. <sup class="c"><a href="#s1">S1</a> <a href="#s15">S15</a> <a href="#s14">S14</a></sup></p>
+  <p>Through atNorth it has bought into a Nordic high-density platform without consolidating it. Equinix contributed $869 million for approximately 34% of a joint venture that acquired atNorth alongside CPP Investments, in what the trade press reported as a US$ 4 billion acquisition. The preference shares carry a cumulative 12% annual dividend, and Equinix has committed to lease a minimum level of atNorth capacity by the end of 2030, an amount the company says is not currently determinable. <sup class="c"><a href="#s5">S5</a> <a href="#s12">S12</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Equinix" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Equinix plays on a data center campus</h3>
+    <p>Equinix owns the exchange and the retail hall, holds minority stakes in hyperscale shells, and increasingly funds the power train; compute and long-haul networks are its customers.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Equinix plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Equinix plays</h4><ol><li><span class="tag c">1</span><span><b>Interconnection and Fabric.</b> $465 million of interconnection revenue in the third quarter of 2026; Fabric revenue up 24%.</span></li><li><span class="tag c">2</span><span><b>Retail colocation.</b> Cabinet utilization approximately 78%; nearly 40% more cabinets planned for 2026 delivery.</span></li><li><span class="tag c">3</span><span><b>xScale joint-venture halls.</b> 20% stakes, partners fund the rest; 24 xScale data centers in the footprint.</span></li><li><span class="tag c">4</span><span><b>Grid funding and onsite power.</b> Funds all grid infrastructure costs for Hampton through a 20-year commitment; Bloom fuel cells for a decade.</span></li><li><span class="tag c">5</span><span><b>High-density power and cooling.</b> New IBX halls built for power and cooling needs twice those of earlier sites.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>AI model providers and neoclouds.</b> Eight of the top 10 AI model providers are expanding with Equinix; it does not own the compute.</span></li><li><span class="tag e">B</span><span><b>Network and cloud providers.</b> They buy interconnection inside Equinix exchanges; the long-haul routes are theirs.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Interconnection and Fabric</td><td>plays</td><td>$465 million of interconnection revenue in the third quarter of 2026; Fabric revenue up 24%.</td></tr><tr><td>Retail colocation</td><td>plays</td><td>Cabinet utilization approximately 78%; nearly 40% more cabinets planned for 2026 delivery.</td></tr><tr><td>xScale joint-venture halls</td><td>plays</td><td>20% stakes, partners fund the rest; 24 xScale data centers in the footprint.</td></tr><tr><td>Grid funding and onsite power</td><td>plays</td><td>Funds all grid infrastructure costs for Hampton through a 20-year commitment; Bloom fuel cells for a decade.</td></tr><tr><td>High-density power and cooling</td><td>plays</td><td>New IBX halls built for power and cooling needs twice those of earlier sites.</td></tr><tr><td>AI model providers and neoclouds</td><td>adjacent</td><td>Eight of the top 10 AI model providers are expanding with Equinix; it does not own the compute.</td></tr><tr><td>Network and cloud providers</td><td>adjacent</td><td>They buy interconnection inside Equinix exchanges; the long-haul routes are theirs.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S3, S5, S15.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: what each layer earns</h3>
+  <p>The profit pool splits three ways. Retail colocation and interconnection is Equinix&#39;s core: $1,826 million of colocation and $465 million of interconnection revenue in the third quarter. American Tower&#39;s Data Centers segment, the closest listed peer in that layer, guides 2026 property revenue to $1,218 million to $1,228 million, growth of 16.1% at the midpoint. Hyperscale and AI capacity is a faster pool: Digital Realty reported $1.9 billion of quarterly revenue, up 21%, Applied Digital $341.9 million, up 322%, and Iron Mountain leased 102 megawatts of data center capacity in its quarter. Compute, the layer the halls ultimately serve, is larger again: CoreWeave&#39;s third-quarter revenue was $3,661 million. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a></sup></p>
+  <p>No source gives Equinix&#39;s revenue per megawatt or its content per AI rack, so the per-unit cell is left unsized. The sources do show the direction of travel: new IBX halls are built for twice the power and cooling of earlier ones, and Digital Realty, the nearest hyperscale rival, booked a record $152 million in its 0-1 megawatt plus interconnection category, about 24.2% of its $627 million share of bookings (derived), with renewal rents up 11.8% on a cash basis. The retail and interconnection layer is no longer Equinix&#39;s alone. <sup class="c"><a href="#s5">S5</a> <a href="#s7">S7</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Equinix" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Retail colocation and interconnection&quot;,&quot;active_system&quot;:&quot;Hyperscale and AI capacity&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;AI inference and liquid cooling&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,3,4,5" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the data center profit sits, and what AI inference changes</h3>
+    <p>Latest reported quarter, USD, revenue rather than profit because the REIT peers do not report segment operating profit; American Tower&#39;s line is its own 2026 outlook. In this briefing the passive layer is retail colocation and interconnection and active/system is hyperscale and AI capacity. Revenue per megawatt for Equinix is not sized: no source gives it.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind e">Company estimate</span><b>$1,218 million to $1,228 million (company est.)</b><span class="it">American Tower Data Centers, 2026 property revenue outlook · Passive</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Equinix revenue per MW of AI capacity: Not sized: no source gives Equinix&#39;s revenue per megawatt</span></div></div><ul class="cpo-key"><li><b>Equinix colocation, quarter revenue.</b> AI inference and liquid cooling: Equinix pitches its exchanges for AI inference traffic; Fabric revenue grew 24%</li><li><b>Digital Realty, quarter revenue.</b> AI inference and liquid cooling: Liquid-cooled AI halls favour large campuses, which Equinix reaches through partner-funded joint ventures</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>AI inference and liquid cooling effect</th></tr></thead><tbody><tr><td>Passive</td><td>Equinix colocation, quarter revenue</td><td class="num">$1,826 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Equinix pitches its exchanges for AI inference traffic; Fabric revenue grew 24%</td></tr><tr><td>Passive</td><td>Equinix interconnection, quarter revenue</td><td class="num">$465 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>American Tower Data Centers, 2026 property revenue outlook</td><td class="num">$1,218 million to $1,228 million (company est.)</td><td>USD</td><td><span class="kind e">Company estimate</span></td><td></td></tr><tr><td>Active / system</td><td>Digital Realty, quarter revenue</td><td class="num">$1.9 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Liquid-cooled AI halls favour large campuses, which Equinix reaches through partner-funded joint ventures</td></tr><tr><td>Active / system</td><td>Applied Digital, fiscal quarter revenue</td><td class="num">$341.9 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>CoreWeave, quarter revenue</td><td class="num">$3,661 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Equinix revenue per MW of AI capacity</td><td class="num">Not sized: no source gives Equinix&#39;s revenue per megawatt</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S7, S9, S10. Method: Revenue from each company&#39;s release; Applied Digital&#39;s quarter is its fiscal first quarter to 31 August 2026.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Grouped by layer, Equinix grows at roughly the pace of its retail peers and well behind the hyperscale and AI builders. Its 12% normalized and constant currency revenue growth compares with 16.3% cash revenue growth in American Tower&#39;s Data Centers segment. In the hyperscale and AI layer, Digital Realty grew 21%, Iron Mountain 12.8% organically across the whole company, Applied Digital 322% and CoreWeave about 168.2% (derived). The comparison is not like for like: segments differ, Iron Mountain is mostly a storage business, and Applied Digital&#39;s fiscal quarter ended in August. Equinix is the slower, higher-margin compounder in a fast-moving field, which is exactly what its stabilized returns describe. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s3">S3</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Equinix" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Retail colocation and interconnection&quot;,&quot;active_system&quot;:&quot;Hyperscale and AI capacity&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:14.2,&quot;active_system&quot;:94.6}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter, year-over-year growth in reporting currency. Layers: passive here means retail colocation and interconnection; active/system means hyperscale, AI capacity and AI cloud. Segments and fiscal periods differ, so the comparison is not like for like.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Equinix</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 14.2% · Active / system 94.6%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>Equinix</td><td>Company</td><td>$2.571 billion</td><td>USD</td><td class="num">12%</td><td>organic</td><td>Normalized and constant currency; 11% as reported</td></tr><tr><td>Passive</td><td>American Tower</td><td>Data Centers</td><td></td><td>USD</td><td class="num">16.3%</td><td>reported</td><td>Cash revenue growth</td></tr><tr><td>Active / system</td><td>Digital Realty</td><td>Company</td><td>$1.9 billion</td><td>USD</td><td class="num">21%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Iron Mountain</td><td>Company</td><td>$2.0 billion</td><td>USD</td><td class="num">12.8%</td><td>organic</td><td>Whole company, mostly storage; 13.5% reported</td></tr><tr><td>Active / system</td><td>Applied Digital</td><td>Company</td><td>$341.9 million</td><td>USD</td><td class="num">322%</td><td>reported</td><td>Fiscal quarter ended in August</td></tr><tr><td>Active / system</td><td>CoreWeave</td><td>Company</td><td>$3,661 million</td><td>USD</td><td class="num">168.2%</td><td>reported</td><td>Growth derived from $3,661 million against $1,365 million</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S7, S8, S9, S10. Method: Organic or constant-currency growth where given; Equinix uses its normalized and constant currency rate and Iron Mountain its organic rate. American Tower&#39;s is Data Centers cash revenue growth. CoreWeave&#39;s growth is derived from its revenue table.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage of Equinix rose about sevenfold from January to November, and operating news, not share-price chatter, drove most of it.</h2>
+  <p>Faraday&#39;s weighted signal measures how much tier-weighted coverage Equinix draws each month. It rose from 11.0 in January to 75.3 in November, about 6.8 times (derived), with a September peak of 72.25 before November&#39;s high. Operating news about contracts, capacity and results accounted for 52.95 of November&#39;s weight, about 70.3% (derived), against 14.55 for market commentary on the share price, ratings and analysts. <sup class="c"><a href="#s11">S11</a></sup></p>
+  <p>The market&#39;s read and the operating record move together here. Market commentary rose from 2.0 in January to 14.55 in November but peaked at about 21.7% of the monthly weight, in February (derived). The trade press framed the third quarter as record bookings pushing Equinix to raise 2026 guidance again, and the atNorth deal as a US$ 4 billion acquisition alongside CPP Investments. The sources contain no share price or valuation data, so this briefing does not judge whether the market has priced the capital program. <sup class="c"><a href="#s11">S11</a> <a href="#s13">S13</a> <a href="#s12">S12</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Equinix" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">15</td><td class="num">11</td><td class="num">9</td><td class="num">2</td><td class="num">0</td><td></td></tr><tr><td>2026-02</td><td class="num">41</td><td class="num">27.9</td><td class="num">18.85</td><td class="num">6.05</td><td class="num">3</td><td></td></tr><tr><td>2026-03</td><td class="num">41</td><td class="num">26.95</td><td class="num">22.4</td><td class="num">0.75</td><td class="num">3.8</td><td></td></tr><tr><td>2026-04</td><td class="num">56</td><td class="num">28.8</td><td class="num">24.4</td><td class="num">3.4</td><td class="num">1</td><td></td></tr><tr><td>2026-05</td><td class="num">47</td><td class="num">27.4</td><td class="num">19.8</td><td class="num">4.75</td><td class="num">2.85</td><td></td></tr><tr><td>2026-06</td><td class="num">54</td><td class="num">39.75</td><td class="num">31.7</td><td class="num">4.25</td><td class="num">3.8</td><td></td></tr><tr><td>2026-07</td><td class="num">89</td><td class="num">56.75</td><td class="num">45.95</td><td class="num">4.4</td><td class="num">6.4</td><td></td></tr><tr><td>2026-08</td><td class="num">98</td><td class="num">56.7</td><td class="num">43.3</td><td class="num">7.2</td><td class="num">6.2</td><td></td></tr><tr><td>2026-09</td><td class="num">123</td><td class="num">72.25</td><td class="num">52.65</td><td class="num">10.15</td><td class="num">9.45</td><td></td></tr><tr><td>2026-10</td><td class="num">101</td><td class="num">61.2</td><td class="num">38.75</td><td class="num">7.85</td><td class="num">14.6</td><td></td></tr><tr><td>2026-11</td><td class="num">136</td><td class="num">75.3</td><td class="num">52.95</td><td class="num">14.55</td><td class="num">7.8</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S11. Method: Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>AI demand bypasses the metro exchange.</b> If AI inference concentrates in large self-built or wholesale campuses rather than in metro interconnection hubs, Equinix would carry five to six billion dollars a year of capital without the interconnection growth that justifies it. Our estimate: revenue 5% below the third-quarter level, falling at the 49.4% incremental margin, would cut quarterly operating income from $600 million to about $536.5 million.</p>
+  <p><b>Costs stay while revenue slips.</b> Data centers carry largely fixed costs. If revenue fell 5% with costs held, the third-quarter operating margin would drop from 23.3% to about 19.3% (estimate), and the nine-month free cash flow deficit of $801 million would widen with no cut to growth capital.</p>
+  <p><b>Depreciation and interest arrive before revenue.</b> New halls depreciate from the day they open. A 10% rise in quarterly depreciation before matching revenue would take operating income to about $545.2 million (estimate), while debt principal, already up from $21,417 million to $25,217 million in nine months, keeps rising to fund the program.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Equinix is making the right bet for its franchise but has given up its self-funding status to make it: a 49% incremental margin and 26% stabilized returns justify the build, while negative free cash flow and rising debt make the fill rate of the new halls the whole case.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Equinix will build large halls for you, but increasingly through xScale joint ventures in which it holds 20%, so the counterparty is a partner-funded vehicle rather than Equinix&#39;s own balance sheet. Its Georgia arrangement, funding all grid infrastructure costs through a 20-year commitment, is a precedent worth asking for in other power-constrained metros. <sup class="c"><a href="#s5">S5</a> <a href="#s1">S1</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>Read AFFO per share, guided to $43.71 to $44.11 for 2026, against capital spending of $5 to $6 billion and nine-month free cash flow of negative $801 million. The 2027 to 2029 outlook targets 9-12% annual AFFO per share growth, which needs the new halls to approach the 26% stabilized return; the nine-month pre-tax increment is about 9.5% (estimate). <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Rivals should expect Equinix to defend interconnection, $465 million a quarter and growing 10%, while competing for hyperscale capacity through partners. Digital Realty&#39;s record $152 million of small-deployment and interconnection bookings shows the retail layer is contested, and Equinix&#39;s plan for nearly 40% more cabinet deliveries in 2026 will add supply in its core metros. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a></sup></p></div>
+  </div>
+  <p class="basis col">Third-quarter 2026 bookings of $533 million, up 35%; remaining performance obligations of $15.9 billion; 2026 capital guidance raised to $5 to $6 billion; nine-month free cash flow of negative $801 million; stabilized cash-on-cash returns of 26%. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">End of fiscal 2026</span><div>Whether total capital spending lands inside the $5 to $6 billion guidance and the fourth-quarter adjusted EBITDA margin inside 49-50%. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">Mid-February 2027, fourth-quarter 2026 results and 2027 guidance (est.)</span><div>Whether fourth-quarter revenue lands within the $2.684 to $2.724 billion guidance, and where 2027 capital guidance sits within the $5,000 - 7,000 million annual outlook. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></div></li>
+    <li><span class="when">Late April 2027, first-quarter 2027 results (est.)</span><div>Whether first-quarter bookings beat the $378 million of a year earlier and whether stabilized returns hold at 26%. <sup class="c"><a href="#s3">S3</a></sup></div></li>
+    <li><span class="when">End of 2030, atNorth lease commitment</span><div>The deadline by which Equinix has committed to lease a minimum level of atNorth capacity; watch for the amount once locations and terms are final. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1101239/000110123926000178/a991eqix-q326xpr.htm">Equinix third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Third-quarter 2026 results, bookings, guidance, statements of operations and cash flows, segment revenue, power commitments</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1101239/000110123926000145/a991eqix-q226xpr.htm">Equinix second quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-29</td><td><span class="tier v">VRF</span></td><td>Second-quarter 2026 results and the 2027 to 2029 long-term outlook</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1101239/000110123926000089/eqix-q126xpr.htm">Equinix first quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-04-29</td><td><span class="tier v">VRF</span></td><td>First-quarter 2026 results, stabilized returns, AI deal mix</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1101239/000110123926000030/february112026pressrelease-.htm">Equinix fourth quarter and fiscal 2025 results release (Form 8-K exhibit 99.1)</a></td><td>2026-02-11</td><td><span class="tier v">VRF</span></td><td>Fiscal 2025 results, initial 2026 capital guidance, 2025 capacity delivered, xScale capital program</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm">Equinix quarterly report for the period ended 30 September 2026 (Form 10-Q)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Remaining performance obligations, joint ventures, segment capital expenditure, footprint, utilization, financing</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1053507/000105350726000154/pressreleaseq32026.htm">American Tower third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-27</td><td><span class="tier v">VRF</span></td><td>Peer: Data Centers segment growth and outlook</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/1297996/000110465926120212/dlr-ex99d1.htm">Digital Realty third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>Peer: revenue, growth, bookings and renewal spreads</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/1020569/000102056926000081/q32026earningspressrelea.htm">Iron Mountain third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-05</td><td><span class="tier v">VRF</span></td><td>Peer: revenue, organic growth and data center leasing</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apldq127earningsrelease.htm">Applied Digital fiscal first quarter 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-07</td><td><span class="tier v">VRF</span></td><td>Peer: revenue and growth</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm">CoreWeave third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-10</td><td><span class="tier v">VRF</span></td><td>Peer: revenue and backlog</td></tr>
+    <tr id="s11"><td>S11</td><td>Faraday evidence pack: Equinix, distinct headlines per month, tier-weighted</td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity (counts only)</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://w.media/cpp-investments-and-equinix-complete-us-4-billion-acquisition-of-atnorth/">W.Media: CPP Investments and Equinix complete US$ 4 billion acquisition of atNorth</a></td><td>2026-09-03</td><td><span class="tier">SRC</span></td><td>atNorth transaction size and partner</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://w.media/record-bookings-push-equinix-to-raise-2026-guidance-again/">W.Media: Record bookings push Equinix to raise 2026 guidance again</a></td><td>2026-10-29</td><td><span class="tier">SRC</span></td><td>Trade press read of the third quarter</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.frontier-enterprise.com/equinix-powers-on-sixth-ibx-data-centre-in-singapore/">Frontier Enterprise: Equinix powers on sixth IBX data centre in Singapore</a></td><td>2026-11-11</td><td><span class="tier">SRC</span></td><td>SG6 opening</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/">POWER Magazine: Bloom Energy and Equinix, a decade of distributed fuel cell power</a></td><td>2026-12-01</td><td><span class="tier">SRC</span></td><td>Onsite fuel cell deployment and financing</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>15</b><span>sources cited</span></div>
+    <div><b>11</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>801</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">49.4% = (600 - 474) / (2571 - 2316) (inputs: 600 S1, 474 S1, 2,571 S1, 2,316 S1); 49.3% = (1842 - 1426) / (7640 - 6797) (inputs: 1,842 S1, 1,426 S1, 7,640 S1, 6,797 S1); 67.8% = (1321 - 1148) / (2571 - 2316) (inputs: 1,321 S1, 1,148 S1, 2,571 S1, 2,316 S1); 20.5% = 474 / 2316 (inputs: 474 S1, 2,316 S1); 23.3% = 600 / 2571 (inputs: 600 S1, 2,571 S1); $126 million = 600 - 474 (inputs: 600 S1, 474 S1); $255 million = 2571 - 2316 (inputs: 2,571 S1, 2,316 S1); $416 million = 1842 - 1426 (inputs: 1,842 S1, 1,426 S1); 57.5% = 4392 / 7640 (inputs: 4,392 S1, 7,640 S1); 42.3% = 2875 / 6797 (inputs: 2,875 S1, 6,797 S1); 60.6% = 1558 / 2571 (inputs: 1,558 S5, 2,571 S1); 53.2% = (5 + 6) / 2 / ((10.325 + 10.365) / 2) (inputs: $5 S1, $6 billion S1, $10.325 S1, $10.365 billion S1); ~9.5% = (1842 - 1426) / 4392 (inputs: 1,842 S1, 1,426 S1, 4,392 S1); ~14.1% = (3962 - 3344) / 4392 (inputs: 3,962 S1, 3,344 S1, 4,392 S1); 10.2% = (2442 - 2215) / 2215 (inputs: 2,442 S1, 2,215 S1); 19.0% = 465 / 2442 (inputs: 465 S1, 2,442 S1); 80% = 100 - 20 (inputs: 20 % S5); 28.1% = 129 / 459 (inputs: $129 million S5, $459 million S5); 0.34 times = (3027 - 1547) / 4392 (inputs: 3,027 S1, 1,547 S1, 4,392 S1); $1,480 million = 3027 - 1547 (inputs: 3,027 S1, 1,547 S1); 168.2% = (3661 - 1365) / 1365 (inputs: 3,661 S10, 1,365 S10); 24.2% = 152 / 627 (inputs: $152 million S7, $627 million S7); 6.8 times = 75.3 / 11 (inputs: 75.3 S11, 11 S11); 70.3% = 52.95 / 75.3 (inputs: 52.95 S11, 75.3 S11); 21.7% = 6.05 / 27.9 (inputs: 6.05 S11, 27.9 S11); $2,442.5 million = 2571 * 0.95 (inputs: 2,571 S1); $536.5 million = 600 - 2571 * 0.05 * (600 - 474) / (2571 - 2316) (inputs: 600 S1, 2,571 S1, 474 S1, 2,316 S1); 22.0% (est.) = (600 - 2571 * 0.05 * (600 - 474) / (2571 - 2316)) / (2571 * 0.95) (inputs: 600 S1, 2,571 S1, 474 S1, 2,316 S1); $471.5 million = 600 - 2571 * 0.05 (inputs: 600 S1, 2,571 S1); 19.3% (est.) = (600 - 2571 * 0.05) / (2571 * 0.95) (inputs: 600 S1, 2,571 S1); $545.2 million = 600 - 548 * 0.1 (inputs: 600 S1, 548 S1); 21.2% (est.) = (600 - 548 * 0.1) / 2571 (inputs: 600 S1, 548 S1, 2,571 S1); $5 billion = 5000 / 1000 (inputs: $5,000 S2); $7 billion = 7000 / 1000 (inputs: 7,000 S2); $2,571 million = 2571 (inputs: 2,571 S1); $4,392 million = 4392 (inputs: 4,392 S1); $7,640 million = 7640 (inputs: 7,640 S1); $2,875 million = 2875 (inputs: 2,875 S1); $1,558 million = 1558 (inputs: 1,558 S5); $2,215 million = 2215 (inputs: 2,215 S1); $2,442 million = 2442 (inputs: 2,442 S1); $465 million = 465 (inputs: 465 S1); $422 million = 422 (inputs: 422 S1); $1,826 million = 1826 (inputs: 1,826 S1); $801 million = 801 (inputs: 801 S1); $5,399 million = 5399 (inputs: 5,399 S1); $3,661 million = 3661 (inputs: 3,661 S10); $1,365 million = 1365 (inputs: 1,365 S10); $25,217 million = 25217 (inputs: 25,217 S1); $21,417 million = 21417 (inputs: 21,417 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_54190397c4d8086b","title":"Equinix: the interconnection franchise turns builder","subtitle":"Record bookings and a $15.9 billion contracted backlog have lifted 2026 capital spending to $5 to $6 billion, with joint-venture partners carrying the hyperscale halls.","punchline":"Equinix now spends more than half of every revenue dollar on new capacity; the bet pays only if interconnection keeps compounding and partners keep funding the big halls, because its own free cash flow no longer does.","tier":"standard","as_of":"2026-12-03","byline":"Faraday Intelligence","thesis":"Equinix has turned from a self-funding interconnection franchise into a builder. It raised 2026 capital spending guidance from $3.655 to $4.155 billion in February to $5 to $6 billion, and lifted its 2027 to 2029 range to $5 billion to $7 billion a year, to meet record bookings and a $15.9 billion contracted backlog. Extra revenue still earns about 49 cents of operating income per dollar, but nine-month free cash flow was negative $801 million, so debt and xScale partners now carry the growth.","logo":null,"tiles":[{"value":"$533 million","label":"Record annualized gross bookings in the third quarter of 2026, up 35% year over year","cites":["S1"]},{"value":"$15.9 billion","label":"Remaining performance obligations at the end of September 2026; about 65% expected within two years","cites":["S5"]},{"value":"$5 to $6 billion","label":"Total 2026 capital expenditure guidance, raised from $3.655 to $4.155 billion in February","cites":["S1","S4"]},{"value":"57.5%","label":"Capital spending as a share of revenue, first nine months of 2026 (derived: $4,392 million over $7,640 million)","cites":["S1"]}],"sections":[{"heading":"The order book","kicker":"Bookings set a record and the contracted backlog equals about one and a half years of 2026 revenue guidance, but it is a book of short, renewing retail contracts, not hyperscale take-or-pay volume.","paragraphs":[{"text":"Equinix's demand evidence is its bookings line, and it is accelerating. Annualized gross bookings reached a record $533 million in the third quarter of 2026, up 35% year over year, and $1.3 billion over the first nine months, up 23%. The company attributes the gain to robust demand and strengthening pricing, and it has raised full-year guidance for the third consecutive quarter. Monthly recurring revenue has now grown by double digits for four consecutive quarters, which is the steadiest sign that the demand is recurring rather than one-off.","cites":["S1","S5"]},{"text":"The backlog is large but contractual in a colocation sense, not in a hyperscale take-or-pay sense. Remaining performance obligations were approximately $15.9 billion at the end of September, with about 65% expected to be recognized as revenue over the next two years. Most contracts have an initial term of one to five years and then renew automatically in one-year increments, so the figure describes a book of short, renewing retail contracts rather than a multi-decade commitment from a handful of buyers. No source here publishes a minimum purchase obligation from any single customer, and this briefing does not treat the backlog as a floor.","cites":["S5"]},{"text":"AI is now a large share of the new business. In the first quarter Equinix said approximately 60% of its largest deals were AI-related, record annualized presales reached approximately $140 million, and eight of the top 10 AI model providers and four of the top five neoclouds were expanding with it. Those are the company's own characterisations, not audited counts. The second quarter added a record 9,700 net interconnections, and the company had 52 projects underway across 33 markets.","cites":["S3","S2"]},{"text":"Utilization says the new capacity is needed rather than speculative. Cabinet utilization was approximately 78% at the end of September, the same as a year earlier, even as Equinix accelerated delivery: nearly 40% more cabinets are planned for delivery in 2026 than it first anticipated. New IBX data centers are being built to support power and cooling needs twice those of earlier sites, which raises the electrical and thermal content of every new hall and, with it, the capital each cabinet consumes.","cites":["S5","S1"]}]},{"heading":"The numbers","kicker":"Third-quarter revenue grew 11% and operating income 27%; the quarterly line is lumpy because joint-venture fees flattered the second quarter and an atNorth fee the third.","paragraphs":[{"text":"Third-quarter revenue was $2.571 billion, up 11% as reported and 12% on a normalized and constant currency basis. Operating income rose 27% to $600 million, and adjusted EBITDA rose 15% to $1.321 billion, a 51% margin. Net income attributable to common stockholders rose 31% to $489 million, helped by a non-recurring fee earned on the atNorth joint venture investment. AFFO, the cash-earnings measure REITs report, was $1.156 billion, or $11.64 per share, up 20% and 18% as reported.","cites":["S1"]},{"text":"The quarterly line is lumpy because Equinix earns fees from its joint ventures. Second-quarter revenue of $2.625 billion, up 16%, included one-time xScale fees and produced a record adjusted EBITDA margin of 53%; third-quarter revenue then dipped back. Recurring revenue is the cleaner series: it rose from $2,215 million to $2,442 million year over year in the third quarter, growth of about 10.2% (derived), which is the rate the capital program ultimately has to sustain.","cites":["S2","S1"]},{"text":"Interconnection is the franchise. Worldwide interconnection revenue was $465 million in the quarter against $422 million a year earlier, growth of 10% on both an as-reported and a constant currency basis, with Fabric, the software-defined interconnection service, up 24%. Interconnection is about 19.0% of recurring revenue (derived). In our view it is the line least exposed to hyperscale price competition, because a cross-connect inside a dense exchange has no easy substitute in a building down the road.","cites":["S1"]},{"text":"Guidance has moved up every quarter. Full-year 2026 revenue is now guided to $10.325 to $10.365 billion, growth of approximately 12%, with adjusted EBITDA of $5.290 to $5.330 billion at a margin of approximately 51% and AFFO of $4.340 to $4.380 billion. For comparison, fiscal 2025 revenue was $9.217 billion and adjusted EBITDA $4.530 billion, a 49% margin, so the margin is expanding while the company builds.","cites":["S1","S4"]}]},{"heading":"Unit economics: a 49% incremental margin, financed by others","kicker":"Each extra revenue dollar earns about 49 cents of operating income, but capital spending now runs at 57.5% of revenue and the nine-month pre-tax return on it is about 9.5% (estimate).","paragraphs":[{"text":"The increment is highly profitable. Operating income rose $126 million on $255 million of extra third-quarter revenue, an incremental operating margin of 49.4% (derived), and 49.3% over nine months (derived). On adjusted EBITDA, which adds back depreciation, the third-quarter incremental margin is 67.8% (derived). The blended operating margin rose from 20.5% to 23.3% (derived) in a year, so scale is visibly working through the cost base.","cites":["S1"]},{"text":"Capital intensity is the problem. Purchases of property, plant and equipment were $4,392 million in the first nine months against $2,875 million a year earlier, 57.5% of revenue (derived) against 42.3% (derived). Third-quarter segment capital expenditure was $1,558 million, about 60.6% of revenue (derived). Full-year guidance of $5 to $6 billion is about 53.2% of the revenue guidance midpoint (derived), and the 2027 to 2029 outlook of $5 billion to $7 billion a year excludes xScale joint-venture investment and real estate. Recurring capital expenditure is only about 3% of revenue, so almost all of the spending is growth capital.","cites":["S1","S5","S2"]},{"text":"The return on that capital is the open question. Nine-month operating income rose $416 million year over year on $4,392 million of capital spending, a pre-tax incremental return of about 9.5% (estimate; same-period basis, before tax, and much of the spend is not yet earning). Measured on adjusted EBITDA the figure is about 14.1% (estimate). Against that, Equinix says its stabilized assets generate attractive 26% cash-on-cash returns, with stabilized revenue up 9% in the first quarter. The gap between mature sites and the new increment is mostly timing, because halls built in 2026 fill over several years. No cost of capital appears in the sources, so this briefing makes no accretion claim.","cites":["S1","S3"]},{"text":"Partners carry the hyperscale end. Equinix holds 20% of each xScale joint venture and an effective 25% of AMER 3, so partners fund about 80% (derived) of the halls in those vehicles. In January it sold the Hampton, Georgia campus to AMER 3 for $459 million of total consideration, of which $129 million was cash, $184 million receivables and $146 million retained equity, and booked a $19 million gain; it described the contribution as a first step to deploying $15 billion of capital with its JV partners. Retail colocation, by contrast, is funded on Equinix's own balance sheet: nine-month free cash flow was negative $801 million and senior notes raised $5,399 million.","cites":["S5","S4","S1"]}]},{"heading":"Capacity and the value chain","kicker":"Equinix plays the meet-me room and the retail hall, rents hyperscale shells through partners, and is now paying for grid power to get campuses built.","paragraphs":[{"text":"The footprint is 282 data centers, including 24 xScale data centers, across 77 markets. In 2025 Equinix delivered 23,250 retail cabinets and 90+ MW of xScale capacity, had 52 major expansion projects underway at year end and added approximately 1 GW to its powered land under control, which is the raw material for the next decade of building.","cites":["S5","S4"]},{"text":"Power is becoming part of the product. In Georgia, Equinix agreed to fund all grid infrastructure costs associated with its Hampton project through a 20-year commitment, and in Texas it cited more than $1.6 billion of long-term investment while backing state standards on grid costs and water. It has run Bloom Energy fuel cells across operating data centers for about a decade under long-term financing, and in Singapore it powered on SG6, its sixth IBX there and the first built under the government's call-for-application process.","cites":["S1","S15","S14"]},{"text":"Through atNorth it has bought into a Nordic high-density platform without consolidating it. Equinix contributed $869 million for approximately 34% of a joint venture that acquired atNorth alongside CPP Investments, in what the trade press reported as a US$ 4 billion acquisition. The preference shares carry a cumulative 12% annual dividend, and Equinix has committed to lease a minimum level of atNorth capacity by the end of 2030, an amount the company says is not currently determinable.","cites":["S5","S12"]}]},{"heading":"The wallet: what each layer earns","kicker":"","paragraphs":[{"text":"The profit pool splits three ways. Retail colocation and interconnection is Equinix's core: $1,826 million of colocation and $465 million of interconnection revenue in the third quarter. American Tower's Data Centers segment, the closest listed peer in that layer, guides 2026 property revenue to $1,218 million to $1,228 million, growth of 16.1% at the midpoint. Hyperscale and AI capacity is a faster pool: Digital Realty reported $1.9 billion of quarterly revenue, up 21%, Applied Digital $341.9 million, up 322%, and Iron Mountain leased 102 megawatts of data center capacity in its quarter. Compute, the layer the halls ultimately serve, is larger again: CoreWeave's third-quarter revenue was $3,661 million.","cites":["S1","S6","S7","S8","S9","S10"]},{"text":"No source gives Equinix's revenue per megawatt or its content per AI rack, so the per-unit cell is left unsized. The sources do show the direction of travel: new IBX halls are built for twice the power and cooling of earlier ones, and Digital Realty, the nearest hyperscale rival, booked a record $152 million in its 0-1 megawatt plus interconnection category, about 24.2% of its $627 million share of bookings (derived), with renewal rents up 11.8% on a cash basis. The retail and interconnection layer is no longer Equinix's alone.","cites":["S5","S7"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"Grouped by layer, Equinix grows at roughly the pace of its retail peers and well behind the hyperscale and AI builders. Its 12% normalized and constant currency revenue growth compares with 16.3% cash revenue growth in American Tower's Data Centers segment. In the hyperscale and AI layer, Digital Realty grew 21%, Iron Mountain 12.8% organically across the whole company, Applied Digital 322% and CoreWeave about 168.2% (derived). The comparison is not like for like: segments differ, Iron Mountain is mostly a storage business, and Applied Digital's fiscal quarter ended in August. Equinix is the slower, higher-margin compounder in a fast-moving field, which is exactly what its stabilized returns describe.","cites":["S1","S6","S7","S8","S9","S10","S3"]}]},{"heading":"Market dynamics","kicker":"Coverage of Equinix rose about sevenfold from January to November, and operating news, not share-price chatter, drove most of it.","paragraphs":[{"text":"Faraday's weighted signal measures how much tier-weighted coverage Equinix draws each month. It rose from 11.0 in January to 75.3 in November, about 6.8 times (derived), with a September peak of 72.25 before November's high. Operating news about contracts, capacity and results accounted for 52.95 of November's weight, about 70.3% (derived), against 14.55 for market commentary on the share price, ratings and analysts.","cites":["S11"]},{"text":"The market's read and the operating record move together here. Market commentary rose from 2.0 in January to 14.55 in November but peaked at about 21.7% of the monthly weight, in February (derived). The trade press framed the third quarter as record bookings pushing Equinix to raise 2026 guidance again, and the atNorth deal as a US$ 4 billion acquisition alongside CPP Investments. The sources contain no share price or valuation data, so this briefing does not judge whether the market has priced the capital program.","cites":["S11","S13","S12"]}]}],"figures":[{"type":"agreements_timeline","title":"Joint ventures, financing and power commitments, 2026","caption":"Each row starts in the month Equinix disclosed or completed it. Values are as disclosed; no minimum purchase or lease amount is published for any of them.","cites":["S1","S5","S12"],"rows":[{"who":"AMER 3 xScale joint venture: Hampton campus sale","date":"2026-01","value":"$459 million total consideration","note":"$129 million cash, $184 million receivables and $146 million retained equity","start":null,"end":null,"kind":"contract"},{"who":"Revolving credit facility","date":"2026-07","value":"$5.5 billion","note":"Replaced the $4.0 billion facility","start":null,"end":null,"kind":"contract"},{"who":"atNorth joint venture with CPP Investments","date":"2026-09","value":"$869 million for approximately 34%","note":"Cumulative 12% preference dividend; minimum lease commitment by the end of 2030, amount not determinable","start":null,"end":null,"kind":"capex"},{"who":"Senior notes, first three quarters","date":"2026-09","value":"$5.4 billion","note":"US and Canadian dollar notes due between 2029 and 2036","start":null,"end":null,"kind":"contract"},{"who":"Asia-Pacific 4 joint venture","date":"2026-10","value":"$133 million for 10%","note":"Purchase of 10% of the ownership interests","start":null,"end":null,"kind":"capex"},{"who":"Georgia grid infrastructure commitment, Hampton","date":"2026-10","value":"Not disclosed","note":"Equinix funds all grid infrastructure costs through a 20-year commitment","start":null,"end":null,"kind":"capex"}]},{"type":"financials","title":"Equinix revenue and net income, by quarter","caption":"$ millions, GAAP, as reported in each quarter's results release; net income is net income attributable to common stockholders. The second quarter of 2026 includes one-time xScale fees and the third quarter a non-recurring atNorth fee.","labels":{"series":{"sales":"Revenue","net_income":"Net income attributable"},"margin":"net income margin"},"cites":["S1","S2","S3","S4"],"rows":[{"period":"Q1 2025","sales":2225,"net_income":343},{"period":"Q2 2025","sales":2256,"net_income":368},{"period":"Q3 2025","sales":2316,"net_income":374},{"period":"Q4 2025","sales":2420,"net_income":265},{"period":"Q1 2026","sales":2444,"net_income":415},{"period":"Q2 2026","sales":2625,"net_income":479},{"period":"Q3 2026","sales":2571,"net_income":489}]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: operating margin on the base, on the increment and blended, third quarters. Centre: nine-month capital spending against operating cash flow left after dividends. Right: operating income (in the net income column) under three stress cases (estimates).","method":"GAAP operating income and revenue from the third-quarter 2026 release. Capital spending is purchases of other property, plant and equipment; funding is net cash from operating activities less dividends paid, nine months. Absorption cuts operating income at the 49.4% incremental margin, by the full revenue loss with costs held fixed, or by a 10% rise in quarterly depreciation.","labels":{"funding":"Operating cash flow after dividends","series":{"sales":"Revenue","net_income":"Operating income"},"margin":"operating margin"},"cites":["S1"],"rows":[{"panel":"margin","label":"Q3 2025, base","value":"20.5%","kind":"derived"},{"panel":"margin","label":"Year-over-year increment","value":"49.4%","kind":"derived"},{"panel":"margin","label":"Q3 2026, blended","value":"23.3%","kind":"derived"},{"panel":"capital","role":"capex","label":"Capital spending, nine months 2026","value":"$4,392 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Operating cash flow after dividends, nine months 2026","value":"$1,480 million","kind":"derived"},{"panel":"absorption","label":"Q3 2026, actual","sales":"$2,571 million","net_income":"$600 million","margin":"23.3%","kind":"reported"}]},{"type":"where_they_play","title":"Where Equinix plays on a data center campus","caption":"Equinix owns the exchange and the retail hall, holds minority stakes in hyperscale shells, and increasingly funds the power train; compute and long-haul networks are its customers.","cites":["S1","S3","S5","S15"],"rows":[{"area":"meet_me","role":"plays","label":"Interconnection and Fabric","note":"$465 million of interconnection revenue in the third quarter of 2026; Fabric revenue up 24%."},{"area":"rack_row","role":"plays","label":"Retail colocation","note":"Cabinet utilization approximately 78%; nearly 40% more cabinets planned for 2026 delivery."},{"area":"building_shell","role":"plays","label":"xScale joint-venture halls","note":"20% stakes, partners fund the rest; 24 xScale data centers in the footprint."},{"area":"power_train","role":"plays","label":"Grid funding and onsite power","note":"Funds all grid infrastructure costs for Hampton through a 20-year commitment; Bloom fuel cells for a decade."},{"area":"cooling","role":"plays","label":"High-density power and cooling","note":"New IBX halls built for power and cooling needs twice those of earlier sites."},{"area":"compute","role":"adjacent","label":"AI model providers and neoclouds","note":"Eight of the top 10 AI model providers are expanding with Equinix; it does not own the compute."},{"area":"carrier_longhaul","role":"adjacent","label":"Network and cloud providers","note":"They buy interconnection inside Equinix exchanges; the long-haul routes are theirs."}]},{"type":"profit_pool","title":"Where the data center profit sits, and what AI inference changes","caption":"Latest reported quarter, USD, revenue rather than profit because the REIT peers do not report segment operating profit; American Tower's line is its own 2026 outlook. In this briefing the passive layer is retail colocation and interconnection and active/system is hyperscale and AI capacity. Revenue per megawatt for Equinix is not sized: no source gives it.","method":"Revenue from each company's release; Applied Digital's quarter is its fiscal first quarter to 31 August 2026.","labels":{"layers":{"passive":"Retail colocation and interconnection","active_system":"Hyperscale and AI capacity","compute":"Compute"},"shift":"AI inference and liquid cooling"},"cites":["S1","S6","S7","S9","S10"],"rows":[{"layer":"passive","item":"Equinix colocation, quarter revenue","value":"$1,826 million","unit":"USD","kind":"reported","cpo_effect":"Equinix pitches its exchanges for AI inference traffic; Fabric revenue grew 24%"},{"layer":"passive","item":"Equinix interconnection, quarter revenue","value":"$465 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"American Tower Data Centers, 2026 property revenue outlook","value":"$1,218 million to $1,228 million (company est.)","unit":"USD","kind":"company_estimate","cpo_effect":""},{"layer":"active_system","item":"Digital Realty, quarter revenue","value":"$1.9 billion","unit":"USD","kind":"reported","cpo_effect":"Liquid-cooled AI halls favour large campuses, which Equinix reaches through partner-funded joint ventures"},{"layer":"active_system","item":"Applied Digital, fiscal quarter revenue","value":"$341.9 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"CoreWeave, quarter revenue","value":"$3,661 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Equinix revenue per MW of AI capacity","value":"Not sized: no source gives Equinix's revenue per megawatt","unit":"USD per MW","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter, year-over-year growth in reporting currency. Layers: passive here means retail colocation and interconnection; active/system means hyperscale, AI capacity and AI cloud. Segments and fiscal periods differ, so the comparison is not like for like.","method":"Organic or constant-currency growth where given; Equinix uses its normalized and constant currency rate and Iron Mountain its organic rate. American Tower's is Data Centers cash revenue growth. CoreWeave's growth is derived from its revenue table.","labels":{"layers":{"passive":"Retail colocation and interconnection","active_system":"Hyperscale and AI capacity"}},"cites":["S1","S6","S7","S8","S9","S10"],"rows":[{"company":"Equinix","segment":"Company","layer":"passive","currency":"USD","growth":12,"growth_basis":"organic","revenue":"$2.571 billion","note":"Normalized and constant currency; 11% as reported"},{"company":"American Tower","segment":"Data Centers","layer":"passive","currency":"USD","growth":16.3,"growth_basis":"reported","note":"Cash revenue growth"},{"company":"Digital Realty","segment":"Company","layer":"active_system","currency":"USD","growth":21,"growth_basis":"reported","revenue":"$1.9 billion"},{"company":"Iron Mountain","segment":"Company","layer":"active_system","currency":"USD","growth":12.8,"growth_basis":"organic","revenue":"$2.0 billion","note":"Whole company, mostly storage; 13.5% reported"},{"company":"Applied Digital","segment":"Company","layer":"active_system","currency":"USD","growth":322,"growth_basis":"reported","revenue":"$341.9 million","note":"Fiscal quarter ended in August"},{"company":"CoreWeave","segment":"Company","layer":"active_system","currency":"USD","growth":168.2,"growth_basis":"reported","revenue":"$3,661 million","note":"Growth derived from $3,661 million against $1,365 million"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.","cites":["S11"],"rows":[{"month":"2026-01","raw":15,"weighted":11,"by_theme":{"operating":9,"market":2,"other":0}},{"month":"2026-02","raw":41,"weighted":27.9,"by_theme":{"operating":18.85,"market":6.05,"other":3}},{"month":"2026-03","raw":41,"weighted":26.95,"by_theme":{"operating":22.4,"market":0.75,"other":3.8}},{"month":"2026-04","raw":56,"weighted":28.8,"by_theme":{"operating":24.4,"market":3.4,"other":1}},{"month":"2026-05","raw":47,"weighted":27.4,"by_theme":{"operating":19.8,"market":4.75,"other":2.85}},{"month":"2026-06","raw":54,"weighted":39.75,"by_theme":{"operating":31.7,"market":4.25,"other":3.8}},{"month":"2026-07","raw":89,"weighted":56.75,"by_theme":{"operating":45.95,"market":4.4,"other":6.4}},{"month":"2026-08","raw":98,"weighted":56.7,"by_theme":{"operating":43.3,"market":7.2,"other":6.2}},{"month":"2026-09","raw":123,"weighted":72.25,"by_theme":{"operating":52.65,"market":10.15,"other":9.45}},{"month":"2026-10","raw":101,"weighted":61.2,"by_theme":{"operating":38.75,"market":7.85,"other":14.6}},{"month":"2026-11","raw":136,"weighted":75.3,"by_theme":{"operating":52.95,"market":14.55,"other":7.8}}]}],"take":{"position":"We think Equinix is making the right bet for its franchise but has given up its self-funding status to make it: a 49% incremental margin and 26% stabilized returns justify the build, while negative free cash flow and rising debt make the fill rate of the new halls the whole case.","basis":"Third-quarter 2026 bookings of $533 million, up 35%; remaining performance obligations of $15.9 billion; 2026 capital guidance raised to $5 to $6 billion; nine-month free cash flow of negative $801 million; stabilized cash-on-cash returns of 26%. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Equinix will build large halls for you, but increasingly through xScale joint ventures in which it holds 20%, so the counterparty is a partner-funded vehicle rather than Equinix's own balance sheet. Its Georgia arrangement, funding all grid infrastructure costs through a 20-year commitment, is a precedent worth asking for in other power-constrained metros.","cites":["S5","S1"]},{"persona":"institutional_investors","implication":"Read AFFO per share, guided to $43.71 to $44.11 for 2026, against capital spending of $5 to $6 billion and nine-month free cash flow of negative $801 million. The 2027 to 2029 outlook targets 9-12% annual AFFO per share growth, which needs the new halls to approach the 26% stabilized return; the nine-month pre-tax increment is about 9.5% (estimate).","cites":["S1","S2","S3"]},{"persona":"competing_vendors","implication":"Rivals should expect Equinix to defend interconnection, $465 million a quarter and growing 10%, while competing for hyperscale capacity through partners. Digital Realty's record $152 million of small-deployment and interconnection bookings shows the retail layer is contested, and Equinix's plan for nearly 40% more cabinet deliveries in 2026 will add supply in its core metros.","cites":["S1","S7"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating margin, Q3 2026 against Q3 2025","value":"49.4%","kind":"derived","formula":"(600 - 474) / (2,571 - 2,316)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental operating margin, first nine months of 2026 against 2025","value":"49.3%","kind":"derived","formula":"(1,842 - 1,426) / (7,640 - 6,797)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental adjusted EBITDA margin, Q3 2026 against Q3 2025","value":"67.8%","kind":"derived","formula":"(1,321 - 1,148) / (2,571 - 2,316)","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to revenue, first nine months of 2026","value":"57.5%","kind":"derived","formula":"4,392 / 7,640; it was 42.3% in the same period of 2025","cites":["S1"]},{"key":"capex_to_sales","label":"Segment capital expenditure to revenue, Q3 2026","value":"60.6%","kind":"derived","formula":"1,558 / 2,571","cites":["S1","S5"]},{"key":"capex_to_sales","label":"2026 total capital guidance midpoint to revenue guidance midpoint","value":"53.2%","kind":"derived","formula":"midpoint of $5 to $6 billion over midpoint of $10,325 to $10,365 million","cites":["S1"]},{"key":"capex_to_sales","label":"Recurring capital expenditure guidance, share of 2026 revenue","value":"~3%","kind":"reported","formula":"","cites":["S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return on capital spending, first nine months of 2026","value":"~9.5%","kind":"estimate","formula":"(1,842 - 1,426) / 4,392; nine-month gain in operating income over nine-month capital spending, same-period basis, before tax, with much of the spend not yet earning","cites":["S1"]},{"key":"incremental_roic","label":"The same, on adjusted EBITDA","value":"~14.1%","kind":"estimate","formula":"(3,962 - 3,344) / 4,392; before depreciation and tax","cites":["S1"]},{"key":"other","label":"Cash-on-cash return on stabilized assets, as reported for Q1 2026","value":"26%","kind":"reported","formula":"","cites":["S3"]},{"key":"customer_funding","label":"Partners' share of xScale joint-venture equity","value":"80%","kind":"derived","formula":"100 - 20; Equinix holds 20% of each xScale joint venture and an effective 25% of AMER 3","cites":["S5"]},{"key":"customer_funding","label":"Cash share of the $459 million Hampton sale consideration","value":"28.1%","kind":"derived","formula":"129 / 459; the rest was receivables and retained equity","cites":["S5"]},{"key":"other","label":"Operating cash flow after dividends over capital spending, first nine months of 2026","value":"0.34 times","kind":"derived","formula":"(3,027 - 1,547) / 4,392","cites":["S1"]}],"absorption":[{"scenario":"Revenue -5% against Q3 2026, operating income falls at the incremental margin","sales":"$2,442.5 million","net_income":"$536.5 million","margin":"22.0% (est.)","kind":"estimate"},{"scenario":"Revenue -5% against Q3 2026, costs held fixed","sales":"$2,442.5 million","net_income":"$471.5 million","margin":"19.3% (est.)","kind":"estimate"},{"scenario":"Depreciation +10% against Q3 2026, revenue unchanged","sales":"$2,571 million","net_income":"$545.2 million","margin":"21.2% (est.)","kind":"estimate"}],"verdict":"On the evidence the build looks value-accretive at maturity but not yet in cash. Extra revenue earns a 49.4% incremental operating margin and stabilized sites return 26% cash-on-cash, yet capital spending runs at 57.5% of revenue and the nine-month pre-tax return on it is about 9.5% (estimate). No cost of capital appears in the sources, so this briefing makes no accretion claim. The proof would be recurring revenue growth holding near 10% as the 2026 halls open, with free cash flow turning positive without new senior notes.","cites":["S1","S3"]},"change_view":[{"title":"AI demand bypasses the metro exchange","text":"If AI inference concentrates in large self-built or wholesale campuses rather than in metro interconnection hubs, Equinix would carry five to six billion dollars a year of capital without the interconnection growth that justifies it. Our estimate: revenue 5% below the third-quarter level, falling at the 49.4% incremental margin, would cut quarterly operating income from $600 million to about $536.5 million."},{"title":"Costs stay while revenue slips","text":"Data centers carry largely fixed costs. If revenue fell 5% with costs held, the third-quarter operating margin would drop from 23.3% to about 19.3% (estimate), and the nine-month free cash flow deficit of $801 million would widen with no cut to growth capital."},{"title":"Depreciation and interest arrive before revenue","text":"New halls depreciate from the day they open. A 10% rise in quarterly depreciation before matching revenue would take operating income to about $545.2 million (estimate), while debt principal, already up from $21,417 million to $25,217 million in nine months, keeps rising to fund the program."}],"watch":[{"when":"End of fiscal 2026","date":"2026-12-31","estimated":false,"trigger":"Whether total capital spending lands inside the $5 to $6 billion guidance and the fourth-quarter adjusted EBITDA margin inside 49-50%.","cites":["S1"]},{"when":"Mid-February 2027, fourth-quarter 2026 results and 2027 guidance","date":"2027-02-11","estimated":true,"trigger":"Whether fourth-quarter revenue lands within the $2.684 to $2.724 billion guidance, and where 2027 capital guidance sits within the $5,000 - 7,000 million annual outlook.","cites":["S1","S2"]},{"when":"Late April 2027, first-quarter 2027 results","date":"2027-04-29","estimated":true,"trigger":"Whether first-quarter bookings beat the $378 million of a year earlier and whether stabilized returns hold at 26%.","cites":["S3"]},{"when":"End of 2030, atNorth lease commitment","date":"2030-12-31","estimated":false,"trigger":"The deadline by which Equinix has committed to lease a minimum level of atNorth capacity; watch for the amount once locations and terms are final.","cites":["S5"]}],"sources":[{"id":"S1","title":"Equinix third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000178/a991eqix-q326xpr.htm","date":"2026-10-28","tier":"VRF","used_for":"Third-quarter 2026 results, bookings, guidance, statements of operations and cash flows, segment revenue, power commitments"},{"id":"S2","title":"Equinix second quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000145/a991eqix-q226xpr.htm","date":"2026-07-29","tier":"VRF","used_for":"Second-quarter 2026 results and the 2027 to 2029 long-term outlook"},{"id":"S3","title":"Equinix first quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000089/eqix-q126xpr.htm","date":"2026-04-29","tier":"VRF","used_for":"First-quarter 2026 results, stabilized returns, AI deal mix"},{"id":"S4","title":"Equinix fourth quarter and fiscal 2025 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000030/february112026pressrelease-.htm","date":"2026-02-11","tier":"VRF","used_for":"Fiscal 2025 results, initial 2026 capital guidance, 2025 capacity delivered, xScale capital program"},{"id":"S5","title":"Equinix quarterly report for the period ended 30 September 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm","date":"2026-10-28","tier":"VRF","used_for":"Remaining performance obligations, joint ventures, segment capital expenditure, footprint, utilization, financing"},{"id":"S6","title":"American Tower third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1053507/000105350726000154/pressreleaseq32026.htm","date":"2026-10-27","tier":"VRF","used_for":"Peer: Data Centers segment growth and outlook"},{"id":"S7","title":"Digital Realty third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1297996/000110465926120212/dlr-ex99d1.htm","date":"2026-10-29","tier":"VRF","used_for":"Peer: revenue, growth, bookings and renewal spreads"},{"id":"S8","title":"Iron Mountain third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1020569/000102056926000081/q32026earningspressrelea.htm","date":"2026-11-05","tier":"VRF","used_for":"Peer: revenue, organic growth and data center leasing"},{"id":"S9","title":"Applied Digital fiscal first quarter 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apldq127earningsrelease.htm","date":"2026-10-07","tier":"VRF","used_for":"Peer: revenue and growth"},{"id":"S10","title":"CoreWeave third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm","date":"2026-11-10","tier":"VRF","used_for":"Peer: revenue and backlog"},{"id":"S11","title":"Faraday evidence pack: Equinix, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/171ba5dd-550e-4f15-81b6-a0751baad653","date":"2026-12-03","tier":"VRF","used_for":"Weighted signal velocity (counts only)"},{"id":"S12","title":"W.Media: CPP Investments and Equinix complete US$ 4 billion acquisition of atNorth","url":"https://w.media/cpp-investments-and-equinix-complete-us-4-billion-acquisition-of-atnorth/","date":"2026-09-03","tier":"SRC","used_for":"atNorth transaction size and partner"},{"id":"S13","title":"W.Media: Record bookings push Equinix to raise 2026 guidance again","url":"https://w.media/record-bookings-push-equinix-to-raise-2026-guidance-again/","date":"2026-10-29","tier":"SRC","used_for":"Trade press read of the third quarter"},{"id":"S14","title":"Frontier Enterprise: Equinix powers on sixth IBX data centre in Singapore","url":"https://www.frontier-enterprise.com/equinix-powers-on-sixth-ibx-data-centre-in-singapore/","date":"2026-11-11","tier":"SRC","used_for":"SG6 opening"},{"id":"S15","title":"POWER Magazine: Bloom Energy and Equinix, a decade of distributed fuel cell power","url":"https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/","date":"2026-12-01","tier":"SRC","used_for":"Onsite fuel cell deployment and financing"}],"derived":[{"value":"49.4%","formula":"(600 - 474) / (2571 - 2316)","inputs":[{"value":"600","source":"S1"},{"value":"474","source":"S1"},{"value":"2,571","source":"S1"},{"value":"2,316","source":"S1"}]},{"value":"49.3%","formula":"(1842 - 1426) / (7640 - 6797)","inputs":[{"value":"1,842","source":"S1"},{"value":"1,426","source":"S1"},{"value":"7,640","source":"S1"},{"value":"6,797","source":"S1"}]},{"value":"67.8%","formula":"(1321 - 1148) / (2571 - 2316)","inputs":[{"value":"1,321","source":"S1"},{"value":"1,148","source":"S1"},{"value":"2,571","source":"S1"},{"value":"2,316","source":"S1"}]},{"value":"20.5%","formula":"474 / 2316","inputs":[{"value":"474","source":"S1"},{"value":"2,316","source":"S1"}]},{"value":"23.3%","formula":"600 / 2571","inputs":[{"value":"600","source":"S1"},{"value":"2,571","source":"S1"}]},{"value":"$126 million","formula":"600 - 474","inputs":[{"value":"600","source":"S1"},{"value":"474","source":"S1"}]},{"value":"$255 million","formula":"2571 - 2316","inputs":[{"value":"2,571","source":"S1"},{"value":"2,316","source":"S1"}]},{"value":"$416 million","formula":"1842 - 1426","inputs":[{"value":"1,842","source":"S1"},{"value":"1,426","source":"S1"}]},{"value":"57.5%","formula":"4392 / 7640","inputs":[{"value":"4,392","source":"S1"},{"value":"7,640","source":"S1"}]},{"value":"42.3%","formula":"2875 / 6797","inputs":[{"value":"2,875","source":"S1"},{"value":"6,797","source":"S1"}]},{"value":"60.6%","formula":"1558 / 2571","inputs":[{"value":"1,558","source":"S5"},{"value":"2,571","source":"S1"}]},{"value":"53.2%","formula":"(5 + 6) / 2 / ((10.325 + 10.365) / 2)","inputs":[{"value":"$5","source":"S1"},{"value":"$6 billion","source":"S1"},{"value":"$10.325","source":"S1"},{"value":"$10.365 billion","source":"S1"}]},{"value":"~9.5%","formula":"(1842 - 1426) / 4392","inputs":[{"value":"1,842","source":"S1"},{"value":"1,426","source":"S1"},{"value":"4,392","source":"S1"}]},{"value":"~14.1%","formula":"(3962 - 3344) / 4392","inputs":[{"value":"3,962","source":"S1"},{"value":"3,344","source":"S1"},{"value":"4,392","source":"S1"}]},{"value":"10.2%","formula":"(2442 - 2215) / 2215","inputs":[{"value":"2,442","source":"S1"},{"value":"2,215","source":"S1"}]},{"value":"19.0%","formula":"465 / 2442","inputs":[{"value":"465","source":"S1"},{"value":"2,442","source":"S1"}]},{"value":"80%","formula":"100 - 20","inputs":[{"value":"20 %","source":"S5"}]},{"value":"28.1%","formula":"129 / 459","inputs":[{"value":"$129 million","source":"S5"},{"value":"$459 million","source":"S5"}]},{"value":"0.34 times","formula":"(3027 - 1547) / 4392","inputs":[{"value":"3,027","source":"S1"},{"value":"1,547","source":"S1"},{"value":"4,392","source":"S1"}]},{"value":"$1,480 million","formula":"3027 - 1547","inputs":[{"value":"3,027","source":"S1"},{"value":"1,547","source":"S1"}]},{"value":"168.2%","formula":"(3661 - 1365) / 1365","inputs":[{"value":"3,661","source":"S10"},{"value":"1,365","source":"S10"}]},{"value":"24.2%","formula":"152 / 627","inputs":[{"value":"$152 million","source":"S7"},{"value":"$627 million","source":"S7"}]},{"value":"6.8 times","formula":"75.3 / 11","inputs":[{"value":"75.3","source":"S11"},{"value":"11","source":"S11"}]},{"value":"70.3%","formula":"52.95 / 75.3","inputs":[{"value":"52.95","source":"S11"},{"value":"75.3","source":"S11"}]},{"value":"21.7%","formula":"6.05 / 27.9","inputs":[{"value":"6.05","source":"S11"},{"value":"27.9","source":"S11"}]},{"value":"$2,442.5 million","formula":"2571 * 0.95","inputs":[{"value":"2,571","source":"S1"}]},{"value":"$536.5 million","formula":"600 - 2571 * 0.05 * (600 - 474) / (2571 - 2316)","inputs":[{"value":"600","source":"S1"},{"value":"2,571","source":"S1"},{"value":"474","source":"S1"},{"value":"2,316","source":"S1"}]},{"value":"22.0% (est.)","formula":"(600 - 2571 * 0.05 * (600 - 474) / (2571 - 2316)) / (2571 * 0.95)","inputs":[{"value":"600","source":"S1"},{"value":"2,571","source":"S1"},{"value":"474","source":"S1"},{"value":"2,316","source":"S1"}]},{"value":"$471.5 million","formula":"600 - 2571 * 0.05","inputs":[{"value":"600","source":"S1"},{"value":"2,571","source":"S1"}]},{"value":"19.3% (est.)","formula":"(600 - 2571 * 0.05) / (2571 * 0.95)","inputs":[{"value":"600","source":"S1"},{"value":"2,571","source":"S1"}]},{"value":"$545.2 million","formula":"600 - 548 * 0.1","inputs":[{"value":"600","source":"S1"},{"value":"548","source":"S1"}]},{"value":"21.2% (est.)","formula":"(600 - 548 * 0.1) / 2571","inputs":[{"value":"600","source":"S1"},{"value":"548","source":"S1"},{"value":"2,571","source":"S1"}]},{"value":"$5 billion","formula":"5000 / 1000","inputs":[{"value":"$5,000","source":"S2"}]},{"value":"$7 billion","formula":"7000 / 1000","inputs":[{"value":"7,000","source":"S2"}]},{"value":"$2,571 million","formula":"2571","inputs":[{"value":"2,571","source":"S1"}]},{"value":"$4,392 million","formula":"4392","inputs":[{"value":"4,392","source":"S1"}]},{"value":"$7,640 million","formula":"7640","inputs":[{"value":"7,640","source":"S1"}]},{"value":"$2,875 million","formula":"2875","inputs":[{"value":"2,875","source":"S1"}]},{"value":"$1,558 million","formula":"1558","inputs":[{"value":"1,558","source":"S5"}]},{"value":"$2,215 million","formula":"2215","inputs":[{"value":"2,215","source":"S1"}]},{"value":"$2,442 million","formula":"2442","inputs":[{"value":"2,442","source":"S1"}]},{"value":"$465 million","formula":"465","inputs":[{"value":"465","source":"S1"}]},{"value":"$422 million","formula":"422","inputs":[{"value":"422","source":"S1"}]},{"value":"$1,826 million","formula":"1826","inputs":[{"value":"1,826","source":"S1"}]},{"value":"$801 million","formula":"801","inputs":[{"value":"801","source":"S1"}]},{"value":"$5,399 million","formula":"5399","inputs":[{"value":"5,399","source":"S1"}]},{"value":"$3,661 million","formula":"3661","inputs":[{"value":"3,661","source":"S10"}]},{"value":"$1,365 million","formula":"1365","inputs":[{"value":"1,365","source":"S10"}]},{"value":"$25,217 million","formula":"25217","inputs":[{"value":"25,217","source":"S1"}]},{"value":"$21,417 million","formula":"21417","inputs":[{"value":"21,417","source":"S1"}]}],"change_log":"v1, 2026-12-03: spec written from BL4 evidence pack 171ba5dd-550e-4f15-81b6-a0751baad653 and SEC EDGAR primary documents fetched the same day."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

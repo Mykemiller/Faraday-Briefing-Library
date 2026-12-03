@@ -1,0 +1,1513 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://library.faraday-intelligence.ai/schemas/bl4/profiles/jurisdiction-state.schema.json",
+  "title": "BL4 brief spec — US state jurisdiction profile",
+  "description": "Extends ../brief-spec.schema.json for a US state briefing (BL4-10, FDY-581, Lane B). A Jurisdiction Watch brief WITHOUT county or sub-jurisdiction detail: energy and water posture, historical footprint and legislative momentum at local, state and federal level. G1 = scripts/bl4/validate-profile.mjs (runs the frozen validate-spec.mjs with this schema, then the addendum checks in docs/bl4/profiles/g1-jurisdiction-addendum.md). Every base property and $def not listed in x-overrides is byte-identical to the base schema (a test enforces it).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "subject",
+    "title",
+    "subtitle",
+    "punchline",
+    "tier",
+    "as_of",
+    "byline",
+    "thesis",
+    "tiles",
+    "sections",
+    "figures",
+    "take",
+    "unit_economics",
+    "change_view",
+    "watch",
+    "sources",
+    "derived",
+    "change_log",
+    "officials",
+    "momentum_call"
+  ],
+  "properties": {
+    "profile": {
+      "type": "string",
+      "enum": [
+        "jurisdiction-state"
+      ],
+      "description": "Selects this profile in scripts/bl4/validate-profile.mjs and the renderer."
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "key",
+        "name",
+        "code"
+      ],
+      "description": "The state. key = briefings.jurisdiction_id ('US-' + USPS code); name and code print on the cover in place of the logo (subject_inconsistent).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "jurisdiction"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^US-[A-Z]{2}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        }
+      }
+    },
+    "company_uid": {
+      "type": "null",
+      "description": "States have no company_uid. Omit it or set null."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "punchline": {
+      "type": "string",
+      "description": "Cover line carrying the commercial implication; 12 to 40 words and not the subtitle (G1 punchline_missing)."
+    },
+    "cover_mark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "secondary"
+      ],
+      "description": "Optional cover mark printed in the logo slot. Defaults to subject.name (primary) and subject.code (secondary). Never a logo: states get no logo lookup.",
+      "properties": {
+        "primary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "secondary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "standard"
+      ],
+      "description": "State briefings are Standard tier only (word floor 1,800 via the base length_range rule)."
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "byline": {
+      "type": "string",
+      "minLength": 1
+    },
+    "thesis": {
+      "type": "string"
+    },
+    "tiles": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "label",
+          "cites"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cites": {
+            "$ref": "#/$defs/cites"
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "heading",
+          "kicker",
+          "paragraphs"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "energy_posture",
+              "water_posture",
+              "historical_footprint",
+              "legislative_momentum",
+              "tax_incentives"
+            ],
+            "description": "Which profile section this is. Order: energy_posture, water_posture, historical_footprint, legislative_momentum, tax_incentives (section_order). A continuation (empty kicker) repeats the previous key."
+          },
+          "heading": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kicker": {
+            "type": "string"
+          },
+          "paragraphs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "cites"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cites": {
+                  "$ref": "#/$defs/cites"
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "The five body sections in profile order (the thesis is top-level and the change view is change_view). Word shares of the section paragraphs: energy about 25%, water about 15%, footprint about 15%, legislative about 30%, tax short (section_weight)."
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "title",
+          "caption",
+          "rows",
+          "cites"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "energy_posture",
+              "water_stress",
+              "footprint_timeline",
+              "momentum_matrix",
+              "jpas_profile",
+              "signal_velocity"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "caption": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string",
+            "description": "How the figure was computed. Required non-empty on signal_velocity (the weights)."
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Row shape by type: energy_posture -> $defs/energy_posture_row, water_stress -> $defs/water_stress_row, footprint_timeline -> $defs/footprint_timeline_row, momentum_matrix -> $defs/momentum_matrix_row, jpas_profile -> $defs/jpas_profile_row, signal_velocity -> $defs/signal_velocity_row. Checked inside profile_figures_missing (velocity: base velocity_unweighted), not schema_invalid."
+          },
+          "cites": {
+            "$ref": "#/$defs/cites"
+          },
+          "labels": {
+            "$ref": "#/$defs/figure_labels"
+          }
+        }
+      },
+      "description": "Required: energy_posture, water_stress, footprint_timeline, momentum_matrix, jpas_profile. Optional: signal_velocity. No county, city or parcel figures (sub_jurisdiction_detail)."
+    },
+    "take": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "basis",
+        "confidence",
+        "personas"
+      ],
+      "properties": {
+        "position": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "low",
+            "moderate",
+            "high"
+          ]
+        },
+        "personas": {
+          "type": "array",
+          "maxItems": 3,
+          "description": "Exactly 3, one each of site_selection_developers, utility_infrastructure_investors, state_local_policymakers, each implication >= 25 words (profile_persona_missing).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "persona",
+              "implication",
+              "cites"
+            ],
+            "properties": {
+              "persona": {
+                "type": "string",
+                "enum": [
+                  "site_selection_developers",
+                  "utility_infrastructure_investors",
+                  "state_local_policymakers"
+                ]
+              },
+              "implication": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cites": {
+                "$ref": "#/$defs/cites"
+              }
+            }
+          }
+        }
+      }
+    },
+    "unit_economics": {
+      "type": "null",
+      "description": "States have no unit economics. Must be null (base unit_economics_missing is not applicable to this profile)."
+    },
+    "change_view": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "text"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "watch": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "when",
+          "date",
+          "estimated",
+          "trigger",
+          "cites",
+          "kind"
+        ],
+        "properties": {
+          "when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "estimated": {
+            "type": "boolean"
+          },
+          "trigger": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cites": {
+            "$ref": "#/$defs/cites"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "session",
+              "docket",
+              "hearing",
+              "sunset",
+              "vote",
+              "filing_deadline",
+              "election",
+              "rto_report",
+              "other"
+            ],
+            "description": "What the trigger is. watch_triggers_thin needs >= 3 items dated after as_of, not estimated, of a kind other than rto_report/other."
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "url",
+          "date",
+          "tier",
+          "used_for",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^S[1-9][0-9]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "VRF",
+              "SRC"
+            ]
+          },
+          "used_for": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/$defs/source_kind"
+          }
+        }
+      }
+    },
+    "derived": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "formula",
+          "inputs"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "source"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "pattern": "^S[1-9][0-9]*$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "logo": {
+      "type": "null",
+      "description": "States carry no logo (no logo lookup). Omit or null; the cover prints subject.name and subject.code instead."
+    },
+    "change_log": {
+      "type": "string"
+    },
+    "officials": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Every elected or appointed official the briefing names, with office and a dated source (official_unsourced). Must include the governor and both US senators (delegation_missing). Resolve at run time from a current primary source (senate.gov, clerk.house.gov, nga.org or the state's site).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "office",
+          "as_of",
+          "cites"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "office": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "governor",
+              "us_senator",
+              "us_representative",
+              "state_legislator",
+              "state_official",
+              "regulator",
+              "local_official",
+              "other"
+            ]
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          },
+          "cites": {
+            "$ref": "#/$defs/cites"
+          }
+        }
+      }
+    },
+    "momentum_call": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "local",
+        "state",
+        "federal"
+      ],
+      "description": "The closing momentum call of the legislative section, per tier, with the evidence (momentum_call_missing). Market intelligence, never political opinion.",
+      "properties": {
+        "local": {
+          "$ref": "#/$defs/tier_call"
+        },
+        "state": {
+          "$ref": "#/$defs/tier_call"
+        },
+        "federal": {
+          "$ref": "#/$defs/tier_call"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "figure_labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional figure wording (FDY-571). The renderer uses these in headings, legends, cells, tables and tooltips; every key falls back to a company-neutral default (docs/bl4/render.md).",
+      "properties": {
+        "layers": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Layer headings (peers groups, profit pool tooltips). Defaults: Passive layer / Active / system layer / Compute.",
+          "properties": {
+            "passive": {
+              "type": "string",
+              "minLength": 1
+            },
+            "active_system": {
+              "type": "string",
+              "minLength": 1
+            },
+            "compute": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "shift": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the architecture shift that profit_pool cpo_effect describes, e.g. \"Co-packaged optics\". Default: Architecture shift."
+        },
+        "funding": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Label of the unit_economics_bridge funding bar, e.g. \"Customer cash\". Default: Funding."
+        },
+        "capital_head": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bridge capital panel heading. Default: Capital: capex vs funding."
+        },
+        "absorption_head": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bridge absorption panel heading. Default: Absorption: margin if demand lags."
+        },
+        "per_unit_head": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Profit pool per-unit panel heading. Default: <Unit> per unit."
+        },
+        "series": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Series names for financials (legend, table headers, tooltips) and the bridge tables/tooltips, e.g. net_income: \"Google Cloud operating income\" when the net_income field carries operating income. Defaults: Net sales / Net income.",
+          "properties": {
+            "sales": {
+              "type": "string",
+              "minLength": 1
+            },
+            "net_income": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "margin": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Margin row label (financials margin row, table header, tooltips; bridge margin tooltip). Default: net income margin."
+        }
+      }
+    },
+    "cites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^S[1-9][0-9]*$"
+      }
+    },
+    "peers_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "company",
+        "layer",
+        "currency",
+        "growth",
+        "growth_basis"
+      ],
+      "properties": {
+        "company": {
+          "type": "string",
+          "minLength": 1
+        },
+        "segment": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string",
+          "enum": [
+            "passive",
+            "active_system"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "growth": {
+          "type": "number"
+        },
+        "growth_basis": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "organic"
+          ]
+        },
+        "revenue": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "signal_velocity_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "month",
+        "raw",
+        "weighted",
+        "by_theme"
+      ],
+      "properties": {
+        "month": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw": {
+          "type": "number"
+        },
+        "weighted": {
+          "type": "number"
+        },
+        "by_theme": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operating",
+            "market",
+            "other"
+          ],
+          "properties": {
+            "operating": {
+              "type": "number"
+            },
+            "market": {
+              "type": "number"
+            },
+            "other": {
+              "type": "number"
+            }
+          }
+        },
+        "event": {
+          "type": "string"
+        }
+      }
+    },
+    "profit_pool_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layer",
+        "item",
+        "value",
+        "unit",
+        "kind",
+        "cpo_effect"
+      ],
+      "properties": {
+        "layer": {
+          "type": "string",
+          "enum": [
+            "passive",
+            "active_system",
+            "compute"
+          ]
+        },
+        "item": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "derived",
+            "estimate",
+            "company_estimate",
+            "unsized"
+          ]
+        },
+        "cpo_effect": {
+          "type": "string"
+        }
+      }
+    },
+    "source_kind": {
+      "type": "string",
+      "enum": [
+        "statute",
+        "bill",
+        "roll_call",
+        "docket",
+        "regulatory_order",
+        "utility_filing",
+        "official_statement",
+        "local_record",
+        "rto_report",
+        "agency",
+        "database",
+        "company_release",
+        "news",
+        "analysis",
+        "other"
+      ],
+      "description": "What the source is. Legislative, tariff, docket and vote claims need a VRF source of kind statute, bill, roll_call, docket, regulatory_order, utility_filing, official_statement or local_record (legislative_claim_unsourced). Energy and water sections each need a VRF source of kind utility_filing, rto_report, agency, docket or regulatory_order (primary_source_missing). JPAS rows cite a database source (jpas_unsourced)."
+    },
+    "tier_call": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "call",
+        "because",
+        "cites"
+      ],
+      "properties": {
+        "call": {
+          "type": "string",
+          "enum": [
+            "tailwind",
+            "mixed",
+            "headwind"
+          ]
+        },
+        "because": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One or two sentences of evidence, >= 12 words."
+        },
+        "cites": {
+          "$ref": "#/$defs/cites"
+        }
+      }
+    },
+    "energy_posture_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "group",
+        "label",
+        "value",
+        "unit",
+        "kind",
+        "as_of",
+        "source_ref"
+      ],
+      "description": "group generation_mix: one fuel's share of in-state generation (unit %); queue: MW (or count) waiting in the interconnection queue by type or by utility; metric: a posture metric (time to power, large-load tariff minimum take, capacity price, industrial rate) with an optional peer_median. Needs >= 2 generation_mix rows and >= 1 queue row.",
+      "properties": {
+        "group": {
+          "type": "string",
+          "enum": [
+            "generation_mix",
+            "queue",
+            "metric"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity": {
+          "type": "string",
+          "description": "Utility, RTO/ISO or agency the value belongs to."
+        },
+        "value": {
+          "type": "number"
+        },
+        "value_high": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "it_load",
+            "utility_load",
+            "nameplate_generation",
+            "accredited_capacity",
+            "energy_share",
+            "price",
+            "time",
+            "count"
+          ]
+        },
+        "peer_median": {
+          "type": "number"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "lower_better",
+            "higher_better",
+            "neutral"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "actual",
+            "estimate",
+            "forecast"
+          ]
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date"
+        },
+        "source_ref": {
+          "type": "string",
+          "pattern": "^S[1-9][0-9]*$"
+        }
+      }
+    },
+    "water_stress_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area",
+        "stress_band",
+        "as_of",
+        "source_ref"
+      ],
+      "description": "One basin or multi-county cluster at state level (never a county-by-county list). stress_score on the source's own 0-5 scale.",
+      "properties": {
+        "area": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stress_band": {
+          "type": "string",
+          "enum": [
+            "low",
+            "low_medium",
+            "medium_high",
+            "high",
+            "extremely_high",
+            "arid_low_water_use"
+          ]
+        },
+        "stress_score": {
+          "type": "number"
+        },
+        "drought_status": {
+          "type": "string"
+        },
+        "dc_capacity_mw": {
+          "type": "number"
+        },
+        "share_of_state_capacity_pct": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date"
+        },
+        "source_ref": {
+          "type": "string",
+          "pattern": "^S[1-9][0-9]*$"
+        }
+      }
+    },
+    "footprint_timeline_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "period",
+        "operating_mw",
+        "under_construction_mw",
+        "announced_mw",
+        "basis",
+        "kind",
+        "source_ref"
+      ],
+      "description": "Capacity by year. All rows of one figure share one basis (MW figures on different bases never mix).",
+      "properties": {
+        "period": {
+          "type": "string",
+          "pattern": "^\\d{4}$"
+        },
+        "operating_mw": {
+          "type": "number"
+        },
+        "under_construction_mw": {
+          "type": "number"
+        },
+        "announced_mw": {
+          "type": "number"
+        },
+        "cancelled_mw": {
+          "type": "number"
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "it_load",
+            "utility_load",
+            "nameplate_generation"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "actual",
+            "estimate"
+          ]
+        },
+        "event": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "string",
+          "pattern": "^S[1-9][0-9]*$"
+        }
+      }
+    },
+    "momentum_matrix_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier",
+        "date",
+        "event",
+        "status",
+        "effect",
+        "source_ref"
+      ],
+      "description": "One dated event. tier local/state/federal; effect tailwind/mixed/headwind for data center development; status from a fixed vocabulary (passed_one_chamber is not enacted). locality names a leading local example (at most 6 distinct per figure). source_ref must be a VRF primary record (legislative_claim_unsourced).",
+      "properties": {
+        "tier": {
+          "type": "string",
+          "enum": [
+            "local",
+            "state",
+            "federal"
+          ]
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "event": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instrument": {
+          "type": "string",
+          "description": "Bill, docket, ordinance or order id as the source writes it."
+        },
+        "locality": {
+          "type": "string"
+        },
+        "actor": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "introduced",
+            "in_committee",
+            "passed_one_chamber",
+            "passed_legislature",
+            "enacted",
+            "vetoed",
+            "failed",
+            "filed",
+            "pending",
+            "approved",
+            "denied",
+            "adopted",
+            "decided",
+            "statement"
+          ]
+        },
+        "effect": {
+          "type": "string",
+          "enum": [
+            "tailwind",
+            "mixed",
+            "headwind"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "pattern": "^S[1-9][0-9]*$"
+        }
+      }
+    },
+    "jpas_profile_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier_code",
+        "tier_label",
+        "score",
+        "measured",
+        "computed_at"
+      ],
+      "description": "State-level Jurisdiction Watch JPAS readings, 0-100, from v_jw_brief_tier_readings (tier_quality) and jurisdictions.jpas_quality (tier_code JPAS). Tier labels and scores only: NEVER tier weights (Jurisdiction Watch invariant #2; jpas_weights_exposed). measured = not imputed.",
+      "properties": {
+        "tier_code": {
+          "type": "string",
+          "enum": [
+            "JPAS",
+            "PWR",
+            "WTR",
+            "NET",
+            "COM",
+            "REG",
+            "INC",
+            "ENV",
+            "LBR",
+            "RSC"
+          ]
+        },
+        "tier_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "score": {
+          "type": "number"
+        },
+        "measured": {
+          "type": "boolean"
+        },
+        "state_median": {
+          "type": "number",
+          "description": "Median of the same reading across the 50 states + DC, from the same query family."
+        },
+        "computed_at": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  },
+  "x-extends": "../brief-spec.schema.json",
+  "x-profile": "jurisdiction-state",
+  "x-overrides": {
+    "properties": [
+      "company_uid",
+      "tier",
+      "sections",
+      "figures",
+      "take",
+      "unit_economics",
+      "watch",
+      "sources",
+      "logo"
+    ],
+    "added_properties": [
+      "profile",
+      "subject",
+      "cover_mark",
+      "officials",
+      "momentum_call"
+    ],
+    "required_removed": [
+      "company_uid",
+      "logo"
+    ],
+    "required_added": [
+      "profile",
+      "subject",
+      "officials",
+      "momentum_call"
+    ],
+    "added_defs": [
+      "energy_posture_row",
+      "water_stress_row",
+      "footprint_timeline_row",
+      "momentum_matrix_row",
+      "jpas_profile_row",
+      "tier_call",
+      "source_kind"
+    ]
+  },
+  "x-render": {
+    "type_label": "State Briefing",
+    "client_files": ["figures.state.client.js"],
+    "cover_tier_label": "Standard tier",
+    "section_number_start": 2,
+    "lead_label": "01 · Thesis",
+    "personas": [
+      [
+        "site_selection_developers",
+        "take-developers",
+        "Site selection and developers"
+      ],
+      [
+        "utility_infrastructure_investors",
+        "take-utility-investors",
+        "Utility and infrastructure investors"
+      ],
+      [
+        "state_local_policymakers",
+        "take-policymakers",
+        "State and local policymakers"
+      ]
+    ],
+    "placement": {
+      "jpas_profile": "lead",
+      "energy_posture": "energy_posture",
+      "water_stress": "water_posture",
+      "footprint_timeline": "historical_footprint",
+      "signal_velocity": "historical_footprint",
+      "momentum_matrix": "legislative_momentum"
+    },
+    "tables": {
+      "energy_posture": [
+        [
+          "group",
+          "Group"
+        ],
+        [
+          "label",
+          "Item"
+        ],
+        [
+          "entity",
+          "Entity"
+        ],
+        [
+          "value",
+          "Value",
+          1
+        ],
+        [
+          "value_high",
+          "High",
+          1
+        ],
+        [
+          "unit",
+          "Unit"
+        ],
+        [
+          "peer_median",
+          "Peer median",
+          1
+        ],
+        [
+          "kind",
+          "Kind"
+        ],
+        [
+          "as_of",
+          "As of"
+        ],
+        [
+          "source_ref",
+          "Source"
+        ]
+      ],
+      "water_stress": [
+        [
+          "area",
+          "Basin or cluster"
+        ],
+        [
+          "stress_band",
+          "Stress band"
+        ],
+        [
+          "stress_score",
+          "Score (0-5)",
+          1
+        ],
+        [
+          "drought_status",
+          "Drought"
+        ],
+        [
+          "dc_capacity_mw",
+          "DC MW",
+          1
+        ],
+        [
+          "share_of_state_capacity_pct",
+          "Share of state DC MW %",
+          1
+        ],
+        [
+          "note",
+          "Note"
+        ],
+        [
+          "as_of",
+          "As of"
+        ],
+        [
+          "source_ref",
+          "Source"
+        ]
+      ],
+      "footprint_timeline": [
+        [
+          "period",
+          "Year"
+        ],
+        [
+          "operating_mw",
+          "Operating MW",
+          1
+        ],
+        [
+          "under_construction_mw",
+          "Under construction MW",
+          1
+        ],
+        [
+          "announced_mw",
+          "Announced MW",
+          1
+        ],
+        [
+          "cancelled_mw",
+          "Cancelled MW",
+          1
+        ],
+        [
+          "basis",
+          "Basis"
+        ],
+        [
+          "kind",
+          "Kind"
+        ],
+        [
+          "event",
+          "Event"
+        ],
+        [
+          "source_ref",
+          "Source"
+        ]
+      ],
+      "momentum_matrix": [
+        [
+          "tier",
+          "Tier"
+        ],
+        [
+          "date",
+          "Date"
+        ],
+        [
+          "event",
+          "Event"
+        ],
+        [
+          "instrument",
+          "Instrument"
+        ],
+        [
+          "locality",
+          "Where"
+        ],
+        [
+          "status",
+          "Status"
+        ],
+        [
+          "effect",
+          "Effect"
+        ],
+        [
+          "source_ref",
+          "Source"
+        ]
+      ],
+      "jpas_profile": [
+        [
+          "tier_code",
+          "Code"
+        ],
+        [
+          "tier_label",
+          "Tier"
+        ],
+        [
+          "score",
+          "Score (0-100)",
+          1
+        ],
+        [
+          "state_median",
+          "State median",
+          1
+        ],
+        [
+          "measured",
+          "Measured"
+        ],
+        [
+          "computed_at",
+          "Computed"
+        ]
+      ]
+    },
+    "legends": {
+      "energy_posture": [
+        {
+          "label": "Generation mix (share)",
+          "color": "var(--series-a)"
+        },
+        {
+          "label": "Interconnection queue",
+          "color": "var(--series-b)"
+        },
+        {
+          "label": "Peer median",
+          "color": "var(--ink)"
+        }
+      ],
+      "water_stress": [
+        {
+          "label": "Low",
+          "color": "#D9E4D3"
+        },
+        {
+          "label": "Medium-high",
+          "color": "#E9D59A"
+        },
+        {
+          "label": "High",
+          "color": "#D9A15A"
+        },
+        {
+          "label": "Extremely high",
+          "color": "#B8710A"
+        }
+      ],
+      "footprint_timeline": [
+        {
+          "label": "Operating",
+          "color": "var(--series-a)"
+        },
+        {
+          "label": "Under construction",
+          "color": "var(--series-b)"
+        },
+        {
+          "label": "Announced",
+          "color": "#C3C9BC"
+        },
+        {
+          "label": "Cancelled",
+          "color": "var(--amber)"
+        }
+      ],
+      "momentum_matrix": [
+        {
+          "label": "Tailwind",
+          "color": "var(--series-a)"
+        },
+        {
+          "label": "Mixed",
+          "color": "var(--series-b)"
+        },
+        {
+          "label": "Headwind",
+          "color": "var(--amber)"
+        }
+      ],
+      "jpas_profile": [
+        {
+          "label": "Measured",
+          "color": "var(--series-a)"
+        },
+        {
+          "label": "Imputed",
+          "color": "#C3C9BC"
+        },
+        {
+          "label": "State median",
+          "color": "var(--ink)"
+        }
+      ]
+    },
+    "callouts": [
+      {
+        "field": "momentum_call",
+        "after_section": "legislative_momentum",
+        "kind": "tier_calls",
+        "title": "Momentum call",
+        "labels": {
+          "local": "Local",
+          "state": "State",
+          "federal": "Federal"
+        }
+      }
+    ],
+    "registries": [
+      {
+        "field": "officials",
+        "title": "Officials named in this briefing",
+        "columns": [
+          [
+            "name",
+            "Name"
+          ],
+          [
+            "office",
+            "Office"
+          ],
+          [
+            "as_of",
+            "As of"
+          ]
+        ]
+      }
+    ],
+    "sources_note": "Tiers follow Faraday convention. <span class=\"tier v\">VRF</span> means checked against the primary record: the statute, bill, roll call, docket, order, utility filing, agency report or official statement. <span class=\"tier\">SRC</span> means sourced to a named secondary publisher or a database and not independently verified.",
+    "method_vrf_label": "primary records: statutes, bills, dockets, utility filings, agency reports (VRF)",
+    "footer": "Faraday Intelligence, LLC. Figures are as reported by the agencies, utilities, legislatures and publishers named; forward-looking items are those parties' statements or Faraday estimates marked \"est.\" Officials' positions are described from their own statements and votes. Not investment advice."
+  }
+}

@@ -9,7 +9,7 @@
 // HTML (tiles, prose, the unit economics table, a data table behind every figure) so the page reads
 // without JavaScript and in print. Page structure and row contract: docs/bl4/render.md.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,6 +17,29 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 export const TEMPLATE_PATH = resolve(HERE, "../../docs/bl4/template/corning-optical.index.html");
 export const CLIENT_PATH = resolve(HERE, "figures.client.js");
 export const FIGURE_ROWS_MIN = 3;
+// BL4-10 (FDY-581): profile specs (US state, Theme, Domain) carry spec.profile. Their render config is the
+// profile schema's "x-render" block, and their figure drawers are every scripts/bl4/figures.<name>.client.js,
+// inlined after figures.client.js. Company specs (no profile) render exactly as before.
+export const PROFILE_SCHEMA_DIR = resolve(HERE, "../../docs/bl4/profiles");
+
+/** The x-render block of spec.profile's schema, or null for a company spec. */
+export function profileRender(spec) {
+  const name = spec?.profile;
+  if (typeof name !== "string" || !/^[a-z][a-z0-9-]*$/.test(name)) return null;
+  const path = resolve(PROFILE_SCHEMA_DIR, `${name}.schema.json`);
+  if (!existsSync(path)) throw new Error(`unknown profile ${name}: no ${path}`);
+  const xr = JSON.parse(readFileSync(path, "utf8"))["x-render"];
+  if (!xr) throw new Error(`${path} has no x-render block`);
+  return xr;
+}
+/** Extra figure libraries for profiles: scripts/bl4/figures.<name>.client.js, sorted by file name. When the
+ *  profile's x-render names its own `client_files`, only those are inlined (so adding a profile's drawer never
+ *  changes another profile's page); without it, every figures.<name>.client.js is inlined. */
+export function extraClientFiles(dir = HERE, only = null) {
+  const all = readdirSync(dir).filter((f) => /^figures\.[a-z0-9-]+\.client\.js$/.test(f)).sort();
+  const pick = Array.isArray(only) ? all.filter((f) => only.includes(f)) : all;
+  return pick.map((f) => resolve(dir, f));
+}
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -202,7 +225,7 @@ export function poolPartition(rows) {
 }
 
 /** Static data table behind each figure: every row value as written in the spec. */
-export function dataTable(f, spec) {
+export function dataTable(f, spec, tables = null) {
   const t = (cols, rows) => {
     const head = cols.map(([, h, n]) => `<th${n ? ' class="num"' : ""}>${esc(h)}</th>`).join("");
     const body = rows.map((r) => `<tr>${cols.map(([k, , n]) => `<td${n ? ' class="num"' : ""}>${r[k] ?? ""}</td>`).join("")}</tr>`).join("");
@@ -240,8 +263,21 @@ export function dataTable(f, spec) {
       return t([["panel", "Panel"], ["item", "Item"], ["value", "Value", 1], ["sales", lab.series.sales, 1], ["ni", lab.series.net_income, 1], ["kind", "Kind"]], rows);
     }
     default:
-      return "";
+      return tables?.[f.type] ? genericTable(tables[f.type], f.rows) : "";
   }
+}
+
+/** Profile figure data table from x-render.tables[type] = [[key, header, numeric?], ...]. */
+export function genericTable(cols, rows) {
+  const head = cols.map(([, hd, n]) => `<th${n ? ' class="num"' : ""}>${esc(hd)}</th>`).join("");
+  const cell = (v) => (v == null ? "" : typeof v === "boolean" ? (v ? "yes" : "no") : esc(v));
+  const body = (rows ?? []).map((r) => `<tr>${cols.map(([k, , n]) => `<td${n ? ' class="num"' : ""}>${cell(r?.[k])}</td>`).join("")}</tr>`).join("");
+  return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+const SAFE_COLOR_RE = /^[#a-zA-Z0-9(),.\-\s%]+$/;
+/** Profile legend from x-render.legends[type] = [{label, color}]. */
+export function profileLegend(items) {
+  return (items ?? []).map((it) => `<span><i style="background:${SAFE_COLOR_RE.test(it.color ?? "") ? it.color : "var(--ink-2)"}"></i>${esc(it.label)}</span>`).join("");
 }
 
 /** Unit economics metrics table with kind badges (template `.ue`). */
@@ -274,8 +310,8 @@ function poolExtras(f) {
   return `${cells.length ? `<div class="cells">${cells.map((i) => cell(f.rows[i])).join("")}</div>` : ""}${key.length ? `<ul class="cpo-key">${key.map((r) => `<li><b>${esc(r.item)}.</b> ${shift}: ${esc(r.cpo_effect)}</li>`).join("")}</ul>` : ""}`;
 }
 
-export function figureHtml(f, index, number, name, spec) {
-  const legend = LEGENDS[f.type] ? LEGENDS[f.type](name, figureLabels(f)) : "";
+export function figureHtml(f, index, number, name, spec, pr = null) {
+  const legend = LEGENDS[f.type] ? LEGENDS[f.type](name, figureLabels(f)) : pr?.legends?.[f.type] ? profileLegend(pr.legends[f.type]) : "";
   const self = name.split(/\s+/)[0];
   const labels = figureLabels(f);
   let extra = "", attrs = ` data-labels='${esc(JSON.stringify(labels))}'`;
@@ -298,7 +334,7 @@ export function figureHtml(f, index, number, name, spec) {
   ${legend ? `<div class="legend">${legend}</div>` : ""}
   <div class="plot" id="plot-${index}"></div>
   ${extra}
-  <details><summary>View data table</summary><div class="tw">${dataTable(f, spec)}</div></details>
+  <details><summary>View data table</summary><div class="tw">${dataTable(f, spec, pr?.tables)}</div></details>
   <figcaption>${caption}</figcaption>
 </figure>`;
 }
@@ -364,6 +400,8 @@ const firstSentenceBold = (t) => { const m = String(t ?? "").match(/^(.+?[.!?])(
 const lastSentenceBold = (t) => { const m = String(t ?? "").match(/^([\s\S]*[.!?])\s+([^.!?]+[.!?])$/); return m ? `${esc(m[1])} <b>${esc(m[2])}</b>` : esc(t); };
 
 export function renderBriefing(spec, { tier = spec.tier || "standard", draft = true, assets = templateAssets(), client = readFileSync(CLIENT_PATH, "utf8") } = {}) {
+  const pr = profileRender(spec);
+  if (pr) return renderProfileBriefing(spec, pr, { draft, assets, client });
   const name = companyName(spec);
   const profile = tier === "profile";
   const { figures, warnings } = selectFigures(spec, tier);
@@ -544,6 +582,255 @@ ${sources}
 <script type="application/json" id="brief-spec">${json}</script>
 <script>
 ${client}
+</script>
+</body>
+</html>
+`;
+  return { html, warnings, figures: pageFigures };
+}
+
+/* ------------------------------------------------------------------ profile briefings (BL4-10, FDY-581) */
+
+// Profile-only additions; never emitted for a company spec.
+const PROFILE_CSS = `
+.cover-mark{width:3.5in;max-width:100%;display:grid;align-content:center;justify-items:start;gap:6px;border-left:3px solid var(--gold);padding:10px 0 10px 18px}
+.cover-mark .mk-code{font:600 64px/1 var(--serif);letter-spacing:.06em;color:var(--gold-light)}
+.cover-mark .mk-name{font:500 14px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#C9D6C7}
+.calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0 6px}
+.call{border:1px solid var(--hair);background:var(--surface);padding:12px 14px;font-size:14px}
+.call h4{margin:0 0 4px;font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.call b{display:block;font:600 20px/1.2 var(--serif);margin-bottom:6px;text-transform:capitalize}
+.call.tailwind b{color:var(--series-a)}.call.mixed b{color:var(--series-b)}.call.headwind b{color:var(--amber)}
+`;
+
+/** Static block for an x-render callout of kind "tier_calls" ({tier: {call, because, cites}}). */
+export function tierCallsHtml(callout, value) {
+  if (!value || typeof value !== "object") return "";
+  const cells = Object.entries(callout.labels ?? {}).map(([k, label]) => {
+    const c = value[k];
+    if (!c) return "";
+    const call = ["tailwind", "mixed", "headwind"].includes(c.call) ? c.call : "mixed";
+    return `<div class="call ${call}" data-tier="${esc(k)}"><h4>${esc(label)}</h4><b>${esc(call)}</b><span>${esc(c.because)}${cites(c.cites)}</span></div>`;
+  }).join("");
+  return `\n<section class="col" data-callout="${esc(callout.field)}">\n  <h3>${esc(callout.title)}</h3>\n  <div class="calls">${cells}</div>\n</section>`;
+}
+
+/** Static block for an x-render callout of kind "call" (one {call, because, cites}); callout.classes maps the
+ *  call to a .call colour class (tailwind / mixed / headwind). Topic profiles (BL4-10 Lane C). */
+export function singleCallHtml(callout, value) {
+  if (!value || typeof value !== "object" || !value.call) return "";
+  const cls = ["tailwind", "mixed", "headwind"].includes(callout.classes?.[value.call]) ? callout.classes[value.call] : "mixed";
+  return `\n<section class="col" data-callout="${esc(callout.field)}">\n  <h3>${esc(callout.title)}</h3>\n  <div class="calls"><div class="call ${cls}" data-call="${esc(value.call)}"><h4>${esc(callout.label ?? callout.title)}</h4><b>${esc(value.call)}</b><span>${esc(value.because)}${cites(value.cites)}</span></div></div>\n</section>`;
+}
+
+/** Static table for an x-render callout of kind "table" (rows = spec[field], columns = [[key, header], ...]),
+ *  with each row's cites in a last column. Topic profiles (BL4-10 Lane C). */
+export function calloutTableHtml(callout, rows) {
+  if (!Array.isArray(rows) || !rows.length) return "";
+  const head = (callout.columns ?? []).map(([, hd]) => `<th>${esc(hd)}</th>`).join("") + "<th>Source</th>";
+  const body = rows.map((x) => `<tr>${(callout.columns ?? []).map(([k]) => `<td>${esc(k === "stance" ? String(x?.[k] ?? "").replace(/_/g, " ") : x?.[k])}</td>`).join("")}<td>${cites(x?.cites ?? [])}</td></tr>`).join("\n");
+  return `\n<section class="col" data-callout="${esc(callout.field)}">\n  <h3>${esc(callout.title)}</h3>\n  <div class="tw"><table data-callout-table="${esc(callout.field)}"><thead><tr>${head}</tr></thead><tbody>\n${body}\n</tbody></table></div>\n</section>`;
+}
+
+/** A profile briefing: same template, stylesheet, figures and Take as a company page, with the profile's cover
+ *  mark (subject name + code, never a logo), section numbering, figure placement by section key, personas,
+ *  callouts and registries from the profile schema's x-render block. */
+export function renderProfileBriefing(spec, pr, { draft = true, assets = templateAssets(), client = readFileSync(CLIENT_PATH, "utf8") } = {}) {
+  const subj = spec.subject ?? {};
+  const name = subj.name || companyName(spec);
+  const mark = {
+    primary: spec.cover_mark?.primary || subj.name || name,
+    secondary: spec.cover_mark?.secondary || subj.code || "",
+  };
+  const extras = extraClientFiles(HERE, pr.client_files ?? null).map((f) => readFileSync(f, "utf8")).join("\n");
+  const { figures, warnings } = selectFigures(spec, "standard");
+  const vrf = (spec.sources ?? []).filter((s) => s.tier === "VRF").length;
+  const src = (spec.sources ?? []).length;
+  const typeLabel = pr.type_label ?? "Briefing";
+  const tierLabel = pr.cover_tier_label ?? "Standard tier";
+  const dateLong = longDate(spec.as_of);
+  const punch = spec.punchline || "";
+  const deck = spec.subtitle && spec.subtitle.trim().toLowerCase() !== punch.trim().toLowerCase() ? `<p class="csub">${esc(spec.subtitle)}</p>` : "";
+
+  const cover = `
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">${esc(typeLabel)} · ${esc(tierLabel)}</p>
+    <h1>${esc(spec.title)}</h1>
+    ${deck}
+    ${punch ? `<p class="punch">${lastSentenceBold(punch)}</p>` : ""}
+   </div>
+   <div class="cover-mark" id="cover-mark" aria-label="${esc(mark.primary)}">${mark.secondary ? `<span class="mk-code">${esc(mark.secondary)}</span>` : ""}<span class="mk-name">${esc(mark.primary)}</span></div>
+  </div>
+  <div class="cover-foot"><span><b>${esc(dateLong)}</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off ${esc(spec.as_of)}</span></div>
+ </div>
+</section>`;
+
+  // Figure placement by section key: after the last section of that key; "lead" = after the tiles.
+  const sections = spec.sections ?? [];
+  const lastOfKey = (k) => { let at = -1; sections.forEach((s, i) => { if (s.key === k) at = i; }); return at; };
+  const placed = new Map();
+  const leadFigs = [];
+  for (const fig of figures) {
+    const target = pr.placement?.[fig.f.type];
+    if (target === "lead") { leadFigs.push(fig); continue; }
+    let idx = target ? lastOfKey(target) : -1;
+    if (idx < 0) idx = sections.length - 1;
+    if (!placed.has(idx)) placed.set(idx, []);
+    placed.get(idx).push(fig);
+  }
+
+  let figNo = 0;
+  const pageFigures = [];
+  const figBlock = (fig) => { figNo++; pageFigures.push(fig.f.type); return figureHtml(fig.f, fig.i, figNo, name, spec, pr); };
+
+  const lead = `
+<header class="lead col">
+  <p class="kicker">${pr.lead_label ? `${esc(pr.lead_label)} · ` : ""}${esc(typeLabel)} · ${esc(name)}</p>
+  <p class="thesis">${esc(spec.thesis)}</p>
+  <p class="byline">${esc(bylineText(spec.byline))} · Evidence cut-off ${esc(spec.as_of)} · ${src} sources: ${vrf} primary, ${src - vrf} secondary · Estimates are labelled</p>
+</header>`;
+
+  const tiles = `
+<section class="tiles" aria-label="At a glance">
+${(spec.tiles ?? []).map((t) => `  <div class="tile"><b>${esc(t.value)}</b><span>${esc(t.label)}${cites(t.cites)}</span></div>`).join("\n")}
+</section>`;
+  const leadFigures = leadFigs.map(figBlock).join("");
+
+  let body = "";
+  let n = Math.max(0, (pr.section_number_start ?? 1) - 1);
+  sections.forEach((s, k) => {
+    const paras = (s.paragraphs ?? []).map((p) => `  <p>${esc(p.text)}${cites(p.cites)}</p>`).join("\n");
+    if (isContinuation(s, k)) {
+      body += `
+<section class="col">
+  <h3>${esc(s.heading)}</h3>
+${paras}
+</section>`;
+    } else {
+      n++;
+      body += `
+<div class="dbl"></div>
+<section class="col" data-section="${esc(s.key ?? "")}">
+  <h2><span class="n">${String(n).padStart(2, "0")} · ${esc(s.heading)}</span>${esc(s.kicker || s.heading)}</h2>
+${paras}
+</section>`;
+    }
+    for (const fig of placed.get(k) ?? []) body += figBlock(fig);
+    if (k === lastOfKey(s.key)) {
+      for (const c of pr.callouts ?? []) {
+        if (c.after_section !== s.key) continue;
+        if (c.kind === "tier_calls") body += tierCallsHtml(c, spec[c.field]);
+        else if (c.kind === "call") body += singleCallHtml(c, spec[c.field]);
+        else if (c.kind === "table") body += calloutTableHtml(c, spec[c.field]);
+      }
+    }
+  });
+
+  const changeView = `
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">${String(n + 1).padStart(2, "0")} · What would change this view</span>${(spec.change_view ?? []).length === 3 ? "Three ways the thesis fails" : "Ways the thesis fails"}</h2>
+${(spec.change_view ?? []).map((c) => `  <p><b>${esc(c.title)}.</b> ${esc(c.text)}</p>`).join("\n")}
+</section>`;
+
+  const personas = (pr.personas ?? []).map(([key, id, label]) => {
+    const p = (spec.take?.personas ?? []).find((x) => x.persona === key);
+    return p ? `    <div class="persona" id="${esc(id)}" data-persona="${esc(key)}"><h3>${esc(label)}</h3><p>${esc(p.implication)}${cites(p.cites)}</p></div>` : "";
+  }).filter(Boolean);
+  const take = `
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">${esc(spec.take?.position)}</p>
+${personas.length ? `  <div class="personas">\n${personas.join("\n")}\n  </div>` : ""}
+  <p class="basis col">${esc(basisText(spec.take))}</p>
+</section>`;
+
+  const watch = `
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">${String(n + 2).padStart(2, "0")} · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+${(spec.watch ?? []).map((w) => `    <li><span class="when">${esc(w.when)}${w.estimated && !/\best\b/i.test(w.when) ? " (est.)" : ""}</span><div>${/[.!?]\s+\S/.test(w.trigger) ? firstSentenceBold(w.trigger) : esc(w.trigger)}${cites(w.cites)}</div></li>`).join("\n")}
+  </ul>
+</section>`;
+
+  const registries = (pr.registries ?? []).map((r) => {
+    const rows = Array.isArray(spec[r.field]) ? spec[r.field] : [];
+    if (!rows.length) return "";
+    const head = r.columns.map(([, hd]) => `<th>${esc(hd)}</th>`).join("") + "<th>Source</th>";
+    const body2 = rows.map((x) => `<tr>${r.columns.map(([k]) => `<td>${esc(x[k])}</td>`).join("")}<td>${cites(x.cites)}</td></tr>`).join("\n");
+    return `\n  <h3 class="col">${esc(r.title)}</h3>\n  <div class="tw"><table data-registry="${esc(r.field)}"><thead><tr>${head}</tr></thead><tbody>\n${body2}\n</tbody></table></div>`;
+  }).join("");
+
+  const vel = (spec.figures ?? []).find((f) => f.type === "signal_velocity" && (f.rows ?? []).length);
+  const velRaw = vel ? vel.rows.reduce((a, r) => a + (num(r.raw ?? r.n) ?? 0), 0) : null;
+  const method = `
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>${src}</b><span>sources cited</span></div>
+    <div><b>${vrf}</b><span>${esc(pr.method_vrf_label ?? "primary records (VRF)")}</span></div>
+    ${velRaw != null ? `<div><b>${velRaw}</b><span>distinct headlines, ${esc(vel.rows[0].month)} to ${esc(vel.rows[vel.rows.length - 1].month)}, weighted by source tier</span></div>` : `<div><b>${src - vrf}</b><span>secondary publishers and databases (SRC)</span></div>`}
+    <div><b>${figNo}</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked ${kindBadge("derived")} are Faraday arithmetic on reported numbers, with the formula shown. Figures marked ${kindBadge("estimate")} rest on a stated assumption as well as arithmetic.</p>
+  ${(spec.derived ?? []).length ? `<details class="col"><summary>Calculated and queried figures</summary><p class="thin">${spec.derived.map((d) => `${esc(d.value)} = ${esc(d.formula)} (inputs: ${(d.inputs ?? []).map((x) => `${esc(x.value)} ${esc(x.source)}`).join(", ")})`).join("; ")}.</p></details>` : ""}`;
+
+  const sourcesHtml = `
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">${pr.sources_note ?? ""}</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Type</th><th>Used for</th></tr></thead>
+    <tbody>
+${(spec.sources ?? []).map((s) => {
+    const url = /^https?:\/\//.test(s.url ?? "") ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title);
+    return `    <tr id="${esc(s.id.toLowerCase())}"><td>${esc(s.id)}</td><td>${url}</td><td>${esc(s.date)}</td><td><span class="tier${s.tier === "VRF" ? " v" : ""}">${esc(s.tier)}</span></td><td>${esc(String(s.kind ?? "").replace(/_/g, " "))}</td><td>${esc(s.used_for)}</td></tr>`;
+  }).join("\n")}
+    </tbody>
+  </table></div>
+${registries}
+${method}
+</section>`;
+
+  const json = JSON.stringify(spec).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(spec.title)} · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${assets.fontsLink}
+<style>${assets.css}${EXTRA_CSS}${PROFILE_CSS}</style>
+</head>
+<body class="standard profile-${esc(spec.profile)}">
+${cover}
+${draft ? `<div class="signoff"><div>Not yet signed off · not for distribution</div></div>` : ""}
+<main>
+${lead}
+${tiles}
+${leadFigures}
+${body}
+${changeView}
+${take}
+${watch}
+${sourcesHtml}
+<footer>${esc(pr.footer ?? "Faraday Intelligence, LLC. Not investment advice.")}</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">${json}</script>
+<script>
+${client}
+</script>
+<script>
+${extras}
 </script>
 </body>
 </html>

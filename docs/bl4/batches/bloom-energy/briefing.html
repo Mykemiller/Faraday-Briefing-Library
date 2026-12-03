@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom Energy: the grid&#39;s queue is Bloom&#39;s order book · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Bloom Energy: the grid&#39;s queue is Bloom&#39;s order book</h1>
+    <p class="csub">Guidance raised three times and margins widening, but the cash is still in contract assets and two customers carry most of the revenue</p>
+    <p class="punch">Bloom sells power where the grid cannot connect in time, and buyers keep raising their orders. <b>The catch is that Bloom books revenue well before it collects cash, and two customers carry most of it.</b></p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>3 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-03</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Bloom Energy</p>
+  <p class="thesis">Bloom Energy has become a leading supplier of onsite power for the AI build: third-quarter revenue rose 138.1% and guidance has been raised three times this year. Each extra sales dollar earned 30.4 cents of operating profit. The weakness is cash and concentration: current contract assets reached 4.43 times their December level, third-quarter operating cash flow was negative and two customers supplied 69% of revenue.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-03 · 20 sources: 15 primary, 5 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$1,235.8 million</b><span>Third-quarter 2026 revenue, up 138.1% year over year <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$4.4 billion - $4.6 billion</b><span>Full-year 2026 revenue guidance after the third raise of the year <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>30.4%</b><span>Incremental operating margin, third quarter 2026 against a year earlier <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>43% and 26%</b><span>Share of third-quarter revenue from the two largest customers; the second is a related party <sup class="c"><a href="#s5">S5</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book</span>Utilities, hyperscalers and infrastructure funds are all buying, but Bloom has not restated its backlog since February.</h2>
+  <p>Bloom closed 2025 with what it called a total current backlog of ~$20 billion and a current product backlog of ~$6 billion, up ~2.5x on a year earlier. In the company&#39;s definition, product backlog is revenue attributable to contractual commitments by a financier or an end customer to buy Energy Servers in the future, so it counts orders placed by funds and utilities as well as by data center operators. None of the three 2026 results releases restates a backlog figure, so the latest total is ten months old. The quarterly report for the third quarter of 2026 adds a narrower and harder measure: unsatisfied performance obligations of $661.2 million at the end of September, up from $394.4 million at the end of 2025, which Bloom expects to recognize within 1 to 2 years as customers&#39; projects are deployed. <sup class="c"><a href="#s4">S4</a> <a href="#s5">S5</a></sup></p>
+  <p>The utility channel is the most fully documented. American Electric Power disclosed in January that an unregulated subsidiary had signed an unconditional purchase agreement for a substantial portion of its option on solid oxide fuel cells, for approximately $2.65 billion, together with a 20 year offtake with a high investment grade customer for all of the output of a plant near Cheyenne, Wyoming. The option sat on top of a November 2024 agreement for 100 MWs with the right to buy 900 MWs more. In October trade press named the customer: Google signed a 20-year power purchase agreement for the 702MW Cheyenne Fuel Cell project, in which AEP holds a 92 percent stake, with construction to start in 2026, full operations by the end of 2028 and an estimated cost of $4 billion. <sup class="c"><a href="#s7">S7</a> <a href="#s17">S17</a></sup></p>
+  <p>The hyperscaler channel runs most visibly through Oracle. In April, Oracle and BorderPlex said Project Jupiter in New Mexico would be powered entirely by up to 2.45 GW of installed Bloom fuel cells, replacing the gas turbines and diesel generators in the earlier design, with NOₓ emissions about 92% lower than the turbine plan. Bloom paid for that relationship partly in equity: a warrant over up to 3,531,073 shares at $113.28, which was issued on April 9, 2026. In July the chief executive said all the major US hyperscalers and over a dozen neoclouds, AI labs and colocation operators had validated and approved Bloom&#39;s power solutions for their AI factories. <sup class="c"><a href="#s9">S9</a> <a href="#s5">S5</a> <a href="#s2">S2</a></sup></p>
+  <p>The financing channel is Brookfield, which in July raised its framework for funding Bloom power projects from $5 billion to $25 billion, inside an AI Infrastructure Fund that targets $100 billion. Newer names widen the book: Nebius signed for a first project of 328MW in May; NTT DATA agreed in November to deploy 900 megawatts across its data center projects, with first shipments in 2027, which it called Bloom&#39;s largest international project to date; and California Resources signed a non-binding memorandum to evaluate 1GW or more. The largest prospect is unconfirmed. SpaceX has filed for a Texas air permit covering more than 4 GW of Bloom capacity for a planned $24 billion Starbase data center, POWER Magazine reported, and neither company has confirmed a deal. <sup class="c"><a href="#s16">S16</a> <a href="#s18">S18</a> <a href="#s8">S8</a> <a href="#s19">S19</a> <a href="#s20">S20</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Bloom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Agreements, financing and prospects, 2025 to 2026</h3>
+    <p>Each row starts in the month the agreement was disclosed. Values are as disclosed; the California Resources memorandum is non-binding and the SpaceX filing is unconfirmed by either company. AEP&#39;s purchase covers a substantial portion of a 900 MW option.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Oracle (warrant)</td><td>2025-10</td><td>up to 3,531,073 shares at $113.28</td><td></td><td></td><td>Equity issued to Oracle with the on-site power partnership; warrant issued in April</td></tr><tr><td>AEP</td><td>2026-01</td><td>approximately $2.65 billion</td><td>2026-01</td><td></td><td>Unconditional purchase of a substantial portion of its fuel cell option; 20 year offtake</td></tr><tr><td>Oracle, Project Jupiter</td><td>2026-04</td><td>up to 2.45 GW</td><td></td><td></td><td>Fuel cells replace planned gas turbines and diesel generators</td></tr><tr><td>Nebius</td><td>2026-05</td><td>328MW first project</td><td></td><td></td><td>Behind-the-meter power for its AI cloud (press report)</td></tr><tr><td>Brookfield</td><td>2026-07</td><td>$5 billion to $25 billion framework</td><td></td><td></td><td>Financing for Bloom power projects (press report)</td></tr><tr><td>Google via AEP, Cheyenne</td><td>2026-10</td><td>702MW; estimated $4 billion</td><td>2026-10</td><td>2028-12</td><td>20-year PPA; AEP 92 percent owner (press report)</td></tr><tr><td>California Resources</td><td>2026-11</td><td>1GW or more, non-binding</td><td></td><td></td><td>Fuel cells with carbon capture (press report)</td></tr><tr><td>NTT DATA</td><td>2026-11</td><td>900 megawatts</td><td></td><td></td><td>First shipments in 2027; largest international project</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S5, S7, S9, S18, S16, S17, S19, S8, S20.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Revenue more than doubled for a third quarter running, and margins widened with it.</h2>
+  <p>Third-quarter revenue was $1,235.8 million, up 138.1% on a year earlier, with product revenue of $1,073.6 million up 179.4%. It followed $1.065 billion in the second quarter, the first quarter in Bloom&#39;s history above $1 billion, and $751.1 million in the first quarter, up 130.4%. Over the first nine months of 2026 revenue rose 144.9%. The growth is almost entirely product: installation, service and electricity revenue together moved far less than equipment sales. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s5">S5</a></sup></p>
+  <p>Guidance has risen at every report this year. Bloom opened 2026 expecting revenue of $3.1 billion to $3.3 billion, raised the range to $3.4 billion to $3.8 billion in April, to $3.9 billion to $4.2 billion in July and to $4.4 billion to $4.6 billion in October, which it put at 122% growth at the midpoint against 2025 revenue of $2.02 billion. Guidance for non-GAAP operating income moved from $425M - $475M in February to $960M - $1,030M in October, more than doubling while the revenue midpoint rose by about two-fifths. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>Margins have widened with volume. Third-quarter gross margin reached 33.8%, 453 basis points above a year earlier, and the operating margin was 18.2%, against 1.5% in the third quarter of 2025. Operating income was $225.4 million, an increase of $217.6 million, and diluted earnings per share were $0.78. The chief financial officer described the October raise as the third increase to the outlook this year. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Cash has not kept pace with profit. Operating cash flow was an outflow of $27.1 million in the third quarter against net income of $249.0 million, after an inflow of $226.4 million in the second quarter. Over nine months, operating cash flow was $272.9 million, and the quarterly report attributes part of it to a $583.5 million benefit from the timing of vendor payments, a source that reverses when suppliers are paid. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Bloom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Net income to common&quot;},&quot;margin&quot;:&quot;net margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Bloom Energy revenue and net income, by quarter</h3>
+    <p>$ millions, GAAP; net income is net profit or loss to common stockholders, as reported in each quarter&#39;s results release. 2025 quarters are the comparison columns of later releases.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Revenue</span><span><i style="background:var(--series-b)"></i>Net income to common</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Revenue</th><th class="num">Net income to common</th><th class="num">Net margin</th></tr></thead><tbody><tr><td>Q1 2025</td><td class="num">326</td><td class="num">-23.8</td><td class="num">-7.3%</td></tr><tr><td>Q2 2025</td><td class="num">401.2</td><td class="num">-42.6</td><td class="num">-10.6%</td></tr><tr><td>Q3 2025</td><td class="num">519</td><td class="num">-23.1</td><td class="num">-4.5%</td></tr><tr><td>Q4 2025</td><td class="num">777.7</td><td class="num">1.1</td><td class="num">0.1%</td></tr><tr><td>Q1 2026</td><td class="num">751.1</td><td class="num">70.7</td><td class="num">9.4%</td></tr><tr><td>Q2 2026</td><td class="num">1065.4</td><td class="num">196.3</td><td class="num">18.4%</td></tr><tr><td>Q3 2026</td><td class="num">1235.8</td><td class="num">250.3</td><td class="num">20.3%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: profit on the margin, cash still on the balance sheet</span>Each extra sales dollar earns about 30.4 cents of operating profit, but customers are not yet funding the build.</h2>
+  <p>Between the third quarters of 2025 and 2026, sales rose $716.8 million and operating income rose $217.6 million, an incremental operating margin of 30.4%. On the company&#39;s non-GAAP basis the incremental figure is 33.4%. Both sit well above the 18.2% blended operating margin, so further growth should keep lifting the average if pricing, mix and installation costs hold. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Capital intensity is rising from a low base. Purchases of property, plant and equipment were $153.5 million in the third quarter, 12.4% of sales, and 7.58% of sales over nine months, against 2.71% a year earlier. The quarterly report ties most of the step-up to a $197.5 million increase in spending on tenant improvements at the leased Fremont, California factory, part of a plan to add capacity there and in Delmarva, Delaware to meet orders. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Working capital is where the cash goes. Current contract assets, revenue recognized but not yet billable, reached $792.8 million, 4.43 times their level at the end of 2025, and receivables plus contract assets reached $1,493.4 million against $613.0 million in December. In the third quarter alone the build in receivables and contract assets was $605.6 million, while deferred revenue and customer deposits brought in $309.3 million, 0.51 times as much. The quarterly report explains the receivables by the timing of milestone billings and customer acceptance cycles. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Customer prepayments are growing, just not as fast as the receivables. Deferred revenue and customer deposits stood at $754.4 million at the end of September against $143.8 million at the end of 2025, and the third-quarter inflow covered capital spending 2.02 times. Net operating capital (receivables, contract assets and inventories less payables and deferred revenue) rose $264.3 million in nine months to $1,173.6 million. Set against the $494.6 million nine-month gain in operating income, capital spending plus that increase gives an estimated pre-tax incremental return of about 99.8%. The return is high; the question is timing, because a large share of the profit is still waiting to be billed. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Bloom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Customer deferred revenue inflow&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Operating income&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to cash: the unit economics bridge</h3>
+    <p>Left: operating margin on the base, on the increment and blended, third quarters. Centre: third-quarter capital spending against the deferred revenue inflow from customers. Right: third-quarter sales and operating income (in the net income column).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating margin, Q3 2026 against Q3 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">30.4%</td><td>(225,449 - 7,846) / (1,235,837 - 519,048), $ thousands</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental non-GAAP operating margin, Q3 2026 against Q3 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">33.4%</td><td>(285,691 - 46,249) / (1,235,837 - 519,048), $ thousands</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to sales, Q3 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">12.4%</td><td>153,487 / 1,235,837, $ thousands</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to sales, first nine months of 2026 <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">7.58%</td><td>231,310 / 3,052,256, $ thousands; the same ratio was 2.71% a year earlier</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return on capital spending plus the rise in net operating capital, first nine months of 2026 <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">~99.8% est.</td><td>(479,876 + 14,727) / (231,310 + 264,302); nine-month gain in operating income over nine-month capital spending plus the increase in net operating capital since December, before tax</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>The same, counting capital spending only <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">~213.8% est.</td><td>(479,876 + 14,727) / 231,310; ignores the working capital build</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Deferred revenue inflow over the build in receivables and contract assets, Q3 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">0.51 times</td><td>309,333 / (175,235 + 430,348), $ thousands</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Deferred revenue inflow over capital spending, Q3 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">2.02 times</td><td>309,333 / 153,487, $ thousands</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Net operating capital (receivables, contract assets and inventories less payables and deferred revenue), end of September 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">$1,173.6 million</td><td>634,743 + 792,833 + 65,813 + 927,670 - 493,033 - 278,985 - 475,395, $ thousands; it was $909.3 million at the end of 2025</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Revenue</th><th class="num">Operating income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Q3 2025, base</td><td class="num">1.5%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">30.4%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Q3 2026, blended</td><td class="num">18.2%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Capital spending, third quarter</td><td class="num">$153.5 million</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Deferred revenue inflow, third quarter</td><td class="num">$309.3 million</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Q3 2026, actual</td><td class="num">18.2%</td><td class="num">$1,235.8 million</td><td class="num">$225.4 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Sales -10% against Q3 2026, profit falls at the incremental margin</td><td class="num">16.9% (est.)</td><td class="num">$1,112.3 million</td><td class="num">$187.9 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Sales -25% against Q3 2026, profit falls at the incremental margin</td><td class="num">14.2% (est.)</td><td class="num">$926.9 million</td><td class="num">$131.7 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Sales -10% against Q3 2026, operating expenses held fixed</td><td class="num">16.5% (est.)</td><td class="num">$1,112.3 million</td><td class="num">$183.7 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1. Method: GAAP operating income and revenue from the third-quarter 2026 release. Deferred revenue inflow is the third-quarter change in the deferred revenue and customer deposits line of the cash flow statement.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On the evidence the build earns high operating returns, but this briefing makes no value-accretion claim because no cost of capital appears in the sources.</b> Extra sales earn a 30.4% incremental operating margin and the estimated pre-tax return on new capital is about 99.8%. Unlike some suppliers in the AI build, Bloom is not customer-funded: deferred revenue inflow covered only 0.51 times the third-quarter build in receivables and contract assets, so growth is being carried by the balance sheet. A 10% fall in sales would still leave an operating margin of about 16.9% (estimate). The proof would be contract assets converting to cash without a fall in margin. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Bloom builds in the United States, sells a power plant rather than a component, and says its supply chain can support 25GW a year.</h2>
+  <p>Bloom manufactures its systems in the United States and employs more than 2,000 people. After a short-seller report on July 8, 2026 questioned the sourcing of scandium oxide, the company said in a regulatory filing that it has clear visibility into its supply chain to support production of 25GW of fuel cells per year and that its supply is not dependent on China. That is a statement about supply-chain visibility, not installed factory output: the quarterly report describes capacity spending at Fremont and Delmarva without giving a production rate. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s5">S5</a></sup></p>
+  <p>The product sits in the power train, either ahead of the utility connection or in place of it. All product shipments are now 800 V dc ready, the company said in February. At Project Jupiter the fuel cells are the prime source for a single microgrid campus rather than backup, a role that diesel and gas generators would otherwise have filled under the earlier design. <sup class="c"><a href="#s4">S4</a> <a href="#s9">S9</a></sup></p>
+  <p>Ownership of the plants often sits with someone else. AEP holds a 92 percent stake in the Cheyenne plant and sells its output to Google; Brookfield&#39;s framework finances projects; and Bloom holds 6.2% stakes in two joint ventures within Brookfield&#39;s AI Infrastructure Fund, down from 9.9% at the end of 2025. That structure lets Bloom sell equipment to a financier or utility that then carries the asset, while the data center operator buys only the power. <sup class="c"><a href="#s17">S17</a> <a href="#s16">S16</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Bloom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Bloom plays on an AI campus</h3>
+    <p>Bloom supplies onsite generation and services it; utilities and funds often own the plants, and hyperscalers and neoclouds run the compute.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Bloom Energy plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Bloom Energy plays</h4><ol><li><span class="tag c">1</span><span><b>Onsite prime power.</b> Solid oxide fuel cell microgrids, sold as product with installation and service.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Direct-current output.</b> All product shipments 800 V dc ready.</span></li><li><span class="tag e">B</span><span><b>Plant ownership.</b> Utilities such as AEP and Brookfield-financed vehicles own many of the plants Bloom supplies.</span></li><li><span class="tag e">C</span><span><b>AI compute.</b> Hyperscalers, neoclouds and AI labs are the offtakers; Bloom does not sell compute.</span></li><li><span class="tag e">D</span><span><b>Campuses.</b> Developers such as BorderPlex own the sites Bloom powers.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Onsite prime power</td><td>plays</td><td>Solid oxide fuel cell microgrids, sold as product with installation and service.</td></tr><tr><td>Direct-current output</td><td>adjacent</td><td>All product shipments 800 V dc ready.</td></tr><tr><td>Plant ownership</td><td>adjacent</td><td>Utilities such as AEP and Brookfield-financed vehicles own many of the plants Bloom supplies.</td></tr><tr><td>AI compute</td><td>adjacent</td><td>Hyperscalers, neoclouds and AI labs are the offtakers; Bloom does not sell compute.</td></tr><tr><td>Campuses</td><td>adjacent</td><td>Developers such as BorderPlex own the sites Bloom powers.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S4, S9, S16, S17.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: who pays for onsite power</h3>
+  <p>Three wallets pay for the equipment. Utilities buy it to sell power, as AEP&#39;s $2.65 billion purchase shows. Infrastructure funds buy it to own long-term contracted assets. Hyperscalers sign the offtake and, in Oracle&#39;s case, received equity in Bloom alongside the supply relationship; the balance sheet now carries a customer consideration asset of $306.5 million, a line that did not exist at the end of 2025. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s7">S7</a></sup></p>
+  <p>The wallet is narrow. Two customers accounted for about 43% and 26% of third-quarter revenue, the second of them a related party, and revenue in the US was 97% of the total. Related party revenue was $321.6 million in the quarter. A year earlier a single related-party customer supplied about 55%, so concentration has eased only slightly as volume has more than doubled. <sup class="c"><a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Bloom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Combustion generation&quot;,&quot;active_system&quot;:&quot;Fuel cell systems&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Fuel cells as prime power&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,2,3,5" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the onsite power profit sits, and what prime fuel cell power changes</h3>
+    <p>Latest reported quarter, USD; peer segments are the most data-center-relevant each company discloses, not a market size. In this briefing the passive layer is combustion generation equipment and active/system is electrochemical fuel cell systems. Content per megawatt for Bloom is not sized: no source gives it.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind e">Estimate</span><b>about $995 million (est.)</b><span class="it">Bloom Energy, 2026 non-GAAP operating income guidance midpoint · Active / system</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Bloom content per MW of AI capacity: Not sized: no source gives Bloom&#39;s revenue per megawatt</span></div></div><ul class="cpo-key"><li><b>Cummins Power Systems, quarter segment EBITDA.</b> Fuel cells as prime power: Fuel cells as prime power displace generators that would otherwise run continuously on campus</li><li><b>Bloom Energy, quarter operating income.</b> Fuel cells as prime power: At Project Jupiter fuel cells replaced the planned gas turbines and diesel generators</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Fuel cells as prime power effect</th></tr></thead><tbody><tr><td>Passive</td><td>Cummins Power Systems, quarter segment EBITDA</td><td class="num">$582 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Fuel cells as prime power displace generators that would otherwise run continuously on campus</td></tr><tr><td>Passive</td><td>Caterpillar Power &amp; Energy, quarter sales (USD millions)</td><td class="num">$ 8,784</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>GE Vernova, quarter revenue (whole company)</td><td class="num">$12.6B</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Bloom Energy, quarter operating income</td><td class="num">$225.4 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>At Project Jupiter fuel cells replaced the planned gas turbines and diesel generators</td></tr><tr><td>Active / system</td><td>Bloom Energy, 2026 non-GAAP operating income guidance midpoint</td><td class="num">about $995 million (est.)</td><td>USD</td><td><span class="kind e">Estimate</span></td><td></td></tr><tr><td>Active / system</td><td>FuelCell Energy, quarter revenue</td><td class="num">$33.0 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Bloom content per MW of AI capacity</td><td class="num">Not sized: no source gives Bloom&#39;s revenue per megawatt</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S10, S11, S12, S14. Method: Segment EBITDA, sales or operating income from each company&#39;s release; FuelCell Energy&#39;s quarter is its fiscal third quarter. The Bloom guidance estimate is the midpoint of the October non-GAAP operating income range.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Bloom is growing far faster than the combustion incumbents competing for the same onsite load. In the latest quarter Caterpillar&#39;s Power &amp; Energy sales rose 18%, GE Vernova&#39;s revenue 18% organically, Cummins&#39;s Power Systems 15% and Generac&#39;s commercial and industrial segment about 28%, against 138.1% for Bloom. Scale still favours the incumbents: Cummins&#39;s Power Systems earned segment EBITDA of $582 million, 25.4% of sales, more than double Bloom&#39;s operating income of $225.4 million. Another listed fuel cell maker, FuelCell Energy, saw quarterly revenue fall 29% to $33.0 million, though it signed its first data center capacity reservation, for a planned 75 MW project in Texas. <sup class="c"><a href="#s1">S1</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s14">S14</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Bloom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Combustion generation&quot;,&quot;active_system&quot;:&quot;Fuel cell systems&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:18,&quot;active_system&quot;:54.6}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter. Layers: passive here means combustion generation equipment; active/system means fuel cell systems. Growth is year over year in each company&#39;s reporting currency, organic where the company gives it; revenue is not converted and the layers are not ranked against each other.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Bloom Energy</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 18% · Active / system 54.6%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Active / system</td><td>Bloom Energy</td><td>Company</td><td>$1,235.8 million</td><td>USD</td><td class="num">138.1%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>FuelCell Energy</td><td>Company</td><td>$33.0 million</td><td>USD</td><td class="num">-29%</td><td>reported</td><td>Fiscal third quarter</td></tr><tr><td>Passive</td><td>Generac</td><td>Commercial &amp; Industrial</td><td>$552 million</td><td>USD</td><td class="num">28%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Caterpillar</td><td>Power &amp; Energy</td><td>$ 8,784 (USD millions)</td><td>USD</td><td class="num">18%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>GE Vernova</td><td>Company</td><td>$12.6B</td><td>USD</td><td class="num">18%</td><td>organic</td><td></td></tr><tr><td>Passive</td><td>Cummins</td><td>Power Systems</td><td>$2.3 billion</td><td>USD</td><td class="num">15%</td><td>reported</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S10, S11, S12, S13, S14. Method: Organic growth where given (GE Vernova); others are reported. Segment scope differs: Caterpillar, Cummins and Generac are segments, the rest whole companies. FuelCell Energy&#39;s quarter is its fiscal third quarter, ended in July.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage rose nearly sixteenfold from January to November, and most of it is now about the stock.</h2>
+  <p>The evidence pack counts 15 distinct headlines about Bloom in January 2026 and 239 in November, 15.9 times as many. Weighted by source quality, with issuer and partner releases counted fully and aggregator commentary at a quarter, the signal rose from 5.6 to 69.25. The mix shifted with it: commentary on the share price, ratings and analysts was 28.6% of the weighted signal in January and 63.5% in November, while operating news, at 21.7 in November, grew more slowly. <sup class="c"><a href="#s15">S15</a></sup></p>
+  <p>Coverage clustered around three kinds of event: the short-seller report in July, which Bloom rejected in a regulatory filing; its addition to the S&amp;P 500; and the run of agreements with Brookfield, AEP and NTT DATA. The policy backdrop is shifting as well. The quarterly report flags a New York executive order in July 2026 creating a moratorium on new hyperscale data centers, with similar measures since introduced in other states, which would slow the sites Bloom&#39;s systems are meant to power. <sup class="c"><a href="#s6">S6</a> <a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s15">S15</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Bloom" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds three days of it.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">15</td><td class="num">5.6</td><td class="num">4</td><td class="num">1.6</td><td class="num">0</td><td></td></tr><tr><td>2026-02</td><td class="num">7</td><td class="num">2.1</td><td class="num">0.25</td><td class="num">1.25</td><td class="num">0.6</td><td></td></tr><tr><td>2026-03</td><td class="num">11</td><td class="num">4.25</td><td class="num">3.25</td><td class="num">1</td><td class="num">0</td><td></td></tr><tr><td>2026-04</td><td class="num">28</td><td class="num">8.45</td><td class="num">5.7</td><td class="num">1.75</td><td class="num">1</td><td></td></tr><tr><td>2026-05</td><td class="num">20</td><td class="num">6.1</td><td class="num">3.35</td><td class="num">2.75</td><td class="num">0</td><td></td></tr><tr><td>2026-06</td><td class="num">34</td><td class="num">12.2</td><td class="num">9.45</td><td class="num">2.5</td><td class="num">0.25</td><td></td></tr><tr><td>2026-07</td><td class="num">119</td><td class="num">35.45</td><td class="num">13.55</td><td class="num">20.05</td><td class="num">1.85</td><td></td></tr><tr><td>2026-08</td><td class="num">121</td><td class="num">39.25</td><td class="num">16.85</td><td class="num">18.9</td><td class="num">3.5</td><td></td></tr><tr><td>2026-09</td><td class="num">156</td><td class="num">46.6</td><td class="num">13.45</td><td class="num">30.8</td><td class="num">2.35</td><td></td></tr><tr><td>2026-10</td><td class="num">161</td><td class="num">48.1</td><td class="num">16.45</td><td class="num">29.65</td><td class="num">2</td><td></td></tr><tr><td>2026-11</td><td class="num">239</td><td class="num">69.25</td><td class="num">21.7</td><td class="num">43.95</td><td class="num">3.6</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S15. Method: Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Cash catches up with profit.</b> If milestone billings convert the $792.8 million of current contract assets into cash, operating cash flow would close the gap with earnings and the case that growth funds itself would strengthen. The fourth-quarter cash flow statement is the first test.</p>
+  <p><b>Concentration cuts the other way.</b> If one of the two customers that supplied 69% of third-quarter revenue slows its deployments, a 10% fall in quarterly sales at the incremental margin would take the operating margin to about 16.9%, and a 25% fall to about 14.2% (estimates).</p>
+  <p><b>Permits become the bottleneck.</b> If moratoriums like New York&#39;s spread, or air permits such as the SpaceX filing stall, the constraint moves from Bloom&#39;s supply chain to sites, and the order book would convert to revenue more slowly than guidance assumes.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Bloom Energy has won the first round of AI onsite power: utilities, hyperscalers and infrastructure funds are all buying, and each new sales dollar earns about 30.4 cents of operating profit. The open questions are cash conversion and customer concentration, not demand.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Bloom has shown it can be designed in at gigawatt scale: Oracle&#39;s Project Jupiter is planned around up to 2.45 GW and AEP is building the 702MW Cheyenne plant for Google. Buyers should expect to share the financing, through warrants, utility offtakes or fund ownership, and should test delivery slots against the 25GW supply-chain claim, which is not a factory rate. <sup class="c"><a href="#s9">S9</a> <a href="#s17">S17</a> <a href="#s5">S5</a> <a href="#s6">S6</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>The profit case is strong: a 30.4% incremental operating margin and guidance raised three times to $4.4 billion - $4.6 billion. The cash case is weaker: current contract assets reached 4.43 times their December level, the third quarter had an operating cash outflow of $27.1 million, and two customers supplied 69% of revenue, one of them a related party. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Bloom is taking prime-power load that gas turbines and diesel generators would have served at Project Jupiter, while growing 138.1% against 15% to 28% for the combustion peers&#39; power segments. Rivals can compete on scale and cash generation, since Cummins&#39;s Power Systems alone earned $582 million of quarterly EBITDA, and on permitting, where moratoriums may favour whichever technology clears air permits fastest. <sup class="c"><a href="#s1">S1</a> <a href="#s9">S9</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s5">S5</a></sup></p></div>
+  </div>
+  <p class="basis col">Third-quarter 2026 revenue of $1,235.8 million, up 138.1%; full-year guidance of $4.4 billion - $4.6 billion after three raises; incremental operating margin of 30.4%; capital spending at 12.4% of third-quarter sales; current contract assets at 4.43 times their level at the end of 2025; a third-quarter operating cash outflow of $27.1 million against net income of $249.0 million; two customers at 69% of quarterly revenue; agreements with AEP for approximately $2.65 billion and Oracle for up to 2.45 GW. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">December 9, 2026, Starbase City Commission hearing</span><div>Whether the tax break for SpaceX&#39;s planned $24 billion Starbase data center advances, and whether Bloom or SpaceX confirms the more than 4 GW of fuel cells in the air permit filing. <sup class="c"><a href="#s20">S20</a></sup></div></li>
+    <li><span class="when">Early February 2027, fourth-quarter 2026 results (est.)</span><div>Whether full-year revenue lands within $4.4 billion - $4.6 billion, whether operating cash flow turns positive after the third-quarter outflow, and whether Bloom updates the ~$20 billion total backlog it reported a year earlier. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></div></li>
+    <li><span class="when">During 2027, NTT DATA first shipments (est.)</span><div>Whether shipments start under the 900 megawatts agreement, Bloom&#39;s largest international project, and whether more of NTT DATA&#39;s portfolio follows toward gigawatt scale. <sup class="c"><a href="#s8">S8</a></sup></div></li>
+    <li><span class="when">End of 2028, Cheyenne Fuel Cell full operations (est.)</span><div>Whether the plant supplied under AEP&#39;s approximately $2.65 billion purchase reaches full operations on schedule within its estimated $4 billion cost. <sup class="c"><a href="#s7">S7</a> <a href="#s17">S17</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1664703/000162828026066890/ex991_q326financialresults.htm">Bloom Energy third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-22</td><td><span class="tier v">VRF</span></td><td>Third-quarter 2026 results, guidance, balance sheet and cash flow</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1664703/000162828026050150/ex991_q226financialresults.htm">Bloom Energy second quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-28</td><td><span class="tier v">VRF</span></td><td>Second-quarter 2026 results, guidance, hyperscaler validation statement</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1664703/000162828026027913/ex991_q126financialresults.htm">Bloom Energy first quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-04-28</td><td><span class="tier v">VRF</span></td><td>First-quarter 2026 results and guidance</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1664703/000162828026005798/ex991_q42025financialresul.htm">Bloom Energy fourth quarter and full year 2025 results release (Form 8-K exhibit 99.1)</a></td><td>2026-02-05</td><td><span class="tier v">VRF</span></td><td>Full-year 2025 results, backlog, 2026 outlook, 800 V dc</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1664703/000162828026066931/be-20260930.htm">Bloom Energy quarterly report for the period ended September 30, 2026 (Form 10-Q)</a></td><td>2026-10-22</td><td><span class="tier v">VRF</span></td><td>Nine-month statements, customer concentration, performance obligations, Oracle warrant, Brookfield joint ventures, working capital, capital spending, risks</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1664703/000162828026047734/be-20260709.htm">Bloom Energy current report on the Hunterbrook report (Form 8-K, Item 7.01)</a></td><td>2026-07-09</td><td><span class="tier v">VRF</span></td><td>Response to the short-seller report; supply-chain visibility for 25GW a year</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/4904/000000490426000003/aep-20260104.htm">American Electric Power current report (Form 8-K, Item 8.01)</a></td><td>2026-01-08</td><td><span class="tier v">VRF</span></td><td>AEP unconditional fuel cell purchase agreement and 20-year offtake</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.nttdata.com/en-us/news/2026/ntt-data-announces-agreement-with-bloom-energy">NTT DATA announces agreement with Bloom Energy (NTT DATA press release)</a></td><td>2026-11-05</td><td><span class="tier v">VRF</span></td><td>900 MW onsite power agreement</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.oracle.com/news/announcement/oracle-borderplex-and-bloom-energy-to-power-project-jupiter-with-fuel-cell-technology-2026-04-27/">Oracle, BorderPlex, and Bloom Energy to Power Project Jupiter (Oracle press release)</a></td><td>2026-04-27</td><td><span class="tier v">VRF</span></td><td>Project Jupiter, up to 2.45 GW of Bloom fuel cells</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm">GE Vernova third quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Peer growth and scale</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm">Caterpillar third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>Power &amp; Energy segment sales and growth</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/26172/000002617226000035/cmi2026q38-kex99.htm">Cummins third quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-11-05</td><td><span class="tier v">VRF</span></td><td>Power Systems segment sales, growth and EBITDA</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/1474735/000143774926033685/ex_1032565.htm">Generac third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Commercial and industrial segment sales and growth</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.sec.gov/Archives/edgar/data/886128/000110465926104498/fcel-20260902xex99d1.htm">FuelCell Energy third fiscal quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-02</td><td><span class="tier v">VRF</span></td><td>Fuel cell peer revenue, data center agreement, capacity plan</td></tr>
+    <tr id="s15"><td>S15</td><td>Faraday evidence pack: Bloom Energy, distinct headlines per month, tier-weighted</td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity (counts only)</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://www.power-eng.com/onsite-power/brookfield-bloom-energy-expand-partnership-to-25-billion-framework-for-onsite-data-center-power/">Brookfield, Bloom Energy expand partnership to $25 billion framework (Power Engineering)</a></td><td>2026-07-09</td><td><span class="tier">SRC</span></td><td>Brookfield financing framework</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.datacenterdynamics.com/en/news/google-signs-20-year-ppa-with-aep-for-702mw-wyoming-fuel-cell-project/">Google signs 20-year PPA with AEP for 702MW Wyoming fuel cell project (DCD)</a></td><td>2026-10-14</td><td><span class="tier">SRC</span></td><td>Cheyenne Fuel Cell offtaker, size, cost and schedule</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://www.datacenterdynamics.com/en/news/nebius-to-deploy-bloom-energy-fuel-cells-to-power-its-us-data-centers/">Nebius to deploy Bloom Energy fuel cells to power its US data centers (DCD)</a></td><td>2026-05-21</td><td><span class="tier">SRC</span></td><td>Nebius first project</td></tr>
+    <tr id="s19"><td>S19</td><td><a href="https://www.datacenterdynamics.com/en/news/california-resources-and-bloom-energy-eye-1gw-of-fuel-cells-across-california-to-power-data-centers-and-other-offtakers/">California Resources and Bloom Energy eye 1GW of fuel cells across California (DCD)</a></td><td>2026-11-03</td><td><span class="tier">SRC</span></td><td>Non-binding memorandum with California Resources</td></tr>
+    <tr id="s20"><td>S20</td><td><a href="https://www.powermag.com/spacex-seeks-texas-air-permit-for-fuel-cells-to-power-planned-starbase-supercomputing-center/">SpaceX seeks Texas air permit for fuel cells to power planned Starbase supercomputing center (POWER Magazine)</a></td><td>2026-12-01</td><td><span class="tier">SRC</span></td><td>Unconfirmed SpaceX permit filing</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>20</b><span>sources cited</span></div>
+    <div><b>15</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>911</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">30.4% = (225449 - 7846) / (1235837 - 519048) (inputs: 225,449 S1, 7,846 S1, 1,235,837 S1, 519,048 S1); 33.4% = (285691 - 46249) / (1235837 - 519048) (inputs: 285,691 S1, 46,249 S1, 1,235,837 S1, 519,048 S1); $716.8 million = (1235837 - 519048) / 1000 (inputs: 1,235,837 S1, 519,048 S1); 12.4% = 153487 / 1235837 (inputs: 153,487 S1, 1,235,837 S1); $153.5 million = 153487 / 1000 (inputs: 153,487 S1); 7.58% = 231310 / 3052256 (inputs: 231,310 S5, 3,052,256 S5); 2.71% = 33805 / 1246311 (inputs: 33,805 S5, 1,246,311 S5); 144.9% = (3052256 - 1246311) / 1246311 (inputs: 3,052,256 S5, 1,246,311 S5); $494.6 million = (479876 + 14727) / 1000 (inputs: 479,876 S5, 14,727 S5); $1,173.6 million = (634743 + 792833 + 65813 + 927670 - 493033 - 278985 - 475395) / 1000 (inputs: 634,743 S1, 792,833 S1, 65,813 S1, 927,670 S1, 493,033 S1, 278,985 S1, 475,395 S1); $909.3 million = (371796 + 178928 + 62258 + 643306 - 203129 - 100975 - 42840) / 1000 (inputs: 371,796 S1, 178,928 S1, 62,258 S1, 643,306 S1, 203,129 S1, 100,975 S1, 42,840 S1); $264.3 million = ((634743 + 792833 + 65813 + 927670 - 493033 - 278985 - 475395) - (371796 + 178928 + 62258 + 643306 - 203129 - 100975 - 42840)) / 1000 (inputs: 634,743 S1, 792,833 S1, 65,813 S1, 927,670 S1, 493,033 S1, 278,985 S1, 475,395 S1, 371,796 S1, 178,928 S1, 62,258 S1, 643,306 S1, 203,129 S1, 100,975 S1, 42,840 S1); ~99.8% = (479876 + 14727) / (231310 + (634743 + 792833 + 65813 + 927670 - 493033 - 278985 - 475395) - (371796 + 178928 + 62258 + 643306 - 203129 - 100975 - 42840)) (inputs: 479,876 S5, 14,727 S5, 231,310 S5, 634,743 S1, 792,833 S1, 65,813 S1, 927,670 S1, 493,033 S1, 278,985 S1, 475,395 S1, 371,796 S1, 178,928 S1, 62,258 S1, 643,306 S1, 203,129 S1, 100,975 S1, 42,840 S1); ~213.8% = (479876 + 14727) / 231310 (inputs: 479,876 S5, 14,727 S5, 231,310 S5); 2.02 times = 309333 / 153487 (inputs: 309,333 S1, 153,487 S1); 0.51 times = 309333 / (175235 + 430348) (inputs: 309,333 S1, 175,235 S1, 430,348 S1); $605.6 million = (175235 + 430348) / 1000 (inputs: 175,235 S1, 430,348 S1); $309.3 million = 309333 / 1000 (inputs: 309,333 S1); 4.43 times = 792833 / 178928 (inputs: 792,833 S1, 178,928 S1); $792.8 million = 792833 / 1000 (inputs: 792,833 S1); $1,493.4 million = (634743 + 792833 + 65813) / 1000 (inputs: 634,743 S1, 792,833 S1, 65,813 S1); $613.0 million = (371796 + 178928 + 62258) / 1000 (inputs: 371,796 S1, 178,928 S1, 62,258 S1); $754.4 million = (278985 + 475395) / 1000 (inputs: 278,985 S1, 475,395 S1); $143.8 million = (100975 + 42840) / 1000 (inputs: 100,975 S1, 42,840 S1); $306.5 million = (90967 + 215533) / 1000 (inputs: 90,967 S1, 215,533 S1); $249.0 million = 248976 / 1000 (inputs: 248,976 S1); $27.1 million = 27147 / 1000 (inputs: 27,147 S1); 69% = 43 + 26 (inputs: 43 % S5, 26 % S5); $4.5 billion = (4.4 + 4.6) / 2 (inputs: $4.4B S1, $4.6B S1); $995 million = (960 + 1030) / 2 (inputs: $960M S1, $1,030M S1); $1,112.3 million = 1235837 * 0.9 / 1000 (inputs: 1,235,837 S1); $187.9 million = (225449 - 0.1 * 1235837 * (225449 - 7846) / (1235837 - 519048)) / 1000 (inputs: 225,449 S1, 1,235,837 S1, 7,846 S1, 519,048 S1); 16.9% (est.) = (225449 - 0.1 * 1235837 * (225449 - 7846) / (1235837 - 519048)) / (0.9 * 1235837) (inputs: 225,449 S1, 1,235,837 S1, 7,846 S1, 519,048 S1); $926.9 million = 1235837 * 0.75 / 1000 (inputs: 1,235,837 S1); $131.7 million = (225449 - 0.25 * 1235837 * (225449 - 7846) / (1235837 - 519048)) / 1000 (inputs: 225,449 S1, 1,235,837 S1, 7,846 S1, 519,048 S1); 14.2% (est.) = (225449 - 0.25 * 1235837 * (225449 - 7846) / (1235837 - 519048)) / (0.75 * 1235837) (inputs: 225,449 S1, 1,235,837 S1, 7,846 S1, 519,048 S1); $183.7 million = (225449 - 0.1 * 417104) / 1000 (inputs: 225,449 S1, 417,104 S1); 16.5% (est.) = (225449 - 0.1 * 417104) / (0.9 * 1235837) (inputs: 225,449 S1, 417,104 S1, 1,235,837 S1); 15.9 times = 239 / 15 (inputs: 239 S15, 15 S15); 28.6% = 1.6 / 5.6 (inputs: 1.6 S15, 5.6 S15); 63.5% = 43.95 / 69.25 (inputs: 43.95 S15, 69.25 S15); 326.0 = 326021 / 1000 (inputs: 326,021 S3); 23.8 = 23814 / 1000 (inputs: 23,814 S3); 401.2 = 401242 / 1000 (inputs: 401,242 S2); 42.6 = 42619 / 1000 (inputs: 42,619 S2); 519.0 = 519048 / 1000 (inputs: 519,048 S1); 23.1 = 23093 / 1000 (inputs: 23,093 S1); 777.7 = 777683 / 1000 (inputs: 777,683 S4); 1.1 = 1091 / 1000 (inputs: 1,091 S4); 751.1 = 751054 / 1000 (inputs: 751,054 S3); 70.7 = 70653 / 1000 (inputs: 70,653 S3); 1,065.4 = 1065365 / 1000 (inputs: 1,065,365 S2); 196.3 = 196290 / 1000 (inputs: 196,290 S2); 1,235.8 = 1235837 / 1000 (inputs: 1,235,837 S1); 250.3 = 250271 / 1000 (inputs: 250,271 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_80917ea994b96de6","title":"Bloom Energy: the grid's queue is Bloom's order book","subtitle":"Guidance raised three times and margins widening, but the cash is still in contract assets and two customers carry most of the revenue","punchline":"Bloom sells power where the grid cannot connect in time, and buyers keep raising their orders. The catch is that Bloom books revenue well before it collects cash, and two customers carry most of it.","tier":"standard","as_of":"2026-12-03","byline":"Faraday Intelligence","thesis":"Bloom Energy has become a leading supplier of onsite power for the AI build: third-quarter revenue rose 138.1% and guidance has been raised three times this year. Each extra sales dollar earned 30.4 cents of operating profit. The weakness is cash and concentration: current contract assets reached 4.43 times their December level, third-quarter operating cash flow was negative and two customers supplied 69% of revenue.","logo":null,"tiles":[{"value":"$1,235.8 million","label":"Third-quarter 2026 revenue, up 138.1% year over year","cites":["S1"]},{"value":"$4.4 billion - $4.6 billion","label":"Full-year 2026 revenue guidance after the third raise of the year","cites":["S1"]},{"value":"30.4%","label":"Incremental operating margin, third quarter 2026 against a year earlier","cites":["S1"]},{"value":"43% and 26%","label":"Share of third-quarter revenue from the two largest customers; the second is a related party","cites":["S5"]}],"sections":[{"heading":"The order book","kicker":"Utilities, hyperscalers and infrastructure funds are all buying, but Bloom has not restated its backlog since February.","paragraphs":[{"text":"Bloom closed 2025 with what it called a total current backlog of ~$20 billion and a current product backlog of ~$6 billion, up ~2.5x on a year earlier. In the company's definition, product backlog is revenue attributable to contractual commitments by a financier or an end customer to buy Energy Servers in the future, so it counts orders placed by funds and utilities as well as by data center operators. None of the three 2026 results releases restates a backlog figure, so the latest total is ten months old. The quarterly report for the third quarter of 2026 adds a narrower and harder measure: unsatisfied performance obligations of $661.2 million at the end of September, up from $394.4 million at the end of 2025, which Bloom expects to recognize within 1 to 2 years as customers' projects are deployed.","cites":["S4","S5"]},{"text":"The utility channel is the most fully documented. American Electric Power disclosed in January that an unregulated subsidiary had signed an unconditional purchase agreement for a substantial portion of its option on solid oxide fuel cells, for approximately $2.65 billion, together with a 20 year offtake with a high investment grade customer for all of the output of a plant near Cheyenne, Wyoming. The option sat on top of a November 2024 agreement for 100 MWs with the right to buy 900 MWs more. In October trade press named the customer: Google signed a 20-year power purchase agreement for the 702MW Cheyenne Fuel Cell project, in which AEP holds a 92 percent stake, with construction to start in 2026, full operations by the end of 2028 and an estimated cost of $4 billion.","cites":["S7","S17"]},{"text":"The hyperscaler channel runs most visibly through Oracle. In April, Oracle and BorderPlex said Project Jupiter in New Mexico would be powered entirely by up to 2.45 GW of installed Bloom fuel cells, replacing the gas turbines and diesel generators in the earlier design, with NOₓ emissions about 92% lower than the turbine plan. Bloom paid for that relationship partly in equity: a warrant over up to 3,531,073 shares at $113.28, which was issued on April 9, 2026. In July the chief executive said all the major US hyperscalers and over a dozen neoclouds, AI labs and colocation operators had validated and approved Bloom's power solutions for their AI factories.","cites":["S9","S5","S2"]},{"text":"The financing channel is Brookfield, which in July raised its framework for funding Bloom power projects from $5 billion to $25 billion, inside an AI Infrastructure Fund that targets $100 billion. Newer names widen the book: Nebius signed for a first project of 328MW in May; NTT DATA agreed in November to deploy 900 megawatts across its data center projects, with first shipments in 2027, which it called Bloom's largest international project to date; and California Resources signed a non-binding memorandum to evaluate 1GW or more. The largest prospect is unconfirmed. SpaceX has filed for a Texas air permit covering more than 4 GW of Bloom capacity for a planned $24 billion Starbase data center, POWER Magazine reported, and neither company has confirmed a deal.","cites":["S16","S18","S8","S19","S20"]}]},{"heading":"The numbers","kicker":"Revenue more than doubled for a third quarter running, and margins widened with it.","paragraphs":[{"text":"Third-quarter revenue was $1,235.8 million, up 138.1% on a year earlier, with product revenue of $1,073.6 million up 179.4%. It followed $1.065 billion in the second quarter, the first quarter in Bloom's history above $1 billion, and $751.1 million in the first quarter, up 130.4%. Over the first nine months of 2026 revenue rose 144.9%. The growth is almost entirely product: installation, service and electricity revenue together moved far less than equipment sales.","cites":["S1","S2","S3","S5"]},{"text":"Guidance has risen at every report this year. Bloom opened 2026 expecting revenue of $3.1 billion to $3.3 billion, raised the range to $3.4 billion to $3.8 billion in April, to $3.9 billion to $4.2 billion in July and to $4.4 billion to $4.6 billion in October, which it put at 122% growth at the midpoint against 2025 revenue of $2.02 billion. Guidance for non-GAAP operating income moved from $425M - $475M in February to $960M - $1,030M in October, more than doubling while the revenue midpoint rose by about two-fifths.","cites":["S1","S2","S3","S4"]},{"text":"Margins have widened with volume. Third-quarter gross margin reached 33.8%, 453 basis points above a year earlier, and the operating margin was 18.2%, against 1.5% in the third quarter of 2025. Operating income was $225.4 million, an increase of $217.6 million, and diluted earnings per share were $0.78. The chief financial officer described the October raise as the third increase to the outlook this year.","cites":["S1"]},{"text":"Cash has not kept pace with profit. Operating cash flow was an outflow of $27.1 million in the third quarter against net income of $249.0 million, after an inflow of $226.4 million in the second quarter. Over nine months, operating cash flow was $272.9 million, and the quarterly report attributes part of it to a $583.5 million benefit from the timing of vendor payments, a source that reverses when suppliers are paid.","cites":["S1","S2","S5"]}]},{"heading":"Unit economics: profit on the margin, cash still on the balance sheet","kicker":"Each extra sales dollar earns about 30.4 cents of operating profit, but customers are not yet funding the build.","paragraphs":[{"text":"Between the third quarters of 2025 and 2026, sales rose $716.8 million and operating income rose $217.6 million, an incremental operating margin of 30.4%. On the company's non-GAAP basis the incremental figure is 33.4%. Both sit well above the 18.2% blended operating margin, so further growth should keep lifting the average if pricing, mix and installation costs hold.","cites":["S1"]},{"text":"Capital intensity is rising from a low base. Purchases of property, plant and equipment were $153.5 million in the third quarter, 12.4% of sales, and 7.58% of sales over nine months, against 2.71% a year earlier. The quarterly report ties most of the step-up to a $197.5 million increase in spending on tenant improvements at the leased Fremont, California factory, part of a plan to add capacity there and in Delmarva, Delaware to meet orders.","cites":["S1","S5"]},{"text":"Working capital is where the cash goes. Current contract assets, revenue recognized but not yet billable, reached $792.8 million, 4.43 times their level at the end of 2025, and receivables plus contract assets reached $1,493.4 million against $613.0 million in December. In the third quarter alone the build in receivables and contract assets was $605.6 million, while deferred revenue and customer deposits brought in $309.3 million, 0.51 times as much. The quarterly report explains the receivables by the timing of milestone billings and customer acceptance cycles.","cites":["S1","S5"]},{"text":"Customer prepayments are growing, just not as fast as the receivables. Deferred revenue and customer deposits stood at $754.4 million at the end of September against $143.8 million at the end of 2025, and the third-quarter inflow covered capital spending 2.02 times. Net operating capital (receivables, contract assets and inventories less payables and deferred revenue) rose $264.3 million in nine months to $1,173.6 million. Set against the $494.6 million nine-month gain in operating income, capital spending plus that increase gives an estimated pre-tax incremental return of about 99.8%. The return is high; the question is timing, because a large share of the profit is still waiting to be billed.","cites":["S1","S5"]}]},{"heading":"Capacity and the value chain","kicker":"Bloom builds in the United States, sells a power plant rather than a component, and says its supply chain can support 25GW a year.","paragraphs":[{"text":"Bloom manufactures its systems in the United States and employs more than 2,000 people. After a short-seller report on July 8, 2026 questioned the sourcing of scandium oxide, the company said in a regulatory filing that it has clear visibility into its supply chain to support production of 25GW of fuel cells per year and that its supply is not dependent on China. That is a statement about supply-chain visibility, not installed factory output: the quarterly report describes capacity spending at Fremont and Delmarva without giving a production rate.","cites":["S1","S6","S5"]},{"text":"The product sits in the power train, either ahead of the utility connection or in place of it. All product shipments are now 800 V dc ready, the company said in February. At Project Jupiter the fuel cells are the prime source for a single microgrid campus rather than backup, a role that diesel and gas generators would otherwise have filled under the earlier design.","cites":["S4","S9"]},{"text":"Ownership of the plants often sits with someone else. AEP holds a 92 percent stake in the Cheyenne plant and sells its output to Google; Brookfield's framework finances projects; and Bloom holds 6.2% stakes in two joint ventures within Brookfield's AI Infrastructure Fund, down from 9.9% at the end of 2025. That structure lets Bloom sell equipment to a financier or utility that then carries the asset, while the data center operator buys only the power.","cites":["S17","S16","S5"]}]},{"heading":"The wallet: who pays for onsite power","kicker":"","paragraphs":[{"text":"Three wallets pay for the equipment. Utilities buy it to sell power, as AEP's $2.65 billion purchase shows. Infrastructure funds buy it to own long-term contracted assets. Hyperscalers sign the offtake and, in Oracle's case, received equity in Bloom alongside the supply relationship; the balance sheet now carries a customer consideration asset of $306.5 million, a line that did not exist at the end of 2025.","cites":["S1","S5","S7"]},{"text":"The wallet is narrow. Two customers accounted for about 43% and 26% of third-quarter revenue, the second of them a related party, and revenue in the US was 97% of the total. Related party revenue was $321.6 million in the quarter. A year earlier a single related-party customer supplied about 55%, so concentration has eased only slightly as volume has more than doubled.","cites":["S5"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"Bloom is growing far faster than the combustion incumbents competing for the same onsite load. In the latest quarter Caterpillar's Power & Energy sales rose 18%, GE Vernova's revenue 18% organically, Cummins's Power Systems 15% and Generac's commercial and industrial segment about 28%, against 138.1% for Bloom. Scale still favours the incumbents: Cummins's Power Systems earned segment EBITDA of $582 million, 25.4% of sales, more than double Bloom's operating income of $225.4 million. Another listed fuel cell maker, FuelCell Energy, saw quarterly revenue fall 29% to $33.0 million, though it signed its first data center capacity reservation, for a planned 75 MW project in Texas.","cites":["S1","S10","S11","S12","S13","S14"]}]},{"heading":"Market dynamics","kicker":"Coverage rose nearly sixteenfold from January to November, and most of it is now about the stock.","paragraphs":[{"text":"The evidence pack counts 15 distinct headlines about Bloom in January 2026 and 239 in November, 15.9 times as many. Weighted by source quality, with issuer and partner releases counted fully and aggregator commentary at a quarter, the signal rose from 5.6 to 69.25. The mix shifted with it: commentary on the share price, ratings and analysts was 28.6% of the weighted signal in January and 63.5% in November, while operating news, at 21.7 in November, grew more slowly.","cites":["S15"]},{"text":"Coverage clustered around three kinds of event: the short-seller report in July, which Bloom rejected in a regulatory filing; its addition to the S&P 500; and the run of agreements with Brookfield, AEP and NTT DATA. The policy backdrop is shifting as well. The quarterly report flags a New York executive order in July 2026 creating a moratorium on new hyperscale data centers, with similar measures since introduced in other states, which would slow the sites Bloom's systems are meant to power.","cites":["S6","S1","S5","S15"]}]}],"figures":[{"type":"agreements_timeline","title":"Agreements, financing and prospects, 2025 to 2026","caption":"Each row starts in the month the agreement was disclosed. Values are as disclosed; the California Resources memorandum is non-binding and the SpaceX filing is unconfirmed by either company. AEP's purchase covers a substantial portion of a 900 MW option.","cites":["S5","S7","S9","S18","S16","S17","S19","S8","S20"],"rows":[{"who":"Oracle (warrant)","date":"2025-10","value":"up to 3,531,073 shares at $113.28","note":"Equity issued to Oracle with the on-site power partnership; warrant issued in April","start":null,"end":null,"kind":"contract"},{"who":"AEP","date":"2026-01","value":"approximately $2.65 billion","note":"Unconditional purchase of a substantial portion of its fuel cell option; 20 year offtake","start":"2026-01","end":null,"kind":"contract"},{"who":"Oracle, Project Jupiter","date":"2026-04","value":"up to 2.45 GW","note":"Fuel cells replace planned gas turbines and diesel generators","start":null,"end":null,"kind":"contract"},{"who":"Nebius","date":"2026-05","value":"328MW first project","note":"Behind-the-meter power for its AI cloud (press report)","start":null,"end":null,"kind":"contract"},{"who":"Brookfield","date":"2026-07","value":"$5 billion to $25 billion framework","note":"Financing for Bloom power projects (press report)","start":null,"end":null,"kind":"financing"},{"who":"Google via AEP, Cheyenne","date":"2026-10","value":"702MW; estimated $4 billion","note":"20-year PPA; AEP 92 percent owner (press report)","start":"2026-10","end":"2028-12","kind":"contract"},{"who":"California Resources","date":"2026-11","value":"1GW or more, non-binding","note":"Fuel cells with carbon capture (press report)","start":null,"end":null,"kind":"mou"},{"who":"NTT DATA","date":"2026-11","value":"900 megawatts","note":"First shipments in 2027; largest international project","start":null,"end":null,"kind":"contract"}]},{"type":"financials","title":"Bloom Energy revenue and net income, by quarter","caption":"$ millions, GAAP; net income is net profit or loss to common stockholders, as reported in each quarter's results release. 2025 quarters are the comparison columns of later releases.","labels":{"series":{"sales":"Revenue","net_income":"Net income to common"},"margin":"net margin"},"cites":["S1","S2","S3","S4"],"rows":[{"period":"Q1 2025","sales":326,"net_income":-23.8},{"period":"Q2 2025","sales":401.2,"net_income":-42.6},{"period":"Q3 2025","sales":519,"net_income":-23.1},{"period":"Q4 2025","sales":777.7,"net_income":1.1},{"period":"Q1 2026","sales":751.1,"net_income":70.7},{"period":"Q2 2026","sales":1065.4,"net_income":196.3},{"period":"Q3 2026","sales":1235.8,"net_income":250.3}]},{"type":"unit_economics_bridge","title":"From margin to cash: the unit economics bridge","caption":"Left: operating margin on the base, on the increment and blended, third quarters. Centre: third-quarter capital spending against the deferred revenue inflow from customers. Right: third-quarter sales and operating income (in the net income column).","method":"GAAP operating income and revenue from the third-quarter 2026 release. Deferred revenue inflow is the third-quarter change in the deferred revenue and customer deposits line of the cash flow statement.","labels":{"funding":"Customer deferred revenue inflow","series":{"sales":"Revenue","net_income":"Operating income"},"margin":"operating margin"},"cites":["S1"],"rows":[{"panel":"margin","label":"Q3 2025, base","value":"1.5%","kind":"reported"},{"panel":"margin","label":"Year-over-year increment","value":"30.4%","kind":"derived"},{"panel":"margin","label":"Q3 2026, blended","value":"18.2%","kind":"reported"},{"panel":"capital","role":"capex","label":"Capital spending, third quarter","value":"$153.5 million","kind":"derived"},{"panel":"capital","role":"funding","label":"Deferred revenue inflow, third quarter","value":"$309.3 million","kind":"derived"},{"panel":"absorption","label":"Q3 2026, actual","sales":"$1,235.8 million","net_income":"$225.4 million","margin":"18.2%","kind":"reported"}]},{"type":"where_they_play","title":"Where Bloom plays on an AI campus","caption":"Bloom supplies onsite generation and services it; utilities and funds often own the plants, and hyperscalers and neoclouds run the compute.","cites":["S1","S4","S9","S16","S17"],"rows":[{"area":"power_train","role":"plays","label":"Onsite prime power","note":"Solid oxide fuel cell microgrids, sold as product with installation and service."},{"area":"main_distribution","role":"adjacent","label":"Direct-current output","note":"All product shipments 800 V dc ready."},{"area":"campus_backbone","role":"adjacent","label":"Plant ownership","note":"Utilities such as AEP and Brookfield-financed vehicles own many of the plants Bloom supplies."},{"area":"compute","role":"adjacent","label":"AI compute","note":"Hyperscalers, neoclouds and AI labs are the offtakers; Bloom does not sell compute."},{"area":"building_shell","role":"adjacent","label":"Campuses","note":"Developers such as BorderPlex own the sites Bloom powers."}]},{"type":"profit_pool","title":"Where the onsite power profit sits, and what prime fuel cell power changes","caption":"Latest reported quarter, USD; peer segments are the most data-center-relevant each company discloses, not a market size. In this briefing the passive layer is combustion generation equipment and active/system is electrochemical fuel cell systems. Content per megawatt for Bloom is not sized: no source gives it.","method":"Segment EBITDA, sales or operating income from each company's release; FuelCell Energy's quarter is its fiscal third quarter. The Bloom guidance estimate is the midpoint of the October non-GAAP operating income range.","labels":{"layers":{"passive":"Combustion generation","active_system":"Fuel cell systems","compute":"Compute"},"shift":"Fuel cells as prime power"},"cites":["S1","S10","S11","S12","S14"],"rows":[{"layer":"passive","item":"Cummins Power Systems, quarter segment EBITDA","value":"$582 million","unit":"USD","kind":"reported","cpo_effect":"Fuel cells as prime power displace generators that would otherwise run continuously on campus"},{"layer":"passive","item":"Caterpillar Power & Energy, quarter sales (USD millions)","value":"$ 8,784","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"GE Vernova, quarter revenue (whole company)","value":"$12.6B","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Bloom Energy, quarter operating income","value":"$225.4 million","unit":"USD","kind":"reported","cpo_effect":"At Project Jupiter fuel cells replaced the planned gas turbines and diesel generators"},{"layer":"active_system","item":"Bloom Energy, 2026 non-GAAP operating income guidance midpoint","value":"about $995 million (est.)","unit":"USD","kind":"estimate","cpo_effect":""},{"layer":"active_system","item":"FuelCell Energy, quarter revenue","value":"$33.0 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Bloom content per MW of AI capacity","value":"Not sized: no source gives Bloom's revenue per megawatt","unit":"USD per MW","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter. Layers: passive here means combustion generation equipment; active/system means fuel cell systems. Growth is year over year in each company's reporting currency, organic where the company gives it; revenue is not converted and the layers are not ranked against each other.","method":"Organic growth where given (GE Vernova); others are reported. Segment scope differs: Caterpillar, Cummins and Generac are segments, the rest whole companies. FuelCell Energy's quarter is its fiscal third quarter, ended in July.","labels":{"layers":{"passive":"Combustion generation","active_system":"Fuel cell systems"}},"cites":["S1","S10","S11","S12","S13","S14"],"rows":[{"company":"Bloom Energy","segment":"Company","layer":"active_system","currency":"USD","growth":138.1,"growth_basis":"reported","revenue":"$1,235.8 million"},{"company":"FuelCell Energy","segment":"Company","layer":"active_system","currency":"USD","growth":-29,"growth_basis":"reported","revenue":"$33.0 million","note":"Fiscal third quarter"},{"company":"Generac","segment":"Commercial & Industrial","layer":"passive","currency":"USD","growth":28,"growth_basis":"reported","revenue":"$552 million"},{"company":"Caterpillar","segment":"Power & Energy","layer":"passive","currency":"USD","growth":18,"growth_basis":"reported","revenue":"$ 8,784 (USD millions)"},{"company":"GE Vernova","segment":"Company","layer":"passive","currency":"USD","growth":18,"growth_basis":"organic","revenue":"$12.6B"},{"company":"Cummins","segment":"Power Systems","layer":"passive","currency":"USD","growth":15,"growth_basis":"reported","revenue":"$2.3 billion"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds three days of it.","method":"Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.","cites":["S15"],"rows":[{"month":"2026-01","raw":15,"weighted":5.6,"by_theme":{"operating":4,"market":1.6,"other":0}},{"month":"2026-02","raw":7,"weighted":2.1,"by_theme":{"operating":0.25,"market":1.25,"other":0.6}},{"month":"2026-03","raw":11,"weighted":4.25,"by_theme":{"operating":3.25,"market":1,"other":0}},{"month":"2026-04","raw":28,"weighted":8.45,"by_theme":{"operating":5.7,"market":1.75,"other":1}},{"month":"2026-05","raw":20,"weighted":6.1,"by_theme":{"operating":3.35,"market":2.75,"other":0}},{"month":"2026-06","raw":34,"weighted":12.2,"by_theme":{"operating":9.45,"market":2.5,"other":0.25}},{"month":"2026-07","raw":119,"weighted":35.45,"by_theme":{"operating":13.55,"market":20.05,"other":1.85}},{"month":"2026-08","raw":121,"weighted":39.25,"by_theme":{"operating":16.85,"market":18.9,"other":3.5}},{"month":"2026-09","raw":156,"weighted":46.6,"by_theme":{"operating":13.45,"market":30.8,"other":2.35}},{"month":"2026-10","raw":161,"weighted":48.1,"by_theme":{"operating":16.45,"market":29.65,"other":2}},{"month":"2026-11","raw":239,"weighted":69.25,"by_theme":{"operating":21.7,"market":43.95,"other":3.6}}]}],"take":{"position":"We think Bloom Energy has won the first round of AI onsite power: utilities, hyperscalers and infrastructure funds are all buying, and each new sales dollar earns about 30.4 cents of operating profit. The open questions are cash conversion and customer concentration, not demand.","basis":"Third-quarter 2026 revenue of $1,235.8 million, up 138.1%; full-year guidance of $4.4 billion - $4.6 billion after three raises; incremental operating margin of 30.4%; capital spending at 12.4% of third-quarter sales; current contract assets at 4.43 times their level at the end of 2025; a third-quarter operating cash outflow of $27.1 million against net income of $249.0 million; two customers at 69% of quarterly revenue; agreements with AEP for approximately $2.65 billion and Oracle for up to 2.45 GW. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Bloom has shown it can be designed in at gigawatt scale: Oracle's Project Jupiter is planned around up to 2.45 GW and AEP is building the 702MW Cheyenne plant for Google. Buyers should expect to share the financing, through warrants, utility offtakes or fund ownership, and should test delivery slots against the 25GW supply-chain claim, which is not a factory rate.","cites":["S9","S17","S5","S6"]},{"persona":"institutional_investors","implication":"The profit case is strong: a 30.4% incremental operating margin and guidance raised three times to $4.4 billion - $4.6 billion. The cash case is weaker: current contract assets reached 4.43 times their December level, the third quarter had an operating cash outflow of $27.1 million, and two customers supplied 69% of revenue, one of them a related party.","cites":["S1","S5"]},{"persona":"competing_vendors","implication":"Bloom is taking prime-power load that gas turbines and diesel generators would have served at Project Jupiter, while growing 138.1% against 15% to 28% for the combustion peers' power segments. Rivals can compete on scale and cash generation, since Cummins's Power Systems alone earned $582 million of quarterly EBITDA, and on permitting, where moratoriums may favour whichever technology clears air permits fastest.","cites":["S1","S9","S12","S13","S5"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating margin, Q3 2026 against Q3 2025","value":"30.4%","kind":"derived","formula":"(225,449 - 7,846) / (1,235,837 - 519,048), $ thousands","cites":["S1"]},{"key":"incremental_margin","label":"Incremental non-GAAP operating margin, Q3 2026 against Q3 2025","value":"33.4%","kind":"derived","formula":"(285,691 - 46,249) / (1,235,837 - 519,048), $ thousands","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to sales, Q3 2026","value":"12.4%","kind":"derived","formula":"153,487 / 1,235,837, $ thousands","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to sales, first nine months of 2026","value":"7.58%","kind":"derived","formula":"231,310 / 3,052,256, $ thousands; the same ratio was 2.71% a year earlier","cites":["S5"]},{"key":"incremental_roic","label":"Incremental pre-tax return on capital spending plus the rise in net operating capital, first nine months of 2026","value":"~99.8%","kind":"estimate","formula":"(479,876 + 14,727) / (231,310 + 264,302); nine-month gain in operating income over nine-month capital spending plus the increase in net operating capital since December, before tax","cites":["S1","S5"]},{"key":"incremental_roic","label":"The same, counting capital spending only","value":"~213.8%","kind":"estimate","formula":"(479,876 + 14,727) / 231,310; ignores the working capital build","cites":["S5"]},{"key":"customer_funding","label":"Deferred revenue inflow over the build in receivables and contract assets, Q3 2026","value":"0.51 times","kind":"derived","formula":"309,333 / (175,235 + 430,348), $ thousands","cites":["S1"]},{"key":"customer_funding","label":"Deferred revenue inflow over capital spending, Q3 2026","value":"2.02 times","kind":"derived","formula":"309,333 / 153,487, $ thousands","cites":["S1"]},{"key":"other","label":"Net operating capital (receivables, contract assets and inventories less payables and deferred revenue), end of September 2026","value":"$1,173.6 million","kind":"derived","formula":"634,743 + 792,833 + 65,813 + 927,670 - 493,033 - 278,985 - 475,395, $ thousands; it was $909.3 million at the end of 2025","cites":["S1"]}],"absorption":[{"scenario":"Sales -10% against Q3 2026, profit falls at the incremental margin","sales":"$1,112.3 million","net_income":"$187.9 million","margin":"16.9% (est.)","kind":"estimate"},{"scenario":"Sales -25% against Q3 2026, profit falls at the incremental margin","sales":"$926.9 million","net_income":"$131.7 million","margin":"14.2% (est.)","kind":"estimate"},{"scenario":"Sales -10% against Q3 2026, operating expenses held fixed","sales":"$1,112.3 million","net_income":"$183.7 million","margin":"16.5% (est.)","kind":"estimate"}],"verdict":"On the evidence the build earns high operating returns, but this briefing makes no value-accretion claim because no cost of capital appears in the sources. Extra sales earn a 30.4% incremental operating margin and the estimated pre-tax return on new capital is about 99.8%. Unlike some suppliers in the AI build, Bloom is not customer-funded: deferred revenue inflow covered only 0.51 times the third-quarter build in receivables and contract assets, so growth is being carried by the balance sheet. A 10% fall in sales would still leave an operating margin of about 16.9% (estimate). The proof would be contract assets converting to cash without a fall in margin.","cites":["S1","S5"]},"change_view":[{"title":"Cash catches up with profit","text":"If milestone billings convert the $792.8 million of current contract assets into cash, operating cash flow would close the gap with earnings and the case that growth funds itself would strengthen. The fourth-quarter cash flow statement is the first test."},{"title":"Concentration cuts the other way","text":"If one of the two customers that supplied 69% of third-quarter revenue slows its deployments, a 10% fall in quarterly sales at the incremental margin would take the operating margin to about 16.9%, and a 25% fall to about 14.2% (estimates)."},{"title":"Permits become the bottleneck","text":"If moratoriums like New York's spread, or air permits such as the SpaceX filing stall, the constraint moves from Bloom's supply chain to sites, and the order book would convert to revenue more slowly than guidance assumes."}],"watch":[{"when":"December 9, 2026, Starbase City Commission hearing","date":"2026-12-09","estimated":false,"trigger":"Whether the tax break for SpaceX's planned $24 billion Starbase data center advances, and whether Bloom or SpaceX confirms the more than 4 GW of fuel cells in the air permit filing.","cites":["S20"]},{"when":"Early February 2027, fourth-quarter 2026 results","date":"2027-02-04","estimated":true,"trigger":"Whether full-year revenue lands within $4.4 billion - $4.6 billion, whether operating cash flow turns positive after the third-quarter outflow, and whether Bloom updates the ~$20 billion total backlog it reported a year earlier.","cites":["S1","S4"]},{"when":"During 2027, NTT DATA first shipments","date":"2027-06-30","estimated":true,"trigger":"Whether shipments start under the 900 megawatts agreement, Bloom's largest international project, and whether more of NTT DATA's portfolio follows toward gigawatt scale.","cites":["S8"]},{"when":"End of 2028, Cheyenne Fuel Cell full operations","date":"2028-12-31","estimated":true,"trigger":"Whether the plant supplied under AEP's approximately $2.65 billion purchase reaches full operations on schedule within its estimated $4 billion cost.","cites":["S7","S17"]}],"sources":[{"id":"S1","title":"Bloom Energy third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1664703/000162828026066890/ex991_q326financialresults.htm","date":"2026-10-22","tier":"VRF","used_for":"Third-quarter 2026 results, guidance, balance sheet and cash flow"},{"id":"S2","title":"Bloom Energy second quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1664703/000162828026050150/ex991_q226financialresults.htm","date":"2026-07-28","tier":"VRF","used_for":"Second-quarter 2026 results, guidance, hyperscaler validation statement"},{"id":"S3","title":"Bloom Energy first quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1664703/000162828026027913/ex991_q126financialresults.htm","date":"2026-04-28","tier":"VRF","used_for":"First-quarter 2026 results and guidance"},{"id":"S4","title":"Bloom Energy fourth quarter and full year 2025 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1664703/000162828026005798/ex991_q42025financialresul.htm","date":"2026-02-05","tier":"VRF","used_for":"Full-year 2025 results, backlog, 2026 outlook, 800 V dc"},{"id":"S5","title":"Bloom Energy quarterly report for the period ended September 30, 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1664703/000162828026066931/be-20260930.htm","date":"2026-10-22","tier":"VRF","used_for":"Nine-month statements, customer concentration, performance obligations, Oracle warrant, Brookfield joint ventures, working capital, capital spending, risks"},{"id":"S6","title":"Bloom Energy current report on the Hunterbrook report (Form 8-K, Item 7.01)","url":"https://www.sec.gov/Archives/edgar/data/1664703/000162828026047734/be-20260709.htm","date":"2026-07-09","tier":"VRF","used_for":"Response to the short-seller report; supply-chain visibility for 25GW a year"},{"id":"S7","title":"American Electric Power current report (Form 8-K, Item 8.01)","url":"https://www.sec.gov/Archives/edgar/data/4904/000000490426000003/aep-20260104.htm","date":"2026-01-08","tier":"VRF","used_for":"AEP unconditional fuel cell purchase agreement and 20-year offtake"},{"id":"S8","title":"NTT DATA announces agreement with Bloom Energy (NTT DATA press release)","url":"https://www.nttdata.com/en-us/news/2026/ntt-data-announces-agreement-with-bloom-energy","date":"2026-11-05","tier":"VRF","used_for":"900 MW onsite power agreement"},{"id":"S9","title":"Oracle, BorderPlex, and Bloom Energy to Power Project Jupiter (Oracle press release)","url":"https://www.oracle.com/news/announcement/oracle-borderplex-and-bloom-energy-to-power-project-jupiter-with-fuel-cell-technology-2026-04-27/","date":"2026-04-27","tier":"VRF","used_for":"Project Jupiter, up to 2.45 GW of Bloom fuel cells"},{"id":"S10","title":"GE Vernova third quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm","date":"2026-10-28","tier":"VRF","used_for":"Peer growth and scale"},{"id":"S11","title":"Caterpillar third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm","date":"2026-10-29","tier":"VRF","used_for":"Power & Energy segment sales and growth"},{"id":"S12","title":"Cummins third quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/26172/000002617226000035/cmi2026q38-kex99.htm","date":"2026-11-05","tier":"VRF","used_for":"Power Systems segment sales, growth and EBITDA"},{"id":"S13","title":"Generac third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1474735/000143774926033685/ex_1032565.htm","date":"2026-10-28","tier":"VRF","used_for":"Commercial and industrial segment sales and growth"},{"id":"S14","title":"FuelCell Energy third fiscal quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/886128/000110465926104498/fcel-20260902xex99d1.htm","date":"2026-09-02","tier":"VRF","used_for":"Fuel cell peer revenue, data center agreement, capacity plan"},{"id":"S15","title":"Faraday evidence pack: Bloom Energy, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/f58bb661-7514-4361-9d53-56e4bd62aa97","date":"2026-12-03","tier":"VRF","used_for":"Weighted signal velocity (counts only)"},{"id":"S16","title":"Brookfield, Bloom Energy expand partnership to $25 billion framework (Power Engineering)","url":"https://www.power-eng.com/onsite-power/brookfield-bloom-energy-expand-partnership-to-25-billion-framework-for-onsite-data-center-power/","date":"2026-07-09","tier":"SRC","used_for":"Brookfield financing framework"},{"id":"S17","title":"Google signs 20-year PPA with AEP for 702MW Wyoming fuel cell project (DCD)","url":"https://www.datacenterdynamics.com/en/news/google-signs-20-year-ppa-with-aep-for-702mw-wyoming-fuel-cell-project/","date":"2026-10-14","tier":"SRC","used_for":"Cheyenne Fuel Cell offtaker, size, cost and schedule"},{"id":"S18","title":"Nebius to deploy Bloom Energy fuel cells to power its US data centers (DCD)","url":"https://www.datacenterdynamics.com/en/news/nebius-to-deploy-bloom-energy-fuel-cells-to-power-its-us-data-centers/","date":"2026-05-21","tier":"SRC","used_for":"Nebius first project"},{"id":"S19","title":"California Resources and Bloom Energy eye 1GW of fuel cells across California (DCD)","url":"https://www.datacenterdynamics.com/en/news/california-resources-and-bloom-energy-eye-1gw-of-fuel-cells-across-california-to-power-data-centers-and-other-offtakers/","date":"2026-11-03","tier":"SRC","used_for":"Non-binding memorandum with California Resources"},{"id":"S20","title":"SpaceX seeks Texas air permit for fuel cells to power planned Starbase supercomputing center (POWER Magazine)","url":"https://www.powermag.com/spacex-seeks-texas-air-permit-for-fuel-cells-to-power-planned-starbase-supercomputing-center/","date":"2026-12-01","tier":"SRC","used_for":"Unconfirmed SpaceX permit filing"}],"derived":[{"value":"30.4%","formula":"(225449 - 7846) / (1235837 - 519048)","inputs":[{"value":"225,449","source":"S1"},{"value":"7,846","source":"S1"},{"value":"1,235,837","source":"S1"},{"value":"519,048","source":"S1"}]},{"value":"33.4%","formula":"(285691 - 46249) / (1235837 - 519048)","inputs":[{"value":"285,691","source":"S1"},{"value":"46,249","source":"S1"},{"value":"1,235,837","source":"S1"},{"value":"519,048","source":"S1"}]},{"value":"$716.8 million","formula":"(1235837 - 519048) / 1000","inputs":[{"value":"1,235,837","source":"S1"},{"value":"519,048","source":"S1"}]},{"value":"12.4%","formula":"153487 / 1235837","inputs":[{"value":"153,487","source":"S1"},{"value":"1,235,837","source":"S1"}]},{"value":"$153.5 million","formula":"153487 / 1000","inputs":[{"value":"153,487","source":"S1"}]},{"value":"7.58%","formula":"231310 / 3052256","inputs":[{"value":"231,310","source":"S5"},{"value":"3,052,256","source":"S5"}]},{"value":"2.71%","formula":"33805 / 1246311","inputs":[{"value":"33,805","source":"S5"},{"value":"1,246,311","source":"S5"}]},{"value":"144.9%","formula":"(3052256 - 1246311) / 1246311","inputs":[{"value":"3,052,256","source":"S5"},{"value":"1,246,311","source":"S5"}]},{"value":"$494.6 million","formula":"(479876 + 14727) / 1000","inputs":[{"value":"479,876","source":"S5"},{"value":"14,727","source":"S5"}]},{"value":"$1,173.6 million","formula":"(634743 + 792833 + 65813 + 927670 - 493033 - 278985 - 475395) / 1000","inputs":[{"value":"634,743","source":"S1"},{"value":"792,833","source":"S1"},{"value":"65,813","source":"S1"},{"value":"927,670","source":"S1"},{"value":"493,033","source":"S1"},{"value":"278,985","source":"S1"},{"value":"475,395","source":"S1"}]},{"value":"$909.3 million","formula":"(371796 + 178928 + 62258 + 643306 - 203129 - 100975 - 42840) / 1000","inputs":[{"value":"371,796","source":"S1"},{"value":"178,928","source":"S1"},{"value":"62,258","source":"S1"},{"value":"643,306","source":"S1"},{"value":"203,129","source":"S1"},{"value":"100,975","source":"S1"},{"value":"42,840","source":"S1"}]},{"value":"$264.3 million","formula":"((634743 + 792833 + 65813 + 927670 - 493033 - 278985 - 475395) - (371796 + 178928 + 62258 + 643306 - 203129 - 100975 - 42840)) / 1000","inputs":[{"value":"634,743","source":"S1"},{"value":"792,833","source":"S1"},{"value":"65,813","source":"S1"},{"value":"927,670","source":"S1"},{"value":"493,033","source":"S1"},{"value":"278,985","source":"S1"},{"value":"475,395","source":"S1"},{"value":"371,796","source":"S1"},{"value":"178,928","source":"S1"},{"value":"62,258","source":"S1"},{"value":"643,306","source":"S1"},{"value":"203,129","source":"S1"},{"value":"100,975","source":"S1"},{"value":"42,840","source":"S1"}]},{"value":"~99.8%","formula":"(479876 + 14727) / (231310 + (634743 + 792833 + 65813 + 927670 - 493033 - 278985 - 475395) - (371796 + 178928 + 62258 + 643306 - 203129 - 100975 - 42840))","inputs":[{"value":"479,876","source":"S5"},{"value":"14,727","source":"S5"},{"value":"231,310","source":"S5"},{"value":"634,743","source":"S1"},{"value":"792,833","source":"S1"},{"value":"65,813","source":"S1"},{"value":"927,670","source":"S1"},{"value":"493,033","source":"S1"},{"value":"278,985","source":"S1"},{"value":"475,395","source":"S1"},{"value":"371,796","source":"S1"},{"value":"178,928","source":"S1"},{"value":"62,258","source":"S1"},{"value":"643,306","source":"S1"},{"value":"203,129","source":"S1"},{"value":"100,975","source":"S1"},{"value":"42,840","source":"S1"}]},{"value":"~213.8%","formula":"(479876 + 14727) / 231310","inputs":[{"value":"479,876","source":"S5"},{"value":"14,727","source":"S5"},{"value":"231,310","source":"S5"}]},{"value":"2.02 times","formula":"309333 / 153487","inputs":[{"value":"309,333","source":"S1"},{"value":"153,487","source":"S1"}]},{"value":"0.51 times","formula":"309333 / (175235 + 430348)","inputs":[{"value":"309,333","source":"S1"},{"value":"175,235","source":"S1"},{"value":"430,348","source":"S1"}]},{"value":"$605.6 million","formula":"(175235 + 430348) / 1000","inputs":[{"value":"175,235","source":"S1"},{"value":"430,348","source":"S1"}]},{"value":"$309.3 million","formula":"309333 / 1000","inputs":[{"value":"309,333","source":"S1"}]},{"value":"4.43 times","formula":"792833 / 178928","inputs":[{"value":"792,833","source":"S1"},{"value":"178,928","source":"S1"}]},{"value":"$792.8 million","formula":"792833 / 1000","inputs":[{"value":"792,833","source":"S1"}]},{"value":"$1,493.4 million","formula":"(634743 + 792833 + 65813) / 1000","inputs":[{"value":"634,743","source":"S1"},{"value":"792,833","source":"S1"},{"value":"65,813","source":"S1"}]},{"value":"$613.0 million","formula":"(371796 + 178928 + 62258) / 1000","inputs":[{"value":"371,796","source":"S1"},{"value":"178,928","source":"S1"},{"value":"62,258","source":"S1"}]},{"value":"$754.4 million","formula":"(278985 + 475395) / 1000","inputs":[{"value":"278,985","source":"S1"},{"value":"475,395","source":"S1"}]},{"value":"$143.8 million","formula":"(100975 + 42840) / 1000","inputs":[{"value":"100,975","source":"S1"},{"value":"42,840","source":"S1"}]},{"value":"$306.5 million","formula":"(90967 + 215533) / 1000","inputs":[{"value":"90,967","source":"S1"},{"value":"215,533","source":"S1"}]},{"value":"$249.0 million","formula":"248976 / 1000","inputs":[{"value":"248,976","source":"S1"}]},{"value":"$27.1 million","formula":"27147 / 1000","inputs":[{"value":"27,147","source":"S1"}]},{"value":"69%","formula":"43 + 26","inputs":[{"value":"43 %","source":"S5"},{"value":"26 %","source":"S5"}]},{"value":"$4.5 billion","formula":"(4.4 + 4.6) / 2","inputs":[{"value":"$4.4B","source":"S1"},{"value":"$4.6B","source":"S1"}]},{"value":"$995 million","formula":"(960 + 1030) / 2","inputs":[{"value":"$960M","source":"S1"},{"value":"$1,030M","source":"S1"}]},{"value":"$1,112.3 million","formula":"1235837 * 0.9 / 1000","inputs":[{"value":"1,235,837","source":"S1"}]},{"value":"$187.9 million","formula":"(225449 - 0.1 * 1235837 * (225449 - 7846) / (1235837 - 519048)) / 1000","inputs":[{"value":"225,449","source":"S1"},{"value":"1,235,837","source":"S1"},{"value":"7,846","source":"S1"},{"value":"519,048","source":"S1"}]},{"value":"16.9% (est.)","formula":"(225449 - 0.1 * 1235837 * (225449 - 7846) / (1235837 - 519048)) / (0.9 * 1235837)","inputs":[{"value":"225,449","source":"S1"},{"value":"1,235,837","source":"S1"},{"value":"7,846","source":"S1"},{"value":"519,048","source":"S1"}]},{"value":"$926.9 million","formula":"1235837 * 0.75 / 1000","inputs":[{"value":"1,235,837","source":"S1"}]},{"value":"$131.7 million","formula":"(225449 - 0.25 * 1235837 * (225449 - 7846) / (1235837 - 519048)) / 1000","inputs":[{"value":"225,449","source":"S1"},{"value":"1,235,837","source":"S1"},{"value":"7,846","source":"S1"},{"value":"519,048","source":"S1"}]},{"value":"14.2% (est.)","formula":"(225449 - 0.25 * 1235837 * (225449 - 7846) / (1235837 - 519048)) / (0.75 * 1235837)","inputs":[{"value":"225,449","source":"S1"},{"value":"1,235,837","source":"S1"},{"value":"7,846","source":"S1"},{"value":"519,048","source":"S1"}]},{"value":"$183.7 million","formula":"(225449 - 0.1 * 417104) / 1000","inputs":[{"value":"225,449","source":"S1"},{"value":"417,104","source":"S1"}]},{"value":"16.5% (est.)","formula":"(225449 - 0.1 * 417104) / (0.9 * 1235837)","inputs":[{"value":"225,449","source":"S1"},{"value":"417,104","source":"S1"},{"value":"1,235,837","source":"S1"}]},{"value":"15.9 times","formula":"239 / 15","inputs":[{"value":"239","source":"S15"},{"value":"15","source":"S15"}]},{"value":"28.6%","formula":"1.6 / 5.6","inputs":[{"value":"1.6","source":"S15"},{"value":"5.6","source":"S15"}]},{"value":"63.5%","formula":"43.95 / 69.25","inputs":[{"value":"43.95","source":"S15"},{"value":"69.25","source":"S15"}]},{"value":"326.0","formula":"326021 / 1000","inputs":[{"value":"326,021","source":"S3"}]},{"value":"23.8","formula":"23814 / 1000","inputs":[{"value":"23,814","source":"S3"}]},{"value":"401.2","formula":"401242 / 1000","inputs":[{"value":"401,242","source":"S2"}]},{"value":"42.6","formula":"42619 / 1000","inputs":[{"value":"42,619","source":"S2"}]},{"value":"519.0","formula":"519048 / 1000","inputs":[{"value":"519,048","source":"S1"}]},{"value":"23.1","formula":"23093 / 1000","inputs":[{"value":"23,093","source":"S1"}]},{"value":"777.7","formula":"777683 / 1000","inputs":[{"value":"777,683","source":"S4"}]},{"value":"1.1","formula":"1091 / 1000","inputs":[{"value":"1,091","source":"S4"}]},{"value":"751.1","formula":"751054 / 1000","inputs":[{"value":"751,054","source":"S3"}]},{"value":"70.7","formula":"70653 / 1000","inputs":[{"value":"70,653","source":"S3"}]},{"value":"1,065.4","formula":"1065365 / 1000","inputs":[{"value":"1,065,365","source":"S2"}]},{"value":"196.3","formula":"196290 / 1000","inputs":[{"value":"196,290","source":"S2"}]},{"value":"1,235.8","formula":"1235837 / 1000","inputs":[{"value":"1,235,837","source":"S1"}]},{"value":"250.3","formula":"250271 / 1000","inputs":[{"value":"250,271","source":"S1"}]}],"change_log":"v1, 2026-12-03: BL4-10 spec written from BL4 evidence pack f58bb661-7514-4361-9d53-56e4bd62aa97 and SEC EDGAR primary documents."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

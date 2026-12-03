@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JLL: the data center boom runs through the leasing desk · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>JLL: the data center boom runs through the leasing desk</h1>
+    <p class="csub">JLL earns most of its profit from leasing and capital markets advice that AI demand is accelerating; its widely cited data center research describes the market, not its own results.</p>
+    <p class="punch">Data center leasing is lifting JLL&#39;s most profitable line: Leasing Advisory turned 32.1% of its added third-quarter revenue into operating income, so scarce capacity now shows up directly in JLL&#39;s earnings.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>3 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-03</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · JLL</p>
+  <p class="thesis">JLL earns from the AI build-out mainly as a broker and adviser, not as a builder. In the third quarter of 2026 Leasing Advisory revenue rose 27% to $941.8 million, led by U.S. industrial, office and data center demand, and the segment kept 32.1% of each added dollar as operating income. Its two advisory segments earned 76.7% of segment operating income on 23.1% of revenue. That makes JLL a high-margin, low-capital but cyclical way to follow data center demand.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-03 · 15 sources: 13 primary, 2 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$941.8 million</b><span>Leasing Advisory revenue in the third quarter of 2026, up 27% from $741.9 million; U.S. growth led by industrial, office and data centers <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>32.1%</b><span>Leasing Advisory incremental operating margin, third quarter of 2026 against a year earlier (derived: $64.1 million of added operating income on $199.9 million of added revenue) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>76.7%</b><span>Share of third-quarter segment operating income earned by Leasing Advisory and Capital Markets Services, on 23.1% of revenue (derived) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>25 GW</b><span>JLL Research, not JLL results: North America data center absorption in the first half of 2026, double a year earlier, with vacancy at 1% <sup class="c"><a href="#s7">S7</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The demand evidence</span>Data centers are one of the asset classes lifting JLL&#39;s leasing business, though JLL does not report them as a separate line.</h2>
+  <p>JLL does not disclose a data center revenue line, so the evidence lies in how it describes its fastest-growing segment. In the third quarter of 2026 Leasing Advisory revenue rose 27% to $941.8 million from $741.9 million. JLL attributes the rise to accelerated momentum in the U.S., most notably in the industrial, office and data center asset classes; U.S. leasing revenue was up 39%, and a meaningful uptick in average deal size drove broad-based growth. In the second quarter the segment grew 24% in local currency, with increased momentum in office, industrial and data centers globally, most notably in the U.S. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>Capital Markets Services, which arranges property sales, debt and equity, grew 20% in dollars to $736.8 million, with investment sales, debt and equity advisory up 23%. JLL calls that growth broad-based and diversified across sectors and does not separate data centers out. Real Estate Management Services, the outsourcing business that runs buildings and projects for corporate occupiers, grew 9% to $5,497.4 million, led by Workplace Management, up 10%, and Project Management, up 14%. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>JLL is also buying depth in the sector. On 29 October 2026 it completed the purchase of VIPA Digital, a London data centre consultancy whose specialists have delivered over 200 data centre projects across 31 countries. JLL says VIPA&#39;s upstream advice creates natural pull-through to its Capital Markets, Project &amp; Development Services and Facilities Management platforms, and that the deal follows its 2024 purchase of SKAE Power Solutions, a New York provider of data centre technical and project management services. No price was disclosed. Separately, CoStar reported in August that JLL had been picked to market a national data center portfolio owned by Mapletree. <sup class="c"><a href="#s8">S8</a> <a href="#s14">S14</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="JLL" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Acquisitions, mandates and capital returns</h3>
+    <p>Each row starts in the month JLL disclosed it, or the press reported it. Values are as disclosed; JLL did not disclose prices for its data centre consultancy purchases. The Mapletree mandate is a press report.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>SKAE Power Solutions, New York data centre technical and project management services</td><td>2024</td><td>Not disclosed</td><td></td><td></td><td>Acquisition JLL cites as the precedent for VIPA</td></tr><tr><td>Share repurchase authorization raised under Accelerate 2030</td><td>2026-03</td><td>$3 billion total</td><td></td><td></td><td>Additional $2.2B authorization; $200M accelerated share repurchase planned</td></tr><tr><td>Mapletree national data center portfolio, sale mandate</td><td>2026-08</td><td>Not disclosed</td><td></td><td></td><td>Reported by CoStar</td></tr><tr><td>VIPA Digital, London data centre consultancy</td><td>2026-10</td><td>Not disclosed</td><td></td><td></td><td>Over 200 data centre projects across 31 countries; joins JLL Work Dynamics</td></tr><tr><td>Accelerated share repurchase</td><td>2026-10</td><td>$500 million</td><td></td><td></td><td>Brings full-year repurchases to over $1 billion</td></tr><tr><td>Board additions: Nabeel Al-Amudi and Toni Townes-Whitley</td><td>2026-12</td><td>Board of 13</td><td></td><td></td><td>Infrastructure, investment and technology experience</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5, S6, S8, S14.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Revenue grew 12%, and profit grew far faster, because the growth came from JLL&#39;s highest-margin lines.</h2>
+  <p>Third-quarter revenue was $7,281.2 million, up 12% from $6,510.4 million. Net income attributable to common shareholders rose 44% to $319.8 million, diluted earnings per share rose 49% to $6.85 and Adjusted EBITDA rose 33% to $460.2 million. For the first nine months revenue was $20,595.6 million against $18,506.9 million, and operating income was $886.5 million against $591.1 million. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The profit growth came from the advisory segments. Leasing Advisory segment operating income rose to $189.5 million from $125.4 million, and Capital Markets Services to $128.8 million from $78.2 million. Real Estate Management Services rose to $81.3 million from $67.5 million, while Investment Management fell to $15.5 million from $20.8 million. JLL says higher Adjusted EBITDA and margin were primarily driven by Leasing Advisory and Capital Markets Services, with incremental profit contributions from Real Estate Management Services and enhanced platform leverage. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The base year was already strong: 2025 revenue was $26,115.6 million, up from $23,432.9 million, with net income attributable to common shareholders of $792.1 million and Adjusted EBITDA of $1,452.9 million. JLL then changed its reporting. From 1 January 2026 Software and Technology Solutions, a standalone segment that lost $42.9 million at the segment operating level on $232.3 million of revenue in 2025, became a fifth business line within Real Estate Management Services, leaving four reporting segments. <sup class="c"><a href="#s4">S4</a> <a href="#s3">S3</a></sup></p>
+  <p>Nine-month operating cash flow was $342.8 million and free cash flow $174.2 million, against 2025 free cash flow of $978.5 million. Net debt fell to $858.7 million at 30 September 2026 from $1,190.3 million at the end of June, a net leverage ratio of 0.5x. JLL intends to execute a new $500 million accelerated share repurchase, bringing full-year repurchases to over $1 billion, and has raised its full-year Adjusted EPS target range to reflect 37% growth at the midpoint. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="JLL" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Net income attributable to common shareholders&quot;},&quot;margin&quot;:&quot;net margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. JLL revenue and net income, by quarter</h3>
+    <p>$ millions, GAAP, as reported in each quarter&#39;s results release. Net income is net income attributable to common shareholders.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Revenue</span><span><i style="background:var(--series-b)"></i>Net income attributable to common shareholders</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Revenue</th><th class="num">Net income attributable to common shareholders</th><th class="num">Net margin</th></tr></thead><tbody><tr><td>Q3 2025</td><td class="num">6510.4</td><td class="num">222.8</td><td class="num">3.4%</td></tr><tr><td>Q4 2025</td><td class="num">7608.7</td><td class="num">401.7</td><td class="num">5.3%</td></tr><tr><td>Q1 2026</td><td class="num">6386.5</td><td class="num">159</td><td class="num">2.5%</td></tr><tr><td>Q2 2026</td><td class="num">6927.9</td><td class="num">215.6</td><td class="num">3.1%</td></tr><tr><td>Q3 2026</td><td class="num">7281.2</td><td class="num">319.8</td><td class="num">4.4%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: a 32.1% incremental margin in leasing</span>Advisory work needs little capital and turns added revenue into profit at nearly twice the segment&#39;s average margin.</h2>
+  <p>Leasing Advisory&#39;s operating margin rose to 20.1% in the third quarter from 16.9% a year earlier (derived). The segment added $199.9 million of revenue and $64.1 million of operating income, an incremental margin of 32.1% (derived); over nine months the figure was 28.4%, on $460.2 million of added revenue. Capital Markets Services did better still, at 42.2% over nine months, with depreciation and amortization down to $30.9 million from $46.2 million. The cost of that leverage is commission: brokers are paid largely on what they produce, and JLL structures some payments to them as loans forgiven against revenue production. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Real Estate Management Services works the other way. It booked $15,931.5 million of revenue in the first nine months, but $13,574.7 million of that was gross contract costs, client-dedicated staff and subcontractors that clients reimburse, and its incremental margin over the period was 2.56% of gross revenue (derived). On the fee revenue left after those costs it earned about 10.0% in the third quarter (derived: $81.3 million on $814.4 million). JLL classes most of this business as Resilient. It is steadier, but it is not where the AI build-out shows up in profit. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The business needs little capital. Net capital additions were $215.6 million in 2025, 0.83% of revenue, and $168.6 million in the first nine months of 2026, 0.82% (both derived); this year&#39;s higher spending went mainly to technology infrastructure and workspace optimization. After tax, operating income rose by about $187.3 million in 2025 against a $231.5 million rise in equity plus net debt, an incremental return of about 80.9% (estimate). That ratio flatters a services firm whose main assets are people and client relationships, but it explains how JLL can buy firms such as VIPA and still return over $1 billion to shareholders this year. <sup class="c"><a href="#s4">S4</a> <a href="#s1">S1</a> <a href="#s8">S8</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="JLL" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Operating cash flow&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Leasing Advisory revenue&quot;,&quot;net_income&quot;:&quot;Leasing Advisory segment operating income&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the Leasing Advisory unit economics bridge</h3>
+    <p>Left: Leasing Advisory operating margin a year earlier, on the increment and blended in the third quarter of 2026. Centre: 2025 net capital additions against operating cash flow. Right: Leasing Advisory operating income over the first nine months of 2026 and under three scenarios (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Leasing Advisory incremental operating margin, third quarter of 2026 against a year earlier <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">32.1%</td><td>(189.5 - 125.4) / (941.8 - 741.9)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Leasing Advisory incremental operating margin, first nine months of 2026 against 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">28.4%</td><td>(450.2 - 319.3) / (2,465.0 - 2,004.8)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital Markets Services incremental operating margin, first nine months of 2026 against 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">42.2%</td><td>(262.3 - 125.3) / (1,892.2 - 1,567.7)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Real Estate Management Services incremental operating margin on gross revenue, first nine months of 2026 against 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">2.56%</td><td>(187.9 - 154.3) / (15,931.5 - 14,617.4)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Company incremental operating margin, first nine months of 2026 against 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">14.1%</td><td>(886.5 - 591.1) / (20,595.6 - 18,506.9)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Net capital additions to revenue, 2025 <sup class="c"><a href="#s4">S4</a></sup></td><td class="num">0.83%</td><td>215.6 / 26,115.6</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Net capital additions to revenue, first nine months of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">0.82%</td><td>168.6 / 20,595.6</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental after-tax operating return on the rise in equity plus net debt, 2025 against 2024 <sup class="c"><a href="#s4">S4</a></sup></td><td class="num">~80.9% est.</td><td>(1,098.0 x (1 - 19.3%) - 868.1 x (1 - 19.5%)) / ((7,623.0 + 304.2) - (6,895.1 + 800.6)); effective tax rates as reported; flattered by a people-based balance sheet</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Gross contract costs reimbursed by clients, first nine months of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">$13,614.1 million</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Gross contract costs as a share of revenue, first nine months of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">66.1%</td><td>13,614.1 / 20,595.6</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Leasing Advisory and Capital Markets Services share of third-quarter segment operating income <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">76.7%</td><td>(189.5 + 128.8) / (189.5 + 128.8 + 81.3 + 15.5)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Real Estate Management Services operating margin on fee revenue after gross contract costs, third quarter of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">10.0%</td><td>81.3 / (5,497.4 - 4,683.0)</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Leasing Advisory revenue</th><th class="num">Leasing Advisory segment operating income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Third quarter of 2025, base</td><td class="num">16.9%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">32.1%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Third quarter of 2026, blended</td><td class="num">20.1%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Net capital additions, 2025</td><td class="num">$215.6 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Net cash provided by operating activities, 2025</td><td class="num">$1,194.1 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>First nine months of 2026, actual</td><td class="num">18.3%</td><td class="num">$2,465.0 million</td><td class="num">$450.2 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Leasing Advisory revenue -10% against the first nine months of 2026, profit falls at the 28.4% incremental margin</td><td class="num">17.1% (est.)</td><td class="num">$2,218.5 million</td><td class="num">$380.1 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Leasing Advisory revenue -20% against the first nine months of 2026, profit falls at the same margin</td><td class="num">15.7% (est.)</td><td class="num">$1,972.0 million</td><td class="num">$310.0 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue holds but the margin reverts to the nine-month 2025 level of 15.9%</td><td class="num">15.9% (est.)</td><td class="num">$2,465.0 million</td><td class="num">$392.6 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S4. Method: Segment revenue and segment operating income from JLL&#39;s results releases; net capital additions and operating cash flow from the 2025 cash flow statement. Absorption scenarios move Leasing Advisory operating income at the nine-month incremental margin of 28.4%, or apply the nine-month 2025 margin of 15.9%.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On JLL&#39;s own segment data the AI build-out pays where JLL acts as a broker: Leasing Advisory turned 32.1% of its added third-quarter revenue into operating income (derived) and Capital Markets Services 42.2% over nine months, while net capital additions ran at 0.82% of revenue.</b> The managed-services side earns 2.56% at the margin on gross revenue. The weakness is cyclicality: if leasing revenue fell 20%, the segment&#39;s nine-month operating income would fall to about $310.0 million (estimate) from $450.2 million. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Where JLL plays in the data center</span>JLL sits on the real estate and services side of the campus: site, lease, finance, construction management and facilities operation.</h2>
+  <p>JLL touches a data center at almost every stage except the equipment. Its leasing brokers represent tenants and landlords; Capital Markets Services sells assets and arranges debt and equity; Project &amp; Development Services manages construction for owners; Facilities Management runs buildings for occupiers; and LaSalle Investment Management invests for clients in private assets and publicly traded real estate securities. VIPA adds technical consulting at the start of that chain. JLL makes none of the power, cooling or IT equipment inside the hall. <sup class="c"><a href="#s1">S1</a> <a href="#s8">S8</a></sup></p>
+  <p>Project Management is the most direct link to the build-out within the resilient business. Its third-quarter revenue rose 14% to $1,103.0 million, but $817.6 million of that was gross contract costs, and JLL says the growth came from higher pass-through costs augmenting a mid single-digit management fee increase. Any data centre project work sits inside that line rather than as a disclosed figure. VIPA&#39;s consultants join JLL Work Dynamics, and JLL describes the data centre sector as a core pillar of its Accelerate 2030 strategy. <sup class="c"><a href="#s1">S1</a> <a href="#s8">S8</a></sup></p>
+  <p>JLL Research&#39;s own cost data show why owners pay for management. It says the average global construction cost of a data center rose from $7.7 to $10.7 million per MW between 2020 and 2025, forecasts $11.3 million per MW for 2026, and notes that tenant technology fit-out can cost as much as $25 million per MW for AI infrastructure. Those are market estimates from JLL&#39;s research arm, not JLL revenue. <sup class="c"><a href="#s9">S9</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="JLL" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where JLL plays in a data center</h3>
+    <p>JLL works on the real estate and services side: leasing, sales and financing, construction management and facilities operation. It supplies none of the power, cooling or IT equipment.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>JLL plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where JLL plays</h4><ol><li><span class="tag c">1</span><span><b>Leasing Advisory: tenant and landlord representation.</b> Revenue $941.8 million in the third quarter of 2026, up 27%; U.S. up 39%.</span></li><li><span class="tag c">2</span><span><b>Capital Markets Services: asset sales, debt and equity.</b> Revenue $736.8 million in the third quarter, up 20%.</span></li><li><span class="tag c">3</span><span><b>Project &amp; Development Services: construction management.</b> Project Management revenue $1,103.0 million in the third quarter, up 14%.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Power and technical project management.</b> SKAE Power Solutions, acquired in 2024; manages projects, does not supply electrical plant.</span></li><li><span class="tag e">B</span><span><b>Facilities Management operates plant for occupiers.</b> A JLL platform that VIPA&#39;s advice is meant to feed; the equipment comes from others.</span></li><li><span class="tag e">C</span><span><b>Tenant IT fit-out.</b> JLL Research puts AI fit-out at up to $25 million per MW; JLL does not supply it.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Leasing Advisory: tenant and landlord representation</td><td>plays</td><td>Revenue $941.8 million in the third quarter of 2026, up 27%; U.S. up 39%.</td></tr><tr><td>Capital Markets Services: asset sales, debt and equity</td><td>plays</td><td>Revenue $736.8 million in the third quarter, up 20%.</td></tr><tr><td>Project &amp; Development Services: construction management</td><td>plays</td><td>Project Management revenue $1,103.0 million in the third quarter, up 14%.</td></tr><tr><td>Power and technical project management</td><td>adjacent</td><td>SKAE Power Solutions, acquired in 2024; manages projects, does not supply electrical plant.</td></tr><tr><td>Facilities Management operates plant for occupiers</td><td>adjacent</td><td>A JLL platform that VIPA&#39;s advice is meant to feed; the equipment comes from others.</td></tr><tr><td>Tenant IT fit-out</td><td>adjacent</td><td>JLL Research puts AI fit-out at up to $25 million per MW; JLL does not supply it.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S8, S9.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Strategy, capital returns and people</span>Accelerate 2030 sets through-the-cycle targets that the current quarter is running well ahead of.</h2>
+  <p>At its March investor briefing JLL set long-term targets of 8% annual revenue growth, 12% annual adjusted EBITDA growth and 16% annual adjusted EPS growth, on average through the cycle, and raised its share repurchase programme to $3 billion, the largest in company history. The third quarter ran well ahead of those targets: revenue grew 12%, Adjusted EBITDA 33% and adjusted diluted earnings per share 50%. <sup class="c"><a href="#s5">S5</a> <a href="#s1">S1</a></sup></p>
+  <p>Governance is shifting toward infrastructure and technology. JLL elected Nabeel Al-Amudi, a former Saudi minister of transport who spent over two decades at Saudi Aramco, and Toni Townes-Whitley, most recently chief executive of SAIC and earlier a Microsoft executive, to its board effective 1 December 2026, expanding it to 13 members. On the operating side, Bisnow reported in September that Matt Landek, JLL&#39;s global president of data centers, had been named chief executive of L5 Mission Critical; JLL&#39;s own releases do not comment on the move. <sup class="c"><a href="#s6">S6</a> <a href="#s15">S15</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · Against the peer set</span>Every listed broker reports leasing growth with data centers in the mix; CBRE has gone further into data center operations.</h2>
+  <p>CBRE, the largest rival, reported third-quarter revenue up 13% to $11.5 billion. Its Advisory Services segment grew 11.0% to $2,441 million, with global leasing up 6%, while Building Operations &amp; Experience grew 17.4% to $6,856 million as revenue from critical infrastructure services surged 80%, driven by data center services solutions and the Pearce Services acquisition. Its Real Estate Investments segment cited strong data center land sale activity. <sup class="c"><a href="#s10">S10</a></sup></p>
+  <p>Cushman &amp; Wakefield&#39;s leasing revenue rose 15% in the third quarter, with continued strength in office and industrial leasing, including data centers; its capital markets revenue rose 18% and its services revenue 5%. Newmark&#39;s leasing revenue rose 26.5%, led by demand from clients across artificial intelligence, data centers and other technology sectors, and its management services, servicing and other revenue rose 18.3%. <sup class="c"><a href="#s11">S11</a> <a href="#s12">S12</a></sup></p>
+  <p>Against that set JLL&#39;s 27% leasing growth is the highest, just ahead of Newmark&#39;s 26.5%, and its 20% capital markets growth trails only CBRE&#39;s 28% rise in property sales, a narrower measure. The pattern is consistent: the passive advisory lines, paid on transactions, are growing fastest, while the active lines that run buildings and projects grow more slowly, except at CBRE, which reports a separate critical infrastructure business. JLL has no comparable disclosed line. <sup class="c"><a href="#s1">S1</a> <a href="#s10">S10</a> <a href="#s12">S12</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="JLL" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Transaction advisory&quot;,&quot;active_system&quot;:&quot;Managed services&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:20,&quot;active_system&quot;:9}'>
+  <div class="fig-head">
+    <div><h3>Figure 5. Peers by layer</h3>
+    <p>Third quarter of 2026, year-over-year revenue growth in US dollars as reported. Layers: passive here means transaction advisory; active/system means managed services. Segment definitions differ, so the comparison is not like for like.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>JLL</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 20% · Active / system 9%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>JLL</td><td>Leasing Advisory</td><td>$941.8 million</td><td>USD</td><td class="num">27%</td><td>reported</td><td>U.S. up 39%</td></tr><tr><td>Passive</td><td>JLL</td><td>Capital Markets Services</td><td>$736.8 million</td><td>USD</td><td class="num">20%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>CBRE</td><td>Advisory Services</td><td>$2,441 million</td><td>USD</td><td class="num">11%</td><td>reported</td><td>Global leasing up 6%</td></tr><tr><td>Passive</td><td>Cushman &amp; Wakefield</td><td>Leasing</td><td>$625.9 million</td><td>USD</td><td class="num">15%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Newmark</td><td>Leasing and Other Commissions</td><td>$308.6 million</td><td>USD</td><td class="num">26.5%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>JLL</td><td>Real Estate Management Services</td><td>$5,497.4 million</td><td>USD</td><td class="num">9%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>CBRE</td><td>Building Operations &amp; Experience</td><td>$6,856 million</td><td>USD</td><td class="num">17.4%</td><td>reported</td><td>Critical infrastructure services up 80%</td></tr><tr><td>Active / system</td><td>CBRE</td><td>Project Management</td><td>$2,035 million</td><td>USD</td><td class="num">2.9%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Cushman &amp; Wakefield</td><td>Services</td><td>$1,821.7 million</td><td>USD</td><td class="num">5%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Newmark</td><td>Management Services, Servicing Fees, and Other</td><td>$376.3 million</td><td>USD</td><td class="num">18.3%</td><td>reported</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S10, S11, S12. Method: Reported growth from each company&#39;s third-quarter 2026 results release; revenue restated in millions of dollars from the segment tables.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">07 · Market dynamics</span>JLL&#39;s research describes a market with almost no vacancy, which is the demand its brokers are paid to clear.</h2>
+  <p>The figures in this section are JLL Research market statistics, not JLL financial results. JLL&#39;s midyear 2026 North America report counted 25 GW of absorption in the first half, double the level of a year earlier, with vacancy at 1% for the third consecutive year and 66 GW under construction, 95% of it pre-committed. Hyperscalers accounted for 59% of 2026 tenant demand, neoclouds 11% and pure-play AI companies 7%. Texas held 26 GW of existing and under-construction capacity and Virginia 13 GW, and rents have risen nearly 70% since 2020, averaging 9% a year. <sup class="c"><a href="#s7">S7</a></sup></p>
+  <p>The same report names the constraint that could slow the cycle: 79% of Americans support U.S. leadership in artificial intelligence, but only 14% support data center development in their community, a 65-point gap. For capital markets, JLL expects construction to drive more than $700 billion of permanent debt originations over the next 30 months, and its global outlook projects nearly 100 GW of new capacity between 2026 and 2030, $1.2 trillion of real estate asset value and roughly $870 billion of new debt financing. Those flows are the deal volume JLL&#39;s capital markets teams compete for. <sup class="c"><a href="#s7">S7</a> <a href="#s9">S9</a></sup></p>
+  <p>Coverage of JLL rose through the year. Weighted signal velocity climbed from 29.6 in January to 69.2 in October before easing to 53.65 in November. Market commentary was a small share: of a weighted total of 349.65 from January to November, operating news contributed 265.65, other items 77 and market commentary 7. Most of the increase came from named trade and business publishers rather than JLL&#39;s own releases. <sup class="c"><a href="#s13">S13</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="JLL" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Transaction advisory (leasing, capital markets)&quot;,&quot;active_system&quot;:&quot;Managed services (facilities, property and project management)&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;AI data center demand&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,2,3,4,5" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 6. Where the profit sits, and what AI data center demand changes</h3>
+    <p>Third quarter of 2026, segment operating income (JLL) or segment operating profit (CBRE). In this briefing the passive layer is transaction advisory, paid on deals; active/system is managed services, paid to run buildings and projects.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <ul class="cpo-key"><li><b>JLL Leasing Advisory, segment operating income.</b> AI data center demand: Up from $125.4 million; data centers named among the asset classes driving U.S. growth</li><li><b>JLL Capital Markets Services, segment operating income.</b> AI data center demand: Up from $78.2 million; JLL Research expects more than $700 billion of data center permanent debt over 30 months</li><li><b>CBRE Advisory Services, segment operating profit.</b> AI data center demand: Up 15.9%; global leasing up 6%, property sales up 28%</li><li><b>JLL Real Estate Management Services, segment operating income.</b> AI data center demand: On $5,497.4 million of revenue, of which $4,683.0 million was reimbursed contract costs</li><li><b>CBRE Building Operations &amp; Experience, segment operating profit.</b> AI data center demand: Critical infrastructure services revenue up 80%, driven by data center services</li><li><b>CBRE Project Management, segment operating profit.</b> AI data center demand: Demand for infrastructure program management offset slower corporate capital spending</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>AI data center demand effect</th></tr></thead><tbody><tr><td>Passive</td><td>JLL Leasing Advisory, segment operating income</td><td class="num">$189.5 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Up from $125.4 million; data centers named among the asset classes driving U.S. growth</td></tr><tr><td>Passive</td><td>JLL Capital Markets Services, segment operating income</td><td class="num">$128.8 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Up from $78.2 million; JLL Research expects more than $700 billion of data center permanent debt over 30 months</td></tr><tr><td>Passive</td><td>CBRE Advisory Services, segment operating profit</td><td class="num">$467 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Up 15.9%; global leasing up 6%, property sales up 28%</td></tr><tr><td>Active / system</td><td>JLL Real Estate Management Services, segment operating income</td><td class="num">$81.3 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>On $5,497.4 million of revenue, of which $4,683.0 million was reimbursed contract costs</td></tr><tr><td>Active / system</td><td>CBRE Building Operations &amp; Experience, segment operating profit</td><td class="num">$349 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Critical infrastructure services revenue up 80%, driven by data center services</td></tr><tr><td>Active / system</td><td>CBRE Project Management, segment operating profit</td><td class="num">$162 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Demand for infrastructure program management offset slower corporate capital spending</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S7, S10. Method: Segment tables in each company&#39;s third-quarter 2026 results release, restated in millions of dollars. CBRE&#39;s segment operating profit and JLL&#39;s segment operating income are defined differently, so the comparison is directional.</figcaption>
+</figure>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="JLL" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">34</td><td class="num">29.6</td><td class="num">26.6</td><td class="num">1</td><td class="num">2</td><td></td></tr><tr><td>2026-02</td><td class="num">17</td><td class="num">14.2</td><td class="num">13.2</td><td class="num">0</td><td class="num">1</td><td></td></tr><tr><td>2026-03</td><td class="num">21</td><td class="num">17.4</td><td class="num">15.2</td><td class="num">0.6</td><td class="num">1.6</td><td></td></tr><tr><td>2026-04</td><td class="num">16</td><td class="num">11.6</td><td class="num">8.8</td><td class="num">0</td><td class="num">2.8</td><td></td></tr><tr><td>2026-05</td><td class="num">24</td><td class="num">19.65</td><td class="num">13.05</td><td class="num">1</td><td class="num">5.6</td><td></td></tr><tr><td>2026-06</td><td class="num">19</td><td class="num">15</td><td class="num">12.4</td><td class="num">0</td><td class="num">2.6</td><td></td></tr><tr><td>2026-07</td><td class="num">50</td><td class="num">37.65</td><td class="num">28.8</td><td class="num">0.25</td><td class="num">8.6</td><td></td></tr><tr><td>2026-08</td><td class="num">47</td><td class="num">33.85</td><td class="num">30.85</td><td class="num">0.6</td><td class="num">2.4</td><td></td></tr><tr><td>2026-09</td><td class="num">73</td><td class="num">47.85</td><td class="num">36.4</td><td class="num">0.85</td><td class="num">10.6</td><td></td></tr><tr><td>2026-10</td><td class="num">116</td><td class="num">69.2</td><td class="num">49.7</td><td class="num">0.5</td><td class="num">19</td><td></td></tr><tr><td>2026-11</td><td class="num">88</td><td class="num">53.65</td><td class="num">30.65</td><td class="num">2.2</td><td class="num">20.8</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S13. Method: Each distinct headline is weighted by source tier: issuer release or filing (jll.com, sec.gov), partner release or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (leasing, capital markets, data centers, research, hires, acquisitions, results), market commentary (share price, ratings, analysts, investors) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">08 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Data center leasing slows.</b> JLL Research expects vacancy to remain near zero through 2028. If instead the 65-point community support gap blocks projects, or hyperscalers shift more capacity to self-build, where 28 GW of owner-occupied capacity is already under construction, leasing transactions would thin. A 20% fall in Leasing Advisory revenue would cut its nine-month operating income to about $310.0 million (estimate) from $450.2 million.</p>
+  <p><b>The advisory mix normalises.</b> Leasing Advisory and Capital Markets Services earned 76.7% of third-quarter segment operating income on 23.1% of revenue (derived). If credit tightens and property transactions slow, the mix would swing back toward Real Estate Management Services, which earns about 10.0% on fee revenue (derived), and the incremental margin story would reverse.</p>
+  <p><b>Disclosure arrives.</b> If JLL begins to report data center revenue, or VIPA&#39;s pull-through into Capital Markets, Project &amp; Development Services and Facilities Management becomes measurable, the link argued here from segment commentary would become a reported figure, and it could prove larger or smaller than this inference.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think JLL is a high-margin, low-capital way to follow data center demand through its leasing and capital markets desks rather than through the facilities themselves; judge it on whether Leasing Advisory keeps growing faster than the 8% through-the-cycle revenue target and whether the VIPA purchase turns into disclosed data center services revenue.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>JLL sits on both sides of scarce capacity. Its research says 95% of the 66 GW under construction in North America is pre-committed and that tenants securing space today are contracting for 2028 deliveries. When JLL represents a landlord or markets a portfolio, its incentives favour the seller: agree clear conflict terms, and treat JLL Research figures as a broker&#39;s market view rather than neutral statistics. <sup class="c"><a href="#s7">S7</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>JLL&#39;s earnings now lean on its most cyclical lines: Leasing Advisory and Capital Markets Services earned 76.7% of third-quarter segment operating income (derived). At the 28.4% incremental margin, a 20% fall in leasing revenue would cut that segment&#39;s nine-month operating income to about $310.0 million (estimate) from $450.2 million. Low capital needs and net debt of $858.7 million cushion the downside. <sup class="c"><a href="#s1">S1</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>CBRE has built a reported critical infrastructure business whose revenue surged 80% in the third quarter; JLL is answering with acquisitions, VIPA Digital and SKAE Power Solutions, that feed its capital markets, project management and facilities platforms. Specialist data center consultancies and project managers should expect JLL to bundle upstream advice with leasing and finance, and to recruit their people. <sup class="c"><a href="#s8">S8</a> <a href="#s10">S10</a></sup></p></div>
+  </div>
+  <p class="basis col">Leasing Advisory revenue up 27% in the third quarter of 2026, led by U.S. industrial, office and data centers, with a 32.1% incremental operating margin (derived); Leasing Advisory and Capital Markets Services earned 76.7% of segment operating income (derived); net capital additions of 0.82% of revenue in the first nine months; JLL Research reports North American vacancy at 1% for a third year. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">09 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Mid-February 2027, fourth-quarter and full-year 2026 results (est.)</span><div>Whether full-year Adjusted EPS lands in the raised target range, which reflects 37% growth at the midpoint, and whether Leasing Advisory growth stays above 20% in the seasonally largest quarter. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></div></li>
+    <li><span class="when">Early 2027, JLL North America data center report for the second half of 2026 (est.)</span><div>Whether JLL Research still reports vacancy near 1% and half-year absorption near the record 25 GW; rising vacancy would be the first sign of the leasing tailwind fading. <sup class="c"><a href="#s7">S7</a></sup></div></li>
+    <li><span class="when">Late April 2027, first-quarter 2027 results (est.)</span><div>Whether JLL reports VIPA&#39;s contribution or data center work separately, or cites pull-through into Capital Markets and Project &amp; Development Services; without disclosure the data center link stays inferred. <sup class="c"><a href="#s8">S8</a></sup></div></li>
+    <li><span class="when">Through 2027, Accelerate 2030 targets (est.)</span><div>Whether revenue growth stays above the 8% through-the-cycle target as comparisons get harder. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1037976/000103797626000187/exhibit991thirdquarter2026.htm">JLL third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Third-quarter and nine-month results, segment revenue and operating income, gross contract costs, cash flow, net debt, share repurchase and Adjusted EPS target</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1037976/000103797626000150/exhibit991secondquarter202.htm">JLL second-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-30</td><td><span class="tier v">VRF</span></td><td>Second-quarter results and Leasing Advisory commentary</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1037976/000103797626000104/exhibit991firstquarter2026.htm">JLL first-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-04-30</td><td><span class="tier v">VRF</span></td><td>First-quarter results and the change in reporting segments</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1037976/000103797626000016/exhibit991fourthquarter202.htm">JLL fourth-quarter and full-year 2025 results release (Form 8-K exhibit 99.1)</a></td><td>2026-02-18</td><td><span class="tier v">VRF</span></td><td>Full-year 2025 results, segment data, capital additions, cash flow, equity, net debt and tax rates</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1037976/000103797626000043/exhibit992-2026jllinvestor.htm">JLL introduces Accelerate 2030 strategy and long-term financial targets (Form 8-K exhibit 99.2)</a></td><td>2026-03-12</td><td><span class="tier v">VRF</span></td><td>Long-term targets and share repurchase authorization</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1037976/000103797626000193/exhibit991.htm">JLL elects Nabeel Al-Amudi and Toni Townes-Whitley to its board (Form 8-K exhibit 99.1)</a></td><td>2026-11-04</td><td><span class="tier v">VRF</span></td><td>Board changes</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.jll.com/en-us/newsroom/data-center-demand-exceeds-expectations-in-h1-2026">JLL Research: data center demand exceeds expectations as H1 2026 absorption hits record 25 GW (North America Data Center Report, Midyear 2026)</a></td><td>2026-08-11</td><td><span class="tier v">VRF</span></td><td>JLL Research market statistics: absorption, vacancy, construction, demand mix, rents, debt and community support</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.jll.com/en-uk/newsroom/jll-enhances-data-centre-capabilities-with-independent-consultancy-acquisition">JLL enhances data centre capabilities with independent consultancy acquisition (VIPA Digital)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>VIPA Digital acquisition, SKAE Power Solutions precedent and data centre strategy</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.jll.com/en-us/insights/market-outlook/data-center-outlook">JLL Research: 2026 Global Data Center Outlook</a></td><td>2026-01-05</td><td><span class="tier v">VRF</span></td><td>JLL Research market statistics: global capacity, construction and fit-out costs, asset value and debt needs</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1138118/000113811826000028/cbre-20261022x8kexx991.htm">CBRE third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-22</td><td><span class="tier v">VRF</span></td><td>Peer segment revenue, growth and operating profit</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1628369/000162836926000133/cwk-ex991q32026.htm">Cushman &amp; Wakefield third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-04</td><td><span class="tier v">VRF</span></td><td>Peer revenue lines and growth</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1690680/000162828026068053/nmrkex991secversion.htm">Newmark third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>Peer revenue lines and growth</td></tr>
+    <tr id="s13"><td>S13</td><td>Faraday evidence pack for JLL, weighted signal computation</td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity and headline counts</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.costar.com/article/1597904948/jll-picked-to-market-national-data-center-portfolio-owned-by-mapletree">CoStar: JLL picked to market national data center portfolio owned by Mapletree</a></td><td>2026-08-26</td><td><span class="tier">SRC</span></td><td>Mapletree portfolio sale mandate (press report)</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.bisnow.com/news/national/data-center-sustainability-operations/matt-landek-named-ceo-at-l5-mission-critical">Bisnow: JLL Global President of Data Centers Matt Landek named CEO at L5 Mission Critical</a></td><td>2026-09-22</td><td><span class="tier">SRC</span></td><td>Departure of JLL&#39;s global president of data centers (press report)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>15</b><span>sources cited</span></div>
+    <div><b>13</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>505</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">32.1% = (189.5 - 125.4) / (941.8 - 741.9) (inputs: 189.5 S1, 125.4 S1, 941.8 S1, 741.9 S1); 28.4% = (450.2 - 319.3) / (2465.0 - 2004.8) (inputs: 450.2 S1, 319.3 S1, 2,465.0 S1, 2,004.8 S1); 42.2% = (262.3 - 125.3) / (1892.2 - 1567.7) (inputs: 262.3 S1, 125.3 S1, 1,892.2 S1, 1,567.7 S1); 2.56% = (187.9 - 154.3) / (15931.5 - 14617.4) (inputs: 187.9 S1, 154.3 S1, 15,931.5 S1, 14,617.4 S1); 14.1% = (886.5 - 591.1) / (20595.6 - 18506.9) (inputs: 886.5 S1, 591.1 S1, 20,595.6 S1, 18,506.9 S1); 20.1% = 189.5 / 941.8 (inputs: 189.5 S1, 941.8 S1); 16.9% = 125.4 / 741.9 (inputs: 125.4 S1, 741.9 S1); 18.3% = 450.2 / 2465.0 (inputs: 450.2 S1, 2,465.0 S1); 15.9% = 319.3 / 2004.8 (inputs: 319.3 S1, 2,004.8 S1); $199.9 million = 941.8 - 741.9 (inputs: 941.8 S1, 741.9 S1); $64.1 million = 189.5 - 125.4 (inputs: 189.5 S1, 125.4 S1); $460.2 million = 2465.0 - 2004.8 (inputs: 2,465.0 S1, 2,004.8 S1); 76.7% = (189.5 + 128.8) / (189.5 + 128.8 + 81.3 + 15.5) (inputs: 189.5 S1, 128.8 S1, 81.3 S1, 15.5 S1); 23.1% = (941.8 + 736.8) / 7281.2 (inputs: 941.8 S1, 736.8 S1, 7,281.2 S1); $814.4 million = 5497.4 - 4683.0 (inputs: 5,497.4 S1, 4,683.0 S1); 10.0% = 81.3 / (5497.4 - 4683.0) (inputs: 81.3 S1, 5,497.4 S1, 4,683.0 S1); 0.83% = 215.6 / 26115.6 (inputs: 215.6 S4, 26,115.6 S4); 0.82% = 168.6 / 20595.6 (inputs: 168.6 S1, 20,595.6 S1); $187.3 million = 1098.0 * (1 - 0.193) - 868.1 * (1 - 0.195) (inputs: 1,098.0 S4, 868.1 S4, 19.3% S4, 19.5% S4); $231.5 million = (7623.0 + 304.2) - (6895.1 + 800.6) (inputs: 7,623.0 S4, 304.2 S4, 6,895.1 S4, 800.6 S4); 80.9% = (1098.0 * (1 - 0.193) - 868.1 * (1 - 0.195)) / ((7623.0 + 304.2) - (6895.1 + 800.6)) (inputs: 1,098.0 S4, 868.1 S4, 19.3% S4, 19.5% S4, 7,623.0 S4, 304.2 S4, 6,895.1 S4, 800.6 S4); 66.1% = 13614.1 / 20595.6 (inputs: 13,614.1 S1, 20,595.6 S1); $2,218.5 million = 2465.0 * 0.9 (inputs: 2,465.0 S1); $380.1 million = 450.2 - 2465.0 * 0.1 * ((450.2 - 319.3) / (2465.0 - 2004.8)) (inputs: 450.2 S1, 319.3 S1, 2,465.0 S1, 2,004.8 S1); 17.1% = (450.2 - 2465.0 * 0.1 * ((450.2 - 319.3) / (2465.0 - 2004.8))) / (2465.0 * 0.9) (inputs: 450.2 S1, 319.3 S1, 2,465.0 S1, 2,004.8 S1); $1,972.0 million = 2465.0 * 0.8 (inputs: 2,465.0 S1); $310.0 million = 450.2 - 2465.0 * 0.2 * ((450.2 - 319.3) / (2465.0 - 2004.8)) (inputs: 450.2 S1, 319.3 S1, 2,465.0 S1, 2,004.8 S1); 15.7% = (450.2 - 2465.0 * 0.2 * ((450.2 - 319.3) / (2465.0 - 2004.8))) / (2465.0 * 0.8) (inputs: 450.2 S1, 319.3 S1, 2,465.0 S1, 2,004.8 S1); $392.6 million = 2465.0 * (319.3 / 2004.8) (inputs: 2,465.0 S1, 319.3 S1, 2,004.8 S1); $941.8 million = 941.8 (inputs: 941.8 S1); $741.9 million = 741.9 (inputs: 741.9 S1); $736.8 million = 736.8 (inputs: 736.8 S1); $5,497.4 million = 5497.4 (inputs: 5,497.4 S1); $7,281.2 million = 7281.2 (inputs: 7,281.2 S1); $6,510.4 million = 6510.4 (inputs: 6,510.4 S1); $319.8 million = 319.8 (inputs: 319.8 S1); $20,595.6 million = 20595.6 (inputs: 20,595.6 S1); $18,506.9 million = 18506.9 (inputs: 18,506.9 S1); $886.5 million = 886.5 (inputs: 886.5 S1); $591.1 million = 591.1 (inputs: 591.1 S1); $189.5 million = 189.5 (inputs: 189.5 S1); $125.4 million = 125.4 (inputs: 125.4 S1); $128.8 million = 128.8 (inputs: 128.8 S1); $78.2 million = 78.2 (inputs: 78.2 S1); $81.3 million = 81.3 (inputs: 81.3 S1); $67.5 million = 67.5 (inputs: 67.5 S1); $15.5 million = 15.5 (inputs: 15.5 S1); $20.8 million = 20.8 (inputs: 20.8 S1); $26,115.6 million = 26115.6 (inputs: 26,115.6 S4); $23,432.9 million = 23432.9 (inputs: 23,432.9 S4); $792.1 million = 792.1 (inputs: 792.1 S4); $1,452.9 million = 1452.9 (inputs: 1,452.9 S4); $42.9 million = 42.9 (inputs: 42.9 S4); $232.3 million = 232.3 (inputs: 232.3 S4); $342.8 million = 342.8 (inputs: 342.8 S1); $174.2 million = 174.2 (inputs: 174.2 S1); $978.5 million = 978.5 (inputs: 978.5 S4); $858.7 million = 858.7 (inputs: 858.7 S1); $1,190.3 million = 1190.3 (inputs: 1,190.3 S1); $30.9 million = 30.9 (inputs: 30.9 S1); $46.2 million = 46.2 (inputs: 46.2 S1); $15,931.5 million = 15931.5 (inputs: 15,931.5 S1); $13,574.7 million = 13574.7 (inputs: 13,574.7 S1); $215.6 million = 215.6 (inputs: 215.6 S4); $168.6 million = 168.6 (inputs: 168.6 S1); $1,103.0 million = 1103.0 (inputs: 1,103.0 S1); $817.6 million = 817.6 (inputs: 817.6 S1); $2,441 million = 2441 (inputs: 2,441 S10); $6,856 million = 6856 (inputs: 6,856 S10); $1,194.1 million = 1194.1 (inputs: 1,194.1 S4); $2,465.0 million = 2465.0 (inputs: 2,465.0 S1); $450.2 million = 450.2 (inputs: 450.2 S1); $467 million = 467 (inputs: 467 S10); $4,683.0 million = 4683.0 (inputs: 4,683.0 S1); $349 million = 349 (inputs: 349 S10); $162 million = 162 (inputs: 162 S10); $625.9 million = 625.9 (inputs: 625.9 S11); $308.6 million = 308.6 (inputs: 308.6 S12); $2,035 million = 2035 (inputs: 2,035 S10); $1,821.7 million = 1821.7 (inputs: 1,821.7 S11); $376.3 million = 376.3 (inputs: 376.3 S12); $13,614.1 million = 13614.1 (inputs: 13,614.1 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_e9dbd0ab151d5957","title":"JLL: the data center boom runs through the leasing desk","subtitle":"JLL earns most of its profit from leasing and capital markets advice that AI demand is accelerating; its widely cited data center research describes the market, not its own results.","punchline":"Data center leasing is lifting JLL's most profitable line: Leasing Advisory turned 32.1% of its added third-quarter revenue into operating income, so scarce capacity now shows up directly in JLL's earnings.","tier":"standard","as_of":"2026-12-03","byline":"Faraday Intelligence","thesis":"JLL earns from the AI build-out mainly as a broker and adviser, not as a builder. In the third quarter of 2026 Leasing Advisory revenue rose 27% to $941.8 million, led by U.S. industrial, office and data center demand, and the segment kept 32.1% of each added dollar as operating income. Its two advisory segments earned 76.7% of segment operating income on 23.1% of revenue. That makes JLL a high-margin, low-capital but cyclical way to follow data center demand.","logo":null,"tiles":[{"value":"$941.8 million","label":"Leasing Advisory revenue in the third quarter of 2026, up 27% from $741.9 million; U.S. growth led by industrial, office and data centers","cites":["S1"]},{"value":"32.1%","label":"Leasing Advisory incremental operating margin, third quarter of 2026 against a year earlier (derived: $64.1 million of added operating income on $199.9 million of added revenue)","cites":["S1"]},{"value":"76.7%","label":"Share of third-quarter segment operating income earned by Leasing Advisory and Capital Markets Services, on 23.1% of revenue (derived)","cites":["S1"]},{"value":"25 GW","label":"JLL Research, not JLL results: North America data center absorption in the first half of 2026, double a year earlier, with vacancy at 1%","cites":["S7"]}],"sections":[{"heading":"The demand evidence","kicker":"Data centers are one of the asset classes lifting JLL's leasing business, though JLL does not report them as a separate line.","paragraphs":[{"text":"JLL does not disclose a data center revenue line, so the evidence lies in how it describes its fastest-growing segment. In the third quarter of 2026 Leasing Advisory revenue rose 27% to $941.8 million from $741.9 million. JLL attributes the rise to accelerated momentum in the U.S., most notably in the industrial, office and data center asset classes; U.S. leasing revenue was up 39%, and a meaningful uptick in average deal size drove broad-based growth. In the second quarter the segment grew 24% in local currency, with increased momentum in office, industrial and data centers globally, most notably in the U.S.","cites":["S1","S2"]},{"text":"Capital Markets Services, which arranges property sales, debt and equity, grew 20% in dollars to $736.8 million, with investment sales, debt and equity advisory up 23%. JLL calls that growth broad-based and diversified across sectors and does not separate data centers out. Real Estate Management Services, the outsourcing business that runs buildings and projects for corporate occupiers, grew 9% to $5,497.4 million, led by Workplace Management, up 10%, and Project Management, up 14%.","cites":["S1"]},{"text":"JLL is also buying depth in the sector. On 29 October 2026 it completed the purchase of VIPA Digital, a London data centre consultancy whose specialists have delivered over 200 data centre projects across 31 countries. JLL says VIPA's upstream advice creates natural pull-through to its Capital Markets, Project & Development Services and Facilities Management platforms, and that the deal follows its 2024 purchase of SKAE Power Solutions, a New York provider of data centre technical and project management services. No price was disclosed. Separately, CoStar reported in August that JLL had been picked to market a national data center portfolio owned by Mapletree.","cites":["S8","S14"]}]},{"heading":"The numbers","kicker":"Revenue grew 12%, and profit grew far faster, because the growth came from JLL's highest-margin lines.","paragraphs":[{"text":"Third-quarter revenue was $7,281.2 million, up 12% from $6,510.4 million. Net income attributable to common shareholders rose 44% to $319.8 million, diluted earnings per share rose 49% to $6.85 and Adjusted EBITDA rose 33% to $460.2 million. For the first nine months revenue was $20,595.6 million against $18,506.9 million, and operating income was $886.5 million against $591.1 million.","cites":["S1"]},{"text":"The profit growth came from the advisory segments. Leasing Advisory segment operating income rose to $189.5 million from $125.4 million, and Capital Markets Services to $128.8 million from $78.2 million. Real Estate Management Services rose to $81.3 million from $67.5 million, while Investment Management fell to $15.5 million from $20.8 million. JLL says higher Adjusted EBITDA and margin were primarily driven by Leasing Advisory and Capital Markets Services, with incremental profit contributions from Real Estate Management Services and enhanced platform leverage.","cites":["S1"]},{"text":"The base year was already strong: 2025 revenue was $26,115.6 million, up from $23,432.9 million, with net income attributable to common shareholders of $792.1 million and Adjusted EBITDA of $1,452.9 million. JLL then changed its reporting. From 1 January 2026 Software and Technology Solutions, a standalone segment that lost $42.9 million at the segment operating level on $232.3 million of revenue in 2025, became a fifth business line within Real Estate Management Services, leaving four reporting segments.","cites":["S4","S3"]},{"text":"Nine-month operating cash flow was $342.8 million and free cash flow $174.2 million, against 2025 free cash flow of $978.5 million. Net debt fell to $858.7 million at 30 September 2026 from $1,190.3 million at the end of June, a net leverage ratio of 0.5x. JLL intends to execute a new $500 million accelerated share repurchase, bringing full-year repurchases to over $1 billion, and has raised its full-year Adjusted EPS target range to reflect 37% growth at the midpoint.","cites":["S1","S4"]}]},{"heading":"Unit economics: a 32.1% incremental margin in leasing","kicker":"Advisory work needs little capital and turns added revenue into profit at nearly twice the segment's average margin.","paragraphs":[{"text":"Leasing Advisory's operating margin rose to 20.1% in the third quarter from 16.9% a year earlier (derived). The segment added $199.9 million of revenue and $64.1 million of operating income, an incremental margin of 32.1% (derived); over nine months the figure was 28.4%, on $460.2 million of added revenue. Capital Markets Services did better still, at 42.2% over nine months, with depreciation and amortization down to $30.9 million from $46.2 million. The cost of that leverage is commission: brokers are paid largely on what they produce, and JLL structures some payments to them as loans forgiven against revenue production.","cites":["S1"]},{"text":"Real Estate Management Services works the other way. It booked $15,931.5 million of revenue in the first nine months, but $13,574.7 million of that was gross contract costs, client-dedicated staff and subcontractors that clients reimburse, and its incremental margin over the period was 2.56% of gross revenue (derived). On the fee revenue left after those costs it earned about 10.0% in the third quarter (derived: $81.3 million on $814.4 million). JLL classes most of this business as Resilient. It is steadier, but it is not where the AI build-out shows up in profit.","cites":["S1"]},{"text":"The business needs little capital. Net capital additions were $215.6 million in 2025, 0.83% of revenue, and $168.6 million in the first nine months of 2026, 0.82% (both derived); this year's higher spending went mainly to technology infrastructure and workspace optimization. After tax, operating income rose by about $187.3 million in 2025 against a $231.5 million rise in equity plus net debt, an incremental return of about 80.9% (estimate). That ratio flatters a services firm whose main assets are people and client relationships, but it explains how JLL can buy firms such as VIPA and still return over $1 billion to shareholders this year.","cites":["S4","S1","S8"]}]},{"heading":"Where JLL plays in the data center","kicker":"JLL sits on the real estate and services side of the campus: site, lease, finance, construction management and facilities operation.","paragraphs":[{"text":"JLL touches a data center at almost every stage except the equipment. Its leasing brokers represent tenants and landlords; Capital Markets Services sells assets and arranges debt and equity; Project & Development Services manages construction for owners; Facilities Management runs buildings for occupiers; and LaSalle Investment Management invests for clients in private assets and publicly traded real estate securities. VIPA adds technical consulting at the start of that chain. JLL makes none of the power, cooling or IT equipment inside the hall.","cites":["S1","S8"]},{"text":"Project Management is the most direct link to the build-out within the resilient business. Its third-quarter revenue rose 14% to $1,103.0 million, but $817.6 million of that was gross contract costs, and JLL says the growth came from higher pass-through costs augmenting a mid single-digit management fee increase. Any data centre project work sits inside that line rather than as a disclosed figure. VIPA's consultants join JLL Work Dynamics, and JLL describes the data centre sector as a core pillar of its Accelerate 2030 strategy.","cites":["S1","S8"]},{"text":"JLL Research's own cost data show why owners pay for management. It says the average global construction cost of a data center rose from $7.7 to $10.7 million per MW between 2020 and 2025, forecasts $11.3 million per MW for 2026, and notes that tenant technology fit-out can cost as much as $25 million per MW for AI infrastructure. Those are market estimates from JLL's research arm, not JLL revenue.","cites":["S9"]}]},{"heading":"Strategy, capital returns and people","kicker":"Accelerate 2030 sets through-the-cycle targets that the current quarter is running well ahead of.","paragraphs":[{"text":"At its March investor briefing JLL set long-term targets of 8% annual revenue growth, 12% annual adjusted EBITDA growth and 16% annual adjusted EPS growth, on average through the cycle, and raised its share repurchase programme to $3 billion, the largest in company history. The third quarter ran well ahead of those targets: revenue grew 12%, Adjusted EBITDA 33% and adjusted diluted earnings per share 50%.","cites":["S5","S1"]},{"text":"Governance is shifting toward infrastructure and technology. JLL elected Nabeel Al-Amudi, a former Saudi minister of transport who spent over two decades at Saudi Aramco, and Toni Townes-Whitley, most recently chief executive of SAIC and earlier a Microsoft executive, to its board effective 1 December 2026, expanding it to 13 members. On the operating side, Bisnow reported in September that Matt Landek, JLL's global president of data centers, had been named chief executive of L5 Mission Critical; JLL's own releases do not comment on the move.","cites":["S6","S15"]}]},{"heading":"Against the peer set","kicker":"Every listed broker reports leasing growth with data centers in the mix; CBRE has gone further into data center operations.","paragraphs":[{"text":"CBRE, the largest rival, reported third-quarter revenue up 13% to $11.5 billion. Its Advisory Services segment grew 11.0% to $2,441 million, with global leasing up 6%, while Building Operations & Experience grew 17.4% to $6,856 million as revenue from critical infrastructure services surged 80%, driven by data center services solutions and the Pearce Services acquisition. Its Real Estate Investments segment cited strong data center land sale activity.","cites":["S10"]},{"text":"Cushman & Wakefield's leasing revenue rose 15% in the third quarter, with continued strength in office and industrial leasing, including data centers; its capital markets revenue rose 18% and its services revenue 5%. Newmark's leasing revenue rose 26.5%, led by demand from clients across artificial intelligence, data centers and other technology sectors, and its management services, servicing and other revenue rose 18.3%.","cites":["S11","S12"]},{"text":"Against that set JLL's 27% leasing growth is the highest, just ahead of Newmark's 26.5%, and its 20% capital markets growth trails only CBRE's 28% rise in property sales, a narrower measure. The pattern is consistent: the passive advisory lines, paid on transactions, are growing fastest, while the active lines that run buildings and projects grow more slowly, except at CBRE, which reports a separate critical infrastructure business. JLL has no comparable disclosed line.","cites":["S1","S10","S12"]}]},{"heading":"Market dynamics","kicker":"JLL's research describes a market with almost no vacancy, which is the demand its brokers are paid to clear.","paragraphs":[{"text":"The figures in this section are JLL Research market statistics, not JLL financial results. JLL's midyear 2026 North America report counted 25 GW of absorption in the first half, double the level of a year earlier, with vacancy at 1% for the third consecutive year and 66 GW under construction, 95% of it pre-committed. Hyperscalers accounted for 59% of 2026 tenant demand, neoclouds 11% and pure-play AI companies 7%. Texas held 26 GW of existing and under-construction capacity and Virginia 13 GW, and rents have risen nearly 70% since 2020, averaging 9% a year.","cites":["S7"]},{"text":"The same report names the constraint that could slow the cycle: 79% of Americans support U.S. leadership in artificial intelligence, but only 14% support data center development in their community, a 65-point gap. For capital markets, JLL expects construction to drive more than $700 billion of permanent debt originations over the next 30 months, and its global outlook projects nearly 100 GW of new capacity between 2026 and 2030, $1.2 trillion of real estate asset value and roughly $870 billion of new debt financing. Those flows are the deal volume JLL's capital markets teams compete for.","cites":["S7","S9"]},{"text":"Coverage of JLL rose through the year. Weighted signal velocity climbed from 29.6 in January to 69.2 in October before easing to 53.65 in November. Market commentary was a small share: of a weighted total of 349.65 from January to November, operating news contributed 265.65, other items 77 and market commentary 7. Most of the increase came from named trade and business publishers rather than JLL's own releases.","cites":["S13"]}]}],"figures":[{"type":"agreements_timeline","title":"Acquisitions, mandates and capital returns","caption":"Each row starts in the month JLL disclosed it, or the press reported it. Values are as disclosed; JLL did not disclose prices for its data centre consultancy purchases. The Mapletree mandate is a press report.","cites":["S1","S5","S6","S8","S14"],"rows":[{"who":"SKAE Power Solutions, New York data centre technical and project management services","date":"2024","value":"Not disclosed","note":"Acquisition JLL cites as the precedent for VIPA","start":null,"end":null,"kind":"acquisition"},{"who":"Share repurchase authorization raised under Accelerate 2030","date":"2026-03","value":"$3 billion total","note":"Additional $2.2B authorization; $200M accelerated share repurchase planned","start":null,"end":null,"kind":"capital return"},{"who":"Mapletree national data center portfolio, sale mandate","date":"2026-08","value":"Not disclosed","note":"Reported by CoStar","start":null,"end":null,"kind":"mandate"},{"who":"VIPA Digital, London data centre consultancy","date":"2026-10","value":"Not disclosed","note":"Over 200 data centre projects across 31 countries; joins JLL Work Dynamics","start":null,"end":null,"kind":"acquisition"},{"who":"Accelerated share repurchase","date":"2026-10","value":"$500 million","note":"Brings full-year repurchases to over $1 billion","start":null,"end":null,"kind":"capital return"},{"who":"Board additions: Nabeel Al-Amudi and Toni Townes-Whitley","date":"2026-12","value":"Board of 13","note":"Infrastructure, investment and technology experience","start":null,"end":null,"kind":"governance"}]},{"type":"financials","title":"JLL revenue and net income, by quarter","caption":"$ millions, GAAP, as reported in each quarter's results release. Net income is net income attributable to common shareholders.","labels":{"series":{"sales":"Revenue","net_income":"Net income attributable to common shareholders"},"margin":"net margin"},"cites":["S1","S2","S3","S4"],"rows":[{"period":"Q3 2025","sales":6510.4,"net_income":222.8},{"period":"Q4 2025","sales":7608.7,"net_income":401.7},{"period":"Q1 2026","sales":6386.5,"net_income":159},{"period":"Q2 2026","sales":6927.9,"net_income":215.6},{"period":"Q3 2026","sales":7281.2,"net_income":319.8}]},{"type":"unit_economics_bridge","title":"From margin to capital: the Leasing Advisory unit economics bridge","caption":"Left: Leasing Advisory operating margin a year earlier, on the increment and blended in the third quarter of 2026. Centre: 2025 net capital additions against operating cash flow. Right: Leasing Advisory operating income over the first nine months of 2026 and under three scenarios (estimates).","method":"Segment revenue and segment operating income from JLL's results releases; net capital additions and operating cash flow from the 2025 cash flow statement. Absorption scenarios move Leasing Advisory operating income at the nine-month incremental margin of 28.4%, or apply the nine-month 2025 margin of 15.9%.","labels":{"funding":"Operating cash flow","series":{"sales":"Leasing Advisory revenue","net_income":"Leasing Advisory segment operating income"},"margin":"operating margin"},"cites":["S1","S4"],"rows":[{"panel":"margin","label":"Third quarter of 2025, base","value":"16.9%","kind":"derived"},{"panel":"margin","label":"Year-over-year increment","value":"32.1%","kind":"derived"},{"panel":"margin","label":"Third quarter of 2026, blended","value":"20.1%","kind":"derived"},{"panel":"capital","role":"capex","label":"Net capital additions, 2025","value":"$215.6 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Net cash provided by operating activities, 2025","value":"$1,194.1 million","kind":"reported"},{"panel":"absorption","label":"First nine months of 2026, actual","sales":"$2,465.0 million","net_income":"$450.2 million","margin":"18.3%","kind":"reported"}]},{"type":"where_they_play","title":"Where JLL plays in a data center","caption":"JLL works on the real estate and services side: leasing, sales and financing, construction management and facilities operation. It supplies none of the power, cooling or IT equipment.","cites":["S1","S8","S9"],"rows":[{"area":"building_shell","role":"plays","label":"Leasing Advisory: tenant and landlord representation","note":"Revenue $941.8 million in the third quarter of 2026, up 27%; U.S. up 39%."},{"area":"building_shell","role":"plays","label":"Capital Markets Services: asset sales, debt and equity","note":"Revenue $736.8 million in the third quarter, up 20%."},{"area":"building_shell","role":"plays","label":"Project & Development Services: construction management","note":"Project Management revenue $1,103.0 million in the third quarter, up 14%."},{"area":"power_train","role":"adjacent","label":"Power and technical project management","note":"SKAE Power Solutions, acquired in 2024; manages projects, does not supply electrical plant."},{"area":"cooling","role":"adjacent","label":"Facilities Management operates plant for occupiers","note":"A JLL platform that VIPA's advice is meant to feed; the equipment comes from others."},{"area":"compute","role":"adjacent","label":"Tenant IT fit-out","note":"JLL Research puts AI fit-out at up to $25 million per MW; JLL does not supply it."}]},{"type":"profit_pool","title":"Where the profit sits, and what AI data center demand changes","caption":"Third quarter of 2026, segment operating income (JLL) or segment operating profit (CBRE). In this briefing the passive layer is transaction advisory, paid on deals; active/system is managed services, paid to run buildings and projects.","method":"Segment tables in each company's third-quarter 2026 results release, restated in millions of dollars. CBRE's segment operating profit and JLL's segment operating income are defined differently, so the comparison is directional.","labels":{"layers":{"passive":"Transaction advisory (leasing, capital markets)","active_system":"Managed services (facilities, property and project management)","compute":"Compute"},"shift":"AI data center demand"},"cites":["S1","S7","S10"],"rows":[{"layer":"passive","item":"JLL Leasing Advisory, segment operating income","value":"$189.5 million","unit":"USD","kind":"reported","cpo_effect":"Up from $125.4 million; data centers named among the asset classes driving U.S. growth"},{"layer":"passive","item":"JLL Capital Markets Services, segment operating income","value":"$128.8 million","unit":"USD","kind":"reported","cpo_effect":"Up from $78.2 million; JLL Research expects more than $700 billion of data center permanent debt over 30 months"},{"layer":"passive","item":"CBRE Advisory Services, segment operating profit","value":"$467 million","unit":"USD","kind":"reported","cpo_effect":"Up 15.9%; global leasing up 6%, property sales up 28%"},{"layer":"active_system","item":"JLL Real Estate Management Services, segment operating income","value":"$81.3 million","unit":"USD","kind":"reported","cpo_effect":"On $5,497.4 million of revenue, of which $4,683.0 million was reimbursed contract costs"},{"layer":"active_system","item":"CBRE Building Operations & Experience, segment operating profit","value":"$349 million","unit":"USD","kind":"reported","cpo_effect":"Critical infrastructure services revenue up 80%, driven by data center services"},{"layer":"active_system","item":"CBRE Project Management, segment operating profit","value":"$162 million","unit":"USD","kind":"reported","cpo_effect":"Demand for infrastructure program management offset slower corporate capital spending"}]},{"type":"peers","title":"Peers by layer","caption":"Third quarter of 2026, year-over-year revenue growth in US dollars as reported. Layers: passive here means transaction advisory; active/system means managed services. Segment definitions differ, so the comparison is not like for like.","method":"Reported growth from each company's third-quarter 2026 results release; revenue restated in millions of dollars from the segment tables.","labels":{"layers":{"passive":"Transaction advisory","active_system":"Managed services"}},"cites":["S1","S10","S11","S12"],"rows":[{"company":"JLL","segment":"Leasing Advisory","layer":"passive","currency":"USD","growth":27,"growth_basis":"reported","revenue":"$941.8 million","note":"U.S. up 39%"},{"company":"JLL","segment":"Capital Markets Services","layer":"passive","currency":"USD","growth":20,"growth_basis":"reported","revenue":"$736.8 million"},{"company":"CBRE","segment":"Advisory Services","layer":"passive","currency":"USD","growth":11,"growth_basis":"reported","revenue":"$2,441 million","note":"Global leasing up 6%"},{"company":"Cushman & Wakefield","segment":"Leasing","layer":"passive","currency":"USD","growth":15,"growth_basis":"reported","revenue":"$625.9 million"},{"company":"Newmark","segment":"Leasing and Other Commissions","layer":"passive","currency":"USD","growth":26.5,"growth_basis":"reported","revenue":"$308.6 million"},{"company":"JLL","segment":"Real Estate Management Services","layer":"active_system","currency":"USD","growth":9,"growth_basis":"reported","revenue":"$5,497.4 million"},{"company":"CBRE","segment":"Building Operations & Experience","layer":"active_system","currency":"USD","growth":17.4,"growth_basis":"reported","revenue":"$6,856 million","note":"Critical infrastructure services up 80%"},{"company":"CBRE","segment":"Project Management","layer":"active_system","currency":"USD","growth":2.9,"growth_basis":"reported","revenue":"$2,035 million"},{"company":"Cushman & Wakefield","segment":"Services","layer":"active_system","currency":"USD","growth":5,"growth_basis":"reported","revenue":"$1,821.7 million"},{"company":"Newmark","segment":"Management Services, Servicing Fees, and Other","layer":"active_system","currency":"USD","growth":18.3,"growth_basis":"reported","revenue":"$376.3 million"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer release or filing (jll.com, sec.gov), partner release or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (leasing, capital markets, data centers, research, hires, acquisitions, results), market commentary (share price, ratings, analysts, investors) or other.","cites":["S13"],"rows":[{"month":"2026-01","raw":34,"weighted":29.6,"by_theme":{"operating":26.6,"market":1,"other":2}},{"month":"2026-02","raw":17,"weighted":14.2,"by_theme":{"operating":13.2,"market":0,"other":1}},{"month":"2026-03","raw":21,"weighted":17.4,"by_theme":{"operating":15.2,"market":0.6,"other":1.6}},{"month":"2026-04","raw":16,"weighted":11.6,"by_theme":{"operating":8.8,"market":0,"other":2.8}},{"month":"2026-05","raw":24,"weighted":19.65,"by_theme":{"operating":13.05,"market":1,"other":5.6}},{"month":"2026-06","raw":19,"weighted":15,"by_theme":{"operating":12.4,"market":0,"other":2.6}},{"month":"2026-07","raw":50,"weighted":37.65,"by_theme":{"operating":28.8,"market":0.25,"other":8.6}},{"month":"2026-08","raw":47,"weighted":33.85,"by_theme":{"operating":30.85,"market":0.6,"other":2.4}},{"month":"2026-09","raw":73,"weighted":47.85,"by_theme":{"operating":36.4,"market":0.85,"other":10.6}},{"month":"2026-10","raw":116,"weighted":69.2,"by_theme":{"operating":49.7,"market":0.5,"other":19}},{"month":"2026-11","raw":88,"weighted":53.65,"by_theme":{"operating":30.65,"market":2.2,"other":20.8}}]}],"take":{"position":"We think JLL is a high-margin, low-capital way to follow data center demand through its leasing and capital markets desks rather than through the facilities themselves; judge it on whether Leasing Advisory keeps growing faster than the 8% through-the-cycle revenue target and whether the VIPA purchase turns into disclosed data center services revenue.","basis":"Leasing Advisory revenue up 27% in the third quarter of 2026, led by U.S. industrial, office and data centers, with a 32.1% incremental operating margin (derived); Leasing Advisory and Capital Markets Services earned 76.7% of segment operating income (derived); net capital additions of 0.82% of revenue in the first nine months; JLL Research reports North American vacancy at 1% for a third year. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"JLL sits on both sides of scarce capacity. Its research says 95% of the 66 GW under construction in North America is pre-committed and that tenants securing space today are contracting for 2028 deliveries. When JLL represents a landlord or markets a portfolio, its incentives favour the seller: agree clear conflict terms, and treat JLL Research figures as a broker's market view rather than neutral statistics.","cites":["S7"]},{"persona":"institutional_investors","implication":"JLL's earnings now lean on its most cyclical lines: Leasing Advisory and Capital Markets Services earned 76.7% of third-quarter segment operating income (derived). At the 28.4% incremental margin, a 20% fall in leasing revenue would cut that segment's nine-month operating income to about $310.0 million (estimate) from $450.2 million. Low capital needs and net debt of $858.7 million cushion the downside.","cites":["S1"]},{"persona":"competing_vendors","implication":"CBRE has built a reported critical infrastructure business whose revenue surged 80% in the third quarter; JLL is answering with acquisitions, VIPA Digital and SKAE Power Solutions, that feed its capital markets, project management and facilities platforms. Specialist data center consultancies and project managers should expect JLL to bundle upstream advice with leasing and finance, and to recruit their people.","cites":["S8","S10"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Leasing Advisory incremental operating margin, third quarter of 2026 against a year earlier","value":"32.1%","kind":"derived","formula":"(189.5 - 125.4) / (941.8 - 741.9)","cites":["S1"]},{"key":"incremental_margin","label":"Leasing Advisory incremental operating margin, first nine months of 2026 against 2025","value":"28.4%","kind":"derived","formula":"(450.2 - 319.3) / (2,465.0 - 2,004.8)","cites":["S1"]},{"key":"incremental_margin","label":"Capital Markets Services incremental operating margin, first nine months of 2026 against 2025","value":"42.2%","kind":"derived","formula":"(262.3 - 125.3) / (1,892.2 - 1,567.7)","cites":["S1"]},{"key":"incremental_margin","label":"Real Estate Management Services incremental operating margin on gross revenue, first nine months of 2026 against 2025","value":"2.56%","kind":"derived","formula":"(187.9 - 154.3) / (15,931.5 - 14,617.4)","cites":["S1"]},{"key":"incremental_margin","label":"Company incremental operating margin, first nine months of 2026 against 2025","value":"14.1%","kind":"derived","formula":"(886.5 - 591.1) / (20,595.6 - 18,506.9)","cites":["S1"]},{"key":"capex_to_sales","label":"Net capital additions to revenue, 2025","value":"0.83%","kind":"derived","formula":"215.6 / 26,115.6","cites":["S4"]},{"key":"capex_to_sales","label":"Net capital additions to revenue, first nine months of 2026","value":"0.82%","kind":"derived","formula":"168.6 / 20,595.6","cites":["S1"]},{"key":"incremental_roic","label":"Incremental after-tax operating return on the rise in equity plus net debt, 2025 against 2024","value":"~80.9%","kind":"estimate","formula":"(1,098.0 x (1 - 19.3%) - 868.1 x (1 - 19.5%)) / ((7,623.0 + 304.2) - (6,895.1 + 800.6)); effective tax rates as reported; flattered by a people-based balance sheet","cites":["S4"]},{"key":"customer_funding","label":"Gross contract costs reimbursed by clients, first nine months of 2026","value":"$13,614.1 million","kind":"reported","formula":"","cites":["S1"]},{"key":"other","label":"Gross contract costs as a share of revenue, first nine months of 2026","value":"66.1%","kind":"derived","formula":"13,614.1 / 20,595.6","cites":["S1"]},{"key":"other","label":"Leasing Advisory and Capital Markets Services share of third-quarter segment operating income","value":"76.7%","kind":"derived","formula":"(189.5 + 128.8) / (189.5 + 128.8 + 81.3 + 15.5)","cites":["S1"]},{"key":"other","label":"Real Estate Management Services operating margin on fee revenue after gross contract costs, third quarter of 2026","value":"10.0%","kind":"derived","formula":"81.3 / (5,497.4 - 4,683.0)","cites":["S1"]}],"absorption":[{"scenario":"Leasing Advisory revenue -10% against the first nine months of 2026, profit falls at the 28.4% incremental margin","sales":"$2,218.5 million","net_income":"$380.1 million","margin":"17.1% (est.)","kind":"estimate"},{"scenario":"Leasing Advisory revenue -20% against the first nine months of 2026, profit falls at the same margin","sales":"$1,972.0 million","net_income":"$310.0 million","margin":"15.7% (est.)","kind":"estimate"},{"scenario":"Revenue holds but the margin reverts to the nine-month 2025 level of 15.9%","sales":"$2,465.0 million","net_income":"$392.6 million","margin":"15.9% (est.)","kind":"estimate"}],"verdict":"On JLL's own segment data the AI build-out pays where JLL acts as a broker: Leasing Advisory turned 32.1% of its added third-quarter revenue into operating income (derived) and Capital Markets Services 42.2% over nine months, while net capital additions ran at 0.82% of revenue. The managed-services side earns 2.56% at the margin on gross revenue. The weakness is cyclicality: if leasing revenue fell 20%, the segment's nine-month operating income would fall to about $310.0 million (estimate) from $450.2 million.","cites":["S1","S4"]},"change_view":[{"title":"Data center leasing slows","text":"JLL Research expects vacancy to remain near zero through 2028. If instead the 65-point community support gap blocks projects, or hyperscalers shift more capacity to self-build, where 28 GW of owner-occupied capacity is already under construction, leasing transactions would thin. A 20% fall in Leasing Advisory revenue would cut its nine-month operating income to about $310.0 million (estimate) from $450.2 million."},{"title":"The advisory mix normalises","text":"Leasing Advisory and Capital Markets Services earned 76.7% of third-quarter segment operating income on 23.1% of revenue (derived). If credit tightens and property transactions slow, the mix would swing back toward Real Estate Management Services, which earns about 10.0% on fee revenue (derived), and the incremental margin story would reverse."},{"title":"Disclosure arrives","text":"If JLL begins to report data center revenue, or VIPA's pull-through into Capital Markets, Project & Development Services and Facilities Management becomes measurable, the link argued here from segment commentary would become a reported figure, and it could prove larger or smaller than this inference."}],"watch":[{"when":"Mid-February 2027, fourth-quarter and full-year 2026 results","date":"2027-02-17","estimated":true,"trigger":"Whether full-year Adjusted EPS lands in the raised target range, which reflects 37% growth at the midpoint, and whether Leasing Advisory growth stays above 20% in the seasonally largest quarter.","cites":["S1","S4"]},{"when":"Early 2027, JLL North America data center report for the second half of 2026","date":"2027-02-28","estimated":true,"trigger":"Whether JLL Research still reports vacancy near 1% and half-year absorption near the record 25 GW; rising vacancy would be the first sign of the leasing tailwind fading.","cites":["S7"]},{"when":"Late April 2027, first-quarter 2027 results","date":"2027-04-29","estimated":true,"trigger":"Whether JLL reports VIPA's contribution or data center work separately, or cites pull-through into Capital Markets and Project & Development Services; without disclosure the data center link stays inferred.","cites":["S8"]},{"when":"Through 2027, Accelerate 2030 targets","date":"2027-12-31","estimated":true,"trigger":"Whether revenue growth stays above the 8% through-the-cycle target as comparisons get harder.","cites":["S5"]}],"sources":[{"id":"S1","title":"JLL third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1037976/000103797626000187/exhibit991thirdquarter2026.htm","date":"2026-10-28","tier":"VRF","used_for":"Third-quarter and nine-month results, segment revenue and operating income, gross contract costs, cash flow, net debt, share repurchase and Adjusted EPS target"},{"id":"S2","title":"JLL second-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1037976/000103797626000150/exhibit991secondquarter202.htm","date":"2026-07-30","tier":"VRF","used_for":"Second-quarter results and Leasing Advisory commentary"},{"id":"S3","title":"JLL first-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1037976/000103797626000104/exhibit991firstquarter2026.htm","date":"2026-04-30","tier":"VRF","used_for":"First-quarter results and the change in reporting segments"},{"id":"S4","title":"JLL fourth-quarter and full-year 2025 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1037976/000103797626000016/exhibit991fourthquarter202.htm","date":"2026-02-18","tier":"VRF","used_for":"Full-year 2025 results, segment data, capital additions, cash flow, equity, net debt and tax rates"},{"id":"S5","title":"JLL introduces Accelerate 2030 strategy and long-term financial targets (Form 8-K exhibit 99.2)","url":"https://www.sec.gov/Archives/edgar/data/1037976/000103797626000043/exhibit992-2026jllinvestor.htm","date":"2026-03-12","tier":"VRF","used_for":"Long-term targets and share repurchase authorization"},{"id":"S6","title":"JLL elects Nabeel Al-Amudi and Toni Townes-Whitley to its board (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1037976/000103797626000193/exhibit991.htm","date":"2026-11-04","tier":"VRF","used_for":"Board changes"},{"id":"S7","title":"JLL Research: data center demand exceeds expectations as H1 2026 absorption hits record 25 GW (North America Data Center Report, Midyear 2026)","url":"https://www.jll.com/en-us/newsroom/data-center-demand-exceeds-expectations-in-h1-2026","date":"2026-08-11","tier":"VRF","used_for":"JLL Research market statistics: absorption, vacancy, construction, demand mix, rents, debt and community support"},{"id":"S8","title":"JLL enhances data centre capabilities with independent consultancy acquisition (VIPA Digital)","url":"https://www.jll.com/en-uk/newsroom/jll-enhances-data-centre-capabilities-with-independent-consultancy-acquisition","date":"2026-10-29","tier":"VRF","used_for":"VIPA Digital acquisition, SKAE Power Solutions precedent and data centre strategy"},{"id":"S9","title":"JLL Research: 2026 Global Data Center Outlook","url":"https://www.jll.com/en-us/insights/market-outlook/data-center-outlook","date":"2026-01-05","tier":"VRF","used_for":"JLL Research market statistics: global capacity, construction and fit-out costs, asset value and debt needs"},{"id":"S10","title":"CBRE third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1138118/000113811826000028/cbre-20261022x8kexx991.htm","date":"2026-10-22","tier":"VRF","used_for":"Peer segment revenue, growth and operating profit"},{"id":"S11","title":"Cushman & Wakefield third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1628369/000162836926000133/cwk-ex991q32026.htm","date":"2026-11-04","tier":"VRF","used_for":"Peer revenue lines and growth"},{"id":"S12","title":"Newmark third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1690680/000162828026068053/nmrkex991secversion.htm","date":"2026-10-29","tier":"VRF","used_for":"Peer revenue lines and growth"},{"id":"S13","title":"Faraday evidence pack for JLL, weighted signal computation","url":"faraday:evidence-pack/6d5240cc-f260-46ba-80ee-9e28c474fddb","date":"2026-12-03","tier":"VRF","used_for":"Weighted signal velocity and headline counts"},{"id":"S14","title":"CoStar: JLL picked to market national data center portfolio owned by Mapletree","url":"https://www.costar.com/article/1597904948/jll-picked-to-market-national-data-center-portfolio-owned-by-mapletree","date":"2026-08-26","tier":"SRC","used_for":"Mapletree portfolio sale mandate (press report)"},{"id":"S15","title":"Bisnow: JLL Global President of Data Centers Matt Landek named CEO at L5 Mission Critical","url":"https://www.bisnow.com/news/national/data-center-sustainability-operations/matt-landek-named-ceo-at-l5-mission-critical","date":"2026-09-22","tier":"SRC","used_for":"Departure of JLL's global president of data centers (press report)"}],"derived":[{"value":"32.1%","formula":"(189.5 - 125.4) / (941.8 - 741.9)","inputs":[{"value":"189.5","source":"S1"},{"value":"125.4","source":"S1"},{"value":"941.8","source":"S1"},{"value":"741.9","source":"S1"}]},{"value":"28.4%","formula":"(450.2 - 319.3) / (2465.0 - 2004.8)","inputs":[{"value":"450.2","source":"S1"},{"value":"319.3","source":"S1"},{"value":"2,465.0","source":"S1"},{"value":"2,004.8","source":"S1"}]},{"value":"42.2%","formula":"(262.3 - 125.3) / (1892.2 - 1567.7)","inputs":[{"value":"262.3","source":"S1"},{"value":"125.3","source":"S1"},{"value":"1,892.2","source":"S1"},{"value":"1,567.7","source":"S1"}]},{"value":"2.56%","formula":"(187.9 - 154.3) / (15931.5 - 14617.4)","inputs":[{"value":"187.9","source":"S1"},{"value":"154.3","source":"S1"},{"value":"15,931.5","source":"S1"},{"value":"14,617.4","source":"S1"}]},{"value":"14.1%","formula":"(886.5 - 591.1) / (20595.6 - 18506.9)","inputs":[{"value":"886.5","source":"S1"},{"value":"591.1","source":"S1"},{"value":"20,595.6","source":"S1"},{"value":"18,506.9","source":"S1"}]},{"value":"20.1%","formula":"189.5 / 941.8","inputs":[{"value":"189.5","source":"S1"},{"value":"941.8","source":"S1"}]},{"value":"16.9%","formula":"125.4 / 741.9","inputs":[{"value":"125.4","source":"S1"},{"value":"741.9","source":"S1"}]},{"value":"18.3%","formula":"450.2 / 2465.0","inputs":[{"value":"450.2","source":"S1"},{"value":"2,465.0","source":"S1"}]},{"value":"15.9%","formula":"319.3 / 2004.8","inputs":[{"value":"319.3","source":"S1"},{"value":"2,004.8","source":"S1"}]},{"value":"$199.9 million","formula":"941.8 - 741.9","inputs":[{"value":"941.8","source":"S1"},{"value":"741.9","source":"S1"}]},{"value":"$64.1 million","formula":"189.5 - 125.4","inputs":[{"value":"189.5","source":"S1"},{"value":"125.4","source":"S1"}]},{"value":"$460.2 million","formula":"2465.0 - 2004.8","inputs":[{"value":"2,465.0","source":"S1"},{"value":"2,004.8","source":"S1"}]},{"value":"76.7%","formula":"(189.5 + 128.8) / (189.5 + 128.8 + 81.3 + 15.5)","inputs":[{"value":"189.5","source":"S1"},{"value":"128.8","source":"S1"},{"value":"81.3","source":"S1"},{"value":"15.5","source":"S1"}]},{"value":"23.1%","formula":"(941.8 + 736.8) / 7281.2","inputs":[{"value":"941.8","source":"S1"},{"value":"736.8","source":"S1"},{"value":"7,281.2","source":"S1"}]},{"value":"$814.4 million","formula":"5497.4 - 4683.0","inputs":[{"value":"5,497.4","source":"S1"},{"value":"4,683.0","source":"S1"}]},{"value":"10.0%","formula":"81.3 / (5497.4 - 4683.0)","inputs":[{"value":"81.3","source":"S1"},{"value":"5,497.4","source":"S1"},{"value":"4,683.0","source":"S1"}]},{"value":"0.83%","formula":"215.6 / 26115.6","inputs":[{"value":"215.6","source":"S4"},{"value":"26,115.6","source":"S4"}]},{"value":"0.82%","formula":"168.6 / 20595.6","inputs":[{"value":"168.6","source":"S1"},{"value":"20,595.6","source":"S1"}]},{"value":"$187.3 million","formula":"1098.0 * (1 - 0.193) - 868.1 * (1 - 0.195)","inputs":[{"value":"1,098.0","source":"S4"},{"value":"868.1","source":"S4"},{"value":"19.3%","source":"S4"},{"value":"19.5%","source":"S4"}]},{"value":"$231.5 million","formula":"(7623.0 + 304.2) - (6895.1 + 800.6)","inputs":[{"value":"7,623.0","source":"S4"},{"value":"304.2","source":"S4"},{"value":"6,895.1","source":"S4"},{"value":"800.6","source":"S4"}]},{"value":"80.9%","formula":"(1098.0 * (1 - 0.193) - 868.1 * (1 - 0.195)) / ((7623.0 + 304.2) - (6895.1 + 800.6))","inputs":[{"value":"1,098.0","source":"S4"},{"value":"868.1","source":"S4"},{"value":"19.3%","source":"S4"},{"value":"19.5%","source":"S4"},{"value":"7,623.0","source":"S4"},{"value":"304.2","source":"S4"},{"value":"6,895.1","source":"S4"},{"value":"800.6","source":"S4"}]},{"value":"66.1%","formula":"13614.1 / 20595.6","inputs":[{"value":"13,614.1","source":"S1"},{"value":"20,595.6","source":"S1"}]},{"value":"$2,218.5 million","formula":"2465.0 * 0.9","inputs":[{"value":"2,465.0","source":"S1"}]},{"value":"$380.1 million","formula":"450.2 - 2465.0 * 0.1 * ((450.2 - 319.3) / (2465.0 - 2004.8))","inputs":[{"value":"450.2","source":"S1"},{"value":"319.3","source":"S1"},{"value":"2,465.0","source":"S1"},{"value":"2,004.8","source":"S1"}]},{"value":"17.1%","formula":"(450.2 - 2465.0 * 0.1 * ((450.2 - 319.3) / (2465.0 - 2004.8))) / (2465.0 * 0.9)","inputs":[{"value":"450.2","source":"S1"},{"value":"319.3","source":"S1"},{"value":"2,465.0","source":"S1"},{"value":"2,004.8","source":"S1"}]},{"value":"$1,972.0 million","formula":"2465.0 * 0.8","inputs":[{"value":"2,465.0","source":"S1"}]},{"value":"$310.0 million","formula":"450.2 - 2465.0 * 0.2 * ((450.2 - 319.3) / (2465.0 - 2004.8))","inputs":[{"value":"450.2","source":"S1"},{"value":"319.3","source":"S1"},{"value":"2,465.0","source":"S1"},{"value":"2,004.8","source":"S1"}]},{"value":"15.7%","formula":"(450.2 - 2465.0 * 0.2 * ((450.2 - 319.3) / (2465.0 - 2004.8))) / (2465.0 * 0.8)","inputs":[{"value":"450.2","source":"S1"},{"value":"319.3","source":"S1"},{"value":"2,465.0","source":"S1"},{"value":"2,004.8","source":"S1"}]},{"value":"$392.6 million","formula":"2465.0 * (319.3 / 2004.8)","inputs":[{"value":"2,465.0","source":"S1"},{"value":"319.3","source":"S1"},{"value":"2,004.8","source":"S1"}]},{"value":"$941.8 million","formula":"941.8","inputs":[{"value":"941.8","source":"S1"}]},{"value":"$741.9 million","formula":"741.9","inputs":[{"value":"741.9","source":"S1"}]},{"value":"$736.8 million","formula":"736.8","inputs":[{"value":"736.8","source":"S1"}]},{"value":"$5,497.4 million","formula":"5497.4","inputs":[{"value":"5,497.4","source":"S1"}]},{"value":"$7,281.2 million","formula":"7281.2","inputs":[{"value":"7,281.2","source":"S1"}]},{"value":"$6,510.4 million","formula":"6510.4","inputs":[{"value":"6,510.4","source":"S1"}]},{"value":"$319.8 million","formula":"319.8","inputs":[{"value":"319.8","source":"S1"}]},{"value":"$20,595.6 million","formula":"20595.6","inputs":[{"value":"20,595.6","source":"S1"}]},{"value":"$18,506.9 million","formula":"18506.9","inputs":[{"value":"18,506.9","source":"S1"}]},{"value":"$886.5 million","formula":"886.5","inputs":[{"value":"886.5","source":"S1"}]},{"value":"$591.1 million","formula":"591.1","inputs":[{"value":"591.1","source":"S1"}]},{"value":"$189.5 million","formula":"189.5","inputs":[{"value":"189.5","source":"S1"}]},{"value":"$125.4 million","formula":"125.4","inputs":[{"value":"125.4","source":"S1"}]},{"value":"$128.8 million","formula":"128.8","inputs":[{"value":"128.8","source":"S1"}]},{"value":"$78.2 million","formula":"78.2","inputs":[{"value":"78.2","source":"S1"}]},{"value":"$81.3 million","formula":"81.3","inputs":[{"value":"81.3","source":"S1"}]},{"value":"$67.5 million","formula":"67.5","inputs":[{"value":"67.5","source":"S1"}]},{"value":"$15.5 million","formula":"15.5","inputs":[{"value":"15.5","source":"S1"}]},{"value":"$20.8 million","formula":"20.8","inputs":[{"value":"20.8","source":"S1"}]},{"value":"$26,115.6 million","formula":"26115.6","inputs":[{"value":"26,115.6","source":"S4"}]},{"value":"$23,432.9 million","formula":"23432.9","inputs":[{"value":"23,432.9","source":"S4"}]},{"value":"$792.1 million","formula":"792.1","inputs":[{"value":"792.1","source":"S4"}]},{"value":"$1,452.9 million","formula":"1452.9","inputs":[{"value":"1,452.9","source":"S4"}]},{"value":"$42.9 million","formula":"42.9","inputs":[{"value":"42.9","source":"S4"}]},{"value":"$232.3 million","formula":"232.3","inputs":[{"value":"232.3","source":"S4"}]},{"value":"$342.8 million","formula":"342.8","inputs":[{"value":"342.8","source":"S1"}]},{"value":"$174.2 million","formula":"174.2","inputs":[{"value":"174.2","source":"S1"}]},{"value":"$978.5 million","formula":"978.5","inputs":[{"value":"978.5","source":"S4"}]},{"value":"$858.7 million","formula":"858.7","inputs":[{"value":"858.7","source":"S1"}]},{"value":"$1,190.3 million","formula":"1190.3","inputs":[{"value":"1,190.3","source":"S1"}]},{"value":"$30.9 million","formula":"30.9","inputs":[{"value":"30.9","source":"S1"}]},{"value":"$46.2 million","formula":"46.2","inputs":[{"value":"46.2","source":"S1"}]},{"value":"$15,931.5 million","formula":"15931.5","inputs":[{"value":"15,931.5","source":"S1"}]},{"value":"$13,574.7 million","formula":"13574.7","inputs":[{"value":"13,574.7","source":"S1"}]},{"value":"$215.6 million","formula":"215.6","inputs":[{"value":"215.6","source":"S4"}]},{"value":"$168.6 million","formula":"168.6","inputs":[{"value":"168.6","source":"S1"}]},{"value":"$1,103.0 million","formula":"1103.0","inputs":[{"value":"1,103.0","source":"S1"}]},{"value":"$817.6 million","formula":"817.6","inputs":[{"value":"817.6","source":"S1"}]},{"value":"$2,441 million","formula":"2441","inputs":[{"value":"2,441","source":"S10"}]},{"value":"$6,856 million","formula":"6856","inputs":[{"value":"6,856","source":"S10"}]},{"value":"$1,194.1 million","formula":"1194.1","inputs":[{"value":"1,194.1","source":"S4"}]},{"value":"$2,465.0 million","formula":"2465.0","inputs":[{"value":"2,465.0","source":"S1"}]},{"value":"$450.2 million","formula":"450.2","inputs":[{"value":"450.2","source":"S1"}]},{"value":"$467 million","formula":"467","inputs":[{"value":"467","source":"S10"}]},{"value":"$4,683.0 million","formula":"4683.0","inputs":[{"value":"4,683.0","source":"S1"}]},{"value":"$349 million","formula":"349","inputs":[{"value":"349","source":"S10"}]},{"value":"$162 million","formula":"162","inputs":[{"value":"162","source":"S10"}]},{"value":"$625.9 million","formula":"625.9","inputs":[{"value":"625.9","source":"S11"}]},{"value":"$308.6 million","formula":"308.6","inputs":[{"value":"308.6","source":"S12"}]},{"value":"$2,035 million","formula":"2035","inputs":[{"value":"2,035","source":"S10"}]},{"value":"$1,821.7 million","formula":"1821.7","inputs":[{"value":"1,821.7","source":"S11"}]},{"value":"$376.3 million","formula":"376.3","inputs":[{"value":"376.3","source":"S12"}]},{"value":"$13,614.1 million","formula":"13614.1","inputs":[{"value":"13,614.1","source":"S1"}]}],"change_log":"v1, 2026-12-03: spec written from BL4 evidence pack 6d5240cc-f260-46ba-80ee-9e28c474fddb, SEC EDGAR primary documents and JLL newsroom and research pages fetched the same day."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

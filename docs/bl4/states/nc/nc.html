@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Carolina: Duke will build the power, and data centers will pay for it · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+
+.cover-mark{width:3.5in;max-width:100%;display:grid;align-content:center;justify-items:start;gap:6px;border-left:3px solid var(--gold);padding:10px 0 10px 18px}
+.cover-mark .mk-code{font:600 64px/1 var(--serif);letter-spacing:.06em;color:var(--gold-light)}
+.cover-mark .mk-name{font:500 14px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#C9D6C7}
+.calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0 6px}
+.call{border:1px solid var(--hair);background:var(--surface);padding:12px 14px;font-size:14px}
+.call h4{margin:0 0 4px;font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.call b{display:block;font:600 20px/1.2 var(--serif);margin-bottom:6px;text-transform:capitalize}
+.call.tailwind b{color:var(--series-a)}.call.mixed b{color:var(--series-b)}.call.headwind b{color:var(--amber)}
+</style>
+</head>
+<body class="standard profile-jurisdiction-state">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">State Briefing · Standard tier</p>
+    <h1>North Carolina: Duke will build the power, and data centers will pay for it</h1>
+    <p class="csub">A state briefing on energy, water, footprint, legislative momentum and incentives for data center development, as of December 2026</p>
+    <p class="punch">North Carolina still wants data centers, but it now prices them: a new data center rate schedule, a repealed electricity tax break and a wave of local moratoria all landed in 2026.</p>
+   </div>
+   <div class="cover-mark" id="cover-mark" aria-label="North Carolina"><span class="mk-code">NC</span><span class="mk-name">North Carolina</span></div>
+  </div>
+  <div class="cover-foot"><span><b>3 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-03</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">01 · Thesis · State Briefing · North Carolina</p>
+  <p class="thesis">North Carolina remains a growth market for data centers, but in 2026 it moved from courting them to charging them. The Utilities Commission&#39;s November orders set a data center schedule with 15-year contracts for loads above 100 MW, the legislature ended the sales tax exemption on data center electricity in July, and dozens of towns and counties paused new applications. Projects that already hold Duke Energy service and zoning keep their edge; new ones face higher costs and slower permission.</p>
+  <p class="byline">Faraday Intelligence jurisdiction desk · Evidence cut-off 2026-12-03 · 28 sources: 20 primary, 8 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>2,154 MW</b><span>tracked data center capacity under construction or permitted, against 968 MW operating <sup class="c"><a href="#s9">S9</a></sup></span></div>
+  <div class="tile"><b>67.5%</b><span>of North Carolina&#39;s 38,849 MW operating fleet is owned by the two Duke Energy utilities <sup class="c"><a href="#s3">S3</a></sup></span></div>
+  <div class="tile"><b>15 years</b><span>minimum contract for data centers above 100 MW under the Commission&#39;s DC Schedule of November 2026 <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>72</b><span>local data center moratoria in the inventory for North Carolina, 62 of them enacted in 2026 <sup class="c"><a href="#s18">S18</a> <a href="#s16">S16</a></sup></span></div>
+</section>
+
+<figure id="fig-0" data-fig-index="0" data-fig-type="jpas_profile" data-self="North" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Jurisdiction Watch readings: strong on network and regulation, below the median on water and site</h3>
+    <p>State-level JPAS readings on a 0 to 100 scale, with the median of all 52 state-level jurisdictions. All readings are measured, none imputed.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Measured</span><span><i style="background:#C3C9BC"></i>Imputed</span><span><i style="background:var(--ink)"></i>State median</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Code</th><th>Tier</th><th class="num">Score (0-100)</th><th class="num">State median</th><th>Measured</th><th>Computed</th></tr></thead><tbody><tr><td>JPAS</td><td>Composite</td><td class="num">64.57</td><td class="num">64.315</td><td>yes</td><td>2026-12-01</td></tr><tr><td>PWR</td><td>Power &amp; Energy</td><td class="num">60.73</td><td class="num">57.29</td><td>yes</td><td>2026-12-01</td></tr><tr><td>WTR</td><td>Water &amp; Cooling Readiness</td><td class="num">59.3</td><td class="num">72.575</td><td>yes</td><td>2026-12-01</td></tr><tr><td>NET</td><td>Network &amp; Connectivity Infrastructure</td><td class="num">84.64</td><td class="num">84.645</td><td>yes</td><td>2026-12-01</td></tr><tr><td>COM</td><td>Community &amp; Social</td><td class="num">64.43</td><td class="num">64.585</td><td>yes</td><td>2026-12-01</td></tr><tr><td>REG</td><td>Regulatory Environment</td><td class="num">86.03</td><td class="num">86.28</td><td>yes</td><td>2026-12-01</td></tr><tr><td>INC</td><td>Incentives</td><td class="num">100</td><td class="num">100</td><td>yes</td><td>2026-12-01</td></tr><tr><td>ENV</td><td>Environmental Risk</td><td class="num">31.22</td><td class="num">32.185</td><td>yes</td><td>2026-12-01</td></tr><tr><td>LBR</td><td>Labor &amp; Workforce</td><td class="num">74.53</td><td class="num">73.835</td><td>yes</td><td>2026-12-01</td></tr><tr><td>RSC</td><td>Real Estate / Site</td><td class="num">33.14</td><td class="num">38.96</td><td>yes</td><td>2026-12-01</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S25.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col" data-section="energy_posture">
+  <h2><span class="n">02 · Energy posture</span>A Duke-owned, gas-led fleet, a partial queue and a new data center schedule that moves risk onto the customer</h2>
+  <p>North Carolina runs on a gas-and-nuclear fleet owned mostly by one company. The 2026 federal generator inventory lists 38,849 MW of operating capacity across 932 plants. Natural gas supplies 18,298 MW of it, or 47.1%; solar 7,080 MW (18.2%); nuclear 5,395 MW (13.9%); conventional coal 4,409 MW (11.3%); and hydroelectric plants, including pumped storage, 1,966 MW (5.1%). Duke Energy Progress and Duke Energy Carolinas own 13,146 MW and 13,061 MW, together 67.5% of the fleet, which makes the state&#39;s data center question largely a question about one utility&#39;s plans. Planned retirements arrive in steps: 697 MW in 2028, 763 MW in 2031 and 1,422 MW in 2033. <sup class="c"><a href="#s3">S3</a></sup></p>
+  <p>Interconnection data give only a partial view. Only the part of North Carolina inside PJM, the regional wholesale market, appears in the PJM queue, and Duke&#39;s own interconnection queues are not covered by the data. Within that slice, 68 active requests total 8,030 MW, about 20.7% of the state&#39;s operating fleet, and solar accounts for 5,261 MW, or 65.5% of it. The largest active entries are a 450 MW solar project at the Earleys - Cashie 230 kV line and a 375 MW solar and storage hybrid at the Suffolk - Nucor Tap 230 kV line, both queued in April 2026. Attrition is high: 153 requests totalling 16,757 MW have withdrawn, about 2.09 times the active total. The queue therefore says little about firm supply for data centers in the Duke territories where most campuses sit; there, Duke&#39;s own terms govern. <sup class="c"><a href="#s4">S4</a> <a href="#s3">S3</a></sup></p>
+  <p>Duke is planning for the load. Its third-quarter 2026 report says demand associated with data center development remains a significant contributor to projected load growth, and that it keeps adding data center electric service agreements whose financial protections are designed to align the costs of serving new large-load customers with the customers driving those investments. Its building plan in the state is led by gas: two combustion turbines totalling about 850 MW at Marshall, approved in December 2024 and targeted for service by the end of 2028; a second 1,360 MW combined-cycle unit in Person County, approved on October 16, 2025, with service targeted by the end of 2029; and two more turbines of about 850 MW at Buck, filed on November 21, 2025, with a decision anticipated by December 2026. Duke estimates the Buck units&#39; 2030 retail revenue requirement at $154 million, an average rate increase of about 2.3%. The 2025 Carolinas Resource Plan, filed in what Duke calls a period of unprecedented load growth, went to hearing in June 2026, and Duke expects the Commission&#39;s order before the end of the year. <sup class="c"><a href="#s2">S2</a></sup></p>
+  <p>The cost question moved on November 16, 2026. The Commission approved the Duke Energy Carolinas and Duke Energy Progress rate settlements, including a 9.8% return on equity, with new rates expected from January 2027, and it established a DC Schedule for certain data center customers. Its terms include minimum 15-year contracts for data centers above 100 MW; minimum billing demand of 75% of contract demand; interim curtailment provisions; contributions in aid of construction for dedicated facilities; a letter of credit for all transmission network upgrades; liquidated damages for early termination; and a stranded generation charge requiring security. The Commission approved the other settlements without modification but not the large load tariff stipulation that the parties filed on October 6, 2026; its schedule keeps some of that stipulation&#39;s terms and adds others. Duke said it is still assessing that part of the orders. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The state&#39;s leaders framed the stakes in October 2026. The governor&#39;s Energy Policy Task Force found that electricity rates could rise by as much as 70% over the next 15 years, with data centers about 30% of new energy projects but 80% of projected future demand, and a report done with the task force put the added cost of their loads at $50 billion through 2050. Governor Josh Stein called on the Commission to approve large load tariffs, and Attorney General Jeff Jackson said Duke&#39;s proposal puts more of the cost on the data centers. Some campuses are also arranging interim power. In June 2026 the state&#39;s Division of Air Quality called a hearing on permits for Amazon&#39;s Energy Way Tech Campus in Hamlet, where Duke Energy Progress applied to run 57 diesel-fired engines as bridge power, to be retired within one year after they begin operating, and Amazon applied for 588 diesel emergency engines. <sup class="c"><a href="#s6">S6</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="energy_posture" data-self="North" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. A gas-led fleet, two-thirds owned by Duke, with a PJM queue that sees only one corner of the state</h3>
+    <p>Share of operating generating capacity by fuel (EIA-860, 2026 inventory), PJM interconnection requests in North Carolina, and Duke&#39;s largest planned additions and the largest planned retirement year. Duke&#39;s own interconnection queues are not covered.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Generation mix (share)</span><span><i style="background:var(--series-b)"></i>Interconnection queue</span><span><i style="background:var(--ink)"></i>Peer median</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Group</th><th>Item</th><th>Entity</th><th class="num">Value</th><th class="num">High</th><th>Unit</th><th class="num">Peer median</th><th>Kind</th><th>As of</th><th>Source</th></tr></thead><tbody><tr><td>generation_mix</td><td>Natural gas</td><td>North Carolina, all owners</td><td class="num">47.1</td><td class="num"></td><td>%</td><td class="num"></td><td>actual</td><td>2026-12-03</td><td>S3</td></tr><tr><td>generation_mix</td><td>Solar</td><td>North Carolina, all owners</td><td class="num">18.2</td><td class="num"></td><td>%</td><td class="num"></td><td>actual</td><td>2026-12-03</td><td>S3</td></tr><tr><td>generation_mix</td><td>Nuclear</td><td>North Carolina, all owners</td><td class="num">13.9</td><td class="num"></td><td>%</td><td class="num"></td><td>actual</td><td>2026-12-03</td><td>S3</td></tr><tr><td>generation_mix</td><td>Coal</td><td>North Carolina, all owners</td><td class="num">11.3</td><td class="num"></td><td>%</td><td class="num"></td><td>actual</td><td>2026-12-03</td><td>S3</td></tr><tr><td>generation_mix</td><td>Hydroelectric, incl. pumped storage</td><td>North Carolina, all owners</td><td class="num">5.1</td><td class="num"></td><td>%</td><td class="num"></td><td>actual</td><td>2026-12-03</td><td>S3</td></tr><tr><td>generation_mix</td><td>Other (oil, wind, batteries, biomass, landfill gas)</td><td>North Carolina, all owners</td><td class="num">4.3</td><td class="num"></td><td>%</td><td class="num"></td><td>actual</td><td>2026-12-03</td><td>S3</td></tr><tr><td>queue</td><td>Active PJM interconnection requests, all fuels</td><td>North Carolina, PJM queue</td><td class="num">8030</td><td class="num"></td><td>MW</td><td class="num"></td><td>actual</td><td>2026-11-10</td><td>S4</td></tr><tr><td>queue</td><td>Active requests, solar</td><td>North Carolina, PJM queue</td><td class="num">5261</td><td class="num"></td><td>MW</td><td class="num"></td><td>actual</td><td>2026-11-10</td><td>S4</td></tr><tr><td>queue</td><td>Withdrawn requests</td><td>North Carolina, PJM queue</td><td class="num">16757</td><td class="num"></td><td>MW</td><td class="num"></td><td>actual</td><td>2026-11-10</td><td>S4</td></tr><tr><td>metric</td><td>Second Person County combined-cycle unit</td><td>Duke Energy Progress</td><td class="num">1360</td><td class="num"></td><td>MW</td><td class="num"></td><td>forecast</td><td>2026-11-05</td><td>S2</td></tr><tr><td>metric</td><td>Proposed Buck combustion turbines</td><td>Duke Energy Carolinas</td><td class="num">850</td><td class="num"></td><td>MW</td><td class="num"></td><td>forecast</td><td>2026-11-05</td><td>S2</td></tr><tr><td>metric</td><td>Planned retirements in the largest year, 2033</td><td>North Carolina, all owners</td><td class="num">1422</td><td class="num"></td><td>MW</td><td class="num"></td><td>forecast</td><td>2026-12-03</td><td>S3</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S3, S4, S2.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col" data-section="water_posture">
+  <h2><span class="n">03 · Water posture</span>Half the counties are in high or extremely high stress, and that is where the industry sits</h2>
+  <p>Water is the constraint the market has priced least. On the WRI Aqueduct 4.0 baseline water stress index, 4 of North Carolina&#39;s 100 counties fall in the extremely high band and 46 in the high band. The industry sits squarely there. All 17 operating publishable data center sites resolved to a county are in high-stress counties, as are 16 sites in the pipeline, and the 5 pipeline sites in extremely high-stress counties include Cabarrus, home to the Concord projects, which scores 5.00, the top of the scale. Wake (3.95), Durham (3.90) and Mecklenburg (3.81) all sit in the high band. <sup class="c"><a href="#s7">S7</a> <a href="#s9">S9</a></sup></p>
+  <p>The stress is current, not only structural. NOAA&#39;s drought portal reports 68.4% of the state&#39;s area in drought and 5.9 million residents in areas of drought, with Drought Monitor data valid November 24, 2026. January to October 2026 was the 6th driest such period on record since 1895, with 32.88 inches of precipitation, 9.75 inches below normal. <sup class="c"><a href="#s8">S8</a></sup></p>
+  <p>Supply is fragmented across many utilities. SDWIS lists 1,959 active community water systems serving 9,552,564 people, which means a large campus negotiates with a local system rather than a single state supplier. The legislature has considered data center water rules but has not enacted them. The fifth edition of Senate Bill 730 would have directed the Department of Environmental Quality to adopt water use standards for data centers that may require closed-loop or reclaimed water systems in areas with water availability concerns, and would not permit evaporative cooling. The bill passed the House on second reading in June 2026 and was referred to a Senate committee on June 8, 2026, where it remains. <sup class="c"><a href="#s7">S7</a> <a href="#s14">S14</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="water_stress" data-self="North" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. Every operating site sits in a high-stress county</h3>
+    <p>Baseline water stress (WRI Aqueduct 4.0, 0 to 5) by stress band, grouped across North Carolina&#39;s 100 counties, with publishable data center sites per band. Drought status from NOAA&#39;s drought portal.</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:#D9E4D3"></i>Low</span><span><i style="background:#E9D59A"></i>Medium-high</span><span><i style="background:#D9A15A"></i>High</span><span><i style="background:#B8710A"></i>Extremely high</span></div>
+  <div class="plot" id="plot-2"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Basin or cluster</th><th>Stress band</th><th class="num">Score (0-5)</th><th>Drought</th><th class="num">DC MW</th><th class="num">Share of state DC MW %</th><th>Note</th><th>As of</th><th>Source</th></tr></thead><tbody><tr><td>Extremely high band (4 counties, incl. Cabarrus)</td><td>extremely_high</td><td class="num">4.41</td><td>68.4% of state area in drought</td><td class="num"></td><td class="num"></td><td>5 publishable sites, all in the pipeline</td><td>2026-12-03</td><td>S7</td></tr><tr><td>High band (46 counties, incl. Wake, Durham, Mecklenburg)</td><td>high</td><td class="num">3.49</td><td>68.4% of state area in drought</td><td class="num"></td><td class="num"></td><td>46 publishable sites: 17 operating, 16 in the pipeline</td><td>2026-12-03</td><td>S7</td></tr><tr><td>Medium-high band (32 counties)</td><td>medium_high</td><td class="num">2.67</td><td>68.4% of state area in drought</td><td class="num"></td><td class="num"></td><td>4 publishable sites</td><td>2026-12-03</td><td>S7</td></tr><tr><td>Low-medium band (12 counties)</td><td>low_medium</td><td class="num">1.65</td><td>68.4% of state area in drought</td><td class="num"></td><td class="num"></td><td>1 publishable site</td><td>2026-12-03</td><td>S7</td></tr><tr><td>Low band (6 counties)</td><td>low</td><td class="num">0.12</td><td>68.4% of state area in drought</td><td class="num"></td><td class="num"></td><td>No publishable sites</td><td>2026-12-03</td><td>S7</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S7, S8.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col" data-section="historical_footprint">
+  <h2><span class="n">04 · Historical footprint</span>Two clusters, Research Triangle Park and greater Charlotte, and a pipeline more than twice the operating base</h2>
+  <p>North Carolina&#39;s data center build has two centres. Tracked operating capacity is 968 MW across 11 facilities, with 1,494 MW under construction at 10 more and 660 MW permitted at 6, so the pipeline of 2,154 MW is about 2.23 times what operates today. Durham carries 1,142 MW across 8 facilities, about 36.6% of all tracked capacity, including the Meta and Apple buildings in Research Triangle Park. Concord, northeast of Charlotte, has 530 MW, all under construction; Charlotte itself has 390 MW; and Maiden has 300 MW. The largest single entries are Meta&#39;s 300 MW Research Triangle Park building and Microsoft&#39;s 250 MW project in Concord, both under construction. <sup class="c"><a href="#s9">S9</a></sup></p>
+  <p>The growth is recent. Operating capacity reached 150 MW in 2012 and 442 MW by 2020, then 748 MW in 2022 and 968 MW by 2024. Two early hyperscale campuses, Meta at Forest City and Google at Lenoir, carry no megawatt figure in the tracked data, so the operating total understates the state&#39;s footprint. Of 139 facility records resolved to North Carolina, 56 meet the publication standard, and 138 were first seen in 2026, a sign of how quickly the record is filling in. Cancellations are not tracked, so the pipeline could overstate what is eventually built. <sup class="c"><a href="#s9">S9</a></sup></p>
+  <p>The projects now in the pipeline will be the first to meet the new cost regime. Those above 100 MW face the DC Schedule&#39;s 15-year minimum contract and a minimum bill of 75% of contract demand, terms that favour tenants with firm, long-dated load and penalise speculative capacity. <sup class="c"><a href="#s1">S1</a> <a href="#s9">S9</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="footprint_timeline" data-self="North" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Operating capacity has grown more than sixfold since 2012, and the pipeline would more than triple it</h3>
+    <p>Cumulative operating data center capacity by year, operator-reported megawatts treated as IT load. Under-construction and permitted (shown as announced) capacity are a December 2026 snapshot; earlier years show operating capacity only. Cancellations are not tracked, and Meta Forest City and Google Lenoir carry no megawatt figure.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating</span><span><i style="background:var(--series-b)"></i>Under construction</span><span><i style="background:#C3C9BC"></i>Announced</span><span><i style="background:var(--amber)"></i>Cancelled</span></div>
+  <div class="plot" id="plot-3"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Year</th><th class="num">Operating MW</th><th class="num">Under construction MW</th><th class="num">Announced MW</th><th class="num">Cancelled MW</th><th>Basis</th><th>Kind</th><th>Event</th><th>Source</th></tr></thead><tbody><tr><td>2012</td><td class="num">150</td><td class="num">0</td><td class="num">0</td><td class="num"></td><td>it_load</td><td>actual</td><td></td><td>S9</td></tr><tr><td>2015</td><td class="num">172</td><td class="num">0</td><td class="num">0</td><td class="num"></td><td>it_load</td><td>actual</td><td></td><td>S9</td></tr><tr><td>2020</td><td class="num">442</td><td class="num">0</td><td class="num">0</td><td class="num"></td><td>it_load</td><td>actual</td><td></td><td>S9</td></tr><tr><td>2021</td><td class="num">542</td><td class="num">0</td><td class="num">0</td><td class="num"></td><td>it_load</td><td>actual</td><td></td><td>S9</td></tr><tr><td>2022</td><td class="num">748</td><td class="num">0</td><td class="num">0</td><td class="num"></td><td>it_load</td><td>actual</td><td></td><td>S9</td></tr><tr><td>2023</td><td class="num">848</td><td class="num">0</td><td class="num">0</td><td class="num"></td><td>it_load</td><td>actual</td><td></td><td>S9</td></tr><tr><td>2024</td><td class="num">968</td><td class="num">0</td><td class="num">0</td><td class="num"></td><td>it_load</td><td>actual</td><td></td><td>S9</td></tr><tr><td>2026</td><td class="num">968</td><td class="num">1494</td><td class="num">660</td><td class="num"></td><td>it_load</td><td>actual</td><td></td><td>S9</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S9.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col" data-section="legislative_momentum">
+  <h2><span class="n">05 · Legislative momentum</span>Local pauses, a state that eased generation and then repealed a tax break, and federal pressure on costs</h2>
+  <p>Local governments have moved fastest. The Moratorium Nation inventory records 72 local data center moratoria in North Carolina, 62 of them enacted in 2026. Durham County held a moratorium discussion at its August 3, 2026 work session and put a public hearing on a proposed moratorium on new or expanded data centers on its August 24, 2026 agenda; the inventory records adoption that day of a nine-month moratorium by a 4-1 vote. Pitt County gave notice on October 31, 2026 of a hearing on November 16, 2026 on a moratorium on accepting applications for new data centers, so that it could evaluate their impact on utility capacity, environmental resources, energy consumption, public safety and zoning. <sup class="c"><a href="#s18">S18</a> <a href="#s17">S17</a> <a href="#s16">S16</a></sup></p>
+  <p>The pauses now reach the largest markets, according to the inventory, which flags several adopted texts as unverified; Faraday fetched the primary records for Durham County and Pitt County only. Charlotte adopted a 150-day moratorium on June 8, 2026 and later approved an extension that can run into October 2027. Greensboro voted 8-0, with one recusal, on August 18, 2026 for a 180-day moratorium on data centers above 10 MW. Cary adopted an 18-month moratorium on August 27, 2026 and cut its proposed exemption threshold from 25 MW to 1 MW. Raleigh&#39;s council approved a six-month moratorium on October 6, 2026. <sup class="c"><a href="#s18">S18</a> <a href="#s17">S17</a> <a href="#s16">S16</a></sup></p>
+  <p>At the state level the record cuts both ways. In July 2025 the General Assembly enacted Senate Bill 266, the Power Bill Reduction Act, over the governor&#39;s veto: the Senate override passed (yeas 30, nays 18) and so did the House override (yeas 74, nays 46) on July 29, 2025. The law eliminated the interim date for carbon reduction by certain electric public utilities and allowed an alternative cost recovery mechanism for the financing costs of construction work in progress for baseload generating facilities, which eases the financing of the new generation that data center load requires. <sup class="c"><a href="#s10">S10</a></sup></p>
+  <p>A year later the fiscal approach changed. Senate Bill 257, the 2026 Appropriations Act, cleared its final readings on July 2, 2026 (Senate yeas 35, nays 10; House yeas 88, nays 21), and Governor Stein signed it on July 7, 2026. Section 44.4 repealed the sales tax exemption on electricity for datacenters, effective when it became law and applying to electricity billed and sold on or after that date. The governor&#39;s signing statement said the budget eliminates tax exemptions for data centers&#39; electricity use. <sup class="c"><a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s13">S13</a></sup></p>
+  <p>Other bills stalled. Senate Bill 730, the Ratepayer Protection Act, passed the House on second reading on June 3, 2026 (yeas 69, nays 44). Its fifth edition would require siting assessments for data centers with peak monthly demand of 100 megawatts or more, including a sound study for homes and schools within 500 feet, before local approvals; it was referred to the Senate Rules committee on June 8, 2026. Senate Bill 1026, the Power Bill Protection/Large Load Tariff bill, and House Bill 1189, the Datacenter Transparency Act, have sat in committee since May 5, 2026. <sup class="c"><a href="#s14">S14</a> <a href="#s15">S15</a></sup></p>
+  <p>The Utilities Commission has become the main state venue. Its November 16, 2026 orders created the DC Schedule described above, after the governor had pressed it in October to approve large load tariffs. The governor and the attorney general also want data centers to pay the full cost of their impact, including generation, and to bring their own clean energy, which the Commission&#39;s order does not yet settle. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a></sup></p>
+  <p>Federal action pulls in two directions. Executive Order 14318, signed on July 23, 2025, set out to accelerate federal permitting of data center infrastructure. Proclamation 11014, the Ratepayer Protection Pledge, was signed on March 4, 2026. NC Newsline reported in July 2026 that Duke Energy had signed the pledge, which asks large users and utilities to put data centers in a separate rate class that covers the cost of their own power, and that the governor and the attorney general asked the Commission to make Duke commit to it in writing. <sup class="c"><a href="#s19">S19</a> <a href="#s20">S20</a> <a href="#s21">S21</a></sup></p>
+  <p>Our momentum calls follow from those records. Local: headwind, because pauses now cover both large metros and many smaller places, from Durham County to Pitt County. State: mixed, because the legislature eased utility generation finance in 2025 but repealed the electricity exemption in 2026, while the Commission moved connection and contract risk onto large loads. Federal: mixed, because faster federal permitting comes with a pledge that pushes the same cost discipline as the state. <sup class="c"><a href="#s16">S16</a> <a href="#s17">S17</a> <a href="#s10">S10</a> <a href="#s12">S12</a> <a href="#s1">S1</a> <a href="#s19">S19</a> <a href="#s20">S20</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="momentum_matrix" data-self="North" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 5. Local headwind, state mixed, federal mixed</h3>
+    <p>Dated actions by tier of government and their effect on data center development, July 2025 to November 2026.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Tailwind</span><span><i style="background:var(--series-b)"></i>Mixed</span><span><i style="background:var(--amber)"></i>Headwind</span></div>
+  <div class="plot" id="plot-4"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Tier</th><th>Date</th><th>Event</th><th>Instrument</th><th>Where</th><th>Status</th><th>Effect</th><th>Source</th></tr></thead><tbody><tr><td>local</td><td>2026-08-03</td><td>Durham County commissioners discuss a data center moratorium at a work session</td><td>Matter 26-0404</td><td>Durham County</td><td>pending</td><td>headwind</td><td>S17</td></tr><tr><td>local</td><td>2026-08-24</td><td>Durham County holds a public hearing on a proposed moratorium on new or expanded data centers</td><td>Matter 26-0437</td><td>Durham County</td><td>pending</td><td>headwind</td><td>S17</td></tr><tr><td>local</td><td>2026-10-31</td><td>Pitt County gives notice of a hearing on a moratorium on new data center applications</td><td>Public hearing notice</td><td>Pitt County</td><td>pending</td><td>headwind</td><td>S16</td></tr><tr><td>state</td><td>2025-07-29</td><td>Legislature overrides the veto of the Power Bill Reduction Act, easing finance for baseload generation</td><td>Senate Bill 266</td><td></td><td>enacted</td><td>tailwind</td><td>S10</td></tr><tr><td>state</td><td>2026-06-03</td><td>House passes the Ratepayer Protection Act on second reading, with data center siting and water rules</td><td>Senate Bill 730</td><td></td><td>pending</td><td>mixed</td><td>S14</td></tr><tr><td>state</td><td>2026-07-07</td><td>Budget repeals the sales tax exemption on electricity for data centers</td><td>Section 44.4, Senate Bill 257</td><td></td><td>enacted</td><td>headwind</td><td>S12</td></tr><tr><td>state</td><td>2026-10-27</td><td>Governor calls on the Utilities Commission to approve large load tariffs</td><td>Press release</td><td></td><td>statement</td><td>mixed</td><td>S6</td></tr><tr><td>state</td><td>2026-11-16</td><td>Utilities Commission orders establish a DC Schedule with 15-year minimum contracts above 100 MW</td><td>Docket E-7 Sub 1329 orders</td><td></td><td>approved</td><td>mixed</td><td>S1</td></tr><tr><td>federal</td><td>2025-07-23</td><td>Executive order to accelerate federal permitting of data center infrastructure</td><td>Executive Order 14318</td><td></td><td>adopted</td><td>tailwind</td><td>S19</td></tr><tr><td>federal</td><td>2026-03-04</td><td>Ratepayer Protection Pledge asks data centers to cover the cost of their own power</td><td>Proclamation 11014</td><td></td><td>adopted</td><td>mixed</td><td>S20</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S17, S16, S10, S14, S12, S6, S1, S19, S20.</figcaption>
+</figure>
+<section class="col" data-callout="momentum_call">
+  <h3>Momentum call</h3>
+  <div class="calls"><div class="call headwind" data-tier="local"><h4>Local</h4><b>headwind</b><span>Durham County heard a proposed data center moratorium in August 2026 and Pitt County noticed one in October, and the inventory records 72 local moratoria across the state. <sup class="c"><a href="#s17">S17</a> <a href="#s16">S16</a> <a href="#s18">S18</a></sup></span></div><div class="call mixed" data-tier="state"><h4>State</h4><b>mixed</b><span>The legislature eased finance for new baseload generation in 2025, then repealed the sales tax exemption on data center electricity in July 2026, while the Commission&#39;s November orders put 15-year contracts on large loads. <sup class="c"><a href="#s10">S10</a> <a href="#s12">S12</a> <a href="#s1">S1</a></sup></span></div><div class="call mixed" data-tier="federal"><h4>Federal</h4><b>mixed</b><span>A 2025 executive order speeds federal permitting of data center infrastructure, while the 2026 Ratepayer Protection Pledge asks data centers to carry the cost of their own power. <sup class="c"><a href="#s19">S19</a> <a href="#s20">S20</a></sup></span></div></div>
+</section>
+<div class="dbl"></div>
+<section class="col" data-section="tax_incentives">
+  <h2><span class="n">06 · Tax incentives</span>The equipment exemption survives; the electricity exemption does not</h2>
+  <p>What remains is an equipment exemption. As rewritten, G.S. 105-164.13(55a) still exempts sales of datacenter support equipment located and used at a qualifying datacenter, including substations, generators, transformers and batteries. To qualify, the Secretary of Commerce must determine that at least $75 million in private funds has been or will be invested within five years; the datacenter must meet the wage standard for its development tier and provide health insurance for its full-time employees. NCSL lists no sunset for the program. Since July 7, 2026, electricity no longer qualifies, under Section 44.4 of Senate Bill 257. <sup class="c"><a href="#s12">S12</a> <a href="#s27">S27</a> <a href="#s26">S26</a> <a href="#s11">S11</a></sup></p>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">07 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>The Commission adds generation costs.</b> If the Commission or the parties add a generation charge, or require data centers to bring their own clean energy as the governor has urged, the cost of each contracted megawatt in North Carolina rises again; we would expect new projects to favour self-supply and bridge power.</p>
+  <p><b>Pauses turn into rules.</b> If Charlotte, Raleigh, Cary and Durham County replace their moratoria with permanent standards that allow large campuses on defined terms, we would move the local call toward mixed; if the pauses are extended again, the Triangle and Charlotte pipelines slip.</p>
+  <p><b>Water rules arrive.</b> If the 2027 legislature enacts water standards like those in Senate Bill 730, closed-loop or reclaimed-water cooling becomes a site requirement in stressed areas, which would raise capital costs but settle a question that now sits with each local water system.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We rate North Carolina a market where power will be built for data centers, but on the data centers&#39; account. Projects that already hold Duke service agreements and local approvals around Research Triangle Park and Charlotte should proceed; new campuses should budget for 15-year contracts, collateral, no electricity tax break and a local pause of six to eighteen months before zoning.</p>
+  <div class="personas">
+    <div class="persona" id="take-developers" data-persona="site_selection_developers"><h3>Site selection and developers</h3><p>Model the DC Schedule from day one: a 15-year minimum term above 100 MW, billing on at least 75% of contract demand, a letter of credit for network upgrades and a stranded generation charge. Prefer sites zoned before the 2026 pauses, and design cooling for a high-stress county, where closed-loop or reclaimed-water systems of the kind Senate Bill 730 proposed could become a requirement. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a> <a href="#s18">S18</a> <a href="#s14">S14</a></sup></p></div>
+    <div class="persona" id="take-utility-investors" data-persona="utility_infrastructure_investors"><h3>Utility and infrastructure investors</h3><p>Duke&#39;s North Carolina build is gas-led: about 850 MW at Marshall, a second 1,360 MW Person County unit and about 850 MW proposed at Buck. The DC Schedule&#39;s minimum demand, collateral and stranded generation charge reduce the risk that data center load leaves those assets underused. <sup class="c"><a href="#s2">S2</a> <a href="#s1">S1</a></sup></p></div>
+    <div class="persona" id="take-policymakers" data-persona="state_local_policymakers"><h3>State and local policymakers</h3><p>With the electricity exemption gone, the open choices are the remaining equipment exemption, water standards of the kind Senate Bill 730 proposed, and whether data centers should also pay for generation, as the governor asked in October 2026; most local pauses expire during 2027. <sup class="c"><a href="#s12">S12</a> <a href="#s14">S14</a> <a href="#s6">S6</a> <a href="#s18">S18</a></sup></p></div>
+  </div>
+  <p class="basis col">Based on Duke Energy&#39;s SEC filings, the General Assembly&#39;s bill records and session laws, the governor&#39;s statements, county records, federal drought and Federal Register data, and the facility, queue, water and moratorium inventories cited above. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">08 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">13 January 2027</span><div><b>The 2027 regular session of the General Assembly convenes at noon on the second Wednesday in January to organize, under G.S.</b> 120-11.1; the new legislature can take up the cost-allocation, siting and water questions that Senate Bill 730 and Senate Bill 1026 left open. <sup class="c"><a href="#s28">S28</a> <a href="#s14">S14</a> <a href="#s15">S15</a></sup></div></li>
+    <li><span class="when">27 January 2027</span><div><b>The General Assembly reconvenes for business at noon on the third Wednesday after the second Monday in January, under G.S.</b> 120-11.1. <sup class="c"><a href="#s28">S28</a></sup></div></li>
+    <li><span class="when">1 January 2027</span><div>Duke Energy Carolinas and Duke Energy Progress expect to implement the revised rates approved in the Commission&#39;s orders, which also establish the DC Schedule for certain data center customers. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">31 December 2026 (est.)</span><div>Duke expects the Commission&#39;s order on the 2025 Carolinas Resource Plan by this date, and a decision on the Buck combustion turbine certificate in December 2026. <sup class="c"><a href="#s2">S2</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the primary record: the statute, bill, roll call, docket, order, utility filing, agency report or official statement. <span class="tier">SRC</span> means sourced to a named secondary publisher or a database and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Type</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1326160/000110465926128747/tm2629986d1_8k.htm">Duke Energy Corporation, Form 8-K (event 16 November 2026) and Exhibit 99.1, Duke Energy Carolinas rate case update, Docket E-7 Sub 1329</a></td><td>2026-11-17</td><td><span class="tier v">VRF</span></td><td>utility filing</td><td>Commission orders of 16 November 2026, DC Schedule terms, rate settlement figures</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1326160/000132616026000051/duk-20260930.htm">Duke Energy Corporation, Form 10-Q for the quarter ended 30 September 2026</a></td><td>2026-11-05</td><td><span class="tier v">VRF</span></td><td>utility filing</td><td>Data center load growth, Marshall, Person County and Buck generation, 2025 Carolinas Resource Plan</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.eia.gov/electricity/data/eia860/">EIA-860 generator inventory for North Carolina, 2026 report year (Faraday database aggregate)</a></td><td>2026-12-03</td><td><span class="tier">SRC</span></td><td>database</td><td>Operating capacity by fuel and owner, planned retirements</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.pjm.com/m/ProjectTransition/GenerateXMLTransitionProjectsAll">PJM New Services Queue, North Carolina entries (Faraday database aggregate)</a></td><td>2026-11-10</td><td><span class="tier">SRC</span></td><td>database</td><td>Active, withdrawn and largest interconnection requests</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.deq.nc.gov/news/press-releases/2026/06/26/deq-announces-joint-public-hearing-amazon-data-center-and-duke-energy-air-quality-permits-richmond">NC Department of Environmental Quality, joint public hearing on Amazon data center and Duke Energy air quality permits in Richmond County</a></td><td>2026-06-26</td><td><span class="tier v">VRF</span></td><td>agency</td><td>Bridge power engines for the Hamlet campus</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://governor.nc.gov/news/press-releases/2026/10/27/nc-strong-update-governor-stein-highlights-commitments-keep-north-carolinians-safe-and-lower-costs">Office of the Governor, In NC Strong Update, Governor Stein Highlights Commitments to Keep North Carolinians Safe and Lower Costs for Families</a></td><td>2026-10-27</td><td><span class="tier v">VRF</span></td><td>official statement</td><td>Energy Policy Task Force findings, governor and attorney general on large load tariffs</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.wri.org/aqueduct">WRI Aqueduct 4.0 county overlay, USGS gauges and SDWIS for North Carolina, with data center sites (Faraday database query)</a></td><td>2026-12-03</td><td><span class="tier">SRC</span></td><td>database</td><td>Water stress bands, sites by band, community water systems</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.drought.gov/states/north-carolina">NOAA National Integrated Drought Information System, North Carolina drought conditions</a></td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>agency</td><td>Area and residents in drought, January to October precipitation</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.jurisdiction-watch.com/jurisdiction/north-carolina">Jurisdiction Watch facility capacity, North Carolina (Faraday database query)</a></td><td>2026-12-03</td><td><span class="tier">SRC</span></td><td>database</td><td>Operating, under-construction and permitted data center MW by year and city</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.ncleg.gov/BillLookUp/2025/S266">North Carolina General Assembly, Senate Bill 266 (Session Law 2025-78), bill history, votes and enacted title</a></td><td>2025-07-29</td><td><span class="tier v">VRF</span></td><td>bill</td><td>Power Bill Reduction Act, veto override votes</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.ncleg.gov/BillLookUp/2025/S257">North Carolina General Assembly, Senate Bill 257, 2026 Appropriations Act, bill history and votes</a></td><td>2026-07-07</td><td><span class="tier v">VRF</span></td><td>roll call</td><td>Final passage votes and signature date</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-41.html">Session Law 2026-41 (Senate Bill 257), Section 44.4, repeal of sales tax exemption on electricity for datacenters</a></td><td>2026-07-07</td><td><span class="tier v">VRF</span></td><td>statute</td><td>Repeal text, effective date, remaining equipment exemption</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://governor.nc.gov/news/press-releases/2026/07/07/governor-stein-signs-state-budget-enacting-historic-pay-raises-teachers-and-law-enforcement">Office of the Governor, Governor Stein Signs State Budget</a></td><td>2026-07-07</td><td><span class="tier v">VRF</span></td><td>official statement</td><td>Signing statement on data center electricity exemptions</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.ncleg.gov/BillLookUp/2025/S730">North Carolina General Assembly, Senate Bill 730, Ratepayer Protection Act, bill history and fifth edition text</a></td><td>2026-06-08</td><td><span class="tier v">VRF</span></td><td>bill</td><td>House vote, siting and water provisions, Senate referral</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.ncleg.gov/BillLookUp/2025/S1026">North Carolina General Assembly, Senate Bill 1026 and House Bill 1189, bill histories</a></td><td>2026-05-05</td><td><span class="tier v">VRF</span></td><td>bill</td><td>Status of the large load tariff and datacenter transparency bills</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://www.pittcountync.gov/m/newsflash/home/detail/2063">Pitt County, Public Hearing Notice: Pitt County Moratorium on Data Centers</a></td><td>2026-10-31</td><td><span class="tier v">VRF</span></td><td>local record</td><td>Proposed county moratorium and hearing date</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://webapi.legistar.com/v1/durhamcounty/matters/9296">Durham County Board of Commissioners, Legistar matters 26-0404 and 26-0437</a></td><td>2026-08-24</td><td><span class="tier v">VRF</span></td><td>local record</td><td>Moratorium work session and public hearing</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://github.com/mjbommar/moratorium-data-2026">Moratorium Nation municipal moratorium inventory, North Carolina rows (CC-BY-4.0)</a></td><td>2026-12-03</td><td><span class="tier">SRC</span></td><td>database</td><td>Count and examples of North Carolina local moratoria</td></tr>
+    <tr id="s19"><td>S19</td><td><a href="https://www.federalregister.gov/api/v1/documents/2025-14212.json">Federal Register, Executive Order 14318, Accelerating Federal Permitting of Data Center Infrastructure</a></td><td>2025-07-28</td><td><span class="tier v">VRF</span></td><td>regulatory order</td><td>Federal permitting action</td></tr>
+    <tr id="s20"><td>S20</td><td><a href="https://www.federalregister.gov/api/v1/documents/2026-04645.json">Federal Register, Proclamation 11014, Ratepayer Protection Pledge</a></td><td>2026-03-09</td><td><span class="tier v">VRF</span></td><td>regulatory order</td><td>Federal cost-allocation pledge</td></tr>
+    <tr id="s21"><td>S21</td><td><a href="https://ncnewsline.com/2026/07/23/stein-jackson-say-nc-regulators-need-to-hold-duke-energy-to-federal-data-center-pledge/">NC Newsline, Stein, Jackson say NC regulators need to hold Duke Energy to federal data center pledge</a></td><td>2026-07-23</td><td><span class="tier">SRC</span></td><td>news</td><td>Duke&#39;s signature of the pledge and state officials&#39; response</td></tr>
+    <tr id="s22"><td>S22</td><td><a href="https://www.senate.gov/general/contact_information/senators_cfm.xml">U.S. Senate, senators contact information (XML)</a></td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>agency</td><td>North Carolina senators</td></tr>
+    <tr id="s23"><td>S23</td><td><a href="https://clerk.house.gov/xml/lists/MemberData.xml">Office of the Clerk, U.S. House of Representatives, MemberData.xml</a></td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>agency</td><td>North Carolina 4th District representative</td></tr>
+    <tr id="s24"><td>S24</td><td><a href="https://www.nga.org/governors/north-carolina/">National Governors Association, Governor Josh Stein</a></td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>agency</td><td>Governor</td></tr>
+    <tr id="s25"><td>S25</td><td><a href="https://www.jurisdiction-watch.com/jurisdiction/north-carolina">Jurisdiction Watch JPAS tier readings, North Carolina and state medians (Faraday database query)</a></td><td>2026-12-03</td><td><span class="tier">SRC</span></td><td>database</td><td>JPAS profile figure</td></tr>
+    <tr id="s26"><td>S26</td><td><a href="https://www.ncsl.org/fiscal/subsidizing-servers-how-states-are-competing-to-attract-data-centers">NCSL, Subsidizing Servers: How States Are Competing to Attract Data Centers, North Carolina row (Faraday staged copy)</a></td><td>2026-04-01</td><td><span class="tier">SRC</span></td><td>database</td><td>Program sunset and requirements</td></tr>
+    <tr id="s27"><td>S27</td><td><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-164.3.html">North Carolina General Statutes, G.S. 105-164.3(201), qualifying datacenter</a></td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>statute</td><td>Investment, wage and health insurance tests</td></tr>
+    <tr id="s28"><td>S28</td><td><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_120/GS_120-11.1.html">North Carolina General Statutes, G.S. 120-11.1, time of meeting</a></td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>statute</td><td>2027 session dates</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="col">Officials named in this briefing</h3>
+  <div class="tw"><table data-registry="officials"><thead><tr><th>Name</th><th>Office</th><th>As of</th><th>Source</th></tr></thead><tbody>
+<tr><td>Josh Stein</td><td>Governor of North Carolina</td><td>2026-12-03</td><td> <sup class="c"><a href="#s24">S24</a> <a href="#s6">S6</a> <a href="#s13">S13</a></sup></td></tr>
+<tr><td>Thom Tillis</td><td>U.S. Senator for North Carolina</td><td>2026-12-03</td><td> <sup class="c"><a href="#s22">S22</a></sup></td></tr>
+<tr><td>Ted Budd</td><td>U.S. Senator for North Carolina</td><td>2026-12-03</td><td> <sup class="c"><a href="#s22">S22</a></sup></td></tr>
+<tr><td>Valerie P. Foushee</td><td>U.S. Representative, North Carolina 4th District</td><td>2026-12-03</td><td> <sup class="c"><a href="#s23">S23</a></sup></td></tr>
+<tr><td>Jeff Jackson</td><td>Attorney General of North Carolina</td><td>2026-12-03</td><td> <sup class="c"><a href="#s6">S6</a></sup></td></tr>
+</tbody></table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>28</b><span>sources cited</span></div>
+    <div><b>20</b><span>primary records: statutes, bills, dockets, utility filings, agency reports (VRF)</span></div>
+    <div><b>8</b><span>secondary publishers and databases (SRC)</span></div>
+    <div><b>5</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic.</p>
+  <details class="col"><summary>Calculated and queried figures</summary><p class="thin">JPAS 64.57; PWR 60.73; WTR 59.30; NET 84.64; COM 64.43; REG 86.03; INC 100.00; ENV 31.22; LBR 74.53; RSC 33.14 = select r.tier_code, r.tier_name, r.tier_quality, r.imputed, j.jpas_quality, j.jpas_quality_computed_at::date from public.jurisdictions j join public.v_jw_brief_tier_readings r on r.jurisdiction_id = j.id where j.level = &#39;state&#39; and j.state_abbr = &#39;NC&#39; order by r.tier_code (inputs: 64.57, 60.73, 59.30, 84.64, 64.43, 86.03, 100.00, 31.22, 74.53, 33.14 S25); State medians: JPAS 64.315; PWR 57.29; WTR 72.575; NET 84.645; COM 64.585; REG 86.28; INC 100; ENV 32.185; LBR 73.835; RSC 38.96 = select r.tier_code, percentile_cont(0.5) within group (order by r.tier_quality) from public.jurisdictions j join public.v_jw_brief_tier_readings r on r.jurisdiction_id = j.id where j.level = &#39;state&#39; group by r.tier_code union all select &#39;JPAS&#39;, percentile_cont(0.5) within group (order by j.jpas_quality) from public.jurisdictions j where j.level = &#39;state&#39; (inputs: 64.315, 57.29, 72.575, 84.645, 64.585, 86.28, 100, 32.185, 73.835, 38.96 S25); 47.1% = 18298 / 38849 (inputs: 18298, 38849 S3); 18.2% = 7080 / 38849 (inputs: 7080, 38849 S3); 13.9% = 5395 / 38849 (inputs: 5395, 38849 S3); 11.3% = 4409 / 38849 (inputs: 4409, 38849 S3); 5.1% = 1966 / 38849 (inputs: 1966, 38849 S3); 4.3% = (527 + 397 + 293 + 192 + 165 + 59 + 54) / 38849 (inputs: 527, 397, 293, 192, 165, 59, 54, 38849 S3); 67.5% = (13146 + 13061) / 38849 (inputs: 13146, 13061, 38849 S3); 20.7% = 8030 / 38849 (inputs: 8030 S4, 38849 S3); 65.5% = 5261 / 8030 (inputs: 5261, 8030 S4); 2.09 = 16757 / 8030 (inputs: 16757, 8030 S4); 2,154 MW = 1494 + 660 (inputs: 1494, 660 S9); 2.23 = (1494 + 660) / 968 (inputs: 1494, 660, 968 S9); 36.6% = 1142 / (968 + 1494 + 660) (inputs: 1142, 968, 1494, 660 S9); 100 = 4 + 46 + 32 + 12 + 6 (inputs: 4, 46, 32, 12, 6 S7).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the agencies, utilities, legislatures and publishers named; forward-looking items are those parties&#39; statements or Faraday estimates marked &quot;est.&quot; Officials&#39; positions are described from their own statements and votes. Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"profile":"jurisdiction-state","subject":{"type":"jurisdiction","key":"US-NC","name":"North Carolina","code":"NC"},"title":"North Carolina: Duke will build the power, and data centers will pay for it","subtitle":"A state briefing on energy, water, footprint, legislative momentum and incentives for data center development, as of December 2026","punchline":"North Carolina still wants data centers, but it now prices them: a new data center rate schedule, a repealed electricity tax break and a wave of local moratoria all landed in 2026.","tier":"standard","as_of":"2026-12-03","byline":"Faraday Intelligence jurisdiction desk","thesis":"North Carolina remains a growth market for data centers, but in 2026 it moved from courting them to charging them. The Utilities Commission's November orders set a data center schedule with 15-year contracts for loads above 100 MW, the legislature ended the sales tax exemption on data center electricity in July, and dozens of towns and counties paused new applications. Projects that already hold Duke Energy service and zoning keep their edge; new ones face higher costs and slower permission.","tiles":[{"value":"2,154 MW","label":"tracked data center capacity under construction or permitted, against 968 MW operating","cites":["S9"]},{"value":"67.5%","label":"of North Carolina's 38,849 MW operating fleet is owned by the two Duke Energy utilities","cites":["S3"]},{"value":"15 years","label":"minimum contract for data centers above 100 MW under the Commission's DC Schedule of November 2026","cites":["S1"]},{"value":"72","label":"local data center moratoria in the inventory for North Carolina, 62 of them enacted in 2026","cites":["S18","S16"]}],"sections":[{"key":"energy_posture","heading":"Energy posture","kicker":"A Duke-owned, gas-led fleet, a partial queue and a new data center schedule that moves risk onto the customer","paragraphs":[{"text":"North Carolina runs on a gas-and-nuclear fleet owned mostly by one company. The 2026 federal generator inventory lists 38,849 MW of operating capacity across 932 plants. Natural gas supplies 18,298 MW of it, or 47.1%; solar 7,080 MW (18.2%); nuclear 5,395 MW (13.9%); conventional coal 4,409 MW (11.3%); and hydroelectric plants, including pumped storage, 1,966 MW (5.1%). Duke Energy Progress and Duke Energy Carolinas own 13,146 MW and 13,061 MW, together 67.5% of the fleet, which makes the state's data center question largely a question about one utility's plans. Planned retirements arrive in steps: 697 MW in 2028, 763 MW in 2031 and 1,422 MW in 2033.","cites":["S3"]},{"text":"Interconnection data give only a partial view. Only the part of North Carolina inside PJM, the regional wholesale market, appears in the PJM queue, and Duke's own interconnection queues are not covered by the data. Within that slice, 68 active requests total 8,030 MW, about 20.7% of the state's operating fleet, and solar accounts for 5,261 MW, or 65.5% of it. The largest active entries are a 450 MW solar project at the Earleys - Cashie 230 kV line and a 375 MW solar and storage hybrid at the Suffolk - Nucor Tap 230 kV line, both queued in April 2026. Attrition is high: 153 requests totalling 16,757 MW have withdrawn, about 2.09 times the active total. The queue therefore says little about firm supply for data centers in the Duke territories where most campuses sit; there, Duke's own terms govern.","cites":["S4","S3"]},{"text":"Duke is planning for the load. Its third-quarter 2026 report says demand associated with data center development remains a significant contributor to projected load growth, and that it keeps adding data center electric service agreements whose financial protections are designed to align the costs of serving new large-load customers with the customers driving those investments. Its building plan in the state is led by gas: two combustion turbines totalling about 850 MW at Marshall, approved in December 2024 and targeted for service by the end of 2028; a second 1,360 MW combined-cycle unit in Person County, approved on October 16, 2025, with service targeted by the end of 2029; and two more turbines of about 850 MW at Buck, filed on November 21, 2025, with a decision anticipated by December 2026. Duke estimates the Buck units' 2030 retail revenue requirement at $154 million, an average rate increase of about 2.3%. The 2025 Carolinas Resource Plan, filed in what Duke calls a period of unprecedented load growth, went to hearing in June 2026, and Duke expects the Commission's order before the end of the year.","cites":["S2"]},{"text":"The cost question moved on November 16, 2026. The Commission approved the Duke Energy Carolinas and Duke Energy Progress rate settlements, including a 9.8% return on equity, with new rates expected from January 2027, and it established a DC Schedule for certain data center customers. Its terms include minimum 15-year contracts for data centers above 100 MW; minimum billing demand of 75% of contract demand; interim curtailment provisions; contributions in aid of construction for dedicated facilities; a letter of credit for all transmission network upgrades; liquidated damages for early termination; and a stranded generation charge requiring security. The Commission approved the other settlements without modification but not the large load tariff stipulation that the parties filed on October 6, 2026; its schedule keeps some of that stipulation's terms and adds others. Duke said it is still assessing that part of the orders.","cites":["S1"]},{"text":"The state's leaders framed the stakes in October 2026. The governor's Energy Policy Task Force found that electricity rates could rise by as much as 70% over the next 15 years, with data centers about 30% of new energy projects but 80% of projected future demand, and a report done with the task force put the added cost of their loads at $50 billion through 2050. Governor Josh Stein called on the Commission to approve large load tariffs, and Attorney General Jeff Jackson said Duke's proposal puts more of the cost on the data centers. Some campuses are also arranging interim power. In June 2026 the state's Division of Air Quality called a hearing on permits for Amazon's Energy Way Tech Campus in Hamlet, where Duke Energy Progress applied to run 57 diesel-fired engines as bridge power, to be retired within one year after they begin operating, and Amazon applied for 588 diesel emergency engines.","cites":["S6","S5"]}]},{"key":"water_posture","heading":"Water posture","kicker":"Half the counties are in high or extremely high stress, and that is where the industry sits","paragraphs":[{"text":"Water is the constraint the market has priced least. On the WRI Aqueduct 4.0 baseline water stress index, 4 of North Carolina's 100 counties fall in the extremely high band and 46 in the high band. The industry sits squarely there. All 17 operating publishable data center sites resolved to a county are in high-stress counties, as are 16 sites in the pipeline, and the 5 pipeline sites in extremely high-stress counties include Cabarrus, home to the Concord projects, which scores 5.00, the top of the scale. Wake (3.95), Durham (3.90) and Mecklenburg (3.81) all sit in the high band.","cites":["S7","S9"]},{"text":"The stress is current, not only structural. NOAA's drought portal reports 68.4% of the state's area in drought and 5.9 million residents in areas of drought, with Drought Monitor data valid November 24, 2026. January to October 2026 was the 6th driest such period on record since 1895, with 32.88 inches of precipitation, 9.75 inches below normal.","cites":["S8"]},{"text":"Supply is fragmented across many utilities. SDWIS lists 1,959 active community water systems serving 9,552,564 people, which means a large campus negotiates with a local system rather than a single state supplier. The legislature has considered data center water rules but has not enacted them. The fifth edition of Senate Bill 730 would have directed the Department of Environmental Quality to adopt water use standards for data centers that may require closed-loop or reclaimed water systems in areas with water availability concerns, and would not permit evaporative cooling. The bill passed the House on second reading in June 2026 and was referred to a Senate committee on June 8, 2026, where it remains.","cites":["S7","S14"]}]},{"key":"historical_footprint","heading":"Historical footprint","kicker":"Two clusters, Research Triangle Park and greater Charlotte, and a pipeline more than twice the operating base","paragraphs":[{"text":"North Carolina's data center build has two centres. Tracked operating capacity is 968 MW across 11 facilities, with 1,494 MW under construction at 10 more and 660 MW permitted at 6, so the pipeline of 2,154 MW is about 2.23 times what operates today. Durham carries 1,142 MW across 8 facilities, about 36.6% of all tracked capacity, including the Meta and Apple buildings in Research Triangle Park. Concord, northeast of Charlotte, has 530 MW, all under construction; Charlotte itself has 390 MW; and Maiden has 300 MW. The largest single entries are Meta's 300 MW Research Triangle Park building and Microsoft's 250 MW project in Concord, both under construction.","cites":["S9"]},{"text":"The growth is recent. Operating capacity reached 150 MW in 2012 and 442 MW by 2020, then 748 MW in 2022 and 968 MW by 2024. Two early hyperscale campuses, Meta at Forest City and Google at Lenoir, carry no megawatt figure in the tracked data, so the operating total understates the state's footprint. Of 139 facility records resolved to North Carolina, 56 meet the publication standard, and 138 were first seen in 2026, a sign of how quickly the record is filling in. Cancellations are not tracked, so the pipeline could overstate what is eventually built.","cites":["S9"]},{"text":"The projects now in the pipeline will be the first to meet the new cost regime. Those above 100 MW face the DC Schedule's 15-year minimum contract and a minimum bill of 75% of contract demand, terms that favour tenants with firm, long-dated load and penalise speculative capacity.","cites":["S1","S9"]}]},{"key":"legislative_momentum","heading":"Legislative momentum","kicker":"Local pauses, a state that eased generation and then repealed a tax break, and federal pressure on costs","paragraphs":[{"text":"Local governments have moved fastest. The Moratorium Nation inventory records 72 local data center moratoria in North Carolina, 62 of them enacted in 2026. Durham County held a moratorium discussion at its August 3, 2026 work session and put a public hearing on a proposed moratorium on new or expanded data centers on its August 24, 2026 agenda; the inventory records adoption that day of a nine-month moratorium by a 4-1 vote. Pitt County gave notice on October 31, 2026 of a hearing on November 16, 2026 on a moratorium on accepting applications for new data centers, so that it could evaluate their impact on utility capacity, environmental resources, energy consumption, public safety and zoning.","cites":["S18","S17","S16"]},{"text":"The pauses now reach the largest markets, according to the inventory, which flags several adopted texts as unverified; Faraday fetched the primary records for Durham County and Pitt County only. Charlotte adopted a 150-day moratorium on June 8, 2026 and later approved an extension that can run into October 2027. Greensboro voted 8-0, with one recusal, on August 18, 2026 for a 180-day moratorium on data centers above 10 MW. Cary adopted an 18-month moratorium on August 27, 2026 and cut its proposed exemption threshold from 25 MW to 1 MW. Raleigh's council approved a six-month moratorium on October 6, 2026.","cites":["S18","S17","S16"]},{"text":"At the state level the record cuts both ways. In July 2025 the General Assembly enacted Senate Bill 266, the Power Bill Reduction Act, over the governor's veto: the Senate override passed (yeas 30, nays 18) and so did the House override (yeas 74, nays 46) on July 29, 2025. The law eliminated the interim date for carbon reduction by certain electric public utilities and allowed an alternative cost recovery mechanism for the financing costs of construction work in progress for baseload generating facilities, which eases the financing of the new generation that data center load requires.","cites":["S10"]},{"text":"A year later the fiscal approach changed. Senate Bill 257, the 2026 Appropriations Act, cleared its final readings on July 2, 2026 (Senate yeas 35, nays 10; House yeas 88, nays 21), and Governor Stein signed it on July 7, 2026. Section 44.4 repealed the sales tax exemption on electricity for datacenters, effective when it became law and applying to electricity billed and sold on or after that date. The governor's signing statement said the budget eliminates tax exemptions for data centers' electricity use.","cites":["S11","S12","S13"]},{"text":"Other bills stalled. Senate Bill 730, the Ratepayer Protection Act, passed the House on second reading on June 3, 2026 (yeas 69, nays 44). Its fifth edition would require siting assessments for data centers with peak monthly demand of 100 megawatts or more, including a sound study for homes and schools within 500 feet, before local approvals; it was referred to the Senate Rules committee on June 8, 2026. Senate Bill 1026, the Power Bill Protection/Large Load Tariff bill, and House Bill 1189, the Datacenter Transparency Act, have sat in committee since May 5, 2026.","cites":["S14","S15"]},{"text":"The Utilities Commission has become the main state venue. Its November 16, 2026 orders created the DC Schedule described above, after the governor had pressed it in October to approve large load tariffs. The governor and the attorney general also want data centers to pay the full cost of their impact, including generation, and to bring their own clean energy, which the Commission's order does not yet settle.","cites":["S1","S6"]},{"text":"Federal action pulls in two directions. Executive Order 14318, signed on July 23, 2025, set out to accelerate federal permitting of data center infrastructure. Proclamation 11014, the Ratepayer Protection Pledge, was signed on March 4, 2026. NC Newsline reported in July 2026 that Duke Energy had signed the pledge, which asks large users and utilities to put data centers in a separate rate class that covers the cost of their own power, and that the governor and the attorney general asked the Commission to make Duke commit to it in writing.","cites":["S19","S20","S21"]},{"text":"Our momentum calls follow from those records. Local: headwind, because pauses now cover both large metros and many smaller places, from Durham County to Pitt County. State: mixed, because the legislature eased utility generation finance in 2025 but repealed the electricity exemption in 2026, while the Commission moved connection and contract risk onto large loads. Federal: mixed, because faster federal permitting comes with a pledge that pushes the same cost discipline as the state.","cites":["S16","S17","S10","S12","S1","S19","S20"]}]},{"key":"tax_incentives","heading":"Tax incentives","kicker":"The equipment exemption survives; the electricity exemption does not","paragraphs":[{"text":"What remains is an equipment exemption. As rewritten, G.S. 105-164.13(55a) still exempts sales of datacenter support equipment located and used at a qualifying datacenter, including substations, generators, transformers and batteries. To qualify, the Secretary of Commerce must determine that at least $75 million in private funds has been or will be invested within five years; the datacenter must meet the wage standard for its development tier and provide health insurance for its full-time employees. NCSL lists no sunset for the program. Since July 7, 2026, electricity no longer qualifies, under Section 44.4 of Senate Bill 257.","cites":["S12","S27","S26","S11"]}]}],"figures":[{"type":"jpas_profile","title":"Jurisdiction Watch readings: strong on network and regulation, below the median on water and site","caption":"State-level JPAS readings on a 0 to 100 scale, with the median of all 52 state-level jurisdictions. All readings are measured, none imputed.","cites":["S25"],"rows":[{"tier_code":"JPAS","tier_label":"Composite","score":64.57,"measured":true,"state_median":64.315,"computed_at":"2026-12-01"},{"tier_code":"PWR","tier_label":"Power & Energy","score":60.73,"measured":true,"state_median":57.29,"computed_at":"2026-12-01"},{"tier_code":"WTR","tier_label":"Water & Cooling Readiness","score":59.3,"measured":true,"state_median":72.575,"computed_at":"2026-12-01"},{"tier_code":"NET","tier_label":"Network & Connectivity Infrastructure","score":84.64,"measured":true,"state_median":84.645,"computed_at":"2026-12-01"},{"tier_code":"COM","tier_label":"Community & Social","score":64.43,"measured":true,"state_median":64.585,"computed_at":"2026-12-01"},{"tier_code":"REG","tier_label":"Regulatory Environment","score":86.03,"measured":true,"state_median":86.28,"computed_at":"2026-12-01"},{"tier_code":"INC","tier_label":"Incentives","score":100,"measured":true,"state_median":100,"computed_at":"2026-12-01"},{"tier_code":"ENV","tier_label":"Environmental Risk","score":31.22,"measured":true,"state_median":32.185,"computed_at":"2026-12-01"},{"tier_code":"LBR","tier_label":"Labor & Workforce","score":74.53,"measured":true,"state_median":73.835,"computed_at":"2026-12-01"},{"tier_code":"RSC","tier_label":"Real Estate / Site","score":33.14,"measured":true,"state_median":38.96,"computed_at":"2026-12-01"}]},{"type":"energy_posture","title":"A gas-led fleet, two-thirds owned by Duke, with a PJM queue that sees only one corner of the state","caption":"Share of operating generating capacity by fuel (EIA-860, 2026 inventory), PJM interconnection requests in North Carolina, and Duke's largest planned additions and the largest planned retirement year. Duke's own interconnection queues are not covered.","cites":["S3","S4","S2"],"rows":[{"group":"generation_mix","label":"Natural gas","entity":"North Carolina, all owners","value":47.1,"unit":"%","basis":"nameplate_generation","kind":"actual","as_of":"2026-12-03","source_ref":"S3"},{"group":"generation_mix","label":"Solar","entity":"North Carolina, all owners","value":18.2,"unit":"%","basis":"nameplate_generation","kind":"actual","as_of":"2026-12-03","source_ref":"S3"},{"group":"generation_mix","label":"Nuclear","entity":"North Carolina, all owners","value":13.9,"unit":"%","basis":"nameplate_generation","kind":"actual","as_of":"2026-12-03","source_ref":"S3"},{"group":"generation_mix","label":"Coal","entity":"North Carolina, all owners","value":11.3,"unit":"%","basis":"nameplate_generation","kind":"actual","as_of":"2026-12-03","source_ref":"S3"},{"group":"generation_mix","label":"Hydroelectric, incl. pumped storage","entity":"North Carolina, all owners","value":5.1,"unit":"%","basis":"nameplate_generation","kind":"actual","as_of":"2026-12-03","source_ref":"S3"},{"group":"generation_mix","label":"Other (oil, wind, batteries, biomass, landfill gas)","entity":"North Carolina, all owners","value":4.3,"unit":"%","basis":"nameplate_generation","kind":"actual","as_of":"2026-12-03","source_ref":"S3"},{"group":"queue","label":"Active PJM interconnection requests, all fuels","entity":"North Carolina, PJM queue","value":8030,"unit":"MW","basis":"nameplate_generation","kind":"actual","as_of":"2026-11-10","source_ref":"S4"},{"group":"queue","label":"Active requests, solar","entity":"North Carolina, PJM queue","value":5261,"unit":"MW","basis":"nameplate_generation","kind":"actual","as_of":"2026-11-10","source_ref":"S4"},{"group":"queue","label":"Withdrawn requests","entity":"North Carolina, PJM queue","value":16757,"unit":"MW","basis":"nameplate_generation","kind":"actual","as_of":"2026-11-10","source_ref":"S4"},{"group":"metric","label":"Second Person County combined-cycle unit","entity":"Duke Energy Progress","value":1360,"unit":"MW","basis":"nameplate_generation","kind":"forecast","as_of":"2026-11-05","source_ref":"S2"},{"group":"metric","label":"Proposed Buck combustion turbines","entity":"Duke Energy Carolinas","value":850,"unit":"MW","basis":"nameplate_generation","kind":"forecast","as_of":"2026-11-05","source_ref":"S2"},{"group":"metric","label":"Planned retirements in the largest year, 2033","entity":"North Carolina, all owners","value":1422,"unit":"MW","basis":"nameplate_generation","kind":"forecast","as_of":"2026-12-03","source_ref":"S3"}]},{"type":"water_stress","title":"Every operating site sits in a high-stress county","caption":"Baseline water stress (WRI Aqueduct 4.0, 0 to 5) by stress band, grouped across North Carolina's 100 counties, with publishable data center sites per band. Drought status from NOAA's drought portal.","cites":["S7","S8"],"rows":[{"area":"Extremely high band (4 counties, incl. Cabarrus)","stress_band":"extremely_high","stress_score":4.41,"drought_status":"68.4% of state area in drought","note":"5 publishable sites, all in the pipeline","as_of":"2026-12-03","source_ref":"S7"},{"area":"High band (46 counties, incl. Wake, Durham, Mecklenburg)","stress_band":"high","stress_score":3.49,"drought_status":"68.4% of state area in drought","note":"46 publishable sites: 17 operating, 16 in the pipeline","as_of":"2026-12-03","source_ref":"S7"},{"area":"Medium-high band (32 counties)","stress_band":"medium_high","stress_score":2.67,"drought_status":"68.4% of state area in drought","note":"4 publishable sites","as_of":"2026-12-03","source_ref":"S7"},{"area":"Low-medium band (12 counties)","stress_band":"low_medium","stress_score":1.65,"drought_status":"68.4% of state area in drought","note":"1 publishable site","as_of":"2026-12-03","source_ref":"S7"},{"area":"Low band (6 counties)","stress_band":"low","stress_score":0.12,"drought_status":"68.4% of state area in drought","note":"No publishable sites","as_of":"2026-12-03","source_ref":"S7"}]},{"type":"footprint_timeline","title":"Operating capacity has grown more than sixfold since 2012, and the pipeline would more than triple it","caption":"Cumulative operating data center capacity by year, operator-reported megawatts treated as IT load. Under-construction and permitted (shown as announced) capacity are a December 2026 snapshot; earlier years show operating capacity only. Cancellations are not tracked, and Meta Forest City and Google Lenoir carry no megawatt figure.","cites":["S9"],"rows":[{"period":"2012","operating_mw":150,"under_construction_mw":0,"announced_mw":0,"basis":"it_load","kind":"actual","source_ref":"S9"},{"period":"2015","operating_mw":172,"under_construction_mw":0,"announced_mw":0,"basis":"it_load","kind":"actual","source_ref":"S9"},{"period":"2020","operating_mw":442,"under_construction_mw":0,"announced_mw":0,"basis":"it_load","kind":"actual","source_ref":"S9"},{"period":"2021","operating_mw":542,"under_construction_mw":0,"announced_mw":0,"basis":"it_load","kind":"actual","source_ref":"S9"},{"period":"2022","operating_mw":748,"under_construction_mw":0,"announced_mw":0,"basis":"it_load","kind":"actual","source_ref":"S9"},{"period":"2023","operating_mw":848,"under_construction_mw":0,"announced_mw":0,"basis":"it_load","kind":"actual","source_ref":"S9"},{"period":"2024","operating_mw":968,"under_construction_mw":0,"announced_mw":0,"basis":"it_load","kind":"actual","source_ref":"S9"},{"period":"2026","operating_mw":968,"under_construction_mw":1494,"announced_mw":660,"basis":"it_load","kind":"actual","source_ref":"S9"}]},{"type":"momentum_matrix","title":"Local headwind, state mixed, federal mixed","caption":"Dated actions by tier of government and their effect on data center development, July 2025 to November 2026.","cites":["S17","S16","S10","S14","S12","S6","S1","S19","S20"],"rows":[{"tier":"local","date":"2026-08-03","event":"Durham County commissioners discuss a data center moratorium at a work session","instrument":"Matter 26-0404","actor":"Board of Commissioners","status":"pending","effect":"headwind","source_ref":"S17","locality":"Durham County"},{"tier":"local","date":"2026-08-24","event":"Durham County holds a public hearing on a proposed moratorium on new or expanded data centers","instrument":"Matter 26-0437","actor":"Board of Commissioners","status":"pending","effect":"headwind","source_ref":"S17","locality":"Durham County"},{"tier":"local","date":"2026-10-31","event":"Pitt County gives notice of a hearing on a moratorium on new data center applications","instrument":"Public hearing notice","actor":"Board of Commissioners","status":"pending","effect":"headwind","source_ref":"S16","locality":"Pitt County"},{"tier":"state","date":"2025-07-29","event":"Legislature overrides the veto of the Power Bill Reduction Act, easing finance for baseload generation","instrument":"Senate Bill 266","actor":"General Assembly","status":"enacted","effect":"tailwind","source_ref":"S10"},{"tier":"state","date":"2026-06-03","event":"House passes the Ratepayer Protection Act on second reading, with data center siting and water rules","instrument":"Senate Bill 730","actor":"House of Representatives","status":"pending","effect":"mixed","source_ref":"S14"},{"tier":"state","date":"2026-07-07","event":"Budget repeals the sales tax exemption on electricity for data centers","instrument":"Section 44.4, Senate Bill 257","actor":"General Assembly and Governor","status":"enacted","effect":"headwind","source_ref":"S12"},{"tier":"state","date":"2026-10-27","event":"Governor calls on the Utilities Commission to approve large load tariffs","instrument":"Press release","actor":"Governor","status":"statement","effect":"mixed","source_ref":"S6"},{"tier":"state","date":"2026-11-16","event":"Utilities Commission orders establish a DC Schedule with 15-year minimum contracts above 100 MW","instrument":"Docket E-7 Sub 1329 orders","actor":"Utilities Commission","status":"approved","effect":"mixed","source_ref":"S1"},{"tier":"federal","date":"2025-07-23","event":"Executive order to accelerate federal permitting of data center infrastructure","instrument":"Executive Order 14318","actor":"President","status":"adopted","effect":"tailwind","source_ref":"S19"},{"tier":"federal","date":"2026-03-04","event":"Ratepayer Protection Pledge asks data centers to cover the cost of their own power","instrument":"Proclamation 11014","actor":"President","status":"adopted","effect":"mixed","source_ref":"S20"}]}],"take":{"position":"We rate North Carolina a market where power will be built for data centers, but on the data centers' account. Projects that already hold Duke service agreements and local approvals around Research Triangle Park and Charlotte should proceed; new campuses should budget for 15-year contracts, collateral, no electricity tax break and a local pause of six to eighteen months before zoning.","basis":"Based on Duke Energy's SEC filings, the General Assembly's bill records and session laws, the governor's statements, county records, federal drought and Federal Register data, and the facility, queue, water and moratorium inventories cited above.","confidence":"moderate","personas":[{"persona":"site_selection_developers","implication":"Model the DC Schedule from day one: a 15-year minimum term above 100 MW, billing on at least 75% of contract demand, a letter of credit for network upgrades and a stranded generation charge. Prefer sites zoned before the 2026 pauses, and design cooling for a high-stress county, where closed-loop or reclaimed-water systems of the kind Senate Bill 730 proposed could become a requirement.","cites":["S1","S7","S18","S14"]},{"persona":"utility_infrastructure_investors","implication":"Duke's North Carolina build is gas-led: about 850 MW at Marshall, a second 1,360 MW Person County unit and about 850 MW proposed at Buck. The DC Schedule's minimum demand, collateral and stranded generation charge reduce the risk that data center load leaves those assets underused.","cites":["S2","S1"]},{"persona":"state_local_policymakers","implication":"With the electricity exemption gone, the open choices are the remaining equipment exemption, water standards of the kind Senate Bill 730 proposed, and whether data centers should also pay for generation, as the governor asked in October 2026; most local pauses expire during 2027.","cites":["S12","S14","S6","S18"]}]},"unit_economics":null,"change_view":[{"title":"The Commission adds generation costs","text":"If the Commission or the parties add a generation charge, or require data centers to bring their own clean energy as the governor has urged, the cost of each contracted megawatt in North Carolina rises again; we would expect new projects to favour self-supply and bridge power."},{"title":"Pauses turn into rules","text":"If Charlotte, Raleigh, Cary and Durham County replace their moratoria with permanent standards that allow large campuses on defined terms, we would move the local call toward mixed; if the pauses are extended again, the Triangle and Charlotte pipelines slip."},{"title":"Water rules arrive","text":"If the 2027 legislature enacts water standards like those in Senate Bill 730, closed-loop or reclaimed-water cooling becomes a site requirement in stressed areas, which would raise capital costs but settle a question that now sits with each local water system."}],"watch":[{"when":"13 January 2027","date":"2027-01-13","estimated":false,"kind":"session","trigger":"The 2027 regular session of the General Assembly convenes at noon on the second Wednesday in January to organize, under G.S. 120-11.1; the new legislature can take up the cost-allocation, siting and water questions that Senate Bill 730 and Senate Bill 1026 left open.","cites":["S28","S14","S15"]},{"when":"27 January 2027","date":"2027-01-27","estimated":false,"kind":"session","trigger":"The General Assembly reconvenes for business at noon on the third Wednesday after the second Monday in January, under G.S. 120-11.1.","cites":["S28"]},{"when":"1 January 2027","date":"2027-01-01","estimated":false,"kind":"docket","trigger":"Duke Energy Carolinas and Duke Energy Progress expect to implement the revised rates approved in the Commission's orders, which also establish the DC Schedule for certain data center customers.","cites":["S1"]},{"when":"31 December 2026","date":"2026-12-31","estimated":true,"kind":"docket","trigger":"Duke expects the Commission's order on the 2025 Carolinas Resource Plan by this date, and a decision on the Buck combustion turbine certificate in December 2026.","cites":["S2"]}],"sources":[{"id":"S1","title":"Duke Energy Corporation, Form 8-K (event 16 November 2026) and Exhibit 99.1, Duke Energy Carolinas rate case update, Docket E-7 Sub 1329","url":"https://www.sec.gov/Archives/edgar/data/1326160/000110465926128747/tm2629986d1_8k.htm","date":"2026-11-17","tier":"VRF","kind":"utility_filing","used_for":"Commission orders of 16 November 2026, DC Schedule terms, rate settlement figures"},{"id":"S2","title":"Duke Energy Corporation, Form 10-Q for the quarter ended 30 September 2026","url":"https://www.sec.gov/Archives/edgar/data/1326160/000132616026000051/duk-20260930.htm","date":"2026-11-05","tier":"VRF","kind":"utility_filing","used_for":"Data center load growth, Marshall, Person County and Buck generation, 2025 Carolinas Resource Plan"},{"id":"S3","title":"EIA-860 generator inventory for North Carolina, 2026 report year (Faraday database aggregate)","url":"https://www.eia.gov/electricity/data/eia860/","date":"2026-12-03","tier":"SRC","kind":"database","used_for":"Operating capacity by fuel and owner, planned retirements"},{"id":"S4","title":"PJM New Services Queue, North Carolina entries (Faraday database aggregate)","url":"https://www.pjm.com/m/ProjectTransition/GenerateXMLTransitionProjectsAll","date":"2026-11-10","tier":"SRC","kind":"database","used_for":"Active, withdrawn and largest interconnection requests"},{"id":"S5","title":"NC Department of Environmental Quality, joint public hearing on Amazon data center and Duke Energy air quality permits in Richmond County","url":"https://www.deq.nc.gov/news/press-releases/2026/06/26/deq-announces-joint-public-hearing-amazon-data-center-and-duke-energy-air-quality-permits-richmond","date":"2026-06-26","tier":"VRF","kind":"agency","used_for":"Bridge power engines for the Hamlet campus"},{"id":"S6","title":"Office of the Governor, In NC Strong Update, Governor Stein Highlights Commitments to Keep North Carolinians Safe and Lower Costs for Families","url":"https://governor.nc.gov/news/press-releases/2026/10/27/nc-strong-update-governor-stein-highlights-commitments-keep-north-carolinians-safe-and-lower-costs","date":"2026-10-27","tier":"VRF","kind":"official_statement","used_for":"Energy Policy Task Force findings, governor and attorney general on large load tariffs"},{"id":"S7","title":"WRI Aqueduct 4.0 county overlay, USGS gauges and SDWIS for North Carolina, with data center sites (Faraday database query)","url":"https://www.wri.org/aqueduct","date":"2026-12-03","tier":"SRC","kind":"database","used_for":"Water stress bands, sites by band, community water systems"},{"id":"S8","title":"NOAA National Integrated Drought Information System, North Carolina drought conditions","url":"https://www.drought.gov/states/north-carolina","date":"2026-12-03","tier":"VRF","kind":"agency","used_for":"Area and residents in drought, January to October precipitation"},{"id":"S9","title":"Jurisdiction Watch facility capacity, North Carolina (Faraday database query)","url":"https://www.jurisdiction-watch.com/jurisdiction/north-carolina","date":"2026-12-03","tier":"SRC","kind":"database","used_for":"Operating, under-construction and permitted data center MW by year and city"},{"id":"S10","title":"North Carolina General Assembly, Senate Bill 266 (Session Law 2025-78), bill history, votes and enacted title","url":"https://www.ncleg.gov/BillLookUp/2025/S266","date":"2025-07-29","tier":"VRF","kind":"bill","used_for":"Power Bill Reduction Act, veto override votes"},{"id":"S11","title":"North Carolina General Assembly, Senate Bill 257, 2026 Appropriations Act, bill history and votes","url":"https://www.ncleg.gov/BillLookUp/2025/S257","date":"2026-07-07","tier":"VRF","kind":"roll_call","used_for":"Final passage votes and signature date"},{"id":"S12","title":"Session Law 2026-41 (Senate Bill 257), Section 44.4, repeal of sales tax exemption on electricity for datacenters","url":"https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-41.html","date":"2026-07-07","tier":"VRF","kind":"statute","used_for":"Repeal text, effective date, remaining equipment exemption"},{"id":"S13","title":"Office of the Governor, Governor Stein Signs State Budget","url":"https://governor.nc.gov/news/press-releases/2026/07/07/governor-stein-signs-state-budget-enacting-historic-pay-raises-teachers-and-law-enforcement","date":"2026-07-07","tier":"VRF","kind":"official_statement","used_for":"Signing statement on data center electricity exemptions"},{"id":"S14","title":"North Carolina General Assembly, Senate Bill 730, Ratepayer Protection Act, bill history and fifth edition text","url":"https://www.ncleg.gov/BillLookUp/2025/S730","date":"2026-06-08","tier":"VRF","kind":"bill","used_for":"House vote, siting and water provisions, Senate referral"},{"id":"S15","title":"North Carolina General Assembly, Senate Bill 1026 and House Bill 1189, bill histories","url":"https://www.ncleg.gov/BillLookUp/2025/S1026","date":"2026-05-05","tier":"VRF","kind":"bill","used_for":"Status of the large load tariff and datacenter transparency bills"},{"id":"S16","title":"Pitt County, Public Hearing Notice: Pitt County Moratorium on Data Centers","url":"https://www.pittcountync.gov/m/newsflash/home/detail/2063","date":"2026-10-31","tier":"VRF","kind":"local_record","used_for":"Proposed county moratorium and hearing date"},{"id":"S17","title":"Durham County Board of Commissioners, Legistar matters 26-0404 and 26-0437","url":"https://webapi.legistar.com/v1/durhamcounty/matters/9296","date":"2026-08-24","tier":"VRF","kind":"local_record","used_for":"Moratorium work session and public hearing"},{"id":"S18","title":"Moratorium Nation municipal moratorium inventory, North Carolina rows (CC-BY-4.0)","url":"https://github.com/mjbommar/moratorium-data-2026","date":"2026-12-03","tier":"SRC","kind":"database","used_for":"Count and examples of North Carolina local moratoria"},{"id":"S19","title":"Federal Register, Executive Order 14318, Accelerating Federal Permitting of Data Center Infrastructure","url":"https://www.federalregister.gov/api/v1/documents/2025-14212.json","date":"2025-07-28","tier":"VRF","kind":"regulatory_order","used_for":"Federal permitting action"},{"id":"S20","title":"Federal Register, Proclamation 11014, Ratepayer Protection Pledge","url":"https://www.federalregister.gov/api/v1/documents/2026-04645.json","date":"2026-03-09","tier":"VRF","kind":"regulatory_order","used_for":"Federal cost-allocation pledge"},{"id":"S21","title":"NC Newsline, Stein, Jackson say NC regulators need to hold Duke Energy to federal data center pledge","url":"https://ncnewsline.com/2026/07/23/stein-jackson-say-nc-regulators-need-to-hold-duke-energy-to-federal-data-center-pledge/","date":"2026-07-23","tier":"SRC","kind":"news","used_for":"Duke's signature of the pledge and state officials' response"},{"id":"S22","title":"U.S. Senate, senators contact information (XML)","url":"https://www.senate.gov/general/contact_information/senators_cfm.xml","date":"2026-12-03","tier":"VRF","kind":"agency","used_for":"North Carolina senators"},{"id":"S23","title":"Office of the Clerk, U.S. House of Representatives, MemberData.xml","url":"https://clerk.house.gov/xml/lists/MemberData.xml","date":"2026-12-03","tier":"VRF","kind":"agency","used_for":"North Carolina 4th District representative"},{"id":"S24","title":"National Governors Association, Governor Josh Stein","url":"https://www.nga.org/governors/north-carolina/","date":"2026-12-03","tier":"VRF","kind":"agency","used_for":"Governor"},{"id":"S25","title":"Jurisdiction Watch JPAS tier readings, North Carolina and state medians (Faraday database query)","url":"https://www.jurisdiction-watch.com/jurisdiction/north-carolina","date":"2026-12-03","tier":"SRC","kind":"database","used_for":"JPAS profile figure"},{"id":"S26","title":"NCSL, Subsidizing Servers: How States Are Competing to Attract Data Centers, North Carolina row (Faraday staged copy)","url":"https://www.ncsl.org/fiscal/subsidizing-servers-how-states-are-competing-to-attract-data-centers","date":"2026-04-01","tier":"SRC","kind":"database","used_for":"Program sunset and requirements"},{"id":"S27","title":"North Carolina General Statutes, G.S. 105-164.3(201), qualifying datacenter","url":"https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-164.3.html","date":"2026-12-03","tier":"VRF","kind":"statute","used_for":"Investment, wage and health insurance tests"},{"id":"S28","title":"North Carolina General Statutes, G.S. 120-11.1, time of meeting","url":"https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_120/GS_120-11.1.html","date":"2026-12-03","tier":"VRF","kind":"statute","used_for":"2027 session dates"}],"derived":[{"value":"JPAS 64.57; PWR 60.73; WTR 59.30; NET 84.64; COM 64.43; REG 86.03; INC 100.00; ENV 31.22; LBR 74.53; RSC 33.14","formula":"select r.tier_code, r.tier_name, r.tier_quality, r.imputed, j.jpas_quality, j.jpas_quality_computed_at::date from public.jurisdictions j join public.v_jw_brief_tier_readings r on r.jurisdiction_id = j.id where j.level = 'state' and j.state_abbr = 'NC' order by r.tier_code","inputs":[{"value":"64.57, 60.73, 59.30, 84.64, 64.43, 86.03, 100.00, 31.22, 74.53, 33.14","source":"S25"}]},{"value":"State medians: JPAS 64.315; PWR 57.29; WTR 72.575; NET 84.645; COM 64.585; REG 86.28; INC 100; ENV 32.185; LBR 73.835; RSC 38.96","formula":"select r.tier_code, percentile_cont(0.5) within group (order by r.tier_quality) from public.jurisdictions j join public.v_jw_brief_tier_readings r on r.jurisdiction_id = j.id where j.level = 'state' group by r.tier_code union all select 'JPAS', percentile_cont(0.5) within group (order by j.jpas_quality) from public.jurisdictions j where j.level = 'state'","inputs":[{"value":"64.315, 57.29, 72.575, 84.645, 64.585, 86.28, 100, 32.185, 73.835, 38.96","source":"S25"}]},{"value":"47.1%","formula":"18298 / 38849","inputs":[{"value":"18298, 38849","source":"S3"}]},{"value":"18.2%","formula":"7080 / 38849","inputs":[{"value":"7080, 38849","source":"S3"}]},{"value":"13.9%","formula":"5395 / 38849","inputs":[{"value":"5395, 38849","source":"S3"}]},{"value":"11.3%","formula":"4409 / 38849","inputs":[{"value":"4409, 38849","source":"S3"}]},{"value":"5.1%","formula":"1966 / 38849","inputs":[{"value":"1966, 38849","source":"S3"}]},{"value":"4.3%","formula":"(527 + 397 + 293 + 192 + 165 + 59 + 54) / 38849","inputs":[{"value":"527, 397, 293, 192, 165, 59, 54, 38849","source":"S3"}]},{"value":"67.5%","formula":"(13146 + 13061) / 38849","inputs":[{"value":"13146, 13061, 38849","source":"S3"}]},{"value":"20.7%","formula":"8030 / 38849","inputs":[{"value":"8030","source":"S4"},{"value":"38849","source":"S3"}]},{"value":"65.5%","formula":"5261 / 8030","inputs":[{"value":"5261, 8030","source":"S4"}]},{"value":"2.09","formula":"16757 / 8030","inputs":[{"value":"16757, 8030","source":"S4"}]},{"value":"2,154 MW","formula":"1494 + 660","inputs":[{"value":"1494, 660","source":"S9"}]},{"value":"2.23","formula":"(1494 + 660) / 968","inputs":[{"value":"1494, 660, 968","source":"S9"}]},{"value":"36.6%","formula":"1142 / (968 + 1494 + 660)","inputs":[{"value":"1142, 968, 1494, 660","source":"S9"}]},{"value":"100","formula":"4 + 46 + 32 + 12 + 6","inputs":[{"value":"4, 46, 32, 12, 6","source":"S7"}]}],"officials":[{"name":"Josh Stein","office":"Governor of North Carolina","role":"governor","as_of":"2026-12-03","cites":["S24","S6","S13"]},{"name":"Thom Tillis","office":"U.S. Senator for North Carolina","role":"us_senator","as_of":"2026-12-03","cites":["S22"]},{"name":"Ted Budd","office":"U.S. Senator for North Carolina","role":"us_senator","as_of":"2026-12-03","cites":["S22"]},{"name":"Valerie P. Foushee","office":"U.S. Representative, North Carolina 4th District","role":"us_representative","as_of":"2026-12-03","cites":["S23"]},{"name":"Jeff Jackson","office":"Attorney General of North Carolina","role":"state_official","as_of":"2026-12-03","cites":["S6"]}],"momentum_call":{"local":{"call":"headwind","because":"Durham County heard a proposed data center moratorium in August 2026 and Pitt County noticed one in October, and the inventory records 72 local moratoria across the state.","cites":["S17","S16","S18"]},"state":{"call":"mixed","because":"The legislature eased finance for new baseload generation in 2025, then repealed the sales tax exemption on data center electricity in July 2026, while the Commission's November orders put 15-year contracts on large loads.","cites":["S10","S12","S1"]},"federal":{"call":"mixed","because":"A 2025 executive order speeds federal permitting of data center infrastructure, while the 2026 Ratepayer Protection Pledge asks data centers to carry the cost of their own power.","cites":["S19","S20"]}},"change_log":"2026-12-03: first edition of the North Carolina state briefing (BL4-10, FDY-581)."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+<script>
+/* BL4-10 (FDY-581) US state profile figures: energy_posture, water_stress, footprint_timeline, momentum_matrix,
+   jpas_profile. Inlined by scripts/bl4/render.mjs AFTER figures.client.js, for profile specs only (company pages
+   never carry it). Self-contained: its own helpers, replay buttons and entry motion for the figures it draws,
+   so figures.client.js stays untouched. Browser-only, no dependencies, no network. Row contracts:
+   docs/bl4/profiles/jurisdiction-state.schema.json $defs. JPAS rows carry tier labels and 0-100 scores only. */
+(function () {
+  const specNode = document.getElementById('brief-spec');
+  if (!specNode) return;
+  const spec = JSON.parse(specNode.textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a') || '#2A7A50', B = css('--series-b') || '#C4922A', INK = css('--ink') || '#141210',
+    INK2 = css('--ink-2') || '#4A4740', HAIR = css('--hair') || '#DDD5C8', AMBER = css('--amber') || '#B8710A', SURF = '#FCFAF6';
+  const GREY = '#C3C9BC';
+  const SANS = 'Inter, system-ui, sans-serif', MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const trunc = (s, n) => { const t = String(s == null ? '' : s); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+  /** Word-wrap into at most `max` lines of about `n` characters; the last line is truncated. */
+  function wrap(s, n, max) {
+    const out = []; let cur = '';
+    String(s == null ? '' : s).split(/\s+/).forEach((w) => {
+      if (!cur) cur = w; else if ((cur + ' ' + w).length <= n) cur += ' ' + w; else { out.push(cur); cur = w; }
+    });
+    if (cur) out.push(cur);
+    if (out.length > max) { const keep = out.slice(0, max); keep[max - 1] = trunc(out.slice(max - 1).join(' '), n); return keep; }
+    return out;
+  }
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    if (!tip) return;
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+  const grow = (fig, node, x, delay) => { node.style.transformOrigin = x + 'px 0'; anim(fig, node, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: delay || 0 }); };
+  const rise = (fig, node, y, delay) => { node.style.transformOrigin = '0 ' + y + 'px'; anim(fig, node, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: delay || 0 }); };
+  const svgOf = (plot, w, h, label) => el('svg', { viewBox: `0 0 ${w} ${h}`, width: '100%', role: 'img', 'aria-label': label || '' }, plot);
+  const txt = (svg, x, y, s, o) => el('text', Object.assign({ x, y, 'font-size': 12, fill: INK2, 'font-family': SANS }, o || {}), svg, s);
+
+  /* ---------- energy_posture: generation mix (stacked share), queue by type, posture metrics vs peer median ---------- */
+  function energy(fig, plot, f) {
+    const mix = f.rows.filter((r) => r.group === 'generation_mix');
+    const queue = f.rows.filter((r) => r.group === 'queue');
+    const metrics = f.rows.filter((r) => r.group === 'metric');
+    const W = 720, L = 230, R = 140;
+    const H = 70 + 26 + queue.length * 26 + 30 + metrics.length * 30 + 10;
+    const svg = svgOf(plot, W, H, f.title);
+    const PAL = [A, B, '#7F9C7A', '#D9B76A', '#9A8F80', GREY, AMBER, '#5E7A5C'];
+    txt(svg, 0, 14, 'Generation mix, share of in-state output', { 'font-weight': 600, fill: INK });
+    const total = mix.reduce((a, r) => a + (+r.value || 0), 0) || 100;
+    let x = 0;
+    mix.forEach((r, i) => {
+      const w = (W * (+r.value || 0)) / Math.max(100, total);
+      const g = el('g', {}, svg);
+      const rect = el('rect', { x, y: 24, width: Math.max(0, w - 1), height: 28, fill: PAL[i % PAL.length] }, g);
+      if (w > 54) el('text', { x: x + 6, y: 43, 'font-size': 11.5, fill: i === 0 ? SURF : INK, 'font-family': SANS }, g, `${trunc(r.label, Math.floor(w / 7))} ${r.value}%`);
+      hover(rect, `<b>${esc(r.label)}</b><br>${esc(r.value)}${esc(r.unit)} of in-state generation${r.entity ? '<br>' + esc(r.entity) : ''} · ${esc(r.as_of)}`);
+      grow(fig, g, 0, i * 60);
+      x += w;
+    });
+    let y = 80;
+    if (queue.length) {
+      txt(svg, 0, y, 'Interconnection queue', { 'font-weight': 600, fill: INK }); y += 14;
+      const max = Math.max.apply(null, queue.map((r) => +r.value || 0)) || 1;
+      queue.forEach((r, i) => {
+        const w = ((W - L - R) * (+r.value || 0)) / max;
+        txt(svg, 0, y + 15, trunc(r.label, 32));
+        const rect = el('rect', { x: L, y: y + 3, width: Math.max(1, w), height: 16, fill: B }, svg);
+        txt(svg, L + w + 6, y + 15, `${fmt(r.value)} ${r.unit}`, { 'font-family': MONO, fill: INK });
+        hover(rect, `<b>${esc(r.label)}</b><br>${fmt(r.value)} ${esc(r.unit)} in queue${r.entity ? '<br>' + esc(r.entity) : ''} · ${esc(r.as_of)}`);
+        grow(fig, rect, L, 200 + i * 70);
+        y += 26;
+      });
+    }
+    if (metrics.length) {
+      y += 12; txt(svg, 0, y, 'Posture metrics (tick = peer median)', { 'font-weight': 600, fill: INK }); y += 8;
+      metrics.forEach((r, i) => {
+        const ref = Math.max(+r.value || 0, +r.value_high || 0, +r.peer_median || 0) || 1;
+        const sc = (W - L - R) / (ref * 1.1);
+        txt(svg, 0, y + 17, trunc(r.label, 32));
+        const rect = el('rect', { x: L, y: y + 6, width: r.peer_median != null || r.value_high != null ? Math.max(1, (+r.value || 0) * sc) : 4, height: 14, fill: A }, svg);
+        if (r.value_high != null) el('rect', { x: L + (+r.value) * sc, y: y + 6, width: Math.max(0, (r.value_high - r.value) * sc), height: 14, fill: A, opacity: 0.35 }, svg);
+        if (r.peer_median != null) el('line', { x1: L + r.peer_median * sc, x2: L + r.peer_median * sc, y1: y + 2, y2: y + 24, stroke: INK, 'stroke-width': 2 }, svg);
+        txt(svg, r.peer_median != null || r.value_high != null ? W - R + 6 : L + 12, y + 17, `${fmt(r.value)}${r.value_high != null ? '–' + fmt(r.value_high) : ''} ${trunc(r.unit, 18)}${r.peer_median != null ? ' (peer ' + fmt(r.peer_median) + ')' : ''}`, { 'font-family': MONO, fill: INK, 'font-size': 11 });
+        hover(rect, `<b>${esc(r.label)}</b><br>${esc(r.value)}${r.value_high != null ? '–' + esc(r.value_high) : ''} ${esc(r.unit)}${r.peer_median != null ? '<br>Peer median ' + esc(r.peer_median) : ''}${r.entity ? '<br>' + esc(r.entity) : ''} · ${esc(r.as_of)}`);
+        grow(fig, rect, L, 500 + i * 80);
+        y += 30;
+      });
+    }
+  }
+
+  /* ---------- water_stress: stress score by basin or cluster, with share of state data center capacity ---------- */
+  const BAND = { low: ['Low', '#D9E4D3', 0.8], low_medium: ['Low-medium', '#E6E7BE', 1.6], medium_high: ['Medium-high', '#E9D59A', 2.5], high: ['High', '#D9A15A', 3.4], extremely_high: ['Extremely high', AMBER, 4.5], arid_low_water_use: ['Arid, low use', '#CFC6B8', 4.0] };
+  function water(fig, plot, f) {
+    const W = 720, L = 210, MID = 470, H = 34 + f.rows.length * 34;
+    const svg = svgOf(plot, W, H, f.title);
+    txt(svg, L, 14, 'Baseline water stress (0–5)', { 'font-weight': 600, fill: INK });
+    txt(svg, MID + 20, 14, 'Share of state data center MW', { 'font-weight': 600, fill: INK });
+    f.rows.forEach((r, i) => {
+      const y = 26 + i * 34, b = BAND[r.stress_band] || ['', GREY, 0];
+      const score = r.stress_score != null ? +r.stress_score : b[2];
+      txt(svg, 0, y + 15, trunc(r.area, 30), { fill: INK });
+      if (r.drought_status) txt(svg, 0, y + 28, trunc('Drought: ' + r.drought_status, 34), { 'font-size': 10.5 });
+      const w = ((MID - L - 40) * score) / 5;
+      const rect = el('rect', { x: L, y: y + 3, width: Math.max(1, w), height: 18, fill: b[1], stroke: '#00000022' }, svg);
+      txt(svg, L + w + 6, y + 16, `${b[0]}${r.stress_score != null ? ' · ' + r.stress_score : ''}`, { 'font-family': MONO, 'font-size': 11, fill: INK });
+      hover(rect, `<b>${esc(r.area)}</b><br>${esc(b[0])} stress${r.stress_score != null ? ' (' + esc(r.stress_score) + ' of 5)' : ''}${r.drought_status ? '<br>Drought: ' + esc(r.drought_status) : ''}${r.note ? '<br>' + esc(r.note) : ''} · ${esc(r.as_of)}`);
+      grow(fig, rect, L, i * 90);
+      if (r.share_of_state_capacity_pct != null) {
+        const sw = ((W - MID - 90) * r.share_of_state_capacity_pct) / 100;
+        const s2 = el('rect', { x: MID + 20, y: y + 3, width: Math.max(1, sw), height: 18, fill: A }, svg);
+        txt(svg, MID + 26 + sw, y + 16, `${r.share_of_state_capacity_pct}%${r.dc_capacity_mw != null ? ' · ' + fmt(r.dc_capacity_mw) + ' MW' : ''}`, { 'font-family': MONO, 'font-size': 11, fill: INK });
+        hover(s2, `<b>${esc(r.area)}</b><br>${esc(r.share_of_state_capacity_pct)}% of the state's data center capacity${r.dc_capacity_mw != null ? '<br>' + fmt(r.dc_capacity_mw) + ' MW' : ''}`);
+        grow(fig, s2, MID + 20, 200 + i * 90);
+      }
+    });
+    el('line', { x1: MID, x2: MID, y1: 22, y2: H - 4, stroke: HAIR }, svg);
+  }
+
+  /* ---------- footprint_timeline: stacked operating / under construction / announced by year, cancellations below ---------- */
+  function footprint(fig, plot, f) {
+    const W = 720, H = 300, L = 58, T = 18, base = 230, bottom = 280;
+    const svg = svgOf(plot, W, H, f.title);
+    const tot = (r) => (+r.operating_mw || 0) + (+r.under_construction_mw || 0) + (+r.announced_mw || 0);
+    const max = Math.max.apply(null, f.rows.map(tot)) || 1;
+    const maxC = Math.max.apply(null, f.rows.map((r) => +r.cancelled_mw || 0));
+    const sc = (base - T) / max, scC = maxC ? Math.min(sc, (bottom - base - 12) / maxC) : 0;
+    const n = f.rows.length, slot = (W - L - 10) / n, bw = Math.min(64, slot * 0.6);
+    for (let k = 0; k <= 4; k++) {
+      const v = (max * k) / 4, y = base - v * sc;
+      el('line', { x1: L, x2: W, y1: y, y2: y, stroke: HAIR }, svg);
+      txt(svg, L - 6, y + 4, fmt(Math.round(v)), { 'text-anchor': 'end', 'font-family': MONO, 'font-size': 10.5 });
+    }
+    txt(svg, 0, 12, `MW (${(f.rows[0] && f.rows[0].basis || '').replace(/_/g, ' ')})`, { 'font-size': 10.5 });
+    f.rows.forEach((r, i) => {
+      const x = L + i * slot + (slot - bw) / 2;
+      let y = base;
+      const g = el('g', {}, svg);
+      [['operating_mw', A, 'Operating'], ['under_construction_mw', B, 'Under construction'], ['announced_mw', GREY, 'Announced']].forEach(([k, c, lab]) => {
+        const v = +r[k] || 0; if (!v) return;
+        const h = v * sc; y -= h;
+        const rect = el('rect', { x, y, width: bw, height: h, fill: c, stroke: SURF, 'stroke-width': 0.5 }, g);
+        hover(rect, `<b>${esc(r.period)} · ${lab}</b><br>${fmt(v)} MW${r.kind === 'estimate' ? ' (est.)' : ''}`);
+      });
+      rise(fig, g, base, i * 90);
+      if (r.cancelled_mw) {
+        const h = r.cancelled_mw * scC;
+        const rc = el('rect', { x, y: base + 2, width: bw, height: h, fill: AMBER, opacity: 0.85 }, svg);
+        hover(rc, `<b>${esc(r.period)} · Cancelled</b><br>${fmt(r.cancelled_mw)} MW`);
+      }
+      txt(svg, x + bw / 2, bottom + 14, r.period, { 'text-anchor': 'middle', 'font-family': MONO, 'font-size': 11, fill: INK });
+      if (r.event) {
+        const dot = el('circle', { cx: x + bw / 2, cy: y - 10, r: 5, fill: B, stroke: INK, 'stroke-width': 1 }, svg);
+        hover(dot, `<b>${esc(r.period)}</b><br>${esc(r.event)}`);
+      }
+    });
+    el('line', { x1: L, x2: W, y1: base, y2: base, stroke: INK2 }, svg);
+  }
+
+  /* ---------- momentum_matrix: local / state / federal x tailwind / mixed / headwind, dated events ---------- */
+  function momentum(fig, plot, f) {
+    const TIERS = [['local', 'Local'], ['state', 'State'], ['federal', 'Federal']];
+    const EFF = [['tailwind', 'Tailwind', A], ['mixed', 'Mixed', B], ['headwind', 'Headwind', AMBER]];
+    const calls = spec.momentum_call || {};
+    const W = 720, L = 104, top = 26, cw = (W - L) / 3, line = 14, per = 3;
+    const cell = (t, e) => f.rows.filter((r) => r.tier === t && r.effect === e).sort((a, b) => (a.date < b.date ? -1 : 1));
+    const rowH = TIERS.map(([t]) => Math.max(46, 14 + Math.max.apply(null, EFF.map(([e]) => cell(t, e).length)) * line * per + 8));
+    const H = top + rowH.reduce((a, b) => a + b, 0) + 6;
+    const svg = svgOf(plot, W, H, f.title);
+    EFF.forEach(([, lab, c], j) => { txt(svg, L + j * cw + 8, 16, lab, { 'font-weight': 600, fill: c }); });
+    let y = top;
+    TIERS.forEach(([t, tl], i) => {
+      txt(svg, 0, y + 20, tl, { 'font-weight': 600, fill: INK });
+      if (calls[t] && calls[t].call) txt(svg, 0, y + 36, 'Call: ' + calls[t].call, { 'font-size': 10, 'font-family': MONO });
+      EFF.forEach(([e, , c], j) => {
+        const x = L + j * cw;
+        const isCall = calls[t] && calls[t].call === e;
+        el('rect', { x: x + 2, y: y + 2, width: cw - 4, height: rowH[i] - 4, fill: isCall ? c + '1F' : SURF, stroke: isCall ? c : HAIR, 'stroke-width': isCall ? 2 : 1 }, svg);
+        cell(t, e).forEach((r, k) => {
+          const yy = y + 18 + k * line * per;
+          const g = el('g', {}, svg);
+          el('circle', { cx: x + 12, cy: yy - 4, r: 4, fill: c }, g);
+          el('text', { x: x + 22, y: yy, 'font-size': 10.5, fill: INK2, 'font-family': MONO }, g, `${r.date}${r.instrument ? ' · ' + trunc(r.instrument, 14) : ''}`);
+          wrap(r.event, Math.floor((cw - 30) / 6), per - 1).forEach((ln, q) => el('text', { x: x + 22, y: yy + (q + 1) * line - 1, 'font-size': 11, fill: INK, 'font-family': SANS }, g, ln));
+          const hit = el('rect', { x: x + 4, y: yy - 12, width: cw - 8, height: line * per - 2, fill: 'transparent' }, g);
+          hover(hit, `<b>${esc(r.date)} · ${esc(tl)}</b><br>${esc(r.event)}${r.instrument ? '<br>' + esc(r.instrument) : ''}${r.locality ? '<br>' + esc(r.locality) : ''}<br>Status: ${esc(String(r.status).replace(/_/g, ' '))} · ${esc(r.effect)}`);
+          anim(fig, g, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 400, delay: 120 * (i * 3 + j) + 60 * k });
+        });
+      });
+      y += rowH[i];
+    });
+  }
+
+  /* ---------- jpas_profile: 0-100 tier readings, measured vs imputed, state median tick. Never weights. ---------- */
+  function jpas(fig, plot, f) {
+    const W = 720, L = 250, R = 70, rh = 26, H = 24 + f.rows.length * rh + 10;
+    const svg = svgOf(plot, W, H, f.title);
+    const sc = (W - L - R) / 100;
+    [0, 25, 50, 75, 100].forEach((v) => {
+      el('line', { x1: L + v * sc, x2: L + v * sc, y1: 16, y2: H - 6, stroke: HAIR }, svg);
+      txt(svg, L + v * sc, 12, String(v), { 'text-anchor': 'middle', 'font-family': MONO, 'font-size': 10.5 });
+    });
+    f.rows.forEach((r, i) => {
+      const y = 22 + i * rh, comp = r.tier_code === 'JPAS';
+      txt(svg, 0, y + 15, trunc(r.tier_label, 36), { fill: INK, 'font-weight': comp ? 700 : 400 });
+      const w = Math.max(0, Math.min(100, +r.score || 0)) * sc;
+      const rect = el('rect', { x: L, y: y + 3, width: Math.max(1, w), height: 16, fill: r.measured ? (comp ? B : A) : GREY }, svg);
+      if (r.state_median != null) el('line', { x1: L + r.state_median * sc, x2: L + r.state_median * sc, y1: y, y2: y + 22, stroke: INK, 'stroke-width': 2 }, svg);
+      txt(svg, W - R + 8, y + 15, (+r.score).toFixed(1), { 'font-family': MONO, fill: INK });
+      hover(rect, `<b>${esc(r.tier_label)}</b><br>${esc(r.score)} of 100${r.measured ? '' : ' (imputed)'}${r.state_median != null ? '<br>State median ' + esc(r.state_median) : ''}<br>Computed ${esc(r.computed_at)}`);
+      grow(fig, rect, L, i * 60);
+    });
+  }
+
+  const DRAW = { energy_posture: energy, water_stress: water, footprint_timeline: footprint, momentum_matrix: momentum, jpas_profile: jpas };
+  const mine = [];
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    mine.push(node);
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 state figure ' + f.type + ' failed: ' + e.message); }
+    const b = node.querySelector('button.play');
+    if (b) { b.addEventListener('click', () => play(i)); if (reduce) b.hidden = true; }
+  });
+  if ('IntersectionObserver' in window && !reduce && mine.length) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    mine.forEach((n) => io.observe(n));
+  }
+})();
+
+</script>
+</body>
+</html>

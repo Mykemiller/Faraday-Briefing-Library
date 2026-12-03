@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hewlett Packard Enterprise: AI racks at component-cycle margins · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Hewlett Packard Enterprise: AI racks at component-cycle margins</h1>
+    <p class="csub">Server sales nearly doubled and Juniper made Networking a second profit engine; part of the margin came from component prices that HPE expects to fade in fiscal 2027.</p>
+    <p class="punch">For buyers and rivals, HPE&#39;s AI server boom is a component-price story as much as a volume one: its Cloud &amp; AI margin hit 18.4%, and management already guides it back toward 14% in fiscal 2027.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>3 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-03</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Hewlett Packard Enterprise</p>
+  <p class="thesis">HPE has become a volume supplier of AI servers and of the networks that connect them. In the fourth quarter of fiscal 2026 its Cloud &amp; AI revenue rose 68.6% to $11.3 billion and the segment&#39;s operating margin roughly doubled to 18.4%, helped by memory-driven price increases, while the Juniper-built Networking segment earned 22.1%. The risk sits in working capital: inventory reached $14,094 million, carried by $17,358 million of supplier payables.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-03 · 14 sources: 11 primary, 3 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$10.5 billion</b><span>Combined AI Systems and Networks for AI backlog at the end of October 2026, after $5.7 billion of AI orders in the fourth quarter <sup class="c"><a href="#s12">S12</a></sup></span></div>
+  <div class="tile"><b>68.6%</b><span>Cloud &amp; AI revenue growth in the fourth quarter of fiscal 2026, to $11.3 billion; Server revenue up 94.7% to $8.8 billion <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>31.8%</b><span>Cloud &amp; AI incremental operating margin, fourth quarter against a year earlier (derived: $1,455 million on $4,581 million) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>1.23 times</b><span>Accounts payable over inventory at the end of fiscal 2026 (derived: $17,358 million against $14,094 million): suppliers fund the inventory build <sup class="c"><a href="#s1">S1</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The demand evidence</span>HPE&#39;s AI order book is real but a fraction of its largest server rival&#39;s, and its networking orders are now growing far faster than networking revenue.</h2>
+  <p>HPE booked $5.7 billion of AI orders in the fourth quarter of fiscal 2026 and ended October with $10.5 billion of combined AI Systems and Networks for AI backlog, the largest backlog in its history, according to Converge Digest&#39;s account of the results. HPE&#39;s own releases are less specific: in September its chief financial officer said the order backlog was at a record level, and in March chief executive Antonio Neri reported orders increasing double digits year over year across all segments. The gap with the largest server rival is wide: Dell ended its third fiscal quarter with a $132.3 billion AI backlog after booking $60.2 billion of orders, about 12.6 times HPE&#39;s AI backlog (derived). <sup class="c"><a href="#s12">S12</a> <a href="#s2">S2</a> <a href="#s4">S4</a> <a href="#s7">S7</a></sup></p>
+  <p>Networking is where orders run furthest ahead of revenue. Networking orders rose 56% in the fourth quarter against revenue growth of 12.3%, with routing orders more than doubling; on a normalized basis that includes Juniper Networks in both periods, Networking revenue increased approximately 10% and orders more than 30%. At its September Networking investor day HPE said third-quarter networking orders were growing 3.5 times faster than revenue, and raised its cumulative Networks for AI order outlook for fiscal 2025 and fiscal 2026 to more than $3 billion. <sup class="c"><a href="#s1">S1</a> <a href="#s12">S12</a> <a href="#s13">S13</a></sup></p>
+  <p>The first rack-scale order is in hand. On 30 September 2026 HPE announced a $1.2 billion order from Vultr, which it describes as the world&#39;s largest privately-held cloud infrastructure company, for AMD Helios AI Rack by HPE systems, its first order for the system. Each Helios rack carries six HPE Juniper Networking scale-up switch trays connecting 72 AMD Instinct GPUs, and HPE puts the Helios networking opportunity at more than $1 billion over the next two years, with networking tray orders already exceeding $200 million. None of these figures is a take-or-pay commitment, and the releases used here disclose no remaining performance obligation, so the backlog cannot be tested against contracted minimums. <sup class="c"><a href="#s6">S6</a> <a href="#s13">S13</a></sup></p>
+  <p>Supply, not demand, is the binding constraint. HPE&#39;s quarterly report describes constraints on GPUs, accelerated processing units, SSDs and other memory components, caused by a worldwide memory shortage tied to the rapid expansion of AI data centers, and expects them to persist in the medium term. To convert networking orders HPE doubled its quarter-over-quarter networking supply purchase commitments in the third quarter, then raised them by more than 25% sequentially in the fourth. <sup class="c"><a href="#s5">S5</a> <a href="#s6">S6</a> <a href="#s12">S12</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Hewlett" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Orders, commitments and capital moves, fiscal 2026</h3>
+    <p>Each row starts in the month or quarter HPE disclosed it. Values are as disclosed; the Vultr order is the only customer order named, and none is a take-or-pay commitment.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>H3C stake sale completed</td><td>2026-05</td><td>Approximately $1.357 billion cash proceeds</td><td></td><td></td><td>Remaining 19% stake; about $3.5 billion pretax consideration in total</td></tr><tr><td>Networking supply purchase commitments</td><td>2026-Q3</td><td>Doubled quarter over quarter</td><td></td><td></td><td>Raised by more than 25% sequentially in the fourth quarter</td></tr><tr><td>Vultr order for AMD Helios AI Rack by HPE systems</td><td>2026-09</td><td>$1.2 billion</td><td></td><td></td><td>HPE&#39;s first order for the system</td></tr><tr><td>Juniper Networks cost synergy target raised</td><td>2026-09</td><td>$800 million annual run-rate savings by the end of fiscal 2028</td><td></td><td></td><td>Up from at least $600 million</td></tr><tr><td>Additional share repurchase authorization</td><td>2026-11</td><td>$5 billion</td><td></td><td></td><td>Total authorization approximately $7.3 billion; at least 75% of fiscal 2027 free cash flow to be returned</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S3, S6, S12.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Fourth-quarter revenue rose 50% to $14.5 billion; Cloud &amp; AI supplied about three-quarters of segment profit as server prices climbed with memory costs.</h2>
+  <p>Revenue was $14.5 billion in the fourth quarter of fiscal 2026, which ended on 31 October, up 50 percent, and $46,739 million for the year, up 36.3 percent from $34,296 million. Net earnings attributable to HPE were $1,817 million in the quarter against $175 million a year earlier, and $4,433 million for the year against $57 million. GAAP gross margin was 38.0%, up 450 basis points from a year earlier but down 210 basis points sequentially, and GAAP operating margin was 13.4%. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Cloud &amp; AI, the segment that since fiscal 2026 combines HPE&#39;s server, storage and financial services businesses, drove the acceleration. Its revenue fell 2.7 percent in the first quarter of fiscal 2026 to $6,334 million, then rose to $7,707 million, $9,042 million and $11,257 million over the next three quarters, while its earnings before taxes climbed from $645 million to $954 million, $1,539 million and $2,075 million. Its operating profit margin moved from 10.2% to 12.4%, 17.0% and 18.4% across the year. In the fourth quarter Server revenue was $8,790 million, up 94.7 percent, and Storage $1,480 million, up 33.8 percent. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>HPE&#39;s own filing says much of that growth is price. In the third quarter Server net revenue increased 35.3% predominantly due to an increase in the average selling price, which was primarily driven by commodity price increases, especially memory and SSDs. Cloud &amp; AI gross profit rose to $3,183 million from $1,677 million on a favorable mix of higher-margin revenues. The same filing warns that contracts negotiated at prices prior to the recent escalation of component costs have resulted in lower margins than expected, and will continue to weigh on margins in the near term. <sup class="c"><a href="#s5">S5</a></sup></p>
+  <p>Networking is the second engine, and it was built by acquisition. Fiscal 2026 Networking revenue was $11,345 million against $6,536 million, and its earnings before taxes $2,533 million against $1,594 million; HPE&#39;s quarterly report attributes the increase primarily to revenue from Juniper Networks. Within the segment, Routing grew to $3,236 million from $1,026 million and Data Center Networking to $1,543 million from $722 million. Organic momentum is slower: fourth-quarter Networking revenue rose 12.3% to $3.1 billion, and its operating margin slipped to 22.1% from 23.4%. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Hewlett" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Cloud &amp; AI revenue&quot;,&quot;net_income&quot;:&quot;Cloud &amp; AI earnings before taxes&quot;},&quot;margin&quot;:&quot;segment operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Cloud &amp; AI revenue and earnings before taxes, by quarter</h3>
+    <p>$ millions, as reported in each quarter&#39;s results release (segment information, recast for the fiscal 2026 segment change). Fiscal years end on 31 October.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Cloud &amp; AI revenue</span><span><i style="background:var(--series-b)"></i>Cloud &amp; AI earnings before taxes</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Cloud &amp; AI revenue</th><th class="num">Cloud &amp; AI earnings before taxes</th><th class="num">Segment operating margin</th></tr></thead><tbody><tr><td>Q1 FY25</td><td class="num">6511</td><td class="num">547</td><td class="num">8.4%</td></tr><tr><td>Q2 FY25</td><td class="num">6271</td><td class="num">414</td><td class="num">6.6%</td></tr><tr><td>Q3 FY25</td><td class="num">7212</td><td class="num">504</td><td class="num">7.0%</td></tr><tr><td>Q4 FY25</td><td class="num">6676</td><td class="num">620</td><td class="num">9.3%</td></tr><tr><td>Q1 FY26</td><td class="num">6334</td><td class="num">645</td><td class="num">10.2%</td></tr><tr><td>Q2 FY26</td><td class="num">7707</td><td class="num">954</td><td class="num">12.4%</td></tr><tr><td>Q3 FY26</td><td class="num">9042</td><td class="num">1539</td><td class="num">17.0%</td></tr><tr><td>Q4 FY26</td><td class="num">11257</td><td class="num">2075</td><td class="num">18.4%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: a 31.8% incremental margin, funded by suppliers</span>Each extra dollar of Cloud &amp; AI revenue earned about 32 cents of segment profit in the fourth quarter and HPE spends little on plant; the capital it does tie up is inventory, and its suppliers are carrying it.</h2>
+  <p>The increment is profitable. Cloud &amp; AI earnings before taxes rose $1,455 million on $4,581 million of extra fourth-quarter revenue, an incremental margin of 31.8% (derived); the third-quarter figure was 56.6% (derived), and for the full year it was 40.8% (derived) on $7,670 million of extra revenue. Networking&#39;s full-year incremental margin was 19.5% (derived), diluted by acquired costs, and its fourth-quarter figure 11.1% (derived). Total segment earnings from operations rose to $7,629 million from $3,650 million, lifting the segment operating profit margin to 16.3% from 10.6%. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>Capital intensity is low and falling. HPE invested $2,704 million in property, plant and equipment and software assets in fiscal 2026 and received $688 million from selling property, so net capital expenditure was $2,016 million (derived), 4.31% of revenue (derived) against 5.58% in fiscal 2025 (derived); on a gross basis the ratio fell to 5.79% from 6.68% (derived). Depreciation and amortization of $3,456 million, which includes $1,237 million of intangible amortization, was 1.28 times gross capital spending (derived), and net property, plant and equipment fell to $5,825 million from $6,002 million. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Working capital is where the capital goes. Inventory rose to $14,094 million from $6,352 million, and the quarterly report gives the reasons: frequent component part updates, customers transitioning to the next generation of GPUs, buying supply ahead of demand, and longer customer acceptance timelines on AI-related orders. Days of supply in inventory reached 145 at the end of July against 89 at the start of the fiscal year. Suppliers funded it. Accounts payable rose to $17,358 million from $7,731 million, 1.23 times inventory (derived), and in the cash flow statement the $9,413 million rise in payables covered the $8,308 million inventory outflow 1.13 times (derived). Customers pre-fund little: deferred revenue was $5,736 million, 0.41 times inventory (derived). <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Returns improved on a smaller capital base. On Faraday&#39;s estimate, invested capital, total equity plus debt less cash, was $40,513 million at the end of fiscal 2026 against $41,346 million a year earlier, and segment earnings before taxes returned about 18.8% on it, against about 8.8% in fiscal 2025 (estimates; pre-tax, before unallocated corporate costs). Set against the $12,278 million HPE paid for business acquisitions in fiscal 2025, the year it bought Juniper Networks, plus fiscal 2026 net capital expenditure, the rise in segment earnings is an incremental pre-tax return of about 27.8% (estimate). No cost of capital appears in the sources, so this briefing makes no accretion claim. <sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Hewlett" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Operating cash flow, fiscal 2026&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Cloud &amp; AI revenue&quot;,&quot;net_income&quot;:&quot;Cloud &amp; AI earnings before taxes&quot;},&quot;margin&quot;:&quot;segment operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the Cloud &amp; AI unit economics bridge</h3>
+    <p>Left: Cloud &amp; AI operating margin on the base, on the increment and blended, fourth quarters. Centre: fiscal 2026 net capital expenditure against operating cash flow. Right: Cloud &amp; AI earnings before taxes under three scenarios (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Cloud &amp; AI incremental operating margin, Q4 fiscal 2026 against Q4 fiscal 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">31.8%</td><td>(2,075 - 620) / (11,257 - 6,676)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Cloud &amp; AI incremental operating margin, Q3 fiscal 2026 against Q3 fiscal 2025 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">56.6%</td><td>(1,539 - 504) / (9,042 - 7,212)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Cloud &amp; AI incremental operating margin, fiscal 2026 against fiscal 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">40.8%</td><td>(5,213 - 2,085) / (34,340 - 26,670)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Networking incremental operating margin, fiscal 2026 against fiscal 2025 (includes acquired Juniper costs) <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">19.5%</td><td>(2,533 - 1,594) / (11,345 - 6,536)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Net capital expenditure to revenue, fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">4.31%</td><td>(2,704 - 688) / 46,739; it was (2,292 - 380) / 34,296 = 5.58% in fiscal 2025</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Gross capital expenditure to revenue, fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">5.79%</td><td>2,704 / 46,739; 6.68% in fiscal 2025</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return: rise in segment earnings over fiscal 2025 acquisition payments plus fiscal 2026 net capital expenditure <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~27.8% est.</td><td>(7,629 - 3,650) / (12,278 + 2,704 - 688); pre-tax, segment level; Juniper was owned for only part of fiscal 2025</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Pre-tax segment return on invested capital (equity plus debt less cash), fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~18.8% est.</td><td>7,629 / (27,621 + 15,000 + 3,645 - 5,753); the same basis gives about 8.8% for fiscal 2025</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Deferred revenue (customer prepayments) at the end of fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">$5,736 million</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Supplier funding: accounts payable over inventory at the end of fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">1.23 times</td><td>17,358 / 14,094</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Days of supply in inventory at the end of July 2026 (89 at the end of October 2025) <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">145</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Cloud &amp; AI revenue</th><th class="num">Cloud &amp; AI earnings before taxes</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Q4 fiscal 2025, base</td><td class="num">9.3%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">31.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Q4 fiscal 2026, blended</td><td class="num">18.4%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Net capital expenditure, fiscal 2026</td><td class="num">$2,016 million</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Net cash provided by operating activities, fiscal 2026</td><td class="num">$6,566 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Q4 fiscal 2026, actual</td><td class="num">18.4%</td><td class="num">$11,257 million</td><td class="num">$2,075 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Cloud &amp; AI revenue -10% against Q4 fiscal 2026, profit falls at the 31.8% incremental margin</td><td class="num">17.0% (est.)</td><td class="num">$10,131.3 million</td><td class="num">$1,717.5 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Cloud &amp; AI revenue -20% against Q4 fiscal 2026, profit falls at the same margin</td><td class="num">15.1% (est.)</td><td class="num">$9,005.6 million</td><td class="num">$1,359.9 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Fiscal 2027 guidance case: Cloud &amp; AI revenue +30% on fiscal 2026 at the guided margin of about 14%</td><td class="num">14% (est.)</td><td class="num">$44,642 million</td><td class="num">$6,249.9 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1. Method: Segment revenue and earnings before taxes from the fourth-quarter fiscal 2026 release; net capital expenditure is investment in property, plant and equipment and software assets less proceeds from property sales. Absorption scenarios move segment earnings at the fourth-quarter incremental margin of 31.8%, or apply the fiscal 2027 margin of about 14% reported by Converge Digest.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On the evidence HPE&#39;s AI growth earns its keep at the segment level: Cloud &amp; AI added 40.8 cents of pre-tax segment profit per extra dollar of fiscal 2026 revenue (derived), net capital expenditure fell to 4.31% of revenue, and suppliers, not shareholders, funded the inventory build.</b> The open question is durability: much of the margin came from component pricing that management expects to moderate, taking the Cloud &amp; AI margin to approximately 14% in fiscal 2027. No cost of capital appears in the sources, so this briefing makes no accretion claim. The proof would be Networking margins rising toward the guided mid-to-high 20s percent range while inventory falls without the payables that fund it unwinding. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a> <a href="#s12">S12</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>HPE plays from the server tray to the data center interconnect, with AI servers, rack-scale Helios systems, storage, switching and routing, but not in the halls, the power plant or the accelerators themselves.</h2>
+  <p>HPE&#39;s data center footprint is the equipment inside the hall. Server revenue of $8.8 billion and Storage of $1.5 billion in the fourth quarter sit in Cloud &amp; AI; Data Center Networking, at $397 million, and Routing, at $893 million, sit in Networking. The Juniper portfolio extends HPE&#39;s reach across the AI cluster: QFX switching for scale-out fabrics, QFX-based networking for the AMD Helios scale-up fabric, PTX routing for data center interconnect, and MX routing for the AI on-ramp and the data center edge. <sup class="c"><a href="#s1">S1</a> <a href="#s13">S13</a></sup></p>
+  <p>Rack-scale systems are the new step. For Helios, HPE combines Juniper-derived networking with its own rack-scale engineering, compute and direct liquid cooling, and supports UALink over Ethernet inside the rack. That moves HPE from selling servers into selling the integrated rack, a market Dell and Supermicro already serve at scale, and one where Arista has launched open, standards-based rack-scale architectures for scale-up and scale-out AI networks. <sup class="c"><a href="#s13">S13</a> <a href="#s7">S7</a> <a href="#s9">S9</a> <a href="#s10">S10</a></sup></p>
+  <p>HPE owns little of the physical capacity. Net property, plant and equipment of $5,825 million compares with $29,212 million of goodwill and intangible assets, about 5.0 times as much (derived). The accelerators and memory inside an AI rack are bought in, which is why the supply-chain section of the quarterly report names GPUs, SSDs and memory as constraints. The opportunity Neri describes is on-premises: “After nearly two decades of workloads migrating to the public cloud, AI has created new economic and operational reasons to expand on-premises and private cloud infrastructure.” <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s12">S12</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Hewlett" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where HPE plays on a data center campus</h3>
+    <p>HPE sells servers, rack-scale systems, storage and Juniper networking into the hall; it owns no shells or power plant and buys in its GPUs and memory. Financial Services and GreenLake run across the layers and are not drawn.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Hewlett Packard Enterprise plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Hewlett Packard Enterprise plays</h4><ol><li><span class="tag c">1</span><span><b>AI and enterprise servers.</b> Server revenue $8.8 billion in the fourth quarter of fiscal 2026, up 94.7%.</span></li><li><span class="tag c">2</span><span><b>AMD Helios AI Rack by HPE.</b> Rack-scale system with HPE scale-up switch trays linking 72 AMD Instinct GPUs; first order $1.2 billion from Vultr.</span></li><li><span class="tag c">3</span><span><b>HPE Storage.</b> $1.5 billion in the fourth quarter, up 33.8%.</span></li><li><span class="tag c">4</span><span><b>Data Center Networking (QFX switching).</b> $397 million in the fourth quarter, up 12.1%.</span></li><li><span class="tag c">5</span><span><b>Routing (PTX and MX).</b> $893 million in the fourth quarter, up 10.1%; data center interconnect and AI on-ramp.</span></li><li><span class="tag c">6</span><span><b>Direct liquid cooling in rack-scale systems.</b> Part of HPE&#39;s rack-scale engineering for Helios.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Power and electrical plant.</b> Supplied by others.</span></li><li><span class="tag e">B</span><span><b>Data halls and shells.</b> Not an HPE business: net property, plant and equipment of $5,825 million.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>AI and enterprise servers</td><td>plays</td><td>Server revenue $8.8 billion in the fourth quarter of fiscal 2026, up 94.7%.</td></tr><tr><td>AMD Helios AI Rack by HPE</td><td>plays</td><td>Rack-scale system with HPE scale-up switch trays linking 72 AMD Instinct GPUs; first order $1.2 billion from Vultr.</td></tr><tr><td>HPE Storage</td><td>plays</td><td>$1.5 billion in the fourth quarter, up 33.8%.</td></tr><tr><td>Data Center Networking (QFX switching)</td><td>plays</td><td>$397 million in the fourth quarter, up 12.1%.</td></tr><tr><td>Routing (PTX and MX)</td><td>plays</td><td>$893 million in the fourth quarter, up 10.1%; data center interconnect and AI on-ramp.</td></tr><tr><td>Direct liquid cooling in rack-scale systems</td><td>plays</td><td>Part of HPE&#39;s rack-scale engineering for Helios.</td></tr><tr><td>Power and electrical plant</td><td>adjacent</td><td>Supplied by others.</td></tr><tr><td>Data halls and shells</td><td>adjacent</td><td>Not an HPE business: net property, plant and equipment of $5,825 million.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S13.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: what each layer earns</h3>
+  <p>In the fourth quarter Cloud &amp; AI earned $2,075 million of HPE&#39;s $2,721 million of total segment earnings from operations, 76.3% (derived), and Networking $675 million, 24.8% (derived); Networking&#39;s operating margin of 22.1% is still higher than Cloud &amp; AI&#39;s 18.4%. The AI hardware layer is much larger at the leader: Dell&#39;s Infrastructure Solutions Group earned operating income of $7.1 billion in its third fiscal quarter, about 3.4 times HPE&#39;s Cloud &amp; AI segment earnings (derived), at a 17.0% margin. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a></sup></p>
+  <p>Value is shifting inside the rack. HPE&#39;s management said favorable pricing helped offset sharp increases in memory and other component costs, but a larger mix of AI systems and moderating price increases are expected to lower the Cloud &amp; AI operating margin to approximately 14% in fiscal 2027, even as segment revenue is projected to grow 30% to 40%. Networking is guided the other way, to an operating margin in the mid-to-high 20s percent range from fiscal 2027 through fiscal 2029, helped by an expected $800 million of annual run-rate Juniper cost synergies by the end of fiscal 2028. <sup class="c"><a href="#s12">S12</a> <a href="#s6">S6</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Hewlett" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Networking&quot;,&quot;active_system&quot;:&quot;AI and enterprise systems&quot;,&quot;compute&quot;:&quot;Accelerators and memory&quot;},&quot;shift&quot;:&quot;rack-scale AI systems&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,2,3" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the profit sits, and what the shift to rack-scale AI systems changes</h3>
+    <p>Latest reported quarter, USD. HPE rows are segment earnings before taxes; Dell is segment operating income; Supermicro is net income. In this briefing the passive layer is networking, active/system is AI and enterprise systems, and compute is the accelerators and memory HPE buys in, which no source here sizes.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">GPUs, accelerators and memory inside HPE systems: Not sized: HPE buys them in; its quarterly report names GPU, SSD and memory supply constraints</span></div></div><ul class="cpo-key"><li><b>HPE Networking, quarter earnings before taxes.</b> rack-scale AI systems: Networking orders rose 56% against 12.3% revenue growth; Helios bundles HPE switch trays into each AI rack</li><li><b>HPE Cloud &amp; AI, quarter earnings before taxes.</b> rack-scale AI systems: Margin of 18.4% lifted by memory-driven price increases; guided to approximately 14% in fiscal 2027 as AI systems mix rises</li><li><b>Dell Infrastructure Solutions Group, quarter operating income.</b> rack-scale AI systems: AI-Optimized Servers revenue of $22.0 billion, up 291%</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>rack-scale AI systems effect</th></tr></thead><tbody><tr><td>Passive</td><td>HPE Networking, quarter earnings before taxes</td><td class="num">$675 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Networking orders rose 56% against 12.3% revenue growth; Helios bundles HPE switch trays into each AI rack</td></tr><tr><td>Active / system</td><td>HPE Cloud &amp; AI, quarter earnings before taxes</td><td class="num">$2,075 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Margin of 18.4% lifted by memory-driven price increases; guided to approximately 14% in fiscal 2027 as AI systems mix rises</td></tr><tr><td>Active / system</td><td>Dell Infrastructure Solutions Group, quarter operating income</td><td class="num">$7.1 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>AI-Optimized Servers revenue of $22.0 billion, up 291%</td></tr><tr><td>Active / system</td><td>Supermicro, quarter net income</td><td class="num">$1,594 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>GPUs, accelerators and memory inside HPE systems</td><td class="num">Not sized: HPE buys them in; its quarterly report names GPU, SSD and memory supply constraints</td><td>USD</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5, S6, S7, S10, S12. Method: Segment figures from each company&#39;s release; HPE&#39;s quarter ended 31 October 2026, Dell&#39;s third fiscal quarter ended 30 October 2026 and Supermicro&#39;s first fiscal quarter ended 30 September 2026.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Grouped by layer, HPE is growing quickly but from behind. In networking, HPE&#39;s Networking segment grew 12.3% in its fourth fiscal quarter and Data Center Networking 12.1%, against 58.5% for Arista&#39;s total revenue and 43% for Cisco&#39;s networking product revenue in their latest quarters. In AI and enterprise systems, Cloud &amp; AI grew 68.6% and HPE Server 94.7%, against 198% for Dell&#39;s Infrastructure Solutions Group, 291% for Dell&#39;s AI-optimized servers and 298% for Supermicro&#39;s net sales (derived). Profitability ranks differently: Arista&#39;s GAAP operating margin was 44.9% and Dell&#39;s infrastructure group earned 17.0%, close to HPE Cloud &amp; AI&#39;s 18.4%, while Supermicro&#39;s gross margin was 12.7%. Fiscal periods and segment definitions differ, so the comparison is directional. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Hewlett" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Networking&quot;,&quot;active_system&quot;:&quot;AI and enterprise systems&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:18.2,&quot;active_system&quot;:146.4}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter, year-over-year growth in reporting currency. Layers: passive here means networking; active/system means AI and enterprise systems. Fiscal periods and segment definitions differ, so the comparison is not like for like.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Hewlett Packard Enterprise</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 18.2% · Active / system 146.4%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>HPE</td><td>Networking</td><td>$3.1 billion</td><td>USD</td><td class="num">12.3%</td><td>reported</td><td>Fourth fiscal quarter; approximately 10% on a normalized basis including Juniper in both periods</td></tr><tr><td>Passive</td><td>HPE</td><td>Data Center Networking</td><td>$397 million</td><td>USD</td><td class="num">12.1%</td><td>reported</td><td>Fourth fiscal quarter</td></tr><tr><td>Passive</td><td>Arista</td><td>Company</td><td>$3.66 billion</td><td>USD</td><td class="num">58.5%</td><td>reported</td><td>Third quarter of 2026; GAAP operating margin 44.9%</td></tr><tr><td>Passive</td><td>Cisco</td><td>Company</td><td>$18.5 billion</td><td>USD</td><td class="num">24%</td><td>reported</td><td>First fiscal quarter; Networking product revenue up 43%</td></tr><tr><td>Active / system</td><td>HPE</td><td>Cloud &amp; AI</td><td>$11.3 billion</td><td>USD</td><td class="num">68.6%</td><td>reported</td><td>Fourth fiscal quarter</td></tr><tr><td>Active / system</td><td>HPE</td><td>Server</td><td>$8.8 billion</td><td>USD</td><td class="num">94.7%</td><td>reported</td><td>Fourth fiscal quarter</td></tr><tr><td>Active / system</td><td>Dell</td><td>Infrastructure Solutions Group</td><td>$42.0 billion</td><td>USD</td><td class="num">198%</td><td>reported</td><td>Third fiscal quarter; AI-Optimized Servers up 291%</td></tr><tr><td>Active / system</td><td>Supermicro</td><td>Company</td><td>$19.9 billion</td><td>USD</td><td class="num">298%</td><td>reported</td><td>First fiscal quarter; growth derived; gross margin 12.7%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S7, S8, S9, S10, S12. Method: Reported growth from each company&#39;s release. HPE rows are its Networking and Cloud &amp; AI segments and two product lines; Dell is its Infrastructure Solutions Group and AI-Optimized Servers line; Supermicro&#39;s growth is derived from net sales of $19.9 billion against $5.0 billion a year earlier.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage of HPE rose about twelvefold from January to its October peak, and operating news, not share-price commentary, supplied most of the weight.</h2>
+  <p>Faraday&#39;s weighted signal measures tier-weighted coverage of HPE each month. It rose from 5.65 in January to 69.6 in October, about 12.3 times (derived), before easing to 50.45 in November. The first step-up came in June, at 24.5, the month of the second-quarter results; September, at 49.7, carried the third-quarter results and the Networking investor day. Over January to November, operating news supplied 56.6% of the weight (derived) and market commentary 18.3% (derived). <sup class="c"><a href="#s11">S11</a></sup></p>
+  <p>Most of the coverage is secondary: of the 507 distinct headlines from January to November, 390 came from named trade or business publishers, 104 from aggregator or stock-commentary sites and 13 from issuer releases, filings or wires. Market commentary peaked as a share of the weight in May, at 58.2% of a thin month (derived), and took 32.7% of August&#39;s weight (derived). After the fourth-quarter results SiliconANGLE reported that HPE&#39;s stock slid despite record revenue growth and an upbeat forecast; the sources here carry no share-price data, so this briefing does not compare the coverage with the market&#39;s valuation. <sup class="c"><a href="#s11">S11</a> <a href="#s14">S14</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Hewlett" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">10</td><td class="num">5.65</td><td class="num">4.8</td><td class="num">0.25</td><td class="num">0.6</td><td></td></tr><tr><td>2026-02</td><td class="num">6</td><td class="num">4.4</td><td class="num">3.4</td><td class="num">0</td><td class="num">1</td><td></td></tr><tr><td>2026-03</td><td class="num">13</td><td class="num">6.8</td><td class="num">6.05</td><td class="num">0.75</td><td class="num">0</td><td></td></tr><tr><td>2026-04</td><td class="num">9</td><td class="num">5.5</td><td class="num">1.45</td><td class="num">0</td><td class="num">4.05</td><td></td></tr><tr><td>2026-05</td><td class="num">15</td><td class="num">7.3</td><td class="num">3.05</td><td class="num">4.25</td><td class="num">0</td><td></td></tr><tr><td>2026-06</td><td class="num">50</td><td class="num">24.5</td><td class="num">17.4</td><td class="num">6.85</td><td class="num">0.25</td><td>Second-quarter results</td></tr><tr><td>2026-07</td><td class="num">56</td><td class="num">28</td><td class="num">11.8</td><td class="num">7.8</td><td class="num">8.4</td><td></td></tr><tr><td>2026-08</td><td class="num">41</td><td class="num">21.1</td><td class="num">6.15</td><td class="num">6.9</td><td class="num">8.05</td><td></td></tr><tr><td>2026-09</td><td class="num">92</td><td class="num">49.7</td><td class="num">33.15</td><td class="num">9.3</td><td class="num">7.25</td><td>Third-quarter results and Networking investor day</td></tr><tr><td>2026-10</td><td class="num">124</td><td class="num">69.6</td><td class="num">44.8</td><td class="num">6.2</td><td class="num">18.6</td><td></td></tr><tr><td>2026-11</td><td class="num">91</td><td class="num">50.45</td><td class="num">22.35</td><td class="num">7.65</td><td class="num">20.45</td><td>Fourth-quarter results</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S11. Method: Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Component prices turn.</b> Server revenue grew predominantly on higher average selling prices tied to memory and SSD costs. If prices moderate faster than costs and Cloud &amp; AI revenue fell 10% from the fourth-quarter level, with profit falling at the 31.8% incremental margin, quarterly segment earnings would drop from $2,075 million to about $1,717.5 million (estimate), a 17.0% margin; a 20% fall would leave about $1,359.9 million, a 15.1% margin.</p>
+  <p><b>Suppliers stop funding the inventory.</b> Inventory of $14,094 million is carried by $17,358 million of accounts payable. If suppliers shorten terms, or AI customers stretch acceptance timelines further, the $9,413 million rise in payables that funded fiscal 2026 would reverse through operating cash flow and put the guidance of at least $5.5 billion of fiscal 2027 free cash flow at risk.</p>
+  <p><b>Networking orders fail to convert.</b> The networking case rests on orders up 56% in the fourth quarter and a Data Center Networking growth target at a low-to-high 50s percent annual rate through fiscal 2029, against 12.1% revenue growth in that quarter. If supply stays short, or Arista and Cisco keep the AI fabric business, Networking would remain a campus-led Juniper franchise rather than an AI growth engine.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think HPE is a credible second source for AI servers and an emerging AI-networking supplier, but its fiscal 2026 margin gains rode component-price inflation: plan on the Cloud &amp; AI margin falling toward the guided 14%, and judge HPE on whether networking orders and the $10.5 billion AI backlog convert while suppliers keep funding its inventory.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>HPE is a real alternative for rack-scale AI: Vultr placed a $1.2 billion Helios order and HPE&#39;s AI backlog stands at $10.5 billion. But Server revenue is rising mainly on memory-driven price increases, so negotiate component pass-through terms explicitly, and test delivery dates: HPE doubled networking supply commitments because orders outran conversion. <sup class="c"><a href="#s6">S6</a> <a href="#s12">S12</a> <a href="#s5">S5</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>Fiscal 2026 segment earnings rose to $7,629 million and free cash flow to $4,496 million, but the 18.4% Cloud &amp; AI margin is guided back to about 14%. The balance-sheet point to watch is inventory of $14,094 million funded by $17,358 million of payables: if suppliers tighten terms, that funding reverses through operating cash flow. <sup class="c"><a href="#s1">S1</a> <a href="#s12">S12</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>HPE now competes across the whole AI rack, from servers and storage to QFX switching and PTX routing. Arista grew 58.5% against 12.1% for HPE Data Center Networking, but HPE targets growth in that line at a low-to-high 50s percent annual rate through fiscal 2029 and bundles networking into Helios, so expect price pressure wherever switching is sold with the rack. <sup class="c"><a href="#s1">S1</a> <a href="#s9">S9</a> <a href="#s6">S6</a> <a href="#s13">S13</a></sup></p></div>
+  </div>
+  <p class="basis col">Fourth-quarter fiscal 2026 Cloud &amp; AI revenue up 68.6% at an 18.4% operating margin; Server growth driven predominantly by higher average selling prices tied to memory and SSD costs; fiscal 2027 Cloud &amp; AI margin guided to approximately 14%; inventory of $14,094 million against accounts payable of $17,358 million. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Early March 2027, first-quarter fiscal 2027 results (est.)</span><div>Whether revenue lands in the $14.0 billion to $14.6 billion range HPE guided, and whether the Cloud &amp; AI operating margin begins the guided decline from 18.4%. <sup class="c"><a href="#s1">S1</a> <a href="#s12">S12</a></sup></div></li>
+    <li><span class="when">Early June 2027, second-quarter fiscal 2027 results (est.)</span><div>Whether inventory falls from $14,094 million without the payables that fund it unwinding, and whether Networking orders, up 56% in the fourth quarter of fiscal 2026, convert into the high-teens to low-20s percent revenue growth guided for fiscal 2027. <sup class="c"><a href="#s1">S1</a> <a href="#s12">S12</a></sup></div></li>
+    <li><span class="when">Fiscal 2027, Helios deliveries (est.)</span><div>Revenue recognition on the $1.2 billion Vultr order for AMD Helios racks, HPE&#39;s first for the system, and further Helios networking tray orders beyond the $200 million already booked. <sup class="c"><a href="#s6">S6</a> <a href="#s13">S13</a></sup></div></li>
+    <li><span class="when">End of fiscal 2028, Juniper synergies</span><div>Delivery of $800 million in annual run-rate Juniper cost synergies, up from an earlier target of at least $600 million, the support for the guided mid-to-high 20s percent Networking margin. <sup class="c"><a href="#s6">S6</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm">HPE fiscal 2026 fourth quarter results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-23</td><td><span class="tier v">VRF</span></td><td>Fourth-quarter and full-year fiscal 2026 results, segment data, balance sheet, cash flows, free cash flow, guidance and buyback</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1645590/000164559026000078/ex-991x922026x8k.htm">HPE fiscal 2026 third quarter results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-02</td><td><span class="tier v">VRF</span></td><td>Third-quarter fiscal 2026 and 2025 results, segment data and record backlog comment</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1645590/000164559026000052/ex-991x612026x8k.htm">HPE fiscal 2026 second quarter results release (Form 8-K exhibit 99.1)</a></td><td>2026-06-01</td><td><span class="tier v">VRF</span></td><td>Second-quarter fiscal 2026 and 2025 results, segment data and the H3C stake sale</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1645590/000164559026000028/ex-991x392026x8k.htm">HPE fiscal 2026 first quarter results release (Form 8-K exhibit 99.1)</a></td><td>2026-03-09</td><td><span class="tier v">VRF</span></td><td>First-quarter fiscal 2026 and 2025 results, segment data and orders comment</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1645590/000164559026000080/hpe-20260731.htm">HPE quarterly report for the period ended 31 July 2026 (Form 10-Q)</a></td><td>2026-09-03</td><td><span class="tier v">VRF</span></td><td>Supply constraints, inventory drivers, legacy-priced contracts, Server price drivers, segment detail and working capital metrics</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1645590/000164559026000084/hpenetworkinginvestorday20.htm">HPE Networking Investor Day release (Form 8-K exhibit 99.1)</a></td><td>2026-09-30</td><td><span class="tier v">VRF</span></td><td>Networking growth and margin targets, Juniper synergies, supply commitments and the Vultr Helios order</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm">Dell Technologies third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-24</td><td><span class="tier v">VRF</span></td><td>Infrastructure Solutions Group results, AI orders and AI backlog</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/858877/000085887726000170/exhibit991pressrelease-q1f.htm">Cisco first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>Revenue growth and Networking product growth</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1596532/000159653226000252/ex991q326-earningsrelease.htm">Arista Networks third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Revenue growth, operating margin and rack-scale architectures</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/exhibit991_20260930.htm">Supermicro first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Net sales, gross margin and net income</td></tr>
+    <tr id="s11"><td>S11</td><td>Faraday evidence pack for Hewlett Packard Enterprise, weighted signal computation</td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity and headline counts</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://convergedigest.com/hpe-q4-fy2026-ai-networking-results/">Converge Digest: HPE Q4 revenue climbs 50% as AI backlog reaches $10.5 billion</a></td><td>2026-11-24</td><td><span class="tier">SRC</span></td><td>AI orders and backlog, networking orders, fiscal 2027 Cloud &amp; AI margin and growth outlook, Neri&#39;s on-premises comment</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://convergedigest.com/hpe-networking-investor-day-ai-growth-scale-up/">Converge Digest: HPE targets 50%+ Data Center Networking growth as AI orders top $3 billion</a></td><td>2026-10-01</td><td><span class="tier">SRC</span></td><td>Networks for AI orders, Helios architecture and networking opportunity, AI networking portfolio</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://siliconangle.com/2026/11/23/hpes-stock-slides-despite-record-revenue-growth-and-upbeat-forecast/">SiliconANGLE: HPE&#39;s stock slides despite record revenue growth and upbeat forecast</a></td><td>2026-11-23</td><td><span class="tier">SRC</span></td><td>Market reaction to the fourth-quarter results</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>14</b><span>sources cited</span></div>
+    <div><b>11</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>507</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">31.8% = (2075 - 620) / (11257 - 6676) (inputs: 2,075 S1, 620 S1, 11,257 S1, 6,676 S1); $1,455 million = 2075 - 620 (inputs: 2,075 S1, 620 S1); $4,581 million = 11257 - 6676 (inputs: 11,257 S1, 6,676 S1); 56.6% = (1539 - 504) / (9042 - 7212) (inputs: 1,539 S2, 504 S2, 9,042 S2, 7,212 S2); 40.8% = (5213 - 2085) / (34340 - 26670) (inputs: 5,213 S1, 2,085 S1, 34,340 S1, 26,670 S1); $7,670 million = 34340 - 26670 (inputs: 34,340 S1, 26,670 S1); 19.5% = (2533 - 1594) / (11345 - 6536) (inputs: 2,533 S1, 1,594 S1, 11,345 S1, 6,536 S1); 11.1% = (675 - 638) / (3056 - 2722) (inputs: 675 S1, 638 S1, 3,056 S1, 2,722 S1); $2,016 million = 2704 - 688 (inputs: 2,704 S1, 688 S1); 4.31% = (2704 - 688) / 46739 (inputs: 2,704 S1, 688 S1, 46,739 S1); 5.58% = (2292 - 380) / 34296 (inputs: 2,292 S1, 380 S1, 34,296 S1); 5.79% = 2704 / 46739 (inputs: 2,704 S1, 46,739 S1); 6.68% = 2292 / 34296 (inputs: 2,292 S1, 34,296 S1); 1.28 times = 3456 / 2704 (inputs: 3,456 S1, 2,704 S1); 1.23 times = 17358 / 14094 (inputs: 17,358 S1, 14,094 S1); 1.13 times = 9413 / 8308 (inputs: 9,413 S1, 8,308 S1); 0.41 times = 5736 / 14094 (inputs: 5,736 S1, 14,094 S1); $40,513 million = (27621 + 15000 + 3645 - 5753) (inputs: 27,621 S1, 15,000 S1, 3,645 S1, 5,753 S1); $41,346 million = (24754 + 17756 + 4609 - 5773) (inputs: 24,754 S1, 17,756 S1, 4,609 S1, 5,773 S1); ~18.8% = 7629 / (27621 + 15000 + 3645 - 5753) (inputs: 7,629 S1, 27,621 S1, 15,000 S1, 3,645 S1, 5,753 S1); ~8.8% = 3650 / (24754 + 17756 + 4609 - 5773) (inputs: 3,650 S1, 24,754 S1, 17,756 S1, 4,609 S1, 5,773 S1); ~27.8% = (7629 - 3650) / (12278 + 2704 - 688) (inputs: 7,629 S1, 3,650 S1, 12,278 S1, 2,704 S1, 688 S1); 12.6 times = 132.3 / 10.5 (inputs: $132.3 billion S7, $10.5 billion S12); 76.3% = 2075 / 2721 (inputs: 2,075 S1, 2,721 S1); 24.8% = 675 / 2721 (inputs: 675 S1, 2,721 S1); 3.4 times = 7.1 / (2075 / 1000) (inputs: $7.1 billion S7, 2,075 S1); 5.0 times = 29212 / 5825 (inputs: 29,212 S1, 5,825 S1); 298% = (19.9 - 5.0) / 5.0 (inputs: $19.9 billion S10, $5.0 billion S10); 12.3 times = 69.6 / 5.65 (inputs: 69.6 S11, 5.65 S11); 56.6% = (4.8 + 3.4 + 6.05 + 1.45 + 3.05 + 17.4 + 11.8 + 6.15 + 33.15 + 44.8 + 22.35) / (5.65 + 4.4 + 6.8 + 5.5 + 7.3 + 24.5 + 28 + 21.1 + 49.7 + 69.6 + 50.45) (inputs: 1.45 S11, 11.8 S11, 17.4 S11, 22.35 S11, 3.05 S11, 3.4 S11, 33.15 S11, 4.8 S11, 44.8 S11, 6.05 S11, 6.15 S11, 21.1 S11, 24.5 S11, 28 S11, 4.4 S11, 49.7 S11, 5.5 S11, 5.65 S11, 50.45 S11, 6.8 S11, 69.6 S11, 7.3 S11); 18.3% = (0.25 + 0 + 0.75 + 0 + 4.25 + 6.85 + 7.8 + 6.9 + 9.3 + 6.2 + 7.65) / (5.65 + 4.4 + 6.8 + 5.5 + 7.3 + 24.5 + 28 + 21.1 + 49.7 + 69.6 + 50.45) (inputs: 0.25 S11, 0.75 S11, 4.25 S11, 6.2 S11, 6.85 S11, 6.9 S11, 7.65 S11, 7.8 S11, 9.3 S11, 21.1 S11, 24.5 S11, 28 S11, 4.4 S11, 49.7 S11, 5.5 S11, 5.65 S11, 50.45 S11, 6.8 S11, 69.6 S11, 7.3 S11); 58.2% = 4.25 / 7.3 (inputs: 4.25 S11, 7.3 S11); 32.7% = 6.9 / 21.1 (inputs: 6.9 S11, 21.1 S11); $10,131.3 million = 11257 * 0.9 (inputs: 11,257 S1); $1,717.5 million = 2075 - 11257 * 0.1 * (2075 - 620) / (11257 - 6676) (inputs: 2,075 S1, 620 S1, 11,257 S1, 6,676 S1); 17.0% (est.) = (2075 - 11257 * 0.1 * (2075 - 620) / (11257 - 6676)) / (11257 * 0.9) (inputs: 2,075 S1, 620 S1, 11,257 S1, 6,676 S1); $9,005.6 million = 11257 * 0.8 (inputs: 11,257 S1); $1,359.9 million = 2075 - 11257 * 0.2 * (2075 - 620) / (11257 - 6676) (inputs: 2,075 S1, 620 S1, 11,257 S1, 6,676 S1); 15.1% (est.) = (2075 - 11257 * 0.2 * (2075 - 620) / (11257 - 6676)) / (11257 * 0.8) (inputs: 2,075 S1, 620 S1, 11,257 S1, 6,676 S1); $44,642 million = 34340 * 1.3 (inputs: 34,340 S1); $6,249.9 million = 34340 * 1.3 * 0.14 (inputs: 34,340 S1, 14% S12); $14,094 million = 14094 (inputs: 14,094 S1); $17,358 million = 17358 (inputs: 17,358 S1); $200 million = 200 (inputs: 200 S1); $46,739 million = 46739 (inputs: 46,739 S1); $34,296 million = 34296 (inputs: 34,296 S1); $1,817 million = 1817 (inputs: 1,817 S1); $175 million = 175 (inputs: 175 S1); $4,433 million = 4433 (inputs: 4,433 S1); $57 million = 57 (inputs: 57 S1); $6,334 million = 6334 (inputs: 6,334 S3); $7,707 million = 7707 (inputs: 7,707 S2); $9,042 million = 9042 (inputs: 9,042 S1); $11,257 million = 11257 (inputs: 11,257 S1); $645 million = 645 (inputs: 645 S3); $954 million = 954 (inputs: 954 S2); $1,539 million = 1539 (inputs: 1,539 S1); $2,075 million = 2075 (inputs: 2,075 S1); $8,790 million = 8790 (inputs: 8,790 S1); $1,480 million = 1480 (inputs: 1,480 S1); $3,183 million = 3183 (inputs: 3,183 S5); $1,677 million = 1677 (inputs: 1,677 S5); $11,345 million = 11345 (inputs: 11,345 S1); $6,536 million = 6536 (inputs: 6,536 S1); $2,533 million = 2533 (inputs: 2,533 S1); $1,594 million = 1594 (inputs: 1,594 S1); $3,236 million = 3236 (inputs: 3,236 S1); $1,026 million = 1026 (inputs: 1,026 S1); $1,543 million = 1543 (inputs: 1,543 S1); $722 million = 722 (inputs: 722 S1); $7,629 million = 7629 (inputs: 7,629 S1); $3,650 million = 3650 (inputs: 3,650 S1); $2,704 million = 2704 (inputs: 2,704 S1); $688 million = 688 (inputs: 688 S1); $3,456 million = 3456 (inputs: 3,456 S1); $1,237 million = 1237 (inputs: 1,237 S1); $5,825 million = 5825 (inputs: 5,825 S1); $6,002 million = 6002 (inputs: 6,002 S1); $6,352 million = 6352 (inputs: 6,352 S1); $7,731 million = 7731 (inputs: 7,731 S1); $9,413 million = 9413 (inputs: 9,413 S1); $8,308 million = 8308 (inputs: 8,308 S1); $5,736 million = 5736 (inputs: 5,736 S1); $12,278 million = 12278 (inputs: 12,278 S1); $397 million = 397 (inputs: 397 S1); $893 million = 893 (inputs: 893 S1); $29,212 million = 29212 (inputs: 29,212 S1); $2,721 million = 2721 (inputs: 2,721 S1); $675 million = 675 (inputs: 675 S1); $6,566 million = 6566 (inputs: 6,566 S1); $4,496 million = 4496 (inputs: 4,496 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_852f8601626f44eb","title":"Hewlett Packard Enterprise: AI racks at component-cycle margins","subtitle":"Server sales nearly doubled and Juniper made Networking a second profit engine; part of the margin came from component prices that HPE expects to fade in fiscal 2027.","punchline":"For buyers and rivals, HPE's AI server boom is a component-price story as much as a volume one: its Cloud & AI margin hit 18.4%, and management already guides it back toward 14% in fiscal 2027.","tier":"standard","as_of":"2026-12-03","byline":"Faraday Intelligence","thesis":"HPE has become a volume supplier of AI servers and of the networks that connect them. In the fourth quarter of fiscal 2026 its Cloud & AI revenue rose 68.6% to $11.3 billion and the segment's operating margin roughly doubled to 18.4%, helped by memory-driven price increases, while the Juniper-built Networking segment earned 22.1%. The risk sits in working capital: inventory reached $14,094 million, carried by $17,358 million of supplier payables.","logo":null,"tiles":[{"value":"$10.5 billion","label":"Combined AI Systems and Networks for AI backlog at the end of October 2026, after $5.7 billion of AI orders in the fourth quarter","cites":["S12"]},{"value":"68.6%","label":"Cloud & AI revenue growth in the fourth quarter of fiscal 2026, to $11.3 billion; Server revenue up 94.7% to $8.8 billion","cites":["S1"]},{"value":"31.8%","label":"Cloud & AI incremental operating margin, fourth quarter against a year earlier (derived: $1,455 million on $4,581 million)","cites":["S1"]},{"value":"1.23 times","label":"Accounts payable over inventory at the end of fiscal 2026 (derived: $17,358 million against $14,094 million): suppliers fund the inventory build","cites":["S1"]}],"sections":[{"heading":"The demand evidence","kicker":"HPE's AI order book is real but a fraction of its largest server rival's, and its networking orders are now growing far faster than networking revenue.","paragraphs":[{"text":"HPE booked $5.7 billion of AI orders in the fourth quarter of fiscal 2026 and ended October with $10.5 billion of combined AI Systems and Networks for AI backlog, the largest backlog in its history, according to Converge Digest's account of the results. HPE's own releases are less specific: in September its chief financial officer said the order backlog was at a record level, and in March chief executive Antonio Neri reported orders increasing double digits year over year across all segments. The gap with the largest server rival is wide: Dell ended its third fiscal quarter with a $132.3 billion AI backlog after booking $60.2 billion of orders, about 12.6 times HPE's AI backlog (derived).","cites":["S12","S2","S4","S7"]},{"text":"Networking is where orders run furthest ahead of revenue. Networking orders rose 56% in the fourth quarter against revenue growth of 12.3%, with routing orders more than doubling; on a normalized basis that includes Juniper Networks in both periods, Networking revenue increased approximately 10% and orders more than 30%. At its September Networking investor day HPE said third-quarter networking orders were growing 3.5 times faster than revenue, and raised its cumulative Networks for AI order outlook for fiscal 2025 and fiscal 2026 to more than $3 billion.","cites":["S1","S12","S13"]},{"text":"The first rack-scale order is in hand. On 30 September 2026 HPE announced a $1.2 billion order from Vultr, which it describes as the world's largest privately-held cloud infrastructure company, for AMD Helios AI Rack by HPE systems, its first order for the system. Each Helios rack carries six HPE Juniper Networking scale-up switch trays connecting 72 AMD Instinct GPUs, and HPE puts the Helios networking opportunity at more than $1 billion over the next two years, with networking tray orders already exceeding $200 million. None of these figures is a take-or-pay commitment, and the releases used here disclose no remaining performance obligation, so the backlog cannot be tested against contracted minimums.","cites":["S6","S13"]},{"text":"Supply, not demand, is the binding constraint. HPE's quarterly report describes constraints on GPUs, accelerated processing units, SSDs and other memory components, caused by a worldwide memory shortage tied to the rapid expansion of AI data centers, and expects them to persist in the medium term. To convert networking orders HPE doubled its quarter-over-quarter networking supply purchase commitments in the third quarter, then raised them by more than 25% sequentially in the fourth.","cites":["S5","S6","S12"]}]},{"heading":"The numbers","kicker":"Fourth-quarter revenue rose 50% to $14.5 billion; Cloud & AI supplied about three-quarters of segment profit as server prices climbed with memory costs.","paragraphs":[{"text":"Revenue was $14.5 billion in the fourth quarter of fiscal 2026, which ended on 31 October, up 50 percent, and $46,739 million for the year, up 36.3 percent from $34,296 million. Net earnings attributable to HPE were $1,817 million in the quarter against $175 million a year earlier, and $4,433 million for the year against $57 million. GAAP gross margin was 38.0%, up 450 basis points from a year earlier but down 210 basis points sequentially, and GAAP operating margin was 13.4%.","cites":["S1"]},{"text":"Cloud & AI, the segment that since fiscal 2026 combines HPE's server, storage and financial services businesses, drove the acceleration. Its revenue fell 2.7 percent in the first quarter of fiscal 2026 to $6,334 million, then rose to $7,707 million, $9,042 million and $11,257 million over the next three quarters, while its earnings before taxes climbed from $645 million to $954 million, $1,539 million and $2,075 million. Its operating profit margin moved from 10.2% to 12.4%, 17.0% and 18.4% across the year. In the fourth quarter Server revenue was $8,790 million, up 94.7 percent, and Storage $1,480 million, up 33.8 percent.","cites":["S1","S2","S3","S4"]},{"text":"HPE's own filing says much of that growth is price. In the third quarter Server net revenue increased 35.3% predominantly due to an increase in the average selling price, which was primarily driven by commodity price increases, especially memory and SSDs. Cloud & AI gross profit rose to $3,183 million from $1,677 million on a favorable mix of higher-margin revenues. The same filing warns that contracts negotiated at prices prior to the recent escalation of component costs have resulted in lower margins than expected, and will continue to weigh on margins in the near term.","cites":["S5"]},{"text":"Networking is the second engine, and it was built by acquisition. Fiscal 2026 Networking revenue was $11,345 million against $6,536 million, and its earnings before taxes $2,533 million against $1,594 million; HPE's quarterly report attributes the increase primarily to revenue from Juniper Networks. Within the segment, Routing grew to $3,236 million from $1,026 million and Data Center Networking to $1,543 million from $722 million. Organic momentum is slower: fourth-quarter Networking revenue rose 12.3% to $3.1 billion, and its operating margin slipped to 22.1% from 23.4%.","cites":["S1","S5"]}]},{"heading":"Unit economics: a 31.8% incremental margin, funded by suppliers","kicker":"Each extra dollar of Cloud & AI revenue earned about 32 cents of segment profit in the fourth quarter and HPE spends little on plant; the capital it does tie up is inventory, and its suppliers are carrying it.","paragraphs":[{"text":"The increment is profitable. Cloud & AI earnings before taxes rose $1,455 million on $4,581 million of extra fourth-quarter revenue, an incremental margin of 31.8% (derived); the third-quarter figure was 56.6% (derived), and for the full year it was 40.8% (derived) on $7,670 million of extra revenue. Networking's full-year incremental margin was 19.5% (derived), diluted by acquired costs, and its fourth-quarter figure 11.1% (derived). Total segment earnings from operations rose to $7,629 million from $3,650 million, lifting the segment operating profit margin to 16.3% from 10.6%.","cites":["S1","S2"]},{"text":"Capital intensity is low and falling. HPE invested $2,704 million in property, plant and equipment and software assets in fiscal 2026 and received $688 million from selling property, so net capital expenditure was $2,016 million (derived), 4.31% of revenue (derived) against 5.58% in fiscal 2025 (derived); on a gross basis the ratio fell to 5.79% from 6.68% (derived). Depreciation and amortization of $3,456 million, which includes $1,237 million of intangible amortization, was 1.28 times gross capital spending (derived), and net property, plant and equipment fell to $5,825 million from $6,002 million.","cites":["S1"]},{"text":"Working capital is where the capital goes. Inventory rose to $14,094 million from $6,352 million, and the quarterly report gives the reasons: frequent component part updates, customers transitioning to the next generation of GPUs, buying supply ahead of demand, and longer customer acceptance timelines on AI-related orders. Days of supply in inventory reached 145 at the end of July against 89 at the start of the fiscal year. Suppliers funded it. Accounts payable rose to $17,358 million from $7,731 million, 1.23 times inventory (derived), and in the cash flow statement the $9,413 million rise in payables covered the $8,308 million inventory outflow 1.13 times (derived). Customers pre-fund little: deferred revenue was $5,736 million, 0.41 times inventory (derived).","cites":["S1","S5"]},{"text":"Returns improved on a smaller capital base. On Faraday's estimate, invested capital, total equity plus debt less cash, was $40,513 million at the end of fiscal 2026 against $41,346 million a year earlier, and segment earnings before taxes returned about 18.8% on it, against about 8.8% in fiscal 2025 (estimates; pre-tax, before unallocated corporate costs). Set against the $12,278 million HPE paid for business acquisitions in fiscal 2025, the year it bought Juniper Networks, plus fiscal 2026 net capital expenditure, the rise in segment earnings is an incremental pre-tax return of about 27.8% (estimate). No cost of capital appears in the sources, so this briefing makes no accretion claim.","cites":["S1"]}]},{"heading":"Capacity and the value chain","kicker":"HPE plays from the server tray to the data center interconnect, with AI servers, rack-scale Helios systems, storage, switching and routing, but not in the halls, the power plant or the accelerators themselves.","paragraphs":[{"text":"HPE's data center footprint is the equipment inside the hall. Server revenue of $8.8 billion and Storage of $1.5 billion in the fourth quarter sit in Cloud & AI; Data Center Networking, at $397 million, and Routing, at $893 million, sit in Networking. The Juniper portfolio extends HPE's reach across the AI cluster: QFX switching for scale-out fabrics, QFX-based networking for the AMD Helios scale-up fabric, PTX routing for data center interconnect, and MX routing for the AI on-ramp and the data center edge.","cites":["S1","S13"]},{"text":"Rack-scale systems are the new step. For Helios, HPE combines Juniper-derived networking with its own rack-scale engineering, compute and direct liquid cooling, and supports UALink over Ethernet inside the rack. That moves HPE from selling servers into selling the integrated rack, a market Dell and Supermicro already serve at scale, and one where Arista has launched open, standards-based rack-scale architectures for scale-up and scale-out AI networks.","cites":["S13","S7","S9","S10"]},{"text":"HPE owns little of the physical capacity. Net property, plant and equipment of $5,825 million compares with $29,212 million of goodwill and intangible assets, about 5.0 times as much (derived). The accelerators and memory inside an AI rack are bought in, which is why the supply-chain section of the quarterly report names GPUs, SSDs and memory as constraints. The opportunity Neri describes is on-premises: “After nearly two decades of workloads migrating to the public cloud, AI has created new economic and operational reasons to expand on-premises and private cloud infrastructure.”","cites":["S1","S5","S12"]}]},{"heading":"The wallet: what each layer earns","kicker":"","paragraphs":[{"text":"In the fourth quarter Cloud & AI earned $2,075 million of HPE's $2,721 million of total segment earnings from operations, 76.3% (derived), and Networking $675 million, 24.8% (derived); Networking's operating margin of 22.1% is still higher than Cloud & AI's 18.4%. The AI hardware layer is much larger at the leader: Dell's Infrastructure Solutions Group earned operating income of $7.1 billion in its third fiscal quarter, about 3.4 times HPE's Cloud & AI segment earnings (derived), at a 17.0% margin.","cites":["S1","S7"]},{"text":"Value is shifting inside the rack. HPE's management said favorable pricing helped offset sharp increases in memory and other component costs, but a larger mix of AI systems and moderating price increases are expected to lower the Cloud & AI operating margin to approximately 14% in fiscal 2027, even as segment revenue is projected to grow 30% to 40%. Networking is guided the other way, to an operating margin in the mid-to-high 20s percent range from fiscal 2027 through fiscal 2029, helped by an expected $800 million of annual run-rate Juniper cost synergies by the end of fiscal 2028.","cites":["S12","S6"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"Grouped by layer, HPE is growing quickly but from behind. In networking, HPE's Networking segment grew 12.3% in its fourth fiscal quarter and Data Center Networking 12.1%, against 58.5% for Arista's total revenue and 43% for Cisco's networking product revenue in their latest quarters. In AI and enterprise systems, Cloud & AI grew 68.6% and HPE Server 94.7%, against 198% for Dell's Infrastructure Solutions Group, 291% for Dell's AI-optimized servers and 298% for Supermicro's net sales (derived). Profitability ranks differently: Arista's GAAP operating margin was 44.9% and Dell's infrastructure group earned 17.0%, close to HPE Cloud & AI's 18.4%, while Supermicro's gross margin was 12.7%. Fiscal periods and segment definitions differ, so the comparison is directional.","cites":["S1","S7","S8","S9","S10"]}]},{"heading":"Market dynamics","kicker":"Coverage of HPE rose about twelvefold from January to its October peak, and operating news, not share-price commentary, supplied most of the weight.","paragraphs":[{"text":"Faraday's weighted signal measures tier-weighted coverage of HPE each month. It rose from 5.65 in January to 69.6 in October, about 12.3 times (derived), before easing to 50.45 in November. The first step-up came in June, at 24.5, the month of the second-quarter results; September, at 49.7, carried the third-quarter results and the Networking investor day. Over January to November, operating news supplied 56.6% of the weight (derived) and market commentary 18.3% (derived).","cites":["S11"]},{"text":"Most of the coverage is secondary: of the 507 distinct headlines from January to November, 390 came from named trade or business publishers, 104 from aggregator or stock-commentary sites and 13 from issuer releases, filings or wires. Market commentary peaked as a share of the weight in May, at 58.2% of a thin month (derived), and took 32.7% of August's weight (derived). After the fourth-quarter results SiliconANGLE reported that HPE's stock slid despite record revenue growth and an upbeat forecast; the sources here carry no share-price data, so this briefing does not compare the coverage with the market's valuation.","cites":["S11","S14"]}]}],"figures":[{"type":"agreements_timeline","title":"Orders, commitments and capital moves, fiscal 2026","caption":"Each row starts in the month or quarter HPE disclosed it. Values are as disclosed; the Vultr order is the only customer order named, and none is a take-or-pay commitment.","cites":["S1","S3","S6","S12"],"rows":[{"who":"H3C stake sale completed","date":"2026-05","value":"Approximately $1.357 billion cash proceeds","note":"Remaining 19% stake; about $3.5 billion pretax consideration in total","start":null,"end":null,"kind":"divestiture"},{"who":"Networking supply purchase commitments","date":"2026-Q3","value":"Doubled quarter over quarter","note":"Raised by more than 25% sequentially in the fourth quarter","start":null,"end":null,"kind":"supply"},{"who":"Vultr order for AMD Helios AI Rack by HPE systems","date":"2026-09","value":"$1.2 billion","note":"HPE's first order for the system","start":null,"end":null,"kind":"contract"},{"who":"Juniper Networks cost synergy target raised","date":"2026-09","value":"$800 million annual run-rate savings by the end of fiscal 2028","note":"Up from at least $600 million","start":null,"end":null,"kind":"synergy"},{"who":"Additional share repurchase authorization","date":"2026-11","value":"$5 billion","note":"Total authorization approximately $7.3 billion; at least 75% of fiscal 2027 free cash flow to be returned","start":null,"end":null,"kind":"capital_return"}]},{"type":"financials","title":"Cloud & AI revenue and earnings before taxes, by quarter","caption":"$ millions, as reported in each quarter's results release (segment information, recast for the fiscal 2026 segment change). Fiscal years end on 31 October.","labels":{"series":{"sales":"Cloud & AI revenue","net_income":"Cloud & AI earnings before taxes"},"margin":"segment operating margin"},"cites":["S1","S2","S3","S4"],"rows":[{"period":"Q1 FY25","sales":6511,"net_income":547},{"period":"Q2 FY25","sales":6271,"net_income":414},{"period":"Q3 FY25","sales":7212,"net_income":504},{"period":"Q4 FY25","sales":6676,"net_income":620},{"period":"Q1 FY26","sales":6334,"net_income":645},{"period":"Q2 FY26","sales":7707,"net_income":954},{"period":"Q3 FY26","sales":9042,"net_income":1539},{"period":"Q4 FY26","sales":11257,"net_income":2075}]},{"type":"unit_economics_bridge","title":"From margin to capital: the Cloud & AI unit economics bridge","caption":"Left: Cloud & AI operating margin on the base, on the increment and blended, fourth quarters. Centre: fiscal 2026 net capital expenditure against operating cash flow. Right: Cloud & AI earnings before taxes under three scenarios (estimates).","method":"Segment revenue and earnings before taxes from the fourth-quarter fiscal 2026 release; net capital expenditure is investment in property, plant and equipment and software assets less proceeds from property sales. Absorption scenarios move segment earnings at the fourth-quarter incremental margin of 31.8%, or apply the fiscal 2027 margin of about 14% reported by Converge Digest.","labels":{"funding":"Operating cash flow, fiscal 2026","series":{"sales":"Cloud & AI revenue","net_income":"Cloud & AI earnings before taxes"},"margin":"segment operating margin"},"cites":["S1"],"rows":[{"panel":"margin","label":"Q4 fiscal 2025, base","value":"9.3%","kind":"reported"},{"panel":"margin","label":"Year-over-year increment","value":"31.8%","kind":"derived"},{"panel":"margin","label":"Q4 fiscal 2026, blended","value":"18.4%","kind":"reported"},{"panel":"capital","role":"capex","label":"Net capital expenditure, fiscal 2026","value":"$2,016 million","kind":"derived"},{"panel":"capital","role":"funding","label":"Net cash provided by operating activities, fiscal 2026","value":"$6,566 million","kind":"reported"},{"panel":"absorption","label":"Q4 fiscal 2026, actual","sales":"$11,257 million","net_income":"$2,075 million","margin":"18.4%","kind":"reported"}]},{"type":"where_they_play","title":"Where HPE plays on a data center campus","caption":"HPE sells servers, rack-scale systems, storage and Juniper networking into the hall; it owns no shells or power plant and buys in its GPUs and memory. Financial Services and GreenLake run across the layers and are not drawn.","cites":["S1","S6","S13"],"rows":[{"area":"compute","role":"plays","label":"AI and enterprise servers","note":"Server revenue $8.8 billion in the fourth quarter of fiscal 2026, up 94.7%."},{"area":"rack_row","role":"plays","label":"AMD Helios AI Rack by HPE","note":"Rack-scale system with HPE scale-up switch trays linking 72 AMD Instinct GPUs; first order $1.2 billion from Vultr."},{"area":"storage","role":"plays","label":"HPE Storage","note":"$1.5 billion in the fourth quarter, up 33.8%."},{"area":"main_distribution","role":"plays","label":"Data Center Networking (QFX switching)","note":"$397 million in the fourth quarter, up 12.1%."},{"area":"campus_backbone","role":"plays","label":"Routing (PTX and MX)","note":"$893 million in the fourth quarter, up 10.1%; data center interconnect and AI on-ramp."},{"area":"cooling","role":"plays","label":"Direct liquid cooling in rack-scale systems","note":"Part of HPE's rack-scale engineering for Helios."},{"area":"power_train","role":"adjacent","label":"Power and electrical plant","note":"Supplied by others."},{"area":"building_shell","role":"adjacent","label":"Data halls and shells","note":"Not an HPE business: net property, plant and equipment of $5,825 million."}]},{"type":"profit_pool","title":"Where the profit sits, and what the shift to rack-scale AI systems changes","caption":"Latest reported quarter, USD. HPE rows are segment earnings before taxes; Dell is segment operating income; Supermicro is net income. In this briefing the passive layer is networking, active/system is AI and enterprise systems, and compute is the accelerators and memory HPE buys in, which no source here sizes.","method":"Segment figures from each company's release; HPE's quarter ended 31 October 2026, Dell's third fiscal quarter ended 30 October 2026 and Supermicro's first fiscal quarter ended 30 September 2026.","labels":{"layers":{"passive":"Networking","active_system":"AI and enterprise systems","compute":"Accelerators and memory"},"shift":"rack-scale AI systems"},"cites":["S1","S5","S6","S7","S10","S12"],"rows":[{"layer":"passive","item":"HPE Networking, quarter earnings before taxes","value":"$675 million","unit":"USD","kind":"reported","cpo_effect":"Networking orders rose 56% against 12.3% revenue growth; Helios bundles HPE switch trays into each AI rack"},{"layer":"active_system","item":"HPE Cloud & AI, quarter earnings before taxes","value":"$2,075 million","unit":"USD","kind":"reported","cpo_effect":"Margin of 18.4% lifted by memory-driven price increases; guided to approximately 14% in fiscal 2027 as AI systems mix rises"},{"layer":"active_system","item":"Dell Infrastructure Solutions Group, quarter operating income","value":"$7.1 billion","unit":"USD","kind":"reported","cpo_effect":"AI-Optimized Servers revenue of $22.0 billion, up 291%"},{"layer":"active_system","item":"Supermicro, quarter net income","value":"$1,594 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"GPUs, accelerators and memory inside HPE systems","value":"Not sized: HPE buys them in; its quarterly report names GPU, SSD and memory supply constraints","unit":"USD","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter, year-over-year growth in reporting currency. Layers: passive here means networking; active/system means AI and enterprise systems. Fiscal periods and segment definitions differ, so the comparison is not like for like.","method":"Reported growth from each company's release. HPE rows are its Networking and Cloud & AI segments and two product lines; Dell is its Infrastructure Solutions Group and AI-Optimized Servers line; Supermicro's growth is derived from net sales of $19.9 billion against $5.0 billion a year earlier.","labels":{"layers":{"passive":"Networking","active_system":"AI and enterprise systems"}},"cites":["S1","S7","S8","S9","S10","S12"],"rows":[{"company":"HPE","segment":"Networking","layer":"passive","currency":"USD","growth":12.3,"growth_basis":"reported","revenue":"$3.1 billion","note":"Fourth fiscal quarter; approximately 10% on a normalized basis including Juniper in both periods"},{"company":"HPE","segment":"Data Center Networking","layer":"passive","currency":"USD","growth":12.1,"growth_basis":"reported","revenue":"$397 million","note":"Fourth fiscal quarter"},{"company":"Arista","segment":"Company","layer":"passive","currency":"USD","growth":58.5,"growth_basis":"reported","revenue":"$3.66 billion","note":"Third quarter of 2026; GAAP operating margin 44.9%"},{"company":"Cisco","segment":"Company","layer":"passive","currency":"USD","growth":24,"growth_basis":"reported","revenue":"$18.5 billion","note":"First fiscal quarter; Networking product revenue up 43%"},{"company":"HPE","segment":"Cloud & AI","layer":"active_system","currency":"USD","growth":68.6,"growth_basis":"reported","revenue":"$11.3 billion","note":"Fourth fiscal quarter"},{"company":"HPE","segment":"Server","layer":"active_system","currency":"USD","growth":94.7,"growth_basis":"reported","revenue":"$8.8 billion","note":"Fourth fiscal quarter"},{"company":"Dell","segment":"Infrastructure Solutions Group","layer":"active_system","currency":"USD","growth":198,"growth_basis":"reported","revenue":"$42.0 billion","note":"Third fiscal quarter; AI-Optimized Servers up 291%"},{"company":"Supermicro","segment":"Company","layer":"active_system","currency":"USD","growth":298,"growth_basis":"reported","revenue":"$19.9 billion","note":"First fiscal quarter; growth derived; gross margin 12.7%"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.","cites":["S11"],"rows":[{"month":"2026-01","raw":10,"weighted":5.65,"by_theme":{"operating":4.8,"market":0.25,"other":0.6}},{"month":"2026-02","raw":6,"weighted":4.4,"by_theme":{"operating":3.4,"market":0,"other":1}},{"month":"2026-03","raw":13,"weighted":6.8,"by_theme":{"operating":6.05,"market":0.75,"other":0}},{"month":"2026-04","raw":9,"weighted":5.5,"by_theme":{"operating":1.45,"market":0,"other":4.05}},{"month":"2026-05","raw":15,"weighted":7.3,"by_theme":{"operating":3.05,"market":4.25,"other":0}},{"month":"2026-06","raw":50,"weighted":24.5,"by_theme":{"operating":17.4,"market":6.85,"other":0.25},"event":"Second-quarter results"},{"month":"2026-07","raw":56,"weighted":28,"by_theme":{"operating":11.8,"market":7.8,"other":8.4}},{"month":"2026-08","raw":41,"weighted":21.1,"by_theme":{"operating":6.15,"market":6.9,"other":8.05}},{"month":"2026-09","raw":92,"weighted":49.7,"by_theme":{"operating":33.15,"market":9.3,"other":7.25},"event":"Third-quarter results and Networking investor day"},{"month":"2026-10","raw":124,"weighted":69.6,"by_theme":{"operating":44.8,"market":6.2,"other":18.6}},{"month":"2026-11","raw":91,"weighted":50.45,"by_theme":{"operating":22.35,"market":7.65,"other":20.45},"event":"Fourth-quarter results"}]}],"take":{"position":"We think HPE is a credible second source for AI servers and an emerging AI-networking supplier, but its fiscal 2026 margin gains rode component-price inflation: plan on the Cloud & AI margin falling toward the guided 14%, and judge HPE on whether networking orders and the $10.5 billion AI backlog convert while suppliers keep funding its inventory.","basis":"Fourth-quarter fiscal 2026 Cloud & AI revenue up 68.6% at an 18.4% operating margin; Server growth driven predominantly by higher average selling prices tied to memory and SSD costs; fiscal 2027 Cloud & AI margin guided to approximately 14%; inventory of $14,094 million against accounts payable of $17,358 million. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"HPE is a real alternative for rack-scale AI: Vultr placed a $1.2 billion Helios order and HPE's AI backlog stands at $10.5 billion. But Server revenue is rising mainly on memory-driven price increases, so negotiate component pass-through terms explicitly, and test delivery dates: HPE doubled networking supply commitments because orders outran conversion.","cites":["S6","S12","S5"]},{"persona":"institutional_investors","implication":"Fiscal 2026 segment earnings rose to $7,629 million and free cash flow to $4,496 million, but the 18.4% Cloud & AI margin is guided back to about 14%. The balance-sheet point to watch is inventory of $14,094 million funded by $17,358 million of payables: if suppliers tighten terms, that funding reverses through operating cash flow.","cites":["S1","S12"]},{"persona":"competing_vendors","implication":"HPE now competes across the whole AI rack, from servers and storage to QFX switching and PTX routing. Arista grew 58.5% against 12.1% for HPE Data Center Networking, but HPE targets growth in that line at a low-to-high 50s percent annual rate through fiscal 2029 and bundles networking into Helios, so expect price pressure wherever switching is sold with the rack.","cites":["S1","S9","S6","S13"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Cloud & AI incremental operating margin, Q4 fiscal 2026 against Q4 fiscal 2025","value":"31.8%","kind":"derived","formula":"(2,075 - 620) / (11,257 - 6,676)","cites":["S1"]},{"key":"incremental_margin","label":"Cloud & AI incremental operating margin, Q3 fiscal 2026 against Q3 fiscal 2025","value":"56.6%","kind":"derived","formula":"(1,539 - 504) / (9,042 - 7,212)","cites":["S2"]},{"key":"incremental_margin","label":"Cloud & AI incremental operating margin, fiscal 2026 against fiscal 2025","value":"40.8%","kind":"derived","formula":"(5,213 - 2,085) / (34,340 - 26,670)","cites":["S1"]},{"key":"incremental_margin","label":"Networking incremental operating margin, fiscal 2026 against fiscal 2025 (includes acquired Juniper costs)","value":"19.5%","kind":"derived","formula":"(2,533 - 1,594) / (11,345 - 6,536)","cites":["S1"]},{"key":"capex_to_sales","label":"Net capital expenditure to revenue, fiscal 2026","value":"4.31%","kind":"derived","formula":"(2,704 - 688) / 46,739; it was (2,292 - 380) / 34,296 = 5.58% in fiscal 2025","cites":["S1"]},{"key":"capex_to_sales","label":"Gross capital expenditure to revenue, fiscal 2026","value":"5.79%","kind":"derived","formula":"2,704 / 46,739; 6.68% in fiscal 2025","cites":["S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return: rise in segment earnings over fiscal 2025 acquisition payments plus fiscal 2026 net capital expenditure","value":"~27.8%","kind":"estimate","formula":"(7,629 - 3,650) / (12,278 + 2,704 - 688); pre-tax, segment level; Juniper was owned for only part of fiscal 2025","cites":["S1"]},{"key":"other","label":"Pre-tax segment return on invested capital (equity plus debt less cash), fiscal 2026","value":"~18.8%","kind":"estimate","formula":"7,629 / (27,621 + 15,000 + 3,645 - 5,753); the same basis gives about 8.8% for fiscal 2025","cites":["S1"]},{"key":"customer_funding","label":"Deferred revenue (customer prepayments) at the end of fiscal 2026","value":"$5,736 million","kind":"reported","formula":"","cites":["S1"]},{"key":"other","label":"Supplier funding: accounts payable over inventory at the end of fiscal 2026","value":"1.23 times","kind":"derived","formula":"17,358 / 14,094","cites":["S1"]},{"key":"other","label":"Days of supply in inventory at the end of July 2026 (89 at the end of October 2025)","value":"145","kind":"reported","formula":"","cites":["S5"]}],"absorption":[{"scenario":"Cloud & AI revenue -10% against Q4 fiscal 2026, profit falls at the 31.8% incremental margin","sales":"$10,131.3 million","net_income":"$1,717.5 million","margin":"17.0% (est.)","kind":"estimate"},{"scenario":"Cloud & AI revenue -20% against Q4 fiscal 2026, profit falls at the same margin","sales":"$9,005.6 million","net_income":"$1,359.9 million","margin":"15.1% (est.)","kind":"estimate"},{"scenario":"Fiscal 2027 guidance case: Cloud & AI revenue +30% on fiscal 2026 at the guided margin of about 14%","sales":"$44,642 million","net_income":"$6,249.9 million","margin":"14% (est.)","kind":"estimate"}],"verdict":"On the evidence HPE's AI growth earns its keep at the segment level: Cloud & AI added 40.8 cents of pre-tax segment profit per extra dollar of fiscal 2026 revenue (derived), net capital expenditure fell to 4.31% of revenue, and suppliers, not shareholders, funded the inventory build. The open question is durability: much of the margin came from component pricing that management expects to moderate, taking the Cloud & AI margin to approximately 14% in fiscal 2027. No cost of capital appears in the sources, so this briefing makes no accretion claim. The proof would be Networking margins rising toward the guided mid-to-high 20s percent range while inventory falls without the payables that fund it unwinding.","cites":["S1","S2","S5","S12"]},"change_view":[{"title":"Component prices turn","text":"Server revenue grew predominantly on higher average selling prices tied to memory and SSD costs. If prices moderate faster than costs and Cloud & AI revenue fell 10% from the fourth-quarter level, with profit falling at the 31.8% incremental margin, quarterly segment earnings would drop from $2,075 million to about $1,717.5 million (estimate), a 17.0% margin; a 20% fall would leave about $1,359.9 million, a 15.1% margin."},{"title":"Suppliers stop funding the inventory","text":"Inventory of $14,094 million is carried by $17,358 million of accounts payable. If suppliers shorten terms, or AI customers stretch acceptance timelines further, the $9,413 million rise in payables that funded fiscal 2026 would reverse through operating cash flow and put the guidance of at least $5.5 billion of fiscal 2027 free cash flow at risk."},{"title":"Networking orders fail to convert","text":"The networking case rests on orders up 56% in the fourth quarter and a Data Center Networking growth target at a low-to-high 50s percent annual rate through fiscal 2029, against 12.1% revenue growth in that quarter. If supply stays short, or Arista and Cisco keep the AI fabric business, Networking would remain a campus-led Juniper franchise rather than an AI growth engine."}],"watch":[{"when":"Early March 2027, first-quarter fiscal 2027 results","date":"2027-03-08","estimated":true,"trigger":"Whether revenue lands in the $14.0 billion to $14.6 billion range HPE guided, and whether the Cloud & AI operating margin begins the guided decline from 18.4%.","cites":["S1","S12"]},{"when":"Early June 2027, second-quarter fiscal 2027 results","date":"2027-06-01","estimated":true,"trigger":"Whether inventory falls from $14,094 million without the payables that fund it unwinding, and whether Networking orders, up 56% in the fourth quarter of fiscal 2026, convert into the high-teens to low-20s percent revenue growth guided for fiscal 2027.","cites":["S1","S12"]},{"when":"Fiscal 2027, Helios deliveries","date":"2027-10-31","estimated":true,"trigger":"Revenue recognition on the $1.2 billion Vultr order for AMD Helios racks, HPE's first for the system, and further Helios networking tray orders beyond the $200 million already booked.","cites":["S6","S13"]},{"when":"End of fiscal 2028, Juniper synergies","date":"2028-10-31","estimated":false,"trigger":"Delivery of $800 million in annual run-rate Juniper cost synergies, up from an earlier target of at least $600 million, the support for the guided mid-to-high 20s percent Networking margin.","cites":["S6"]}],"sources":[{"id":"S1","title":"HPE fiscal 2026 fourth quarter results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm","date":"2026-11-23","tier":"VRF","used_for":"Fourth-quarter and full-year fiscal 2026 results, segment data, balance sheet, cash flows, free cash flow, guidance and buyback"},{"id":"S2","title":"HPE fiscal 2026 third quarter results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1645590/000164559026000078/ex-991x922026x8k.htm","date":"2026-09-02","tier":"VRF","used_for":"Third-quarter fiscal 2026 and 2025 results, segment data and record backlog comment"},{"id":"S3","title":"HPE fiscal 2026 second quarter results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1645590/000164559026000052/ex-991x612026x8k.htm","date":"2026-06-01","tier":"VRF","used_for":"Second-quarter fiscal 2026 and 2025 results, segment data and the H3C stake sale"},{"id":"S4","title":"HPE fiscal 2026 first quarter results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1645590/000164559026000028/ex-991x392026x8k.htm","date":"2026-03-09","tier":"VRF","used_for":"First-quarter fiscal 2026 and 2025 results, segment data and orders comment"},{"id":"S5","title":"HPE quarterly report for the period ended 31 July 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1645590/000164559026000080/hpe-20260731.htm","date":"2026-09-03","tier":"VRF","used_for":"Supply constraints, inventory drivers, legacy-priced contracts, Server price drivers, segment detail and working capital metrics"},{"id":"S6","title":"HPE Networking Investor Day release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1645590/000164559026000084/hpenetworkinginvestorday20.htm","date":"2026-09-30","tier":"VRF","used_for":"Networking growth and margin targets, Juniper synergies, supply commitments and the Vultr Helios order"},{"id":"S7","title":"Dell Technologies third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm","date":"2026-11-24","tier":"VRF","used_for":"Infrastructure Solutions Group results, AI orders and AI backlog"},{"id":"S8","title":"Cisco first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/858877/000085887726000170/exhibit991pressrelease-q1f.htm","date":"2026-11-12","tier":"VRF","used_for":"Revenue growth and Networking product growth"},{"id":"S9","title":"Arista Networks third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1596532/000159653226000252/ex991q326-earningsrelease.htm","date":"2026-11-03","tier":"VRF","used_for":"Revenue growth, operating margin and rack-scale architectures"},{"id":"S10","title":"Supermicro first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/exhibit991_20260930.htm","date":"2026-11-03","tier":"VRF","used_for":"Net sales, gross margin and net income"},{"id":"S11","title":"Faraday evidence pack for Hewlett Packard Enterprise, weighted signal computation","url":"faraday:evidence-pack/aeb52329-e957-4cab-b15a-2fd0085d93dd","date":"2026-12-03","tier":"VRF","used_for":"Weighted signal velocity and headline counts"},{"id":"S12","title":"Converge Digest: HPE Q4 revenue climbs 50% as AI backlog reaches $10.5 billion","url":"https://convergedigest.com/hpe-q4-fy2026-ai-networking-results/","date":"2026-11-24","tier":"SRC","used_for":"AI orders and backlog, networking orders, fiscal 2027 Cloud & AI margin and growth outlook, Neri's on-premises comment"},{"id":"S13","title":"Converge Digest: HPE targets 50%+ Data Center Networking growth as AI orders top $3 billion","url":"https://convergedigest.com/hpe-networking-investor-day-ai-growth-scale-up/","date":"2026-10-01","tier":"SRC","used_for":"Networks for AI orders, Helios architecture and networking opportunity, AI networking portfolio"},{"id":"S14","title":"SiliconANGLE: HPE's stock slides despite record revenue growth and upbeat forecast","url":"https://siliconangle.com/2026/11/23/hpes-stock-slides-despite-record-revenue-growth-and-upbeat-forecast/","date":"2026-11-23","tier":"SRC","used_for":"Market reaction to the fourth-quarter results"}],"derived":[{"value":"31.8%","formula":"(2075 - 620) / (11257 - 6676)","inputs":[{"value":"2,075","source":"S1"},{"value":"620","source":"S1"},{"value":"11,257","source":"S1"},{"value":"6,676","source":"S1"}]},{"value":"$1,455 million","formula":"2075 - 620","inputs":[{"value":"2,075","source":"S1"},{"value":"620","source":"S1"}]},{"value":"$4,581 million","formula":"11257 - 6676","inputs":[{"value":"11,257","source":"S1"},{"value":"6,676","source":"S1"}]},{"value":"56.6%","formula":"(1539 - 504) / (9042 - 7212)","inputs":[{"value":"1,539","source":"S2"},{"value":"504","source":"S2"},{"value":"9,042","source":"S2"},{"value":"7,212","source":"S2"}]},{"value":"40.8%","formula":"(5213 - 2085) / (34340 - 26670)","inputs":[{"value":"5,213","source":"S1"},{"value":"2,085","source":"S1"},{"value":"34,340","source":"S1"},{"value":"26,670","source":"S1"}]},{"value":"$7,670 million","formula":"34340 - 26670","inputs":[{"value":"34,340","source":"S1"},{"value":"26,670","source":"S1"}]},{"value":"19.5%","formula":"(2533 - 1594) / (11345 - 6536)","inputs":[{"value":"2,533","source":"S1"},{"value":"1,594","source":"S1"},{"value":"11,345","source":"S1"},{"value":"6,536","source":"S1"}]},{"value":"11.1%","formula":"(675 - 638) / (3056 - 2722)","inputs":[{"value":"675","source":"S1"},{"value":"638","source":"S1"},{"value":"3,056","source":"S1"},{"value":"2,722","source":"S1"}]},{"value":"$2,016 million","formula":"2704 - 688","inputs":[{"value":"2,704","source":"S1"},{"value":"688","source":"S1"}]},{"value":"4.31%","formula":"(2704 - 688) / 46739","inputs":[{"value":"2,704","source":"S1"},{"value":"688","source":"S1"},{"value":"46,739","source":"S1"}]},{"value":"5.58%","formula":"(2292 - 380) / 34296","inputs":[{"value":"2,292","source":"S1"},{"value":"380","source":"S1"},{"value":"34,296","source":"S1"}]},{"value":"5.79%","formula":"2704 / 46739","inputs":[{"value":"2,704","source":"S1"},{"value":"46,739","source":"S1"}]},{"value":"6.68%","formula":"2292 / 34296","inputs":[{"value":"2,292","source":"S1"},{"value":"34,296","source":"S1"}]},{"value":"1.28 times","formula":"3456 / 2704","inputs":[{"value":"3,456","source":"S1"},{"value":"2,704","source":"S1"}]},{"value":"1.23 times","formula":"17358 / 14094","inputs":[{"value":"17,358","source":"S1"},{"value":"14,094","source":"S1"}]},{"value":"1.13 times","formula":"9413 / 8308","inputs":[{"value":"9,413","source":"S1"},{"value":"8,308","source":"S1"}]},{"value":"0.41 times","formula":"5736 / 14094","inputs":[{"value":"5,736","source":"S1"},{"value":"14,094","source":"S1"}]},{"value":"$40,513 million","formula":"(27621 + 15000 + 3645 - 5753)","inputs":[{"value":"27,621","source":"S1"},{"value":"15,000","source":"S1"},{"value":"3,645","source":"S1"},{"value":"5,753","source":"S1"}]},{"value":"$41,346 million","formula":"(24754 + 17756 + 4609 - 5773)","inputs":[{"value":"24,754","source":"S1"},{"value":"17,756","source":"S1"},{"value":"4,609","source":"S1"},{"value":"5,773","source":"S1"}]},{"value":"~18.8%","formula":"7629 / (27621 + 15000 + 3645 - 5753)","inputs":[{"value":"7,629","source":"S1"},{"value":"27,621","source":"S1"},{"value":"15,000","source":"S1"},{"value":"3,645","source":"S1"},{"value":"5,753","source":"S1"}]},{"value":"~8.8%","formula":"3650 / (24754 + 17756 + 4609 - 5773)","inputs":[{"value":"3,650","source":"S1"},{"value":"24,754","source":"S1"},{"value":"17,756","source":"S1"},{"value":"4,609","source":"S1"},{"value":"5,773","source":"S1"}]},{"value":"~27.8%","formula":"(7629 - 3650) / (12278 + 2704 - 688)","inputs":[{"value":"7,629","source":"S1"},{"value":"3,650","source":"S1"},{"value":"12,278","source":"S1"},{"value":"2,704","source":"S1"},{"value":"688","source":"S1"}]},{"value":"12.6 times","formula":"132.3 / 10.5","inputs":[{"value":"$132.3 billion","source":"S7"},{"value":"$10.5 billion","source":"S12"}]},{"value":"76.3%","formula":"2075 / 2721","inputs":[{"value":"2,075","source":"S1"},{"value":"2,721","source":"S1"}]},{"value":"24.8%","formula":"675 / 2721","inputs":[{"value":"675","source":"S1"},{"value":"2,721","source":"S1"}]},{"value":"3.4 times","formula":"7.1 / (2075 / 1000)","inputs":[{"value":"$7.1 billion","source":"S7"},{"value":"2,075","source":"S1"}]},{"value":"5.0 times","formula":"29212 / 5825","inputs":[{"value":"29,212","source":"S1"},{"value":"5,825","source":"S1"}]},{"value":"298%","formula":"(19.9 - 5.0) / 5.0","inputs":[{"value":"$19.9 billion","source":"S10"},{"value":"$5.0 billion","source":"S10"}]},{"value":"12.3 times","formula":"69.6 / 5.65","inputs":[{"value":"69.6","source":"S11"},{"value":"5.65","source":"S11"}]},{"value":"56.6%","formula":"(4.8 + 3.4 + 6.05 + 1.45 + 3.05 + 17.4 + 11.8 + 6.15 + 33.15 + 44.8 + 22.35) / (5.65 + 4.4 + 6.8 + 5.5 + 7.3 + 24.5 + 28 + 21.1 + 49.7 + 69.6 + 50.45)","inputs":[{"value":"1.45","source":"S11"},{"value":"11.8","source":"S11"},{"value":"17.4","source":"S11"},{"value":"22.35","source":"S11"},{"value":"3.05","source":"S11"},{"value":"3.4","source":"S11"},{"value":"33.15","source":"S11"},{"value":"4.8","source":"S11"},{"value":"44.8","source":"S11"},{"value":"6.05","source":"S11"},{"value":"6.15","source":"S11"},{"value":"21.1","source":"S11"},{"value":"24.5","source":"S11"},{"value":"28","source":"S11"},{"value":"4.4","source":"S11"},{"value":"49.7","source":"S11"},{"value":"5.5","source":"S11"},{"value":"5.65","source":"S11"},{"value":"50.45","source":"S11"},{"value":"6.8","source":"S11"},{"value":"69.6","source":"S11"},{"value":"7.3","source":"S11"}]},{"value":"18.3%","formula":"(0.25 + 0 + 0.75 + 0 + 4.25 + 6.85 + 7.8 + 6.9 + 9.3 + 6.2 + 7.65) / (5.65 + 4.4 + 6.8 + 5.5 + 7.3 + 24.5 + 28 + 21.1 + 49.7 + 69.6 + 50.45)","inputs":[{"value":"0.25","source":"S11"},{"value":"0.75","source":"S11"},{"value":"4.25","source":"S11"},{"value":"6.2","source":"S11"},{"value":"6.85","source":"S11"},{"value":"6.9","source":"S11"},{"value":"7.65","source":"S11"},{"value":"7.8","source":"S11"},{"value":"9.3","source":"S11"},{"value":"21.1","source":"S11"},{"value":"24.5","source":"S11"},{"value":"28","source":"S11"},{"value":"4.4","source":"S11"},{"value":"49.7","source":"S11"},{"value":"5.5","source":"S11"},{"value":"5.65","source":"S11"},{"value":"50.45","source":"S11"},{"value":"6.8","source":"S11"},{"value":"69.6","source":"S11"},{"value":"7.3","source":"S11"}]},{"value":"58.2%","formula":"4.25 / 7.3","inputs":[{"value":"4.25","source":"S11"},{"value":"7.3","source":"S11"}]},{"value":"32.7%","formula":"6.9 / 21.1","inputs":[{"value":"6.9","source":"S11"},{"value":"21.1","source":"S11"}]},{"value":"$10,131.3 million","formula":"11257 * 0.9","inputs":[{"value":"11,257","source":"S1"}]},{"value":"$1,717.5 million","formula":"2075 - 11257 * 0.1 * (2075 - 620) / (11257 - 6676)","inputs":[{"value":"2,075","source":"S1"},{"value":"620","source":"S1"},{"value":"11,257","source":"S1"},{"value":"6,676","source":"S1"}]},{"value":"17.0% (est.)","formula":"(2075 - 11257 * 0.1 * (2075 - 620) / (11257 - 6676)) / (11257 * 0.9)","inputs":[{"value":"2,075","source":"S1"},{"value":"620","source":"S1"},{"value":"11,257","source":"S1"},{"value":"6,676","source":"S1"}]},{"value":"$9,005.6 million","formula":"11257 * 0.8","inputs":[{"value":"11,257","source":"S1"}]},{"value":"$1,359.9 million","formula":"2075 - 11257 * 0.2 * (2075 - 620) / (11257 - 6676)","inputs":[{"value":"2,075","source":"S1"},{"value":"620","source":"S1"},{"value":"11,257","source":"S1"},{"value":"6,676","source":"S1"}]},{"value":"15.1% (est.)","formula":"(2075 - 11257 * 0.2 * (2075 - 620) / (11257 - 6676)) / (11257 * 0.8)","inputs":[{"value":"2,075","source":"S1"},{"value":"620","source":"S1"},{"value":"11,257","source":"S1"},{"value":"6,676","source":"S1"}]},{"value":"$44,642 million","formula":"34340 * 1.3","inputs":[{"value":"34,340","source":"S1"}]},{"value":"$6,249.9 million","formula":"34340 * 1.3 * 0.14","inputs":[{"value":"34,340","source":"S1"},{"value":"14%","source":"S12"}]},{"value":"$14,094 million","formula":"14094","inputs":[{"value":"14,094","source":"S1"}]},{"value":"$17,358 million","formula":"17358","inputs":[{"value":"17,358","source":"S1"}]},{"value":"$200 million","formula":"200","inputs":[{"value":"200","source":"S1"}]},{"value":"$46,739 million","formula":"46739","inputs":[{"value":"46,739","source":"S1"}]},{"value":"$34,296 million","formula":"34296","inputs":[{"value":"34,296","source":"S1"}]},{"value":"$1,817 million","formula":"1817","inputs":[{"value":"1,817","source":"S1"}]},{"value":"$175 million","formula":"175","inputs":[{"value":"175","source":"S1"}]},{"value":"$4,433 million","formula":"4433","inputs":[{"value":"4,433","source":"S1"}]},{"value":"$57 million","formula":"57","inputs":[{"value":"57","source":"S1"}]},{"value":"$6,334 million","formula":"6334","inputs":[{"value":"6,334","source":"S3"}]},{"value":"$7,707 million","formula":"7707","inputs":[{"value":"7,707","source":"S2"}]},{"value":"$9,042 million","formula":"9042","inputs":[{"value":"9,042","source":"S1"}]},{"value":"$11,257 million","formula":"11257","inputs":[{"value":"11,257","source":"S1"}]},{"value":"$645 million","formula":"645","inputs":[{"value":"645","source":"S3"}]},{"value":"$954 million","formula":"954","inputs":[{"value":"954","source":"S2"}]},{"value":"$1,539 million","formula":"1539","inputs":[{"value":"1,539","source":"S1"}]},{"value":"$2,075 million","formula":"2075","inputs":[{"value":"2,075","source":"S1"}]},{"value":"$8,790 million","formula":"8790","inputs":[{"value":"8,790","source":"S1"}]},{"value":"$1,480 million","formula":"1480","inputs":[{"value":"1,480","source":"S1"}]},{"value":"$3,183 million","formula":"3183","inputs":[{"value":"3,183","source":"S5"}]},{"value":"$1,677 million","formula":"1677","inputs":[{"value":"1,677","source":"S5"}]},{"value":"$11,345 million","formula":"11345","inputs":[{"value":"11,345","source":"S1"}]},{"value":"$6,536 million","formula":"6536","inputs":[{"value":"6,536","source":"S1"}]},{"value":"$2,533 million","formula":"2533","inputs":[{"value":"2,533","source":"S1"}]},{"value":"$1,594 million","formula":"1594","inputs":[{"value":"1,594","source":"S1"}]},{"value":"$3,236 million","formula":"3236","inputs":[{"value":"3,236","source":"S1"}]},{"value":"$1,026 million","formula":"1026","inputs":[{"value":"1,026","source":"S1"}]},{"value":"$1,543 million","formula":"1543","inputs":[{"value":"1,543","source":"S1"}]},{"value":"$722 million","formula":"722","inputs":[{"value":"722","source":"S1"}]},{"value":"$7,629 million","formula":"7629","inputs":[{"value":"7,629","source":"S1"}]},{"value":"$3,650 million","formula":"3650","inputs":[{"value":"3,650","source":"S1"}]},{"value":"$2,704 million","formula":"2704","inputs":[{"value":"2,704","source":"S1"}]},{"value":"$688 million","formula":"688","inputs":[{"value":"688","source":"S1"}]},{"value":"$3,456 million","formula":"3456","inputs":[{"value":"3,456","source":"S1"}]},{"value":"$1,237 million","formula":"1237","inputs":[{"value":"1,237","source":"S1"}]},{"value":"$5,825 million","formula":"5825","inputs":[{"value":"5,825","source":"S1"}]},{"value":"$6,002 million","formula":"6002","inputs":[{"value":"6,002","source":"S1"}]},{"value":"$6,352 million","formula":"6352","inputs":[{"value":"6,352","source":"S1"}]},{"value":"$7,731 million","formula":"7731","inputs":[{"value":"7,731","source":"S1"}]},{"value":"$9,413 million","formula":"9413","inputs":[{"value":"9,413","source":"S1"}]},{"value":"$8,308 million","formula":"8308","inputs":[{"value":"8,308","source":"S1"}]},{"value":"$5,736 million","formula":"5736","inputs":[{"value":"5,736","source":"S1"}]},{"value":"$12,278 million","formula":"12278","inputs":[{"value":"12,278","source":"S1"}]},{"value":"$397 million","formula":"397","inputs":[{"value":"397","source":"S1"}]},{"value":"$893 million","formula":"893","inputs":[{"value":"893","source":"S1"}]},{"value":"$29,212 million","formula":"29212","inputs":[{"value":"29,212","source":"S1"}]},{"value":"$2,721 million","formula":"2721","inputs":[{"value":"2,721","source":"S1"}]},{"value":"$675 million","formula":"675","inputs":[{"value":"675","source":"S1"}]},{"value":"$6,566 million","formula":"6566","inputs":[{"value":"6,566","source":"S1"}]},{"value":"$4,496 million","formula":"4496","inputs":[{"value":"4,496","source":"S1"}]}],"change_log":"v1, 2026-12-03: spec written from BL4 evidence pack aeb52329-e957-4cab-b15a-2fd0085d93dd and SEC EDGAR primary documents fetched the same day."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

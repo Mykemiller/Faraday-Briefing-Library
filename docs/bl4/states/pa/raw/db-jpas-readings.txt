@@ -1,0 +1,7 @@
+Source: Faraday Jurisdiction Watch — JPAS readings, queried 2026-12-03 (Supabase project ycadmmngkdhvpcsrcuaq, read-only)
+URL: https://www.jurisdiction-watch.com/jurisdiction/pennsylvania
+
+Query 1: select r.tier_code, r.tier_name, r.tier_quality, r.imputed, j.jpas_quality, j.jpas_quality_computed_at::date from public.jurisdictions j join public.v_jw_brief_tier_readings r on r.jurisdiction_id = j.id where j.level = 'state' and j.state_abbr = 'PA' order by r.tier_code
+COM Community & Social 56.06 imputed=false; ENV Environmental Risk 32.18 imputed=false; INC Incentives 100.00 imputed=false; LBR Labor & Workforce 74.06 imputed=false; NET Network & Connectivity Infrastructure 83.98 imputed=false; PWR Power & Energy 70.77 imputed=false; REG Regulatory Environment 73.70 imputed=false; RSC Real Estate / Site 27.74 imputed=false; WTR Water & Cooling Readiness 72.82 imputed=false; jpas_quality 65.26; computed 2026-12-01
+
+Query 2 (state medians over level='state'): COM 64.585; ENV 32.185; INC 100; LBR 73.835; NET 84.645; PWR 57.29; REG 86.28; RSC 38.96; WTR 72.575; JPAS 64.315

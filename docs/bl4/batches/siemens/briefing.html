@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siemens: data centers turn Smart Infrastructure into the group&#39;s growth engine · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Siemens: data centers turn Smart Infrastructure into the group&#39;s growth engine</h1>
+    <p class="csub">Company briefing · Smart Infrastructure and Digital Industries · Electrification, buildings and automation</p>
+    <p class="punch">Siemens&#39; data center orders grew at triple digits in fiscal 2026 and Smart Infrastructure&#39;s backlog hit a record €25.1bn: buyers should reserve 2027 switchgear and e-house slots now, while investors test whether new factories keep margins near 20%.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>3 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-03</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Siemens</p>
+  <p class="thesis">Siemens is turning the AI build-out into the best-quality growth in the group, though data centers are roughly 6% of group revenue on our estimate. Smart Infrastructure won data center orders at triple-digit rates in fiscal 2026, ended the year with a record €25.1bn backlog and earns about 20% margins on €6,990 million of capital. The constraint is shifting from demand to factories: management guides capital spending materially higher for Smart Infrastructure capacity, so fiscal 2027 tests whether new plants keep incremental margins near the fourth quarter&#39;s 30.5%.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-03 · 16 sources: 13 primary, 3 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>€8,665 million</b><span>Smart Infrastructure orders in the fourth quarter of fiscal 2026, up 40% (39% comparable), an all-time quarterly high <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>€25.1bn</b><span>Record Smart Infrastructure backlog at the end of fiscal 2026, with a fourth-quarter book-to-bill of 1.20 <sup class="c"><a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>30.5%</b><span>Incremental profit margin, Smart Infrastructure, fourth quarter of fiscal 2026 against 2025 (derived) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>20%</b><span>Share of Smart Infrastructure revenue exposed to data centers, now its second-largest vertical <sup class="c"><a href="#s5">S5</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book</span>Data center orders grew at triple digits in fiscal 2026, and Smart Infrastructure booked more than it shipped in every quarter.</h2>
+  <p>Smart Infrastructure, the Siemens business that sells medium- and low-voltage electrical equipment and building technology, set a new quarterly order record in each quarter of fiscal 2026, which ended in September. Orders were €7,173 million in the first quarter, €7,533 million in the second, €8,002 million in the third and €8,665 million in the fourth. Revenue in the same quarters was €5,534 million, €5,928 million, €6,387 million and €7,239 million. For the full year the business booked €31,373 million of orders, up 30% (34% comparable), against revenue of €25,088 million, so it took in about 1.25 times what it shipped. <sup class="c"><a href="#s4">S4</a> <a href="#s3">S3</a> <a href="#s2">S2</a> <a href="#s1">S1</a></sup></p>
+  <p>Data centers are the common thread. In every quarter Siemens attributed the order surge to the electrification and electrical products businesses winning larger contracts from data center customers: predominantly in the U.S. in the first quarter; from data center and semiconductor customers in the second; in the U.S. and Europe in the third; and numerous larger wins, again predominantly in the U.S. and in Europe, in the fourth. The fourth-quarter investor presentation puts a rate on it: triple-digit data center order growth for fiscal 2026. In that quarter comparable orders rose 62% in Electrification, 45% in Electrical Products and 12% in Buildings, and U.S. orders rose 70% while U.S. revenue rose 27%. <sup class="c"><a href="#s4">S4</a> <a href="#s3">S3</a> <a href="#s2">S2</a> <a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>The backlog is lengthening as a result. Siemens reported a record Smart Infrastructure backlog of €25.1bn and a fourth-quarter book-to-bill of 1.20, which matches our own calculation from the segment table. At group level the order backlog climbed from €120 billion at the end of December 2025 to €124 billion, €132 billion and finally €143 billion at the end of September 2026, though Mobility&#39;s large rail contracts, including a €2.4 billion high-speed train order in Germany, did much of the lifting in the final quarter. <sup class="c"><a href="#s5">S5</a> <a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>Two limits apply to the order story. First, Siemens gives the data center growth rate but no euro value for data center orders, so the size of the data center book cannot be read directly. Second, data centers are a large but not dominant vertical: they account for about 20% of Smart Infrastructure revenue exposure, second to industrial customers at 25%, with power utilities and commercial real estate at 15% each. On that share, data center revenue would be about €5.0 billion, roughly 6% of group revenue of €83,372 million. Siemens is a diversified way to own this demand, not a concentrated one. <sup class="c"><a href="#s5">S5</a> <a href="#s1">S1</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Smart Infrastructure grew revenue 12% on a comparable basis in fiscal 2026 and finished with its best quarter.</h2>
+  <p>Smart Infrastructure&#39;s fiscal 2026 revenue rose to €25,088 million from €22,989 million, up 9% (12% comparable), and profit rose to €4,899 million from €4,506 million. The reported margin slipped to 19.5% from 19.6%, but the comparison is distorted: the prior year included a €315 million gain from exiting the wiring accessories business. Without it, fiscal 2025 profit would have been €4,191 million and the margin about 18.2%, so the underlying margin improved by more than a point. Free cash flow rose to €4,793 million from €4,070 million, about 97.8% of profit. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+  <p>The margin built through the year: 19.0% in the first quarter, 18.6% in the second, 20.0% in the third and 20.3% in the fourth, an all-time quarterly high for orders, revenue and profit. Part of the fourth-quarter gain was not operating: Siemens credits tariff refunds in the U.S. with a +50bps effect, which puts the underlying margin nearer 19.8%. The third quarter also absorbed an impairment in the electric-vehicle charging business, so the run-rate is close to 20% either way. <sup class="c"><a href="#s4">S4</a> <a href="#s3">S3</a> <a href="#s2">S2</a> <a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Digital Industries, the automation and industrial software business, is the second engine but a less direct data center exposure. Its fourth-quarter revenue rose to €5,594 million from €5,030 million and profit to €1,170 million from €779 million, a 20.9% margin against 15.5%, helped by lower severance charges. For the full year revenue was €19,677 million against €17,788 million and profit €3,753 million against €2,643 million, a 19.1% margin. Growth came from short-cycle automation and from design software led by the electronic design automation business. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>For the group, fiscal 2026 orders reached a record €108.2 billion against revenue of €83.4 billion, a book-to-bill of 1.30; Profit Industrial Business rose 13% to €13.3 billion and free cash flow to €12.1 billion. Net income was €9.5 billion against €10.4 billion, which had included a €2.1 billion gain from the sale of Innomotics. For fiscal 2027 Smart Infrastructure guides comparable revenue growth of 11% to 13% at a 19.5% to 20.5% margin, Digital Industries 8% to 12% at 20% to 22%, and the group 9% to 11%, with EPS pre PPA of €10.20 to €10.80 against a comparable €9.27. Mid-term group growth targets were raised to 7% to 11% from 6% to 9%. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="financials" data-self="Siemens" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Smart Infrastructure revenue&quot;,&quot;net_income&quot;:&quot;Smart Infrastructure profit&quot;},&quot;margin&quot;:&quot;profit margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Smart Infrastructure revenue and profit, by quarter</h3>
+    <p>€ million, as reported in Siemens&#39; quarterly earnings releases for fiscal 2026 (prior-year quarters from the same tables). Siemens&#39; fiscal year ends in September. The second quarter of fiscal 2025 includes the gain from exiting the wiring accessories business.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Smart Infrastructure revenue</span><span><i style="background:var(--series-b)"></i>Smart Infrastructure profit</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Smart Infrastructure revenue</th><th class="num">Smart Infrastructure profit</th><th class="num">Profit margin</th></tr></thead><tbody><tr><td>Q1 FY25</td><td class="num">5286</td><td class="num">891</td><td class="num">16.9%</td></tr><tr><td>Q2 FY25</td><td class="num">5744</td><td class="num">1377</td><td class="num">24.0%</td></tr><tr><td>Q3 FY25</td><td class="num">5711</td><td class="num">1071</td><td class="num">18.8%</td></tr><tr><td>Q4 FY25</td><td class="num">6248</td><td class="num">1166</td><td class="num">18.7%</td></tr><tr><td>Q1 FY26</td><td class="num">5534</td><td class="num">1054</td><td class="num">19.0%</td></tr><tr><td>Q2 FY26</td><td class="num">5928</td><td class="num">1102</td><td class="num">18.6%</td></tr><tr><td>Q3 FY26</td><td class="num">6387</td><td class="num">1274</td><td class="num">19.9%</td></tr><tr><td>Q4 FY26</td><td class="num">7239</td><td class="num">1468</td><td class="num">20.3%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S4, S3, S2, S1.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: high incremental margins on light capital, with capacity spending about to rise</span>Each extra euro of fourth-quarter Smart Infrastructure revenue earned about 30.5 cents of profit, on capital spending near 3% of group revenue.</h2>
+  <p>On reported figures Smart Infrastructure&#39;s incremental margin for fiscal 2026 was 18.7%: profit rose €393 million on €2,099 million of extra revenue. That understates the business, because the prior year carried the €315 million wiring accessories gain. Excluding it the incremental margin was about 33.7%, and the fourth quarter alone delivered 30.5%, as profit rose to €1,468 million from €1,166 million on revenue of €7,239 million against €6,248 million. Digital Industries posted a fourth-quarter incremental margin of 69.3%, flattered by severance falling to €53 million from €224 million. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+  <p>The capital behind this is small. Siemens reports capital spending only for the group: additions to intangible assets and property, plant and equipment were €2,570 million in fiscal 2026 against €2,445 million, about 3.08% of revenue. Smart Infrastructure&#39;s net capital employed was €6,990 million against €6,709 million, so its pre-tax profit equals about 70.1% of the capital it uses, and the extra profit of the year came on about €281 million of extra capital, an incremental pre-tax return near 140%. Siemens does not report a segment return on capital; these are our same-period ratios, before tax. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Customers help fund the build at group level. The cash flow statement shows contract liabilities, largely customer advance payments, adding €1,552 million in fiscal 2026 against €239 million a year earlier, about 0.60 times group capital spending, and the balance rose to €14,538 million from €12,761 million. The figure includes Mobility&#39;s rail contracts and cannot be assigned to data center customers; for Smart Infrastructure the presentation says operating working capital decreased despite significant topline growth. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>The next phase costs more. Siemens&#39; fiscal 2027 assumptions put the capex ratio materially above fiscal 2026, primarily driven by capacity expansion at Smart Infrastructure. Guidance midpoints, 12% comparable growth at a 20.0% margin, imply an incremental margin of about 23.9%, below the fourth-quarter 30.5%, which leaves room for start-up costs. The risk is timing: if new plants arrive as data center orders cool and revenue falls 10%, profit dropping at the fourth-quarter incremental margin would leave about €4,134 million at an 18.3% margin. <sup class="c"><a href="#s5">S5</a> <a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="unit_economics_bridge" data-self="Siemens" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Contract liability inflow (group)&quot;,&quot;capital_head&quot;:&quot;Capital: group capex vs customer prepayments&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Smart Infrastructure revenue&quot;,&quot;net_income&quot;:&quot;Smart Infrastructure profit&quot;},&quot;margin&quot;:&quot;profit margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. From margin to capital: the unit economics bridge</h3>
+    <p>Left: Smart Infrastructure profit margin on the fiscal 2025 base, on the fiscal 2026 increment (reported and excluding the prior-year one-off gain) and blended. Centre: group capital spending against the group inflow from contract liabilities. Right: Smart Infrastructure profit (in the profit column) if fiscal 2026 revenue falls, or grows at guidance (estimates).</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-1"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental profit margin, Smart Infrastructure, fiscal 2026 against 2025, reported <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">18.7%</td><td>(4,899 - 4,506) / (25,088 - 22,989)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental profit margin, Smart Infrastructure, fiscal 2026 against 2025, excluding the prior-year wiring accessories gain <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></td><td class="num">33.7%</td><td>(4,899 - (4,506 - 315)) / (25,088 - 22,989)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental profit margin, Smart Infrastructure, fourth quarter against the prior-year quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">30.5%</td><td>(1,468 - 1,166) / (7,239 - 6,248)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental profit margin, Digital Industries, fourth quarter against the prior-year quarter <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">69.3%</td><td>(1,170 - 779) / (5,594 - 5,030); helped by lower severance</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental profit margin implied by Smart Infrastructure&#39;s fiscal 2027 guidance midpoints <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">23.9% est.</td><td>(20.0% x 25,088 x 1.12 - 4,899) / (25,088 x 0.12); midpoints of 11% to 13% growth and 19.5% to 20.5% margin, comparable growth applied to reported revenue</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Group additions to intangible assets and property, plant and equipment over revenue, fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">3.08%</td><td>2,570 / 83,372; Siemens does not report capital spending by segment</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return on net capital employed, Smart Infrastructure, fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~140% est.</td><td>(4,899 - 4,506) / (6,990 - 6,709); same-period basis, before tax, year-end capital employed</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Pre-tax profit over net capital employed, Smart Infrastructure, fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">70.1%</td><td>4,899 / 6,990</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Group inflow from contract liabilities over group capital spending, fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">0.60 times</td><td>1,552 / 2,570; includes Mobility&#39;s rail contracts</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Free cash flow over profit, Smart Infrastructure, fiscal 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">97.8%</td><td>4,793 / 4,899</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Return on capital employed, Siemens group, fiscal 2026 (company basis) <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">14.1%</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Smart Infrastructure revenue</th><th class="num">Smart Infrastructure profit</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Fiscal 2025, base</td><td class="num">19.6%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Margin</td><td>Fiscal 2026 increment, reported</td><td class="num">18.7%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Fiscal 2026 increment, excluding the one-off gain</td><td class="num">33.7%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Fiscal 2026, blended</td><td class="num">19.5%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Group additions to intangibles and property, plant and equipment, fiscal 2026</td><td class="num">€2,570 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Group inflow from contract liabilities, fiscal 2026</td><td class="num">€1,552 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Fiscal 2026, actual</td><td class="num">19.5%</td><td class="num">€25,088 million</td><td class="num">€4,899 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Revenue -10% against fiscal 2026, profit falls at the fourth-quarter incremental margin</td><td class="num">18.3% (est.)</td><td class="num">€22,579 million</td><td class="num">€4,134 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue -20% against fiscal 2026, profit falls at the fourth-quarter incremental margin</td><td class="num">16.8% (est.)</td><td class="num">€20,070 million</td><td class="num">€3,370 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue +12% (guidance midpoint), profit grows at the full-year reported incremental margin</td><td class="num">19.4% (est.)</td><td class="num">€28,099 million</td><td class="num">€5,463 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S3. Method: Segment revenue and profit, group capital spending and contract liabilities from the fourth-quarter fiscal 2026 release; the one-off gain from the second-quarter release. Downside cases cut profit at the fourth-quarter incremental margin; the growth case adds profit at the full-year reported incremental margin.</figcaption>
+</figure>
+<figure id="fig-2" data-fig-index="2" data-fig-type="where_they_play" data-self="Siemens" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. Where Siemens plays on an AI campus</h3>
+    <p>Siemens supplies the electrical chain from the grid connection to the racks and the building controls around it; cooling and compute come from partners such as STULZ and NVIDIA.</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Siemens plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="key"><div><h4>Where Siemens plays</h4><ol><li><span class="tag c">1</span><span><b>Medium-voltage gear and e-houses.</b> Medium-voltage distribution in factory-tested modular power units (Electrification).</span></li><li><span class="tag c">2</span><span><b>Low-voltage distribution.</b> Low-voltage switchboards and protection (Electrical Products).</span></li><li><span class="tag c">3</span><span><b>Power to the racks.</b> Distribution from the grid to the server racks with an energy and power management system.</span></li><li><span class="tag c">4</span><span><b>Building controls.</b> Building management and controls (Buildings).</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Air and liquid cooling.</b> Supplied by STULZ in the joint reference architecture.</span></li><li><span class="tag e">B</span><span><b>GPU systems.</b> NVIDIA GB300 NVL72 systems; Siemens does not sell compute.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Medium-voltage gear and e-houses</td><td>plays</td><td>Medium-voltage distribution in factory-tested modular power units (Electrification).</td></tr><tr><td>Low-voltage distribution</td><td>plays</td><td>Low-voltage switchboards and protection (Electrical Products).</td></tr><tr><td>Power to the racks</td><td>plays</td><td>Distribution from the grid to the server racks with an energy and power management system.</td></tr><tr><td>Building controls</td><td>plays</td><td>Building management and controls (Buildings).</td></tr><tr><td>Air and liquid cooling</td><td>adjacent</td><td>Supplied by STULZ in the joint reference architecture.</td></tr><tr><td>GPU systems</td><td>adjacent</td><td>NVIDIA GB300 NVL72 systems; Siemens does not sell compute.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S14, S1, S5.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>Smart Infrastructure earns high incremental returns on little capital: about 30.5% incremental margin in the fourth quarter, about 33.7% for the year once the prior-year gain is removed, and pre-tax profit equal to about 70.1% of its capital employed.</b> Siemens publishes no cost of capital and no segment capital spending, so we make no claim on value creation beyond these ratios. The test is fiscal 2027: at the full-year reported incremental margin of 18.7%, guidance growth would produce a margin of about 19.4%, below the 19.5% to 20.5% range, so the plan needs the higher incremental margins of the second half to continue while new capacity is added. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s5">S5</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Siemens sells the electrical chain from the grid to the rack and the controls around it; cooling and compute come from partners.</h2>
+  <p>Smart Infrastructure has three businesses: electrification (medium-voltage switchgear and grid connection), electrical products (low-voltage distribution and protection) and buildings (controls and building management). The first two carry the data center story, growing comparable orders 62% and 45% in the fourth quarter and leading revenue growth as they worked through their large backlogs. Buildings grew more slowly, with orders up 12%. <sup class="c"><a href="#s5">S5</a> <a href="#s1">S1</a></sup></p>
+  <p>The clearest view of what Siemens sells into an AI campus is the 100MW reference architecture it developed with NVIDIA and STULZ for markets using International Electrotechnical Commission standards. Siemens supplies the medium- and low-voltage power distribution and an energy and power management system, from the grid to the server racks, built on four independent, factory-tested modular power units, or e-houses. STULZ supplies air and liquid cooling and NVIDIA the GB300 NVL72 systems. Siemens says prefabricated power modules could deliver up to 50% faster deployment of power infrastructure; that is a ceiling claimed by the vendor, not a measured result. <sup class="c"><a href="#s14">S14</a></sup></p>
+  <p>Capacity, not demand, is now the binding constraint, and Siemens is spending on it. Beyond the planned rise in capital spending, the group balance sheet shows property, plant and equipment up to €14,379 million from €13,023 million and inventories up to €11,687 million from €10,582 million. Third-quarter profit gains were credited partly to improved capacity utilization, which is the lever new plants will dilute before they fill. <sup class="c"><a href="#s5">S5</a> <a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>Factory-built designs cut both ways. NVIDIA&#39;s DSX POD moves power distribution and liquid-cooling installation from the site to the factory; the participants NVIDIA named include Eaton, Schneider Electric and Vertiv, and Siemens is not among them. Siemens&#39; answer is its own prefabricated e-house blueprint with NVIDIA. The longer-term question is 800 VDC distribution, which aims to replace the medium-voltage transformer, low-voltage switchboard and distribution units that sit at the core of Siemens&#39; electrical products range. <sup class="c"><a href="#s15">S15</a> <a href="#s14">S14</a> <a href="#s16">S16</a></sup></p>
+</section>
+<section class="col">
+  <h3>The wallet: where the electrical profit sits</h3>
+  <p>Smart Infrastructure earned €1,468 million of profit in its fiscal fourth quarter, in the same range as Eaton&#39;s Electrical Americas segment ($1.2 billion of operating profit) and Vertiv ($1,087 million of adjusted operating profit) in their third quarters, though Siemens&#39; segment also carries buildings and non-data center customers. The figures are in each company&#39;s own currency and are not converted, and Siemens&#39; segment profit is its own measure, not defined the same way as the operating profit definitions its peers use, so the comparison shows scale, not relative profitability. <sup class="c"><a href="#s1">S1</a> <a href="#s8">S8</a> <a href="#s7">S7</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="profit_pool" data-self="Siemens" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Electrical power chain&quot;,&quot;active_system&quot;:&quot;Thermal and integrated systems&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;800 VDC and factory-built pods&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:&quot;EUR million per unit&quot;}' data-pool-left="2,3,4,5" data-pool-right="0,1">
+  <div class="fig-head">
+    <div><h3>Figure 4. Where the electrical and thermal profit sits, and what 800 VDC and factory-built pods change</h3>
+    <p>Latest reported quarter: Siemens&#39; fiscal fourth quarter in euros, peers&#39; third quarter of 2026 in dollars, not converted. Segments are the most data-center-heavy each company discloses, not a market size; metrics differ (profit, operating profit, revenue). Siemens&#39; content per megawatt is not sized: no source gives it.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="cells"><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Siemens content per MW of AI capacity: Not sized: no source gives Siemens&#39; revenue per megawatt</span></div></div><ul class="cpo-key"><li><b>Vertiv, quarter adjusted operating profit.</b> 800 VDC and factory-built pods: Factory-built pods move power and cooling integration from the site to the plant, favouring suppliers named in those ecosystems</li><li><b>Siemens Smart Infrastructure, fiscal fourth-quarter profit.</b> 800 VDC and factory-built pods: 800 VDC designs aim to fold the medium-voltage transformer, low-voltage switchboard and distribution units into one block, the layers Siemens sells today</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>800 VDC and factory-built pods effect</th></tr></thead><tbody><tr><td>Passive</td><td>Siemens Smart Infrastructure, fiscal fourth-quarter profit</td><td class="num">1,468</td><td>EUR million</td><td><span class="kind r">Reported</span></td><td>800 VDC designs aim to fold the medium-voltage transformer, low-voltage switchboard and distribution units into one block, the layers Siemens sells today</td></tr><tr><td>Passive</td><td>Schneider Energy Management, third-quarter revenue</td><td class="num">9,615</td><td>EUR million</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Eaton Electrical Americas, quarter operating profit</td><td class="num">$1.2 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Hubbell Electrical Solutions, quarter operating income</td><td class="num">$168 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Vertiv, quarter adjusted operating profit</td><td class="num">$1,087 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Factory-built pods move power and cooling integration from the site to the plant, favouring suppliers named in those ecosystems</td></tr><tr><td>Active / system</td><td>Modine Data Centers, quarter sales</td><td class="num">$439.7 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Siemens content per MW of AI capacity</td><td class="num">Not sized: no source gives Siemens&#39; revenue per megawatt</td><td>EUR per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S8, S10, S7, S11, S15, S16. Method: Segment profit, operating profit or revenue from each company&#39;s own release; Modine&#39;s quarter is its fiscal second quarter to 30 September 2026.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Measured on revenue, Siemens is the slowest of the electrical power chain peers: Smart Infrastructure grew 15% comparable in its fourth quarter, against 18.8% organic at Schneider Electric&#39;s Energy Management, 22% at Eaton&#39;s Electrical Americas and Hubbell&#39;s Electrical Solutions, and 18% at GE Vernova. The median of the group is 18.8%. Two of the three thermal and integrated systems peers grew faster still, led by Modine&#39;s Data Centers segment at 95% and Vertiv at 55% organic. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s8">S8</a> <a href="#s10">S10</a> <a href="#s9">S9</a> <a href="#s11">S11</a> <a href="#s7">S7</a></sup></p>
+  <p>Orders tell a different story. Smart Infrastructure&#39;s fourth-quarter orders rose 39% comparable, far ahead of its revenue, so the revenue gap to peers is a conversion lag more than a demand gap. Guidance of 11% to 13% comparable growth for fiscal 2027 suggests that lag narrows only gradually while new capacity comes on. <sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="peers" data-self="Siemens" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Electrical power chain&quot;,&quot;active_system&quot;:&quot;Thermal and integrated systems&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:18.8,&quot;active_system&quot;:55}'>
+  <div class="fig-head">
+    <div><h3>Figure 5. Peers by layer</h3>
+    <p>Latest reported quarter. Passive here means the electrical power chain; active/system means thermal and integrated systems. Growth is year over year in each company&#39;s reporting currency, comparable or organic where given; revenue is not converted and the layers are not ranked against each other.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Siemens</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-4"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 18.8% · Active / system 55%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>Siemens</td><td>Smart Infrastructure</td><td>€7,239 million</td><td>EUR</td><td class="num">15%</td><td>organic</td><td>Fiscal fourth quarter; comparable growth, 16% reported</td></tr><tr><td>Passive</td><td>Schneider Electric</td><td>Energy Management</td><td>€9,615 million</td><td>EUR</td><td class="num">18.8%</td><td>organic</td><td></td></tr><tr><td>Passive</td><td>Eaton</td><td>Electrical Americas</td><td>$4.2 billion</td><td>USD</td><td class="num">22%</td><td>organic</td><td></td></tr><tr><td>Passive</td><td>Hubbell</td><td>Electrical Solutions</td><td>$845 million</td><td>USD</td><td class="num">22%</td><td>organic</td><td></td></tr><tr><td>Passive</td><td>GE Vernova</td><td>Company</td><td>$12.6 billion</td><td>USD</td><td class="num">18%</td><td>organic</td><td></td></tr><tr><td>Active / system</td><td>Vertiv</td><td>Company</td><td>$4,313 million</td><td>USD</td><td class="num">55%</td><td>organic</td><td></td></tr><tr><td>Active / system</td><td>Modine</td><td>Data Centers</td><td>$439.7 million</td><td>USD</td><td class="num">95%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Johnson Controls</td><td>Company</td><td>$7.1 billion</td><td>USD</td><td class="num">12%</td><td>organic</td><td>Fiscal fourth quarter</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S7, S8, S9, S10, S11, S12. Method: Comparable (Siemens) or organic growth where given; Modine&#39;s Data Centers growth is reported. Segment scope differs: Siemens Smart Infrastructure, Schneider Energy Management, Eaton, Hubbell and Modine are segments, the rest whole companies. Siemens and Johnson Controls are fiscal fourth quarters.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Weighted coverage rose about sixfold from January to October, and about 71.5% of it is operating news.</h2>
+  <p>We count distinct headlines naming Siemens each month and weight them by source: 1.0 for issuer or partner releases, 0.6 for named trade and business publishers and 0.25 for aggregators. Headlines about Siemens Energy or Siemens Healthineers, separately listed companies, are excluded. Weighted volume rose from 11.4 in January to 71.95 in October, about 6.3 times, and held at 63.25 in November, about 5.5 times January. Over January to November, operating news, meaning contracts, capacity, products and results, made up about 71.5% of weighted volume, and market commentary only about 6.4%. <sup class="c"><a href="#s13">S13</a></sup></p>
+  <p>The companies most often named alongside Siemens are its electrical peers and its AI partner: Schneider Electric in 224 shared artifacts, GE Vernova in 164, NVIDIA in 136 and Eaton in 129. Coverage is dominated by trade publishers, with only 36 of 652 counted headlines from issuer or partner releases, so the signal reflects how the industry press reads Siemens rather than how often Siemens itself speaks. <sup class="c"><a href="#s13">S13</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="signal_velocity" data-self="Siemens" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. Headlines about Siemens Energy and Siemens Healthineers are excluded. December is excluded because the window holds three days of it.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-5"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">19</td><td class="num">11.4</td><td class="num">9.6</td><td class="num">0</td><td class="num">1.8</td><td></td></tr><tr><td>2026-02</td><td class="num">33</td><td class="num">19.5</td><td class="num">12.85</td><td class="num">1.2</td><td class="num">5.45</td><td></td></tr><tr><td>2026-03</td><td class="num">58</td><td class="num">36.85</td><td class="num">27.65</td><td class="num">2.2</td><td class="num">7</td><td></td></tr><tr><td>2026-04</td><td class="num">31</td><td class="num">19.8</td><td class="num">12</td><td class="num">1.2</td><td class="num">6.6</td><td></td></tr><tr><td>2026-05</td><td class="num">20</td><td class="num">12.05</td><td class="num">9.65</td><td class="num">0.6</td><td class="num">1.8</td><td></td></tr><tr><td>2026-06</td><td class="num">49</td><td class="num">29.3</td><td class="num">21.95</td><td class="num">3.75</td><td class="num">3.6</td><td></td></tr><tr><td>2026-07</td><td class="num">70</td><td class="num">43</td><td class="num">30.9</td><td class="num">0.85</td><td class="num">11.25</td><td></td></tr><tr><td>2026-08</td><td class="num">77</td><td class="num">43.75</td><td class="num">33.05</td><td class="num">5.65</td><td class="num">5.05</td><td></td></tr><tr><td>2026-09</td><td class="num">72</td><td class="num">41.8</td><td class="num">26.9</td><td class="num">1.7</td><td class="num">13.2</td><td></td></tr><tr><td>2026-10</td><td class="num">115</td><td class="num">71.95</td><td class="num">53.15</td><td class="num">4.6</td><td class="num">14.2</td><td></td></tr><tr><td>2026-11</td><td class="num">108</td><td class="num">63.25</td><td class="num">42.95</td><td class="num">3.5</td><td class="num">16.8</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S13. Method: Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Data center orders cool before new capacity fills.</b> Siemens is adding Smart Infrastructure capacity on the strength of triple-digit data center order growth. If orders fall back and revenue drops 10%, profit falling at the fourth-quarter incremental margin would leave about €4,134 million at an 18.3% margin, below the 19.5% to 20.5% guidance range.</p>
+  <p><b>The fourth-quarter margin proves to be one-off.</b> Tariff refunds in the U.S. added about +50bps to the fourth-quarter margin. If underlying margins settle nearer 19.8% and the full-year reported incremental margin of 18.7% persists, guidance growth would deliver a margin of about 19.4%, and the case for operating leverage weakens.</p>
+  <p><b>800 VDC and factory-built pods bypass Siemens.</b> 800 VDC designs aim to replace the transformer, switchboard and distribution units Siemens sells, and the DSX POD participants NVIDIA named include Eaton, Schneider Electric and Vertiv but not Siemens. If hyperscalers standardise on those designs quickly, Siemens&#39; content per megawatt falls in its fastest-growing products.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Siemens Smart Infrastructure is a high-quality but diluted way to own AI-era electrical demand: data center orders are growing far faster than revenue and margins hold near 20% on little capital, but revenue growth trails the electrical peer median, data centers are roughly 6% of group revenue on our estimate, and fiscal 2027 capacity spending will test incremental margins.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Smart Infrastructure&#39;s record €25.1bn backlog and a book-to-bill of 1.20 mean switchgear and e-house lead times are unlikely to ease until new capacity lands, so reserve 2027 slots now. Treat the claim of up to 50% faster deployment of power infrastructure from prefabricated modules as a ceiling to be proven on your own sites. <sup class="c"><a href="#s5">S5</a> <a href="#s14">S14</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>Underwrite Smart Infrastructure on its 30.5% fourth-quarter incremental margin and free cash flow near 97.8% of profit, but note that guidance midpoints imply only about 23.9% incremental margin while capital spending rises. The Siemens Healthineers spin-off during fiscal 2027 will make Smart Infrastructure a larger share of the group. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Siemens grew Smart Infrastructure revenue 15% comparable against 22% at Eaton&#39;s Electrical Americas, but its orders rose 39%, so expect double-digit revenue growth to persist as the backlog converts. Siemens is not among the DSX POD participants NVIDIA named, which is an opening for vendors already inside factory-built pod designs. <sup class="c"><a href="#s1">S1</a> <a href="#s8">S8</a> <a href="#s15">S15</a></sup></p></div>
+  </div>
+  <p class="basis col">Fourth-quarter Smart Infrastructure orders up 39% comparable against revenue up 15%; a record backlog of €25.1bn; an incremental margin of 30.5% in the fourth quarter and about 33.7% for the year excluding the prior-year gain; group capital spending of about 3.08% of revenue; guidance of 11% to 13% comparable growth at a 19.5% to 20.5% margin. Confidence is moderate because Siemens gives no euro value for data center orders and reports capital spending only for the group. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">December 18, 2026, comparable fiscal 2026 key figures</span><div><b>Siemens publishes fiscal 2026 figures excluding Siemens Healthineers.</b> The restated base sets the starting point for the 9% to 11% group growth guidance and shows Smart Infrastructure&#39;s weight in the remaining group. <sup class="c"><a href="#s5">S5</a> <a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">Mid-February 2027, first-quarter fiscal 2027 results (est.)</span><div><b>Whether Smart Infrastructure orders stay above the €7,173 million of a year earlier and the margin holds within 19.5% to 20.5% without the U.S.</b> tariff refunds. <sup class="c"><a href="#s4">S4</a> <a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">Early 2027, NVIDIA DSX POD partner deliveries (est.)</span><div>Whether factory-built pods ship with rival power equipment inside, and whether Siemens&#39; own e-house blueprint wins comparable designs. <sup class="c"><a href="#s15">S15</a> <a href="#s14">S14</a></sup></div></li>
+    <li><span class="when">During fiscal 2027, Siemens Healthineers spin-off (est.)</span><div>Whether the direct spin-off completes and Siemens deconsolidates Siemens Healthineers, leaving a group more weighted to Smart Infrastructure and Digital Industries. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://assets.new.siemens.com/siemens/assets/api/uuid:16651110-e5c9-4b73-91bd-e6fa7217c75f/2026-q4-earnings-release-en.pdf">Siemens earnings release, fourth quarter fiscal 2026</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>Fourth-quarter and full-year segment figures, outlook, key figures, balance sheet and cash flow</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://assets.new.siemens.com/siemens/assets/api/uuid:a659b574-caac-4ea1-a94f-a9d624fe0b7f/2026-q3-earnings-release-en.pdf">Siemens earnings release, third quarter fiscal 2026</a></td><td>2026-08-06</td><td><span class="tier v">VRF</span></td><td>Third-quarter segment figures, data center wins, order backlog</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://assets.new.siemens.com/siemens/assets/api/uuid:6e946435-a71f-4654-a2bc-52340bc20104/2026-q2-earnings-release-en.pdf">Siemens earnings release, second quarter fiscal 2026</a></td><td>2026-05-13</td><td><span class="tier v">VRF</span></td><td>Second-quarter segment figures, the prior-year wiring accessories gain, order backlog</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://assets.ctfassets.net/17si5cpawjzf/1liUz1NDLySSAIx9eMEu9D/26247a6526b6e3e9e2a4cf3e3549363e/2026-q1-earnings-release-en.pdf">Siemens earnings release, first quarter fiscal 2026</a></td><td>2026-02-12</td><td><span class="tier v">VRF</span></td><td>First-quarter segment figures, data center wins, order backlog</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://assets.new.siemens.com/siemens/assets/api/uuid:64b5e0a6-c95f-4336-ad18-74aa6a4553ab/2026-q4-presentation-en.pdf">Siemens investor presentation, fourth quarter fiscal 2026</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>Data center order growth, Smart Infrastructure backlog, business and regional growth, verticals, fiscal 2027 assumptions</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.se.com/ww/en/assets/pdf/release-Q3-revenues-2026">Schneider Electric third quarter 2026 revenues release</a></td><td>2026-10-16</td><td><span class="tier v">VRF</span></td><td>Peer: Energy Management revenue and organic growth</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000162828026067707/q32026exhibit991vrt10282026.htm">Vertiv third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Peer: sales, organic growth and adjusted operating profit</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/1551182/000155118226000037/etn09302026exhibit99.htm">Eaton third quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Peer: Electrical Americas sales, organic growth and operating profit</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm">GE Vernova third quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Peer: revenue and organic growth</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/48898/000162828026067421/exhibit991_10272026.htm">Hubbell third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-27</td><td><span class="tier v">VRF</span></td><td>Peer: Electrical Solutions sales, organic growth and operating income</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/67347/000110465926122032/mod-ex99d1.htm">Modine second quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Peer: Data Centers segment sales and growth</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/833444/000083344426000101/q4exh991xq4fy26earningsrel.htm">Johnson Controls fourth quarter fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-27</td><td><span class="tier v">VRF</span></td><td>Peer: sales and organic growth</td></tr>
+    <tr id="s13"><td>S13</td><td>Faraday evidence pack: Siemens, distinct headlines per month, tier-weighted</td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity and co-mention counts (counts only)</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://dcnnmagazine.com/build/architecture/siemens-nvidia-stulz-develop-100mw-ai-data-centre-blueprint/">DCNN: Siemens, NVIDIA, STULZ develop 100MW AI data centre blueprint</a></td><td>2026-12-01</td><td><span class="tier">SRC</span></td><td>Reference architecture, Siemens&#39; scope and the deployment-speed claim</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://convergedigest.com/nvidia-dsx-pod-vera-rubin-ai-factory-14-day-deployment/">Converge Digest: NVIDIA&#39;s factory-built DSX POD targets 14-day deployment</a></td><td>2026-10-21</td><td><span class="tier">SRC</span></td><td>Factory-built AI factory reference design and named partners</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://convergedigest.com/vantage-heron-1gw-800-vdc-power-capacity/">Converge Digest: Vantage reserves more than 1 GW of Heron 800 VDC power</a></td><td>2026-10-21</td><td><span class="tier">SRC</span></td><td>800 VDC architecture and the equipment it may replace</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>16</b><span>sources cited</span></div>
+    <div><b>13</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>652</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>6</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">18.7% = (4899 - 4506) / (25088 - 22989) (inputs: 4,899 S1, 4,506 S1, 25,088 S1, 22,989 S1); 33.7% = (4899 - (4506 - 315)) / (25088 - 22989) (inputs: 4,899 S1, 4,506 S1, €315 million S3, 25,088 S1, 22,989 S1); 30.5% = (1468 - 1166) / (7239 - 6248) (inputs: 1,468 S1, 1,166 S1, 7,239 S1, 6,248 S1); 69.3% = (1170 - 779) / (5594 - 5030) (inputs: 1,170 S1, 779 S1, 5,594 S1, 5,030 S1); 23.9% = ((19.5 + 20.5) / 2 / 100 * 25088 * (1 + (11 + 13) / 2 / 100) - 4899) / (25088 * (11 + 13) / 2 / 100) (inputs: 19.5% S1, 20.5% S1, 11% S1, 13% S1, 25,088 S1, 4,899 S1); 20.0% = (19.5 + 20.5) / 2 (inputs: 19.5% S1, 20.5% S1); 3.08% = 2570 / 83372 (inputs: 2,570 S1, 83,372 S1); ~140% = (4899 - 4506) / (6990 - 6709) (inputs: 4,899 S1, 4,506 S1, 6,990 S1, 6,709 S1); 70.1% = 4899 / 6990 (inputs: 4,899 S1, 6,990 S1); 0.60 times = 1552 / 2570 (inputs: 1,552 S1, 2,570 S1); 97.8% = 4793 / 4899 (inputs: 4,793 S1, 4,899 S1); 1.25 times = 31373 / 25088 (inputs: 31,373 S1, 25,088 S1); €4,191 million = 4506 - 315 (inputs: 4,506 S1, €315 million S3); 18.2% = (4506 - 315) / 22989 (inputs: 4,506 S1, €315 million S3, 22,989 S1); €393 million = 4899 - 4506 (inputs: 4,899 S1, 4,506 S1); €2,099 million = 25088 - 22989 (inputs: 25,088 S1, 22,989 S1); €281 million = 6990 - 6709 (inputs: 6,990 S1, 6,709 S1); 19.8% = 20.3 - 0.5 (inputs: 20.3% S1, +50bps S5); €5.0 billion = 0.2 * 25088 / 1000 (inputs: 20% S5, 25,088 S1); roughly 6% = 0.2 * 25088 / 83372 (inputs: 20% S5, 25,088 S1, 83,372 S1); 12% = (11 + 13) / 2 (inputs: 11% S1, 13% S1); €22,579 million = 25088 * 0.9 (inputs: 25,088 S1); €4,134 million = 4899 - (1468 - 1166) / (7239 - 6248) * 25088 * 0.1 (inputs: 4,899 S1, 1,468 S1, 1,166 S1, 7,239 S1, 6,248 S1, 25,088 S1); 18.3% = (4899 - (1468 - 1166) / (7239 - 6248) * 25088 * 0.1) / (25088 * 0.9) (inputs: 4,899 S1, 1,468 S1, 1,166 S1, 7,239 S1, 6,248 S1, 25,088 S1); €20,070 million = 25088 * 0.8 (inputs: 25,088 S1); €3,370 million = 4899 - (1468 - 1166) / (7239 - 6248) * 25088 * 0.2 (inputs: 4,899 S1, 1,468 S1, 1,166 S1, 7,239 S1, 6,248 S1, 25,088 S1); 16.8% = (4899 - (1468 - 1166) / (7239 - 6248) * 25088 * 0.2) / (25088 * 0.8) (inputs: 4,899 S1, 1,468 S1, 1,166 S1, 7,239 S1, 6,248 S1, 25,088 S1); €28,099 million = 25088 * 1.12 (inputs: 25,088 S1, 11% S1, 13% S1); €5,463 million = 4899 + (4899 - 4506) / (25088 - 22989) * 25088 * 0.12 (inputs: 4,899 S1, 4,506 S1, 25,088 S1, 22,989 S1); 19.4% = (4899 + (4899 - 4506) / (25088 - 22989) * 25088 * 0.12) / (25088 * 1.12) (inputs: 4,899 S1, 4,506 S1, 25,088 S1, 22,989 S1); 6.3 times = 71.95 / 11.4 (inputs: 71.95 S13, 11.4 S13); 5.5 times = 63.25 / 11.4 (inputs: 63.25 S13, 11.4 S13); 71.5% = 280.65 / 392.65 (inputs: 280.65 S13, 392.65 S13); 6.4% = 25.25 / 392.65 (inputs: 25.25 S13, 392.65 S13); 1.20 = 8665 / 7239 (inputs: 8,665 S1, 7,239 S1); €8,665 million = 8665 (inputs: 8,665 S1); €7,173 million = 7173 (inputs: 7,173 S4); €7,533 million = 7533 (inputs: 7,533 S3); €8,002 million = 8002 (inputs: 8,002 S2); €5,534 million = 5534 (inputs: 5,534 S4); €5,928 million = 5928 (inputs: 5,928 S3); €6,387 million = 6387 (inputs: 6,387 S2); €7,239 million = 7239 (inputs: 7,239 S1); €31,373 million = 31373 (inputs: 31,373 S1); €25,088 million = 25088 (inputs: 25,088 S1); €120 billion = 120 (inputs: 120 S4); €124 billion = 124 (inputs: 124 S3); €132 billion = 132 (inputs: 132 S2); €143 billion = 143 (inputs: 143 S1); €83,372 million = 83372 (inputs: 83,372 S1); €22,989 million = 22989 (inputs: 22,989 S1); €4,899 million = 4899 (inputs: 4,899 S1); €4,506 million = 4506 (inputs: 4,506 S1); €4,793 million = 4793 (inputs: 4,793 S1); €4,070 million = 4070 (inputs: 4,070 S1); €5,594 million = 5594 (inputs: 5,594 S1); €5,030 million = 5030 (inputs: 5,030 S1); €1,170 million = 1170 (inputs: 1,170 S1); €779 million = 779 (inputs: 779 S1); €19,677 million = 19677 (inputs: 19,677 S1); €17,788 million = 17788 (inputs: 17,788 S1); €3,753 million = 3753 (inputs: 3,753 S1); €2,643 million = 2643 (inputs: 2,643 S1); €1,468 million = 1468 (inputs: 1,468 S1); €1,166 million = 1166 (inputs: 1,166 S1); €6,248 million = 6248 (inputs: 6,248 S1); €53 million = 53 (inputs: 53 S1); €224 million = 224 (inputs: 224 S1); €2,570 million = 2570 (inputs: 2,570 S1); €2,445 million = 2445 (inputs: 2,445 S1); €6,990 million = 6990 (inputs: 6,990 S1); €6,709 million = 6709 (inputs: 6,709 S1); €1,552 million = 1552 (inputs: 1,552 S1); €239 million = 239 (inputs: 239 S1); €14,538 million = 14538 (inputs: 14,538 S1); €12,761 million = 12761 (inputs: 12,761 S1); €14,379 million = 14379 (inputs: 14,379 S1); €13,023 million = 13023 (inputs: 13,023 S1); €11,687 million = 11687 (inputs: 11,687 S1); €10,582 million = 10582 (inputs: 10,582 S1); €9,615 million = 9615 (inputs: 9,615 S6).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_1c8491a30d62d3d3","title":"Siemens: data centers turn Smart Infrastructure into the group's growth engine","subtitle":"Company briefing · Smart Infrastructure and Digital Industries · Electrification, buildings and automation","punchline":"Siemens' data center orders grew at triple digits in fiscal 2026 and Smart Infrastructure's backlog hit a record €25.1bn: buyers should reserve 2027 switchgear and e-house slots now, while investors test whether new factories keep margins near 20%.","tier":"standard","as_of":"2026-12-03","byline":"Faraday Intelligence","thesis":"Siemens is turning the AI build-out into the best-quality growth in the group, though data centers are roughly 6% of group revenue on our estimate. Smart Infrastructure won data center orders at triple-digit rates in fiscal 2026, ended the year with a record €25.1bn backlog and earns about 20% margins on €6,990 million of capital. The constraint is shifting from demand to factories: management guides capital spending materially higher for Smart Infrastructure capacity, so fiscal 2027 tests whether new plants keep incremental margins near the fourth quarter's 30.5%.","logo":null,"tiles":[{"value":"€8,665 million","label":"Smart Infrastructure orders in the fourth quarter of fiscal 2026, up 40% (39% comparable), an all-time quarterly high","cites":["S1"]},{"value":"€25.1bn","label":"Record Smart Infrastructure backlog at the end of fiscal 2026, with a fourth-quarter book-to-bill of 1.20","cites":["S5"]},{"value":"30.5%","label":"Incremental profit margin, Smart Infrastructure, fourth quarter of fiscal 2026 against 2025 (derived)","cites":["S1"]},{"value":"20%","label":"Share of Smart Infrastructure revenue exposed to data centers, now its second-largest vertical","cites":["S5"]}],"sections":[{"kicker":"Data center orders grew at triple digits in fiscal 2026, and Smart Infrastructure booked more than it shipped in every quarter.","heading":"The order book","paragraphs":[{"text":"Smart Infrastructure, the Siemens business that sells medium- and low-voltage electrical equipment and building technology, set a new quarterly order record in each quarter of fiscal 2026, which ended in September. Orders were €7,173 million in the first quarter, €7,533 million in the second, €8,002 million in the third and €8,665 million in the fourth. Revenue in the same quarters was €5,534 million, €5,928 million, €6,387 million and €7,239 million. For the full year the business booked €31,373 million of orders, up 30% (34% comparable), against revenue of €25,088 million, so it took in about 1.25 times what it shipped.","cites":["S4","S3","S2","S1"]},{"text":"Data centers are the common thread. In every quarter Siemens attributed the order surge to the electrification and electrical products businesses winning larger contracts from data center customers: predominantly in the U.S. in the first quarter; from data center and semiconductor customers in the second; in the U.S. and Europe in the third; and numerous larger wins, again predominantly in the U.S. and in Europe, in the fourth. The fourth-quarter investor presentation puts a rate on it: triple-digit data center order growth for fiscal 2026. In that quarter comparable orders rose 62% in Electrification, 45% in Electrical Products and 12% in Buildings, and U.S. orders rose 70% while U.S. revenue rose 27%.","cites":["S4","S3","S2","S1","S5"]},{"text":"The backlog is lengthening as a result. Siemens reported a record Smart Infrastructure backlog of €25.1bn and a fourth-quarter book-to-bill of 1.20, which matches our own calculation from the segment table. At group level the order backlog climbed from €120 billion at the end of December 2025 to €124 billion, €132 billion and finally €143 billion at the end of September 2026, though Mobility's large rail contracts, including a €2.4 billion high-speed train order in Germany, did much of the lifting in the final quarter.","cites":["S5","S1","S2","S3","S4"]},{"text":"Two limits apply to the order story. First, Siemens gives the data center growth rate but no euro value for data center orders, so the size of the data center book cannot be read directly. Second, data centers are a large but not dominant vertical: they account for about 20% of Smart Infrastructure revenue exposure, second to industrial customers at 25%, with power utilities and commercial real estate at 15% each. On that share, data center revenue would be about €5.0 billion, roughly 6% of group revenue of €83,372 million. Siemens is a diversified way to own this demand, not a concentrated one.","cites":["S5","S1"]}]},{"kicker":"Smart Infrastructure grew revenue 12% on a comparable basis in fiscal 2026 and finished with its best quarter.","heading":"The numbers","paragraphs":[{"text":"Smart Infrastructure's fiscal 2026 revenue rose to €25,088 million from €22,989 million, up 9% (12% comparable), and profit rose to €4,899 million from €4,506 million. The reported margin slipped to 19.5% from 19.6%, but the comparison is distorted: the prior year included a €315 million gain from exiting the wiring accessories business. Without it, fiscal 2025 profit would have been €4,191 million and the margin about 18.2%, so the underlying margin improved by more than a point. Free cash flow rose to €4,793 million from €4,070 million, about 97.8% of profit.","cites":["S1","S3"]},{"text":"The margin built through the year: 19.0% in the first quarter, 18.6% in the second, 20.0% in the third and 20.3% in the fourth, an all-time quarterly high for orders, revenue and profit. Part of the fourth-quarter gain was not operating: Siemens credits tariff refunds in the U.S. with a +50bps effect, which puts the underlying margin nearer 19.8%. The third quarter also absorbed an impairment in the electric-vehicle charging business, so the run-rate is close to 20% either way.","cites":["S4","S3","S2","S1","S5"]},{"text":"Digital Industries, the automation and industrial software business, is the second engine but a less direct data center exposure. Its fourth-quarter revenue rose to €5,594 million from €5,030 million and profit to €1,170 million from €779 million, a 20.9% margin against 15.5%, helped by lower severance charges. For the full year revenue was €19,677 million against €17,788 million and profit €3,753 million against €2,643 million, a 19.1% margin. Growth came from short-cycle automation and from design software led by the electronic design automation business.","cites":["S1"]},{"text":"For the group, fiscal 2026 orders reached a record €108.2 billion against revenue of €83.4 billion, a book-to-bill of 1.30; Profit Industrial Business rose 13% to €13.3 billion and free cash flow to €12.1 billion. Net income was €9.5 billion against €10.4 billion, which had included a €2.1 billion gain from the sale of Innomotics. For fiscal 2027 Smart Infrastructure guides comparable revenue growth of 11% to 13% at a 19.5% to 20.5% margin, Digital Industries 8% to 12% at 20% to 22%, and the group 9% to 11%, with EPS pre PPA of €10.20 to €10.80 against a comparable €9.27. Mid-term group growth targets were raised to 7% to 11% from 6% to 9%.","cites":["S1","S5"]}]},{"kicker":"Each extra euro of fourth-quarter Smart Infrastructure revenue earned about 30.5 cents of profit, on capital spending near 3% of group revenue.","heading":"Unit economics: high incremental margins on light capital, with capacity spending about to rise","paragraphs":[{"text":"On reported figures Smart Infrastructure's incremental margin for fiscal 2026 was 18.7%: profit rose €393 million on €2,099 million of extra revenue. That understates the business, because the prior year carried the €315 million wiring accessories gain. Excluding it the incremental margin was about 33.7%, and the fourth quarter alone delivered 30.5%, as profit rose to €1,468 million from €1,166 million on revenue of €7,239 million against €6,248 million. Digital Industries posted a fourth-quarter incremental margin of 69.3%, flattered by severance falling to €53 million from €224 million.","cites":["S1","S3"]},{"text":"The capital behind this is small. Siemens reports capital spending only for the group: additions to intangible assets and property, plant and equipment were €2,570 million in fiscal 2026 against €2,445 million, about 3.08% of revenue. Smart Infrastructure's net capital employed was €6,990 million against €6,709 million, so its pre-tax profit equals about 70.1% of the capital it uses, and the extra profit of the year came on about €281 million of extra capital, an incremental pre-tax return near 140%. Siemens does not report a segment return on capital; these are our same-period ratios, before tax.","cites":["S1"]},{"text":"Customers help fund the build at group level. The cash flow statement shows contract liabilities, largely customer advance payments, adding €1,552 million in fiscal 2026 against €239 million a year earlier, about 0.60 times group capital spending, and the balance rose to €14,538 million from €12,761 million. The figure includes Mobility's rail contracts and cannot be assigned to data center customers; for Smart Infrastructure the presentation says operating working capital decreased despite significant topline growth.","cites":["S1","S5"]},{"text":"The next phase costs more. Siemens' fiscal 2027 assumptions put the capex ratio materially above fiscal 2026, primarily driven by capacity expansion at Smart Infrastructure. Guidance midpoints, 12% comparable growth at a 20.0% margin, imply an incremental margin of about 23.9%, below the fourth-quarter 30.5%, which leaves room for start-up costs. The risk is timing: if new plants arrive as data center orders cool and revenue falls 10%, profit dropping at the fourth-quarter incremental margin would leave about €4,134 million at an 18.3% margin.","cites":["S5","S1"]}]},{"kicker":"Siemens sells the electrical chain from the grid to the rack and the controls around it; cooling and compute come from partners.","heading":"Capacity and the value chain","paragraphs":[{"text":"Smart Infrastructure has three businesses: electrification (medium-voltage switchgear and grid connection), electrical products (low-voltage distribution and protection) and buildings (controls and building management). The first two carry the data center story, growing comparable orders 62% and 45% in the fourth quarter and leading revenue growth as they worked through their large backlogs. Buildings grew more slowly, with orders up 12%.","cites":["S5","S1"]},{"text":"The clearest view of what Siemens sells into an AI campus is the 100MW reference architecture it developed with NVIDIA and STULZ for markets using International Electrotechnical Commission standards. Siemens supplies the medium- and low-voltage power distribution and an energy and power management system, from the grid to the server racks, built on four independent, factory-tested modular power units, or e-houses. STULZ supplies air and liquid cooling and NVIDIA the GB300 NVL72 systems. Siemens says prefabricated power modules could deliver up to 50% faster deployment of power infrastructure; that is a ceiling claimed by the vendor, not a measured result.","cites":["S14"]},{"text":"Capacity, not demand, is now the binding constraint, and Siemens is spending on it. Beyond the planned rise in capital spending, the group balance sheet shows property, plant and equipment up to €14,379 million from €13,023 million and inventories up to €11,687 million from €10,582 million. Third-quarter profit gains were credited partly to improved capacity utilization, which is the lever new plants will dilute before they fill.","cites":["S5","S1","S2"]},{"text":"Factory-built designs cut both ways. NVIDIA's DSX POD moves power distribution and liquid-cooling installation from the site to the factory; the participants NVIDIA named include Eaton, Schneider Electric and Vertiv, and Siemens is not among them. Siemens' answer is its own prefabricated e-house blueprint with NVIDIA. The longer-term question is 800 VDC distribution, which aims to replace the medium-voltage transformer, low-voltage switchboard and distribution units that sit at the core of Siemens' electrical products range.","cites":["S15","S14","S16"]}]},{"kicker":"","heading":"The wallet: where the electrical profit sits","paragraphs":[{"text":"Smart Infrastructure earned €1,468 million of profit in its fiscal fourth quarter, in the same range as Eaton's Electrical Americas segment ($1.2 billion of operating profit) and Vertiv ($1,087 million of adjusted operating profit) in their third quarters, though Siemens' segment also carries buildings and non-data center customers. The figures are in each company's own currency and are not converted, and Siemens' segment profit is its own measure, not defined the same way as the operating profit definitions its peers use, so the comparison shows scale, not relative profitability.","cites":["S1","S8","S7"]}]},{"kicker":"","heading":"Against the peer set","paragraphs":[{"text":"Measured on revenue, Siemens is the slowest of the electrical power chain peers: Smart Infrastructure grew 15% comparable in its fourth quarter, against 18.8% organic at Schneider Electric's Energy Management, 22% at Eaton's Electrical Americas and Hubbell's Electrical Solutions, and 18% at GE Vernova. The median of the group is 18.8%. Two of the three thermal and integrated systems peers grew faster still, led by Modine's Data Centers segment at 95% and Vertiv at 55% organic.","cites":["S1","S6","S8","S10","S9","S11","S7"]},{"text":"Orders tell a different story. Smart Infrastructure's fourth-quarter orders rose 39% comparable, far ahead of its revenue, so the revenue gap to peers is a conversion lag more than a demand gap. Guidance of 11% to 13% comparable growth for fiscal 2027 suggests that lag narrows only gradually while new capacity comes on.","cites":["S1"]}]},{"kicker":"Weighted coverage rose about sixfold from January to October, and about 71.5% of it is operating news.","heading":"Market dynamics","paragraphs":[{"text":"We count distinct headlines naming Siemens each month and weight them by source: 1.0 for issuer or partner releases, 0.6 for named trade and business publishers and 0.25 for aggregators. Headlines about Siemens Energy or Siemens Healthineers, separately listed companies, are excluded. Weighted volume rose from 11.4 in January to 71.95 in October, about 6.3 times, and held at 63.25 in November, about 5.5 times January. Over January to November, operating news, meaning contracts, capacity, products and results, made up about 71.5% of weighted volume, and market commentary only about 6.4%.","cites":["S13"]},{"text":"The companies most often named alongside Siemens are its electrical peers and its AI partner: Schneider Electric in 224 shared artifacts, GE Vernova in 164, NVIDIA in 136 and Eaton in 129. Coverage is dominated by trade publishers, with only 36 of 652 counted headlines from issuer or partner releases, so the signal reflects how the industry press reads Siemens rather than how often Siemens itself speaks.","cites":["S13"]}]}],"figures":[{"type":"financials","title":"Smart Infrastructure revenue and profit, by quarter","caption":"€ million, as reported in Siemens' quarterly earnings releases for fiscal 2026 (prior-year quarters from the same tables). Siemens' fiscal year ends in September. The second quarter of fiscal 2025 includes the gain from exiting the wiring accessories business.","labels":{"series":{"sales":"Smart Infrastructure revenue","net_income":"Smart Infrastructure profit"},"margin":"profit margin"},"cites":["S4","S3","S2","S1"],"rows":[{"period":"Q1 FY25","sales":5286,"net_income":891},{"period":"Q2 FY25","sales":5744,"net_income":1377},{"period":"Q3 FY25","sales":5711,"net_income":1071},{"period":"Q4 FY25","sales":6248,"net_income":1166},{"period":"Q1 FY26","sales":5534,"net_income":1054},{"period":"Q2 FY26","sales":5928,"net_income":1102},{"period":"Q3 FY26","sales":6387,"net_income":1274},{"period":"Q4 FY26","sales":7239,"net_income":1468}]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: Smart Infrastructure profit margin on the fiscal 2025 base, on the fiscal 2026 increment (reported and excluding the prior-year one-off gain) and blended. Centre: group capital spending against the group inflow from contract liabilities. Right: Smart Infrastructure profit (in the profit column) if fiscal 2026 revenue falls, or grows at guidance (estimates).","method":"Segment revenue and profit, group capital spending and contract liabilities from the fourth-quarter fiscal 2026 release; the one-off gain from the second-quarter release. Downside cases cut profit at the fourth-quarter incremental margin; the growth case adds profit at the full-year reported incremental margin.","labels":{"funding":"Contract liability inflow (group)","series":{"sales":"Smart Infrastructure revenue","net_income":"Smart Infrastructure profit"},"margin":"profit margin","capital_head":"Capital: group capex vs customer prepayments"},"cites":["S1","S3"],"rows":[{"panel":"margin","label":"Fiscal 2025, base","value":"19.6%","kind":"reported"},{"panel":"margin","label":"Fiscal 2026 increment, reported","value":"18.7%","kind":"derived"},{"panel":"margin","label":"Fiscal 2026 increment, excluding the one-off gain","value":"33.7%","kind":"derived"},{"panel":"margin","label":"Fiscal 2026, blended","value":"19.5%","kind":"reported"},{"panel":"capital","role":"capex","label":"Group additions to intangibles and property, plant and equipment, fiscal 2026","value":"€2,570 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Group inflow from contract liabilities, fiscal 2026","value":"€1,552 million","kind":"reported"},{"panel":"absorption","label":"Fiscal 2026, actual","sales":"€25,088 million","net_income":"€4,899 million","margin":"19.5%","kind":"reported"}]},{"type":"where_they_play","title":"Where Siemens plays on an AI campus","caption":"Siemens supplies the electrical chain from the grid connection to the racks and the building controls around it; cooling and compute come from partners such as STULZ and NVIDIA.","cites":["S14","S1","S5"],"rows":[{"area":"power_train","role":"plays","label":"Medium-voltage gear and e-houses","note":"Medium-voltage distribution in factory-tested modular power units (Electrification)."},{"area":"main_distribution","role":"plays","label":"Low-voltage distribution","note":"Low-voltage switchboards and protection (Electrical Products)."},{"area":"rack_row","role":"plays","label":"Power to the racks","note":"Distribution from the grid to the server racks with an energy and power management system."},{"area":"building_shell","role":"plays","label":"Building controls","note":"Building management and controls (Buildings)."},{"area":"cooling","role":"adjacent","label":"Air and liquid cooling","note":"Supplied by STULZ in the joint reference architecture."},{"area":"compute","role":"adjacent","label":"GPU systems","note":"NVIDIA GB300 NVL72 systems; Siemens does not sell compute."}]},{"type":"profit_pool","title":"Where the electrical and thermal profit sits, and what 800 VDC and factory-built pods change","caption":"Latest reported quarter: Siemens' fiscal fourth quarter in euros, peers' third quarter of 2026 in dollars, not converted. Segments are the most data-center-heavy each company discloses, not a market size; metrics differ (profit, operating profit, revenue). Siemens' content per megawatt is not sized: no source gives it.","method":"Segment profit, operating profit or revenue from each company's own release; Modine's quarter is its fiscal second quarter to 30 September 2026.","labels":{"layers":{"passive":"Electrical power chain","active_system":"Thermal and integrated systems","compute":"Compute"},"shift":"800 VDC and factory-built pods"},"cites":["S1","S6","S8","S10","S7","S11","S15","S16"],"rows":[{"layer":"passive","item":"Siemens Smart Infrastructure, fiscal fourth-quarter profit","value":"1,468","unit":"EUR million","kind":"reported","cpo_effect":"800 VDC designs aim to fold the medium-voltage transformer, low-voltage switchboard and distribution units into one block, the layers Siemens sells today"},{"layer":"passive","item":"Schneider Energy Management, third-quarter revenue","value":"9,615","unit":"EUR million","kind":"reported","cpo_effect":""},{"layer":"passive","item":"Eaton Electrical Americas, quarter operating profit","value":"$1.2 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"Hubbell Electrical Solutions, quarter operating income","value":"$168 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Vertiv, quarter adjusted operating profit","value":"$1,087 million","unit":"USD","kind":"reported","cpo_effect":"Factory-built pods move power and cooling integration from the site to the plant, favouring suppliers named in those ecosystems"},{"layer":"active_system","item":"Modine Data Centers, quarter sales","value":"$439.7 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Siemens content per MW of AI capacity","value":"Not sized: no source gives Siemens' revenue per megawatt","unit":"EUR per MW","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter. Passive here means the electrical power chain; active/system means thermal and integrated systems. Growth is year over year in each company's reporting currency, comparable or organic where given; revenue is not converted and the layers are not ranked against each other.","method":"Comparable (Siemens) or organic growth where given; Modine's Data Centers growth is reported. Segment scope differs: Siemens Smart Infrastructure, Schneider Energy Management, Eaton, Hubbell and Modine are segments, the rest whole companies. Siemens and Johnson Controls are fiscal fourth quarters.","labels":{"layers":{"passive":"Electrical power chain","active_system":"Thermal and integrated systems"}},"cites":["S1","S6","S7","S8","S9","S10","S11","S12"],"rows":[{"company":"Siemens","segment":"Smart Infrastructure","layer":"passive","currency":"EUR","growth":15,"growth_basis":"organic","revenue":"€7,239 million","note":"Fiscal fourth quarter; comparable growth, 16% reported"},{"company":"Schneider Electric","segment":"Energy Management","layer":"passive","currency":"EUR","growth":18.8,"growth_basis":"organic","revenue":"€9,615 million"},{"company":"Eaton","segment":"Electrical Americas","layer":"passive","currency":"USD","growth":22,"growth_basis":"organic","revenue":"$4.2 billion"},{"company":"Hubbell","segment":"Electrical Solutions","layer":"passive","currency":"USD","growth":22,"growth_basis":"organic","revenue":"$845 million"},{"company":"GE Vernova","segment":"Company","layer":"passive","currency":"USD","growth":18,"growth_basis":"organic","revenue":"$12.6 billion"},{"company":"Vertiv","segment":"Company","layer":"active_system","currency":"USD","growth":55,"growth_basis":"organic","revenue":"$4,313 million"},{"company":"Modine","segment":"Data Centers","layer":"active_system","currency":"USD","growth":95,"growth_basis":"reported","revenue":"$439.7 million"},{"company":"Johnson Controls","segment":"Company","layer":"active_system","currency":"USD","growth":12,"growth_basis":"organic","revenue":"$7.1 billion","note":"Fiscal fourth quarter"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. Headlines about Siemens Energy and Siemens Healthineers are excluded. December is excluded because the window holds three days of it.","method":"Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (share price, ratings, analysts) or other.","cites":["S13"],"rows":[{"month":"2026-01","raw":19,"weighted":11.4,"by_theme":{"operating":9.6,"market":0,"other":1.8}},{"month":"2026-02","raw":33,"weighted":19.5,"by_theme":{"operating":12.85,"market":1.2,"other":5.45}},{"month":"2026-03","raw":58,"weighted":36.85,"by_theme":{"operating":27.65,"market":2.2,"other":7}},{"month":"2026-04","raw":31,"weighted":19.8,"by_theme":{"operating":12,"market":1.2,"other":6.6}},{"month":"2026-05","raw":20,"weighted":12.05,"by_theme":{"operating":9.65,"market":0.6,"other":1.8}},{"month":"2026-06","raw":49,"weighted":29.3,"by_theme":{"operating":21.95,"market":3.75,"other":3.6}},{"month":"2026-07","raw":70,"weighted":43,"by_theme":{"operating":30.9,"market":0.85,"other":11.25}},{"month":"2026-08","raw":77,"weighted":43.75,"by_theme":{"operating":33.05,"market":5.65,"other":5.05}},{"month":"2026-09","raw":72,"weighted":41.8,"by_theme":{"operating":26.9,"market":1.7,"other":13.2}},{"month":"2026-10","raw":115,"weighted":71.95,"by_theme":{"operating":53.15,"market":4.6,"other":14.2}},{"month":"2026-11","raw":108,"weighted":63.25,"by_theme":{"operating":42.95,"market":3.5,"other":16.8}}]}],"take":{"position":"We think Siemens Smart Infrastructure is a high-quality but diluted way to own AI-era electrical demand: data center orders are growing far faster than revenue and margins hold near 20% on little capital, but revenue growth trails the electrical peer median, data centers are roughly 6% of group revenue on our estimate, and fiscal 2027 capacity spending will test incremental margins.","basis":"Fourth-quarter Smart Infrastructure orders up 39% comparable against revenue up 15%; a record backlog of €25.1bn; an incremental margin of 30.5% in the fourth quarter and about 33.7% for the year excluding the prior-year gain; group capital spending of about 3.08% of revenue; guidance of 11% to 13% comparable growth at a 19.5% to 20.5% margin. Confidence is moderate because Siemens gives no euro value for data center orders and reports capital spending only for the group. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Smart Infrastructure's record €25.1bn backlog and a book-to-bill of 1.20 mean switchgear and e-house lead times are unlikely to ease until new capacity lands, so reserve 2027 slots now. Treat the claim of up to 50% faster deployment of power infrastructure from prefabricated modules as a ceiling to be proven on your own sites.","cites":["S5","S14"]},{"persona":"institutional_investors","implication":"Underwrite Smart Infrastructure on its 30.5% fourth-quarter incremental margin and free cash flow near 97.8% of profit, but note that guidance midpoints imply only about 23.9% incremental margin while capital spending rises. The Siemens Healthineers spin-off during fiscal 2027 will make Smart Infrastructure a larger share of the group.","cites":["S1","S5"]},{"persona":"competing_vendors","implication":"Siemens grew Smart Infrastructure revenue 15% comparable against 22% at Eaton's Electrical Americas, but its orders rose 39%, so expect double-digit revenue growth to persist as the backlog converts. Siemens is not among the DSX POD participants NVIDIA named, which is an opening for vendors already inside factory-built pod designs.","cites":["S1","S8","S15"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental profit margin, Smart Infrastructure, fiscal 2026 against 2025, reported","value":"18.7%","kind":"derived","formula":"(4,899 - 4,506) / (25,088 - 22,989)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental profit margin, Smart Infrastructure, fiscal 2026 against 2025, excluding the prior-year wiring accessories gain","value":"33.7%","kind":"derived","formula":"(4,899 - (4,506 - 315)) / (25,088 - 22,989)","cites":["S1","S3"]},{"key":"incremental_margin","label":"Incremental profit margin, Smart Infrastructure, fourth quarter against the prior-year quarter","value":"30.5%","kind":"derived","formula":"(1,468 - 1,166) / (7,239 - 6,248)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental profit margin, Digital Industries, fourth quarter against the prior-year quarter","value":"69.3%","kind":"derived","formula":"(1,170 - 779) / (5,594 - 5,030); helped by lower severance","cites":["S1"]},{"key":"incremental_margin","label":"Incremental profit margin implied by Smart Infrastructure's fiscal 2027 guidance midpoints","value":"23.9%","kind":"estimate","formula":"(20.0% x 25,088 x 1.12 - 4,899) / (25,088 x 0.12); midpoints of 11% to 13% growth and 19.5% to 20.5% margin, comparable growth applied to reported revenue","cites":["S1"]},{"key":"capex_to_sales","label":"Group additions to intangible assets and property, plant and equipment over revenue, fiscal 2026","value":"3.08%","kind":"derived","formula":"2,570 / 83,372; Siemens does not report capital spending by segment","cites":["S1"]},{"key":"incremental_roic","label":"Incremental pre-tax return on net capital employed, Smart Infrastructure, fiscal 2026","value":"~140%","kind":"estimate","formula":"(4,899 - 4,506) / (6,990 - 6,709); same-period basis, before tax, year-end capital employed","cites":["S1"]},{"key":"other","label":"Pre-tax profit over net capital employed, Smart Infrastructure, fiscal 2026","value":"70.1%","kind":"derived","formula":"4,899 / 6,990","cites":["S1"]},{"key":"customer_funding","label":"Group inflow from contract liabilities over group capital spending, fiscal 2026","value":"0.60 times","kind":"derived","formula":"1,552 / 2,570; includes Mobility's rail contracts","cites":["S1"]},{"key":"other","label":"Free cash flow over profit, Smart Infrastructure, fiscal 2026","value":"97.8%","kind":"derived","formula":"4,793 / 4,899","cites":["S1"]},{"key":"other","label":"Return on capital employed, Siemens group, fiscal 2026 (company basis)","value":"14.1%","kind":"reported","formula":"","cites":["S1"]}],"absorption":[{"scenario":"Revenue -10% against fiscal 2026, profit falls at the fourth-quarter incremental margin","sales":"€22,579 million","net_income":"€4,134 million","margin":"18.3% (est.)","kind":"estimate"},{"scenario":"Revenue -20% against fiscal 2026, profit falls at the fourth-quarter incremental margin","sales":"€20,070 million","net_income":"€3,370 million","margin":"16.8% (est.)","kind":"estimate"},{"scenario":"Revenue +12% (guidance midpoint), profit grows at the full-year reported incremental margin","sales":"€28,099 million","net_income":"€5,463 million","margin":"19.4% (est.)","kind":"estimate"}],"verdict":"Smart Infrastructure earns high incremental returns on little capital: about 30.5% incremental margin in the fourth quarter, about 33.7% for the year once the prior-year gain is removed, and pre-tax profit equal to about 70.1% of its capital employed. Siemens publishes no cost of capital and no segment capital spending, so we make no claim on value creation beyond these ratios. The test is fiscal 2027: at the full-year reported incremental margin of 18.7%, guidance growth would produce a margin of about 19.4%, below the 19.5% to 20.5% range, so the plan needs the higher incremental margins of the second half to continue while new capacity is added.","cites":["S1","S3","S5"]},"change_view":[{"title":"Data center orders cool before new capacity fills","text":"Siemens is adding Smart Infrastructure capacity on the strength of triple-digit data center order growth. If orders fall back and revenue drops 10%, profit falling at the fourth-quarter incremental margin would leave about €4,134 million at an 18.3% margin, below the 19.5% to 20.5% guidance range."},{"title":"The fourth-quarter margin proves to be one-off","text":"Tariff refunds in the U.S. added about +50bps to the fourth-quarter margin. If underlying margins settle nearer 19.8% and the full-year reported incremental margin of 18.7% persists, guidance growth would deliver a margin of about 19.4%, and the case for operating leverage weakens."},{"title":"800 VDC and factory-built pods bypass Siemens","text":"800 VDC designs aim to replace the transformer, switchboard and distribution units Siemens sells, and the DSX POD participants NVIDIA named include Eaton, Schneider Electric and Vertiv but not Siemens. If hyperscalers standardise on those designs quickly, Siemens' content per megawatt falls in its fastest-growing products."}],"watch":[{"when":"December 18, 2026, comparable fiscal 2026 key figures","date":"2026-12-18","estimated":false,"trigger":"Siemens publishes fiscal 2026 figures excluding Siemens Healthineers. The restated base sets the starting point for the 9% to 11% group growth guidance and shows Smart Infrastructure's weight in the remaining group.","cites":["S5","S1"]},{"when":"Mid-February 2027, first-quarter fiscal 2027 results","date":"2027-02-12","estimated":true,"trigger":"Whether Smart Infrastructure orders stay above the €7,173 million of a year earlier and the margin holds within 19.5% to 20.5% without the U.S. tariff refunds.","cites":["S4","S1"]},{"when":"Early 2027, NVIDIA DSX POD partner deliveries","date":"2027-03-31","estimated":true,"trigger":"Whether factory-built pods ship with rival power equipment inside, and whether Siemens' own e-house blueprint wins comparable designs.","cites":["S15","S14"]},{"when":"During fiscal 2027, Siemens Healthineers spin-off","date":"2027-09-30","estimated":true,"trigger":"Whether the direct spin-off completes and Siemens deconsolidates Siemens Healthineers, leaving a group more weighted to Smart Infrastructure and Digital Industries.","cites":["S1"]}],"sources":[{"id":"S1","title":"Siemens earnings release, fourth quarter fiscal 2026","url":"https://assets.new.siemens.com/siemens/assets/api/uuid:16651110-e5c9-4b73-91bd-e6fa7217c75f/2026-q4-earnings-release-en.pdf","date":"2026-11-12","tier":"VRF","used_for":"Fourth-quarter and full-year segment figures, outlook, key figures, balance sheet and cash flow"},{"id":"S2","title":"Siemens earnings release, third quarter fiscal 2026","url":"https://assets.new.siemens.com/siemens/assets/api/uuid:a659b574-caac-4ea1-a94f-a9d624fe0b7f/2026-q3-earnings-release-en.pdf","date":"2026-08-06","tier":"VRF","used_for":"Third-quarter segment figures, data center wins, order backlog"},{"id":"S3","title":"Siemens earnings release, second quarter fiscal 2026","url":"https://assets.new.siemens.com/siemens/assets/api/uuid:6e946435-a71f-4654-a2bc-52340bc20104/2026-q2-earnings-release-en.pdf","date":"2026-05-13","tier":"VRF","used_for":"Second-quarter segment figures, the prior-year wiring accessories gain, order backlog"},{"id":"S4","title":"Siemens earnings release, first quarter fiscal 2026","url":"https://assets.ctfassets.net/17si5cpawjzf/1liUz1NDLySSAIx9eMEu9D/26247a6526b6e3e9e2a4cf3e3549363e/2026-q1-earnings-release-en.pdf","date":"2026-02-12","tier":"VRF","used_for":"First-quarter segment figures, data center wins, order backlog"},{"id":"S5","title":"Siemens investor presentation, fourth quarter fiscal 2026","url":"https://assets.new.siemens.com/siemens/assets/api/uuid:64b5e0a6-c95f-4336-ad18-74aa6a4553ab/2026-q4-presentation-en.pdf","date":"2026-11-12","tier":"VRF","used_for":"Data center order growth, Smart Infrastructure backlog, business and regional growth, verticals, fiscal 2027 assumptions"},{"id":"S6","title":"Schneider Electric third quarter 2026 revenues release","url":"https://www.se.com/ww/en/assets/pdf/release-Q3-revenues-2026","date":"2026-10-16","tier":"VRF","used_for":"Peer: Energy Management revenue and organic growth"},{"id":"S7","title":"Vertiv third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026067707/q32026exhibit991vrt10282026.htm","date":"2026-10-28","tier":"VRF","used_for":"Peer: sales, organic growth and adjusted operating profit"},{"id":"S8","title":"Eaton third quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/1551182/000155118226000037/etn09302026exhibit99.htm","date":"2026-11-03","tier":"VRF","used_for":"Peer: Electrical Americas sales, organic growth and operating profit"},{"id":"S9","title":"GE Vernova third quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm","date":"2026-10-28","tier":"VRF","used_for":"Peer: revenue and organic growth"},{"id":"S10","title":"Hubbell third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/48898/000162828026067421/exhibit991_10272026.htm","date":"2026-10-27","tier":"VRF","used_for":"Peer: Electrical Solutions sales, organic growth and operating income"},{"id":"S11","title":"Modine second quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/67347/000110465926122032/mod-ex99d1.htm","date":"2026-11-03","tier":"VRF","used_for":"Peer: Data Centers segment sales and growth"},{"id":"S12","title":"Johnson Controls fourth quarter fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/833444/000083344426000101/q4exh991xq4fy26earningsrel.htm","date":"2026-10-27","tier":"VRF","used_for":"Peer: sales and organic growth"},{"id":"S13","title":"Faraday evidence pack: Siemens, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/f399ea3c-d7a5-4892-9b03-f2d534f9351b","date":"2026-12-03","tier":"VRF","used_for":"Weighted signal velocity and co-mention counts (counts only)"},{"id":"S14","title":"DCNN: Siemens, NVIDIA, STULZ develop 100MW AI data centre blueprint","url":"https://dcnnmagazine.com/build/architecture/siemens-nvidia-stulz-develop-100mw-ai-data-centre-blueprint/","date":"2026-12-01","tier":"SRC","used_for":"Reference architecture, Siemens' scope and the deployment-speed claim"},{"id":"S15","title":"Converge Digest: NVIDIA's factory-built DSX POD targets 14-day deployment","url":"https://convergedigest.com/nvidia-dsx-pod-vera-rubin-ai-factory-14-day-deployment/","date":"2026-10-21","tier":"SRC","used_for":"Factory-built AI factory reference design and named partners"},{"id":"S16","title":"Converge Digest: Vantage reserves more than 1 GW of Heron 800 VDC power","url":"https://convergedigest.com/vantage-heron-1gw-800-vdc-power-capacity/","date":"2026-10-21","tier":"SRC","used_for":"800 VDC architecture and the equipment it may replace"}],"derived":[{"value":"18.7%","formula":"(4899 - 4506) / (25088 - 22989)","inputs":[{"value":"4,899","source":"S1"},{"value":"4,506","source":"S1"},{"value":"25,088","source":"S1"},{"value":"22,989","source":"S1"}]},{"value":"33.7%","formula":"(4899 - (4506 - 315)) / (25088 - 22989)","inputs":[{"value":"4,899","source":"S1"},{"value":"4,506","source":"S1"},{"value":"€315 million","source":"S3"},{"value":"25,088","source":"S1"},{"value":"22,989","source":"S1"}]},{"value":"30.5%","formula":"(1468 - 1166) / (7239 - 6248)","inputs":[{"value":"1,468","source":"S1"},{"value":"1,166","source":"S1"},{"value":"7,239","source":"S1"},{"value":"6,248","source":"S1"}]},{"value":"69.3%","formula":"(1170 - 779) / (5594 - 5030)","inputs":[{"value":"1,170","source":"S1"},{"value":"779","source":"S1"},{"value":"5,594","source":"S1"},{"value":"5,030","source":"S1"}]},{"value":"23.9%","formula":"((19.5 + 20.5) / 2 / 100 * 25088 * (1 + (11 + 13) / 2 / 100) - 4899) / (25088 * (11 + 13) / 2 / 100)","inputs":[{"value":"19.5%","source":"S1"},{"value":"20.5%","source":"S1"},{"value":"11%","source":"S1"},{"value":"13%","source":"S1"},{"value":"25,088","source":"S1"},{"value":"4,899","source":"S1"}]},{"value":"20.0%","formula":"(19.5 + 20.5) / 2","inputs":[{"value":"19.5%","source":"S1"},{"value":"20.5%","source":"S1"}]},{"value":"3.08%","formula":"2570 / 83372","inputs":[{"value":"2,570","source":"S1"},{"value":"83,372","source":"S1"}]},{"value":"~140%","formula":"(4899 - 4506) / (6990 - 6709)","inputs":[{"value":"4,899","source":"S1"},{"value":"4,506","source":"S1"},{"value":"6,990","source":"S1"},{"value":"6,709","source":"S1"}]},{"value":"70.1%","formula":"4899 / 6990","inputs":[{"value":"4,899","source":"S1"},{"value":"6,990","source":"S1"}]},{"value":"0.60 times","formula":"1552 / 2570","inputs":[{"value":"1,552","source":"S1"},{"value":"2,570","source":"S1"}]},{"value":"97.8%","formula":"4793 / 4899","inputs":[{"value":"4,793","source":"S1"},{"value":"4,899","source":"S1"}]},{"value":"1.25 times","formula":"31373 / 25088","inputs":[{"value":"31,373","source":"S1"},{"value":"25,088","source":"S1"}]},{"value":"€4,191 million","formula":"4506 - 315","inputs":[{"value":"4,506","source":"S1"},{"value":"€315 million","source":"S3"}]},{"value":"18.2%","formula":"(4506 - 315) / 22989","inputs":[{"value":"4,506","source":"S1"},{"value":"€315 million","source":"S3"},{"value":"22,989","source":"S1"}]},{"value":"€393 million","formula":"4899 - 4506","inputs":[{"value":"4,899","source":"S1"},{"value":"4,506","source":"S1"}]},{"value":"€2,099 million","formula":"25088 - 22989","inputs":[{"value":"25,088","source":"S1"},{"value":"22,989","source":"S1"}]},{"value":"€281 million","formula":"6990 - 6709","inputs":[{"value":"6,990","source":"S1"},{"value":"6,709","source":"S1"}]},{"value":"19.8%","formula":"20.3 - 0.5","inputs":[{"value":"20.3%","source":"S1"},{"value":"+50bps","source":"S5"}]},{"value":"€5.0 billion","formula":"0.2 * 25088 / 1000","inputs":[{"value":"20%","source":"S5"},{"value":"25,088","source":"S1"}]},{"value":"roughly 6%","formula":"0.2 * 25088 / 83372","inputs":[{"value":"20%","source":"S5"},{"value":"25,088","source":"S1"},{"value":"83,372","source":"S1"}]},{"value":"12%","formula":"(11 + 13) / 2","inputs":[{"value":"11%","source":"S1"},{"value":"13%","source":"S1"}]},{"value":"€22,579 million","formula":"25088 * 0.9","inputs":[{"value":"25,088","source":"S1"}]},{"value":"€4,134 million","formula":"4899 - (1468 - 1166) / (7239 - 6248) * 25088 * 0.1","inputs":[{"value":"4,899","source":"S1"},{"value":"1,468","source":"S1"},{"value":"1,166","source":"S1"},{"value":"7,239","source":"S1"},{"value":"6,248","source":"S1"},{"value":"25,088","source":"S1"}]},{"value":"18.3%","formula":"(4899 - (1468 - 1166) / (7239 - 6248) * 25088 * 0.1) / (25088 * 0.9)","inputs":[{"value":"4,899","source":"S1"},{"value":"1,468","source":"S1"},{"value":"1,166","source":"S1"},{"value":"7,239","source":"S1"},{"value":"6,248","source":"S1"},{"value":"25,088","source":"S1"}]},{"value":"€20,070 million","formula":"25088 * 0.8","inputs":[{"value":"25,088","source":"S1"}]},{"value":"€3,370 million","formula":"4899 - (1468 - 1166) / (7239 - 6248) * 25088 * 0.2","inputs":[{"value":"4,899","source":"S1"},{"value":"1,468","source":"S1"},{"value":"1,166","source":"S1"},{"value":"7,239","source":"S1"},{"value":"6,248","source":"S1"},{"value":"25,088","source":"S1"}]},{"value":"16.8%","formula":"(4899 - (1468 - 1166) / (7239 - 6248) * 25088 * 0.2) / (25088 * 0.8)","inputs":[{"value":"4,899","source":"S1"},{"value":"1,468","source":"S1"},{"value":"1,166","source":"S1"},{"value":"7,239","source":"S1"},{"value":"6,248","source":"S1"},{"value":"25,088","source":"S1"}]},{"value":"€28,099 million","formula":"25088 * 1.12","inputs":[{"value":"25,088","source":"S1"},{"value":"11%","source":"S1"},{"value":"13%","source":"S1"}]},{"value":"€5,463 million","formula":"4899 + (4899 - 4506) / (25088 - 22989) * 25088 * 0.12","inputs":[{"value":"4,899","source":"S1"},{"value":"4,506","source":"S1"},{"value":"25,088","source":"S1"},{"value":"22,989","source":"S1"}]},{"value":"19.4%","formula":"(4899 + (4899 - 4506) / (25088 - 22989) * 25088 * 0.12) / (25088 * 1.12)","inputs":[{"value":"4,899","source":"S1"},{"value":"4,506","source":"S1"},{"value":"25,088","source":"S1"},{"value":"22,989","source":"S1"}]},{"value":"6.3 times","formula":"71.95 / 11.4","inputs":[{"value":"71.95","source":"S13"},{"value":"11.4","source":"S13"}]},{"value":"5.5 times","formula":"63.25 / 11.4","inputs":[{"value":"63.25","source":"S13"},{"value":"11.4","source":"S13"}]},{"value":"71.5%","formula":"280.65 / 392.65","inputs":[{"value":"280.65","source":"S13"},{"value":"392.65","source":"S13"}]},{"value":"6.4%","formula":"25.25 / 392.65","inputs":[{"value":"25.25","source":"S13"},{"value":"392.65","source":"S13"}]},{"value":"1.20","formula":"8665 / 7239","inputs":[{"value":"8,665","source":"S1"},{"value":"7,239","source":"S1"}]},{"value":"€8,665 million","formula":"8665","inputs":[{"value":"8,665","source":"S1"}]},{"value":"€7,173 million","formula":"7173","inputs":[{"value":"7,173","source":"S4"}]},{"value":"€7,533 million","formula":"7533","inputs":[{"value":"7,533","source":"S3"}]},{"value":"€8,002 million","formula":"8002","inputs":[{"value":"8,002","source":"S2"}]},{"value":"€5,534 million","formula":"5534","inputs":[{"value":"5,534","source":"S4"}]},{"value":"€5,928 million","formula":"5928","inputs":[{"value":"5,928","source":"S3"}]},{"value":"€6,387 million","formula":"6387","inputs":[{"value":"6,387","source":"S2"}]},{"value":"€7,239 million","formula":"7239","inputs":[{"value":"7,239","source":"S1"}]},{"value":"€31,373 million","formula":"31373","inputs":[{"value":"31,373","source":"S1"}]},{"value":"€25,088 million","formula":"25088","inputs":[{"value":"25,088","source":"S1"}]},{"value":"€120 billion","formula":"120","inputs":[{"value":"120","source":"S4"}]},{"value":"€124 billion","formula":"124","inputs":[{"value":"124","source":"S3"}]},{"value":"€132 billion","formula":"132","inputs":[{"value":"132","source":"S2"}]},{"value":"€143 billion","formula":"143","inputs":[{"value":"143","source":"S1"}]},{"value":"€83,372 million","formula":"83372","inputs":[{"value":"83,372","source":"S1"}]},{"value":"€22,989 million","formula":"22989","inputs":[{"value":"22,989","source":"S1"}]},{"value":"€4,899 million","formula":"4899","inputs":[{"value":"4,899","source":"S1"}]},{"value":"€4,506 million","formula":"4506","inputs":[{"value":"4,506","source":"S1"}]},{"value":"€4,793 million","formula":"4793","inputs":[{"value":"4,793","source":"S1"}]},{"value":"€4,070 million","formula":"4070","inputs":[{"value":"4,070","source":"S1"}]},{"value":"€5,594 million","formula":"5594","inputs":[{"value":"5,594","source":"S1"}]},{"value":"€5,030 million","formula":"5030","inputs":[{"value":"5,030","source":"S1"}]},{"value":"€1,170 million","formula":"1170","inputs":[{"value":"1,170","source":"S1"}]},{"value":"€779 million","formula":"779","inputs":[{"value":"779","source":"S1"}]},{"value":"€19,677 million","formula":"19677","inputs":[{"value":"19,677","source":"S1"}]},{"value":"€17,788 million","formula":"17788","inputs":[{"value":"17,788","source":"S1"}]},{"value":"€3,753 million","formula":"3753","inputs":[{"value":"3,753","source":"S1"}]},{"value":"€2,643 million","formula":"2643","inputs":[{"value":"2,643","source":"S1"}]},{"value":"€1,468 million","formula":"1468","inputs":[{"value":"1,468","source":"S1"}]},{"value":"€1,166 million","formula":"1166","inputs":[{"value":"1,166","source":"S1"}]},{"value":"€6,248 million","formula":"6248","inputs":[{"value":"6,248","source":"S1"}]},{"value":"€53 million","formula":"53","inputs":[{"value":"53","source":"S1"}]},{"value":"€224 million","formula":"224","inputs":[{"value":"224","source":"S1"}]},{"value":"€2,570 million","formula":"2570","inputs":[{"value":"2,570","source":"S1"}]},{"value":"€2,445 million","formula":"2445","inputs":[{"value":"2,445","source":"S1"}]},{"value":"€6,990 million","formula":"6990","inputs":[{"value":"6,990","source":"S1"}]},{"value":"€6,709 million","formula":"6709","inputs":[{"value":"6,709","source":"S1"}]},{"value":"€1,552 million","formula":"1552","inputs":[{"value":"1,552","source":"S1"}]},{"value":"€239 million","formula":"239","inputs":[{"value":"239","source":"S1"}]},{"value":"€14,538 million","formula":"14538","inputs":[{"value":"14,538","source":"S1"}]},{"value":"€12,761 million","formula":"12761","inputs":[{"value":"12,761","source":"S1"}]},{"value":"€14,379 million","formula":"14379","inputs":[{"value":"14,379","source":"S1"}]},{"value":"€13,023 million","formula":"13023","inputs":[{"value":"13,023","source":"S1"}]},{"value":"€11,687 million","formula":"11687","inputs":[{"value":"11,687","source":"S1"}]},{"value":"€10,582 million","formula":"10582","inputs":[{"value":"10,582","source":"S1"}]},{"value":"€9,615 million","formula":"9615","inputs":[{"value":"9,615","source":"S6"}]}],"change_log":"v1, 2026-12-03: BL4-10 spec written from BL4 evidence pack f399ea3c-d7a5-4892-9b03-f2d534f9351b and Siemens' own quarterly earnings releases and investor presentation (PDF, siemens.com)."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

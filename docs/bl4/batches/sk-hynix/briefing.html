@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SK hynix: the HBM leader turns scarcity into contracts · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>SK hynix: the HBM leader turns scarcity into contracts</h1>
+    <p class="csub">HBM for AI accelerators has lifted SK hynix to an 80% operating margin; long-term supply agreements and new plants in Korea and Indiana are its bid to make that last.</p>
+    <p class="punch">AI accelerators need more HBM than the industry can make, so SK hynix now keeps 80 won of operating profit from every 100 won of sales; its secret long-term contracts must carry that through new supply.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>3 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-03</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · SK hynix</p>
+  <p class="thesis">SK hynix leads the market for high-bandwidth memory, the stacked DRAM beside every AI accelerator, with 56.4% of it in the first quarter of 2026, according to IDC. Third-quarter revenue reached KRW 104.6155 trillion at an 80% operating margin, and 89.1% of the revenue added in the first nine months fell through to operating profit. More than half of its 2027 and 2028 capacity is sold under long-term agreements, and it is building in Yongin, Cheongju and Indiana. The question is whether contracts hold margins when supply catches up.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-03 · 14 sources: 13 primary, 1 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>80%</b><span>Operating margin in the third quarter of 2026, on revenue of KRW 104.6155 trillion and operating profit of KRW 83.3338 trillion <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>56.4%</b><span>SK hynix share of the HBM market by revenue in the first quarter of 2026, ranked first globally, according to IDC <sup class="c"><a href="#s3">S3</a></sup></span></div>
+  <div class="tile"><b>89.1%</b><span>Incremental operating margin, first nine months of 2026 against 2025 (derived: KRW 153.4 trillion of added operating profit on KRW 172.2 trillion of added revenue) <sup class="c"><a href="#s2">S2</a></sup></span></div>
+  <div class="tile"><b>More than 50%</b><span>Share of total 2027 and 2028 production capacity covered by long-term agreements with 14 major customers, priced within agreed ranges <sup class="c"><a href="#s1">S1</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The HBM franchise</span>SK hynix makes the memory that AI accelerators cannot run without, and it makes more of it than any rival.</h2>
+  <p>SK hynix is one of the world&#39;s largest memory makers, producing DRAM and NAND flash at fabs in Icheon and Cheongju in Korea and in Wuxi and Dalian in China. Its prospectus for the July 2026 Nasdaq listing of its American depositary shares ranks it first in HBM, with a market share of 56.4% by revenue in the first quarter of 2026, according to IDC, second in DRAM including HBM with 29.1%, and second in NAND flash with 18.5%. The same document describes the tiered memory architecture of an AI server: HBM adjacent to the GPUs as the highest-bandwidth layer, server DRAM beside the CPUs as working memory, and eSSD at the bottom of the stack for persistent, high-capacity storage. SK hynix sells into all three layers, and argues that its strengths in HBM, server DRAM and eSSD help it mitigate the cyclicality of the memory market. <sup class="c"><a href="#s3">S3</a></sup></p>
+  <p>The product cycle is moving its way. SK hynix began mass shipments of HBM4 in the second quarter of 2026, saying the part met customer-required operating speeds with industry-leading power efficiency and cost competitiveness, and it completed sample shipments of HBM4E in the first half. In the third quarter HBM4 shipments began in earnest and sales of server DDR5 rose significantly. The company expects HBM4 to surpass HBM3E in both shipment volume and revenue in the fourth quarter and to become its mainstream product. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+  <p>The anchor customer is visible even though SK hynix does not name it. In June 2026 it announced a technology partnership with NVIDIA to develop memory aligned with NVIDIA&#39;s AI infrastructure roadmap, including the supply of memory semiconductors, covering platforms such as the Vera Rubin AI supercomputers and Vera CPUs. Supply-chain analysts cited by TechTimes estimated that SK Hynix held about 60–70% of the HBM4 allocation for Vera Rubin, Samsung about 25–30% and Micron the remainder; that is an industry estimate, not a figure SK hynix reports. <sup class="c"><a href="#s3">S3</a> <a href="#s14">S14</a></sup></p>
+  <p>Customer concentration follows from that position. SK hynix&#39;s two largest customers represented 14.8% and 12.4% of revenue in the first quarter of 2026, and its largest customer represented 23.9% of revenue in 2025. Sales subsidiaries in the United States accounted for 64.7% of revenue in the first quarter of 2026 and 68.8% in 2025, and those in China for 24.3% and 19.7%. Leadership in HBM has not meant leadership in all of DRAM: IDC data in the November quarterly report put SK hynix&#39;s DRAM share at 25.6% in the three months to June 2026, down from 34.8% for 2025, as rivals&#39; memory sales grew. Samsung&#39;s memory business, for one, set an all-time high for quarterly revenue and operating profit in the third quarter. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s9">S9</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Quarterly revenue has risen almost sixfold in six quarters, and the operating margin has climbed to 80%.</h2>
+  <p>Third-quarter 2026 revenue was KRW 104.6155 trillion, the first quarter above 100 trillion won in the company&#39;s history, with operating profit of KRW 83.3338 trillion, an 80% margin, and net profit of KRW 39.7756 trillion, a 38% net margin. Revenue rose 32% and operating profit 38% from the second quarter, and 328% and 632% from a year earlier. SK hynix attributes the result to rising prices of key products on growing demand for AI memory, underpinned by the competitiveness of its high-value products. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The climb has been steep and steady. Revenue was KRW 17.6 trillion in the first quarter of 2025 and KRW 32.8267 trillion in the fourth, then KRW 52.5763 trillion, KRW 79.3187 trillion and KRW 104.6155 trillion in the three quarters of 2026; the operating margin rose from 58% in the fourth quarter of 2025 to 72%, 76% and 80%. Nine-month revenue reached Won 236.5 trillion, against KRW 97.1 trillion for the whole of 2025. In the third quarter DRAM shipments rose by around 10% while the average selling price rose in the high-twenties percentage range on a richer HBM4 mix; NAND prices rose in the mid-twenties percentage range even as shipments slipped slightly. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s4">S4</a> <a href="#s5">S5</a></sup></p>
+  <p>Net profit is the noisy line. Second-quarter net profit of KRW 93.9226 trillion exceeded revenue, a net margin of 118%, and third-quarter net profit fell 58% even as operating profit rose. The difference sits below operating profit: in the third quarter finance income was a loss of KRW 20.4 trillion, shown in brackets in the income statement, and finance expenses were KRW 12.2 trillion, while for the nine months finance income was a gain of KRW 62.5 trillion. SK hynix links its investment gains to Kioxia and is returning most of them to shareholders, so operating profit is the better guide to the memory business. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s4">S4</a></sup></p>
+  <p>The balance sheet has turned to net cash. Cash and cash equivalents stood at KRW 114.5 trillion at the end of September and borrowings at KRW 15.8 trillion, for net cash of KRW 98.7 trillion, up from KRW 69.4 trillion three months earlier and KRW 35 trillion at the end of March. Operating cash flow for the nine months was KRW 145.6 trillion, against KRW 32.5 trillion a year earlier, and the Nasdaq offering raised net proceeds of approximately US$26.2 billion. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="SK" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Operating profit&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. SK hynix revenue and operating profit, by quarter</h3>
+    <p>KRW billions, consolidated (K-IFRS), as printed in each quarter&#39;s results release. The line is operating profit, not net income, because investment gains pushed second-quarter 2026 net income above revenue.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Revenue</span><span><i style="background:var(--series-b)"></i>Operating profit</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Revenue</th><th class="num">Operating profit</th><th class="num">Operating margin</th></tr></thead><tbody><tr><td>Q1 2025</td><td class="num">17639.1</td><td class="num">7440.5</td><td class="num">42.2%</td></tr><tr><td>Q2 2025</td><td class="num">22232</td><td class="num">9212.9</td><td class="num">41.4%</td></tr><tr><td>Q3 2025</td><td class="num">24448.9</td><td class="num">11383.4</td><td class="num">46.6%</td></tr><tr><td>Q4 2025</td><td class="num">32826.7</td><td class="num">19169.6</td><td class="num">58.4%</td></tr><tr><td>Q1 2026</td><td class="num">52576.3</td><td class="num">37610.3</td><td class="num">71.5%</td></tr><tr><td>Q2 2026</td><td class="num">79318.7</td><td class="num">60542.6</td><td class="num">76.3%</td></tr><tr><td>Q3 2026</td><td class="num">104615.5</td><td class="num">83333.8</td><td class="num">79.7%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S4, S5.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: an 89.1% incremental margin</span>Almost every added won of revenue has become operating profit, the signature of a cycle driven by price.</h2>
+  <p>On SK hynix&#39;s own consolidated statements the incremental economics are extraordinary. In the first nine months of 2026 revenue rose by KRW 172.2 trillion and operating profit by KRW 153.4 trillion over the same period of 2025, an incremental operating margin of 89.1% (derived). Measured on the third quarter alone the increment was 89.8% against a year earlier and 90.1% against the second quarter (derived). The nine-month operating margin was 76.7%, against 43.6% a year earlier (derived), and production facilities ran at an average utilisation of 100%. <sup class="c"><a href="#s2">S2</a></sup></p>
+  <p>Margins this high on the increment are mostly price, and the arithmetic runs both ways. If third-quarter revenue had been 10% lower and profit had fallen at the 89.8% incremental margin, operating profit would have been about KRW 73.9 trillion (estimate) rather than Won 83.3 trillion; with revenue a fifth lower, about KRW 64.6 trillion (estimate). A return to the 43.6% operating margin of the first nine months of 2025 on third-quarter revenue would leave about KRW 45.6 trillion (estimate). <sup class="c"><a href="#s2">S2</a></sup></p>
+  <p>Capital intensity has fallen because revenue outran spending. Acquisitions of property, plant and equipment were KRW 31.0 trillion in the nine months, 13.1% of revenue, against KRW 15.6 trillion and 24.3% a year earlier (derived), and absorbed 21.3% of operating cash flow (derived). That ratio is about to rise. Unrecognised commitments for future capital expenditure stood at KRW 42.7 trillion at the end of September, 6.4 times the KRW 6.7 trillion at the end of 2025 (derived). <sup class="c"><a href="#s2">S2</a></sup></p>
+  <p>Customers are not visibly paying for the build. SK hynix discloses no customer deposits or prepayments; it says the specific details of its long-term supply agreements are trade secrets. Government grants received in the nine months were only KRW 13,331 million. The equity markets paid instead: the cash flow statement shows a paid-in capital increase of KRW 39.1 trillion in the nine months that included the American depositary share offering. A rough incremental return, the rise in after-tax operating profit over the rise in equity plus borrowings since December 2025, is about 64.1% (estimate); the denominator is swollen by that offering and by profit retained as cash, so it understates the return on operating assets. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="SK" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Operating cash flow and equity raised&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Operating profit&quot;},&quot;margin&quot;:&quot;operating margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. From margin to capital: the SK hynix unit economics bridge</h3>
+    <p>Left: operating margin on the 2025 base, on the increment and blended, first nine months. Centre: nine-month spending on property, plant and equipment against operating cash flow and the equity raised. Right: third-quarter operating profit under three scenarios (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating margin, first nine months of 2026 against 2025 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">89.1%</td><td>(181,486,709 - 28,036,745) / (236,510,516 - 64,320,022), KRW millions</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental operating margin, third quarter of 2026 against a year earlier <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">89.8%</td><td>(83,333,818 - 11,383,390) / (104,615,483 - 24,448,929)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental operating margin, third quarter against second quarter of 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">90.1%</td><td>(83,333,818 - 60,542,608) / (104,615,483 - 79,318,746)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Acquisitions of property, plant and equipment to revenue, first nine months of 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">13.1%</td><td>30,998,642 / 236,510,516; it was 15,648,350 / 64,320,022 = 24.3% a year earlier</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Acquisitions of property, plant and equipment to operating cash flow, first nine months of 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">21.3%</td><td>30,998,642 / 145,634,314</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental after-tax operating return on the rise in equity plus borrowings, nine months of 2026 against 2025 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">~64.1% est.</td><td>(181,486,709 x (1 - 50,989,618 / 225,033,713) - 28,036,745 x (1 - 5,110,291 / 32,812,240)) / ((309,087,581 + 4,555,314 + 11,244,276) - (120,666,751 + 8,161,757 + 14,086,148)); balance sheet at 30 September 2026 against 31 December 2025; deflated by the share offering and retained cash</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Customer deposits or prepayments disclosed <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">None disclosed; agreement details are trade secrets</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Receipt of government grants, first nine months of 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">KRW 13,331 million</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Unrecognised capital expenditure commitments, 30 September 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">KRW 42.7 trillion</td><td>42,706,201 million won; 6.4 times the 6,667,863 million won at 31 December 2025</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Revenue</th><th class="num">Operating profit</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>First nine months of 2025, base</td><td class="num">43.6%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">89.1%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>First nine months of 2026, blended</td><td class="num">76.7%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Acquisitions of property, plant and equipment, nine months 2026</td><td class="num">KRW 31.0 trillion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Net cash provided by operating activities, nine months 2026</td><td class="num">KRW 145.6 trillion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Paid-in capital increase from the share offering, nine months 2026</td><td class="num">KRW 39.1 trillion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Third quarter of 2026, actual</td><td class="num">80%</td><td class="num">KRW 104.6155 trillion</td><td class="num">KRW 83.3338 trillion</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Third-quarter 2026 revenue -10%, profit falls at the 89.8% incremental margin</td><td class="num">78.5% (est.)</td><td class="num">KRW 94.2 trillion</td><td class="num">KRW 73.9 trillion</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Third-quarter 2026 revenue -20%, profit falls at the same margin</td><td class="num">77.1% (est.)</td><td class="num">KRW 83.7 trillion</td><td class="num">KRW 64.6 trillion</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue holds but the operating margin reverts to the first nine months of 2025</td><td class="num">43.6% (est.)</td><td class="num">KRW 104.6155 trillion</td><td class="num">KRW 45.6 trillion</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2. Method: Consolidated revenue, operating profit, cash flows and capital items from the quarterly business report furnished on Form 6-K. Absorption scenarios move third-quarter operating profit at the third quarter&#39;s year-over-year incremental margin of 89.8%, or apply the 43.6% operating margin of the first nine months of 2025.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On SK hynix&#39;s own statements the AI memory business is extraordinarily profitable at the margin: 89.1% of the revenue added in the first nine months of 2026 became operating profit (derived), and spending on property, plant and equipment fell to 13.1% of revenue.</b> The weakness is that the margin is mostly price, and no customer money is visibly funding the build. Unrecognised capital commitments have risen to KRW 42.7 trillion, so the durability case rests on long-term agreements whose price ranges SK hynix does not disclose. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Contracts and the pricing mechanism</span>Long-term agreements are SK hynix&#39;s answer to the memory cycle, but their terms stay secret.</h2>
+  <p>SK hynix has signed long-term agreements with 14 major customers, including leading global cloud service providers, up from around 10 customers at the end of July, and is discussing with a number of them extensions to contract terms that are typically five years. The volume secured so far corresponds to more than 50% of total production capacity for 2027 and 2028. Pricing moves with the market inside a range agreed with each customer, a structure the company says secures stable profitability while allowing flexible responses to market changes. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+  <p>Outsiders cannot size the agreements. The quarterly business report says the specific details are omitted as trade secrets and that terms, including the total contract amount and duration, may vary with market conditions and business circumstances. Investors therefore know the share of capacity covered and the existence of price ranges, but not the floor of those ranges, the volumes in won, or what a customer forfeits if it buys less. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>The demand case behind the contracts is explicit. SK hynix describes a virtuous cycle in which AI productivity gains and new revenue drive further AI adoption and infrastructure investment, and expects investment to broaden from a few large companies to general enterprises and national programmes. It assesses that supply is not keeping pace, given the technical difficulty of leading-edge processes and long lead times for new fabs, and expects demand to exceed supply through 2030. Gartner forecasts quoted in the prospectus have HBM revenues rising from US$33 billion in 2025 to US$86 billion in 2027, a compound annual growth rate of 60.5%, and DRAM revenues from US$143 billion to US$401 billion. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="SK" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. Investments, deals and contracts</h3>
+    <p>Each row starts in the month SK hynix disclosed or agreed it. Values are as disclosed and are planned investment, not cash spent, except the Solidigm payment and the share offering.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>M15X fab extension, Cheongju</td><td>2022-09</td><td>Approximately Won 15 trillion</td><td></td><td></td><td>Cleanroom opened October 2025; wafer input began in the first quarter of 2026</td></tr><tr><td>First Yongin Semiconductor Cluster fab</td><td>2024-07</td><td>Won 9,411.5 billion</td><td></td><td></td><td>Construction began February 2025; phase 1 cleanroom expected in the first quarter of 2027</td></tr><tr><td>West Lafayette, Indiana HBM advanced packaging plant</td><td>2024-12</td><td>Approximately W 5,900 billion</td><td></td><td></td><td>First cleanroom targeted for the second half of 2028; CHIPS Act subsidies and loans</td></tr><tr><td>Intel NAND business (Solidigm), final payment</td><td>2025-03</td><td>US$2.2 billion</td><td></td><td></td><td>After US$6.6 billion paid in December 2021</td></tr><tr><td>P&amp;T7 advanced packaging fab, Cheongju</td><td>2026-04</td><td>Approximately Won 19 trillion</td><td></td><td></td><td>Completion expected by the end of 2027</td></tr><tr><td>Nasdaq offering of American depositary shares</td><td>2026-07</td><td>Net proceeds approximately US$26.2 billion</td><td></td><td></td><td>17,790,000 common shares represented by ADSs</td></tr><tr><td>Yongin Semiconductor Cluster, Phases 1 through 6</td><td>2026-08</td><td>Won 35,224.6 billion</td><td></td><td></td><td>Long-term strategy of approximately Won 600 trillion in Yongin</td></tr><tr><td>M17 fab, Cheongju</td><td>2026-08</td><td>Won 19.1 trillion</td><td></td><td></td><td>Medium- to long-term memory capacity</td></tr><tr><td>Long-term agreements with 14 major customers</td><td>2026-10</td><td>More than 50% of 2027 and 2028 capacity</td><td></td><td></td><td>Terms typically five years; pricing within agreed ranges</td></tr><tr><td>SPC2 shares (Kioxia Holdings)</td><td>2026-11</td><td>Indirect interest of approximately 14.1%</td><td></td><td></td><td>130,001 common shares; scheduled for early December 2026</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S6.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Capacity: Cheongju, Yongin and Indiana</span>SK hynix is committing hundreds of trillions of won to new fabs, and its first US plant will package HBM.</h2>
+  <p>The near-term capacity is in Cheongju. M15X, an extension of the M15 fab with planned investment of approximately Won 15 trillion, opened its cleanroom in October 2025 and began wafer input in the first quarter of 2026; SK hynix plans to ramp it to maximum capacity by the end of 2026 to increase HBM4 production. It is also building P&amp;T7, an advanced packaging fab in Cheongju with expected investment of approximately Won 19 trillion, due for completion by the end of 2027, and has disclosed Won 19.1 trillion for M17, a new fab in Cheongju. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>The long-term capacity is in Yongin. Construction of the first fab at the Yongin Semiconductor Cluster began in February 2025 and its phase 1 cleanroom is expected to open in the first quarter of 2027; SK hynix says Yongin Phase 1 will enter full-scale operation next year. In August 2026 it disclosed a plan to invest Won 35,224.6 billion in Phases 1 through 6 of the cluster. Its medium- to long-term strategy puts approximately Won 600 trillion into Yongin, with a fourth fab by 2033, approximately Won 100 trillion into its Cheongju production base and approximately Won 400 trillion into a new Southwestern Cluster. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>The United States gets packaging, not wafers, for now. SK hynix is investing approximately W 5,900 billion in its first US production facility, in West Lafayette, Indiana, to package HBM for AI accelerators, targeting completion of the first cleanroom in the second half of 2028, and expects federal subsidies and loans from the U.S. Department of Commerce under the CHIPS Act. It has guaranteed US$1,028 million for the Indiana subsidiary&#39;s Department of Commerce obligations and loan repayments. On 1 December 2026 it said it had neither pursued nor decided to start a DRAM fab in Ohio by the end of 2026, and in October it said nothing had been determined on a reported Won 60 trillion NAND plant for Solidigm in the United States. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s7">S7</a></sup></p>
+  <p>Spending is about to step up, with a stated escape valve. SK hynix expects investment to increase significantly next year as Yongin Phase 1 enters full-scale operation, but says it will adjust the scale and timing flexibly after weighing customer demand, product competitiveness, profitability and investment efficiency, and it has promised capital expenditure discipline. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="SK" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where SK hynix plays in a data center</h3>
+    <p>SK hynix sells the memory and storage inside the hall: HBM on accelerator packages, server DRAM modules and enterprise SSDs through Solidigm. It builds fabs and packaging plants, not data centers, and supplies none of the power, cooling or networking plant.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>SK hynix plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where SK hynix plays</h4><ol><li><span class="tag c">1</span><span><b>HBM for AI accelerators.</b> HBM4 in volume shipment and expected to become its mainstream product in the fourth quarter; 56.4% HBM share in the first quarter of 2026, according to IDC.</span></li><li><span class="tag c">2</span><span><b>Server DRAM (DDR5, LPDDR5 SOCAMM).</b> Sales of server DDR5 rose significantly in the third quarter.</span></li><li><span class="tag c">3</span><span><b>Enterprise SSDs (SK hynix and Solidigm).</b> 321-layer TLC eSSD sales expanded; Solidigm brings high-capacity QLC eSSDs.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Networking.</b> Supplied by others.</span></li><li><span class="tag e">B</span><span><b>Power and electrical plant.</b> Supplied by others.</span></li><li><span class="tag e">C</span><span><b>Cooling plant.</b> Supplied by others.</span></li><li><span class="tag e">D</span><span><b>Data halls and shells.</b> SK hynix builds fabs and packaging plants, not data centers.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>HBM for AI accelerators</td><td>plays</td><td>HBM4 in volume shipment and expected to become its mainstream product in the fourth quarter; 56.4% HBM share in the first quarter of 2026, according to IDC.</td></tr><tr><td>Server DRAM (DDR5, LPDDR5 SOCAMM)</td><td>plays</td><td>Sales of server DDR5 rose significantly in the third quarter.</td></tr><tr><td>Enterprise SSDs (SK hynix and Solidigm)</td><td>plays</td><td>321-layer TLC eSSD sales expanded; Solidigm brings high-capacity QLC eSSDs.</td></tr><tr><td>Networking</td><td>adjacent</td><td>Supplied by others.</td></tr><tr><td>Power and electrical plant</td><td>adjacent</td><td>Supplied by others.</td></tr><tr><td>Cooling plant</td><td>adjacent</td><td>Supplied by others.</td></tr><tr><td>Data halls and shells</td><td>adjacent</td><td>SK hynix builds fabs and packaging plants, not data centers.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · Storage, Solidigm and Kioxia</span>NAND is the smaller business, and SK hynix is leaning on Solidigm&#39;s high-capacity drives to sell into AI storage.</h2>
+  <p>SK hynix bought Intel&#39;s NAND business for US$6.6 billion paid in December 2021 and US$2.2 billion paid in March 2025, and runs it in the United States as Solidigm. It is using Solidigm&#39;s strength in high-capacity QLC eSSDs to compete in AI data center storage, and in the third quarter sales of 321-layer TLC eSSD expanded. In the fourth quarter it plans to raise the 321-layer process to more than half of its domestic NAND capacity. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s5">S5</a></sup></p>
+  <p>The plan to fund Solidigm&#39;s expansion with outside money has been shelved. An initial public offering of Solidigm was intended to raise external capital for its production facilities and lighten SK hynix&#39;s own investment burden, but CEO Kwak Noh-Jung said proceeding now would not achieve the intended outcome and the review has been discontinued. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Kioxia is the other storage lever. SK hynix is acquiring 130,001 common shares of SPC2, through which it will hold an indirect equity interest of approximately 14.1% in the former Toshiba memory business, now Kioxia Holdings; the acquisition was scheduled for early December 2026 and remains subject to change. Gains on the Kioxia investment are funding a special dividend: the third-quarter dividend is 20,000 won per share, a 10,000-won ordinary dividend plus a 10,000 won special dividend. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">07 · Capital returns</span>SK hynix plans to return about 100 trillion won this year while still funding its fabs.</h2>
+  <p>For fiscal 2026 SK hynix plans shareholder returns of approximately 100 trillion won: cash dividends of 30 trillion won or more and share repurchases and cancellations of 60 trillion won or more, including a 40 trillion won buyback announced in August and completed in the week before the third-quarter results. That fulfils its commitment to return 50% or more of free cash flow. Treasury share acquisitions in the first nine months were KRW 28.8 trillion. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>The scale matters for the capacity race. With net cash of KRW 98.7 trillion and investment set to increase significantly, SK hynix is funding returns and fabs from the same operating cash flow; a fall in prices would force a choice between the two that the current cycle has not yet required. <sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">08 · Against the peer set</span>Every memory and storage maker is riding the same price surge, so SK hynix&#39;s edge is margin and HBM share rather than growth.</h2>
+  <p>Samsung&#39;s Device Solutions division, which includes its memory business, earned KRW 106.5 trillion of operating profit on KRW 147.1 trillion of revenue in the third quarter, a 72.4% margin (derived), against SK hynix&#39;s 80% on KRW 104.6155 trillion. Samsung is larger in absolute profit; SK hynix converts more of each won of sales. Micron&#39;s Cloud Memory unit, which sells its HBM, grew revenue 258.4% (derived) in its quarter to early September and its Core Data Center unit 1,041.5% (derived), from a low base. <sup class="c"><a href="#s1">S1</a> <a href="#s8">S8</a> <a href="#s9">S9</a></sup></p>
+  <p>In storage, Sandisk&#39;s fiscal first-quarter revenue rose 378% at an 85.0% gross margin, while Western Digital, a hard-drive maker, grew 55%. Compute still takes the largest single pool: NVIDIA&#39;s data center revenue was $107.6 billion in its third fiscal quarter, up 110%. <sup class="c"><a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="SK" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Storage (SSD and hard drives)&quot;,&quot;active_system&quot;:&quot;Memory (DRAM and HBM)&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:216.5,&quot;active_system&quot;:297.9}'>
+  <div class="fig-head">
+    <div><h3>Figure 5. Peers by layer</h3>
+    <p>Latest reported quarter, year-over-year revenue growth in reporting currency. Layers: passive here means storage; active/system means memory. Fiscal periods and segment definitions differ, so the comparison is not like for like.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>SK hynix</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 216.5% · Active / system 297.9%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>Sandisk</td><td>Company</td><td>$11.0 billion</td><td>USD</td><td class="num">378%</td><td>reported</td><td>First fiscal quarter; gross margin 85.0%</td></tr><tr><td>Passive</td><td>Western Digital</td><td>Company</td><td>$4.38 billion</td><td>USD</td><td class="num">55%</td><td>reported</td><td>First fiscal quarter; hard drives; gross margin 57.8%</td></tr><tr><td>Active / system</td><td>SK hynix</td><td>Company, third quarter</td><td>KRW 104.6155 trillion</td><td>KRW</td><td class="num">328%</td><td>reported</td><td>Operating margin 80%</td></tr><tr><td>Active / system</td><td>SK hynix</td><td>Company, first nine months</td><td>Won 236.5 trillion</td><td>KRW</td><td class="num">267.7%</td><td>reported</td><td>Cumulative revenue</td></tr><tr><td>Active / system</td><td>Micron</td><td>Cloud Memory Business Unit</td><td>$16.3 billion</td><td>USD</td><td class="num">258.4%</td><td>reported</td><td>Fourth fiscal quarter; growth derived</td></tr><tr><td>Active / system</td><td>Micron</td><td>Core Data Center Business Unit</td><td>$18.0 billion</td><td>USD</td><td class="num">1041.5%</td><td>reported</td><td>Fourth fiscal quarter; growth derived from a low base</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S8, S10, S11. Method: Reported growth from each company&#39;s release or filing. Micron&#39;s Cloud Memory and Core Data Center growth is derived from the business-unit revenue table in its fourth-quarter release.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">09 · Market dynamics</span>Coverage peaked with the Nasdaq listing and second-quarter results, and operating news has dominated the flow.</h2>
+  <p>The evidence pack holds 616 distinct headlines from January to November 2026: 64 from issuer releases, filings or wires, 526 from named trade or business publishers and 26 from aggregators or stock-commentary sites. Weighted volume rose from 21.6 in April to 54.25 in June and peaked at 72.7 in July, the month of the Nasdaq listing and second-quarter results, when market commentary carried 28.1% of the weight (derived). Over the eleven months operating news took 63.5% of the weighted total and market commentary 19.8% (derived). The sources carry no share-price data, so this briefing draws no conclusion about valuation. <sup class="c"><a href="#s13">S13</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="SK" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Storage (SSD and hard drives)&quot;,&quot;active_system&quot;:&quot;Memory (DRAM and HBM)&quot;,&quot;compute&quot;:&quot;Accelerators&quot;},&quot;shift&quot;:&quot;AI memory demand&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,2,3,5" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 6. Where the profit sits, and what AI memory demand changes</h3>
+    <p>Latest reported quarter. SK hynix and Samsung rows are in won; Micron&#39;s business-unit operating income is estimated from revenue and rounded printed operating margins; Sandisk and Western Digital rows are GAAP operating income; NVIDIA&#39;s row is revenue, not profit. Here the passive layer is storage, active/system is memory and compute is the accelerators memory serves.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind e">Estimate</span><b>$12,375.1 million (est.)</b><span class="it">Micron Cloud Memory, quarter operating income · Active / system</span><span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">AI memory demand:</b> Sells Micron&#39;s HBM; operating margin 76%</span></div></div><ul class="cpo-key"><li><b>Sandisk, quarter GAAP operating income.</b> AI memory demand: Revenue up 378% at an 85.0% gross margin as flash prices rose</li><li><b>Western Digital, quarter GAAP operating income.</b> AI memory demand: Hard-drive revenue up 55%, far slower than flash</li><li><b>SK hynix, quarter operating profit.</b> AI memory demand: 80% operating margin as HBM4 shipments began in earnest</li><li><b>Samsung Device Solutions division, quarter operating profit.</b> AI memory demand: Memory business at an all-time high for quarterly revenue and operating profit</li><li><b>NVIDIA data center, quarter revenue.</b> AI memory demand: Vera Rubin uses 12 HBM4 stacks per GPU, 288 GB in total, by TechTimes&#39; account</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>AI memory demand effect</th></tr></thead><tbody><tr><td>Passive</td><td>Sandisk, quarter GAAP operating income</td><td class="num">$8,780 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Revenue up 378% at an 85.0% gross margin as flash prices rose</td></tr><tr><td>Passive</td><td>Western Digital, quarter GAAP operating income</td><td class="num">$2,046 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Hard-drive revenue up 55%, far slower than flash</td></tr><tr><td>Active / system</td><td>SK hynix, quarter operating profit</td><td class="num">KRW 83.3338 trillion</td><td>KRW</td><td><span class="kind r">Reported</span></td><td>80% operating margin as HBM4 shipments began in earnest</td></tr><tr><td>Active / system</td><td>Samsung Device Solutions division, quarter operating profit</td><td class="num">KRW 106.5 trillion</td><td>KRW</td><td><span class="kind r">Reported</span></td><td>Memory business at an all-time high for quarterly revenue and operating profit</td></tr><tr><td>Active / system</td><td>Micron Cloud Memory, quarter operating income</td><td class="num">$12,375.1 million (est.)</td><td>USD</td><td><span class="kind e">Estimate</span></td><td>Sells Micron&#39;s HBM; operating margin 76%</td></tr><tr><td>Compute</td><td>NVIDIA data center, quarter revenue</td><td class="num">$107.6 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Vera Rubin uses 12 HBM4 stacks per GPU, 288 GB in total, by TechTimes&#39; account</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S8, S9, S10, S11, S12, S14. Method: Figures from each company&#39;s results release: SK hynix&#39;s and Samsung&#39;s quarters ended 30 September 2026, Micron&#39;s ended 3 September 2026, Sandisk&#39;s and Western Digital&#39;s fiscal first quarters ended in early October 2026 and NVIDIA&#39;s third fiscal quarter ended 25 October 2026.</figcaption>
+</figure>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="SK" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">32</td><td class="num">20.4</td><td class="num">18.6</td><td class="num">0.6</td><td class="num">1.2</td><td></td></tr><tr><td>2026-02</td><td class="num">8</td><td class="num">5.2</td><td class="num">4</td><td class="num">0.6</td><td class="num">0.6</td><td></td></tr><tr><td>2026-03</td><td class="num">20</td><td class="num">11.65</td><td class="num">8.4</td><td class="num">1.2</td><td class="num">2.05</td><td></td></tr><tr><td>2026-04</td><td class="num">30</td><td class="num">21.6</td><td class="num">13.4</td><td class="num">1.2</td><td class="num">7</td><td>First-quarter results</td></tr><tr><td>2026-05</td><td class="num">37</td><td class="num">26.25</td><td class="num">16.4</td><td class="num">5.2</td><td class="num">4.65</td><td></td></tr><tr><td>2026-06</td><td class="num">79</td><td class="num">54.25</td><td class="num">44.45</td><td class="num">4.2</td><td class="num">5.6</td><td></td></tr><tr><td>2026-07</td><td class="num">117</td><td class="num">72.7</td><td class="num">38.15</td><td class="num">20.45</td><td class="num">14.1</td><td>Nasdaq listing and second-quarter results</td></tr><tr><td>2026-08</td><td class="num">84</td><td class="num">51</td><td class="num">34.15</td><td class="num">8.65</td><td class="num">8.2</td><td></td></tr><tr><td>2026-09</td><td class="num">42</td><td class="num">24.15</td><td class="num">12</td><td class="num">8.55</td><td class="num">3.6</td><td></td></tr><tr><td>2026-10</td><td class="num">78</td><td class="num">45.4</td><td class="num">29.4</td><td class="num">10</td><td class="num">6</td><td>Third-quarter results</td></tr><tr><td>2026-11</td><td class="num">89</td><td class="num">53.5</td><td class="num">26.2</td><td class="num">15.85</td><td class="num">11.45</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S13. Method: Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (products, capacity, fabs, contracts, results), market commentary (share price, ratings, analysts) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">10 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Prices roll over.</b> The 89.8% incremental margin cuts both ways. A 20% fall in third-quarter revenue would take operating profit to about KRW 64.6 trillion, and a return to the 43.6% margin of the first nine months of 2025 would leave about KRW 45.6 trillion. The undisclosed price ranges in the long-term agreements would then become the real test of the strategy.</p>
+  <p><b>Rivals close the HBM gap.</b> IDC put SK hynix&#39;s DRAM share at 25.6% in the three months to June 2026, down from 34.8% for 2025, and Samsung&#39;s memory business set records in the third quarter. If Samsung and Micron win larger HBM4 allocations on NVIDIA&#39;s next platforms, SK hynix&#39;s 80% margin would face share pressure as well as price pressure.</p>
+  <p><b>Capacity arrives all at once.</b> M15X at full capacity, Yongin phase 1 from 2027, P&amp;T7 by the end of 2027 and Indiana in 2028 coincide with rivals&#39; own expansions. If industry supply catches up before 2030, the demand-exceeds-supply view behind KRW 42.7 trillion of capital commitments would fail, and the flexibility SK hynix promises on timing would be tested.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think SK hynix holds the strongest position in AI memory today, with HBM leadership and an 80% operating margin, but its margins rest mainly on price; judge it on whether its long-term agreements hold pricing as Yongin, P&amp;T7 and rival capacity arrive in 2027 and 2028.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>SK hynix has already committed more than 50% of its 2027 and 2028 capacity to 14 customers on agreements typically five years long, so much of the HBM4 volume for 2027 and 2028 builds is being allocated now. Negotiate the agreed price range itself, since market-linked pricing moves within it, and ask for delivery terms tied to the M15X ramp and Yongin phase 1. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>These are price-led economics: with an 89.8% incremental margin, a 10% fall in third-quarter revenue would cut operating profit to about KRW 73.9 trillion (estimate). The agreements&#39; price ranges are undisclosed trade secrets, and capital commitments rose 6.4 times to KRW 42.7 trillion, so watch spending and returns against cash flow. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>SK hynix competes on HBM generation timing and on locking capacity early, not on price: HBM4 is set to become its mainstream product in the fourth quarter, and it holds a technology partnership with NVIDIA covering Vera Rubin. Rivals need comparable long-term agreements, and US-based packaging, before Indiana opens in 2028. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p></div>
+  </div>
+  <p class="basis col">Third-quarter 2026 operating margin of 80%; nine-month incremental operating margin of 89.1% (derived); 56.4% HBM share in the first quarter of 2026 according to IDC; long-term agreements covering more than 50% of 2027 and 2028 capacity, with undisclosed price ranges; unrecognised capital commitments of KRW 42.7 trillion. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">11 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">4 December 2026, Kioxia stake</span><div>Scheduled acquisition of 130,001 common shares of SPC2, giving SK hynix an indirect interest of approximately 14.1% in Kioxia Holdings; the date remains subject to change. <sup class="c"><a href="#s6">S6</a></sup></div></li>
+    <li><span class="when">Late January 2027, fourth-quarter 2026 results (est.)</span><div>Whether HBM4 surpassed HBM3E in shipment volume and revenue as expected, whether M15X reached maximum capacity and whether the 321-layer process passed half of domestic NAND capacity. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">First quarter of 2027, Yongin phase 1 cleanroom (est.)</span><div>Opening of the phase 1 cleanroom of the first Yongin fab, the start of the capacity SK hynix says will lift investment significantly in 2027. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></div></li>
+    <li><span class="when">End of 2027, P&amp;T7 completion (est.)</span><div>Completion of the P&amp;T7 advanced packaging fab in Cheongju, and the first year in which long-term agreements cover more than 50% of capacity. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></div></li>
+    <li><span class="when">Second half of 2028, Indiana packaging plant (est.)</span><div>Completion of the first cleanroom at the West Lafayette HBM packaging facility, approximately W 5,900 billion, backed by CHIPS Act subsidies and loans. <sup class="c"><a href="#s3">S3</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://news.skhynix.com/en/q3-2026-business-results/">SK hynix third quarter 2026 financial results release</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Third-quarter results, margins, cash and net cash, HBM4 and NAND outlook, long-term agreements, demand outlook, investment plans, shareholder returns, dividend, Solidigm IPO decision</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm">SK hynix quarterly business report, January to September 2026 (Form 6-K)</a></td><td>2026-11-16</td><td><span class="tier v">VRF</span></td><td>Consolidated income statement, balance sheet and cash flows, market share, price trends, utilisation, capital commitments, investment disclosures, supply agreement terms, guarantees</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm">SK hynix prospectus for its American depositary share offering (Form 424B4)</a></td><td>2026-07-10</td><td><span class="tier v">VRF</span></td><td>HBM, DRAM and NAND market shares, fabs, M15X, Yongin, P&amp;T7 and Indiana plans, customer and regional concentration, Gartner forecasts, NVIDIA partnership, Solidigm acquisition, offering proceeds</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://news.skhynix.com/en/q2-2026-business-results/">SK hynix second quarter 2026 financial results release</a></td><td>2026-07-29</td><td><span class="tier v">VRF</span></td><td>Second-quarter results, HBM4 and HBM4E status, long-term agreements, net cash, capacity plans</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://news.skhynix.com/en/q1-2026-business-results/">SK hynix first quarter 2026 financial results release</a></td><td>2026-04-23</td><td><span class="tier v">VRF</span></td><td>First-quarter 2026 and 2025 results, fourth-quarter 2025 results, net cash, Solidigm QLC synergies</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526469266/d79768d6k.htm">SK hynix Form 6-K: decision on acquisition of shares (SPC2, Kioxia)</a></td><td>2026-11-20</td><td><span class="tier v">VRF</span></td><td>Kioxia indirect interest, share count and scheduled acquisition date</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526482781/d150693d6k.htm">SK hynix Form 6-K: response to disclosure inquiry on an Ohio DRAM fab</a></td><td>2026-12-01</td><td><span class="tier v">VRF</span></td><td>Clarification that no Ohio DRAM fab construction has been decided</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm">Micron fiscal 2026 fourth quarter and full year results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-30</td><td><span class="tier v">VRF</span></td><td>Peer business-unit revenue and operating margins</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results">Samsung Electronics third quarter 2026 results release</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>Device Solutions division revenue and operating profit, memory business commentary</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm">Sandisk fiscal first quarter 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>Peer revenue growth, gross margin and operating income</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm">Western Digital fiscal first quarter 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-22</td><td><span class="tier v">VRF</span></td><td>Peer revenue growth, gross margin and operating income</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">NVIDIA third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-17</td><td><span class="tier v">VRF</span></td><td>Data center revenue and growth</td></tr>
+    <tr id="s13"><td>S13</td><td>Faraday evidence pack for SK hynix, weighted signal computation</td><td>2026-12-03</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity and headline counts</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.techtimes.com/articles/317539/20260602/nvidia-vera-rubin-enters-full-production-samsung-sk-hynix-micron-named-hbm4-suppliers.htm">TechTimes: Nvidia Vera Rubin enters full production; Samsung, SK Hynix, Micron named HBM4 suppliers</a></td><td>2026-06-02</td><td><span class="tier">SRC</span></td><td>Analyst estimates of HBM4 allocation shares and HBM content per GPU</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>14</b><span>sources cited</span></div>
+    <div><b>13</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>616</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">89.1% = (181486709 - 28036745) / (236510516 - 64320022) (inputs: 181,486,709 S2, 28,036,745 S2, 236,510,516 S2, 64,320,022 S2); KRW 153.4 trillion = (181486709 - 28036745) / 1000000 (inputs: 181,486,709 S2, 28,036,745 S2); KRW 172.2 trillion = (236510516 - 64320022) / 1000000 (inputs: 236,510,516 S2, 64,320,022 S2); 89.8% = ((83333818 - 11383390) / (104615483 - 24448929)) (inputs: 83,333,818 S2, 11,383,390 S2, 104,615,483 S2, 24,448,929 S2); 90.1% = (83333818 - 60542608) / (104615483 - 79318746) (inputs: 83,333,818 S2, 60,542,608 S2, 104,615,483 S2, 79,318,746 S2); 76.7% = 181486709 / 236510516 (inputs: 181,486,709 S2, 236,510,516 S2); 43.6% = 28036745 / 64320022 (inputs: 28,036,745 S2, 64,320,022 S2); KRW 17.6 trillion = 17639.1 / 1000 (inputs: 17,639.1 S5); KRW 97.1 trillion = 97146675 / 1000000 (inputs: 97,146,675 S2); KRW 20.4 trillion = 20429273 / 1000000 (inputs: 20,429,273 S2); KRW 12.2 trillion = 12170116 / 1000000 (inputs: 12,170,116 S2); KRW 62.5 trillion = 62485891 / 1000000 (inputs: 62,485,891 S2); KRW 145.6 trillion = 145634314 / 1000000 (inputs: 145,634,314 S2); KRW 32.5 trillion = 32511390 / 1000000 (inputs: 32,511,390 S2); KRW 31.0 trillion = 30998642 / 1000000 (inputs: 30,998,642 S2); KRW 15.6 trillion = 15648350 / 1000000 (inputs: 15,648,350 S2); 13.1% = 30998642 / 236510516 (inputs: 30,998,642 S2, 236,510,516 S2); 24.3% = 15648350 / 64320022 (inputs: 15,648,350 S2, 64,320,022 S2); 21.3% = 30998642 / 145634314 (inputs: 30,998,642 S2, 145,634,314 S2); KRW 42.7 trillion = 42706201 / 1000000 (inputs: 42,706,201 million S2); KRW 6.7 trillion = 6667863 / 1000000 (inputs: 6,667,863 million S2); 6.4 times = 42706201 / 6667863 (inputs: 42,706,201 million S2, 6,667,863 million S2); KRW 13,331 million = 13331 (inputs: 13,331 S2); KRW 39.1 trillion = 39142782 / 1000000 (inputs: 39,142,782 S2); KRW 28.8 trillion = 28841739 / 1000000 (inputs: 28,841,739 S2); ~64.1% = (181486709 * (1 - 50989618 / 225033713) - 28036745 * (1 - 5110291 / 32812240)) / ((309087581 + 4555314 + 11244276) - (120666751 + 8161757 + 14086148)) (inputs: 181,486,709 S2, 50,989,618 S2, 225,033,713 S2, 28,036,745 S2, 5,110,291 S2, 32,812,240 S2, 309,087,581 S2, 4,555,314 S2, 11,244,276 S2, 120,666,751 S2, 8,161,757 S2, 14,086,148 S2); KRW 94.2 trillion = 104615483 * 0.9 / 1000000 (inputs: 104,615,483 S2); KRW 73.9 trillion = (83333818 - 104615483 * 0.1 * ((83333818 - 11383390) / (104615483 - 24448929))) / 1000000 (inputs: 83,333,818 S2, 11,383,390 S2, 104,615,483 S2, 24,448,929 S2); 78.5% (est.) = (83333818 - 104615483 * 0.1 * ((83333818 - 11383390) / (104615483 - 24448929))) / (104615483 * 0.9) (inputs: 83,333,818 S2, 11,383,390 S2, 104,615,483 S2, 24,448,929 S2); KRW 83.7 trillion = 104615483 * 0.8 / 1000000 (inputs: 104,615,483 S2); KRW 64.6 trillion = (83333818 - 104615483 * 0.2 * ((83333818 - 11383390) / (104615483 - 24448929))) / 1000000 (inputs: 83,333,818 S2, 11,383,390 S2, 104,615,483 S2, 24,448,929 S2); 77.1% (est.) = (83333818 - 104615483 * 0.2 * ((83333818 - 11383390) / (104615483 - 24448929))) / (104615483 * 0.8) (inputs: 83,333,818 S2, 11,383,390 S2, 104,615,483 S2, 24,448,929 S2); KRW 45.6 trillion = 104615483 * (28036745 / 64320022) / 1000000 (inputs: 104,615,483 S2, 28,036,745 S2, 64,320,022 S2); 43.6% (est.) = 28036745 / 64320022 (inputs: 28,036,745 S2, 64,320,022 S2); 72.4% = 106.5 / 147.1 (inputs: KRW 106.5 trillion S9, KRW 147.1 trillion S9); 258.4% = (16283 - 4543) / 4543 (inputs: 16,283 S8, 4,543 S8); 1,041.5% = (18002 - 1577) / 1577 (inputs: 18,002 S8, 1,577 S8); $16.3 billion = 16283 / 1000 (inputs: 16,283 S8); $18.0 billion = 18002 / 1000 (inputs: 18,002 S8); $8,780 million = 8780 (inputs: $8,780 S10); $2,046 million = 2046 (inputs: $2,046 S11); $12,375.1 million (est.) = 16283 * 0.76 (inputs: 16,283 S8, 76 S8); 28.1% = 20.45 / 72.7 (inputs: 20.45 S13, 72.7 S13); 63.5% = 245.15 / 386.1 (inputs: 245.15 S13, 386.1 S13); 19.8% = 76.5 / 386.1 (inputs: 76.5 S13, 386.1 S13).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_d9a49958cd1d5ddf","title":"SK hynix: the HBM leader turns scarcity into contracts","subtitle":"HBM for AI accelerators has lifted SK hynix to an 80% operating margin; long-term supply agreements and new plants in Korea and Indiana are its bid to make that last.","punchline":"AI accelerators need more HBM than the industry can make, so SK hynix now keeps 80 won of operating profit from every 100 won of sales; its secret long-term contracts must carry that through new supply.","tier":"standard","as_of":"2026-12-03","byline":"Faraday Intelligence","thesis":"SK hynix leads the market for high-bandwidth memory, the stacked DRAM beside every AI accelerator, with 56.4% of it in the first quarter of 2026, according to IDC. Third-quarter revenue reached KRW 104.6155 trillion at an 80% operating margin, and 89.1% of the revenue added in the first nine months fell through to operating profit. More than half of its 2027 and 2028 capacity is sold under long-term agreements, and it is building in Yongin, Cheongju and Indiana. The question is whether contracts hold margins when supply catches up.","logo":null,"tiles":[{"value":"80%","label":"Operating margin in the third quarter of 2026, on revenue of KRW 104.6155 trillion and operating profit of KRW 83.3338 trillion","cites":["S1"]},{"value":"56.4%","label":"SK hynix share of the HBM market by revenue in the first quarter of 2026, ranked first globally, according to IDC","cites":["S3"]},{"value":"89.1%","label":"Incremental operating margin, first nine months of 2026 against 2025 (derived: KRW 153.4 trillion of added operating profit on KRW 172.2 trillion of added revenue)","cites":["S2"]},{"value":"More than 50%","label":"Share of total 2027 and 2028 production capacity covered by long-term agreements with 14 major customers, priced within agreed ranges","cites":["S1"]}],"sections":[{"heading":"The HBM franchise","kicker":"SK hynix makes the memory that AI accelerators cannot run without, and it makes more of it than any rival.","paragraphs":[{"text":"SK hynix is one of the world's largest memory makers, producing DRAM and NAND flash at fabs in Icheon and Cheongju in Korea and in Wuxi and Dalian in China. Its prospectus for the July 2026 Nasdaq listing of its American depositary shares ranks it first in HBM, with a market share of 56.4% by revenue in the first quarter of 2026, according to IDC, second in DRAM including HBM with 29.1%, and second in NAND flash with 18.5%. The same document describes the tiered memory architecture of an AI server: HBM adjacent to the GPUs as the highest-bandwidth layer, server DRAM beside the CPUs as working memory, and eSSD at the bottom of the stack for persistent, high-capacity storage. SK hynix sells into all three layers, and argues that its strengths in HBM, server DRAM and eSSD help it mitigate the cyclicality of the memory market.","cites":["S3"]},{"text":"The product cycle is moving its way. SK hynix began mass shipments of HBM4 in the second quarter of 2026, saying the part met customer-required operating speeds with industry-leading power efficiency and cost competitiveness, and it completed sample shipments of HBM4E in the first half. In the third quarter HBM4 shipments began in earnest and sales of server DDR5 rose significantly. The company expects HBM4 to surpass HBM3E in both shipment volume and revenue in the fourth quarter and to become its mainstream product.","cites":["S1","S4"]},{"text":"The anchor customer is visible even though SK hynix does not name it. In June 2026 it announced a technology partnership with NVIDIA to develop memory aligned with NVIDIA's AI infrastructure roadmap, including the supply of memory semiconductors, covering platforms such as the Vera Rubin AI supercomputers and Vera CPUs. Supply-chain analysts cited by TechTimes estimated that SK Hynix held about 60–70% of the HBM4 allocation for Vera Rubin, Samsung about 25–30% and Micron the remainder; that is an industry estimate, not a figure SK hynix reports.","cites":["S3","S14"]},{"text":"Customer concentration follows from that position. SK hynix's two largest customers represented 14.8% and 12.4% of revenue in the first quarter of 2026, and its largest customer represented 23.9% of revenue in 2025. Sales subsidiaries in the United States accounted for 64.7% of revenue in the first quarter of 2026 and 68.8% in 2025, and those in China for 24.3% and 19.7%. Leadership in HBM has not meant leadership in all of DRAM: IDC data in the November quarterly report put SK hynix's DRAM share at 25.6% in the three months to June 2026, down from 34.8% for 2025, as rivals' memory sales grew. Samsung's memory business, for one, set an all-time high for quarterly revenue and operating profit in the third quarter.","cites":["S2","S3","S9"]}]},{"heading":"The numbers","kicker":"Quarterly revenue has risen almost sixfold in six quarters, and the operating margin has climbed to 80%.","paragraphs":[{"text":"Third-quarter 2026 revenue was KRW 104.6155 trillion, the first quarter above 100 trillion won in the company's history, with operating profit of KRW 83.3338 trillion, an 80% margin, and net profit of KRW 39.7756 trillion, a 38% net margin. Revenue rose 32% and operating profit 38% from the second quarter, and 328% and 632% from a year earlier. SK hynix attributes the result to rising prices of key products on growing demand for AI memory, underpinned by the competitiveness of its high-value products.","cites":["S1"]},{"text":"The climb has been steep and steady. Revenue was KRW 17.6 trillion in the first quarter of 2025 and KRW 32.8267 trillion in the fourth, then KRW 52.5763 trillion, KRW 79.3187 trillion and KRW 104.6155 trillion in the three quarters of 2026; the operating margin rose from 58% in the fourth quarter of 2025 to 72%, 76% and 80%. Nine-month revenue reached Won 236.5 trillion, against KRW 97.1 trillion for the whole of 2025. In the third quarter DRAM shipments rose by around 10% while the average selling price rose in the high-twenties percentage range on a richer HBM4 mix; NAND prices rose in the mid-twenties percentage range even as shipments slipped slightly.","cites":["S1","S2","S4","S5"]},{"text":"Net profit is the noisy line. Second-quarter net profit of KRW 93.9226 trillion exceeded revenue, a net margin of 118%, and third-quarter net profit fell 58% even as operating profit rose. The difference sits below operating profit: in the third quarter finance income was a loss of KRW 20.4 trillion, shown in brackets in the income statement, and finance expenses were KRW 12.2 trillion, while for the nine months finance income was a gain of KRW 62.5 trillion. SK hynix links its investment gains to Kioxia and is returning most of them to shareholders, so operating profit is the better guide to the memory business.","cites":["S1","S2","S4"]},{"text":"The balance sheet has turned to net cash. Cash and cash equivalents stood at KRW 114.5 trillion at the end of September and borrowings at KRW 15.8 trillion, for net cash of KRW 98.7 trillion, up from KRW 69.4 trillion three months earlier and KRW 35 trillion at the end of March. Operating cash flow for the nine months was KRW 145.6 trillion, against KRW 32.5 trillion a year earlier, and the Nasdaq offering raised net proceeds of approximately US$26.2 billion.","cites":["S1","S2","S3","S4","S5"]}]},{"heading":"Unit economics: an 89.1% incremental margin","kicker":"Almost every added won of revenue has become operating profit, the signature of a cycle driven by price.","paragraphs":[{"text":"On SK hynix's own consolidated statements the incremental economics are extraordinary. In the first nine months of 2026 revenue rose by KRW 172.2 trillion and operating profit by KRW 153.4 trillion over the same period of 2025, an incremental operating margin of 89.1% (derived). Measured on the third quarter alone the increment was 89.8% against a year earlier and 90.1% against the second quarter (derived). The nine-month operating margin was 76.7%, against 43.6% a year earlier (derived), and production facilities ran at an average utilisation of 100%.","cites":["S2"]},{"text":"Margins this high on the increment are mostly price, and the arithmetic runs both ways. If third-quarter revenue had been 10% lower and profit had fallen at the 89.8% incremental margin, operating profit would have been about KRW 73.9 trillion (estimate) rather than Won 83.3 trillion; with revenue a fifth lower, about KRW 64.6 trillion (estimate). A return to the 43.6% operating margin of the first nine months of 2025 on third-quarter revenue would leave about KRW 45.6 trillion (estimate).","cites":["S2"]},{"text":"Capital intensity has fallen because revenue outran spending. Acquisitions of property, plant and equipment were KRW 31.0 trillion in the nine months, 13.1% of revenue, against KRW 15.6 trillion and 24.3% a year earlier (derived), and absorbed 21.3% of operating cash flow (derived). That ratio is about to rise. Unrecognised commitments for future capital expenditure stood at KRW 42.7 trillion at the end of September, 6.4 times the KRW 6.7 trillion at the end of 2025 (derived).","cites":["S2"]},{"text":"Customers are not visibly paying for the build. SK hynix discloses no customer deposits or prepayments; it says the specific details of its long-term supply agreements are trade secrets. Government grants received in the nine months were only KRW 13,331 million. The equity markets paid instead: the cash flow statement shows a paid-in capital increase of KRW 39.1 trillion in the nine months that included the American depositary share offering. A rough incremental return, the rise in after-tax operating profit over the rise in equity plus borrowings since December 2025, is about 64.1% (estimate); the denominator is swollen by that offering and by profit retained as cash, so it understates the return on operating assets.","cites":["S2","S3"]}]},{"heading":"Contracts and the pricing mechanism","kicker":"Long-term agreements are SK hynix's answer to the memory cycle, but their terms stay secret.","paragraphs":[{"text":"SK hynix has signed long-term agreements with 14 major customers, including leading global cloud service providers, up from around 10 customers at the end of July, and is discussing with a number of them extensions to contract terms that are typically five years. The volume secured so far corresponds to more than 50% of total production capacity for 2027 and 2028. Pricing moves with the market inside a range agreed with each customer, a structure the company says secures stable profitability while allowing flexible responses to market changes.","cites":["S1","S4"]},{"text":"Outsiders cannot size the agreements. The quarterly business report says the specific details are omitted as trade secrets and that terms, including the total contract amount and duration, may vary with market conditions and business circumstances. Investors therefore know the share of capacity covered and the existence of price ranges, but not the floor of those ranges, the volumes in won, or what a customer forfeits if it buys less.","cites":["S1","S2"]},{"text":"The demand case behind the contracts is explicit. SK hynix describes a virtuous cycle in which AI productivity gains and new revenue drive further AI adoption and infrastructure investment, and expects investment to broaden from a few large companies to general enterprises and national programmes. It assesses that supply is not keeping pace, given the technical difficulty of leading-edge processes and long lead times for new fabs, and expects demand to exceed supply through 2030. Gartner forecasts quoted in the prospectus have HBM revenues rising from US$33 billion in 2025 to US$86 billion in 2027, a compound annual growth rate of 60.5%, and DRAM revenues from US$143 billion to US$401 billion.","cites":["S1","S3"]}]},{"heading":"Capacity: Cheongju, Yongin and Indiana","kicker":"SK hynix is committing hundreds of trillions of won to new fabs, and its first US plant will package HBM.","paragraphs":[{"text":"The near-term capacity is in Cheongju. M15X, an extension of the M15 fab with planned investment of approximately Won 15 trillion, opened its cleanroom in October 2025 and began wafer input in the first quarter of 2026; SK hynix plans to ramp it to maximum capacity by the end of 2026 to increase HBM4 production. It is also building P&T7, an advanced packaging fab in Cheongju with expected investment of approximately Won 19 trillion, due for completion by the end of 2027, and has disclosed Won 19.1 trillion for M17, a new fab in Cheongju.","cites":["S1","S2","S3"]},{"text":"The long-term capacity is in Yongin. Construction of the first fab at the Yongin Semiconductor Cluster began in February 2025 and its phase 1 cleanroom is expected to open in the first quarter of 2027; SK hynix says Yongin Phase 1 will enter full-scale operation next year. In August 2026 it disclosed a plan to invest Won 35,224.6 billion in Phases 1 through 6 of the cluster. Its medium- to long-term strategy puts approximately Won 600 trillion into Yongin, with a fourth fab by 2033, approximately Won 100 trillion into its Cheongju production base and approximately Won 400 trillion into a new Southwestern Cluster.","cites":["S1","S2","S3"]},{"text":"The United States gets packaging, not wafers, for now. SK hynix is investing approximately W 5,900 billion in its first US production facility, in West Lafayette, Indiana, to package HBM for AI accelerators, targeting completion of the first cleanroom in the second half of 2028, and expects federal subsidies and loans from the U.S. Department of Commerce under the CHIPS Act. It has guaranteed US$1,028 million for the Indiana subsidiary's Department of Commerce obligations and loan repayments. On 1 December 2026 it said it had neither pursued nor decided to start a DRAM fab in Ohio by the end of 2026, and in October it said nothing had been determined on a reported Won 60 trillion NAND plant for Solidigm in the United States.","cites":["S2","S3","S7"]},{"text":"Spending is about to step up, with a stated escape valve. SK hynix expects investment to increase significantly next year as Yongin Phase 1 enters full-scale operation, but says it will adjust the scale and timing flexibly after weighing customer demand, product competitiveness, profitability and investment efficiency, and it has promised capital expenditure discipline.","cites":["S1","S4"]}]},{"heading":"Storage, Solidigm and Kioxia","kicker":"NAND is the smaller business, and SK hynix is leaning on Solidigm's high-capacity drives to sell into AI storage.","paragraphs":[{"text":"SK hynix bought Intel's NAND business for US$6.6 billion paid in December 2021 and US$2.2 billion paid in March 2025, and runs it in the United States as Solidigm. It is using Solidigm's strength in high-capacity QLC eSSDs to compete in AI data center storage, and in the third quarter sales of 321-layer TLC eSSD expanded. In the fourth quarter it plans to raise the 321-layer process to more than half of its domestic NAND capacity.","cites":["S1","S2","S3","S5"]},{"text":"The plan to fund Solidigm's expansion with outside money has been shelved. An initial public offering of Solidigm was intended to raise external capital for its production facilities and lighten SK hynix's own investment burden, but CEO Kwak Noh-Jung said proceeding now would not achieve the intended outcome and the review has been discontinued.","cites":["S1"]},{"text":"Kioxia is the other storage lever. SK hynix is acquiring 130,001 common shares of SPC2, through which it will hold an indirect equity interest of approximately 14.1% in the former Toshiba memory business, now Kioxia Holdings; the acquisition was scheduled for early December 2026 and remains subject to change. Gains on the Kioxia investment are funding a special dividend: the third-quarter dividend is 20,000 won per share, a 10,000-won ordinary dividend plus a 10,000 won special dividend.","cites":["S1","S6"]}]},{"heading":"Capital returns","kicker":"SK hynix plans to return about 100 trillion won this year while still funding its fabs.","paragraphs":[{"text":"For fiscal 2026 SK hynix plans shareholder returns of approximately 100 trillion won: cash dividends of 30 trillion won or more and share repurchases and cancellations of 60 trillion won or more, including a 40 trillion won buyback announced in August and completed in the week before the third-quarter results. That fulfils its commitment to return 50% or more of free cash flow. Treasury share acquisitions in the first nine months were KRW 28.8 trillion.","cites":["S1","S2"]},{"text":"The scale matters for the capacity race. With net cash of KRW 98.7 trillion and investment set to increase significantly, SK hynix is funding returns and fabs from the same operating cash flow; a fall in prices would force a choice between the two that the current cycle has not yet required.","cites":["S1"]}]},{"heading":"Against the peer set","kicker":"Every memory and storage maker is riding the same price surge, so SK hynix's edge is margin and HBM share rather than growth.","paragraphs":[{"text":"Samsung's Device Solutions division, which includes its memory business, earned KRW 106.5 trillion of operating profit on KRW 147.1 trillion of revenue in the third quarter, a 72.4% margin (derived), against SK hynix's 80% on KRW 104.6155 trillion. Samsung is larger in absolute profit; SK hynix converts more of each won of sales. Micron's Cloud Memory unit, which sells its HBM, grew revenue 258.4% (derived) in its quarter to early September and its Core Data Center unit 1,041.5% (derived), from a low base.","cites":["S1","S8","S9"]},{"text":"In storage, Sandisk's fiscal first-quarter revenue rose 378% at an 85.0% gross margin, while Western Digital, a hard-drive maker, grew 55%. Compute still takes the largest single pool: NVIDIA's data center revenue was $107.6 billion in its third fiscal quarter, up 110%.","cites":["S10","S11","S12"]}]},{"heading":"Market dynamics","kicker":"Coverage peaked with the Nasdaq listing and second-quarter results, and operating news has dominated the flow.","paragraphs":[{"text":"The evidence pack holds 616 distinct headlines from January to November 2026: 64 from issuer releases, filings or wires, 526 from named trade or business publishers and 26 from aggregators or stock-commentary sites. Weighted volume rose from 21.6 in April to 54.25 in June and peaked at 72.7 in July, the month of the Nasdaq listing and second-quarter results, when market commentary carried 28.1% of the weight (derived). Over the eleven months operating news took 63.5% of the weighted total and market commentary 19.8% (derived). The sources carry no share-price data, so this briefing draws no conclusion about valuation.","cites":["S13"]}]}],"figures":[{"type":"agreements_timeline","title":"Investments, deals and contracts","caption":"Each row starts in the month SK hynix disclosed or agreed it. Values are as disclosed and are planned investment, not cash spent, except the Solidigm payment and the share offering.","cites":["S1","S2","S3","S6"],"rows":[{"who":"M15X fab extension, Cheongju","date":"2022-09","value":"Approximately Won 15 trillion","note":"Cleanroom opened October 2025; wafer input began in the first quarter of 2026","start":null,"end":null,"kind":"investment"},{"who":"First Yongin Semiconductor Cluster fab","date":"2024-07","value":"Won 9,411.5 billion","note":"Construction began February 2025; phase 1 cleanroom expected in the first quarter of 2027","start":null,"end":null,"kind":"investment"},{"who":"West Lafayette, Indiana HBM advanced packaging plant","date":"2024-12","value":"Approximately W 5,900 billion","note":"First cleanroom targeted for the second half of 2028; CHIPS Act subsidies and loans","start":null,"end":null,"kind":"investment"},{"who":"Intel NAND business (Solidigm), final payment","date":"2025-03","value":"US$2.2 billion","note":"After US$6.6 billion paid in December 2021","start":null,"end":null,"kind":"acquisition"},{"who":"P&T7 advanced packaging fab, Cheongju","date":"2026-04","value":"Approximately Won 19 trillion","note":"Completion expected by the end of 2027","start":null,"end":null,"kind":"investment"},{"who":"Nasdaq offering of American depositary shares","date":"2026-07","value":"Net proceeds approximately US$26.2 billion","note":"17,790,000 common shares represented by ADSs","start":null,"end":null,"kind":"financing"},{"who":"Yongin Semiconductor Cluster, Phases 1 through 6","date":"2026-08","value":"Won 35,224.6 billion","note":"Long-term strategy of approximately Won 600 trillion in Yongin","start":null,"end":null,"kind":"investment"},{"who":"M17 fab, Cheongju","date":"2026-08","value":"Won 19.1 trillion","note":"Medium- to long-term memory capacity","start":null,"end":null,"kind":"investment"},{"who":"Long-term agreements with 14 major customers","date":"2026-10","value":"More than 50% of 2027 and 2028 capacity","note":"Terms typically five years; pricing within agreed ranges","start":null,"end":null,"kind":"contract"},{"who":"SPC2 shares (Kioxia Holdings)","date":"2026-11","value":"Indirect interest of approximately 14.1%","note":"130,001 common shares; scheduled for early December 2026","start":null,"end":null,"kind":"acquisition"}]},{"type":"financials","title":"SK hynix revenue and operating profit, by quarter","caption":"KRW billions, consolidated (K-IFRS), as printed in each quarter's results release. The line is operating profit, not net income, because investment gains pushed second-quarter 2026 net income above revenue.","labels":{"series":{"sales":"Revenue","net_income":"Operating profit"},"margin":"operating margin"},"cites":["S1","S4","S5"],"rows":[{"period":"Q1 2025","sales":17639.1,"net_income":7440.5},{"period":"Q2 2025","sales":22232,"net_income":9212.9},{"period":"Q3 2025","sales":24448.9,"net_income":11383.4},{"period":"Q4 2025","sales":32826.7,"net_income":19169.6},{"period":"Q1 2026","sales":52576.3,"net_income":37610.3},{"period":"Q2 2026","sales":79318.7,"net_income":60542.6},{"period":"Q3 2026","sales":104615.5,"net_income":83333.8}]},{"type":"unit_economics_bridge","title":"From margin to capital: the SK hynix unit economics bridge","caption":"Left: operating margin on the 2025 base, on the increment and blended, first nine months. Centre: nine-month spending on property, plant and equipment against operating cash flow and the equity raised. Right: third-quarter operating profit under three scenarios (estimates).","method":"Consolidated revenue, operating profit, cash flows and capital items from the quarterly business report furnished on Form 6-K. Absorption scenarios move third-quarter operating profit at the third quarter's year-over-year incremental margin of 89.8%, or apply the 43.6% operating margin of the first nine months of 2025.","labels":{"funding":"Operating cash flow and equity raised","series":{"sales":"Revenue","net_income":"Operating profit"},"margin":"operating margin"},"cites":["S1","S2"],"rows":[{"panel":"margin","label":"First nine months of 2025, base","value":"43.6%","kind":"derived"},{"panel":"margin","label":"Year-over-year increment","value":"89.1%","kind":"derived"},{"panel":"margin","label":"First nine months of 2026, blended","value":"76.7%","kind":"derived"},{"panel":"capital","role":"capex","label":"Acquisitions of property, plant and equipment, nine months 2026","value":"KRW 31.0 trillion","kind":"reported"},{"panel":"capital","role":"funding","label":"Net cash provided by operating activities, nine months 2026","value":"KRW 145.6 trillion","kind":"reported"},{"panel":"capital","role":"funding","label":"Paid-in capital increase from the share offering, nine months 2026","value":"KRW 39.1 trillion","kind":"reported"},{"panel":"absorption","label":"Third quarter of 2026, actual","sales":"KRW 104.6155 trillion","net_income":"KRW 83.3338 trillion","margin":"80%","kind":"reported"}]},{"type":"where_they_play","title":"Where SK hynix plays in a data center","caption":"SK hynix sells the memory and storage inside the hall: HBM on accelerator packages, server DRAM modules and enterprise SSDs through Solidigm. It builds fabs and packaging plants, not data centers, and supplies none of the power, cooling or networking plant.","cites":["S1","S2","S3"],"rows":[{"area":"compute","role":"plays","label":"HBM for AI accelerators","note":"HBM4 in volume shipment and expected to become its mainstream product in the fourth quarter; 56.4% HBM share in the first quarter of 2026, according to IDC."},{"area":"rack_row","role":"plays","label":"Server DRAM (DDR5, LPDDR5 SOCAMM)","note":"Sales of server DDR5 rose significantly in the third quarter."},{"area":"storage","role":"plays","label":"Enterprise SSDs (SK hynix and Solidigm)","note":"321-layer TLC eSSD sales expanded; Solidigm brings high-capacity QLC eSSDs."},{"area":"main_distribution","role":"adjacent","label":"Networking","note":"Supplied by others."},{"area":"power_train","role":"adjacent","label":"Power and electrical plant","note":"Supplied by others."},{"area":"cooling","role":"adjacent","label":"Cooling plant","note":"Supplied by others."},{"area":"building_shell","role":"adjacent","label":"Data halls and shells","note":"SK hynix builds fabs and packaging plants, not data centers."}]},{"type":"profit_pool","title":"Where the profit sits, and what AI memory demand changes","caption":"Latest reported quarter. SK hynix and Samsung rows are in won; Micron's business-unit operating income is estimated from revenue and rounded printed operating margins; Sandisk and Western Digital rows are GAAP operating income; NVIDIA's row is revenue, not profit. Here the passive layer is storage, active/system is memory and compute is the accelerators memory serves.","method":"Figures from each company's results release: SK hynix's and Samsung's quarters ended 30 September 2026, Micron's ended 3 September 2026, Sandisk's and Western Digital's fiscal first quarters ended in early October 2026 and NVIDIA's third fiscal quarter ended 25 October 2026.","labels":{"layers":{"passive":"Storage (SSD and hard drives)","active_system":"Memory (DRAM and HBM)","compute":"Accelerators"},"shift":"AI memory demand"},"cites":["S1","S8","S9","S10","S11","S12","S14"],"rows":[{"layer":"passive","item":"Sandisk, quarter GAAP operating income","value":"$8,780 million","unit":"USD","kind":"reported","cpo_effect":"Revenue up 378% at an 85.0% gross margin as flash prices rose"},{"layer":"passive","item":"Western Digital, quarter GAAP operating income","value":"$2,046 million","unit":"USD","kind":"reported","cpo_effect":"Hard-drive revenue up 55%, far slower than flash"},{"layer":"active_system","item":"SK hynix, quarter operating profit","value":"KRW 83.3338 trillion","unit":"KRW","kind":"reported","cpo_effect":"80% operating margin as HBM4 shipments began in earnest"},{"layer":"active_system","item":"Samsung Device Solutions division, quarter operating profit","value":"KRW 106.5 trillion","unit":"KRW","kind":"reported","cpo_effect":"Memory business at an all-time high for quarterly revenue and operating profit"},{"layer":"active_system","item":"Micron Cloud Memory, quarter operating income","value":"$12,375.1 million (est.)","unit":"USD","kind":"estimate","cpo_effect":"Sells Micron's HBM; operating margin 76%"},{"layer":"compute","item":"NVIDIA data center, quarter revenue","value":"$107.6 billion","unit":"USD","kind":"reported","cpo_effect":"Vera Rubin uses 12 HBM4 stacks per GPU, 288 GB in total, by TechTimes' account"}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter, year-over-year revenue growth in reporting currency. Layers: passive here means storage; active/system means memory. Fiscal periods and segment definitions differ, so the comparison is not like for like.","method":"Reported growth from each company's release or filing. Micron's Cloud Memory and Core Data Center growth is derived from the business-unit revenue table in its fourth-quarter release.","labels":{"layers":{"passive":"Storage (SSD and hard drives)","active_system":"Memory (DRAM and HBM)"}},"cites":["S1","S2","S8","S10","S11"],"rows":[{"company":"Sandisk","segment":"Company","layer":"passive","currency":"USD","growth":378,"growth_basis":"reported","revenue":"$11.0 billion","note":"First fiscal quarter; gross margin 85.0%"},{"company":"Western Digital","segment":"Company","layer":"passive","currency":"USD","growth":55,"growth_basis":"reported","revenue":"$4.38 billion","note":"First fiscal quarter; hard drives; gross margin 57.8%"},{"company":"SK hynix","segment":"Company, third quarter","layer":"active_system","currency":"KRW","growth":328,"growth_basis":"reported","revenue":"KRW 104.6155 trillion","note":"Operating margin 80%"},{"company":"SK hynix","segment":"Company, first nine months","layer":"active_system","currency":"KRW","growth":267.7,"growth_basis":"reported","revenue":"Won 236.5 trillion","note":"Cumulative revenue"},{"company":"Micron","segment":"Cloud Memory Business Unit","layer":"active_system","currency":"USD","growth":258.4,"growth_basis":"reported","revenue":"$16.3 billion","note":"Fourth fiscal quarter; growth derived"},{"company":"Micron","segment":"Core Data Center Business Unit","layer":"active_system","currency":"USD","growth":1041.5,"growth_basis":"reported","revenue":"$18.0 billion","note":"Fourth fiscal quarter; growth derived from a low base"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (products, capacity, fabs, contracts, results), market commentary (share price, ratings, analysts) or other.","cites":["S13"],"rows":[{"month":"2026-01","raw":32,"weighted":20.4,"by_theme":{"operating":18.6,"market":0.6,"other":1.2}},{"month":"2026-02","raw":8,"weighted":5.2,"by_theme":{"operating":4,"market":0.6,"other":0.6}},{"month":"2026-03","raw":20,"weighted":11.65,"by_theme":{"operating":8.4,"market":1.2,"other":2.05}},{"month":"2026-04","raw":30,"weighted":21.6,"by_theme":{"operating":13.4,"market":1.2,"other":7},"event":"First-quarter results"},{"month":"2026-05","raw":37,"weighted":26.25,"by_theme":{"operating":16.4,"market":5.2,"other":4.65}},{"month":"2026-06","raw":79,"weighted":54.25,"by_theme":{"operating":44.45,"market":4.2,"other":5.6}},{"month":"2026-07","raw":117,"weighted":72.7,"by_theme":{"operating":38.15,"market":20.45,"other":14.1},"event":"Nasdaq listing and second-quarter results"},{"month":"2026-08","raw":84,"weighted":51,"by_theme":{"operating":34.15,"market":8.65,"other":8.2}},{"month":"2026-09","raw":42,"weighted":24.15,"by_theme":{"operating":12,"market":8.55,"other":3.6}},{"month":"2026-10","raw":78,"weighted":45.4,"by_theme":{"operating":29.4,"market":10,"other":6},"event":"Third-quarter results"},{"month":"2026-11","raw":89,"weighted":53.5,"by_theme":{"operating":26.2,"market":15.85,"other":11.45}}]}],"take":{"position":"We think SK hynix holds the strongest position in AI memory today, with HBM leadership and an 80% operating margin, but its margins rest mainly on price; judge it on whether its long-term agreements hold pricing as Yongin, P&T7 and rival capacity arrive in 2027 and 2028.","basis":"Third-quarter 2026 operating margin of 80%; nine-month incremental operating margin of 89.1% (derived); 56.4% HBM share in the first quarter of 2026 according to IDC; long-term agreements covering more than 50% of 2027 and 2028 capacity, with undisclosed price ranges; unrecognised capital commitments of KRW 42.7 trillion. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"SK hynix has already committed more than 50% of its 2027 and 2028 capacity to 14 customers on agreements typically five years long, so much of the HBM4 volume for 2027 and 2028 builds is being allocated now. Negotiate the agreed price range itself, since market-linked pricing moves within it, and ask for delivery terms tied to the M15X ramp and Yongin phase 1.","cites":["S1","S3"]},{"persona":"institutional_investors","implication":"These are price-led economics: with an 89.8% incremental margin, a 10% fall in third-quarter revenue would cut operating profit to about KRW 73.9 trillion (estimate). The agreements' price ranges are undisclosed trade secrets, and capital commitments rose 6.4 times to KRW 42.7 trillion, so watch spending and returns against cash flow.","cites":["S1","S2"]},{"persona":"competing_vendors","implication":"SK hynix competes on HBM generation timing and on locking capacity early, not on price: HBM4 is set to become its mainstream product in the fourth quarter, and it holds a technology partnership with NVIDIA covering Vera Rubin. Rivals need comparable long-term agreements, and US-based packaging, before Indiana opens in 2028.","cites":["S1","S3"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating margin, first nine months of 2026 against 2025","value":"89.1%","kind":"derived","formula":"(181,486,709 - 28,036,745) / (236,510,516 - 64,320,022), KRW millions","cites":["S2"]},{"key":"incremental_margin","label":"Incremental operating margin, third quarter of 2026 against a year earlier","value":"89.8%","kind":"derived","formula":"(83,333,818 - 11,383,390) / (104,615,483 - 24,448,929)","cites":["S2"]},{"key":"incremental_margin","label":"Incremental operating margin, third quarter against second quarter of 2026","value":"90.1%","kind":"derived","formula":"(83,333,818 - 60,542,608) / (104,615,483 - 79,318,746)","cites":["S2"]},{"key":"capex_to_sales","label":"Acquisitions of property, plant and equipment to revenue, first nine months of 2026","value":"13.1%","kind":"derived","formula":"30,998,642 / 236,510,516; it was 15,648,350 / 64,320,022 = 24.3% a year earlier","cites":["S2"]},{"key":"capex_to_sales","label":"Acquisitions of property, plant and equipment to operating cash flow, first nine months of 2026","value":"21.3%","kind":"derived","formula":"30,998,642 / 145,634,314","cites":["S2"]},{"key":"incremental_roic","label":"Incremental after-tax operating return on the rise in equity plus borrowings, nine months of 2026 against 2025","value":"~64.1%","kind":"estimate","formula":"(181,486,709 x (1 - 50,989,618 / 225,033,713) - 28,036,745 x (1 - 5,110,291 / 32,812,240)) / ((309,087,581 + 4,555,314 + 11,244,276) - (120,666,751 + 8,161,757 + 14,086,148)); balance sheet at 30 September 2026 against 31 December 2025; deflated by the share offering and retained cash","cites":["S2"]},{"key":"customer_funding","label":"Customer deposits or prepayments disclosed","value":"None disclosed; agreement details are trade secrets","kind":"reported","formula":"","cites":["S2"]},{"key":"other","label":"Receipt of government grants, first nine months of 2026","value":"KRW 13,331 million","kind":"reported","formula":"","cites":["S2"]},{"key":"other","label":"Unrecognised capital expenditure commitments, 30 September 2026","value":"KRW 42.7 trillion","kind":"derived","formula":"42,706,201 million won; 6.4 times the 6,667,863 million won at 31 December 2025","cites":["S2"]}],"absorption":[{"scenario":"Third-quarter 2026 revenue -10%, profit falls at the 89.8% incremental margin","sales":"KRW 94.2 trillion","net_income":"KRW 73.9 trillion","margin":"78.5% (est.)","kind":"estimate"},{"scenario":"Third-quarter 2026 revenue -20%, profit falls at the same margin","sales":"KRW 83.7 trillion","net_income":"KRW 64.6 trillion","margin":"77.1% (est.)","kind":"estimate"},{"scenario":"Revenue holds but the operating margin reverts to the first nine months of 2025","sales":"KRW 104.6155 trillion","net_income":"KRW 45.6 trillion","margin":"43.6% (est.)","kind":"estimate"}],"verdict":"On SK hynix's own statements the AI memory business is extraordinarily profitable at the margin: 89.1% of the revenue added in the first nine months of 2026 became operating profit (derived), and spending on property, plant and equipment fell to 13.1% of revenue. The weakness is that the margin is mostly price, and no customer money is visibly funding the build. Unrecognised capital commitments have risen to KRW 42.7 trillion, so the durability case rests on long-term agreements whose price ranges SK hynix does not disclose.","cites":["S1","S2"]},"change_view":[{"title":"Prices roll over","text":"The 89.8% incremental margin cuts both ways. A 20% fall in third-quarter revenue would take operating profit to about KRW 64.6 trillion, and a return to the 43.6% margin of the first nine months of 2025 would leave about KRW 45.6 trillion. The undisclosed price ranges in the long-term agreements would then become the real test of the strategy."},{"title":"Rivals close the HBM gap","text":"IDC put SK hynix's DRAM share at 25.6% in the three months to June 2026, down from 34.8% for 2025, and Samsung's memory business set records in the third quarter. If Samsung and Micron win larger HBM4 allocations on NVIDIA's next platforms, SK hynix's 80% margin would face share pressure as well as price pressure."},{"title":"Capacity arrives all at once","text":"M15X at full capacity, Yongin phase 1 from 2027, P&T7 by the end of 2027 and Indiana in 2028 coincide with rivals' own expansions. If industry supply catches up before 2030, the demand-exceeds-supply view behind KRW 42.7 trillion of capital commitments would fail, and the flexibility SK hynix promises on timing would be tested."}],"watch":[{"when":"4 December 2026, Kioxia stake","date":"2026-12-04","estimated":false,"trigger":"Scheduled acquisition of 130,001 common shares of SPC2, giving SK hynix an indirect interest of approximately 14.1% in Kioxia Holdings; the date remains subject to change.","cites":["S6"]},{"when":"Late January 2027, fourth-quarter 2026 results","date":"2027-01-28","estimated":true,"trigger":"Whether HBM4 surpassed HBM3E in shipment volume and revenue as expected, whether M15X reached maximum capacity and whether the 321-layer process passed half of domestic NAND capacity.","cites":["S1"]},{"when":"First quarter of 2027, Yongin phase 1 cleanroom","date":"2027-03-31","estimated":true,"trigger":"Opening of the phase 1 cleanroom of the first Yongin fab, the start of the capacity SK hynix says will lift investment significantly in 2027.","cites":["S1","S3"]},{"when":"End of 2027, P&T7 completion","date":"2027-12-31","estimated":true,"trigger":"Completion of the P&T7 advanced packaging fab in Cheongju, and the first year in which long-term agreements cover more than 50% of capacity.","cites":["S1","S3"]},{"when":"Second half of 2028, Indiana packaging plant","date":"2028-12-31","estimated":true,"trigger":"Completion of the first cleanroom at the West Lafayette HBM packaging facility, approximately W 5,900 billion, backed by CHIPS Act subsidies and loans.","cites":["S3"]}],"sources":[{"id":"S1","title":"SK hynix third quarter 2026 financial results release","url":"https://news.skhynix.com/en/q3-2026-business-results/","date":"2026-10-28","tier":"VRF","used_for":"Third-quarter results, margins, cash and net cash, HBM4 and NAND outlook, long-term agreements, demand outlook, investment plans, shareholder returns, dividend, Solidigm IPO decision"},{"id":"S2","title":"SK hynix quarterly business report, January to September 2026 (Form 6-K)","url":"https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm","date":"2026-11-16","tier":"VRF","used_for":"Consolidated income statement, balance sheet and cash flows, market share, price trends, utilisation, capital commitments, investment disclosures, supply agreement terms, guarantees"},{"id":"S3","title":"SK hynix prospectus for its American depositary share offering (Form 424B4)","url":"https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm","date":"2026-07-10","tier":"VRF","used_for":"HBM, DRAM and NAND market shares, fabs, M15X, Yongin, P&T7 and Indiana plans, customer and regional concentration, Gartner forecasts, NVIDIA partnership, Solidigm acquisition, offering proceeds"},{"id":"S4","title":"SK hynix second quarter 2026 financial results release","url":"https://news.skhynix.com/en/q2-2026-business-results/","date":"2026-07-29","tier":"VRF","used_for":"Second-quarter results, HBM4 and HBM4E status, long-term agreements, net cash, capacity plans"},{"id":"S5","title":"SK hynix first quarter 2026 financial results release","url":"https://news.skhynix.com/en/q1-2026-business-results/","date":"2026-04-23","tier":"VRF","used_for":"First-quarter 2026 and 2025 results, fourth-quarter 2025 results, net cash, Solidigm QLC synergies"},{"id":"S6","title":"SK hynix Form 6-K: decision on acquisition of shares (SPC2, Kioxia)","url":"https://www.sec.gov/Archives/edgar/data/2120882/000119312526469266/d79768d6k.htm","date":"2026-11-20","tier":"VRF","used_for":"Kioxia indirect interest, share count and scheduled acquisition date"},{"id":"S7","title":"SK hynix Form 6-K: response to disclosure inquiry on an Ohio DRAM fab","url":"https://www.sec.gov/Archives/edgar/data/2120882/000119312526482781/d150693d6k.htm","date":"2026-12-01","tier":"VRF","used_for":"Clarification that no Ohio DRAM fab construction has been decided"},{"id":"S8","title":"Micron fiscal 2026 fourth quarter and full year results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm","date":"2026-09-30","tier":"VRF","used_for":"Peer business-unit revenue and operating margins"},{"id":"S9","title":"Samsung Electronics third quarter 2026 results release","url":"https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results","date":"2026-10-29","tier":"VRF","used_for":"Device Solutions division revenue and operating profit, memory business commentary"},{"id":"S10","title":"Sandisk fiscal first quarter 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm","date":"2026-10-29","tier":"VRF","used_for":"Peer revenue growth, gross margin and operating income"},{"id":"S11","title":"Western Digital fiscal first quarter 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm","date":"2026-10-22","tier":"VRF","used_for":"Peer revenue growth, gross margin and operating income"},{"id":"S12","title":"NVIDIA third quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm","date":"2026-11-17","tier":"VRF","used_for":"Data center revenue and growth"},{"id":"S13","title":"Faraday evidence pack for SK hynix, weighted signal computation","url":"faraday:evidence-pack/a7853096-e692-487e-ac34-05dc021eab1f","date":"2026-12-03","tier":"VRF","used_for":"Weighted signal velocity and headline counts"},{"id":"S14","title":"TechTimes: Nvidia Vera Rubin enters full production; Samsung, SK Hynix, Micron named HBM4 suppliers","url":"https://www.techtimes.com/articles/317539/20260602/nvidia-vera-rubin-enters-full-production-samsung-sk-hynix-micron-named-hbm4-suppliers.htm","date":"2026-06-02","tier":"SRC","used_for":"Analyst estimates of HBM4 allocation shares and HBM content per GPU"}],"derived":[{"value":"89.1%","formula":"(181486709 - 28036745) / (236510516 - 64320022)","inputs":[{"value":"181,486,709","source":"S2"},{"value":"28,036,745","source":"S2"},{"value":"236,510,516","source":"S2"},{"value":"64,320,022","source":"S2"}]},{"value":"KRW 153.4 trillion","formula":"(181486709 - 28036745) / 1000000","inputs":[{"value":"181,486,709","source":"S2"},{"value":"28,036,745","source":"S2"}]},{"value":"KRW 172.2 trillion","formula":"(236510516 - 64320022) / 1000000","inputs":[{"value":"236,510,516","source":"S2"},{"value":"64,320,022","source":"S2"}]},{"value":"89.8%","formula":"((83333818 - 11383390) / (104615483 - 24448929))","inputs":[{"value":"83,333,818","source":"S2"},{"value":"11,383,390","source":"S2"},{"value":"104,615,483","source":"S2"},{"value":"24,448,929","source":"S2"}]},{"value":"90.1%","formula":"(83333818 - 60542608) / (104615483 - 79318746)","inputs":[{"value":"83,333,818","source":"S2"},{"value":"60,542,608","source":"S2"},{"value":"104,615,483","source":"S2"},{"value":"79,318,746","source":"S2"}]},{"value":"76.7%","formula":"181486709 / 236510516","inputs":[{"value":"181,486,709","source":"S2"},{"value":"236,510,516","source":"S2"}]},{"value":"43.6%","formula":"28036745 / 64320022","inputs":[{"value":"28,036,745","source":"S2"},{"value":"64,320,022","source":"S2"}]},{"value":"KRW 17.6 trillion","formula":"17639.1 / 1000","inputs":[{"value":"17,639.1","source":"S5"}]},{"value":"KRW 97.1 trillion","formula":"97146675 / 1000000","inputs":[{"value":"97,146,675","source":"S2"}]},{"value":"KRW 20.4 trillion","formula":"20429273 / 1000000","inputs":[{"value":"20,429,273","source":"S2"}]},{"value":"KRW 12.2 trillion","formula":"12170116 / 1000000","inputs":[{"value":"12,170,116","source":"S2"}]},{"value":"KRW 62.5 trillion","formula":"62485891 / 1000000","inputs":[{"value":"62,485,891","source":"S2"}]},{"value":"KRW 145.6 trillion","formula":"145634314 / 1000000","inputs":[{"value":"145,634,314","source":"S2"}]},{"value":"KRW 32.5 trillion","formula":"32511390 / 1000000","inputs":[{"value":"32,511,390","source":"S2"}]},{"value":"KRW 31.0 trillion","formula":"30998642 / 1000000","inputs":[{"value":"30,998,642","source":"S2"}]},{"value":"KRW 15.6 trillion","formula":"15648350 / 1000000","inputs":[{"value":"15,648,350","source":"S2"}]},{"value":"13.1%","formula":"30998642 / 236510516","inputs":[{"value":"30,998,642","source":"S2"},{"value":"236,510,516","source":"S2"}]},{"value":"24.3%","formula":"15648350 / 64320022","inputs":[{"value":"15,648,350","source":"S2"},{"value":"64,320,022","source":"S2"}]},{"value":"21.3%","formula":"30998642 / 145634314","inputs":[{"value":"30,998,642","source":"S2"},{"value":"145,634,314","source":"S2"}]},{"value":"KRW 42.7 trillion","formula":"42706201 / 1000000","inputs":[{"value":"42,706,201 million","source":"S2"}]},{"value":"KRW 6.7 trillion","formula":"6667863 / 1000000","inputs":[{"value":"6,667,863 million","source":"S2"}]},{"value":"6.4 times","formula":"42706201 / 6667863","inputs":[{"value":"42,706,201 million","source":"S2"},{"value":"6,667,863 million","source":"S2"}]},{"value":"KRW 13,331 million","formula":"13331","inputs":[{"value":"13,331","source":"S2"}]},{"value":"KRW 39.1 trillion","formula":"39142782 / 1000000","inputs":[{"value":"39,142,782","source":"S2"}]},{"value":"KRW 28.8 trillion","formula":"28841739 / 1000000","inputs":[{"value":"28,841,739","source":"S2"}]},{"value":"~64.1%","formula":"(181486709 * (1 - 50989618 / 225033713) - 28036745 * (1 - 5110291 / 32812240)) / ((309087581 + 4555314 + 11244276) - (120666751 + 8161757 + 14086148))","inputs":[{"value":"181,486,709","source":"S2"},{"value":"50,989,618","source":"S2"},{"value":"225,033,713","source":"S2"},{"value":"28,036,745","source":"S2"},{"value":"5,110,291","source":"S2"},{"value":"32,812,240","source":"S2"},{"value":"309,087,581","source":"S2"},{"value":"4,555,314","source":"S2"},{"value":"11,244,276","source":"S2"},{"value":"120,666,751","source":"S2"},{"value":"8,161,757","source":"S2"},{"value":"14,086,148","source":"S2"}]},{"value":"KRW 94.2 trillion","formula":"104615483 * 0.9 / 1000000","inputs":[{"value":"104,615,483","source":"S2"}]},{"value":"KRW 73.9 trillion","formula":"(83333818 - 104615483 * 0.1 * ((83333818 - 11383390) / (104615483 - 24448929))) / 1000000","inputs":[{"value":"83,333,818","source":"S2"},{"value":"11,383,390","source":"S2"},{"value":"104,615,483","source":"S2"},{"value":"24,448,929","source":"S2"}]},{"value":"78.5% (est.)","formula":"(83333818 - 104615483 * 0.1 * ((83333818 - 11383390) / (104615483 - 24448929))) / (104615483 * 0.9)","inputs":[{"value":"83,333,818","source":"S2"},{"value":"11,383,390","source":"S2"},{"value":"104,615,483","source":"S2"},{"value":"24,448,929","source":"S2"}]},{"value":"KRW 83.7 trillion","formula":"104615483 * 0.8 / 1000000","inputs":[{"value":"104,615,483","source":"S2"}]},{"value":"KRW 64.6 trillion","formula":"(83333818 - 104615483 * 0.2 * ((83333818 - 11383390) / (104615483 - 24448929))) / 1000000","inputs":[{"value":"83,333,818","source":"S2"},{"value":"11,383,390","source":"S2"},{"value":"104,615,483","source":"S2"},{"value":"24,448,929","source":"S2"}]},{"value":"77.1% (est.)","formula":"(83333818 - 104615483 * 0.2 * ((83333818 - 11383390) / (104615483 - 24448929))) / (104615483 * 0.8)","inputs":[{"value":"83,333,818","source":"S2"},{"value":"11,383,390","source":"S2"},{"value":"104,615,483","source":"S2"},{"value":"24,448,929","source":"S2"}]},{"value":"KRW 45.6 trillion","formula":"104615483 * (28036745 / 64320022) / 1000000","inputs":[{"value":"104,615,483","source":"S2"},{"value":"28,036,745","source":"S2"},{"value":"64,320,022","source":"S2"}]},{"value":"43.6% (est.)","formula":"28036745 / 64320022","inputs":[{"value":"28,036,745","source":"S2"},{"value":"64,320,022","source":"S2"}]},{"value":"72.4%","formula":"106.5 / 147.1","inputs":[{"value":"KRW 106.5 trillion","source":"S9"},{"value":"KRW 147.1 trillion","source":"S9"}]},{"value":"258.4%","formula":"(16283 - 4543) / 4543","inputs":[{"value":"16,283","source":"S8"},{"value":"4,543","source":"S8"}]},{"value":"1,041.5%","formula":"(18002 - 1577) / 1577","inputs":[{"value":"18,002","source":"S8"},{"value":"1,577","source":"S8"}]},{"value":"$16.3 billion","formula":"16283 / 1000","inputs":[{"value":"16,283","source":"S8"}]},{"value":"$18.0 billion","formula":"18002 / 1000","inputs":[{"value":"18,002","source":"S8"}]},{"value":"$8,780 million","formula":"8780","inputs":[{"value":"$8,780","source":"S10"}]},{"value":"$2,046 million","formula":"2046","inputs":[{"value":"$2,046","source":"S11"}]},{"value":"$12,375.1 million (est.)","formula":"16283 * 0.76","inputs":[{"value":"16,283","source":"S8"},{"value":"76","source":"S8"}]},{"value":"28.1%","formula":"20.45 / 72.7","inputs":[{"value":"20.45","source":"S13"},{"value":"72.7","source":"S13"}]},{"value":"63.5%","formula":"245.15 / 386.1","inputs":[{"value":"245.15","source":"S13"},{"value":"386.1","source":"S13"}]},{"value":"19.8%","formula":"76.5 / 386.1","inputs":[{"value":"76.5","source":"S13"},{"value":"386.1","source":"S13"}]}],"change_log":"v1, 2026-12-03: spec written from BL4 evidence pack a7853096-e692-487e-ac34-05dc021eab1f, SK hynix's Form 6-K and 424B4 filings on SEC EDGAR and its English results releases on news.skhynix.com, fetched the same day."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

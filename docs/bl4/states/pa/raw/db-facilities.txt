@@ -1,0 +1,8 @@
+Source: Faraday database facility inventory (dc_facilities) for Pennsylvania, from pack.json (queried 2026-12-03)
+URL: https://www.jurisdiction-watch.com/jurisdiction/pennsylvania
+
+total 246; publishable 42; by status: unknown 240; announced 2; permitted 2; construction 2; first seen by year: 2026: 246
+Publishable named rows: CoreWeave Bucks County PA (construction); Microsoft Montgomery PA (construction); Amazon Bucks County PA (permitted); AWS Montgomery PA (permitted); Amazon Lansdale PA Land (announced); Microsoft Bucks County Land (announced); Amazon Web Services AI Innovation Campuses (unknown); Blackstone-QTS Northeastern Pennsylvania Data Centers (unknown)
+
+Query 2 (2026-12-03, read-only): select status, count(*), round(sum(capacity_mw)) from public.jw_facilities where state_abbr = 'PA' group by status; plus cumulative operational capacity by year of operational_date, 2010 to 2026.
+jw_facilities, Pennsylvania: acquisition 2 facilities (no MW); construction 2 facilities, 180 MW; permitted 2 facilities, 160 MW; operational facilities with an operational date, every year 2010 to 2026: 0.

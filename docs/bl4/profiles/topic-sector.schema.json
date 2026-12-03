@@ -1,0 +1,1152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://library.faraday-intelligence.ai/schemas/bl4/profiles/topic-sector.schema.json",
+  "title": "BL4 brief spec — Sector (Domain) topic profile",
+  "description": "Extends ../brief-spec.schema.json for a Sector briefing (Domain level, briefings.briefing_type 'sector', tier standard; BL4-10, FDY-581, Lane C). Thesis; the market and its size; the technology or regulatory shift underway; the companies that matter (5 to 10); where the money is going; risks; what would change this view. G1 = scripts/bl4/validate-profile.mjs (runs the frozen validate-spec.mjs with this schema, then the addendum checks in docs/bl4/profiles/g1-topic-addendum.md). Every base property and $def not listed in x-overrides is byte-identical to the base schema (a test enforces it).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "subject",
+    "title",
+    "subtitle",
+    "punchline",
+    "tier",
+    "as_of",
+    "byline",
+    "thesis",
+    "tiles",
+    "sections",
+    "figures",
+    "take",
+    "unit_economics",
+    "change_view",
+    "watch",
+    "sources",
+    "derived",
+    "change_log",
+    "companies",
+    "momentum_call"
+  ],
+  "properties": {
+    "profile": {
+      "type": "string",
+      "enum": [
+        "topic-sector"
+      ],
+      "description": "Selects this profile in scripts/bl4/validate-profile.mjs and the renderer."
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "key",
+        "name",
+        "briefing_id"
+      ],
+      "description": "The topic. briefing_id = the EXISTING briefings.id the topic pack names (record-g1-profile matches on it; it never creates a row). key = the taxonomy key the pack carries (briefings.sector_id, e.g. D2); it is never printed (public_vocabulary bars taxonomy codes in text). name prints on the cover in place of a logo (subject_inconsistent).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "sector"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^D[0-9]{1,2}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "briefing_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      }
+    },
+    "cover_mark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary"
+      ],
+      "description": "Optional cover mark printed in the logo slot. Defaults to subject.name. Never a logo and never a taxonomy code.",
+      "properties": {
+        "primary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "secondary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "company_uid": {
+      "type": "null",
+      "description": "Topic briefings have no single company. Omit it or set null; the companies it names go in companies[]."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "punchline": {
+      "type": "string",
+      "description": "Cover line carrying the commercial implication; 12 to 40 words and not the subtitle (G1 punchline_missing)."
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "standard"
+      ],
+      "description": "Sector briefings are standard tier only (word floor 1,800 via the base length_range rule)."
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "byline": {
+      "type": "string",
+      "minLength": 1
+    },
+    "thesis": {
+      "type": "string"
+    },
+    "tiles": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "label",
+          "cites"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cites": {
+            "$ref": "#/$defs/cites"
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "heading",
+          "kicker",
+          "paragraphs"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "market",
+              "shift",
+              "companies",
+              "money",
+              "risks"
+            ],
+            "description": "Which profile section this is. Order: market, shift, companies, money, risks (section_order). A continuation (empty kicker) repeats the previous key."
+          },
+          "heading": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kicker": {
+            "type": "string"
+          },
+          "paragraphs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "cites"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cites": {
+                  "$ref": "#/$defs/cites"
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "The body sections in profile order (the thesis is top-level and the change view is change_view). Word shares: market about 20%, shift about 20%, companies about 25%, money about 20%, risks about 10% (section_weight)."
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "title",
+          "caption",
+          "rows",
+          "cites"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "signal_velocity",
+              "peers",
+              "market_size",
+              "agreements_timeline",
+              "capital_flows"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "caption": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string",
+            "description": "How the figure was computed. Required non-empty on signal_velocity (the weights)."
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Row shape depends on type: peers -> $defs/peers_row, signal_velocity -> $defs/signal_velocity_row (both checked by base G1); theater_map -> $defs/theater_map_row, capital_flows -> $defs/capital_flows_row, market_size -> $defs/market_size_row (checked by profile_figures_missing). agreements_timeline is free-form (docs/bl4/render.md)."
+          },
+          "cites": {
+            "$ref": "#/$defs/cites"
+          },
+          "labels": {
+            "$ref": "#/$defs/figure_labels"
+          }
+        }
+      },
+      "description": "Required: signal_velocity and peers, plus at least one of market_size, agreements_timeline. capital_flows is optional."
+    },
+    "take": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "basis",
+        "confidence",
+        "personas"
+      ],
+      "properties": {
+        "position": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "low",
+            "moderate",
+            "high"
+          ]
+        },
+        "personas": {
+          "type": "array",
+          "maxItems": 3,
+          "description": "Exactly 3, one each of datacenter_design_engineering, component_vendors, growth_investors, each implication >= 25 words (profile_persona_missing).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "persona",
+              "implication",
+              "cites"
+            ],
+            "properties": {
+              "persona": {
+                "type": "string",
+                "enum": [
+                  "datacenter_design_engineering",
+                  "component_vendors",
+                  "growth_investors"
+                ]
+              },
+              "implication": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cites": {
+                "$ref": "#/$defs/cites"
+              }
+            }
+          }
+        }
+      }
+    },
+    "unit_economics": {
+      "type": "null",
+      "description": "Topic briefings have no single P&L. Must be null (base unit_economics_missing is not applicable to this profile)."
+    },
+    "change_view": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "text"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "watch": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "when",
+          "date",
+          "estimated",
+          "trigger",
+          "cites"
+        ],
+        "properties": {
+          "when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "estimated": {
+            "type": "boolean"
+          },
+          "trigger": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cites": {
+            "$ref": "#/$defs/cites"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "url",
+          "date",
+          "tier",
+          "used_for",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^S[1-9][0-9]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "VRF",
+              "SRC"
+            ]
+          },
+          "used_for": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/$defs/source_kind"
+          }
+        }
+      }
+    },
+    "derived": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "formula",
+          "inputs"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "source"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "pattern": "^S[1-9][0-9]*$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "logo": {
+      "type": "null",
+      "description": "Topic briefings carry no logo. Omit or null; the cover prints subject.name instead."
+    },
+    "change_log": {
+      "type": "string"
+    },
+    "companies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/company_entry"
+      },
+      "description": "Every company the briefing names, each with a role, a stance and a cited mechanism (company_unsourced, company_roster). Five to ten companies, in at least two stances."
+    },
+    "momentum_call": {
+      "$ref": "#/$defs/momentum_call"
+    }
+  },
+  "$defs": {
+    "figure_labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional figure wording (FDY-571). The renderer uses these in headings, legends, cells, tables and tooltips; every key falls back to a company-neutral default (docs/bl4/render.md).",
+      "properties": {
+        "layers": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Layer headings (peers groups, profit pool tooltips). Defaults: Passive layer / Active / system layer / Compute.",
+          "properties": {
+            "passive": {
+              "type": "string",
+              "minLength": 1
+            },
+            "active_system": {
+              "type": "string",
+              "minLength": 1
+            },
+            "compute": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "shift": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the architecture shift that profit_pool cpo_effect describes, e.g. \"Co-packaged optics\". Default: Architecture shift."
+        },
+        "funding": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Label of the unit_economics_bridge funding bar, e.g. \"Customer cash\". Default: Funding."
+        },
+        "capital_head": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bridge capital panel heading. Default: Capital: capex vs funding."
+        },
+        "absorption_head": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bridge absorption panel heading. Default: Absorption: margin if demand lags."
+        },
+        "per_unit_head": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Profit pool per-unit panel heading. Default: <Unit> per unit."
+        },
+        "series": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Series names for financials (legend, table headers, tooltips) and the bridge tables/tooltips, e.g. net_income: \"Google Cloud operating income\" when the net_income field carries operating income. Defaults: Net sales / Net income.",
+          "properties": {
+            "sales": {
+              "type": "string",
+              "minLength": 1
+            },
+            "net_income": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "margin": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Margin row label (financials margin row, table header, tooltips; bridge margin tooltip). Default: net income margin."
+        }
+      }
+    },
+    "cites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^S[1-9][0-9]*$"
+      }
+    },
+    "peers_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "company",
+        "layer",
+        "currency",
+        "growth",
+        "growth_basis"
+      ],
+      "properties": {
+        "company": {
+          "type": "string",
+          "minLength": 1
+        },
+        "segment": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string",
+          "enum": [
+            "passive",
+            "active_system"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "growth": {
+          "type": "number"
+        },
+        "growth_basis": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "organic"
+          ]
+        },
+        "revenue": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "signal_velocity_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "month",
+        "raw",
+        "weighted",
+        "by_theme"
+      ],
+      "properties": {
+        "month": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw": {
+          "type": "number"
+        },
+        "weighted": {
+          "type": "number"
+        },
+        "by_theme": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operating",
+            "market",
+            "other"
+          ],
+          "properties": {
+            "operating": {
+              "type": "number"
+            },
+            "market": {
+              "type": "number"
+            },
+            "other": {
+              "type": "number"
+            }
+          }
+        },
+        "event": {
+          "type": "string"
+        }
+      }
+    },
+    "profit_pool_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layer",
+        "item",
+        "value",
+        "unit",
+        "kind",
+        "cpo_effect"
+      ],
+      "properties": {
+        "layer": {
+          "type": "string",
+          "enum": [
+            "passive",
+            "active_system",
+            "compute"
+          ]
+        },
+        "item": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "derived",
+            "estimate",
+            "company_estimate",
+            "unsized"
+          ]
+        },
+        "cpo_effect": {
+          "type": "string"
+        }
+      }
+    },
+    "source_kind": {
+      "type": "string",
+      "enum": [
+        "filing",
+        "company_release",
+        "standard",
+        "statute",
+        "regulatory_order",
+        "docket",
+        "agency",
+        "rto_report",
+        "analysis",
+        "database",
+        "academic",
+        "news",
+        "other"
+      ],
+      "description": "What the source is. filing = a regulatory or securities filing; standard = a published specification or reference design; analysis = a named research or analyst publication; database = a Faraday or third-party dataset (the taxonomy and signal counts cite one). Market sizes of kind actual need a VRF source (market_size_unsourced); the Theater map's Sectors and Threads cite a database source (taxonomy_unresolved)."
+    },
+    "momentum_call": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "call",
+        "because",
+        "cites"
+      ],
+      "description": "The momentum call: is attention and activity in this Sector accelerating, steady or decelerating, with the evidence (momentum_call_missing). Market intelligence, not a recommendation; it must agree with the signal_velocity figure.",
+      "properties": {
+        "call": {
+          "type": "string",
+          "enum": [
+            "accelerating",
+            "steady",
+            "decelerating"
+          ]
+        },
+        "because": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One or two sentences of evidence, >= 12 words."
+        },
+        "cites": {
+          "$ref": "#/$defs/cites"
+        }
+      }
+    },
+    "company_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "company_uid",
+        "role",
+        "stance",
+        "mechanism",
+        "cites"
+      ],
+      "description": "A named company. company_uid is the company-universe id when the company is in it (companies.company_uid), else null; either way the mechanism carries cites (company_unsourced). Never printed: company_uid.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "company_uid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^cmp_[0-9a-f]{16}$"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the company does in this Sector, in a few words."
+        },
+        "stance": {
+          "type": "string",
+          "enum": [
+            "winner",
+            "loser",
+            "enabler",
+            "incumbent_at_risk",
+            "new_entrant",
+            "watch"
+          ]
+        },
+        "mechanism": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How the company is exposed (revenue share, backlog, contract, product readiness), with numbers only from its cites."
+        },
+        "cites": {
+          "$ref": "#/$defs/cites"
+        }
+      }
+    },
+    "capital_flows_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "amount_usd_m",
+        "period",
+        "flow_type",
+        "status",
+        "source_ref"
+      ],
+      "description": "One capital flow. amount_usd_m (US$ millions) must appear in its own source_ref (capital_flow_unsourced). status keeps announced money apart from closed or spent money.",
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount_usd_m": {
+          "type": "number"
+        },
+        "period": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flow_type": {
+          "type": "string",
+          "enum": [
+            "capex_commitment",
+            "equity",
+            "debt",
+            "m_and_a",
+            "grant",
+            "offtake",
+            "other"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "announced",
+            "committed",
+            "closed",
+            "completed",
+            "reported"
+          ]
+        },
+        "deal_count": {
+          "type": "integer"
+        },
+        "note": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "string",
+          "pattern": "^S[1-9][0-9]*$"
+        }
+      }
+    },
+    "market_size_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "segment",
+        "year",
+        "value_usd_bn",
+        "kind",
+        "source_ref"
+      ],
+      "description": "One market-size point. kind actual needs a VRF source; estimate and forecast print \"est.\" (market_size_unsourced). With cagr_pct and base_year, the base-year row of the same segment must reproduce the CAGR.",
+      "properties": {
+        "segment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "year": {
+          "type": "integer"
+        },
+        "value_usd_bn": {
+          "type": "number"
+        },
+        "value_low": {
+          "type": "number"
+        },
+        "value_high": {
+          "type": "number"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "actual",
+            "estimate",
+            "forecast"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "bottom_up",
+            "top_down",
+            "survey"
+          ]
+        },
+        "cagr_pct": {
+          "type": "number"
+        },
+        "base_year": {
+          "type": "integer"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "string",
+          "pattern": "^S[1-9][0-9]*$"
+        }
+      }
+    }
+  },
+  "x-extends": "../brief-spec.schema.json",
+  "x-profile": "topic-sector",
+  "x-overrides": {
+    "properties": [
+      "company_uid",
+      "tier",
+      "sections",
+      "figures",
+      "take",
+      "unit_economics",
+      "sources",
+      "logo"
+    ],
+    "added_properties": [
+      "profile",
+      "subject",
+      "cover_mark",
+      "companies",
+      "momentum_call"
+    ],
+    "required_removed": [
+      "company_uid",
+      "logo"
+    ],
+    "required_added": [
+      "profile",
+      "subject",
+      "companies",
+      "momentum_call"
+    ],
+    "added_defs": [
+      "source_kind",
+      "momentum_call",
+      "company_entry",
+      "capital_flows_row",
+      "market_size_row"
+    ]
+  },
+  "x-render": {
+    "type_label": "Sector Briefing",
+    "cover_tier_label": "Standard tier",
+    "section_number_start": 2,
+    "lead_label": "01 · Thesis",
+    "client_files": [
+      "figures.topic.client.js"
+    ],
+    "personas": [
+      [
+        "datacenter_design_engineering",
+        "take-design",
+        "Data center design and engineering"
+      ],
+      [
+        "component_vendors",
+        "take-vendors",
+        "Component vendors"
+      ],
+      [
+        "growth_investors",
+        "take-growth",
+        "Growth investors"
+      ]
+    ],
+    "placement": {
+      "market_size": "market",
+      "signal_velocity": "shift",
+      "agreements_timeline": "shift",
+      "peers": "companies",
+      "capital_flows": "money"
+    },
+    "tables": {
+      "capital_flows": [
+        [
+          "from",
+          "From"
+        ],
+        [
+          "to",
+          "To"
+        ],
+        [
+          "amount_usd_m",
+          "US$ m",
+          1
+        ],
+        [
+          "period",
+          "Period"
+        ],
+        [
+          "flow_type",
+          "Type"
+        ],
+        [
+          "status",
+          "Status"
+        ],
+        [
+          "deal_count",
+          "Deals",
+          1
+        ],
+        [
+          "source_ref",
+          "Source"
+        ]
+      ],
+      "market_size": [
+        [
+          "segment",
+          "Segment"
+        ],
+        [
+          "year",
+          "Year"
+        ],
+        [
+          "value_usd_bn",
+          "US$ bn",
+          1
+        ],
+        [
+          "value_low",
+          "Low",
+          1
+        ],
+        [
+          "value_high",
+          "High",
+          1
+        ],
+        [
+          "kind",
+          "Kind"
+        ],
+        [
+          "cagr_pct",
+          "CAGR %",
+          1
+        ],
+        [
+          "base_year",
+          "Base year"
+        ],
+        [
+          "method",
+          "Method"
+        ],
+        [
+          "publisher",
+          "Publisher"
+        ],
+        [
+          "source_ref",
+          "Source"
+        ]
+      ]
+    },
+    "legends": {
+      "capital_flows": [
+        {
+          "label": "Closed, completed or reported",
+          "color": "var(--series-a)"
+        },
+        {
+          "label": "Announced or committed",
+          "color": "var(--series-b)"
+        }
+      ],
+      "market_size": [
+        {
+          "label": "Actual",
+          "color": "var(--series-a)"
+        },
+        {
+          "label": "Estimate or forecast (est.)",
+          "color": "#C3C9BC"
+        },
+        {
+          "label": "Range",
+          "color": "var(--ink)"
+        }
+      ]
+    },
+    "callouts": [
+      {
+        "field": "companies",
+        "after_section": "companies",
+        "kind": "table",
+        "title": "The companies that matter",
+        "columns": [
+          [
+            "name",
+            "Company"
+          ],
+          [
+            "role",
+            "Role"
+          ],
+          [
+            "stance",
+            "Stance"
+          ],
+          [
+            "mechanism",
+            "Exposure"
+          ]
+        ]
+      },
+      {
+        "field": "momentum_call",
+        "after_section": "risks",
+        "kind": "call",
+        "title": "Momentum call",
+        "label": "Signal momentum",
+        "classes": {
+          "accelerating": "tailwind",
+          "steady": "mixed",
+          "decelerating": "headwind"
+        }
+      }
+    ],
+    "registries": [],
+    "sources_note": "Tiers follow Faraday convention. <span class=\"tier v\">VRF</span> means checked against the primary record: the company's own filing or release, the standard or reference design, the regulator's order or the agency's report. <span class=\"tier\">SRC</span> means sourced to a named secondary publisher, analyst or database and not independently verified. Market sizes marked est. are the named publisher's estimate or forecast, not a reported figure.",
+    "method_vrf_label": "primary records: filings, company releases, standards, orders and agency reports (VRF)",
+    "footer": "Faraday Intelligence, LLC. Figures are as reported by the companies, agencies and publishers named; forecasts and market sizes marked \"est.\" are those publishers' estimates or Faraday's. Companies are named for their exposure, not as recommendations. Not investment advice."
+  }
+}

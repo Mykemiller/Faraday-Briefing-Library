@@ -1,0 +1,56 @@
+{
+ "round": 1,
+ "model": "google/gemini-2.5-flash",
+ "team": "team_JS3rgFwySt8w8yds7fAh1KeM",
+ "generation_id": "gen_01M8Y767HFJKQD8RNM824GH24Z",
+ "temperature": 0.2,
+ "input": "node scripts/bl4/albert-text.mjs docs/bl4/states/mn/spec.json, prefixed 'BRIEFING TYPE: jurisdiction-state'",
+ "finish_reason": "stop",
+ "reply": {
+  "score": 89,
+  "subscores": {
+   "insight": 21,
+   "evidence": 18,
+   "structure": 14,
+   "actionability": 14,
+   "balance": 8,
+   "clarity": 9,
+   "figures": 5
+  },
+  "verdict": "A highly detailed and actionable briefing that clearly articulates Minnesota's shift to cost-reflective data center development, though it could sharpen the tension between state policy and local resistance.",
+  "top_fixes": [
+   {
+    "section": "THESIS / PUNCHLINE",
+    "issue": "The framing of Minnesota as 'open' is slightly contradicted by the widespread local moratoria, creating a subtle tension in the core message.",
+    "fix": "Rephrase the thesis and punchline to more directly acknowledge the tension between the state's cost-reflective approach and the emerging local resistance. For example, 'Minnesota has established clear, cost-reflective terms for data centers, but this clarity has shifted the binding constraint to local approvals, with widespread moratoria now dictating where development can occur.'"
+   },
+   {
+    "section": "04 Legislative momentum",
+    "issue": "While the briefing details the *fact* of local moratoria, it doesn't explore the *drivers* behind them, which is crucial for developers seeking to navigate these local challenges.",
+    "fix": "After discussing the local moratoria, add a sentence or two outlining common reasons for local resistance (e.g., concerns over noise, visual impact, traffic, strain on local services, or environmental impact beyond water), perhaps referencing Rosemount's community input process as a window into these concerns."
+   },
+   {
+    "section": "01 Energy posture & 02 Water posture",
+    "issue": "The Jurisdiction Watch scores for Power and Water are presented as data points but are not fully integrated into the narrative to explain *why* Minnesota scores as it does relative to the median, or what specific implications these scores carry beyond the new tariff/water law.",
+    "fix": "In each relevant section, briefly interpret the Jurisdiction Watch score. For example, in 'Energy posture,' after mentioning the 48.41 score, add a sentence like: 'This below-median score reflects not only the new cost-assignment tariff but also underlying grid dynamics or generation build-out challenges that new loads must now directly address.' Similarly for water."
+   },
+   {
+    "section": "01 Energy posture",
+    "issue": "The claim of '$1.1 billion of benefits to its other customers' from the Google Pine Island agreement is significant but lacks a brief explanation of *how* these benefits accrue, which would enhance credibility.",
+    "fix": "After stating the $1.1 billion benefit, add a short parenthetical explanation, e.g., '(e.g., by covering a share of fixed utility costs, reducing the need for rate increases for other customer classes, or accelerating clean energy investments).'"
+   },
+   {
+    "section": "04 Legislative momentum (Federal section)",
+    "issue": "The 'momentum matrix' labels FERC's order as 'tailwind' and the Ratepayer Protection Act as 'mixed,' but the text doesn't explicitly explain *why* these labels apply.",
+    "fix": "In the summary of federal action, briefly clarify the rationale for the 'tailwind' (e.g., 'by pushing MISO to streamline interconnection and clarify cost allocation') and 'mixed' (e.g., 'as its failure in the Senate leaves federal cost-recovery standards unresolved') effects."
+   }
+  ],
+  "keep": [
+   "Strong, data-driven analysis with specific quantification and sourcing.",
+   "Clear, actionable recommendations tailored to different client personas.",
+   "Well-structured with a logical flow from thesis to detailed sections and forward-looking elements.",
+   "Effective use of 'What would change this view' and 'WATCH' sections for balance and future outlook.",
+   "Concise and professional language."
+  ]
+ }
+}

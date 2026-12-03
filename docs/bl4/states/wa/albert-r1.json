@@ -1,0 +1,52 @@
+{
+ "round": 1,
+ "model": "google/gemini-2.5-flash",
+ "teamId": "team_JS3rgFwySt8w8yds7fAh1KeM",
+ "generationId": "gen_01M8Y729MG8QGXXEC070A9RB7M",
+ "input": "system = albert-rubric.md SYSTEM block verbatim; user = 'BRIEFING TYPE: jurisdiction-state' + full albert-text.mjs output (28,999 bytes)",
+ "finishReason": "stop",
+ "reply": {
+  "score": 97,
+  "subscores": {
+   "insight": 23,
+   "evidence": 20,
+   "structure": 15,
+   "actionability": 15,
+   "balance": 10,
+   "clarity": 9,
+   "figures": 5
+  },
+  "verdict": "This is an exceptionally well-researched and structured briefing, providing clear, actionable insights into Washington's evolving data center landscape for a professional audience.",
+  "top_fixes": [
+   {
+    "section": "Take",
+    "issue": "The specific implications for AI compute supply chains (e.g., higher power density, specialized cooling, specific hardware needs) are not explicitly addressed, despite the target audience.",
+    "fix": "In the 'TAKE' section, under 'site_selection_developers' or 'utility_infrastructure_investors,' add a sentence like: 'For high-density AI compute, the 'Growth Pays for Growth' model will particularly impact specialized power and cooling infrastructure costs, making early utility engagement critical.'"
+   },
+   {
+    "section": "KEY FIGURES",
+    "issue": "The key figures are presented as raw numbers without immediate context on their significance for the reader.",
+    "fix": "For each key figure, add a concise phrase explaining its immediate implication, e.g., '4,051 MW — tracked operating data center capacity, with 3,388 MW under construction and 640 MW permitted (a pipeline nearly matching current capacity, now facing significant headwinds).'"
+   },
+   {
+    "section": "04 Legislative momentum",
+    "issue": "'Moratorium Nation inventory' is mentioned without context for readers unfamiliar with it.",
+    "fix": "Clarify what 'Moratorium Nation inventory' is, e.g., 'The Moratorium Nation inventory (a public database tracking local development pauses) lists...'"
+   },
+   {
+    "section": "01 Energy posture",
+    "issue": "The acknowledged 'coverage gap' for interconnection queues doesn't explicitly state its implication for the analysis.",
+    "fix": "Add a sentence: 'This coverage gap means the true extent of future power constraints or opportunities from new generation is less visible, adding a layer of uncertainty to long-term power planning.'"
+   }
+  ],
+  "keep": [
+   "Strong, actionable thesis and punchline.",
+   "Excellent quantification and sourcing of data.",
+   "Clear, top-down structure with explicit section points.",
+   "Highly actionable 'TAKE' section segmented by audience.",
+   "Comprehensive 'WHAT WOULD CHANGE THIS VIEW' and 'WATCH' sections.",
+   "Effective use of figures to convey complex information.",
+   "Balanced perspective, acknowledging nuances and limitations."
+  ]
+ }
+}

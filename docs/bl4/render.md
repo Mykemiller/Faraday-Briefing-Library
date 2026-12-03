@@ -137,3 +137,17 @@ fixtures are not stored: they are tests, and a row would look like a real briefi
 - Peer reporting periods live in the row `note` (the v2 peers row has no `period` field).
 - The Method block shows what the spec can support (sources, VRF count, distinct headlines, figures);
   the template's "595 artifacts mentioning Corning" count has no spec field and is not shown.
+
+## Profiles (BL4-10)
+
+A spec with `profile` (e.g. `jurisdiction-state`) renders through `renderProfileBriefing`, driven by the
+profile schema's `x-render` block. That block controls:
+
+- the cover type label and mark (the state name and USPS code, not a logo);
+- the section numbers and the placement of each figure;
+- the data-table columns and legends;
+- callouts (the momentum call) and registries (officials).
+
+Every `scripts/bl4/figures.*.client.js` file is inlined into profile pages only. Company specs never reach
+this path, and Corning output is byte-identical (md5s are pinned in
+`src/tests/bl4-10-validate-profile.test.ts`). Contract: `docs/bl4/profiles/README.md`.
