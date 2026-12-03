@@ -1,0 +1,111 @@
+-- BL4-10 (FDY-581) — load state (Lane B) and topic (Lane C) briefings into public.bl4_briefs AFTER the PR merges.
+--
+-- Run order:
+--   1. The PR is merged to main and migration 20261203052143_bl4_10_subject_columns.sql is applied
+--      (bl4_briefs.subject_type / subject_key exist, company_uid is nullable). The guard below refuses otherwise.
+--   2. Fill the VALUES list in section 2 from each subject's load.json (one row per load.json; the
+--      sub-agents write them at docs/bl4/states/<xx>/load.json and docs/bl4/topics/<slug>/load.json).
+--   3. Run the whole file once (Supabase SQL editor or the MCP execute_sql). Re-running is safe.
+--
+-- What it does, per row:
+--   - skips the row when bl4_briefs already holds (subject_type, subject_key, briefing_id, version)  -> 'exists'
+--   - fetches html_path and spec_path from https://raw.githubusercontent.com/Mykemiller/Faraday-Briefing-Library/main/
+--     with extensions.http_get (the BL4-08 public-repo pattern, as in scripts/bl4/load-from-repo.mjs)
+--   - inserts only when md5(html) = html_md5 AND md5(spec) = spec_md5                                -> 'inserted'
+--     (a mismatch means main moved or the load.json is stale: nothing is written)                     -> 'md5 mismatch …'
+--   - links briefing_reviews.bl4_brief_id when briefing_review_id is given and that row has none yet
+--
+-- Paths: the state sub-agents render to docs/bl4/states/<xx>/<xx>.html (agent-brief-states.md §11), not
+-- briefing.html, so each row names both files explicitly. Use the exact html_path / spec_path in load.json.
+-- To pin a commit instead of main, replace 'main' in v_base with the 40-char sha.
+--
+-- Writes: public.bl4_briefs (insert only) and public.briefing_reviews.bl4_brief_id (only where NULL).
+-- Rollback: rows inserted here carry company_uid NULL and a subject_type in (jurisdiction, theater, sector);
+-- retire them by id per docs/bl4/BL4-01-rollback.md (never a bulk delete).
+--
+-- Tip — generate the VALUES rows from the load.json files (run in the repo root):
+--   for f in docs/bl4/states/*/load.json docs/bl4/topics/*/load.json; do
+--     jq -r --arg t "$(case $f in *states*) echo jurisdiction;; *capital*) echo theater;; *) echo sector;; esac)" \
+--       '"  ('\($t)', '\(.subject_key)', '\(.briefing_id)'::uuid, \(.version), '\(.tier)', '\(.as_of)'::date, '\(.g1_result)', \(if .briefing_review_id then "'\(.briefing_review_id)'::uuid" else "null" end), '\(.html_path)', '\(.spec_path)', '\(.html_md5)', '\(.spec_md5)'),"' "$f"
+--   done        # then drop the trailing comma on the last row
+
+select extensions.http_set_curlopt('CURLOPT_TIMEOUT', '60');
+
+-- ---------------------------------------------------------------------------------------------- 1. guard
+do $$
+begin
+  if not exists (select 1 from information_schema.columns
+                  where table_schema = 'public' and table_name = 'bl4_briefs' and column_name = 'subject_type')
+     or exists (select 1 from information_schema.columns
+                  where table_schema = 'public' and table_name = 'bl4_briefs' and column_name = 'company_uid'
+                    and is_nullable = 'NO') then
+    raise exception 'BL4-10 load: apply 20261203052143_bl4_10_subject_columns.sql first (bl4_briefs has no subject columns yet)';
+  end if;
+end $$;
+
+-- ---------------------------------------------------------------------------------------------- 2. load
+with v (subject_type, subject_key, briefing_id, version, tier, as_of, g1_result, briefing_review_id,
+        html_path, spec_path, html_md5, spec_md5) as (
+  values
+  -- ===== ORCHESTRATOR: replace the placeholder row with one row per load.json. Examples of the shape: =====
+  -- ('jurisdiction', 'US-VA', 'dc4a5cb3-d1e1-4f80-9338-e652480576e5'::uuid, 1, 'standard', '2026-12-03'::date, 'PASS',
+  --  '<briefing_reviews.id>'::uuid, 'docs/bl4/states/va/va.html', 'docs/bl4/states/va/spec.json', '<html md5>', '<spec md5>'),
+  -- ('theater', 'T-004', '4ec70963-92f9-45ee-afed-499f8a6feec9'::uuid, 1, 'deep', '2026-12-03'::date, 'PASS',
+  --  null, 'docs/bl4/topics/capital-concentration/capital-concentration.html',
+  --  'docs/bl4/topics/capital-concentration/spec.json', '<html md5>', '<spec md5>'),
+  -- ('sector', 'D1', 'fabbed91-2811-4664-b2e7-1e3ac8015377'::uuid, 1, 'standard', '2026-12-03'::date, 'PASS',
+  --  null, 'docs/bl4/topics/chips-density/chips-density.html',
+  --  'docs/bl4/topics/chips-density/spec.json', '<html md5>', '<spec md5>'),
+  (null::text, null::text, null::uuid, null::int, null::text, null::date, null::text, null::uuid,
+   null::text, null::text, null::text, null::text)   -- placeholder: filtered out below; delete once rows are added
+),
+cfg as (select 'https://raw.githubusercontent.com/Mykemiller/Faraday-Briefing-Library/main/'::text as v_base),
+rows as (
+  select v.* from v
+  where v.subject_type is not null
+    and v.subject_type in ('jurisdiction', 'theater', 'sector')
+),
+todo as (
+  select r.* from rows r
+  where not exists (select 1 from public.bl4_briefs b
+                     where b.subject_type = r.subject_type and b.subject_key = r.subject_key
+                       and b.briefing_id = r.briefing_id and b.version = r.version)
+),
+fetched as materialized (
+  select t.*,
+         (extensions.http_get(cfg.v_base || t.html_path)).content as html,
+         (extensions.http_get(cfg.v_base || t.spec_path)).content as spec
+  from todo t cross join cfg
+),
+ins as (
+  insert into public.bl4_briefs (company_uid, subject_type, subject_key, briefing_id, version, tier, as_of, spec, html, g1_result)
+  select null, f.subject_type, f.subject_key, f.briefing_id, f.version, f.tier, f.as_of, f.spec::jsonb, f.html, f.g1_result
+  from fetched f
+  where md5(f.html) = f.html_md5 and md5(f.spec) = f.spec_md5
+  returning id, subject_type, subject_key, briefing_id, version
+),
+link as (
+  update public.briefing_reviews br set bl4_brief_id = i.id
+  from ins i join rows r using (subject_type, subject_key, briefing_id, version)
+  where r.briefing_review_id is not null and br.id = r.briefing_review_id and br.bl4_brief_id is null
+  returning br.id as review_id, i.id as bl4_brief_id
+)
+select r.subject_type, r.subject_key, r.briefing_id, r.version,
+       case when f.subject_key is null then 'exists'
+            when i.id is not null then 'inserted'
+            when f.html is null or f.spec is null then 'fetch failed'
+            when md5(f.html) <> f.html_md5 then 'md5 mismatch (html)'
+            else 'md5 mismatch (spec)' end as outcome,
+       i.id as bl4_brief_id,
+       (select l.review_id from link l where l.bl4_brief_id = i.id) as linked_review_id
+from rows r
+left join fetched f using (subject_type, subject_key, briefing_id, version)
+left join ins i using (subject_type, subject_key, briefing_id, version)
+order by r.subject_type, r.subject_key;
+
+select extensions.http_reset_curlopt();
+
+-- ---------------------------------------------------------------------------------------------- 3. verify
+-- select subject_type, subject_key, briefing_id, version, tier, as_of, g1_result, octet_length(html) html_bytes
+--   from public.bl4_briefs where company_uid is null order by subject_type, subject_key;
+-- select subject_type, subject_key, subject_label from public.v_bl4_signoff_queue where subject_type <> 'company';
