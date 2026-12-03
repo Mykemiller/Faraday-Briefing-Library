@@ -145,6 +145,24 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
 .cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
 .cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
 @media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
 </style>
 </head>
 <body class="standard">
@@ -170,7 +188,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
 <header class="lead col">
   <p class="kicker">Company Briefing · Amazon Web Services</p>
   <p class="thesis">AWS has turned the AI build into contracted demand: $578 billion of customer commitments, at least a third of it from two AI labs that Amazon also finances. New revenue is highly profitable, but capital now runs ahead of sales and free cash flow has turned negative. For 2027 the question is whether Trainium capacity, nuclear power and leased halls arrive on time, not whether the demand exists.</p>
-  <p class="byline">Faraday Intelligence desk · Faraday Intelligence · Evidence cut-off 2026-12-02 · 18 sources: 12 primary, 6 secondary · Estimates are labelled</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-02 · 18 sources: 12 primary, 6 secondary · Estimates are labelled</p>
 </header>
 
 <section class="tiles" aria-label="At a glance">
@@ -188,7 +206,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>The labs are not the only buyers. Since the July results AWS has signed new agreements with Meta, NVIDIA, OpenAI, Salesforce, Oracle and others, and Fortune 500 companies spent nearly 7x more on Bedrock, AWS&#39;s inference service, than a year earlier, while total Bedrock token volume grew nearly 17x. OpenAI&#39;s Trainium capacity begins ramping in 2027, so a large share of the contracted growth has yet to reach the income statement. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
   <p>The uncomfortable detail is who funds whom. Amazon agreed to invest $50 billion in OpenAI and completed the commitment in the third quarter: $15.0 billion at signing, $13.7 billion in the second quarter and $21.3 billion in the third. It put $5.0 billion into Anthropic&#39;s Series G and $5.0 billion into its Series H, and a further $15.0 billion remains available to Anthropic under a facility that opens as AWS reaches compute delivery milestones. That is $60 billion of Amazon cash this year into the two AI labs behind its largest Trainium commitments. Read it as customer funding in reverse: AWS is not being prepaid for capacity; it is helping its buyers pay for it. <sup class="c"><a href="#s5">S5</a> <a href="#s6">S6</a></sup></p>
 </section>
-<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Amazon">
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Amazon" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 1. AWS commitments: customers, power, shells and financing</h3>
     <p>Each row starts at the announcement. Solid bars show a disclosed term; end years for the OpenAI, Anthropic, Constellation and Blackstone rows are Faraday arithmetic on the stated length. Values marked &#39;up to&#39; are ceilings, not minimum purchases.</p></div>
@@ -208,7 +226,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Cash tells the other half of the story. Purchases of property and equipment were $39.5 billion in the fourth quarter of 2025, $44.2 billion in the first quarter of 2026, $54.2 billion in the second and $77.3 billion in the third. Free cash flow over the trailing twelve months swung from an inflow of $14.8 billion to an outflow of $42.4 billion, and Amazon still expects 2026 cash capital expenditures of approximately $220 billion, above the roughly $200 billion it guided in February. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
   <p>Reported net income flatters the picture. Second-quarter net income of $62.6 billion included $53.4 billion of non-operating pre-tax income, primarily from the Anthropic investments, and upward adjustments to the Anthropic preferred stock reached $62.8 billion over nine months. Those gains are marks on a customer&#39;s equity, not cash from operations, which is why this briefing measures AWS on segment operating income. <sup class="c"><a href="#s2">S2</a> <a href="#s5">S5</a></sup></p>
 </section>
-<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Amazon">
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Amazon" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 2. AWS segment net sales and operating income, by quarter</h3>
     <p>$ millions. The inner bar is AWS segment operating income (drawn in the net income position; Amazon does not report segment net income); the figure under each quarter is operating margin, Faraday arithmetic on the reported figures.</p></div>
@@ -228,7 +246,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>A rough incremental return on that capital: annualize the nine-month gain in AWS operating income, $15,414 million, by four-thirds and divide by the nine-month additions. The result is about 14.0% before tax, an estimate. The method understates the eventual return, because assets added this year carry contracts that begin ramping in 2027, and overstates it, because it ignores depreciation still to come on the enlarged base. The sources give no cost of capital, so this briefing makes no accretion claim. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
   <p>Customers are not prepaying for the build at scale. Unearned revenue, which Amazon says relates primarily to AWS prepayments and Prime memberships, rose by $3.36 billion in nine months. The outside capital comes from elsewhere: a supplier-financed loan facility of up to approximately $80.0 billion for technology infrastructure, available from the first quarter of 2027 through the third quarter of 2028; Blackstone&#39;s purchase of a 75 percent stake in 13 newly constructed powered shells, valued at about $5 billion with a 12-year leaseback at an initial 7.0 percent capitalization rate; and, as the Financial Times reported via SiliconANGLE, a plan to move about $8 billion of NVIDIA accelerators into a special purpose vehicle and lease them back. Each adds capacity without adding reported capital spending, and each adds a fixed payment. <sup class="c"><a href="#s5">S5</a> <a href="#s13">S13</a> <a href="#s14">S14</a></sup></p>
 </section>
-<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Amazon">
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Amazon" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 3. From margin to capital: the AWS unit economics bridge</h3>
     <p>Left: AWS segment operating margin on the base and on the increment, third quarter. Centre: nine-month AWS net additions to property and equipment against the customer prepayment inflow (unearned revenue, AWS and Prime combined); the centre panel&#39;s &#39;customer cash&#39; label means prepayments, not capital contributions. Right: AWS operating margin if revenue falls or costs keep rising (estimates).</p></div>
@@ -250,7 +268,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
     <tr><td>Supplier loan facility for infrastructure purchases, 2027 to 2028 (ceiling) <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">up to $80.0 billion</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
     </tbody>
   </table></div>
-  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Q3 2025, base</td><td class="num">34.6%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Q3 2026, increment</td><td class="num">48.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Q3 2026, blended</td><td class="num">38.7%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>AWS net additions to property and equipment, nine months 2026</td><td class="num">$147.2 billion</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Increase in unearned revenue (AWS and Prime prepayments), nine months 2026</td><td class="num">$3.36 billion</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Third quarter 2026, actual</td><td class="num">38.7%</td><td class="num">$46.0 billion</td><td class="num">$17.8 billion</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>AWS revenue -10% against the third quarter of 2026, costs held fixed</td><td class="num">31.8% (est.)</td><td class="num">$41,386 million</td><td class="num">$13,175 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>AWS revenue -25% against the third quarter of 2026, costs held fixed</td><td class="num">18.2% (est.)</td><td class="num">$34,488 million</td><td class="num">$6,277 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>AWS revenue flat for a year while operating expenses keep their latest year-over-year growth</td><td class="num">19.8% (est.)</td><td class="num">$46.0 billion</td><td class="num">$9,091 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Net sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Q3 2025, base</td><td class="num">34.6%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Q3 2026, increment</td><td class="num">48.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Q3 2026, blended</td><td class="num">38.7%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>AWS net additions to property and equipment, nine months 2026</td><td class="num">$147.2 billion</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Increase in unearned revenue (AWS and Prime prepayments), nine months 2026</td><td class="num">$3.36 billion</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Third quarter 2026, actual</td><td class="num">38.7%</td><td class="num">$46.0 billion</td><td class="num">$17.8 billion</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>AWS revenue -10% against the third quarter of 2026, costs held fixed</td><td class="num">31.8% (est.)</td><td class="num">$41,386 million</td><td class="num">$13,175 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>AWS revenue -25% against the third quarter of 2026, costs held fixed</td><td class="num">18.2% (est.)</td><td class="num">$34,488 million</td><td class="num">$6,277 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>AWS revenue flat for a year while operating expenses keep their latest year-over-year growth</td><td class="num">19.8% (est.)</td><td class="num">$46.0 billion</td><td class="num">$9,091 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
   <figcaption>Sources: S1, S5. Method: Margins are AWS segment operating income over AWS segment net sales. Additions include finance leases and assets acquired but not yet paid. Absorption scenarios hold the third-quarter cost base fixed, or grow it at its latest 30.8% year-over-year pace; they exclude new leaseback and loan payments.</figcaption>
 </figure>
 <section class="col">
@@ -267,7 +285,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <h3>Where Amazon plays</h3>
   <p>On an AI campus Amazon plays in five places: the accelerator, the server and network platform built on Nitro, the hall itself, the power contract and the cloud services on top. It is adjacent to cooling plant and long-haul fiber, which it buys from others. The Blackstone transaction shows that the shell is the layer Amazon is most willing to share: it keeps 25 percent of the joint ventures and leases the whole portfolio back. <sup class="c"><a href="#s13">S13</a> <a href="#s15">S15</a></sup></p>
 </section>
-<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Amazon">
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Amazon" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 4. Where Amazon plays on an AI campus</h3>
     <p>Amazon designs the accelerator, owns or leases the hall and contracts the power; it buys cooling and long-haul network from others.</p></div>
@@ -284,7 +302,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Measured by quarterly revenue in the named set, AWS remains the largest pool: $46.0 billion in the third quarter against $30.7 billion for Google Cloud, $7.4 billion for Oracle&#39;s cloud infrastructure in the quarter to 31 August 2026, $3,661 million for CoreWeave and $980.8 million for Nebius. Contracted backlog tells a different story. On each company&#39;s own definition, Microsoft reports a commercial remaining performance obligation of $677 billion and Oracle remaining performance obligations of $664 billion, both above the $578 billion AWS-led figure, and CoreWeave a revenue backlog of $132.5 billion. AWS is the largest earner but no longer the largest holder of future commitments. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a></sup></p>
   <p>No source gives AWS&#39;s capital cost or revenue per megawatt, so the dollar content per megawatt of AWS capacity is left unsized in the figure. The architecture shift that matters here is not co-packaged optics but custom silicon: every inference workload that moves from a merchant GPU to Trainium shifts wallet from the accelerator vendor to Amazon&#39;s own chips business. <sup class="c"><a href="#s2">S2</a> <a href="#s15">S15</a> <a href="#s16">S16</a></sup></p>
 </section>
-<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Amazon" data-pool-left="0,1,2,3,4" data-pool-right="5,6,7,8">
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Amazon" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:&quot;USD contracted backlog per unit&quot;}' data-pool-left="0,1,2,3,4" data-pool-right="5,6,7,8">
   <div class="fig-head">
     <div><h3>Figure 5. Where the AI cloud dollars sit, and what custom silicon does to them</h3>
     <p>Left: quarterly revenue in the named set, USD, latest reported quarter; not a market size. Right: contracted backlog on each company&#39;s own definition. In this briefing the passive layer is the GPU clouds that rent dedicated accelerator capacity, active/system is the full-stack clouds and compute is the accelerator layer. The architecture-shift column describes custom silicon, not co-packaged optics. Dollar content per MW of AWS capacity is not sized: no source gives its capital cost or revenue per megawatt.</p></div>
@@ -292,15 +310,15 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   </div>
   <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
   <div class="plot" id="plot-4"></div>
-  <div class="cells"><div class="cell"><span class="kind r">Reported</span><b>more than $25 billion</b><span class="it">Amazon chips business, annual revenue run rate · Compute</span><span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">Co-packaged optics:</b> Grows as Trainium takes inference from merchant accelerators</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Dollar content per MW, AWS capacity: not sized</span></div></div><ul class="cpo-key"><li><b>CoreWeave, quarter revenue.</b> Co-packaged optics: GPU rental competes with AWS&#39;s own chips for the same lab workloads</li><li><b>AWS, quarter revenue.</b> Co-packaged optics: Trainium and Trainium3SR move AWS inference from merchant GPUs onto Amazon silicon</li><li><b>Google Cloud, quarter revenue.</b> Co-packaged optics: TPU systems sales also contribute to Google Cloud growth</li></ul>
-  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Co-packaged optics effect</th></tr></thead><tbody><tr><td>Passive</td><td>CoreWeave, quarter revenue</td><td class="num">$3,661 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>GPU rental competes with AWS&#39;s own chips for the same lab workloads</td></tr><tr><td>Passive</td><td>Nebius, quarter revenue</td><td class="num">$980.8 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>AWS, quarter revenue</td><td class="num">$46.0 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Trainium and Trainium3SR move AWS inference from merchant GPUs onto Amazon silicon</td></tr><tr><td>Active / system</td><td>Google Cloud, quarter revenue</td><td class="num">$30.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>TPU systems sales also contribute to Google Cloud growth</td></tr><tr><td>Active / system</td><td>Oracle cloud infrastructure, quarter revenue</td><td class="num">$7.4 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Amazon, commitments not yet recognised</td><td class="num">$578 billion</td><td>USD contracted backlog</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Microsoft, commercial remaining performance obligation</td><td class="num">$677 billion</td><td>USD contracted backlog</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Oracle, remaining performance obligations</td><td class="num">$664 billion</td><td>USD contracted backlog</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>CoreWeave, revenue backlog</td><td class="num">$132.5 billion</td><td>USD contracted backlog</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Amazon chips business, annual revenue run rate</td><td class="num">more than $25 billion</td><td>USD run rate</td><td><span class="kind r">Reported</span></td><td>Grows as Trainium takes inference from merchant accelerators</td></tr><tr><td>Compute</td><td>Dollar content per MW, AWS capacity</td><td class="num">not sized</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <div class="cells"><div class="cell"><span class="kind r">Reported</span><b>more than $25 billion</b><span class="it">Amazon chips business, annual revenue run rate · Compute</span><span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">Architecture shift:</b> Grows as Trainium takes inference from merchant accelerators</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Dollar content per MW, AWS capacity: not sized</span></div></div><ul class="cpo-key"><li><b>CoreWeave, quarter revenue.</b> Architecture shift: GPU rental competes with AWS&#39;s own chips for the same lab workloads</li><li><b>AWS, quarter revenue.</b> Architecture shift: Trainium and Trainium3SR move AWS inference from merchant GPUs onto Amazon silicon</li><li><b>Google Cloud, quarter revenue.</b> Architecture shift: TPU systems sales also contribute to Google Cloud growth</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Architecture shift effect</th></tr></thead><tbody><tr><td>Passive</td><td>CoreWeave, quarter revenue</td><td class="num">$3,661 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>GPU rental competes with AWS&#39;s own chips for the same lab workloads</td></tr><tr><td>Passive</td><td>Nebius, quarter revenue</td><td class="num">$980.8 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>AWS, quarter revenue</td><td class="num">$46.0 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Trainium and Trainium3SR move AWS inference from merchant GPUs onto Amazon silicon</td></tr><tr><td>Active / system</td><td>Google Cloud, quarter revenue</td><td class="num">$30.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>TPU systems sales also contribute to Google Cloud growth</td></tr><tr><td>Active / system</td><td>Oracle cloud infrastructure, quarter revenue</td><td class="num">$7.4 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Amazon, commitments not yet recognised</td><td class="num">$578 billion</td><td>USD contracted backlog</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Microsoft, commercial remaining performance obligation</td><td class="num">$677 billion</td><td>USD contracted backlog</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Oracle, remaining performance obligations</td><td class="num">$664 billion</td><td>USD contracted backlog</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>CoreWeave, revenue backlog</td><td class="num">$132.5 billion</td><td>USD contracted backlog</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Amazon chips business, annual revenue run rate</td><td class="num">more than $25 billion</td><td>USD run rate</td><td><span class="kind r">Reported</span></td><td>Grows as Trainium takes inference from merchant accelerators</td></tr><tr><td>Compute</td><td>Dollar content per MW, AWS capacity</td><td class="num">not sized</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
   <figcaption>Sources: S1, S2, S5, S7, S8, S9, S10, S11, S15. Method: Revenue as reported in each company&#39;s release; Oracle&#39;s quarter ends 31 August 2026. Microsoft&#39;s figure is commercial remaining performance obligation; Amazon&#39;s is commitments not yet recognised, primarily AWS; CoreWeave&#39;s is revenue backlog.</figcaption>
 </figure>
 <section class="col">
   <h3>Against the peer set</h3>
   <p>Against the other full-stack clouds AWS is now the slowest grower in the set, at 39% against 48% for Azure, 103% for Google Cloud and 121% for Oracle&#39;s cloud infrastructure, though on by far the largest base. The GPU clouds grow faster again, CoreWeave by 168.2% and Nebius by 571%, from much smaller revenue. The peer figure keeps the two groups apart because they are not substitutes: the GPU clouds rent dedicated accelerator capacity, often to the same labs and hyperscalers that buy from AWS. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a></sup></p>
 </section>
-<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Amazon" data-medians='{&quot;passive&quot;:369.6,&quot;active_system&quot;:75.5}'>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Amazon" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:369.6,&quot;active_system&quot;:75.5}'>
   <div class="fig-head">
     <div><h3>Figure 6. Peers by layer</h3>
     <p>Latest reported quarter. Layers: passive here means GPU clouds that rent dedicated accelerator capacity; active/system means full-stack hyperscale clouds. Growth is year over year in each company&#39;s reporting currency, as reported; revenue is not converted and the layers are not ranked against each other.</p></div>
@@ -319,7 +337,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>One caution belongs beside the chart. From July the pack holds many more items from Amazon&#39;s own sites, largely AWS blog and product posts, which carry the top weight, so part of the late-year rise reflects the company&#39;s own publishing cadence rather than outside attention. Market-theme signal stays small throughout, never above 39.9 weighted items a month, which fits a market that has largely priced the AWS acceleration; the open debate is the trailing twelve-month free cash flow outflow of $42.4 billion. <sup class="c"><a href="#s12">S12</a> <a href="#s1">S1</a></sup></p>
   <p>The financing structures are where the market&#39;s read and the operating record meet. Blackstone priced the shells at an initial 7.0 percent capitalization rate on a 12-year lease, and the reported chip vehicle would issue debt and a 10% equity stake to outside investors, removing both the chips and the debt from Amazon&#39;s balance sheet. Investors are increasingly being offered AWS credit, not AWS equity, as the way into the build. <sup class="c"><a href="#s13">S13</a> <a href="#s14">S14</a></sup></p>
 </section>
-<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Amazon">
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Amazon" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 7. Signal velocity, weighted</h3>
     <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. From July more items come from Amazon&#39;s own sites (AWS blog and product posts), which lifts the weighted line.</p></div>
@@ -467,6 +485,24 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
     if (/thousand|\dk\b/.test(s)) return n / 1000;
     return n;
   }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
   /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
   function yr(s, edge) {
     if (s == null || s === '') return null;
@@ -525,9 +561,11 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   }
 
   /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
-  function financials(fig, plot, f) {
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
     const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
-    const W = 940, H = 380, L = 52, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
     const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
     for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
@@ -543,16 +581,15 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
       el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
       el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
       const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
-      hover(hit, `<b>${esc(d.p)}</b><br>Net sales $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>Net income $${fmt(Math.round(d.n))}M<br>Net income margin ${m}%` : ''}`);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
       anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
       if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
       anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
     });
-    el('text', { x: L - 8, y: base + 36, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, 'margin');
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
   }
 
   /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
-  const LAYERS = [['passive', 'Passive layer: fiber, cable, connectivity'], ['active_system', 'Active / system layer: transceivers, lasers, optical systems']];
   const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
   function peers(fig, plot, f, node) {
     const self = (node.getAttribute('data-self') || '').toLowerCase();
@@ -561,7 +598,8 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
       const g = num(p.growth), rep = reportedOf(p);
       return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
     });
-    const groups = LAYERS.filter(([k]) => d.some((p) => p.layer === k));
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
     const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
     const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
     const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
@@ -633,12 +671,13 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
 
   /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
-  function bridge(fig, plot, f) {
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
     const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
     const panelX = (i) => i * (pw + gap);
     const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
-    head(0, 'Margin: base vs increment'); head(1, 'Capital: capex vs customer cash'); head(2, 'Absorption: margin if draws lag');
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
     const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
     const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
     const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
@@ -656,7 +695,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
         const short = String(r.k).replace(/:.*$/, '');
         wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
         const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
-        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% segment net income margin${r.ni ? `<br>Net income ${esc(r.ni)} on sales ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
         anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
       });
     }
@@ -682,13 +721,14 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
         acc += v;
       });
       if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
-      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Customer cash');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
     }
     el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
   }
 
   /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
   function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
     const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
     const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
     const unsized = f.rows.filter((r) => r.kind === 'unsized');
@@ -708,23 +748,23 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
         const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
         el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
         const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
-        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(r.layer)}${r.cpo_effect ? '<br>Co-packaged optics: ' + esc(r.cpo_effect) : ''}`);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
         anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
       });
     }
     const X0 = 600;
     if (right.length) {
       const unit = right[0].unit;
-      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `${unit.charAt(0).toUpperCase() + unit.slice(1)} per unit (company estimates)`.replace('Fibers per unit', 'Fibers per GPU'));
-      const vmax = Math.max(...right.map((r) => num(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
       right.forEach((r, i) => {
-        const cx = X0 + 62 + i * 115, v = num(r.value), top = yv(v);
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
         const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
         if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
         rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
-        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, String(v));
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
         wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
-        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(r.cpo_effect) : ''}`);
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
         anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
       });
     }

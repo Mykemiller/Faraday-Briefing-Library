@@ -145,6 +145,24 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
 .cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
 .cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
 @media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
 </style>
 </head>
 <body class="standard">
@@ -170,7 +188,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
 <header class="lead col">
   <p class="kicker">Company Briefing · Meta Platforms</p>
   <p class="thesis">Meta has stopped funding its AI build from cash flow alone. Capital spending took 54.0% of third-quarter revenue, free cash flow turned negative, and within three weeks the company sold mandatory convertible preferred stock, forward common stock, and dollar and euro notes, with three chip suppliers named as cornerstone equity buyers. Suppliers gain contracted demand at gigawatt scale; owners must now ask whether the added revenue will earn the capital it consumes.</p>
-  <p class="byline">Faraday Intelligence desk · Faraday Intelligence · Evidence cut-off 2026-12-02 · 26 sources: 14 primary, 12 secondary · Estimates are labelled</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-02 · 26 sources: 14 primary, 12 secondary · Estimates are labelled</p>
 </header>
 
 <section class="tiles" aria-label="At a glance">
@@ -189,7 +207,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Power is the third pillar. In January Meta announced agreements with Vistra, TerraPower and Oklo that, with an earlier Constellation agreement, it says make it one of the most significant corporate purchasers of nuclear energy in American history, supporting up to 6.6 GW of new and existing clean energy by 2035. TerraPower will develop two Natrium units capable of up to 690 MW with delivery as early as 2032, and Meta holds rights to energy from up to six more units capable of 2.1 GW. Oklo&#39;s campus in Pike County, Ohio, could add up to 1.2 GW from as early as 2030. Oklo&#39;s own quarterly filing confirms the mechanism: a prepayment agreement signed on January 5, 2026 under which Meta prepays for power and Oklo uses the funding to secure nuclear fuel. <sup class="c"><a href="#s10">S10</a> <a href="#s12">S12</a></sup></p>
   <p>Two cautions apply to this order book. First, the headline supplier figures are ceilings or rights, not take-or-pay floors; the binding amounts are the aggregate commitments in the quarterly report, which do not name counterparties. Second, much of the power is years away, so the capacity Meta brings online in 2027 depends on the grid connections and leases already in hand rather than on the nuclear projects. <sup class="c"><a href="#s5">S5</a> <a href="#s10">S10</a> <a href="#s16">S16</a></sup></p>
 </section>
-<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Meta">
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Meta" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 1. What Meta has signed: suppliers, power and ventures</h3>
     <p>Each row starts at the announcement. Values are ceilings or rights unless stated; none of these agreements publishes a minimum purchase. Lease start years are from the quarterly report.</p></div>
@@ -209,7 +227,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Cash flow tells the clearest story. Free cash flow was $14.08 billion in the fourth quarter of 2025, $12.39 billion in the first quarter of 2026, $784 million in the second and negative $2.12 billion in the third, while cash flow from operating activities stayed between $31.86 billion and $36.21 billion. Capital expenditures including finance-lease principal were $22.14 billion in the fourth quarter of 2025, $19.84 billion in the first quarter of 2026, then $31.08 billion and $34.91 billion. Cash, cash equivalents and marketable securities were $82.45 billion at the end of September, and long-term debt was $83.66 billion at the end of June. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
   <p>Guidance has moved one way all year. In January Meta expected 2026 capital expenditures of $115-135 billion; in April it raised the range to $125-145 billion, citing higher component pricing and additional data center costs to support future year capacity; in July it narrowed to $130-145 billion; in October to $135-145 billion. Full-year expenses are now expected at $175-179 billion including the legal charge, and fourth-quarter revenue at $73-76 billion. For 2027 Meta gives no revenue outlook but says it expects to continue investing aggressively and that Reality Labs losses should narrow to around $15 billion. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
 </section>
-<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Meta">
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Meta" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 2. Meta revenue and net income, by quarter</h3>
     <p>$ millions, as reported. Net income is distorted by tax and legal items: a $15.93 billion tax charge in the third quarter of 2025, an $8.03 billion tax benefit in the first quarter of 2026 and a $9.89 billion legal charge in the third quarter of 2026.</p></div>
@@ -229,7 +247,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Our estimate of the incremental return on capital divides the nine-month gain in operating income, excluding the legal charges, by nine-month capital spending: about 9.8%, pre-tax. The figure flatters and understates at once. It flatters because the increase in revenue is not all caused by this year&#39;s spending, and it understates because most of the assets bought in 2026 are not yet producing revenue; net property and equipment rose by $76.8 billion in nine months. No source gives Meta&#39;s cost of capital. The only market prices in the record are the coupons on its November dollar notes, from 5.850% to 7.500%, which are a cost of debt, not a blended cost of capital, so we make no accretion claim. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a></sup></p>
   <p>Some of the capital is being shifted onto partners, at a price. Meta holds 20% of two data center ventures, in Louisiana and Texas, whose parties have committed to fund approximately $27 billion and $14 billion of estimated development costs; at Meta&#39;s 20% share, partners carry about $32.8 billion. In return Meta has signed leases starting in 2028 and 2029, with renewal options to 20 years, and has given residual value guarantees of up to $41.5 billion. Its maximum exposure to loss in the ventures was $68.4 billion at the end of September. Meta&#39;s advertising customers fund none of the build, unlike the supplier model in which buyers prepay; the nearest equivalent is the up to $5.0 billion of stock that NVIDIA, AMD and Broadcom indicated they might buy, which is not binding. <sup class="c"><a href="#s5">S5</a> <a href="#s13">S13</a></sup></p>
 </section>
-<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Meta">
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Meta" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
     <p>Left: operating margin on the nine-month 2025 base, on the nine-month increment and blended, excluding legal charges. Centre: nine-month capital spending against partner capital in the data center ventures and supplier cash. Right: third-quarter net income margin if revenue slips or depreciation keeps rising (estimates).</p></div>
@@ -251,7 +269,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
     <tr><td>Capital spending as a share of operating cash flow, nine months <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">88.6%</td><td>85,824 / 96,873</td><td><span class="kind d">Derived</span></td></tr>
     </tbody>
   </table></div>
-  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Nine months 2025, base</td><td class="num">41.5%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months 2026, increment excluding legal charges</td><td class="num">20.7%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months 2026, blended excluding legal charges</td><td class="num">36.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, nine months</td><td class="num">$85,824 million</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Partner share of venture development costs</td><td class="num">$32.8 billion</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Data center venture distribution to Meta</td><td class="num">$ 1.04 billion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Third quarter 2026, actual</td><td class="num">15.3%</td><td class="num">64,601</td><td class="num">9,860</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Revenue 10% below the third-quarter 2026 run rate; costs excluding the legal charge held flat</td><td class="num">23.5% (est.)</td><td class="num">$58,141 million</td><td class="num">$13,638 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue flat at the third-quarter 2026 run rate; depreciation and amortization doubles from 7,154</td><td class="num">20.2% (est.)</td><td class="num">64,601</td><td class="num">$13,062 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Net sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Nine months 2025, base</td><td class="num">41.5%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months 2026, increment excluding legal charges</td><td class="num">20.7%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months 2026, blended excluding legal charges</td><td class="num">36.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, nine months</td><td class="num">$85,824 million</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Partner share of venture development costs</td><td class="num">$32.8 billion</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Data center venture distribution to Meta</td><td class="num">$ 1.04 billion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Third quarter 2026, actual</td><td class="num">15.3%</td><td class="num">64,601</td><td class="num">9,860</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Revenue 10% below the third-quarter 2026 run rate; costs excluding the legal charge held flat</td><td class="num">23.5% (est.)</td><td class="num">$58,141 million</td><td class="num">$13,638 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue flat at the third-quarter 2026 run rate; depreciation and amortization doubles from 7,154</td><td class="num">20.2% (est.)</td><td class="num">64,601</td><td class="num">$13,062 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
   <figcaption>Sources: S1, S2, S5. Method: Margins are income from operations over revenue from the nine-month statements, with the $9.89 billion and $2.40 billion legal charges added back. Capital spending is purchases of property and equipment plus principal payments on finance leases. Partner capital is 80% of the ventures&#39; estimated development costs and is matched by Meta leases and residual value guarantees. Scenarios hold third-quarter costs excluding the legal charge flat and apply the 17% tax rate Meta gave excluding the charge.</figcaption>
 </figure>
 <section class="col">
@@ -267,7 +285,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <h3>Where Meta plays on a data center campus</h3>
   <p>Meta is the owner-operator rather than a vendor: it designs the compute racks and the backend network, owns or leases the buildings, and contracts the power. The fiber in the halls and the accelerators in the racks come from suppliers. That is why, for this briefing, the value chain is read from the buyer&#39;s side: the layers below are the wallet Meta pays, not markets Meta sells into. <sup class="c"><a href="#s5">S5</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s16">S16</a></sup></p>
 </section>
-<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Meta">
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Meta" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 4. Where Meta plays on a data center campus</h3>
     <p>Gold areas are where Meta designs, owns or contracts directly; grey areas are bought from named suppliers.</p></div>
@@ -284,7 +302,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>Sized from named suppliers, the active and system layer captures far more of Meta&#39;s spending than the passive layer. NVIDIA&#39;s Data Center revenue was $107.6B in its fiscal third quarter, Broadcom&#39;s AI semiconductor revenue $16.7 billion, AMD&#39;s Data Center revenue $8.55 billion, Celestica&#39;s revenue $5.83 billion and Arista&#39;s $3.66 billion; Corning&#39;s Optical Communications revenue, the passive layer, was $2.38 billion. These are revenue pools across all customers, not Meta&#39;s share, which no source discloses. Meta&#39;s own spending, $34.91 billion of capital expenditure in a quarter, is the compute and facility layer that pays all of them. <sup class="c"><a href="#s1">S1</a> <a href="#s17">S17</a> <a href="#s18">S18</a> <a href="#s19">S19</a> <a href="#s20">S20</a> <a href="#s21">S21</a> <a href="#s22">S22</a></sup></p>
   <p>Co-packaged optics matters less to Meta as a buyer than to its suppliers, but it changes who gets paid. Arista says pluggable optics remain central, with an open co-packaged optics opportunity in 2028–2030, and Broadcom already lists co-packaged optics in its portfolio. A shift would move part of Meta&#39;s optics spend from pluggable modules into the switch package. Dollar content per megawatt is not sized: no source gives Meta&#39;s spend per MW or GPUs per MW. <sup class="c"><a href="#s20">S20</a> <a href="#s21">S21</a></sup></p>
 </section>
-<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Meta" data-pool-left="0,1,2,3,4,5,6,7" data-pool-right="9">
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Meta" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:&quot;GPUs per unit&quot;}' data-pool-left="0,1,2,3,4,5,6,7" data-pool-right="9">
   <div class="fig-head">
     <div><h3>Figure 5. The wallet Meta funds, and what co-packaged optics does to it</h3>
     <p>Latest quarterly revenue of named suppliers across all customers, not Meta&#39;s share; Meta&#39;s own capital spending as the paying layer. Dollar content per MW is not sized: no source gives Meta&#39;s spend per MW or GPUs per MW.</p></div>
@@ -292,8 +310,8 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   </div>
   <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
   <div class="plot" id="plot-4"></div>
-  <div class="cells"><div class="cell"><span class="kind e">Company estimate</span><b>$135-145 billion (company est.)</b><span class="it">Meta 2026 capital expenditure outlook · Compute</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Dollar content per MW: not sized</span></div></div><ul class="cpo-key"><li><b>Corning Optical Communications, quarter revenue.</b> Co-packaged optics: More optical links per GPU raise fiber count; the effect on Meta&#39;s own fiber volumes is not disclosed</li><li><b>Broadcom AI semiconductors, quarter revenue.</b> Co-packaged optics: Broadcom already sells co-packaged optics alongside custom accelerators and Ethernet switching</li><li><b>Arista, quarter revenue.</b> Co-packaged optics: Pluggables remain central; Arista sees an open co-packaged optics opportunity in 2028–2030</li></ul>
-  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Co-packaged optics effect</th></tr></thead><tbody><tr><td>Passive</td><td>Corning Optical Communications, quarter revenue</td><td class="num">$2.38 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>More optical links per GPU raise fiber count; the effect on Meta&#39;s own fiber volumes is not disclosed</td></tr><tr><td>Passive</td><td>Meta agreement with Corning, multiyear ceiling</td><td class="num">up to $6 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>NVIDIA Data Center, quarter revenue</td><td class="num">$107.6B</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Broadcom AI semiconductors, quarter revenue</td><td class="num">$16.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Broadcom already sells co-packaged optics alongside custom accelerators and Ethernet switching</td></tr><tr><td>Active / system</td><td>AMD Data Center, quarter revenue</td><td class="num">$8.55 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Celestica, quarter revenue</td><td class="num">$5.83 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Arista, quarter revenue</td><td class="num">$3.66 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Pluggables remain central; Arista sees an open co-packaged optics opportunity in 2028–2030</td></tr><tr><td>Compute</td><td>Meta capital expenditures, third quarter</td><td class="num">$34.91 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Meta 2026 capital expenditure outlook</td><td class="num">$135-145 billion (company est.)</td><td>USD</td><td><span class="kind e">Company estimate</span></td><td></td></tr><tr><td>Compute</td><td>GPUs at Prometheus at full scale</td><td class="num">~1 million (company est.)</td><td>GPUs</td><td><span class="kind e">Company estimate</span></td><td></td></tr><tr><td>Compute</td><td>Dollar content per MW</td><td class="num">not sized</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <div class="cells"><div class="cell"><span class="kind e">Company estimate</span><b>$135-145 billion (company est.)</b><span class="it">Meta 2026 capital expenditure outlook · Compute</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Dollar content per MW: not sized</span></div></div><ul class="cpo-key"><li><b>Corning Optical Communications, quarter revenue.</b> Architecture shift: More optical links per GPU raise fiber count; the effect on Meta&#39;s own fiber volumes is not disclosed</li><li><b>Broadcom AI semiconductors, quarter revenue.</b> Architecture shift: Broadcom already sells co-packaged optics alongside custom accelerators and Ethernet switching</li><li><b>Arista, quarter revenue.</b> Architecture shift: Pluggables remain central; Arista sees an open co-packaged optics opportunity in 2028–2030</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Architecture shift effect</th></tr></thead><tbody><tr><td>Passive</td><td>Corning Optical Communications, quarter revenue</td><td class="num">$2.38 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>More optical links per GPU raise fiber count; the effect on Meta&#39;s own fiber volumes is not disclosed</td></tr><tr><td>Passive</td><td>Meta agreement with Corning, multiyear ceiling</td><td class="num">up to $6 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>NVIDIA Data Center, quarter revenue</td><td class="num">$107.6B</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Broadcom AI semiconductors, quarter revenue</td><td class="num">$16.7 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Broadcom already sells co-packaged optics alongside custom accelerators and Ethernet switching</td></tr><tr><td>Active / system</td><td>AMD Data Center, quarter revenue</td><td class="num">$8.55 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Celestica, quarter revenue</td><td class="num">$5.83 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Arista, quarter revenue</td><td class="num">$3.66 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Pluggables remain central; Arista sees an open co-packaged optics opportunity in 2028–2030</td></tr><tr><td>Compute</td><td>Meta capital expenditures, third quarter</td><td class="num">$34.91 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Meta 2026 capital expenditure outlook</td><td class="num">$135-145 billion (company est.)</td><td>USD</td><td><span class="kind e">Company estimate</span></td><td></td></tr><tr><td>Compute</td><td>GPUs at Prometheus at full scale</td><td class="num">~1 million (company est.)</td><td>GPUs</td><td><span class="kind e">Company estimate</span></td><td></td></tr><tr><td>Compute</td><td>Dollar content per MW</td><td class="num">not sized</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
   <figcaption>Sources: S1, S11, S16, S17, S18, S19, S20, S21, S22. Method: Supplier rows are each company&#39;s reported quarter revenue for the named segment. Meta rows are reported capital expenditure and Meta&#39;s own outlook and GPU target.</figcaption>
 </figure>
 <section class="col">
@@ -301,7 +319,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>The briefing template groups peers as passive or active and system layers, a split designed for optical suppliers. Meta has no such split, so the peer figure shows the suppliers Meta buys from, grouped by the layer they sell into, with Corning as the passive layer and NVIDIA, Broadcom, AMD, Arista and Celestica as the active and system layer. They are not substitutes for Meta, and their growth is a read-through on demand, not a valuation comparison. Growth is in each company&#39;s reporting currency, all USD. <sup class="c"><a href="#s17">S17</a> <a href="#s18">S18</a> <a href="#s19">S19</a> <a href="#s20">S20</a> <a href="#s21">S21</a> <a href="#s22">S22</a></sup></p>
   <p>Meta&#39;s true peers are the other hyperscalers, and they are spending the same way. In the third quarter Microsoft, Alphabet, Meta and Amazon spent a combined ~$208.7 billion on capital expenditure, and only Microsoft generated positive free cash flow. After third-quarter results, 2026 guidance stood at about $170B for Microsoft, $195–205B for Alphabet and ~$220B for Amazon, with combined totals in the $720–$740B range. Meta guides to the smallest 2026 budget of the four. <sup class="c"><a href="#s23">S23</a> <a href="#s24">S24</a> <a href="#s1">S1</a></sup></p>
 </section>
-<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Meta" data-medians='{&quot;passive&quot;:44,&quot;active_system&quot;:97}'>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Meta" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:44,&quot;active_system&quot;:97}'>
   <div class="fig-head">
     <div><h3>Figure 6. Meta&#39;s suppliers by layer</h3>
     <p>Latest reported quarter. These are the companies Meta buys from, grouped by the layer they sell into; they are not substitutes for Meta. Growth is year over year in USD; revenue not converted and not ranked.</p></div>
@@ -320,7 +338,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   <p>The financing is the market story. In late October Meta agreed to sell 250,000,000 depositary shares in 6.50% Series A Mandatory Convertible Preferred Stock, about $12.5 billion, and entered forward sale agreements on 40,000,000 Class A shares at an initial forward price of $622.91875, roughly $24.9 billion, which Meta can settle at its discretion by November 2027. In November it added $15.0 billion of dollar notes with coupons from 5.850% to 7.500% and €9.0 billion of euro notes, after $25.00 billion of notes in May. NVIDIA said it will invest $3 billion in the equity offering and AMD $1 billion. <sup class="c"><a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s5">S5</a> <a href="#s13">S13</a></sup></p>
   <p>The largest element is the least certain. Meta has said it intends a roughly $60 billion at-the-market program in non-voting Class C stock once that class trades, and has cautioned that it has not entered into any agreement for it. After shareholders sued in Delaware, Meta agreed not to issue any Class C shares while the case runs, with a trial scheduled for April 2027, and said the at-the-market program will not launch until the Class C stock dividend is paid. The financing plan therefore depends on a court timetable Meta does not control. <sup class="c"><a href="#s9">S9</a> <a href="#s13">S13</a> <a href="#s14">S14</a></sup></p>
 </section>
-<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Meta">
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Meta" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
   <div class="fig-head">
     <div><h3>Figure 7. Signal velocity, weighted</h3>
     <p>Tier-weighted operating signal against tier-weighted market commentary, per month; raw distinct-headline counts in the data table. December holds two days.</p></div>
@@ -477,6 +495,24 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
     if (/thousand|\dk\b/.test(s)) return n / 1000;
     return n;
   }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
   /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
   function yr(s, edge) {
     if (s == null || s === '') return null;
@@ -535,9 +571,11 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   }
 
   /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
-  function financials(fig, plot, f) {
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
     const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
-    const W = 940, H = 380, L = 52, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
     const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
     for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
@@ -553,16 +591,15 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
       el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
       el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
       const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
-      hover(hit, `<b>${esc(d.p)}</b><br>Net sales $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>Net income $${fmt(Math.round(d.n))}M<br>Net income margin ${m}%` : ''}`);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
       anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
       if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
       anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
     });
-    el('text', { x: L - 8, y: base + 36, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, 'margin');
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
   }
 
   /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
-  const LAYERS = [['passive', 'Passive layer: fiber, cable, connectivity'], ['active_system', 'Active / system layer: transceivers, lasers, optical systems']];
   const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
   function peers(fig, plot, f, node) {
     const self = (node.getAttribute('data-self') || '').toLowerCase();
@@ -571,7 +608,8 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
       const g = num(p.growth), rep = reportedOf(p);
       return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
     });
-    const groups = LAYERS.filter(([k]) => d.some((p) => p.layer === k));
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
     const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
     const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
     const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
@@ -643,12 +681,13 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
   const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
 
   /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
-  function bridge(fig, plot, f) {
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
     const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
     const panelX = (i) => i * (pw + gap);
     const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
-    head(0, 'Margin: base vs increment'); head(1, 'Capital: capex vs customer cash'); head(2, 'Absorption: margin if draws lag');
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
     const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
     const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
     const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
@@ -666,7 +705,7 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
         const short = String(r.k).replace(/:.*$/, '');
         wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
         const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
-        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% segment net income margin${r.ni ? `<br>Net income ${esc(r.ni)} on sales ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
         anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
       });
     }
@@ -692,13 +731,14 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
         acc += v;
       });
       if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
-      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Customer cash');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
     }
     el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
   }
 
   /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
   function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
     const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
     const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
     const unsized = f.rows.filter((r) => r.kind === 'unsized');
@@ -718,23 +758,23 @@ footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid 
         const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
         el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
         const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
-        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(r.layer)}${r.cpo_effect ? '<br>Co-packaged optics: ' + esc(r.cpo_effect) : ''}`);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
         anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
       });
     }
     const X0 = 600;
     if (right.length) {
       const unit = right[0].unit;
-      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `${unit.charAt(0).toUpperCase() + unit.slice(1)} per unit (company estimates)`.replace('Fibers per unit', 'Fibers per GPU'));
-      const vmax = Math.max(...right.map((r) => num(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
       right.forEach((r, i) => {
-        const cx = X0 + 62 + i * 115, v = num(r.value), top = yv(v);
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
         const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
         if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
         rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
-        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, String(v));
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
         wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
-        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(r.cpo_effect) : ''}`);
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
         anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
       });
     }
