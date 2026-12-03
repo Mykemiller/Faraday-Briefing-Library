@@ -7,8 +7,11 @@ sections, figures and checks. The company path is not a profile: it stays on `va
 | Profile | Subject | Schema | Checks | Addendum |
 |---|---|---|---|---|
 | `jurisdiction-state` | US state (`US-XX`) | `jurisdiction-state.schema.json` | `scripts/bl4/profiles/jurisdiction-state.mjs` | `g1-jurisdiction-addendum.md` |
+| `topic-theater` | Theme / Theater (`T-004`), deep tier | `topic-theater.schema.json` | `scripts/bl4/profiles/topic-theater.mjs` | `g1-topic-addendum.md` |
+| `topic-sector` | Domain / Sector (`D1`), standard tier | `topic-sector.schema.json` | `scripts/bl4/profiles/topic-sector.mjs` | `g1-topic-addendum.md` |
 
-Theme and Domain profiles will follow the same contract.
+The two topic profiles share `scripts/bl4/profiles/topic-common.mjs` (not a profile itself). Lane briefs:
+`docs/bl4/BL4-10/agent-brief-states.md`, `docs/bl4/BL4-10/agent-brief-topics.md`.
 
 ## How to run
 
@@ -36,7 +39,8 @@ A profile spec is a company spec with these changes:
 
 - `"profile": "<name>"`. The dispatcher refuses a spec without it (company specs use `validate-spec.mjs`).
 - `"subject": {type, key, name, code}`. For a state: `{"type": "jurisdiction", "key": "US-VA",
-  "name": "Virginia", "code": "VA"}`.
+  "name": "Virginia", "code": "VA"}`. For a topic: `{"type": "theater"|"sector", "key": "T-004"|"D1",
+  "name": "<Theme or Domain name>", "briefing_id": "<briefings.id>"}`.
 - Whatever the profile schema adds, overrides or nulls. For a state: `officials`, `momentum_call`, keyed
   `sections`, state figure types, state personas, source and watch `kind`, and null `unit_economics`,
   `company_uid` and `logo`.
@@ -70,7 +74,8 @@ changes applied, plus three annotation keys that the validator ignores:
   | `placement` | `{figure_type: section_key \| "lead"}`. A figure goes after the last section with that key. |
   | `tables` | `{figure_type: [[key, label, numeric?], …]}` for the "View data table" fallback (`numeric` truthy = right-aligned). |
   | `legends` | `{figure_type: [{label, color}, …]}`. Colours are CSS variables or hex. |
-  | `callouts` | `[{field, after_section, kind, title, labels}]`. `kind: "tier_calls"` renders `{tier: {call, because, cites}}`. |
+  | `callouts` | `[{field, after_section, kind, title, …}]`. `kind: "tier_calls"` renders `{tier: {call, because, cites}}` (with `labels`); `kind: "call"` renders one `{call, because, cites}` (with `label` and `classes` mapping each call to a `.call` CSS class); `kind: "table"` renders an array as a table (with `columns: [[key, label], …]` plus a Source column). |
+  | `client_files` | Figure drawer files to inline, e.g. `["figures.topic.client.js"]`. Omitted = every `figures.*.client.js`. |
   | `registries` | `[{field, title, columns}]`, tables after the sources (e.g. officials). |
   | `sources_note`, `method_vrf_label`, `footer` | Static text. `sources_note` is trusted HTML written by us. |
 
@@ -113,8 +118,9 @@ The dispatcher returns `{result, blockers, stats, profile, dropped}`. `dropped` 
 
 ### 3. Figures — `scripts/bl4/figures.<name>.client.js`
 
-The renderer inlines **every** file matching `figures.*.client.js` into profile pages (in a second
-`<script>`), and never into company pages. A client file is a self-contained IIFE that:
+The renderer inlines the files named in `x-render.client_files` into profile pages (in a second
+`<script>`); with no `client_files` it inlines every `figures.*.client.js`. Company pages never get them.
+State pages carry `figures.state.client.js`; topic pages carry `figures.topic.client.js`. A client file is a self-contained IIFE that:
 
 - finds `.fig[data-type="<type>"]` elements;
 - reads rows from the embedded `#brief-spec` JSON;
@@ -128,6 +134,8 @@ Draw tier labels, scores and values only. Never draw weights.
 This prints one `briefing_reviews` insert (gate `G1-AUTO`, reviewer `bl4-g1-profile`) against the newest
 `briefings` row where `briefing_type = RECORD.briefing_type`, `<RECORD.match_column> = RECORD.key(spec)` and
 `tier = spec.tier`. If no row matches, it inserts nothing. It never creates a `briefings` row.
+`MATCH_COLUMNS` is the allow-list: `jurisdiction_id`, `sector_id`, `thread_id`, `institution_id`, `company_id`,
+`id`. Topic profiles match on `id` (the pack's `briefing_id`), because `briefings` has no `theme_id`.
 
 ## Adding a profile
 

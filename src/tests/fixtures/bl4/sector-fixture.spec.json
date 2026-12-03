@@ -1,0 +1,715 @@
+{
+  "profile": "topic-sector",
+  "subject": {
+    "type": "sector",
+    "key": "D90",
+    "name": "Example Power Architecture",
+    "briefing_id": "00000000-0000-4000-8000-000000000902"
+  },
+  "title": "Example Power Architecture: an 800 VDC bus will reshape the data center power chain",
+  "subtitle": "A fictional Sector briefing used to test the topic-sector profile",
+  "punchline": "The move to an 800 VDC bus shifts spending from AC busway and central UPS to rectifiers, sidecar racks and rack-level batteries, and the suppliers that already ship DC systems are taking the orders.",
+  "tier": "standard",
+  "as_of": "2026-11-30",
+  "byline": "Faraday Intelligence topics desk",
+  "thesis": "The data center power chain is moving from alternating current to an 800 VDC bus that runs from the facility to the rack. Through 2030 that shift moves spending from AC busway and central backup power to rectifiers, sidecar racks and rack-level batteries, and the suppliers already shipping DC systems will take most of the new orders while AC incumbents adapt.",
+  "tiles": [
+    {
+      "value": "$4.0 billion",
+      "label": "DC power distribution equipment market in 2025, reported",
+      "cites": [
+        "S2"
+      ]
+    },
+    {
+      "value": "11% to 4%",
+      "label": "conversion losses in the 800 VDC reference design",
+      "cites": [
+        "S1"
+      ]
+    },
+    {
+      "value": "2.1 GW",
+      "label": "800 VDC sidecar rack orders at Voltaris Power",
+      "cites": [
+        "S3"
+      ]
+    },
+    {
+      "value": "$1,350 million",
+      "label": "committed by hyperscalers to 800 VDC pilot halls in 2026",
+      "cites": [
+        "S9"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "key": "market",
+      "heading": "The market and its size",
+      "kicker": "A small equipment market growing from a reported base",
+      "paragraphs": [
+        {
+          "text": "DC power distribution inside data centers is still a small equipment market, but it is measured and growing. Example Market Analytics puts spending on DC power distribution equipment at $4.0 billion in 2025, a reported figure rather than a model, and solid-state rectifiers already account for 38% of that spending. The base matters because it shows the shift is not hypothetical: buyers are paying for DC equipment today, mostly in pilot halls and in the newest liquid-cooled racks, and the suppliers can point to revenue rather than to prototypes.",
+          "cites": [
+            "S2"
+          ]
+        },
+        {
+          "text": "The forecast is steeper. The same outlook projects $12.0 billion in 2030, an estimated compound annual growth rate of 24.6% from the 2025 base, inside a forecast range of $9.5 billion to $14.5 billion. We treat the central number as an estimate and the range as the honest statement of what is known. The spread reflects how much depends on the pace at which hyperscale buyers move from pilots to standard designs, which no forecast can settle in advance.",
+          "cites": [
+            "S2"
+          ]
+        },
+        {
+          "text": "The growth is not new demand for power so much as a change in how power is delivered. Every megawatt delivered to a rack today passes through transformers, uninterruptible power supplies and busway designed for alternating current; the DC market grows by taking spending from those categories. That is why the size of the DC market and the decline of some AC product lines are two readings of the same shift, and why the suppliers that sell both face the hardest choices.",
+          "cites": [
+            "S2",
+            "S7"
+          ]
+        },
+        {
+          "text": "The interim forecast shows the curve the outlook expects. Spending rises to $7.7 billion in 2028 before reaching $12.0 billion in 2030, so most of the growth arrives late in the period, once pilots have become standard designs. That shape matters for suppliers: the revenue that justifies a new factory comes in the second half of the decade, while the cost of building it comes now.",
+          "cites": [
+            "S2"
+          ]
+        },
+        {
+          "text": "The forecast should be read as a share question, not a volume question. If DC designs win the newest halls but not retrofits of existing ones, the DC market grows quickly from its small base while total spending on power equipment barely changes. The distribution of that spending among suppliers, not the headline total, is what this Sector briefing tracks.",
+          "cites": [
+            "S2"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "shift",
+      "heading": "The technology shift",
+      "kicker": "An 800 VDC bus replaces AC distribution and the in-rack busbar",
+      "paragraphs": [
+        {
+          "text": "The shift is a single architectural change with several consequences. The Example Standards Council's Open Rack Power Specification 3.0 defines an 800 VDC distribution bus from the facility to the rack, replacing 415 VAC distribution outside the rack and the 48 VDC busbar inside it. The reference design cuts the number of conversion stages from four to two, and conversion losses fall from 11% to 4% of delivered power. For a building whose cost is set by how much power it can deliver to chips, that difference is capacity recovered without a new grid connection.",
+          "cites": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Higher voltage also changes the physical design. A higher-voltage bus carries the same power with less current, so conductors shrink and the copper inside racks and rows falls sharply, which frees space for cooling and for the denser racks that drove the change in the first place. The same logic moves energy storage closer to the load: rack-level battery units replace the large central uninterruptible power supply, because a DC bus makes it simple to hang storage on the rack itself.",
+          "cites": [
+            "S1",
+            "S7"
+          ]
+        },
+        {
+          "text": "The standard is not finished. Version 3.1 of the specification is due for ballot on 20 March 2027, and the open items include connectors, protection and the interface between the facility bus and the rack shelf. Until those settle, buyers carry integration risk and suppliers carry the cost of designing to a moving target, which favours suppliers large enough to ship complete systems rather than single components.",
+          "cites": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Safety rules are the slowest part of the shift. The Example Electrical Safety Board notes that arc-flash protection rules for DC systems above 600 V are not yet harmonised, and it will publish proposed rules on 15 May 2027. Electrical contractors, insurers and inspectors will not treat 800 VDC as routine until those rules exist, so the first wave of adoption will come from operators with their own engineering teams rather than from the wider market.",
+          "cites": [
+            "S11",
+            "S1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "companies",
+      "heading": "The companies that matter",
+      "kicker": "System integrators and rectifier makers lead; AC incumbents must adapt",
+      "paragraphs": [
+        {
+          "text": "Voltaris Power is the clearest winner so far. Its revenue from DC power systems grew 34% to $1.9 billion in fiscal 2026, and its orders for 800 VDC sidecar power racks reached 2.1 GW of capacity. The sidecar design matters: it lets buyers add DC power beside existing racks without rebuilding the hall, which makes Voltaris the supplier of choice for operators who want the efficiency gain before they commit to a full DC building. Its risk is that a finished standard lets smaller rivals copy the design.",
+          "cites": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Arcline Rectifiers sells the component that makes the architecture work. It grew revenue 41% on an organic basis and shipped 310 MW of silicon carbide rectifiers in a single quarter. In September it raised $480 million of equity to build a second factory, a bet that rectifier capacity, not demand, will be the bottleneck as pilots become standard designs. If the bet is right, Arcline holds the narrowest point in the supply chain; if adoption slows, it holds a new factory and the debt of expectation.",
+          "cites": [
+            "S4"
+          ]
+        },
+        {
+          "text": "Meridian Racks is the enabler that turns the architecture into a product buyers can order. Liquid-cooled racks carrying integrated 800 VDC power shelves made up 27% of the units it shipped in the half year, and its organic growth reached 18%. Meridian does not need to win the power argument; it needs only to make the rack that the winners put their equipment into, which gives it exposure to the shift with less exposure to which power supplier prevails.",
+          "cites": [
+            "S6"
+          ]
+        },
+        {
+          "text": "Copperfield Busway is the incumbent most at risk. AC busway still makes up 82% of its revenue, its revenue grew only 3%, and its own 800 VDC product line is not due until 2028. Busway does not disappear in a DC building, but it changes form, and a supplier that arrives two years after the pilots risks finding the design choices already made by others.",
+          "cites": [
+            "S5"
+          ]
+        },
+        {
+          "text": "Halden UPS faces a sharper version of the same problem. Its revenue fell 4% in the quarter, and large uninterruptible power supply orders from hyperscale customers fell 22% from a year earlier as buyers moved to rack-level battery units. The central UPS is the product that the DC architecture most directly replaces, so Halden's exposure is to the design itself rather than to a competitor.",
+          "cites": [
+            "S7"
+          ]
+        },
+        {
+          "text": "Novacell Storage is the new entrant built for the new design. It closed a $210 million Series C round to scale rack-level battery units for 800 VDC racks and grew organic revenue 120% in the first nine months of the year. Its growth comes from a small base and its product is the replacement for Halden's, which makes the two companies a useful pair to watch: if Novacell's orders stall, the shift to rack-level storage is slower than its funding round assumed.",
+          "cites": [
+            "S8",
+            "S7"
+          ]
+        },
+        {
+          "text": "Two of the six deserve particular attention from buyers. Voltaris Power and Arcline Rectifiers sit at opposite ends of the same chain: Voltaris sells complete systems that hide the complexity of the new bus, while Arcline sells the conversion component that every system needs. A buyer that wants speed will favour the integrator; a buyer that wants control of its own design will buy components and integrate them itself. Both routes are growing, which suggests the market has room for both models while the standard is still settling, but the balance between them will shift once the next version of the standard fixes the interfaces and makes components easier to combine.",
+          "cites": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "text": "Across the six companies the dividing line is clear. Suppliers whose products exist only because of the DC architecture, or that sell into it without depending on AC revenue, are growing fastest. Suppliers whose revenue rests on the AC products the architecture replaces are growing slowly or shrinking, and their response depends on how quickly they can ship DC products before buyers standardise on someone else's.",
+          "cites": [
+            "S3",
+            "S5",
+            "S7"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "money",
+      "heading": "Where the money is going",
+      "kicker": "Buyers fund pilot halls; suppliers fund factories",
+      "paragraphs": [
+        {
+          "text": "The largest flow is from buyers. Hyperscalers committed $1,350 million to 800 VDC pilot halls across 6 programmes in 2026, according to an independent capital tracker. These commitments fund whole halls rather than single racks, which is why they matter more than any supplier's order book: a hall built on the new architecture sets the design template for the buildings that follow it.",
+          "cites": [
+            "S9"
+          ]
+        },
+        {
+          "text": "Supplier capital is following. Arcline Rectifiers raised $480 million of equity to build a second rectifier factory, and Novacell Storage closed a $210 million round to scale rack-level battery units. Both raises fund capacity ahead of standard designs, so both depend on the pilots converting into repeat orders. Investors are paying for the right to supply the narrowest points in the new supply chain.",
+          "cites": [
+            "S4",
+            "S8"
+          ]
+        },
+        {
+          "text": "A smaller flow reaches the grid side. Utilities and developers announced $300 million for medium-voltage DC substations, the equipment that would carry DC from the site boundary rather than converting at the building. It is the earliest-stage flow in the Sector and the most speculative, because it depends on DC distribution spreading beyond the hall to the campus.",
+          "cites": [
+            "S9"
+          ]
+        },
+        {
+          "text": "What the flows do not yet include is just as telling. We see no large equity raise by an AC incumbent to build DC capacity, and no utility programme to carry DC beyond a single campus. The incumbents are funding their DC lines from existing budgets, which keeps their spending small and their timelines long, and the utilities are waiting for evidence from the pilot halls before committing. Both gaps would close quickly if the pilots succeed, and we would treat a large incumbent raise as the clearest sign that the AC suppliers accept the shift.",
+          "cites": [
+            "S9",
+            "S5"
+          ]
+        },
+        {
+          "text": "Read together, the flows show buyers leading and suppliers following, with the grid side furthest behind. That ordering is healthy for the shift: suppliers are not building capacity on hope alone, because buyers have already committed to halls. The risk sits in the timing gap between pilot commitments and standard designs, which is where supplier capital is most exposed.",
+          "cites": [
+            "S9",
+            "S4"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risks",
+      "heading": "The risks",
+      "kicker": "Standards, safety rules and adoption pace",
+      "paragraphs": [
+        {
+          "text": "Three risks could slow the shift. The first is the standard: if the ballot on version 3.1 slips, buyers will wait for connectors and protection to settle, and suppliers will carry inventory designed to an unfinished specification. The second is safety: until the Safety Board publishes its proposed arc-flash rules in May 2027, contractors and insurers will price DC work as unfamiliar, which raises cost and slows adoption beyond operators with their own engineers.",
+          "cites": [
+            "S1",
+            "S11"
+          ]
+        },
+        {
+          "text": "A fourth, smaller risk is concentration. A handful of hyperscale buyers fund almost all of the pilot halls, so a change of plan at one of them would move the whole Sector. Suppliers that sell to several buyers are better placed than those that depend on one programme, and the capital tracker's count of 6 programmes is the number to watch for signs of broadening or narrowing.",
+          "cites": [
+            "S9"
+          ]
+        },
+        {
+          "text": "The third risk is pace. The forecast range of $9.5 billion to $14.5 billion for 2030 shows how much depends on how quickly pilots become standard designs. A slower pace would leave the suppliers that raised capital for new factories with spare capacity, while giving AC incumbents the time they need to catch up with their own DC products.",
+          "cites": [
+            "S2"
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "type": "market_size",
+      "title": "DC power distribution equipment market",
+      "caption": "US$ billions; 2025 reported, 2030 forecast with range.",
+      "cites": [
+        "S2"
+      ],
+      "rows": [
+        {
+          "segment": "DC power distribution equipment",
+          "year": 2025,
+          "value_usd_bn": 4,
+          "kind": "actual",
+          "method": "reported",
+          "publisher": "Example Market Analytics",
+          "source_ref": "S2"
+        },
+        {
+          "segment": "DC power distribution equipment",
+          "year": 2028,
+          "value_usd_bn": 7.7,
+          "kind": "forecast",
+          "method": "bottom_up",
+          "publisher": "Example Market Analytics",
+          "source_ref": "S2"
+        },
+        {
+          "segment": "DC power distribution equipment",
+          "year": 2030,
+          "value_usd_bn": 12,
+          "value_low": 9.5,
+          "value_high": 14.5,
+          "kind": "forecast",
+          "method": "bottom_up",
+          "cagr_pct": 24.6,
+          "base_year": 2025,
+          "publisher": "Example Market Analytics",
+          "source_ref": "S2"
+        }
+      ]
+    },
+    {
+      "type": "signal_velocity",
+      "title": "Signal velocity: steady attention",
+      "caption": "Monthly distinct headlines, tier-weighted, June to November 2026.",
+      "method": "Each distinct headline counts once per month; VRF items weigh 1.0 and SRC items 0.5, split by theme into operating news, market commentary and other.",
+      "cites": [
+        "S10"
+      ],
+      "rows": [
+        {
+          "month": "2026-06",
+          "raw": 54,
+          "weighted": 40,
+          "by_theme": {
+            "operating": 22,
+            "market": 13,
+            "other": 5
+          }
+        },
+        {
+          "month": "2026-07",
+          "raw": 57,
+          "weighted": 42,
+          "by_theme": {
+            "operating": 23,
+            "market": 14,
+            "other": 5
+          }
+        },
+        {
+          "month": "2026-08",
+          "raw": 55,
+          "weighted": 41,
+          "by_theme": {
+            "operating": 22.5,
+            "market": 13.5,
+            "other": 5
+          }
+        },
+        {
+          "month": "2026-09",
+          "raw": 58,
+          "weighted": 43,
+          "by_theme": {
+            "operating": 24,
+            "market": 14,
+            "other": 5
+          }
+        },
+        {
+          "month": "2026-10",
+          "raw": 56,
+          "weighted": 41,
+          "by_theme": {
+            "operating": 22,
+            "market": 14,
+            "other": 5
+          }
+        },
+        {
+          "month": "2026-11",
+          "raw": 60,
+          "weighted": 44,
+          "by_theme": {
+            "operating": 24.5,
+            "market": 14,
+            "other": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "type": "peers",
+      "title": "Growth among the companies that matter",
+      "caption": "Latest reported or organic growth, by layer.",
+      "cites": [
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "labels": {
+        "layers": {
+          "passive": "Distribution and racks",
+          "active_system": "Conversion and storage"
+        }
+      },
+      "rows": [
+        {
+          "company": "Meridian Racks",
+          "layer": "passive",
+          "currency": "USD",
+          "growth": 18,
+          "growth_basis": "organic"
+        },
+        {
+          "company": "Copperfield Busway",
+          "layer": "passive",
+          "currency": "USD",
+          "growth": 3,
+          "growth_basis": "reported"
+        },
+        {
+          "company": "Voltaris Power",
+          "layer": "active_system",
+          "currency": "USD",
+          "growth": 34,
+          "growth_basis": "reported",
+          "revenue": "$1.9 billion"
+        },
+        {
+          "company": "Arcline Rectifiers",
+          "layer": "active_system",
+          "currency": "USD",
+          "growth": 41,
+          "growth_basis": "organic"
+        },
+        {
+          "company": "Halden UPS",
+          "layer": "active_system",
+          "currency": "USD",
+          "growth": -4,
+          "growth_basis": "reported"
+        },
+        {
+          "company": "Novacell Storage",
+          "layer": "active_system",
+          "currency": "USD",
+          "growth": 120,
+          "growth_basis": "organic"
+        }
+      ]
+    },
+    {
+      "type": "capital_flows",
+      "title": "Where the money is going",
+      "caption": "Committed, closed and announced flows, US$ millions.",
+      "cites": [
+        "S4",
+        "S8",
+        "S9"
+      ],
+      "rows": [
+        {
+          "from": "Hyperscalers",
+          "to": "800 VDC pilot halls",
+          "amount_usd_m": 1350,
+          "period": "2026",
+          "flow_type": "capex_commitment",
+          "status": "committed",
+          "deal_count": 6,
+          "source_ref": "S9"
+        },
+        {
+          "from": "Equity investors",
+          "to": "Arcline Rectifiers factory",
+          "amount_usd_m": 480,
+          "period": "2026 Q3",
+          "flow_type": "equity",
+          "status": "closed",
+          "source_ref": "S4"
+        },
+        {
+          "from": "Venture investors",
+          "to": "Novacell Storage",
+          "amount_usd_m": 210,
+          "period": "2026 Q4",
+          "flow_type": "equity",
+          "status": "closed",
+          "source_ref": "S8"
+        },
+        {
+          "from": "Utilities and developers",
+          "to": "Medium-voltage DC substations",
+          "amount_usd_m": 300,
+          "period": "2026",
+          "flow_type": "capex_commitment",
+          "status": "announced",
+          "source_ref": "S9"
+        }
+      ]
+    }
+  ],
+  "take": {
+    "position": "We expect the 800 VDC architecture to become the standard design for new hyperscale halls by 2030, moving spending from AC busway and central backup power to rectifiers, sidecar racks and rack-level batteries.",
+    "basis": "Based on the standard, the market outlook, the company filings and the capital tracker cited above.",
+    "confidence": "moderate",
+    "personas": [
+      {
+        "persona": "datacenter_design_engineering",
+        "implication": "Design new halls with space and protection for an 800 VDC bus now: the reference design cuts conversion losses from 11% to 4%, and retrofitting a hall built for AC distribution costs more than planning for DC from the start.",
+        "cites": [
+          "S1"
+        ]
+      },
+      {
+        "persona": "component_vendors",
+        "implication": "Rectifiers and rack-level storage are the narrowest points in the new chain, while central UPS orders from hyperscale buyers fell 22%; vendors of AC products should ship DC versions before buyers standardise on a rival's design.",
+        "cites": [
+          "S7"
+        ]
+      },
+      {
+        "persona": "growth_investors",
+        "implication": "Suppliers that exist because of the DC architecture are growing fastest, but their factory raises assume pilots turn into standard designs; the forecast range for 2030 is wide enough that timing, not direction, is the main risk.",
+        "cites": [
+          "S2"
+        ]
+      }
+    ]
+  },
+  "unit_economics": null,
+  "change_view": [
+    {
+      "title": "The standard stalls",
+      "text": "If the ballot on the next version slips and connectors and protection stay open, buyers wait and the suppliers that built capacity early carry the cost."
+    },
+    {
+      "title": "Safety rules arrive late",
+      "text": "If the arc-flash rules take longer than promised, adoption stays limited to operators with their own engineering teams."
+    },
+    {
+      "title": "AC incumbents catch up",
+      "text": "If the AC incumbents ship credible DC products before standard designs settle, the early winners lose the lead their head start gave them."
+    }
+  ],
+  "watch": [
+    {
+      "when": "25 February 2027",
+      "date": "2027-02-25",
+      "estimated": false,
+      "trigger": "Voltaris Power holds its investor day. Any update on the 2.1 GW of sidecar rack orders will show whether pilots are converting into repeat business.",
+      "cites": [
+        "S3"
+      ]
+    },
+    {
+      "when": "20 March 2027",
+      "date": "2027-03-20",
+      "estimated": false,
+      "trigger": "Ballot on version 3.1 of the rack power specification. A pass settles connectors and protection; a delay pushes standard designs back.",
+      "cites": [
+        "S1"
+      ]
+    },
+    {
+      "when": "15 May 2027",
+      "date": "2027-05-15",
+      "estimated": false,
+      "trigger": "The Safety Board publishes proposed arc-flash rules for DC systems above 600 V.",
+      "cites": [
+        "S11"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Example Standards Council, Open Rack Power Specification 3.0",
+      "url": "https://standards.example/open-rack-power-3-0",
+      "date": "2026-06-10",
+      "tier": "VRF",
+      "used_for": "800 VDC architecture and conversion losses",
+      "kind": "standard"
+    },
+    {
+      "id": "S2",
+      "title": "Example Market Analytics, Data Center DC Power Equipment Outlook, October 2026",
+      "url": "https://analytics.example/dc-power-outlook-2026",
+      "date": "2026-10-20",
+      "tier": "VRF",
+      "used_for": "Market size and forecast",
+      "kind": "analysis"
+    },
+    {
+      "id": "S3",
+      "title": "Voltaris Power, fiscal 2026 annual report",
+      "url": "https://voltaris.example/investors/annual-report-2026",
+      "date": "2026-09-30",
+      "tier": "VRF",
+      "used_for": "DC power revenue and orders",
+      "kind": "filing"
+    },
+    {
+      "id": "S4",
+      "title": "Arcline Rectifiers, third-quarter 2026 results",
+      "url": "https://arcline.example/investors/q3-2026",
+      "date": "2026-10-29",
+      "tier": "VRF",
+      "used_for": "Rectifier shipments and equity raise",
+      "kind": "company_release"
+    },
+    {
+      "id": "S5",
+      "title": "Copperfield Busway, annual report 2026",
+      "url": "https://copperfield.example/investors/annual-report-2026",
+      "date": "2026-08-31",
+      "tier": "VRF",
+      "used_for": "AC busway revenue mix",
+      "kind": "filing"
+    },
+    {
+      "id": "S6",
+      "title": "Meridian Racks, half-year report 2026",
+      "url": "https://meridian.example/investors/h1-2026",
+      "date": "2026-08-15",
+      "tier": "VRF",
+      "used_for": "Rack shipments with integrated power",
+      "kind": "filing"
+    },
+    {
+      "id": "S7",
+      "title": "Halden UPS, quarterly report, quarter ended 30 September 2026",
+      "url": "https://halden.example/investors/q3-2026",
+      "date": "2026-11-04",
+      "tier": "VRF",
+      "used_for": "UPS orders",
+      "kind": "filing"
+    },
+    {
+      "id": "S8",
+      "title": "Novacell Storage, funding announcement",
+      "url": "https://novacell.example/news/series-c",
+      "date": "2026-10-08",
+      "tier": "VRF",
+      "used_for": "Series C round",
+      "kind": "company_release"
+    },
+    {
+      "id": "S9",
+      "title": "Example Power Research, capital tracker, November 2026",
+      "url": "https://research.example/capital-tracker-2026-11",
+      "date": "2026-11-12",
+      "tier": "SRC",
+      "used_for": "Capital committed to DC power",
+      "kind": "analysis"
+    },
+    {
+      "id": "S10",
+      "title": "BL4 evidence pack, Example Power Architecture signal velocity",
+      "url": "faraday:evidence-pack/22222222-3333-4444-8555-666666666666",
+      "date": "2026-11-30",
+      "tier": "SRC",
+      "used_for": "Monthly signal velocity",
+      "kind": "database"
+    },
+    {
+      "id": "S11",
+      "title": "Example Electrical Safety Board, guidance note on DC arc-flash",
+      "url": "https://safety.example/guidance/dc-arc-flash",
+      "date": "2026-08-04",
+      "tier": "VRF",
+      "used_for": "DC safety rules",
+      "kind": "agency"
+    }
+  ],
+  "derived": [],
+  "companies": [
+    {
+      "name": "Voltaris Power",
+      "company_uid": null,
+      "role": "Power system integrator",
+      "stance": "winner",
+      "mechanism": "DC power revenue grew 34% to $1.9 billion, with orders for 2.1 GW of 800 VDC sidecar racks.",
+      "cites": [
+        "S3"
+      ]
+    },
+    {
+      "name": "Arcline Rectifiers",
+      "company_uid": null,
+      "role": "Rectifier maker",
+      "stance": "winner",
+      "mechanism": "Organic growth of 41% and 310 MW of silicon carbide rectifiers shipped in one quarter.",
+      "cites": [
+        "S4"
+      ]
+    },
+    {
+      "name": "Meridian Racks",
+      "company_uid": null,
+      "role": "Rack maker",
+      "stance": "enabler",
+      "mechanism": "Racks with integrated 800 VDC power shelves made up 27% of units shipped.",
+      "cites": [
+        "S6"
+      ]
+    },
+    {
+      "name": "Copperfield Busway",
+      "company_uid": null,
+      "role": "AC busway maker",
+      "stance": "incumbent_at_risk",
+      "mechanism": "AC busway is 82% of revenue and its DC line does not ship until 2028.",
+      "cites": [
+        "S5"
+      ]
+    },
+    {
+      "name": "Halden UPS",
+      "company_uid": null,
+      "role": "UPS maker",
+      "stance": "incumbent_at_risk",
+      "mechanism": "Large UPS orders from hyperscale customers fell 22% as buyers moved to rack-level batteries.",
+      "cites": [
+        "S7"
+      ]
+    },
+    {
+      "name": "Novacell Storage",
+      "company_uid": null,
+      "role": "Rack battery maker",
+      "stance": "new_entrant",
+      "mechanism": "Closed a $210 million round to scale rack-level battery units; organic growth of 120%.",
+      "cites": [
+        "S8"
+      ]
+    }
+  ],
+  "momentum_call": {
+    "call": "steady",
+    "because": "Weighted signal volume held between 40.0 and 44.0 a month from June to November, so attention is sustained but not rising.",
+    "cites": [
+      "S10"
+    ]
+  },
+  "change_log": "2026-12-03: fixture written for the BL4-10 topic-sector profile tests."
+}

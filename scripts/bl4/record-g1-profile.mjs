@@ -20,8 +20,10 @@ import { loadProfile, validateProfileWith } from "./validate-profile.mjs";
 
 export const G1_GATE = "G1-AUTO";
 export const G1_PROFILE_REVIEWER = "bl4-g1-profile";
-/** briefings columns a profile may match on (an allow-list, so a module cannot inject SQL). */
-export const MATCH_COLUMNS = ["jurisdiction_id", "sector_id", "thread_id", "institution_id", "company_id"];
+/** briefings columns a profile may match on (an allow-list, so a module cannot inject SQL). "id" is for topic
+ *  profiles (Theater, Sector): their pack names the existing row by briefings.id, because briefings has no
+ *  theme_id column and a Theme lives only in theme_tags. */
+export const MATCH_COLUMNS = ["jurisdiction_id", "sector_id", "thread_id", "institution_id", "company_id", "id"];
 
 export function buildProfileRecordSql(spec, verdict, record) {
   if (!record || typeof record.key !== "function") throw new Error("profile module exports no RECORD");

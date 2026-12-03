@@ -25,7 +25,7 @@ export const TREND = { accelerating_min: 1.1, decelerating_max: 0.9, steady: [0.
 export const CAGR_TOLERANCE_PTS = 1.0;
 
 /** Market-size prose: needs a VRF cite or an explicit estimate label. */
-export const MARKET_RE = /\b(?:market size|total addressable|TAM|SAM|CAGR|compound annual|market (?:is |was |will be )?(?:worth|valued)|(?:billion|bn)[- ]dollar market|market of \$)/i;
+export const MARKET_RE = /\b(?:market size|total addressable|TAM|SAM|CAGR|compound annual|market (?:is |was |will be )?(?:worth|valued)|(?:billion|bn)[- ]dollar market|market of \$)\b/i;
 export const EST_RE = /\best\.|\bestimat\w*|\bforecast\w*|\bprojected\b/i;
 /** Technical and capacity figures glued to or spaced from their unit; the base extractor skips "800V" and "3GW". */
 export const UNIT_RE = /(?<![A-Za-z0-9_.,])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s?(kV|VDC|VAC|V|kW|MW|GW|TW|kWh|MWh|GWh|TWh|Gbps|Tbps)(?![A-Za-z0-9_])/g;
@@ -58,7 +58,8 @@ export function bodyText(spec) {
  * cfg = {
  *   SECTION_ORDER, SECTION_WEIGHT {key: [lo, hi]}, HEAVIEST (key that must be the longest section),
  *   PERSONAS, REQUIRED_FIGURES, ONE_OF {types, min}, ROW_DEF {type: def},
- *   ROSTER {min, max, minStances, winnerLoser, section}, extra(spec, evidence, h, ctx) -> more blockers
+ *   ROSTER {min, max, minStances, winnerLoser, section}, unitTexts(spec), proseParts(spec) -> [[where, text(, cites)]],
+ *   extra(spec, evidence, h, ctx): profile-only rules; ctx.add(code, detail) appends a blocker
  * }
  */
 export function topicChecks(spec, evidence, h, cfg) {
@@ -286,6 +287,6 @@ export function topicChecks(spec, evidence, h, cfg) {
     if (m) add("neutrality_lint", `${where} uses "${m[0]}"; describe exposure and evidence, never promote or advise`);
   }
 
-  if (cfg.extra) out.push(...cfg.extra(spec, evidence, h, { add, resolve, numbersIn, figs, sectionText, words, isVrf, src, norm }));
+  if (cfg.extra) cfg.extra(spec, evidence, h, { add, resolve, numbersIn, figs, sectionText, words, isVrf, src, norm });
   return out;
 }
