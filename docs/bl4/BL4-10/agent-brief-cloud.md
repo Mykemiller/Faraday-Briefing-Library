@@ -65,8 +65,11 @@ Page `41389a0c1680803dbb99e929c19d402d` ("Briefing Library V2.0 Regeneration Sta
 `mcp__Notion__notion-update-page`, `command: insert_content`, no position (appends at the end), one paragraph
 line per gate, exactly:
 `YYYY-MM-DD HH:MM CT · <subject> · <companies|jurisdiction|theater|sector> · <standard|deep> · <PACK|SPEC|G1-AUTO|LOGO|RENDER|REVIEW-Q> · <PASS|FAIL|PARKED> · <one sentence>`
-(REVIEW-Q is written by the orchestrator after loading.) If Notion errors twice, put the lines in run.md under
-"Notion lines not posted" and carry on.
+(REVIEW-Q is written by the orchestrator after loading.)
+
+**Update 2026-12-03 00:00 CT: sub-agents do NOT call Notion.** Their Notion tool calls stop for a human
+permission prompt, so this unattended run would stall. Write every gate line, in the exact format above, into
+`run.md` under a heading `## Notion lines` and list them in your report; the orchestrator posts them.
 
 ## Report back (<= 250 words)
 Subject, final G1 result and attempts, blocker codes per attempt, Albert score per round, minutes, body words,
