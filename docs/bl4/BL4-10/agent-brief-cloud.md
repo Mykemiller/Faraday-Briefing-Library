@@ -34,6 +34,10 @@ They exist because this run is in a cloud container, not on Myke's Mac.
   (MemberData.xml), senate.gov (senators_cfm.xml), nga.org. Blocked: businesswire.com, prnewswire.com,
   congress.gov, legiscan.com (403). For blocked hosts use the stored copy in `public.artifacts.raw_content`
   (match on url) and say so.
+- **PDF-only sources** (e.g. results releases published as PDF): the Schneider run fetched them through
+  `public.abf_http_get` via the `https://r.jina.ai/<pdf url>` reader and stored the text server-side with
+  INSERT…SELECT, sha256-checked. Use that route when `rb_fetch_text` returns nothing usable.
+- Send Albert the exact `albert-text.mjs` output (do not hand-condense figure rows).
 - Save what you fetch to `<subject folder>/raw/<name>.txt` with the Write tool. Evidence excerpts are
   **verbatim** from those files. The evidence `_note` must say: "fetched via the Supabase http extension
   (artifact_body_sec_http_get for sec.gov, rb_fetch_text otherwise); HTML stripped by SQL regex; whitespace
