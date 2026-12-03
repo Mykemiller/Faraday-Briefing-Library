@@ -1,7 +1,6 @@
-import { notFound } from "next/navigation";
 import { unstable_noStore as noStore } from "next/cache";
 import type { Metadata } from "next";
-import { directorGate } from "@/lib/director/context";
+import { requireDirector } from "@/lib/director/context";
 import { STATE_LABEL, awaiting, type DirectorState, type QueueItem } from "@/lib/director/model";
 
 export const dynamic = "force-dynamic";
@@ -14,8 +13,7 @@ export const metadata: Metadata = { title: "Collections Director Room", robots: 
  */
 export default async function DirectorQueuePage({ searchParams }: { searchParams?: { view?: string } }) {
   noStore();
-  const { ctx, access } = await directorGate();
-  if (!access.allowed) notFound();
+  const { ctx } = await requireDirector("/library/director");
 
   const all = await ctx.store.listQueue();
   const showPublished = searchParams?.view === "published";

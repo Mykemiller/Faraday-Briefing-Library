@@ -4,21 +4,33 @@ import { viewerIdentity } from "@/lib/viewer";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { createSupabaseStore } from "./store";
 import { fixtureStore } from "./fixtures";
-import { directorAccess, directorConfig, type DirectorContext } from "./service";
+import { notFound, redirect } from "next/navigation";
+import { signInHref } from "@/lib/auth-paths";
+import { directorAccess, directorConfig, refusalAction, type DirectorContext } from "./service";
 
 export async function directorContext(): Promise<DirectorContext> {
   const config = directorConfig();
   if (config.fixtures) return { config, verifiedEmail: null, store: fixtureStore() };
-  const { verifiedEmail } = await viewerIdentity();
+  if (!config.enabled) return { config, verifiedEmail: null, signedIn: false, store: createSupabaseStore(nullClient) };
+  const { email, verifiedEmail } = await viewerIdentity();
   // Only build the service-role client once the room is switched on and there is an identity to check.
-  const store = config.enabled && verifiedEmail ? createSupabaseStore(supabaseAdmin()) : createSupabaseStore(nullClient);
-  return { config, verifiedEmail, store };
+  const store = verifiedEmail ? createSupabaseStore(supabaseAdmin()) : createSupabaseStore(nullClient);
+  return { config, verifiedEmail, signedIn: Boolean(email), store };
 }
 
 /** Resolve context and access together; callers notFound() unless allowed. */
 export async function directorGate() {
   const ctx = await directorContext();
   const access = await directorAccess(ctx);
+  return { ctx, access };
+}
+
+/** For room pages: allowed ⇒ the context; signed-out (room on) ⇒ redirect to sign-in and back; else 404. */
+export async function requireDirector(returnTo: string) {
+  const { ctx, access } = await directorGate();
+  const act = refusalAction(ctx, access);
+  if (act === "sign_in") redirect(signInHref(returnTo));
+  if (act === "not_found") notFound();
   return { ctx, access };
 }
 
