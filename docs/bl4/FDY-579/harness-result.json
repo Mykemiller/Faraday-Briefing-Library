@@ -1,0 +1,29 @@
+{
+  "run_at": "2026-12-03 01:15 UTC, production ycadmmngkdhvpcsrcuaq, inside BEGIN … RAISE … ROLLBACK (zero residue confirmed after)",
+  "role": "service_role (set local role)",
+  "results": {
+    "t01_unknown_publish": {"ok": false, "reason": "not_authorized"},
+    "t02_unknown_feedback": {"ok": false, "reason": "not_authorized"},
+    "t03_null_email": {"ok": false, "reason": "not_authorized"},
+    "t04_owner_is_reviewer": true,
+    "t05_not_confirmed": {"ok": false, "reason": "not_confirmed"},
+    "t06_empty_feedback": {"ok": false, "reason": "empty_comment"},
+    "t07_feedback": {"ok": true, "changes_requested": true},
+    "t08_feedback_replay": true,
+    "t09_feedback_rows": 1,
+    "t10_meta_state": "changes_requested",
+    "t11_meta_publish": {"ok": false, "reason": "changes_requested"},
+    "t12_template_publish": {"ok": false, "reason": "g3_fail"},
+    "t13_nvidia_state_before": "ready",
+    "t14_nvidia_publish": {"ok": true, "published": true, "promoted": false, "version": 1},
+    "t15_nvidia_replay": true,
+    "t16_publish_actions": 1,
+    "t17_signoffs": 1,
+    "t18_live": {"status": "published", "version": 1, "refs": 18},
+    "t19_snapshots": 1,
+    "t20_nvidia_state_after": "published",
+    "t21_feedback_after_publish": {"ok": false, "reason": "already_published"},
+    "t22_queue_rows": 14
+  },
+  "after_rollback": {"objects_exist": false, "briefing_signoff_rows": 0, "nvidia_status": "planned", "nvidia_versions": 0, "briefings_published": 0}
+}

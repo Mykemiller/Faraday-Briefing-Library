@@ -26,6 +26,12 @@ const nextConfig = {
       { protocol: "https", hostname: "ycadmmngkdhvpcsrcuaq.supabase.co" },
     ],
   },
+  experimental: {
+    // FDY-579: the Director Room's fixture mode (previews only) reads the committed BL4-05 pilot renders.
+    outputFileTracingIncludes: {
+      "/library/director/[id]": ["./docs/bl4/pilot/*/briefing.html"],
+    },
+  },
   async rewrites() {
     return libraryRewrites;
   },

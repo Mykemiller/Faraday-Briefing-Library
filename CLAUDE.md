@@ -131,6 +131,12 @@ Build Plan v2.0*. Next.js (App Router) · Clerk · Supabase · Stripe · Gamma.
   promotes (`briefings_version_promote`, which snapshots first) and flips `status='published'` for
   approved rows only; dry run by default, `--apply` to write, one `PUBLISHED` status-log line per
   brief. No runner ever writes a sign-off. Runbook: `docs/ops/publish-batch.md`.
+- **Collections Director Room (FDY-579).** `/library/director` is the human front end for BL4-07 + BL2-07:
+  reviewers publish only through `bl_director_publish` (allow-list re-checked in SQL, `'PUBLISH'` confirm,
+  G3 PASS, no open feedback, one publish per `bl4_briefs` row) and send work back through
+  `bl_director_feedback_add` (pipeline reads `bl_director_feedback` where `status='open'`). Closed (404)
+  unless `DIRECTOR_ROOM=1` (Myke's switch) and `bl_director_is_reviewer(verified email)`. No runner calls
+  either RPC. Fixtures only off production. Runbook: `docs/bl4/FDY-579/README.md`.
 - **Read-only storefront (`storefront/`, BL-12 → BL2-07):** filters are `?type=` (five public
   shelves) · `?tier=` · `?jurisdiction=US-XX|CC` read from `briefings.jurisdiction_id`; no title
   inference. Fixtures render only locally or on a Vercel *preview* that opts in; never production.
