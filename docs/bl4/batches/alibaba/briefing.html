@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alibaba Group: China&#39;s largest AI cloud, and the capital it consumes · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Alibaba Group: China&#39;s largest AI cloud, and the capital it consumes</h1>
+    <p class="csub">AI Cloud and Compute Services grew 53% in the September quarter at a 14.5% EBITA margin, while capital spending ran ahead of the segment&#39;s revenue and free cash flow stayed negative.</p>
+    <p class="punch">Alibaba Cloud is adding AI customers faster than it can add capacity, so buyers in China and Asia should lock in capacity and chip roadmaps now, while investors judge the build by return on capital, not growth.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>4 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-04</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Alibaba Group</p>
+  <p class="thesis">Alibaba&#39;s cloud has turned AI demand into profit growth: AI Cloud and Compute Services revenue rose 53% in the September quarter and each extra yuan of segment revenue earned 23.0% EBITA. The cost is capital. Over six months group capital spending exceeded the segment&#39;s revenue, free cash flow was an outflow, and a HK$80 billion share placing now funds the build. Whether returns keep pace with that spending is the question for the next year.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-04 · 17 sources: 12 primary, 5 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>53%</b><span>Year-over-year growth in AI Cloud and Compute Services revenue, quarter to September 2026, up from 45% in the June quarter <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></span></div>
+  <div class="tile"><b>23.0%</b><span>Incremental adjusted EBITA margin of the segment, September quarter of 2026 against a year earlier (derived) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>108.0%</b><span>Group capital expenditure as a share of AI Cloud and Compute Services revenue, six months to September 2026 (derived) <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></span></div>
+  <div class="tile"><b>HK$80 billion</b><span>Share placing completed in August 2026; all net proceeds go to computing infrastructure and AI data centers <sup class="c"><a href="#s5">S5</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The demand evidence</span>Alibaba publishes no backlog. Its order book shows up as accelerating external cloud revenue, AI products that keep doubling, and customers paying ahead for capacity.</h2>
+  <p>Alibaba Cloud does not disclose contracted backlog, so the demand signal has to be read from revenue mix. In the quarter to September 2026, revenue from AI Cloud and Compute Services, the segment that since the June quarter combines Cloud Intelligence Group with the T-Head chip unit, rose 53% to RMB60,973 million (US$9,094 million). Revenue from external customers grew 64%, and recurring revenue from external customers, which excludes compute equipment sales, grew 67%. Growth was 45% in the June quarter, so the segment accelerated as it grew. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>The driver is AI. AI-related product revenue reached RMB17,918 million in the September quarter, up from RMB12,376 million in June and RMB8,971 million in March, and Alibaba says it has now grown at triple-digit rates for the thirteenth consecutive quarter. AI products were 29.4% of segment revenue in the September quarter against 25.6% in June, on the US dollar figures the company prints. Beyond training and inference workloads at AI labs, management names internet, automotive, embodied AI, financial services and biotechnology customers as expanding fastest. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>Customers are also paying ahead. Free cash flow for the quarter was an outflow of RMB34,472 million, and Alibaba attributes the change to higher cloud infrastructure spending, partly offset by smaller losses in Taobao Instant Commerce and increased customer prepayments for cloud services. Deferred revenue and customer advances on the balance sheet rose from RMB77,415 million at the end of March to RMB90,805 million at the end of September, and non-current deferred revenue from RMB4,885 million to RMB11,033 million. The balance sheet does not split cloud from commerce, so this is an upper bound on cloud prepayments. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Independent recognition supports the share claim. Omdia ranked Alibaba Cloud first in China&#39;s AI cloud market with a 38.1% share, and Gartner&#39;s 2026 Magic Quadrant for Strategic Cloud Platform Services named it a Leader, the first and only Asia-Pacific provider to receive that placement. Chief executive Eddie Wu told the Apsara Conference that the industry&#39;s mid-to-long-term demand far outpaces the company&#39;s supply capabilities, which is the language of a capacity-constrained seller rather than a price-cutting one. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s6">S6</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="agreements_timeline" data-self="Alibaba" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Capacity, chip and capital moves, 2026</h3>
+    <p>Each row starts in the month Alibaba or the reporting publisher disclosed it. Values are as disclosed; the capacity target and the larger capex plan are ambitions or reports, not reported spending.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-5"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Three-year cloud and AI infrastructure plan</td><td>2026-02</td><td>Reported consideration of 480 billion yuan</td><td></td><td></td><td>Media report citing an insider; the plan stated in early 2025 was 380 billion yuan</td></tr><tr><td>Brazil cloud region</td><td>2026-08</td><td>First South American region online</td><td></td><td></td><td>Local cloud infrastructure for South American customers</td></tr><tr><td>Hong Kong share placing</td><td>2026-08</td><td>HK$80 billion</td><td></td><td></td><td>Net proceeds about 60% to global computing infrastructure, about 40% to hyperscale AI data centers</td></tr><tr><td>Zhenwu V900 accelerator and 20 gigawatt capacity target</td><td>2026-09</td><td>Unveiled at the Apsara Conference</td><td></td><td></td><td>Commercial release scheduled for the first quarter of 2027; capacity target set for 2032</td></tr><tr><td>Turkey, Finland and Netherlands cloud regions</td><td>2026-09</td><td>First regions announced</td><td></td><td></td><td>To open over the next 12 months</td></tr><tr><td>Johor, Malaysia data center</td><td>2026-11</td><td>Sixth Malaysian data center</td><td></td><td></td><td>Third facility in the Johor region</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5, S6, S7, S8, S9, S10.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Group revenue rose 10% and adjusted EBITA 260% in the September quarter, but capital spending of RMB50,477 million left free cash flow deeply negative.</h2>
+  <p>Group revenue in the September quarter was RMB271,519 million (US$40,498 million), up 10%. Income from operations rose 443% to RMB29,116 million and adjusted EBITA rose 260% to RMB32,636 million, mainly because losses in Taobao Instant Commerce narrowed and the cloud business improved. Net income of RMB64,420 million was inflated by investment gains; non-GAAP net income was RMB19,909 million, up 92%. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Within that, AI Cloud and Compute Services earned adjusted EBITA of RMB8,838 million (US$1,318 million), up 121% from RMB4,000 million a year earlier. The segment margin rose to 14.5% from 10.0% a year earlier and 11.6% in the June quarter. In the June quarter segment revenue was RMB48,437 million, up 45%, and adjusted EBITA RMB5,628 million, up 133%. The AI Labs and Applications segment, which holds the Qwen models and consumer apps, lost RMB10,503 million in adjusted EBITA in the September quarter, against a loss of RMB3,435 million a year earlier, partly on higher inference cost for the Qwen app. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>Capital expenditure in the September quarter was RMB50,477 million (US$7,529 million), up 60%, after RMB67,678 million in the June quarter, up 75%. Alibaba gives the reasons as faster scaling of compute capacity, higher prices for a broad range of chip components, more CPU capacity for expected AI agent adoption, and the timing of procurement. In the six months to September capital expenditure totalled RMB118,155 million against RMB70,177 million a year earlier, after RMB126,063 million in the full fiscal year to March 2026. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+  <p>Cash flow carries the strain. Operating cash flow was RMB38,635 million in the six months, up 26%, while free cash flow was an outflow of RMB79,142 million against an outflow of RMB40,655 million a year earlier. Net property and equipment rose from RMB282,699 million to RMB338,907 million in six months. Cash and other liquid investments were still RMB487,929 million (US$72,776 million) at the end of September, so the build is funded from a large balance sheet, new equity and bank debt rather than from current cash generation. <sup class="c"><a href="#s1">S1</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="financials" data-self="Alibaba" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Segment revenue&quot;,&quot;net_income&quot;:&quot;Segment adjusted EBITA&quot;},&quot;margin&quot;:&quot;adjusted EBITA margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. AI Cloud and Compute Services: revenue and adjusted EBITA</h3>
+    <p>Quarterly segment revenue and adjusted EBITA, RMB million, on the segment structure Alibaba adopted in the June quarter of 2026 (Cloud Intelligence Group plus T-Head), with prior-year quarters as recast by the company.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Segment revenue</span><span><i style="background:var(--series-b)"></i>Segment adjusted EBITA</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Segment revenue</th><th class="num">Segment adjusted EBITA</th><th class="num">Adjusted EBITA margin</th></tr></thead><tbody><tr><td>Jun Q 2025</td><td class="num">33418</td><td class="num">2419</td><td class="num">7.2%</td></tr><tr><td>Sep Q 2025</td><td class="num">39914</td><td class="num">4000</td><td class="num">10.0%</td></tr><tr><td>Jun Q 2026</td><td class="num">48437</td><td class="num">5628</td><td class="num">11.6%</td></tr><tr><td>Sep Q 2026</td><td class="num">60973</td><td class="num">8838</td><td class="num">14.5%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: a 23.0% incremental margin against a capital bill larger than segment revenue</span>The increments pay, but at cloud rather than chip-foundry margins, and capital spending now exceeds the revenue of the segment it serves.</h2>
+  <p>On Alibaba&#39;s own segment numbers, AI Cloud and Compute Services added RMB21,059 million of quarterly revenue and RMB4,838 million of adjusted EBITA between the September quarters of 2025 and 2026, an incremental margin of 23.0%. The June quarter gives 21.4%, and the two quarters together 22.3%. The incremental margin is well above the blended segment margin of 14.5%, which is why the blended margin keeps rising. Six months of data is a short record, but the increment has stayed above a fifth of new revenue in both quarters since the segment was formed. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>Capital intensity is the other side. Group capital expenditure was 18.6% of group revenue in the September quarter and 21.9% over six months, against 14.2% in the same six months of 2025. Measured against the segment it mostly serves, the picture is starker: six-month capital expenditure was 108.0% of AI Cloud and Compute Services revenue, and the September quarter alone 82.8%. Alibaba lists computer equipment and data center construction for the cloud business first among the uses of its capital expenditure, but the total also covers its mobile platforms, logistics infrastructure and office campuses, so these ratios overstate the cloud-only figure. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>A simple same-period return test: the rise in segment adjusted EBITA between the first halves of fiscal 2026 and fiscal 2027, annualised, divided by six months of capital expenditure, gives an incremental pre-tax return of about 13.6% (estimate). That is positive and rising, but it is a return on the first wave of spending; spending this recent is unlikely to be fully in service yet, so in Faraday&#39;s judgement depreciation will rise ahead of the revenue it supports. Chief financial officer Toby Xu frames the test the same way, promising disciplined AI investment focused on return on invested capital while targeting positive free cash flow. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>Customers fund only a slice. The rise in deferred revenue and customer advances, current and non-current, equals 16.5% of six-month capital expenditure, and it includes commerce advances. The larger new funding is external: net bank borrowings rose by RMB13,817 million in six months, and the August placing raised HK$80 billion, with net proceeds of HK$79,785 million earmarked about 60% for global computing infrastructure and about 40% for hyperscale AI data centers and cloud upgrades. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Set against the plan, reported spending is moving fast. Alibaba committed in early 2025 to invest 380 billion yuan in cloud and AI infrastructure over three years, by February 2028, and in February 2026 Chinese media reported it was considering raising that to 480 billion yuan; the company&#39;s March-quarter results only say it recently announced a plan to invest in cloud and AI infrastructure. Reported capital expenditure for fiscal 2026 plus the first half of fiscal 2027 already equals 64.3% of the 380 billion yuan figure. That comparison is Faraday arithmetic; group capital expenditure is a broader measure than the plan. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s7">S7</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="unit_economics_bridge" data-self="Alibaba" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Operating cash flow and net new bank borrowing, six months to September 2026&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Segment revenue&quot;,&quot;net_income&quot;:&quot;Segment adjusted EBITA&quot;},&quot;margin&quot;:&quot;adjusted EBITA margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the Alibaba Cloud unit economics bridge</h3>
+    <p>Left: segment adjusted EBITA margin a year earlier, on the increment and blended, September quarters. Centre: six-month group capital expenditure against operating cash flow and net new bank borrowing. Right: September-quarter segment EBITA under three scenarios (estimates).</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-1"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental segment adjusted EBITA margin, September quarter of 2026 against the September quarter of 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">23.0%</td><td>(8,838 - 4,000) / (60,973 - 39,914), RMB million</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental segment adjusted EBITA margin, June quarter of 2026 against the June quarter of 2025 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">21.4%</td><td>(5,628 - 2,419) / (48,437 - 33,418)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental segment adjusted EBITA margin, six months to September 2026 against the same period of 2025 <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></td><td class="num">22.3%</td><td>((5,628 + 8,838) - (2,419 + 4,000)) / ((48,437 + 60,973) - (33,418 + 39,914))</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Group capital expenditure to group revenue, September quarter of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">18.6%</td><td>50,477 / 271,519</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Group capital expenditure to group revenue, six months to September 2026 (14.2% a year earlier) <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></td><td class="num">21.9%</td><td>118,155 / 540,472; 70,177 / (247,652 + 247,795) in 2025</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Group capital expenditure to AI Cloud and Compute Services revenue, six months to September 2026 <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></td><td class="num">108.0%</td><td>118,155 / (48,437 + 60,973)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return: annualised rise in six-month segment adjusted EBITA over six-month group capital expenditure <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></td><td class="num">13.6% est.</td><td>((5,628 + 8,838) - (2,419 + 4,000)) x 2 / 118,155</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Rise in deferred revenue and customer advances, current and non-current, to six-month capital expenditure (includes commerce advances) <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">16.5%</td><td>((90,805 - 77,415) + (11,033 - 4,885)) / 118,155</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>AI-related product revenue as a share of segment revenue, September quarter of 2026 (25.6% in the June quarter) <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></td><td class="num">29.4%</td><td>US$2,673 million / US$9,094 million; US$1,824 million / US$7,139 million in June</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Reported capital expenditure, fiscal 2026 plus the first half of fiscal 2027, as a share of the 380 billion yuan three-year plan <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s7">S7</a></sup></td><td class="num">64.3%</td><td>(126,063 + 118,155) / 380,000, RMB million</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Segment revenue</th><th class="num">Segment adjusted EBITA</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Sep Q 2025, base</td><td class="num">10.0%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">23.0%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Sep Q 2026, blended</td><td class="num">14.5%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Capital expenditure, six months</td><td class="num">RMB118,155 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Net cash provided by operating activities, six months</td><td class="num">RMB38,635 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Net new bank borrowing, six months</td><td class="num">RMB13,817 million</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Sep Q 2026, actual</td><td class="num">14.5%</td><td class="num">RMB60,973 million</td><td class="num">RMB8,838 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>September-quarter segment revenue -10%, EBITA falls at the 23.0% incremental margin</td><td class="num">13.6% (est.)</td><td class="num">RMB54,875.7 million</td><td class="num">RMB7,437.2 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>September-quarter segment revenue -20%, EBITA falls at the same margin</td><td class="num">12.4% (est.)</td><td class="num">RMB48,778.4 million</td><td class="num">RMB6,036.5 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>September-quarter segment revenue +10%, EBITA rises at the same margin</td><td class="num">15.3% (est.)</td><td class="num">RMB67,070.3 million</td><td class="num">RMB10,238.8 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2. Method: Segment revenue and adjusted EBITA from the September and June quarter results announcements; capital expenditure, operating cash flow and bank borrowings from the September-quarter announcement (RMB million). Net new bank borrowing is current plus non-current bank borrowings at the end of September less the same at the end of March. Scenarios move segment EBITA at the September-quarter incremental margin of 23.0%.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On Alibaba&#39;s own segment numbers the AI cloud pays at the margin: a 23.0% incremental adjusted EBITA margin in the September quarter, a blended margin up to 14.5%, and an estimated incremental pre-tax return of about 13.6% on six months of capital spending.</b> The strain is capital intensity: group capital expenditure was 108.0% of segment revenue over six months, customer advances covered at most 16.5% of it, and the rest came from operating cash, bank debt and a HK$80 billion placing. A 10% fall in segment revenue at the same incremental margin would cut the segment margin to about 13.6% (estimate). No cost of capital appears in the sources, so this briefing makes no value-creation claim beyond the reported returns. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s5">S5</a> <a href="#s7">S7</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Alibaba is the rare cloud that designs its own accelerators, networking and storage chips, and it is spreading that stack into new regions.</h2>
+  <p>T-Head, now inside the cloud segment, designs the Zhenwu accelerators. The Zhenwu M890 supernode instance launched in August as China&#39;s first supernode architecture able to run inference for models with more than two trillion parameters. The next-generation Zhenwu V900, unveiled at the Apsara Conference in September, is scheduled for commercial release in the first quarter of 2027, together with a supernode product that combines it with Alibaba&#39;s own interconnect, networking and storage chips. Wu claimed the V900 can be linked in clusters of up to 500,000; none of the performance claims has been independently verified. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a></sup></p>
+  <p>The chips matter for margins as much as for supply. Wu told analysts in August that he expects profit and gross margins to rise as proprietary chips replace commercially procured ones in Alibaba&#39;s data centers. Rising chip component prices were one of the reasons capital expenditure jumped in the September quarter, so in-house silicon is also a hedge on cost, not only on supply. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a></sup></p>
+  <p>The physical footprint is wide and growing. The fiscal 2026 annual report lists data centers in fourteen locations, from the Chinese mainland and Hong Kong through Indonesia, Malaysia, Thailand, the Philippines, Singapore, the UAE, Germany, the UK, Japan, South Korea and Mexico to the United States. Since then Alibaba Cloud has brought its first South American region online in Brazil, announced first regions in Turkey, Finland and the Netherlands to open within 12 months, and added a sixth data center in Malaysia. <sup class="c"><a href="#s4">S4</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a></sup></p>
+  <p>At the Apsara Conference Alibaba also set a target of more than 20 gigawatts of cloud capacity by 2032. That is an announced ambition, not a funded plan: it sits outside the filings, Wu conceded that supply chain constraints will affect how quickly capacity comes online, and it should be read alongside the reported capital expenditure above rather than added to it. <sup class="c"><a href="#s6">S6</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="where_they_play" data-self="Alibaba" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Alibaba sits in an AI data center</h3>
+    <p>Alibaba designs the accelerators and much of the networking and storage silicon through T-Head, builds and operates the data centers, and rents the result as cloud services. Power and cooling plant come from suppliers.</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Alibaba Group plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="key"><div><h4>Where Alibaba Group plays</h4><ol><li><span class="tag c">1</span><span><b>Zhenwu AI accelerators and supernode systems.</b> Designed by T-Head; Zhenwu V900 commercial release scheduled for the first quarter of 2027.</span></li><li><span class="tag c">2</span><span><b>Supernode racks combining accelerators with in-house interconnect and networking chips.</b> Zhenwu M890 supernode instance launched in August 2026.</span></li><li><span class="tag c">3</span><span><b>Proprietary storage chips and cloud storage services.</b> Storage and databases are upgraded with placing proceeds.</span></li><li><span class="tag c">4</span><span><b>Data center construction and operation.</b> Data centers in fourteen locations listed in the fiscal 2026 annual report, with new regions since.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Power and electrical plant.</b> Supplied by others; supply chain constraints may slow new capacity.</span></li><li><span class="tag e">B</span><span><b>Cooling.</b> Supplied by others.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Zhenwu AI accelerators and supernode systems</td><td>plays</td><td>Designed by T-Head; Zhenwu V900 commercial release scheduled for the first quarter of 2027.</td></tr><tr><td>Supernode racks combining accelerators with in-house interconnect and networking chips</td><td>plays</td><td>Zhenwu M890 supernode instance launched in August 2026.</td></tr><tr><td>Proprietary storage chips and cloud storage services</td><td>plays</td><td>Storage and databases are upgraded with placing proceeds.</td></tr><tr><td>Data center construction and operation</td><td>plays</td><td>Data centers in fourteen locations listed in the fiscal 2026 annual report, with new regions since.</td></tr><tr><td>Power and electrical plant</td><td>adjacent</td><td>Supplied by others; supply chain constraints may slow new capacity.</td></tr><tr><td>Cooling</td><td>adjacent</td><td>Supplied by others.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S4, S5, S6.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · The wallet: what each layer earns</span>The hyperscale cloud layer is where the profit sits today; the model layer above it is losing money to buy compute.</h2>
+  <p>Inside Alibaba the profit pool is lopsided. AI Cloud and Compute Services earned RMB8,838 million of adjusted EBITA in the September quarter, while AI Labs and Applications lost RMB10,503 million, so the group&#39;s own model and consumer AI businesses consumed more than the cloud earned. Some of that loss is cloud revenue: AI labs are among the training and inference customers, and internal customers made up about RMB14 billion of the RMB61 billion segment total in the company&#39;s rounded table. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Among dedicated GPU clouds the profits are thinner. CoreWeave earned $207 million of operating income on $3,661 million of revenue in its third quarter, a 6% operating margin, and Nebius reported adjusted EBITDA of $465.8 million on revenue up 571%. Full-stack clouds with their own software and silicon, Alibaba among them, are converting AI demand into profit at higher margins than rented-accelerator models. <sup class="c"><a href="#s1">S1</a> <a href="#s12">S12</a> <a href="#s17">S17</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="profit_pool" data-self="Alibaba" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;GPU clouds renting accelerator capacity&quot;,&quot;active_system&quot;:&quot;Full-stack hyperscale clouds&quot;,&quot;compute&quot;:&quot;AI model labs and applications&quot;},&quot;shift&quot;:&quot;AI inference and agent demand&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,2,3" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the profit sits, and what AI inference demand changes</h3>
+    <p>Latest reported quarter. In this briefing the passive layer is GPU clouds that rent dedicated accelerator capacity, active/system is full-stack hyperscale clouds, and compute is the AI model labs and applications that buy compute. Currencies differ.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-3"></div>
+  <ul class="cpo-key"><li><b>CoreWeave, quarter operating income.</b> AI inference and agent demand: Revenue $3,661 million against $1,365 million a year earlier; operating margin 6%</li><li><b>Nebius, quarter adjusted EBITDA.</b> AI inference and agent demand: Revenue up 571% to $980.8 million</li><li><b>Alibaba AI Cloud and Compute Services, quarter adjusted EBITA.</b> AI inference and agent demand: Up 121%; incremental margin 23.0% as AI-related product revenue grew</li><li><b>Alibaba AI Labs and Applications, quarter adjusted EBITA.</b> AI inference and agent demand: Loss widened from RMB(3,435) million, partly on higher Qwen app inference cost</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>AI inference and agent demand effect</th></tr></thead><tbody><tr><td>Passive</td><td>CoreWeave, quarter operating income</td><td class="num">$207 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Revenue $3,661 million against $1,365 million a year earlier; operating margin 6%</td></tr><tr><td>Passive</td><td>Nebius, quarter adjusted EBITDA</td><td class="num">$465.8 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Revenue up 571% to $980.8 million</td></tr><tr><td>Active / system</td><td>Alibaba AI Cloud and Compute Services, quarter adjusted EBITA</td><td class="num">RMB8,838 million</td><td>CNY</td><td><span class="kind r">Reported</span></td><td>Up 121%; incremental margin 23.0% as AI-related product revenue grew</td></tr><tr><td>Compute</td><td>Alibaba AI Labs and Applications, quarter adjusted EBITA</td><td class="num">RMB(10,503) million</td><td>CNY</td><td><span class="kind r">Reported</span></td><td>Loss widened from RMB(3,435) million, partly on higher Qwen app inference cost</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S12, S17. Method: Figures from each company&#39;s results release: Alibaba for the quarter ended September 2026 (segment adjusted EBITA), CoreWeave and Nebius for their third quarters of 2026.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · Against the peer set</span>Grouped as GPU clouds (passive) and full-stack hyperscale clouds (active/system), Alibaba&#39;s cloud is growing faster than AWS and Azure but slower than Google Cloud and Oracle.</h2>
+  <p>In the latest reported quarters, Alibaba&#39;s 53% segment growth compares with 39% for AWS, 48% for Azure, 103% for Google Cloud and 121% for Oracle&#39;s cloud infrastructure. CoreWeave grew 168.2% and Nebius 571% from smaller bases. In dollars Alibaba&#39;s segment, at US$9,094 million for the quarter, is far smaller than AWS at $46.0 billion and larger only than Oracle&#39;s cloud infrastructure among the hyperscale clouds, and it is the only one in the set selling mainly into China. <sup class="c"><a href="#s1">S1</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s14">S14</a> <a href="#s15">S15</a> <a href="#s16">S16</a> <a href="#s17">S17</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="peers" data-self="Alibaba" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;GPU clouds&quot;,&quot;active_system&quot;:&quot;Full-stack hyperscale clouds&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:369.6,&quot;active_system&quot;:53}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter. Layers: passive here means GPU clouds that rent dedicated accelerator capacity; active/system means full-stack hyperscale clouds. Growth is year over year in each company&#39;s reporting currency, as reported; segments and fiscal periods differ, so the comparison is not like for like.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Alibaba Group</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-4"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 369.6% · Active / system 53%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Active / system</td><td>Alibaba</td><td>AI Cloud and Compute Services</td><td>US$9,094 million</td><td>CNY</td><td class="num">53%</td><td>reported</td><td>External customers up 64%</td></tr><tr><td>Active / system</td><td>Amazon</td><td>AWS</td><td>$46.0 billion</td><td>USD</td><td class="num">39%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Microsoft</td><td>Azure</td><td>$33,165 million</td><td>USD</td><td class="num">48%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Alphabet</td><td>Google Cloud</td><td>$30.7 billion</td><td>USD</td><td class="num">103%</td><td>reported</td><td></td></tr><tr><td>Active / system</td><td>Oracle</td><td>Cloud infrastructure</td><td>$7.4 billion</td><td>USD</td><td class="num">121%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>CoreWeave</td><td>Whole company</td><td>$3,661 million</td><td>USD</td><td class="num">168.2%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Nebius</td><td>Whole company</td><td>$980.8 million</td><td>USD</td><td class="num">571%</td><td>reported</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S12, S13, S14, S15, S16, S17. Method: Reported growth throughout. CoreWeave growth is Faraday arithmetic on its reported revenue. Oracle&#39;s quarter ends in August 2026; the others end in September.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">07 · Market dynamics</span>Coverage tripled around the August placing and peaked at the September Apsara Conference, and operating news carried most of the weight.</h2>
+  <p>Faraday&#39;s evidence pack holds 425 distinct headlines on Alibaba from January to November 2026, of which 352 came from named trade or business publishers. Monthly volume was in single or low double digits until July, rose to 67 in August with the June-quarter results and the placing, and peaked at 123 in September around the Apsara Conference, with a weighted score of 65.1. November, with the September-quarter results, held 79. <sup class="c"><a href="#s11">S11</a></sup></p>
+  <p>Operating themes dominated: in September 55.75 of the 65.1 weighted points were operating news, against 8.15 for share price and ratings coverage. The pattern is a company being covered for what it builds rather than for its stock, which fits a year in which capital spending, chips and regions were the story. <sup class="c"><a href="#s11">S11</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Alibaba" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity: weighted coverage of Alibaba, January to November 2026</h3>
+    <p>Distinct headlines per month in Faraday&#39;s evidence pack, weighted by source tier and split by theme. December is excluded as a partial month.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">12</td><td class="num">6.5</td><td class="num">4.1</td><td class="num">2.4</td><td class="num">0</td><td></td></tr><tr><td>2026-02</td><td class="num">7</td><td class="num">4.2</td><td class="num">2.4</td><td class="num">0</td><td class="num">1.8</td><td>Report that the three-year capex plan may rise to 480 billion yuan</td></tr><tr><td>2026-03</td><td class="num">9</td><td class="num">4.7</td><td class="num">4.7</td><td class="num">0</td><td class="num">0</td><td></td></tr><tr><td>2026-04</td><td class="num">19</td><td class="num">10.8</td><td class="num">8.75</td><td class="num">0.85</td><td class="num">1.2</td><td></td></tr><tr><td>2026-05</td><td class="num">11</td><td class="num">6.3</td><td class="num">3.85</td><td class="num">0.85</td><td class="num">1.6</td><td>March-quarter and fiscal-year results</td></tr><tr><td>2026-06</td><td class="num">15</td><td class="num">8.65</td><td class="num">6.6</td><td class="num">2.05</td><td class="num">0</td><td></td></tr><tr><td>2026-07</td><td class="num">20</td><td class="num">11.35</td><td class="num">9.9</td><td class="num">0.25</td><td class="num">1.2</td><td></td></tr><tr><td>2026-08</td><td class="num">67</td><td class="num">37.8</td><td class="num">27.65</td><td class="num">6.75</td><td class="num">3.4</td><td>June-quarter results and the HK$80 billion placing</td></tr><tr><td>2026-09</td><td class="num">123</td><td class="num">65.1</td><td class="num">55.75</td><td class="num">8.15</td><td class="num">1.2</td><td>Apsara Conference: Zhenwu V900 and the capacity target</td></tr><tr><td>2026-10</td><td class="num">63</td><td class="num">34.3</td><td class="num">28.6</td><td class="num">4.5</td><td class="num">1.2</td><td></td></tr><tr><td>2026-11</td><td class="num">79</td><td class="num">45</td><td class="num">36</td><td class="num">5.6</td><td class="num">3.4</td><td>September-quarter results</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S11, S1, S2, S3, S5, S6, S7. Method: Weights: issuer or partner release, SEC filing or newswire 1.0; named trade or business publisher 0.6; social, aggregator or stock-commentary site 0.25. Theme from the headline: operating (contracts, capacity, products, results), market (share price, ratings, analysts), other. Headlines are de-duplicated by title within each month.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">08 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Demand outruns chips, not customers.</b> The case assumes Alibaba can keep adding capacity. Wu concedes supply chain constraints will slow new capacity, and rising chip component prices already pushed up capital spending in the September quarter. If Zhenwu V900 volumes slip past the first quarter of 2027, growth would be capped by supply even with demand intact, and the incremental margin would carry a rising depreciation bill on spending already made.</p>
+  <p><b>Returns stall below the spending.</b> If segment growth falls back toward the 45% of the June quarter while capital expenditure stays near RMB50 billion a quarter, the estimated 13.6% incremental return would fall and free cash flow would stay negative. A 20% revenue shortfall at the current incremental margin would leave the segment margin near 12.4% (estimate).</p>
+  <p><b>The model layer keeps losing money.</b> AI Labs and Applications lost RMB10,503 million in adjusted EBITA in the September quarter. If those losses keep widening faster than cloud profits grow, the group&#39;s AI strategy becomes a transfer from cloud margins to consumer AI, and management&#39;s target of positive free cash flow would recede.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Alibaba Cloud is the strongest AI cloud franchise in China and is capacity-constrained rather than demand-constrained into 2027: buyers should secure capacity and chip roadmaps early, and the business should be judged on whether its 23.0% incremental margin holds while capital spending runs ahead of segment revenue.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Alibaba&#39;s chief executive says industry demand far outpaces its supply, and customers are already prepaying for cloud services. Buyers needing AI capacity in China or Southeast Asia should commit early, ask for delivery dates tied to specific regions such as the new Malaysian, Brazilian and European sites, and test whether Zhenwu-based instances, due for commercial release in the first quarter of 2027, can meet their model requirements. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>Each extra yuan of segment revenue earned 23.0% EBITA in the September quarter, but six-month capital expenditure was 108.0% of segment revenue and free cash flow an outflow of RMB79,142 million. The estimated 13.6% incremental pre-tax return is the number to track; management itself frames the test as return on invested capital and positive free cash flow. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Alibaba is pulling accelerators, interconnect and storage chips in-house through T-Head, and Wu expects margins to rise as proprietary chips replace purchased ones. Suppliers of commercial accelerators should expect a shrinking share of Alibaba&#39;s spending over time, while power, cooling and construction suppliers face a buyer adding regions in Brazil, Europe and Malaysia. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a></sup></p></div>
+  </div>
+  <p class="basis col">Segment revenue up 53% with external recurring revenue up 67%; AI-related product revenue roughly doubling in six months; segment EBITA margin up to 14.5%; six-month capital expenditure of RMB118,155 million against negative free cash flow, funded partly by a HK$80 billion placing. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">09 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Late February 2027, December-quarter results (est.)</span><div>Whether segment revenue growth holds above the 53% of the September quarter and the segment margin above 14.5%, and whether quarterly capital expenditure stays above RMB50 billion. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">First quarter of 2027, Zhenwu V900 and new supernode (est.)</span><div>Commercial release of the Zhenwu V900 and launch of the next-generation supernode, the test of how fast proprietary chips can replace purchased accelerators. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a></sup></div></li>
+    <li><span class="when">May 2027, fiscal 2027 results and annual report (est.)</span><div>Full-year capital expenditure against RMB126,063 million in fiscal 2026, any update to the three-year investment plan, and the year&#39;s free cash flow. <sup class="c"><a href="#s3">S3</a> <a href="#s4">S4</a> <a href="#s7">S7</a></sup></div></li>
+    <li><span class="when">By September 2027, European regions (est.)</span><div>Opening of the first Alibaba Cloud regions in Turkey, Finland and the Netherlands, announced to open within 12 months of the Apsara Conference. <sup class="c"><a href="#s8">S8</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm">Alibaba Group September quarter 2026 results announcement (Form 6-K exhibit 99.1)</a></td><td>2026-11-19</td><td><span class="tier v">VRF</span></td><td>Segment revenue and adjusted EBITA, AI-related product revenue, capital expenditure, cash flow, balance sheet</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1577552/000110465926099220/tm2623667d1_ex99-1.htm">Alibaba Group June quarter 2026 results announcement (Form 6-K exhibit 99.1)</a></td><td>2026-08-20</td><td><span class="tier v">VRF</span></td><td>June-quarter segment revenue and adjusted EBITA, capital expenditure, AI-related product revenue</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1577552/000110465926060224/tm2614494d1_ex99-1.htm">Alibaba Group March quarter 2026 and fiscal year results announcement (Form 6-K exhibit 99.1)</a></td><td>2026-05-13</td><td><span class="tier v">VRF</span></td><td>Fiscal 2026 capital expenditure, March-quarter cloud results, investment plan statement</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm">Alibaba Group annual report for the fiscal year ended March 31, 2026 (Form 20-F)</a></td><td>2026-05-20</td><td><span class="tier v">VRF</span></td><td>Data center locations and fiscal-year capital expenditure</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526365894/baba-ex99_1.htm">Alibaba Group completion of HK$80 billion placing of new shares (Form 6-K exhibit 99.1)</a></td><td>2026-08-26</td><td><span class="tier v">VRF</span></td><td>Placing size and use of proceeds</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.datacenterdynamics.com/en/news/alibaba-unveils-zhenwu-v900-says-cloud-capacity-will-hit-20gw-by-2032/">DatacenterDynamics: Alibaba unveils Zhenwu V900, says cloud capacity will hit 20GW by 2032</a></td><td>2026-09-22</td><td><span class="tier">SRC</span></td><td>Capacity target, chip claims, chief executive&#39;s comments on supply and margins</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.datacenterdynamics.com/en/news/alibaba-considers-increasing-ai-data-center-capex-spend-to-69bn-over-three-years-report/">DatacenterDynamics: Alibaba considers increasing AI data center capex spend to $69bn over three years</a></td><td>2026-02-02</td><td><span class="tier">SRC</span></td><td>The three-year investment plan and the reported possible increase</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://w.media/alibaba-cloud-to-open-cloud-regions-in-turkey-finland-and-netherlands/">W.Media: Alibaba Cloud to open cloud regions in Turkey, Finland and Netherlands</a></td><td>2026-09-30</td><td><span class="tier">SRC</span></td><td>New European and Middle East regions</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://w.media/alibaba-cloud-opens-sixth-data-center-in-malaysia/">W.Media: Alibaba Cloud opens sixth data center in Malaysia</a></td><td>2026-11-20</td><td><span class="tier">SRC</span></td><td>Malaysian expansion</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://w.media/alibaba-clouds-first-south-american-region-goes-online-in-brazil/">W.Media: Alibaba Cloud&#39;s first South American region goes online in Brazil</a></td><td>2026-08-28</td><td><span class="tier">SRC</span></td><td>Brazil region</td></tr>
+    <tr id="s11"><td>S11</td><td>Faraday evidence pack for Alibaba Group, weighted signal velocity</td><td>2026-12-04</td><td><span class="tier v">VRF</span></td><td>Monthly weighted coverage by tier and theme</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm">CoreWeave third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-10</td><td><span class="tier v">VRF</span></td><td>Peer: revenue, operating income</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm">Microsoft first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Peer: Azure revenue and growth</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm">Amazon third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>Peer: AWS revenue and growth</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm">Alphabet third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Peer: Google Cloud revenue and growth</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm">Oracle first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-10</td><td><span class="tier v">VRF</span></td><td>Peer: cloud infrastructure revenue and growth</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm">Nebius third quarter 2026 results release (Form 6-K exhibit 99.1)</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>Peer: revenue and adjusted EBITDA</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>17</b><span>sources cited</span></div>
+    <div><b>12</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>425</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">23.0% = (8838 - 4000) / (60973 - 39914) (inputs: 8,838 S1, 4,000 S1, 60,973 S1, 39,914 S1); 21.4% = (5628 - 2419) / (48437 - 33418) (inputs: 5,628 S2, 2,419 S2, 48,437 S2, 33,418 S2); 22.3% = ((5628 + 8838) - (2419 + 4000)) / ((48437 + 60973) - (33418 + 39914)) (inputs: 5,628 S2, 8,838 S1, 2,419 S2, 4,000 S1, 48,437 S2, 60,973 S1, 33,418 S2, 39,914 S1); 10.0% = 4000 / 39914 (inputs: 4,000 S1, 39,914 S1); 11.6% = 5628 / 48437 (inputs: 5,628 S2, 48,437 S2); 18.6% = 50477 / 271519 (inputs: RMB50,477 million S1, 271,519 S1); 21.9% = 118155 / 540472 (inputs: RMB118,155 million S1, RMB540,472 million S1); 14.2% = 70177 / (247652 + 247795) (inputs: RMB70,177 million S1, 247,652 S2, 247,795 S1); 82.8% = 50477 / 60973 (inputs: RMB50,477 million S1, 60,973 S1); 108.0% = 118155 / (48437 + 60973) (inputs: RMB118,155 million S1, 48,437 S2, 60,973 S1); 13.6% = ((5628 + 8838) - (2419 + 4000)) * 2 / 118155 (inputs: 5,628 S2, 8,838 S1, 2,419 S2, 4,000 S1, RMB118,155 million S1); 16.5% = ((90805 - 77415) + (11033 - 4885)) / 118155 (inputs: 90,805 S1, 77,415 S1, 11,033 S1, 4,885 S1, RMB118,155 million S1); 29.4% = 2673 / 9094 (inputs: US$2,673 million S1, US$9,094 million S1); 25.6% = 1824 / 7139 (inputs: US$1,824 million S2, US$7,139 million S2); 64.3% = (126063 + 118155) / 380000 (inputs: RMB126,063 million S3, RMB118,155 million S1, 380 billion S7); 168.2% = (3661 - 1365) / 1365 (inputs: 3,661 S12, 1,365 S12); 12.4% = (8838 - 0.2 * 60973 * (8838 - 4000) / (60973 - 39914)) / (0.8 * 60973) (inputs: 8,838 S1, 4,000 S1, 60,973 S1, 39,914 S1); 15.3% = (8838 + 0.1 * 60973 * (8838 - 4000) / (60973 - 39914)) / (1.1 * 60973) (inputs: 8,838 S1, 4,000 S1, 60,973 S1, 39,914 S1); $980.8 million = 980.8 (inputs: 980.8 S17); $465.8 million = 465.8 (inputs: 465.8 S17); $207 million = 207 (inputs: 207 S12); $3,661 million = 3661 (inputs: 3,661 S12); $1,365 million = 1365 (inputs: 1,365 S12); $33,165 million = 33165 (inputs: $33,165 S13); HK$79,785 million = 47871 + 31914 (inputs: HK$47,871 million S5, HK$31,914 million S5).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_ffccc52b393d6a9b","title":"Alibaba Group: China's largest AI cloud, and the capital it consumes","subtitle":"AI Cloud and Compute Services grew 53% in the September quarter at a 14.5% EBITA margin, while capital spending ran ahead of the segment's revenue and free cash flow stayed negative.","punchline":"Alibaba Cloud is adding AI customers faster than it can add capacity, so buyers in China and Asia should lock in capacity and chip roadmaps now, while investors judge the build by return on capital, not growth.","tier":"standard","as_of":"2026-12-04","byline":"Faraday Intelligence","thesis":"Alibaba's cloud has turned AI demand into profit growth: AI Cloud and Compute Services revenue rose 53% in the September quarter and each extra yuan of segment revenue earned 23.0% EBITA. The cost is capital. Over six months group capital spending exceeded the segment's revenue, free cash flow was an outflow, and a HK$80 billion share placing now funds the build. Whether returns keep pace with that spending is the question for the next year.","logo":null,"tiles":[{"value":"53%","label":"Year-over-year growth in AI Cloud and Compute Services revenue, quarter to September 2026, up from 45% in the June quarter","cites":["S1","S2"]},{"value":"23.0%","label":"Incremental adjusted EBITA margin of the segment, September quarter of 2026 against a year earlier (derived)","cites":["S1"]},{"value":"108.0%","label":"Group capital expenditure as a share of AI Cloud and Compute Services revenue, six months to September 2026 (derived)","cites":["S1","S2"]},{"value":"HK$80 billion","label":"Share placing completed in August 2026; all net proceeds go to computing infrastructure and AI data centers","cites":["S5"]}],"sections":[{"kicker":"Alibaba publishes no backlog. Its order book shows up as accelerating external cloud revenue, AI products that keep doubling, and customers paying ahead for capacity.","heading":"The demand evidence","paragraphs":[{"text":"Alibaba Cloud does not disclose contracted backlog, so the demand signal has to be read from revenue mix. In the quarter to September 2026, revenue from AI Cloud and Compute Services, the segment that since the June quarter combines Cloud Intelligence Group with the T-Head chip unit, rose 53% to RMB60,973 million (US$9,094 million). Revenue from external customers grew 64%, and recurring revenue from external customers, which excludes compute equipment sales, grew 67%. Growth was 45% in the June quarter, so the segment accelerated as it grew.","cites":["S1","S2"]},{"text":"The driver is AI. AI-related product revenue reached RMB17,918 million in the September quarter, up from RMB12,376 million in June and RMB8,971 million in March, and Alibaba says it has now grown at triple-digit rates for the thirteenth consecutive quarter. AI products were 29.4% of segment revenue in the September quarter against 25.6% in June, on the US dollar figures the company prints. Beyond training and inference workloads at AI labs, management names internet, automotive, embodied AI, financial services and biotechnology customers as expanding fastest.","cites":["S1","S2","S3"]},{"text":"Customers are also paying ahead. Free cash flow for the quarter was an outflow of RMB34,472 million, and Alibaba attributes the change to higher cloud infrastructure spending, partly offset by smaller losses in Taobao Instant Commerce and increased customer prepayments for cloud services. Deferred revenue and customer advances on the balance sheet rose from RMB77,415 million at the end of March to RMB90,805 million at the end of September, and non-current deferred revenue from RMB4,885 million to RMB11,033 million. The balance sheet does not split cloud from commerce, so this is an upper bound on cloud prepayments.","cites":["S1"]},{"text":"Independent recognition supports the share claim. Omdia ranked Alibaba Cloud first in China's AI cloud market with a 38.1% share, and Gartner's 2026 Magic Quadrant for Strategic Cloud Platform Services named it a Leader, the first and only Asia-Pacific provider to receive that placement. Chief executive Eddie Wu told the Apsara Conference that the industry's mid-to-long-term demand far outpaces the company's supply capabilities, which is the language of a capacity-constrained seller rather than a price-cutting one.","cites":["S1","S2","S6"]}]},{"kicker":"Group revenue rose 10% and adjusted EBITA 260% in the September quarter, but capital spending of RMB50,477 million left free cash flow deeply negative.","heading":"The numbers","paragraphs":[{"text":"Group revenue in the September quarter was RMB271,519 million (US$40,498 million), up 10%. Income from operations rose 443% to RMB29,116 million and adjusted EBITA rose 260% to RMB32,636 million, mainly because losses in Taobao Instant Commerce narrowed and the cloud business improved. Net income of RMB64,420 million was inflated by investment gains; non-GAAP net income was RMB19,909 million, up 92%.","cites":["S1"]},{"text":"Within that, AI Cloud and Compute Services earned adjusted EBITA of RMB8,838 million (US$1,318 million), up 121% from RMB4,000 million a year earlier. The segment margin rose to 14.5% from 10.0% a year earlier and 11.6% in the June quarter. In the June quarter segment revenue was RMB48,437 million, up 45%, and adjusted EBITA RMB5,628 million, up 133%. The AI Labs and Applications segment, which holds the Qwen models and consumer apps, lost RMB10,503 million in adjusted EBITA in the September quarter, against a loss of RMB3,435 million a year earlier, partly on higher inference cost for the Qwen app.","cites":["S1","S2"]},{"text":"Capital expenditure in the September quarter was RMB50,477 million (US$7,529 million), up 60%, after RMB67,678 million in the June quarter, up 75%. Alibaba gives the reasons as faster scaling of compute capacity, higher prices for a broad range of chip components, more CPU capacity for expected AI agent adoption, and the timing of procurement. In the six months to September capital expenditure totalled RMB118,155 million against RMB70,177 million a year earlier, after RMB126,063 million in the full fiscal year to March 2026.","cites":["S1","S2","S3"]},{"text":"Cash flow carries the strain. Operating cash flow was RMB38,635 million in the six months, up 26%, while free cash flow was an outflow of RMB79,142 million against an outflow of RMB40,655 million a year earlier. Net property and equipment rose from RMB282,699 million to RMB338,907 million in six months. Cash and other liquid investments were still RMB487,929 million (US$72,776 million) at the end of September, so the build is funded from a large balance sheet, new equity and bank debt rather than from current cash generation.","cites":["S1"]}]},{"kicker":"The increments pay, but at cloud rather than chip-foundry margins, and capital spending now exceeds the revenue of the segment it serves.","heading":"Unit economics: a 23.0% incremental margin against a capital bill larger than segment revenue","paragraphs":[{"text":"On Alibaba's own segment numbers, AI Cloud and Compute Services added RMB21,059 million of quarterly revenue and RMB4,838 million of adjusted EBITA between the September quarters of 2025 and 2026, an incremental margin of 23.0%. The June quarter gives 21.4%, and the two quarters together 22.3%. The incremental margin is well above the blended segment margin of 14.5%, which is why the blended margin keeps rising. Six months of data is a short record, but the increment has stayed above a fifth of new revenue in both quarters since the segment was formed.","cites":["S1","S2"]},{"text":"Capital intensity is the other side. Group capital expenditure was 18.6% of group revenue in the September quarter and 21.9% over six months, against 14.2% in the same six months of 2025. Measured against the segment it mostly serves, the picture is starker: six-month capital expenditure was 108.0% of AI Cloud and Compute Services revenue, and the September quarter alone 82.8%. Alibaba lists computer equipment and data center construction for the cloud business first among the uses of its capital expenditure, but the total also covers its mobile platforms, logistics infrastructure and office campuses, so these ratios overstate the cloud-only figure.","cites":["S1","S2"]},{"text":"A simple same-period return test: the rise in segment adjusted EBITA between the first halves of fiscal 2026 and fiscal 2027, annualised, divided by six months of capital expenditure, gives an incremental pre-tax return of about 13.6% (estimate). That is positive and rising, but it is a return on the first wave of spending; spending this recent is unlikely to be fully in service yet, so in Faraday's judgement depreciation will rise ahead of the revenue it supports. Chief financial officer Toby Xu frames the test the same way, promising disciplined AI investment focused on return on invested capital while targeting positive free cash flow.","cites":["S1","S2"]},{"text":"Customers fund only a slice. The rise in deferred revenue and customer advances, current and non-current, equals 16.5% of six-month capital expenditure, and it includes commerce advances. The larger new funding is external: net bank borrowings rose by RMB13,817 million in six months, and the August placing raised HK$80 billion, with net proceeds of HK$79,785 million earmarked about 60% for global computing infrastructure and about 40% for hyperscale AI data centers and cloud upgrades.","cites":["S1","S5"]},{"text":"Set against the plan, reported spending is moving fast. Alibaba committed in early 2025 to invest 380 billion yuan in cloud and AI infrastructure over three years, by February 2028, and in February 2026 Chinese media reported it was considering raising that to 480 billion yuan; the company's March-quarter results only say it recently announced a plan to invest in cloud and AI infrastructure. Reported capital expenditure for fiscal 2026 plus the first half of fiscal 2027 already equals 64.3% of the 380 billion yuan figure. That comparison is Faraday arithmetic; group capital expenditure is a broader measure than the plan.","cites":["S1","S3","S7"]}]},{"kicker":"Alibaba is the rare cloud that designs its own accelerators, networking and storage chips, and it is spreading that stack into new regions.","heading":"Capacity and the value chain","paragraphs":[{"text":"T-Head, now inside the cloud segment, designs the Zhenwu accelerators. The Zhenwu M890 supernode instance launched in August as China's first supernode architecture able to run inference for models with more than two trillion parameters. The next-generation Zhenwu V900, unveiled at the Apsara Conference in September, is scheduled for commercial release in the first quarter of 2027, together with a supernode product that combines it with Alibaba's own interconnect, networking and storage chips. Wu claimed the V900 can be linked in clusters of up to 500,000; none of the performance claims has been independently verified.","cites":["S1","S6"]},{"text":"The chips matter for margins as much as for supply. Wu told analysts in August that he expects profit and gross margins to rise as proprietary chips replace commercially procured ones in Alibaba's data centers. Rising chip component prices were one of the reasons capital expenditure jumped in the September quarter, so in-house silicon is also a hedge on cost, not only on supply.","cites":["S1","S6"]},{"text":"The physical footprint is wide and growing. The fiscal 2026 annual report lists data centers in fourteen locations, from the Chinese mainland and Hong Kong through Indonesia, Malaysia, Thailand, the Philippines, Singapore, the UAE, Germany, the UK, Japan, South Korea and Mexico to the United States. Since then Alibaba Cloud has brought its first South American region online in Brazil, announced first regions in Turkey, Finland and the Netherlands to open within 12 months, and added a sixth data center in Malaysia.","cites":["S4","S8","S9","S10"]},{"text":"At the Apsara Conference Alibaba also set a target of more than 20 gigawatts of cloud capacity by 2032. That is an announced ambition, not a funded plan: it sits outside the filings, Wu conceded that supply chain constraints will affect how quickly capacity comes online, and it should be read alongside the reported capital expenditure above rather than added to it.","cites":["S6"]}]},{"kicker":"The hyperscale cloud layer is where the profit sits today; the model layer above it is losing money to buy compute.","heading":"The wallet: what each layer earns","paragraphs":[{"text":"Inside Alibaba the profit pool is lopsided. AI Cloud and Compute Services earned RMB8,838 million of adjusted EBITA in the September quarter, while AI Labs and Applications lost RMB10,503 million, so the group's own model and consumer AI businesses consumed more than the cloud earned. Some of that loss is cloud revenue: AI labs are among the training and inference customers, and internal customers made up about RMB14 billion of the RMB61 billion segment total in the company's rounded table.","cites":["S1"]},{"text":"Among dedicated GPU clouds the profits are thinner. CoreWeave earned $207 million of operating income on $3,661 million of revenue in its third quarter, a 6% operating margin, and Nebius reported adjusted EBITDA of $465.8 million on revenue up 571%. Full-stack clouds with their own software and silicon, Alibaba among them, are converting AI demand into profit at higher margins than rented-accelerator models.","cites":["S1","S12","S17"]}]},{"kicker":"Grouped as GPU clouds (passive) and full-stack hyperscale clouds (active/system), Alibaba's cloud is growing faster than AWS and Azure but slower than Google Cloud and Oracle.","heading":"Against the peer set","paragraphs":[{"text":"In the latest reported quarters, Alibaba's 53% segment growth compares with 39% for AWS, 48% for Azure, 103% for Google Cloud and 121% for Oracle's cloud infrastructure. CoreWeave grew 168.2% and Nebius 571% from smaller bases. In dollars Alibaba's segment, at US$9,094 million for the quarter, is far smaller than AWS at $46.0 billion and larger only than Oracle's cloud infrastructure among the hyperscale clouds, and it is the only one in the set selling mainly into China.","cites":["S1","S12","S13","S14","S15","S16","S17"]}]},{"kicker":"Coverage tripled around the August placing and peaked at the September Apsara Conference, and operating news carried most of the weight.","heading":"Market dynamics","paragraphs":[{"text":"Faraday's evidence pack holds 425 distinct headlines on Alibaba from January to November 2026, of which 352 came from named trade or business publishers. Monthly volume was in single or low double digits until July, rose to 67 in August with the June-quarter results and the placing, and peaked at 123 in September around the Apsara Conference, with a weighted score of 65.1. November, with the September-quarter results, held 79.","cites":["S11"]},{"text":"Operating themes dominated: in September 55.75 of the 65.1 weighted points were operating news, against 8.15 for share price and ratings coverage. The pattern is a company being covered for what it builds rather than for its stock, which fits a year in which capital spending, chips and regions were the story.","cites":["S11"]}]}],"figures":[{"type":"financials","title":"AI Cloud and Compute Services: revenue and adjusted EBITA","caption":"Quarterly segment revenue and adjusted EBITA, RMB million, on the segment structure Alibaba adopted in the June quarter of 2026 (Cloud Intelligence Group plus T-Head), with prior-year quarters as recast by the company.","labels":{"series":{"sales":"Segment revenue","net_income":"Segment adjusted EBITA"},"margin":"adjusted EBITA margin"},"cites":["S1","S2"],"rows":[{"period":"Jun Q 2025","sales":33418,"net_income":2419},{"period":"Sep Q 2025","sales":39914,"net_income":4000},{"period":"Jun Q 2026","sales":48437,"net_income":5628},{"period":"Sep Q 2026","sales":60973,"net_income":8838}]},{"type":"unit_economics_bridge","title":"From margin to capital: the Alibaba Cloud unit economics bridge","caption":"Left: segment adjusted EBITA margin a year earlier, on the increment and blended, September quarters. Centre: six-month group capital expenditure against operating cash flow and net new bank borrowing. Right: September-quarter segment EBITA under three scenarios (estimates).","method":"Segment revenue and adjusted EBITA from the September and June quarter results announcements; capital expenditure, operating cash flow and bank borrowings from the September-quarter announcement (RMB million). Net new bank borrowing is current plus non-current bank borrowings at the end of September less the same at the end of March. Scenarios move segment EBITA at the September-quarter incremental margin of 23.0%.","labels":{"funding":"Operating cash flow and net new bank borrowing, six months to September 2026","series":{"sales":"Segment revenue","net_income":"Segment adjusted EBITA"},"margin":"adjusted EBITA margin"},"cites":["S1","S2"],"rows":[{"panel":"margin","label":"Sep Q 2025, base","value":"10.0%","kind":"derived"},{"panel":"margin","label":"Year-over-year increment","value":"23.0%","kind":"derived"},{"panel":"margin","label":"Sep Q 2026, blended","value":"14.5%","kind":"reported"},{"panel":"capital","role":"capex","label":"Capital expenditure, six months","value":"RMB118,155 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Net cash provided by operating activities, six months","value":"RMB38,635 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Net new bank borrowing, six months","value":"RMB13,817 million","kind":"derived"},{"panel":"absorption","label":"Sep Q 2026, actual","sales":"RMB60,973 million","net_income":"RMB8,838 million","margin":"14.5%","kind":"reported"}]},{"type":"where_they_play","title":"Where Alibaba sits in an AI data center","caption":"Alibaba designs the accelerators and much of the networking and storage silicon through T-Head, builds and operates the data centers, and rents the result as cloud services. Power and cooling plant come from suppliers.","cites":["S1","S4","S5","S6"],"rows":[{"area":"compute","role":"plays","label":"Zhenwu AI accelerators and supernode systems","note":"Designed by T-Head; Zhenwu V900 commercial release scheduled for the first quarter of 2027."},{"area":"rack_row","role":"plays","label":"Supernode racks combining accelerators with in-house interconnect and networking chips","note":"Zhenwu M890 supernode instance launched in August 2026."},{"area":"storage","role":"plays","label":"Proprietary storage chips and cloud storage services","note":"Storage and databases are upgraded with placing proceeds."},{"area":"building_shell","role":"plays","label":"Data center construction and operation","note":"Data centers in fourteen locations listed in the fiscal 2026 annual report, with new regions since."},{"area":"power_train","role":"adjacent","label":"Power and electrical plant","note":"Supplied by others; supply chain constraints may slow new capacity."},{"area":"cooling","role":"adjacent","label":"Cooling","note":"Supplied by others."}]},{"type":"profit_pool","title":"Where the profit sits, and what AI inference demand changes","caption":"Latest reported quarter. In this briefing the passive layer is GPU clouds that rent dedicated accelerator capacity, active/system is full-stack hyperscale clouds, and compute is the AI model labs and applications that buy compute. Currencies differ.","method":"Figures from each company's results release: Alibaba for the quarter ended September 2026 (segment adjusted EBITA), CoreWeave and Nebius for their third quarters of 2026.","labels":{"layers":{"passive":"GPU clouds renting accelerator capacity","active_system":"Full-stack hyperscale clouds","compute":"AI model labs and applications"},"shift":"AI inference and agent demand"},"cites":["S1","S12","S17"],"rows":[{"layer":"passive","item":"CoreWeave, quarter operating income","value":"$207 million","unit":"USD","kind":"reported","cpo_effect":"Revenue $3,661 million against $1,365 million a year earlier; operating margin 6%"},{"layer":"passive","item":"Nebius, quarter adjusted EBITDA","value":"$465.8 million","unit":"USD","kind":"reported","cpo_effect":"Revenue up 571% to $980.8 million"},{"layer":"active_system","item":"Alibaba AI Cloud and Compute Services, quarter adjusted EBITA","value":"RMB8,838 million","unit":"CNY","kind":"reported","cpo_effect":"Up 121%; incremental margin 23.0% as AI-related product revenue grew"},{"layer":"compute","item":"Alibaba AI Labs and Applications, quarter adjusted EBITA","value":"RMB(10,503) million","unit":"CNY","kind":"reported","cpo_effect":"Loss widened from RMB(3,435) million, partly on higher Qwen app inference cost"}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter. Layers: passive here means GPU clouds that rent dedicated accelerator capacity; active/system means full-stack hyperscale clouds. Growth is year over year in each company's reporting currency, as reported; segments and fiscal periods differ, so the comparison is not like for like.","method":"Reported growth throughout. CoreWeave growth is Faraday arithmetic on its reported revenue. Oracle's quarter ends in August 2026; the others end in September.","labels":{"layers":{"passive":"GPU clouds","active_system":"Full-stack hyperscale clouds"}},"cites":["S1","S12","S13","S14","S15","S16","S17"],"rows":[{"company":"Alibaba","segment":"AI Cloud and Compute Services","layer":"active_system","currency":"CNY","growth":53,"growth_basis":"reported","revenue":"US$9,094 million","note":"External customers up 64%"},{"company":"Amazon","segment":"AWS","layer":"active_system","currency":"USD","growth":39,"growth_basis":"reported","revenue":"$46.0 billion"},{"company":"Microsoft","segment":"Azure","layer":"active_system","currency":"USD","growth":48,"growth_basis":"reported","revenue":"$33,165 million"},{"company":"Alphabet","segment":"Google Cloud","layer":"active_system","currency":"USD","growth":103,"growth_basis":"reported","revenue":"$30.7 billion"},{"company":"Oracle","segment":"Cloud infrastructure","layer":"active_system","currency":"USD","growth":121,"growth_basis":"reported","revenue":"$7.4 billion"},{"company":"CoreWeave","segment":"Whole company","layer":"passive","currency":"USD","growth":168.2,"growth_basis":"reported","revenue":"$3,661 million"},{"company":"Nebius","segment":"Whole company","layer":"passive","currency":"USD","growth":571,"growth_basis":"reported","revenue":"$980.8 million"}]},{"type":"agreements_timeline","title":"Capacity, chip and capital moves, 2026","caption":"Each row starts in the month Alibaba or the reporting publisher disclosed it. Values are as disclosed; the capacity target and the larger capex plan are ambitions or reports, not reported spending.","cites":["S1","S5","S6","S7","S8","S9","S10"],"rows":[{"who":"Three-year cloud and AI infrastructure plan","date":"2026-02","value":"Reported consideration of 480 billion yuan","note":"Media report citing an insider; the plan stated in early 2025 was 380 billion yuan","start":null,"end":null,"kind":"capital"},{"who":"Brazil cloud region","date":"2026-08","value":"First South American region online","note":"Local cloud infrastructure for South American customers","start":null,"end":null,"kind":"capacity"},{"who":"Hong Kong share placing","date":"2026-08","value":"HK$80 billion","note":"Net proceeds about 60% to global computing infrastructure, about 40% to hyperscale AI data centers","start":null,"end":null,"kind":"capital"},{"who":"Zhenwu V900 accelerator and 20 gigawatt capacity target","date":"2026-09","value":"Unveiled at the Apsara Conference","note":"Commercial release scheduled for the first quarter of 2027; capacity target set for 2032","start":null,"end":null,"kind":"product"},{"who":"Turkey, Finland and Netherlands cloud regions","date":"2026-09","value":"First regions announced","note":"To open over the next 12 months","start":null,"end":null,"kind":"capacity"},{"who":"Johor, Malaysia data center","date":"2026-11","value":"Sixth Malaysian data center","note":"Third facility in the Johor region","start":null,"end":null,"kind":"capacity"}]},{"type":"signal_velocity","title":"Signal velocity: weighted coverage of Alibaba, January to November 2026","caption":"Distinct headlines per month in Faraday's evidence pack, weighted by source tier and split by theme. December is excluded as a partial month.","method":"Weights: issuer or partner release, SEC filing or newswire 1.0; named trade or business publisher 0.6; social, aggregator or stock-commentary site 0.25. Theme from the headline: operating (contracts, capacity, products, results), market (share price, ratings, analysts), other. Headlines are de-duplicated by title within each month.","cites":["S11","S1","S2","S3","S5","S6","S7"],"rows":[{"month":"2026-01","raw":12,"weighted":6.5,"by_theme":{"operating":4.1,"market":2.4,"other":0}},{"month":"2026-02","raw":7,"weighted":4.2,"by_theme":{"operating":2.4,"market":0,"other":1.8},"event":"Report that the three-year capex plan may rise to 480 billion yuan"},{"month":"2026-03","raw":9,"weighted":4.7,"by_theme":{"operating":4.7,"market":0,"other":0}},{"month":"2026-04","raw":19,"weighted":10.8,"by_theme":{"operating":8.75,"market":0.85,"other":1.2}},{"month":"2026-05","raw":11,"weighted":6.3,"by_theme":{"operating":3.85,"market":0.85,"other":1.6},"event":"March-quarter and fiscal-year results"},{"month":"2026-06","raw":15,"weighted":8.65,"by_theme":{"operating":6.6,"market":2.05,"other":0}},{"month":"2026-07","raw":20,"weighted":11.35,"by_theme":{"operating":9.9,"market":0.25,"other":1.2}},{"month":"2026-08","raw":67,"weighted":37.8,"by_theme":{"operating":27.65,"market":6.75,"other":3.4},"event":"June-quarter results and the HK$80 billion placing"},{"month":"2026-09","raw":123,"weighted":65.1,"by_theme":{"operating":55.75,"market":8.15,"other":1.2},"event":"Apsara Conference: Zhenwu V900 and the capacity target"},{"month":"2026-10","raw":63,"weighted":34.3,"by_theme":{"operating":28.6,"market":4.5,"other":1.2}},{"month":"2026-11","raw":79,"weighted":45,"by_theme":{"operating":36,"market":5.6,"other":3.4},"event":"September-quarter results"}]}],"take":{"position":"We think Alibaba Cloud is the strongest AI cloud franchise in China and is capacity-constrained rather than demand-constrained into 2027: buyers should secure capacity and chip roadmaps early, and the business should be judged on whether its 23.0% incremental margin holds while capital spending runs ahead of segment revenue.","basis":"Segment revenue up 53% with external recurring revenue up 67%; AI-related product revenue roughly doubling in six months; segment EBITA margin up to 14.5%; six-month capital expenditure of RMB118,155 million against negative free cash flow, funded partly by a HK$80 billion placing. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Alibaba's chief executive says industry demand far outpaces its supply, and customers are already prepaying for cloud services. Buyers needing AI capacity in China or Southeast Asia should commit early, ask for delivery dates tied to specific regions such as the new Malaysian, Brazilian and European sites, and test whether Zhenwu-based instances, due for commercial release in the first quarter of 2027, can meet their model requirements.","cites":["S1","S6","S8","S9","S10"]},{"persona":"institutional_investors","implication":"Each extra yuan of segment revenue earned 23.0% EBITA in the September quarter, but six-month capital expenditure was 108.0% of segment revenue and free cash flow an outflow of RMB79,142 million. The estimated 13.6% incremental pre-tax return is the number to track; management itself frames the test as return on invested capital and positive free cash flow.","cites":["S1","S2"]},{"persona":"competing_vendors","implication":"Alibaba is pulling accelerators, interconnect and storage chips in-house through T-Head, and Wu expects margins to rise as proprietary chips replace purchased ones. Suppliers of commercial accelerators should expect a shrinking share of Alibaba's spending over time, while power, cooling and construction suppliers face a buyer adding regions in Brazil, Europe and Malaysia.","cites":["S1","S6","S8","S9","S10"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental segment adjusted EBITA margin, September quarter of 2026 against the September quarter of 2025","value":"23.0%","kind":"derived","formula":"(8,838 - 4,000) / (60,973 - 39,914), RMB million","cites":["S1"]},{"key":"incremental_margin","label":"Incremental segment adjusted EBITA margin, June quarter of 2026 against the June quarter of 2025","value":"21.4%","kind":"derived","formula":"(5,628 - 2,419) / (48,437 - 33,418)","cites":["S2"]},{"key":"incremental_margin","label":"Incremental segment adjusted EBITA margin, six months to September 2026 against the same period of 2025","value":"22.3%","kind":"derived","formula":"((5,628 + 8,838) - (2,419 + 4,000)) / ((48,437 + 60,973) - (33,418 + 39,914))","cites":["S1","S2"]},{"key":"capex_to_sales","label":"Group capital expenditure to group revenue, September quarter of 2026","value":"18.6%","kind":"derived","formula":"50,477 / 271,519","cites":["S1"]},{"key":"capex_to_sales","label":"Group capital expenditure to group revenue, six months to September 2026 (14.2% a year earlier)","value":"21.9%","kind":"derived","formula":"118,155 / 540,472; 70,177 / (247,652 + 247,795) in 2025","cites":["S1","S2"]},{"key":"capex_to_sales","label":"Group capital expenditure to AI Cloud and Compute Services revenue, six months to September 2026","value":"108.0%","kind":"derived","formula":"118,155 / (48,437 + 60,973)","cites":["S1","S2"]},{"key":"incremental_roic","label":"Incremental pre-tax return: annualised rise in six-month segment adjusted EBITA over six-month group capital expenditure","value":"13.6%","kind":"estimate","formula":"((5,628 + 8,838) - (2,419 + 4,000)) x 2 / 118,155","cites":["S1","S2"]},{"key":"customer_funding","label":"Rise in deferred revenue and customer advances, current and non-current, to six-month capital expenditure (includes commerce advances)","value":"16.5%","kind":"derived","formula":"((90,805 - 77,415) + (11,033 - 4,885)) / 118,155","cites":["S1"]},{"key":"other","label":"AI-related product revenue as a share of segment revenue, September quarter of 2026 (25.6% in the June quarter)","value":"29.4%","kind":"derived","formula":"US$2,673 million / US$9,094 million; US$1,824 million / US$7,139 million in June","cites":["S1","S2"]},{"key":"other","label":"Reported capital expenditure, fiscal 2026 plus the first half of fiscal 2027, as a share of the 380 billion yuan three-year plan","value":"64.3%","kind":"derived","formula":"(126,063 + 118,155) / 380,000, RMB million","cites":["S1","S3","S7"]}],"absorption":[{"scenario":"September-quarter segment revenue -10%, EBITA falls at the 23.0% incremental margin","sales":"RMB54,875.7 million","net_income":"RMB7,437.2 million","margin":"13.6% (est.)","kind":"estimate"},{"scenario":"September-quarter segment revenue -20%, EBITA falls at the same margin","sales":"RMB48,778.4 million","net_income":"RMB6,036.5 million","margin":"12.4% (est.)","kind":"estimate"},{"scenario":"September-quarter segment revenue +10%, EBITA rises at the same margin","sales":"RMB67,070.3 million","net_income":"RMB10,238.8 million","margin":"15.3% (est.)","kind":"estimate"}],"verdict":"On Alibaba's own segment numbers the AI cloud pays at the margin: a 23.0% incremental adjusted EBITA margin in the September quarter, a blended margin up to 14.5%, and an estimated incremental pre-tax return of about 13.6% on six months of capital spending. The strain is capital intensity: group capital expenditure was 108.0% of segment revenue over six months, customer advances covered at most 16.5% of it, and the rest came from operating cash, bank debt and a HK$80 billion placing. A 10% fall in segment revenue at the same incremental margin would cut the segment margin to about 13.6% (estimate). No cost of capital appears in the sources, so this briefing makes no value-creation claim beyond the reported returns.","cites":["S1","S2","S3","S5","S7"]},"change_view":[{"title":"Demand outruns chips, not customers","text":"The case assumes Alibaba can keep adding capacity. Wu concedes supply chain constraints will slow new capacity, and rising chip component prices already pushed up capital spending in the September quarter. If Zhenwu V900 volumes slip past the first quarter of 2027, growth would be capped by supply even with demand intact, and the incremental margin would carry a rising depreciation bill on spending already made."},{"title":"Returns stall below the spending","text":"If segment growth falls back toward the 45% of the June quarter while capital expenditure stays near RMB50 billion a quarter, the estimated 13.6% incremental return would fall and free cash flow would stay negative. A 20% revenue shortfall at the current incremental margin would leave the segment margin near 12.4% (estimate)."},{"title":"The model layer keeps losing money","text":"AI Labs and Applications lost RMB10,503 million in adjusted EBITA in the September quarter. If those losses keep widening faster than cloud profits grow, the group's AI strategy becomes a transfer from cloud margins to consumer AI, and management's target of positive free cash flow would recede."}],"watch":[{"when":"Late February 2027, December-quarter results","date":"2027-02-26","estimated":true,"trigger":"Whether segment revenue growth holds above the 53% of the September quarter and the segment margin above 14.5%, and whether quarterly capital expenditure stays above RMB50 billion.","cites":["S1"]},{"when":"First quarter of 2027, Zhenwu V900 and new supernode","date":"2027-03-31","estimated":true,"trigger":"Commercial release of the Zhenwu V900 and launch of the next-generation supernode, the test of how fast proprietary chips can replace purchased accelerators.","cites":["S1","S6"]},{"when":"May 2027, fiscal 2027 results and annual report","date":"2027-05-20","estimated":true,"trigger":"Full-year capital expenditure against RMB126,063 million in fiscal 2026, any update to the three-year investment plan, and the year's free cash flow.","cites":["S3","S4","S7"]},{"when":"By September 2027, European regions","date":"2027-09-30","estimated":true,"trigger":"Opening of the first Alibaba Cloud regions in Turkey, Finland and the Netherlands, announced to open within 12 months of the Apsara Conference.","cites":["S8"]}],"sources":[{"id":"S1","title":"Alibaba Group September quarter 2026 results announcement (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm","date":"2026-11-19","tier":"VRF","used_for":"Segment revenue and adjusted EBITA, AI-related product revenue, capital expenditure, cash flow, balance sheet"},{"id":"S2","title":"Alibaba Group June quarter 2026 results announcement (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1577552/000110465926099220/tm2623667d1_ex99-1.htm","date":"2026-08-20","tier":"VRF","used_for":"June-quarter segment revenue and adjusted EBITA, capital expenditure, AI-related product revenue"},{"id":"S3","title":"Alibaba Group March quarter 2026 and fiscal year results announcement (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1577552/000110465926060224/tm2614494d1_ex99-1.htm","date":"2026-05-13","tier":"VRF","used_for":"Fiscal 2026 capital expenditure, March-quarter cloud results, investment plan statement"},{"id":"S4","title":"Alibaba Group annual report for the fiscal year ended March 31, 2026 (Form 20-F)","url":"https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm","date":"2026-05-20","tier":"VRF","used_for":"Data center locations and fiscal-year capital expenditure"},{"id":"S5","title":"Alibaba Group completion of HK$80 billion placing of new shares (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1577552/000119312526365894/baba-ex99_1.htm","date":"2026-08-26","tier":"VRF","used_for":"Placing size and use of proceeds"},{"id":"S6","title":"DatacenterDynamics: Alibaba unveils Zhenwu V900, says cloud capacity will hit 20GW by 2032","url":"https://www.datacenterdynamics.com/en/news/alibaba-unveils-zhenwu-v900-says-cloud-capacity-will-hit-20gw-by-2032/","date":"2026-09-22","tier":"SRC","used_for":"Capacity target, chip claims, chief executive's comments on supply and margins"},{"id":"S7","title":"DatacenterDynamics: Alibaba considers increasing AI data center capex spend to $69bn over three years","url":"https://www.datacenterdynamics.com/en/news/alibaba-considers-increasing-ai-data-center-capex-spend-to-69bn-over-three-years-report/","date":"2026-02-02","tier":"SRC","used_for":"The three-year investment plan and the reported possible increase"},{"id":"S8","title":"W.Media: Alibaba Cloud to open cloud regions in Turkey, Finland and Netherlands","url":"https://w.media/alibaba-cloud-to-open-cloud-regions-in-turkey-finland-and-netherlands/","date":"2026-09-30","tier":"SRC","used_for":"New European and Middle East regions"},{"id":"S9","title":"W.Media: Alibaba Cloud opens sixth data center in Malaysia","url":"https://w.media/alibaba-cloud-opens-sixth-data-center-in-malaysia/","date":"2026-11-20","tier":"SRC","used_for":"Malaysian expansion"},{"id":"S10","title":"W.Media: Alibaba Cloud's first South American region goes online in Brazil","url":"https://w.media/alibaba-clouds-first-south-american-region-goes-online-in-brazil/","date":"2026-08-28","tier":"SRC","used_for":"Brazil region"},{"id":"S11","title":"Faraday evidence pack for Alibaba Group, weighted signal velocity","url":"faraday:evidence-pack/561872c8-ef7b-4496-a8c7-d2e794f6a97e","date":"2026-12-04","tier":"VRF","used_for":"Monthly weighted coverage by tier and theme"},{"id":"S12","title":"CoreWeave third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm","date":"2026-11-10","tier":"VRF","used_for":"Peer: revenue, operating income"},{"id":"S13","title":"Microsoft first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm","date":"2026-10-28","tier":"VRF","used_for":"Peer: Azure revenue and growth"},{"id":"S14","title":"Amazon third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm","date":"2026-10-29","tier":"VRF","used_for":"Peer: AWS revenue and growth"},{"id":"S15","title":"Alphabet third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm","date":"2026-10-28","tier":"VRF","used_for":"Peer: Google Cloud revenue and growth"},{"id":"S16","title":"Oracle first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm","date":"2026-09-10","tier":"VRF","used_for":"Peer: cloud infrastructure revenue and growth"},{"id":"S17","title":"Nebius third quarter 2026 results release (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm","date":"2026-11-12","tier":"VRF","used_for":"Peer: revenue and adjusted EBITDA"}],"derived":[{"value":"23.0%","formula":"(8838 - 4000) / (60973 - 39914)","inputs":[{"value":"8,838","source":"S1"},{"value":"4,000","source":"S1"},{"value":"60,973","source":"S1"},{"value":"39,914","source":"S1"}]},{"value":"21.4%","formula":"(5628 - 2419) / (48437 - 33418)","inputs":[{"value":"5,628","source":"S2"},{"value":"2,419","source":"S2"},{"value":"48,437","source":"S2"},{"value":"33,418","source":"S2"}]},{"value":"22.3%","formula":"((5628 + 8838) - (2419 + 4000)) / ((48437 + 60973) - (33418 + 39914))","inputs":[{"value":"5,628","source":"S2"},{"value":"8,838","source":"S1"},{"value":"2,419","source":"S2"},{"value":"4,000","source":"S1"},{"value":"48,437","source":"S2"},{"value":"60,973","source":"S1"},{"value":"33,418","source":"S2"},{"value":"39,914","source":"S1"}]},{"value":"10.0%","formula":"4000 / 39914","inputs":[{"value":"4,000","source":"S1"},{"value":"39,914","source":"S1"}]},{"value":"11.6%","formula":"5628 / 48437","inputs":[{"value":"5,628","source":"S2"},{"value":"48,437","source":"S2"}]},{"value":"18.6%","formula":"50477 / 271519","inputs":[{"value":"RMB50,477 million","source":"S1"},{"value":"271,519","source":"S1"}]},{"value":"21.9%","formula":"118155 / 540472","inputs":[{"value":"RMB118,155 million","source":"S1"},{"value":"RMB540,472 million","source":"S1"}]},{"value":"14.2%","formula":"70177 / (247652 + 247795)","inputs":[{"value":"RMB70,177 million","source":"S1"},{"value":"247,652","source":"S2"},{"value":"247,795","source":"S1"}]},{"value":"82.8%","formula":"50477 / 60973","inputs":[{"value":"RMB50,477 million","source":"S1"},{"value":"60,973","source":"S1"}]},{"value":"108.0%","formula":"118155 / (48437 + 60973)","inputs":[{"value":"RMB118,155 million","source":"S1"},{"value":"48,437","source":"S2"},{"value":"60,973","source":"S1"}]},{"value":"13.6%","formula":"((5628 + 8838) - (2419 + 4000)) * 2 / 118155","inputs":[{"value":"5,628","source":"S2"},{"value":"8,838","source":"S1"},{"value":"2,419","source":"S2"},{"value":"4,000","source":"S1"},{"value":"RMB118,155 million","source":"S1"}]},{"value":"16.5%","formula":"((90805 - 77415) + (11033 - 4885)) / 118155","inputs":[{"value":"90,805","source":"S1"},{"value":"77,415","source":"S1"},{"value":"11,033","source":"S1"},{"value":"4,885","source":"S1"},{"value":"RMB118,155 million","source":"S1"}]},{"value":"29.4%","formula":"2673 / 9094","inputs":[{"value":"US$2,673 million","source":"S1"},{"value":"US$9,094 million","source":"S1"}]},{"value":"25.6%","formula":"1824 / 7139","inputs":[{"value":"US$1,824 million","source":"S2"},{"value":"US$7,139 million","source":"S2"}]},{"value":"64.3%","formula":"(126063 + 118155) / 380000","inputs":[{"value":"RMB126,063 million","source":"S3"},{"value":"RMB118,155 million","source":"S1"},{"value":"380 billion","source":"S7"}]},{"value":"168.2%","formula":"(3661 - 1365) / 1365","inputs":[{"value":"3,661","source":"S12"},{"value":"1,365","source":"S12"}]},{"value":"12.4%","formula":"(8838 - 0.2 * 60973 * (8838 - 4000) / (60973 - 39914)) / (0.8 * 60973)","inputs":[{"value":"8,838","source":"S1"},{"value":"4,000","source":"S1"},{"value":"60,973","source":"S1"},{"value":"39,914","source":"S1"}]},{"value":"15.3%","formula":"(8838 + 0.1 * 60973 * (8838 - 4000) / (60973 - 39914)) / (1.1 * 60973)","inputs":[{"value":"8,838","source":"S1"},{"value":"4,000","source":"S1"},{"value":"60,973","source":"S1"},{"value":"39,914","source":"S1"}]},{"value":"$980.8 million","formula":"980.8","inputs":[{"value":"980.8","source":"S17"}]},{"value":"$465.8 million","formula":"465.8","inputs":[{"value":"465.8","source":"S17"}]},{"value":"$207 million","formula":"207","inputs":[{"value":"207","source":"S12"}]},{"value":"$3,661 million","formula":"3661","inputs":[{"value":"3,661","source":"S12"}]},{"value":"$1,365 million","formula":"1365","inputs":[{"value":"1,365","source":"S12"}]},{"value":"$33,165 million","formula":"33165","inputs":[{"value":"$33,165","source":"S13"}]},{"value":"HK$79,785 million","formula":"47871 + 31914","inputs":[{"value":"HK$47,871 million","source":"S5"},{"value":"HK$31,914 million","source":"S5"}]}],"change_log":"v1, 2026-12-04: spec written from BL4 evidence pack 561872c8-ef7b-4496-a8c7-d2e794f6a97e, SEC EDGAR primary documents and trade press fetched the same day."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>
