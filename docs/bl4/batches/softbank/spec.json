@@ -209,7 +209,7 @@
    "kicker": "",
    "paragraphs": [
     {
-     "text": "Grouped by layer, SoftBank is a capital allocator that grows through marks while its operating franchise grows more slowly than the compute names it supplies. In the capital and property layer, SoftBank's equity value of holdings rose 78.4% in a year to ¥71.1 trillion (derived), against 6% growth in Blackstone's fee related earnings, 11% for Equinix's revenue and 21% for Digital Realty's. In the compute layer, SoftBank's AI Computing net sales grew 23.7% in dollars and Arm's revenue 27%, against 121% for Oracle's cloud infrastructure revenue, 168.2% for CoreWeave's revenue (derived) and 221% for Broadcom's AI semiconductor revenue. Periods and definitions differ, so the comparison is directional.",
+     "text": "Grouped by layer, SoftBank is a capital allocator that grows through marks while its operating franchise grows more slowly than the compute names it supplies. In the capital and property layer, SoftBank's equity value of holdings rose 78.4% in a year to ¥71.1 trillion (derived), against 6% growth in Blackstone's fee related earnings, 11% for Equinix's revenue and 21% for Digital Realty's. In the compute layer, SoftBank's AI Computing net sales grew 40.5% in yen in the second quarter (derived) and Arm's revenue 27%, against 121% for Oracle's cloud infrastructure revenue, 168.2% for CoreWeave's revenue (derived) and 221% for Broadcom's AI semiconductor revenue. Periods and definitions differ, so the comparison is directional.",
      "cites": [
       "S3",
       "S1",
@@ -601,19 +601,20 @@
     {
      "company": "SoftBank Group",
      "self": true,
-     "segment": "AI Computing (dollar net sales)",
+     "segment": "AI Computing",
      "layer": "active_system",
-     "currency": "USD",
-     "revenue": "$2,330 million",
+     "currency": "JPY",
+     "revenue": "¥198,342 million",
      "revenue_period": "Fiscal Q2 2026, quarter to 30 September 2026",
      "revenue_cites": [
-      "S2"
+      "S2",
+      "S3"
      ],
      "market": "Compute: chips, IP and cloud capacity",
      "market_share": "not disclosed",
-     "growth": 23.7,
+     "growth": 40.5,
      "growth_basis": "reported",
-     "note": "Six months to September 2026"
+     "note": "Growth derived from the data sheet's ¥141,157 million a year earlier; dollar net sales for the six months were $2,330 million, up 23.7%"
     },
     {
      "company": "Arm",
@@ -629,7 +630,7 @@
      "market_share": "not disclosed",
      "growth": 27,
      "growth_basis": "reported",
-     "note": "Quarter to September 2026"
+     "note": "Quarter to September 2026; Arm is consolidated in SoftBank's AI Computing segment"
     },
     {
      "company": "Oracle",
@@ -2091,7 +2092,21 @@
      "source": "S3"
     }
    ]
+  },
+  {
+   "value": "40.5%",
+   "formula": "(198342 - 141157) / 141157",
+   "inputs": [
+    {
+     "value": "198,342",
+     "source": "S2"
+    },
+    {
+     "value": "141,157",
+     "source": "S3"
+    }
+   ]
   }
  ],
- "change_log": "v1, 2026-12-03: spec written from BL4 evidence pack cd08eb7b-4089-447b-a294-03fcb2baeb20 and SoftBank Group investor-relations documents fetched the same day. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one); derived formulas now carry the sign of losses and declines."
+ "change_log": "v1, 2026-12-03: spec written from BL4 evidence pack cd08eb7b-4089-447b-a294-03fcb2baeb20 and SoftBank Group investor-relations documents fetched the same day. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one); derived formulas now carry the sign of losses and declines. | Fact check, 2026-12-05: SoftBank's own row showed six-month dollar net sales; it now shows the second quarter, ¥198,342 million, up 40.5% (derived), and Arm's row notes that Arm is consolidated in that segment"
 }

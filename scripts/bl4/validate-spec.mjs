@@ -93,8 +93,10 @@ const SUFFIX_SCALE = {
 // with an optional minus sign (P5), an optional currency sign and an optional scale/percent/multiple suffix. A minus
 // counts only when it touches the figure ("-$5.2B", "−3%"): a hyphen after a digit, letter, % or bracket is a range or
 // label dash ("10-20"), and a spaced dash ("$4.4B - $4.6B") is a range.
+// A number may follow an ISO currency code written without a space ("RMB60,973 million"); any other letter
+// before a digit makes it a label (S7, Q3, FY27).
 const NUM_RE =
-  /(?<![A-Za-z0-9_.,])(?:(?<![%)\]])([-−]))?([$€£¥]\s?)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s?(%|percent|[Tt]rillion|[Bb]illion|[Mm]illion|[Tt]housand|bn|mn|tn|B|M|K|T|k|x|×)?(?![A-Za-z0-9_])/g;
+  /(?:(?<=(?<![A-Za-z])(?:RMB|CNY|KRW|JPY|EUR|GBP|INR|TWD|CHF|USD))|(?<![A-Za-z0-9_.,]))(?:(?<![%)\]])([-−]))?([$€£¥]\s?)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s?(%|percent|[Tt]rillion|[Bb]illion|[Mm]illion|[Tt]housand|bn|mn|tn|B|M|K|T|k|x|×)?(?![A-Za-z0-9_])/g;
 // P5: a positive amount stands for a negative value only when the text near it says so.
 export const NEGATIVE_WORDS_RE = /\b(?:loss|losses|declin(?:e|es|ed|ing)|down|fell|fall(?:s|ing)?|dropp?(?:s|ed)?|decreas(?:e|es|ed|ing)|negative)\b/i;
 // P5: "the text says loss, decline or down" is read within the figure's own sentence: up to 160 characters back
@@ -184,9 +186,9 @@ export function extractNumbers(text, { accounting = false } = {}) {
  *  U.S. dollars …)", "(Millions of dollars)", "(US$ millions)", "（百万円 | Millions of JPY）". Only a bracketed heading counts, never
  *  running text. */
 const UNIT_MARKER_RE =
-  /[(（](?:[^()（）\n]{0,40}?\s)?in\s+(millions|billions|thousands)\b|[(（](?:[^()（）\n]{0,20}?[\s|])?\s*(millions|billions|thousands)\s+of\s+[^()（）\n]{1,30}[)）]|[(（](?:[^()（）\n]{0,20}\s)?(?:US\$|NT\$|\$|€|£|¥|RMB|EUR|USD|JPY)\s?(millions?|billions?|thousands?)\s*[)）]/gi;
+  /[(（](?:[^()（）\n]{0,40}?\s)?in\s+(millions|billions|thousands)\b|[(（](?:[^()（）\n]{0,20}?[\s|])?\s*(millions|billions|thousands)\s+of\s+[^()（）\n]{1,30}[)）]|[(（](?:[^()（）\n]{0,20}\s)?(?:US\$|NT\$|\$|€|£|¥|RMB|EUR|USD|JPY)\s?(millions?|billions?|thousands?)\s*[)）]|\bin\s+(?:US\$|NT\$|\$|€|£|¥|RMB|EUR|USD|JPY)\s?(millions?|billions?|thousands?)\b/gi;
 const unitScale = (m) => {
-  const w = String(m[1] ?? m[2] ?? m[3] ?? "").toLowerCase().replace(/s$/, "");
+  const w = String(m[1] ?? m[2] ?? m[3] ?? m[4] ?? "").toLowerCase().replace(/s$/, "");
   return { million: 1e6, billion: 1e9 }[w] ?? 1;
 };
 export function sourceNumbers(text) {
@@ -194,11 +196,15 @@ export function sourceNumbers(text) {
   const nums = extractNumbers(t, { accounting: true });
   const markers = [...t.matchAll(UNIT_MARKER_RE)].map((m) => ({ at: m.index, scale: unitScale(m) }));
   if (!markers.length) return nums;
+  // Excerpts join separate passages with "[...]" or " … "; a heading never governs a later passage.
+  const breaks = [...t.matchAll(/\[(?:\.\.\.|…)\]| … /g)].map((m) => m.index);
+  const passage = (at) => breaks.filter((b) => b < at).length;
   const scaled = [];
   for (const n of nums) {
     if (n.suffix) continue; // already scaled, a percent or a multiple
     let gov = null;
     for (const mk of markers) if (mk.at < n.index) gov = mk;
+    if (gov && passage(gov.at) !== passage(n.index)) gov = null;
     if (!gov || gov.scale === 1) continue;
     const value = n.base * gov.scale;
     scaled.push({ ...n, value, key: canon(value), scale: gov.scale, cands: n.cands.map((c) => (c < 0 ? -value : value)), scaledBy: "unit_marker" });

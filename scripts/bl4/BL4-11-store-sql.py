@@ -68,6 +68,42 @@ def hunks(a, b):
     return out, cur
 
 
+def hunks_line_first(a, b):
+    """Same contract as hunks(), for pages where a whole-page token diff is too slow: diff by lines first, then by
+    tokens inside each changed block of lines."""
+    la, lb = a.splitlines(keepends=True), b.splitlines(keepends=True)
+    sm = difflib.SequenceMatcher(None, la, lb, autojunk=False)
+    out, cur = [], a
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            continue
+        oa, ob = "".join(la[i1:i2]), "".join(lb[j1:j2])
+        if oa and ob:
+            hs, res = hunks(oa, ob)  # token diff inside the changed block only
+            assert res == ob
+            for o, n in hs:
+                lo = 0
+                while cur.count(o) != 1:  # widen with surrounding block text until unique in the page
+                    k = oa.find(o)
+                    lo += 40
+                    o2 = oa[max(0, k - lo):k + len(o) + lo]
+                    n = o2.replace(o, n, 1) if o2.count(o) == 1 else None
+                    assert n is not None, "could not make a hunk unique"
+                    o = o2
+                cur = cur.replace(o, n, 1)
+                oa = oa.replace(o, n, 1)
+                out.append((o, n))
+        else:
+            # pure insert or delete of whole lines: anchor on the previous line
+            prev = la[i1 - 1] if i1 > 0 else ""
+            o = prev + oa
+            n = prev + ob
+            assert cur.count(o) == 1, "line anchor not unique"
+            cur = cur.replace(o, n, 1)
+            out.append((o, n))
+    return out, cur
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--old", required=True)
@@ -78,13 +114,14 @@ def main():
     ap.add_argument("--ref-id")
     ap.add_argument("--js-literal", action="store_true")
     ap.add_argument("--no-swap", action="store_true", help="diff the inlined script too instead of swapping it in")
+    ap.add_argument("--line-first", action="store_true", help="diff by lines first (for pages where the token diff is slow)")
     a = ap.parse_args()
     old, new = open(a.old, encoding="utf-8").read(), open(a.new, encoding="utf-8").read()
     os_, oe = js_block(old)
     ns, ne = js_block(new)
     js_new = new[ns:ne]
     mid = old if a.no_swap else old[:os_] + js_new + old[oe:]
-    hs, res = hunks(mid, new)
+    hs, res = (hunks_line_first if a.line_first else hunks)(mid, new)
     # replay exactly as Postgres will (replace() replaces every occurrence; each chunk is unique at its turn)
     cur = mid
     for o, n in hs:

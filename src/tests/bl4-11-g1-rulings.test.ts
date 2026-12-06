@@ -352,3 +352,36 @@ describe("Corning is not a comparison in other companies' briefings", () => {
     expect(agentBrief).toMatch(/Corning is not used as a comparison in other briefings/);
   });
 });
+
+describe("Numbers written straight after a currency code are extracted (found in the 5 Dec fact check)", () => {
+  it("reads RMB60,973 million and KRW147.1 trillion", () => {
+    expect(extractNumbers("RMB60,973 million").map((n) => n.value)).toEqual([60973e6]);
+    expect(extractNumbers("revenue of KRW147.1 trillion").map((n) => n.value)).toEqual([147.1e12]);
+    expect(extractNumbers("EUR9,615 million").map((n) => n.value)).toEqual([9615e6]);
+  });
+  it("still skips labels such as S7, Q3, FY27, H1 and 2nm", () => {
+    expect(extractNumbers("S7 Q3 FY27 H1 a 2nm node")).toEqual([]);
+  });
+});
+
+describe("A unit heading governs only its own excerpt passage (found in the 5 Dec fact check)", () => {
+  it("does not carry '(in billions)' across a [...] break", async () => {
+    const { sourceNumbers } = await import("../../scripts/bl4/validate-spec.mjs");
+    const t = "Revenue (in billions, except percentages) 12.5 [...] Deferred revenue 77,415 90,805";
+    const v = sourceNumbers(t).filter((n) => n.base === 77415).map((n) => n.value);
+    expect(v).toEqual([77415]);
+  });
+  it("still scales within the passage that carries the heading", async () => {
+    const { sourceNumbers } = await import("../../scripts/bl4/validate-spec.mjs");
+    const t = "x [...] Balance sheet (in millions) Deferred revenue 77,415 90,805";
+    expect(sourceNumbers(t).filter((n) => n.base === 77415).map((n) => n.value).sort()).toEqual([77415, 77415e6]);
+  });
+});
+
+describe("A heading such as 'in € million' without brackets is a unit heading", () => {
+  it("scales the table that follows it", async () => {
+    const { sourceNumbers } = await import("../../scripts/bl4/validate-spec.mjs");
+    const t = "[...] Analysis of net debt change in € million FY 2024 FY 2025 Capital expenditure – net (1,364) (1,496)";
+    expect(sourceNumbers(t).some((n) => n.base === 1496 && Math.abs(n.value) === 1496e6)).toBe(true);
+  });
+});
