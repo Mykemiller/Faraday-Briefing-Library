@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla: the battery maker in the AI power queue · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Tesla: the battery maker in the AI power queue</h1>
+    <p class="csub">Megapack demand from data centers is at a record while energy revenue falls, and Tesla&#39;s own AI compute build has nearly doubled its capital intensity.</p>
+    <p class="punch">Data centers are filling Tesla&#39;s Megapack order book, but falling prices mean that volume is not yet becoming revenue, while Tesla&#39;s own AI build has nearly doubled its capital intensity.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>5 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-05</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Tesla</p>
+  <p class="thesis">Tesla is becoming an AI infrastructure supplier from two directions. Its storage business reports its highest-ever order rate and backlog as data centers look for power, and SpaceX alone bought $626 million of Megapacks in nine months. Meanwhile Tesla expects more than $20 billion of 2026 capex, driven first by its AI initiatives, including compute and data centers. The catch: third-quarter energy revenue fell 16% as unit prices dropped, so the order book is growing faster than the revenue.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-05 · 17 sources: 10 primary, 7 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$10.73 billion</b><span>Energy contract value not yet delivered on contracts longer than one year at the end of September 2026; $4.80 billion is expected within 12 months. A contract value, not a take-or-pay floor <sup class="c"><a href="#s2">S2</a></sup></span></div>
+  <div class="tile"><b>-16%</b><span>Change in third-quarter 2026 energy generation and storage revenue against a year earlier, to $2,881 million, while storage deployed rose to 13.7 GWh from 12.5 GWh <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></span></div>
+  <div class="tile"><b>16.5%</b><span>Capital expenditure as a share of revenue in the first nine months of 2026 (derived), against 8.8% a year earlier; Tesla expects capex in excess of $20 billion for the year <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></span></div>
+  <div class="tile"><b>$626 million</b><span>Megapack revenue from SpaceX, a related party, in the first nine months of 2026: 7.4% of energy segment revenue (derived) at a 23.6% gross margin (derived) <sup class="c"><a href="#s2">S2</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book: data centers are queuing for Megapacks</span>Storage demand is at a record and increasingly tied to AI power needs, but no buyer&#39;s minimum purchase is disclosed.</h2>
+  <p>Tesla&#39;s own words put data centers at the centre of its storage story. Its third-quarter 2026 update reports the highest-ever order rate and backlog for the energy storage business, calls storage &quot;the fastest way to add power to the existing grid&quot; and &quot;critical to data center uptime&quot;, and says it expects rising data center demand to continue driving demand for its products. The same update says storage demand is &quot;increasingly aligned&quot; with what Tesla calls SI (super intelligence) infrastructure demand, as grid constraints and power availability open more sites for Megapack. It pitches the product for supplying large data center loads, buffering oscillating demand and helping interconnection grid-compliance, both on and off the grid, with less local fossil fuel generation. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The quarterly report puts a size on the book. At the end of September 2026 the transaction price allocated to unsatisfied energy performance obligations on contracts longer than one year was $10.73 billion, of which Tesla expects to recognize $4.80 billion in the next 12 months. Customer prepayments recorded as energy deferred revenue rose to $3.30 billion from $2.04 billion at the end of 2025, mainly because of contractual payment terms. Both are contract values rather than floors: Tesla warns that changes in incentives or tariffs may affect the transaction price or its ability to execute these contracts, and it discloses no minimum purchase commitment from any buyer. Set against trailing four-quarter energy revenue of $12,265 million (derived), the long-dated book covers about 0.87 years of sales (derived): large, but not a multi-year backlog. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>The clearest data center buyer sits inside the Musk group. Tesla recognized $221 million of revenue in the third quarter and $626 million in the first nine months of 2026 from SpaceX for its purchases of Megapack, against $171 million and $478 million of cost of revenues. At the end of September accounts receivable from SpaceX were $729 million, including milestone billings and capacity reservations, and Tesla carried $648 million of deferred revenue on those contracts; $588 million of the receivable related to Megapacks not yet delivered. Gross margin on the SpaceX sales was 23.6% over nine months (derived), well below the 30.2% the whole segment earned. Trade press has tracked the same buyer in the field: Canary Media counted 720 Megapack containers at the Colossus 2 data center in Memphis, and Data Center Dynamics reported $250m of Megapacks installed at the Starbase data center site in Texas. <sup class="c"><a href="#s2">S2</a> <a href="#s15">S15</a> <a href="#s11">S11</a></sup></p>
+  <p>Outside the group the evidence is secondary but points the same way. ESS News reported that Nvidia&#39;s new battery qualification program for AI data centers named just three initial suppliers: Tesla, LG and Hitachi. Tesla Energy also agreed to supply Megapacks to Zhero in Italy for projects totalling 3 GWh. None of these reports gives a price or a minimum volume, so none should be read as committed revenue; together they say Megapack is on the short list wherever a data center needs power faster than the grid can deliver it. <sup class="c"><a href="#s14">S14</a> <a href="#s16">S16</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Tesla" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Megapack buyers, stakes and financing</h3>
+    <p>Each row starts in the month the purchase, agreement, investment or financing began or was reported. SpaceX values are Tesla&#39;s filed figures; the Colossus 2, Starbase and Zhero rows are trade press reports with no disclosed price or minimum volume.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>SpaceX (related party), Megapack purchases</td><td>2026-01</td><td>$626 million</td><td>2026-01</td><td></td><td>Revenue recognized in the first nine months of 2026; $648 million of deferred revenue at the end of September</td></tr><tr><td>SpaceX common stock (formerly xAI preferred shares)</td><td>2026-03</td><td>$2.00 billion</td><td></td><td></td><td>Ownership interest of less than 1%</td></tr><tr><td>Colossus 2 data center, Memphis</td><td>2026-07</td><td>720 Megapack containers</td><td></td><td></td><td>Counted in satellite imagery by Canary Media; battery size unclear</td></tr><tr><td>Megafactory Texas</td><td>2026-Q3</td><td>50 GWh</td><td></td><td></td><td>Planned capacity; production began in the third quarter</td></tr><tr><td>Zhero, Italy</td><td>2026-09</td><td>3 GWh</td><td></td><td></td><td>Megapack supply agreement reported by ESS News</td></tr><tr><td>Three credit agreements</td><td>2026-09</td><td>$30 billion</td><td></td><td></td><td>Aggregate commitments to support planned investments</td></tr><tr><td>SpaceX Starbase data center site, Texas</td><td>2026-11</td><td>Megapacks reported worth $250m</td><td></td><td></td><td>Installation reported by Data Center Dynamics</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S11, S15, S16.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers: volume up, dollars down</span>Storage deployments grew, but segment revenue shrank as Megapack prices fell and tariff refunds were paid out.</h2>
+  <p>Energy generation and storage revenue fell $534 million, or 16%, to $2,881 million in the third quarter of 2026 against a year earlier, and $506 million, or 6%, to $8,428 million over nine months. Tesla attributes the decline to tariff refunds for certain Megapack customers, a lower average selling price per Megapack unit, fewer Powerwall deployments and fewer solar retrofit cash deployments, partly offset by more Megapack deployments. Storage deployed rose to 13.7 GWh from 12.5 GWh in the quarter, and to 36.0 GWh from 32.5 GWh over nine months (derived), an increase of 10.8% (derived). <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s4">S4</a></sup></p>
+  <p>Revenue per unit of storage is where the pressure shows. Segment revenue per GWh deployed, a rough proxy because it also includes Powerwall and solar, fell to about $210.3 million in the third quarter from $273.2 million a year earlier (derived), down 23.0% (derived), and to $234.1 million from $274.9 million over nine months (derived). Costs fell faster than revenue in the quarter, helped by tariff refunds and a lower average cost per Megapack, so segment gross margin rose to 33.1% from 31.4%; over nine months it slipped to 30.2% from 30.3%. Quarterly margins have swung widely, from 39.5% in the first quarter of 2026 to 20.4% in the second (derived), which makes any single quarter a poor guide to the underlying price trend. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s4">S4</a></sup></p>
+  <p>The rest of Tesla frames the storage numbers. Total revenue was $28,046 million in the third quarter, roughly flat on a year earlier, while income from operations fell to $718 million from $1,624 million as research and development rose 69% to $2,761 million, driven by SI and other programs such as Optimus, silicon development and battery technologies. Energy contributed 10.3% of third-quarter revenue (derived) but 17.4% of gross profit (derived), so storage remains one of the better-margin businesses Tesla runs even after a year of falling prices. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Tesla" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Energy generation and storage revenue&quot;,&quot;net_income&quot;:&quot;Energy generation and storage gross profit&quot;},&quot;margin&quot;:&quot;gross margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Energy generation and storage revenue and gross profit, by quarter</h3>
+    <p>$ millions, as printed in Tesla&#39;s quarterly updates (revenue and cost of revenues); gross profit is revenue less cost of revenues (derived), except the third quarters of 2025 and 2026, which the quarterly report prints.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Energy generation and storage revenue</span><span><i style="background:var(--series-b)"></i>Energy generation and storage gross profit</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Energy generation and storage revenue</th><th class="num">Energy generation and storage gross profit</th><th class="num">Gross margin</th></tr></thead><tbody><tr><td>Q1 2025</td><td class="num">2730</td><td class="num">785</td><td class="num">28.8%</td></tr><tr><td>Q2 2025</td><td class="num">2789</td><td class="num">846</td><td class="num">30.3%</td></tr><tr><td>Q3 2025</td><td class="num">3415</td><td class="num">1073</td><td class="num">31.4%</td></tr><tr><td>Q4 2025</td><td class="num">3837</td><td class="num">1098</td><td class="num">28.6%</td></tr><tr><td>Q1 2026</td><td class="num">2408</td><td class="num">952</td><td class="num">39.5%</td></tr><tr><td>Q2 2026</td><td class="num">3139</td><td class="num">640</td><td class="num">20.4%</td></tr><tr><td>Q3 2026</td><td class="num">2881</td><td class="num">954</td><td class="num">33.1%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: cheap to absorb, hard to price</span>Storage needs little fixed capital; the capital Tesla is deploying goes mostly to compute and factories, and it is not yet earning a return.</h2>
+  <p>Storage itself carries little fixed cost. Depreciation and amortization in energy cost of revenues was $305 million over nine months, about 5.2% of energy cost of revenues (derived), so lost volume mostly saves Tesla variable cost. Year on year, the quarter&#39;s lost revenue carried a gross margin of 22.3% (derived: $119 million less gross profit on $534 million less revenue), below the 31.4% base, which is why margin rose as revenue fell. The exposure in this business is price, not volume: the absorption scenarios below show a volume fall of a fifth trimming margin by less than a point, while a return to the second-quarter margin would cut gross profit by about a third. <sup class="c"><a href="#s2">S2</a></sup></p>
+  <p>Tesla as a whole shows negative operating leverage. Over nine months revenue rose by $8,743 million (derived) while income from operations fell by $889 million (derived), an incremental operating margin of -10.2% (derived), because operating expenses for SI, Optimus and silicon grew faster than gross profit. Capital intensity has nearly doubled: capital expenditures of $13,014 million were 16.5% of revenue over nine months (derived), against $6,134 million and 8.8% a year earlier (derived). Tesla expects capex in excess of $20 billion in 2026, driven by its SI initiatives including compute infrastructure and data centers, manufacturing and R&amp;D lines and its fleet of company-operated SI-enabled assets. That implies at least $6,986 million in the fourth quarter (derived), and equals about 19.3% of trailing four-quarter revenue of $103,570 million (derived). <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>The return on that new capital is negative so far. Annualizing the year-on-year fall in third-quarter operating income, taxing it at the quarter&#39;s 15.9% effective rate (derived) and dividing by the $11,140 million rise in equity plus debt over the year (derived) gives an incremental return of about -27.4% (estimate). Customers fund only a slice: energy deferred revenue rose $1.26 billion in nine months (derived), 9.7% of capex (derived). Operating cash flow of $14,897 million still covered nine-month capex 1.14 times (derived), and in September 2026 Tesla entered into three credit agreements with aggregate commitments of $30 billion, saying heightened capex will necessitate funding beyond operating cash flow. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Tesla" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Operating cash flow and energy customer prepayments&quot;,&quot;capital_head&quot;:&quot;Capital: company capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: energy gross profit if volume or price lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Energy generation and storage revenue&quot;,&quot;net_income&quot;:&quot;Energy generation and storage gross profit&quot;},&quot;margin&quot;:&quot;gross margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the Tesla energy unit economics bridge</h3>
+    <p>Left: energy segment gross margin in the third quarter of 2025, on the revenue lost year over year, and in the third quarter of 2026. Centre: company capital expenditure in the first nine months of 2026 against operating cash flow and the rise in energy customer prepayments. Right: trailing four-quarter energy gross profit and three scenarios (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Energy segment gross margin on the revenue lost, third quarter of 2026 against a year earlier <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">22.3%</td><td>(1,073 - 954) / (3,415 - 2,881); both changes are declines, against a 31.4% base margin</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Company incremental operating margin, first nine months of 2026 against a year earlier <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></td><td class="num">-10.2%</td><td>-((399 + 923 + 1,624) - (941 + 398 + 718)) / (78,669 - 69,926): operating income fell while revenue rose</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Company capital expenditure to revenue, first nine months of 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">16.5%</td><td>13,014 / 78,669; a year earlier 6,134 / 69,926 = 8.8%</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Planned 2026 capital expenditure against trailing four-quarter revenue <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></td><td class="num">19.3% est.</td><td>more than 20,000 / (24,901 + 22,387 + 28,236 + 28,046); the guidance is a floor, so the ratio is a minimum</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Incremental after-tax operating return on the year&#39;s rise in equity plus debt, third quarter of 2026 annualized <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">~-27.4% est.</td><td>-(1,624 - 718) x 4 x (1 - 152 / 956) / ((89,289 + 1,387 + 8,136) - (79,970 + 1,924 + 5,778)); one quarter annualized, so noisy</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Increase in energy deferred revenue (customer prepayments), first nine months of 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">$1.26 billion</td><td>3.30 - 2.04 ($ billions); equal to 9.7% of nine-month capex</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Long-dated energy contract value in years of trailing four-quarter energy revenue <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></td><td class="num">0.87</td><td>10,730 / (3,837 + 2,408 + 3,139 + 2,881)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Gross margin on Megapack sales to SpaceX, first nine months of 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">23.6%</td><td>(626 - 478) / 626</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Energy generation and storage revenue</th><th class="num">Energy generation and storage gross profit</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Energy gross margin, third quarter of 2025</td><td class="num">31.4%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Margin</td><td>Margin on the revenue lost, year over year</td><td class="num">22.3%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Energy gross margin, third quarter of 2026</td><td class="num">33.1%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Capital expenditure, first nine months of 2026</td><td class="num">$13,014 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Net cash provided by operating activities, first nine months of 2026</td><td class="num">$14,897 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Increase in energy deferred revenue, first nine months of 2026</td><td class="num">$1.26 billion</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Trailing four quarters, actual</td><td class="num">29.7%</td><td class="num">$12,265 million</td><td class="num">$3,644 million</td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Energy volume -10% from the trailing four quarters at the same price; annualized depreciation and amortization stays fixed</td><td class="num">29.3% (est.)</td><td class="num">$11,038.5 million</td><td class="num">$3,238.9 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Energy volume -20% from the trailing four quarters, same assumption</td><td class="num">28.9% (est.)</td><td class="num">$9,812 million</td><td class="num">$2,833.9 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue holds but the segment margin settles at the second-quarter 2026 level</td><td class="num">20.4% (est.)</td><td class="num">$12,265 million</td><td class="num">$2,500.7 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4. Method: Segment revenue and cost of revenues from Tesla&#39;s quarterly updates; capex, operating cash flow and energy deferred revenue from the third-quarter 2026 quarterly report. Volume scenarios hold nine-month energy depreciation and amortization, annualized, as the only fixed cost; the price scenario applies the second-quarter 2026 segment gross margin to trailing revenue.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>Tesla&#39;s storage business is a good-margin, low-capital franchise whose problem is price, not demand: deployments rose 10.8% over nine months (derived) while revenue fell 6%, and lost volume would cost little because depreciation is only about 5.2% of segment cost (derived).</b> The company around it is in a heavy investment phase, with capex at 16.5% of revenue (derived) and a negative incremental return so far (estimate). With no cost of capital in the sources, the build cannot be called value-accretive; energy revenue per GWh stabilizing while deployments rise, and operating income turning up as compute reaches 400 MW, would prove it. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>Tesla is adding storage factories faster than it fills them, and it is building its own AI training compute.</h2>
+  <p>Installed Megapack capacity is now 110 GWh a year (derived): 40 GWh in California, 20 GWh in Shanghai and 50 GWh at the Texas Megafactory, which began production in the third quarter, plus more than 6 GWh of Powerwall capacity in Nevada. Trailing four-quarter deployments were 50.2 GWh (derived), about 45.6% of that Megapack capacity (derived), though Tesla cautions that installed capacity is not the current production rate and Texas has only just started. Cell supply is the constraint Tesla flags: it shipped the first Megapacks built solely with its own LFP cells from a 7 GWh early-ramp line in Nevada, and says import tariffs and the One Big Beautiful Bill Act could significantly increase battery cell expenses. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>Tesla is also a data center operator in its own right. Its Texas training clusters list installed SI training compute of more than 105 MW for Cortex 1 and more than 120 MW for Cortex 2, up from more than 90 MW and more than 115 MW a quarter earlier, and Tesla plans to reach 400 MW by the end of the year, 1.78 times the two clusters&#39; listed total (derived). The compute trains vehicle and humanoid robot autonomy software. Tesla is also building a semiconductor fab in Austin, where it plans to start commissioning equipment in 2027. In its first-quarter update it sized Cortex 2 at more than 130k H100-equivalent GPUs, a reminder that the build is measured in Nvidia-equivalent units. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+  <p>At the power train, Tesla is moving from batteries into conversion. Data Center Dynamics reported that Tesla unveiled Powercore at RE+ 2026, a medium-voltage platform combining a solid-state transformer, switchgear and inverter in one enclosure, rated 800 VDC to 2,000 VDC and delivering up to 7.4 MW in a single conversion step to data center servers, and named DG Matrix, Heron Power, Eaton and Siemens as competitors. Tesla has filed no revenue for it: it is a product announcement, and 7.4 MW is a ceiling rating, not a delivered volume. <sup class="c"><a href="#s12">S12</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Tesla" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Tesla plays in an AI data center</h3>
+    <p>Tesla sells on-site battery storage and has announced medium-voltage power conversion; it also owns and operates its own training clusters. Its filings describe no cooling, networking or server products.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Tesla plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Tesla plays</h4><ol><li><span class="tag c">1</span><span><b>Megapack and Megablock battery storage.</b> Megapack capacity of 40 GWh in California, 20 GWh in Shanghai and 50 GWh in Texas</span></li><li><span class="tag c">2</span><span><b>Powercore medium-voltage solid-state transformer (announced).</b> Up to 7.4 MW per unit; no filed revenue</span></li><li><span class="tag c">3</span><span><b>Own AI training clusters, Cortex 1 and Cortex 2 (as operator).</b> More than 105 MW and more than 120 MW installed; 400 MW planned by year-end</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Cooling.</b> No products in Tesla&#39;s filings</span></li><li><span class="tag e">B</span><span><b>Servers and accelerators.</b> Not sold by Tesla; Cortex 2 sized in H100-equivalent GPUs</span></li><li><span class="tag e">C</span><span><b>Data storage.</b> No products in Tesla&#39;s filings</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Megapack and Megablock battery storage</td><td>plays</td><td>Megapack capacity of 40 GWh in California, 20 GWh in Shanghai and 50 GWh in Texas</td></tr><tr><td>Powercore medium-voltage solid-state transformer (announced)</td><td>plays</td><td>Up to 7.4 MW per unit; no filed revenue</td></tr><tr><td>Own AI training clusters, Cortex 1 and Cortex 2 (as operator)</td><td>plays</td><td>More than 105 MW and more than 120 MW installed; 400 MW planned by year-end</td></tr><tr><td>Cooling</td><td>adjacent</td><td>No products in Tesla&#39;s filings</td></tr><tr><td>Servers and accelerators</td><td>adjacent</td><td>Not sold by Tesla; Cortex 2 sized in H100-equivalent GPUs</td></tr><tr><td>Data storage</td><td>adjacent</td><td>No products in Tesla&#39;s filings</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S4, S12.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: where the profit sits</h3>
+  <p>Tesla&#39;s filings size the storage wallet only through its own segment: $954 million of third-quarter energy gross profit, against $5,494 million for the whole company. Fluence, a listed storage integrator, earned gross profit of only $65.5 million (derived) on fiscal 2026 revenue of $2.3 billion, a 2.8% margin it blames on liquidated damages from project delays at its contract manufacturer and cost overruns on new products. That contrast shows how much of the storage profit pool Tesla&#39;s vertical integration keeps. Power equipment makers serving the same data centers earn more per quarter: Vertiv reported third-quarter operating profit of $984 million and Eaton&#39;s Electrical Americas segment $1.2 billion. None of these companies splits data center revenue from other storage or power sales, so these are business sizes, not data center wallets. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a> <a href="#s7">S7</a> <a href="#s8">S8</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Tesla" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Battery energy storage&quot;,&quot;active_system&quot;:&quot;Data center power equipment&quot;,&quot;compute&quot;:&quot;AI training compute&quot;},&quot;shift&quot;:&quot;AI data center load growth&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:&quot;Tesla training compute (MW)&quot;}' data-pool-left="0,2,3" data-pool-right="5,6,7">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the profit sits, and what AI load growth changes</h3>
+    <p>Latest reported quarter or fiscal year. Here the passive layer is battery energy storage, the active/system layer is data center power equipment and the compute layer is Tesla&#39;s own training capacity. Every company serves markets beyond data centers, so these are business sizes, not data center wallets.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind d">Derived</span><b>$65.5 million</b><span class="it">Fluence, fiscal 2026 gross profit · Passive</span><span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">AI data center load growth:</b> Record fourth-quarter orders of $3.5 billion, but liquidated damages from delays cut margins</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Tesla share of data center power and storage spend: Tesla does not split Megapack revenue by end market</span></div></div><ul class="cpo-key"><li><b>Tesla energy generation and storage, third-quarter gross profit.</b> AI data center load growth: Tesla says storage is critical to data center uptime and expects rising data center demand to keep driving Megapack demand</li><li><b>Eaton Electrical Americas, third-quarter operating profit.</b> AI data center load growth: Named by Data Center Dynamics as a competitor to Tesla&#39;s Powercore in data center power conversion</li><li><b>Tesla planned SI training compute by year-end.</b> AI data center load growth: Tesla&#39;s own compute build drives capex in excess of $20 billion in 2026</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>AI data center load growth effect</th></tr></thead><tbody><tr><td>Passive</td><td>Tesla energy generation and storage, third-quarter gross profit</td><td class="num">$954 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Tesla says storage is critical to data center uptime and expects rising data center demand to keep driving Megapack demand</td></tr><tr><td>Passive</td><td>Fluence, fiscal 2026 gross profit</td><td class="num">$65.5 million</td><td>USD</td><td><span class="kind d">Derived</span></td><td>Record fourth-quarter orders of $3.5 billion, but liquidated damages from delays cut margins</td></tr><tr><td>Active / system</td><td>Vertiv, third-quarter operating profit</td><td class="num">$984 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Eaton Electrical Americas, third-quarter operating profit</td><td class="num">$1.2 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Named by Data Center Dynamics as a competitor to Tesla&#39;s Powercore in data center power conversion</td></tr><tr><td>Active / system</td><td>Tesla share of data center power and storage spend</td><td class="num">Tesla does not split Megapack revenue by end market</td><td>USD</td><td><span class="kind u">Not sized</span></td><td></td></tr><tr><td>Compute</td><td>Tesla SI training compute, Cortex 1</td><td class="num">&gt;105</td><td>MW</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Tesla SI training compute, Cortex 2</td><td class="num">&gt;120</td><td>MW</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Tesla planned SI training compute by year-end</td><td class="num">400 (company est.)</td><td>MW</td><td><span class="kind e">Company estimate</span></td><td>Tesla&#39;s own compute build drives capex in excess of $20 billion in 2026</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S5, S7, S8, S12. Method: Tesla energy gross profit from its third-quarter 2026 quarterly report; Fluence fiscal 2026 gross profit from its results release ($ thousands, restated in millions); Vertiv and Eaton operating profit from their third-quarter releases; Tesla compute from its third-quarter update. AI load effects from Tesla&#39;s update and Data Center Dynamics.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Grouped by what they sell, Tesla&#39;s energy segment lags on growth. In battery storage, Tesla&#39;s energy revenue fell 16% in its third quarter and Fluence&#39;s fiscal 2026 revenue grew 3.15% (derived) to $2.3 billion, even as Fluence booked record fourth-quarter orders of $3.5 billion and ended the year with an $8.9 billion backlog. Among companies selling other ways to power a data center, Bloom Energy&#39;s revenue grew 138.1% to $1,235.8 million, Vertiv&#39;s sales 55% organically to $4,313 million, Eaton&#39;s Electrical Americas 22% organically to $4.2 billion and GE Vernova&#39;s revenue 18% organically to $12.6B, with a Gas Power equipment backlog and slot reservations of 122 GW. Storage demand is strong across the industry; what separates the companies is pricing power. The comparison is not like for like: periods, fiscal years and segment definitions differ, and no source here states market shares. <sup class="c"><a href="#s2">S2</a> <a href="#s5">S5</a> <a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Tesla" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Battery energy storage&quot;,&quot;active_system&quot;:&quot;Data center power equipment&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:-6.4,&quot;active_system&quot;:38.5}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter or fiscal year, year-over-year revenue growth in reporting currency, organic where the company gives it. Passive here means battery energy storage; active/system means other equipment that powers data centers. Fiscal periods and segment definitions differ, so the comparison is not like for like, and no source states market shares.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Tesla</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive -6.4% · Active / system 38.5%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>Tesla</td><td>Energy generation and storage</td><td>$2,881 million</td><td>USD</td><td class="num">-16%</td><td>reported</td><td>Third quarter 2026</td></tr><tr><td>Passive</td><td>Fluence</td><td>Total</td><td>$2.3 billion</td><td>USD</td><td class="num">3.15%</td><td>reported</td><td>Fiscal year to September 2026; derived from total revenue</td></tr><tr><td>Active / system</td><td>Bloom Energy</td><td>Total</td><td>$1,235.8 million</td><td>USD</td><td class="num">138.1%</td><td>reported</td><td>Third quarter 2026</td></tr><tr><td>Active / system</td><td>Vertiv</td><td>Total</td><td>$4,313 million</td><td>USD</td><td class="num">55%</td><td>organic</td><td>Third quarter 2026; 61% reported</td></tr><tr><td>Active / system</td><td>Eaton</td><td>Electrical Americas</td><td>$4.2 billion</td><td>USD</td><td class="num">22%</td><td>organic</td><td>Third quarter 2026</td></tr><tr><td>Active / system</td><td>GE Vernova</td><td>Total</td><td>$12.6B</td><td>USD</td><td class="num">18%</td><td>organic</td><td>Third quarter 2026; 27% reported</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S2, S5, S6, S7, S8, S9. Method: Growth and revenue from each company&#39;s results release or quarterly report. Fluence growth is derived from its fiscal 2026 total revenue ($ thousands). Tesla and Bloom Energy give reported growth only.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage of Tesla rose sharply from June, and most of the weighted signal is operating news rather than share-price commentary.</h2>
+  <p>Faraday&#39;s weighted signal for Tesla climbed from 12.25 in January to 64.90 in June and, after a summer dip, reached 65.90 in November, across 779 distinct headlines from January to November. Operating news dominated: in November operating headlines weighted 30.45 against 8.15 for market commentary. The pack held only 3 issuer or filing items at full weight, so the line is driven by trade and business publishers, with aggregators counted at a quarter weight. <sup class="c"><a href="#s10">S10</a></sup></p>
+  <p>The November stories were about power for AI: the Powercore launch and reports of Megapacks at SpaceX&#39;s Starbase data center site. Energy-Storage.news framed the third quarter as revenues falling despite the second-highest quarterly deployments, and in an earlier look at Megapack 3 noted that Tesla, a pioneer of grid-scale storage, has faced increasing competition in the past few years. That matches the filed record: demand indicators at records, price per unit down. <sup class="c"><a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s17">S17</a></sup></p>
+  <p>The policy backdrop cuts both ways. Tesla says import tariffs and the One Big Beautiful Bill Act could significantly increase battery cell expenses and weaken consumer demand, and third-quarter revenue already carried tariff refunds to certain Megapack customers. Against that, it sees AI-driven load growth creating openings for storage to stabilize the grid, shift energy to when it is needed most and provide additional power capacity, the same demand its order book reflects. <sup class="c"><a href="#s2">S2</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Tesla" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">21</td><td class="num">12.25</td><td class="num">8.65</td><td class="num">1.8</td><td class="num">1.8</td><td></td></tr><tr><td>2026-02</td><td class="num">28</td><td class="num">16.45</td><td class="num">9.85</td><td class="num">1.8</td><td class="num">4.8</td><td></td></tr><tr><td>2026-03</td><td class="num">43</td><td class="num">25.15</td><td class="num">16.45</td><td class="num">2.9</td><td class="num">5.8</td><td></td></tr><tr><td>2026-04</td><td class="num">22</td><td class="num">12.85</td><td class="num">6</td><td class="num">4.45</td><td class="num">2.4</td><td></td></tr><tr><td>2026-05</td><td class="num">22</td><td class="num">12.15</td><td class="num">8.4</td><td class="num">1.1</td><td class="num">2.65</td><td></td></tr><tr><td>2026-06</td><td class="num">125</td><td class="num">64.9</td><td class="num">43.1</td><td class="num">18.05</td><td class="num">3.75</td><td></td></tr><tr><td>2026-07</td><td class="num">89</td><td class="num">47.45</td><td class="num">20.2</td><td class="num">9.8</td><td class="num">17.45</td><td></td></tr><tr><td>2026-08</td><td class="num">106</td><td class="num">58.35</td><td class="num">36.7</td><td class="num">6.4</td><td class="num">15.25</td><td></td></tr><tr><td>2026-09</td><td class="num">82</td><td class="num">48.5</td><td class="num">29.9</td><td class="num">1.8</td><td class="num">16.8</td><td></td></tr><tr><td>2026-10</td><td class="num">116</td><td class="num">65.8</td><td class="num">30.6</td><td class="num">9.4</td><td class="num">25.8</td><td></td></tr><tr><td>2026-11</td><td class="num">125</td><td class="num">65.9</td><td class="num">30.45</td><td class="num">8.15</td><td class="num">27.3</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S10. Method: Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (products, capacity, orders, deployments, factories, compute, contracts, results), market commentary (share price, ratings, analysts, stock moves) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Megapack prices keep falling.</b> Segment revenue per GWh deployed already fell 23.0% year on year in the third quarter (derived). If the segment gross margin settled at the second-quarter 2026 level of 20.4% on trailing revenue of $12,265 million, energy gross profit would fall to about $2,500.7 million (estimate) from $3,644 million, while a 20% volume fall would leave about $2,833.9 million (estimate). Price, not demand, is the variable to watch.</p>
+  <p><b>Data center power goes elsewhere, or stays in the family.</b> Data centers can add power with gas turbines and fuel cells as well as batteries: GE Vernova&#39;s Gas Power equipment backlog and slot reservations reached 122 GW and Bloom Energy&#39;s quarterly revenue rose 138.1%. SpaceX already accounts for 7.4% of nine-month energy revenue (derived) at a 23.6% margin (derived) against 30.2% for the segment; if related-party buying grows while third-party prices fall, the mix dilutes margins further.</p>
+  <p><b>The compute build does not pay back.</b> Capex in excess of $20 billion in 2026 and an incremental return of about -27.4% so far (estimate) leave the case resting on SI products that do not yet earn revenue at scale. If operating income does not rise as compute reaches 400 MW, the $30 billion of credit commitments signed in September 2026 fund the build rather than reward it, and the storage franchise becomes the cash engine for a riskier bet.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Tesla is a credible, high-margin battery supplier to AI data centers whose order book is growing faster than its revenue, inside a company spending heavily on its own AI compute. Buyers should treat Megapack as expanding capacity with falling prices; investors should judge the energy segment on revenue per GWh and margin, not on backlog.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Megapack capacity is expanding as Tesla adds the 50 GWh Texas Megafactory and its own LFP cells, while unit prices are falling: segment revenue per GWh deployed dropped 23.0% year on year (derived). Negotiate on price and delivery dates, ask for the capacity-reservation terms SpaceX received, and note that Nvidia&#39;s qualified list for AI data center batteries names only Tesla, LG and Hitachi. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s14">S14</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>Backlog is not revenue here. The long-dated energy book of $10.73 billion covers about 0.87 years of trailing sales (derived), price erosion turned higher deployments into lower revenue, and the company&#39;s incremental operating margin was -10.2% over nine months (derived) as SI spending rose. Track revenue per GWh and the SpaceX share of energy revenue before paying for the data center story. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Tesla competes on integration: it makes cells, packs and now medium-voltage conversion with Powercore, and earned a 33.1% energy gross margin in the third quarter while Fluence earned 2.8% for its fiscal year. Integrators without their own cells face Tesla&#39;s cost base, and power equipment vendors such as Eaton and Siemens now face it in solid-state transformers, though Powercore has no filed revenue yet. <sup class="c"><a href="#s2">S2</a> <a href="#s5">S5</a> <a href="#s12">S12</a></sup></p></div>
+  </div>
+  <p class="basis col">Highest-ever storage order rate and backlog; $10.73 billion of long-dated energy contract value; energy revenue down 16% in the third quarter on lower Megapack prices and tariff refunds; segment gross margin of 33.1%; company capex at 16.5% of revenue over nine months (derived) and guided above $20 billion for 2026. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Early January 2027, fourth-quarter production, deliveries and storage deployments (est.)</span><div>Whether fourth-quarter storage deployments beat the 14.2 GWh of the fourth quarter of 2025 as the Texas Megafactory ramps. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">Late January 2027, fourth-quarter and full-year 2026 update and annual report (est.)</span><div>Actual 2026 capex against guidance of more than $20 billion, plans for 2027, and whether energy revenue per GWh stops falling. <sup class="c"><a href="#s2">S2</a></sup></div></li>
+    <li><span class="when">Early February 2027, Fluence first-quarter fiscal 2027 results (est.)</span><div>Whether Fluence converts its $8.9 billion backlog at better margins than the 2.8% of fiscal 2026, a read on storage pricing across the industry. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">Late April 2027, first-quarter 2027 update (est.)</span><div>Whether SI training compute reached the planned 400 MW and how much Texas Megapack output and in-house LFP cells add. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">During 2027, Austin fab (est.)</span><div>Start of equipment commissioning at the Austin semiconductor fab, which Tesla plans for 2027. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm">Tesla third quarter 2026 update (Form 8-K exhibit 99.1)</a></td><td>2026-10-21</td><td><span class="tier v">VRF</span></td><td>Highlights, financial and operational summary, energy and SI compute capacity, statement of operations, balance sheet and cash flows</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm">Tesla quarterly report for the period ended 30 September 2026 (Form 10-Q)</a></td><td>2026-10-22</td><td><span class="tier v">VRF</span></td><td>Energy segment results and margins, deferred revenue and performance obligations, SpaceX Megapack sales, capex guidance, credit agreements, cash flows</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026049213/exhibit991.htm">Tesla second quarter 2026 update (Form 8-K exhibit 99.1)</a></td><td>2026-07-22</td><td><span class="tier v">VRF</span></td><td>Second-quarter 2025 and 2026 energy revenue and cost, compute capacity a quarter earlier</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026026551/exhibit991.htm">Tesla first quarter 2026 update (Form 8-K exhibit 99.1)</a></td><td>2026-04-22</td><td><span class="tier v">VRF</span></td><td>First-quarter 2025 energy revenue and cost, early-2025 storage deployments, Cortex 2 sizing</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1868941/000186894126000056/flncq4andfullfy26earningsp.htm">Fluence Energy fiscal 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-23</td><td><span class="tier v">VRF</span></td><td>Peer: revenue, gross profit, orders, backlog</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm">GE Vernova third quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Peer: revenue, organic growth, Gas Power backlog</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/1551182/000155118226000037/etn09302026exhibit99.htm">Eaton third quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Peer: Electrical Americas sales, organic growth and operating profit</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/1674101/000162828026067707/q32026exhibit991vrt10282026.htm">Vertiv third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Peer: net sales, organic growth and operating profit</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1664703/000162828026066890/ex991_q326financialresults.htm">Bloom Energy third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-22</td><td><span class="tier v">VRF</span></td><td>Peer: revenue and growth</td></tr>
+    <tr id="s10"><td>S10</td><td>Faraday evidence pack for Tesla, weighted signal computation</td><td>2026-12-05</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity and headline counts</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.datacenterdynamics.com/en/news/spacex-installs-250m-worth-of-tesla-megapack-batteries-at-starbase-data-center-site-in-texas-report/">Data Center Dynamics: SpaceX installs $250m worth of Tesla Megapack batteries at Starbase data center site</a></td><td>2026-11-27</td><td><span class="tier">SRC</span></td><td>Starbase Megapack installation</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.datacenterdynamics.com/en/news/tesla-unveils-powercore-solid-state-transformer-platform-aimed-at-data-centers/">Data Center Dynamics: Tesla unveils Powercore solid-state transformer platform aimed at data centers</a></td><td>2026-11-19</td><td><span class="tier">SRC</span></td><td>Powercore ratings and named competitors</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.energy-storage.news/tesla-q3-2026-energy-storage-revenues-fall-despite-second-highest-quarterly-deployments/">Energy-Storage.news: Tesla Q3 2026 energy storage revenues fall despite second-highest quarterly deployments</a></td><td>2026-10-23</td><td><span class="tier">SRC</span></td><td>Trade framing of the third quarter</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.ess-news.com/2026/09/22/nvidia-launches-bess-qualification-program-for-ai-data-centers-names-just-tesla-lg-hitachi/">ESS News: Nvidia launches BESS qualification program for AI data centers, names just Tesla, LG, Hitachi</a></td><td>2026-09-22</td><td><span class="tier">SRC</span></td><td>Nvidia qualified battery suppliers</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.canarymedia.com/articles/batteries/xai-massive-battery-memphis-data-center">Canary Media: xAI has quietly built a massive battery at its Memphis data center hub</a></td><td>2026-09-11</td><td><span class="tier">SRC</span></td><td>Megapack count at Colossus 2</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://www.ess-news.com/2026/09/10/zhero-and-tesla-energy-sign-agreement-for-3-gwh-of-bess-in-italy/">ESS News: Zhero and Tesla Energy sign agreement for 3 GWh of BESS in Italy</a></td><td>2026-09-10</td><td><span class="tier">SRC</span></td><td>Zhero supply agreement</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.energy-storage.news/under-the-hood-inside-teslas-megapack-3-as-texas-production-begins/">Energy-Storage.news: Under the hood: inside Tesla&#39;s Megapack 3 as Texas production begins</a></td><td>2026-09-04</td><td><span class="tier">SRC</span></td><td>Competition in grid-scale storage</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>17</b><span>sources cited</span></div>
+    <div><b>10</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>779</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">$2,881 million = 2881 (inputs: 2,881 S2); $8,428 million = 8428 (inputs: 8,428 S2); $8,934 million = 8934 (inputs: 8,934 S2); $954 million = 954 (inputs: 954 S2); $1,073 million = 1073 (inputs: 1,073 S2); $28,046 million = 28046 (inputs: 28,046 S1); $718 million = 718 (inputs: 718 S1); $1,624 million = 1624 (inputs: 1,624 S1); $2,761 million = 2761 (inputs: 2,761 S2); $13,014 million = 13014 (inputs: 13,014 S2); $6,134 million = 6134 (inputs: 6,134 S2); $14,897 million = 14897 (inputs: 14,897 S2); $5,494 million = 5494 (inputs: 5,494 S1); $3,415 million = 3415 (inputs: 3,415 S1); 785 = 2730 - 1945 (inputs: 2,730 S4, 1,945 S4); 846 = 2789 - 1943 (inputs: 2,789 S3, 1,943 S3); 1,098 = 3837 - 2739 (inputs: 3,837 S1, 2,739 S1); 952 = 2408 - 1456 (inputs: 2,408 S1, 1,456 S1); 640 = 3139 - 2499 (inputs: 3,139 S1, 2,499 S1); $12,265 million = (3837 + 2408 + 3139 + 2881) (inputs: 3,837 S1, 2,408 S1, 3,139 S1, 2,881 S1); $3,644 million = 1098 + 952 + 640 + 954 (inputs: 3,837 S1, 2,408 S1, 3,139 S1, 2,881 S1, 2,739 S1, 1,456 S1, 2,499 S1, 1,927 S1); 29.7% = ((3837 + 2408 + 3139 + 2881) - (2739 + 1456 + 2499 + 1927)) / (3837 + 2408 + 3139 + 2881) (inputs: 3,837 S1, 2,408 S1, 3,139 S1, 2,881 S1, 2,739 S1, 1,456 S1, 2,499 S1, 1,927 S1); 0.87 = 10730 / (3837 + 2408 + 3139 + 2881) (inputs: $ 10.73 billion S2, 3,837 S1, 2,408 S1, 3,139 S1, 2,881 S1); 23.6% = (626 - 478) / 626 (inputs: $ 626 million S2, $ 478 million S2); 7.4% = 626 / 8428 (inputs: $ 626 million S2, 8,428 S2); 36.0 GWh = 8.8 + 13.5 + 13.7 (inputs: 8.8 S1, 13.5 S1, 13.7 S1); 32.5 GWh = 10.4 + 9.6 + 12.5 (inputs: 10.4 S4, 9.6 S4, 12.5 S1); 10.8% = (8.8 + 13.5 + 13.7 - (10.4 + 9.6 + 12.5)) / (10.4 + 9.6 + 12.5) (inputs: 8.8 S1, 13.5 S1, 13.7 S1, 10.4 S4, 9.6 S4, 12.5 S1); $210.3 million = 2881 / 13.7 (inputs: 2,881 S1, 13.7 S1); $273.2 million = 3415 / 12.5 (inputs: 3,415 S1, 12.5 S1); 23.0% = (3415 / 12.5 - 2881 / 13.7) / (3415 / 12.5) (inputs: 3,415 S1, 12.5 S1, 2,881 S1, 13.7 S1); $234.1 million = 8428 / (8.8 + 13.5 + 13.7) (inputs: 8,428 S2, 8.8 S1, 13.5 S1, 13.7 S1); $274.9 million = 8934 / (10.4 + 9.6 + 12.5) (inputs: 8,934 S2, 10.4 S4, 9.6 S4, 12.5 S1); 39.5% = (2408 - 1456) / 2408 (inputs: 2,408 S1, 1,456 S1); 20.4% = (3139 - 2499) / 3139 (inputs: 3,139 S1, 2,499 S1); 10.3% = 2881 / 28046 (inputs: 2,881 S1, 28,046 S1); 17.4% = 954 / 5494 (inputs: 954 S2, 5,494 S1); 5.2% = 305 / 5882 (inputs: $ 305 million S2, 5,882 S2); 22.3% = (1073 - 954) / (3415 - 2881) (inputs: 1,073 S2, 954 S2, 3,415 S2, 2,881 S2); $119 million = 1073 - 954 (inputs: 1,073 S2, 954 S2); $8,743 million = 78669 - 69926 (inputs: 78,669 S2, 69,926 S2); $889 million = (399 + 923 + 1624) - (941 + 398 + 718) (inputs: 399 S4, 923 S3, 1,624 S1, 941 S1, 398 S1, 718 S1); -10.2% = ((399 + 923 + 1624) - (941 + 398 + 718)) / (78669 - 69926) (inputs: 399 S4, 923 S3, 1,624 S1, 941 S1, 398 S1, 718 S1, 78,669 S2, 69,926 S2); 16.5% = 13014 / 78669 (inputs: 13,014 S2, 78,669 S2); 8.8% = 6134 / 69926 (inputs: 6,134 S2, 69,926 S2); $6,986 million = 20000 - 13014 (inputs: $20 billion S2, 13,014 S2); $103,570 million = 24901 + 22387 + 28236 + 28046 (inputs: 24,901 S1, 22,387 S1, 28,236 S1, 28,046 S1); 19.3% = 20000 / (24901 + 22387 + 28236 + 28046) (inputs: $20 billion S2, 24,901 S1, 22,387 S1, 28,236 S1, 28,046 S1); 15.9% = 152 / 956 (inputs: 152 S1, 956 S1); $11,140 million = (89289 + 1387 + 8136) - (79970 + 1924 + 5778) (inputs: 89,289 S1, 1,387 S1, 8,136 S1, 79,970 S1, 1,924 S1, 5,778 S1); ~-27.4% = (1624 - 718) * 4 * (1 - 152 / 956) / ((89289 + 1387 + 8136) - (79970 + 1924 + 5778)) (inputs: 1,624 S1, 718 S1, 152 S1, 956 S1, 89,289 S1, 1,387 S1, 8,136 S1, 79,970 S1, 1,924 S1, 5,778 S1); $1.26 billion = 3.30 - 2.04 (inputs: $ 3.30 billion S2, $ 2.04 billion S2); 9.7% = 1260 / 13014 (inputs: $ 3.30 billion S2, $ 2.04 billion S2, 13,014 S2); 1.14 = 14897 / 13014 (inputs: 14,897 S2, 13,014 S2); 110 GWh = 40 + 20 + 50 (inputs: 40 GWh S1, 20 GWh S1, 50 GWh S1); 50.2 GWh = 14.2 + 8.8 + 13.5 + 13.7 (inputs: 14.2 S1, 8.8 S1, 13.5 S1, 13.7 S1); 45.6% = (14.2 + 8.8 + 13.5 + 13.7) / (40 + 20 + 50) (inputs: 14.2 S1, 8.8 S1, 13.5 S1, 13.7 S1, 40 GWh S1, 20 GWh S1, 50 GWh S1); 1.78 = 400 / (105 + 120) (inputs: 400 MW S1, 105 MW S1, 120 MW S1); $65.5 million = 65526 / 1000 (inputs: 65,526 S5); 3.15 = (2334064 - 2262830) / 2262830 * 100 (inputs: 2,334,064 S5, 2,262,830 S5); 3.15% = (2334064 - 2262830) / 2262830 (inputs: 2,334,064 S5, 2,262,830 S5); 406.7 = 305 * 4 / 3 (inputs: $ 305 million S2); $11,038.5 million = (3837 + 2408 + 3139 + 2881) * 0.9 (inputs: 3,837 S1, 2,408 S1, 3,139 S1, 2,881 S1); $3,238.9 million = (3837 + 2408 + 3139 + 2881) * 0.9 - ((2739 + 1456 + 2499 + 1927) - 305 * 4 / 3) * 0.9 - 305 * 4 / 3 (inputs: 3,837 S1, 2,408 S1, 3,139 S1, 2,881 S1, 2,739 S1, 1,456 S1, 2,499 S1, 1,927 S1, $ 305 million S2); 29.3% = ((3837 + 2408 + 3139 + 2881) * 0.9 - ((2739 + 1456 + 2499 + 1927) - 305 * 4 / 3) * 0.9 - 305 * 4 / 3) / ((3837 + 2408 + 3139 + 2881) * 0.9) (inputs: 3,837 S1, 2,408 S1, 3,139 S1, 2,881 S1, 2,739 S1, 1,456 S1, 2,499 S1, 1,927 S1, $ 305 million S2); $9,812 million = (3837 + 2408 + 3139 + 2881) * 0.8 (inputs: 3,837 S1, 2,408 S1, 3,139 S1, 2,881 S1); $2,833.9 million = (3837 + 2408 + 3139 + 2881) * 0.8 - ((2739 + 1456 + 2499 + 1927) - 305 * 4 / 3) * 0.8 - 305 * 4 / 3 (inputs: 3,837 S1, 2,408 S1, 3,139 S1, 2,881 S1, 2,739 S1, 1,456 S1, 2,499 S1, 1,927 S1, $ 305 million S2); 28.9% = ((3837 + 2408 + 3139 + 2881) * 0.8 - ((2739 + 1456 + 2499 + 1927) - 305 * 4 / 3) * 0.8 - 305 * 4 / 3) / ((3837 + 2408 + 3139 + 2881) * 0.8) (inputs: 3,837 S1, 2,408 S1, 3,139 S1, 2,881 S1, 2,739 S1, 1,456 S1, 2,499 S1, 1,927 S1, $ 305 million S2); $2,500.7 million = (3837 + 2408 + 3139 + 2881) * (3139 - 2499) / 3139 (inputs: 3,837 S1, 2,408 S1, 3,139 S1, 2,881 S1, 2,739 S1, 1,456 S1, 2,499 S1, 1,927 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_bc250e0d83c37b09","title":"Tesla: the battery maker in the AI power queue","subtitle":"Megapack demand from data centers is at a record while energy revenue falls, and Tesla's own AI compute build has nearly doubled its capital intensity.","punchline":"Data centers are filling Tesla's Megapack order book, but falling prices mean that volume is not yet becoming revenue, while Tesla's own AI build has nearly doubled its capital intensity.","tier":"standard","as_of":"2026-12-05","byline":"Faraday Intelligence","thesis":"Tesla is becoming an AI infrastructure supplier from two directions. Its storage business reports its highest-ever order rate and backlog as data centers look for power, and SpaceX alone bought $626 million of Megapacks in nine months. Meanwhile Tesla expects more than $20 billion of 2026 capex, driven first by its AI initiatives, including compute and data centers. The catch: third-quarter energy revenue fell 16% as unit prices dropped, so the order book is growing faster than the revenue.","logo":null,"tiles":[{"value":"$10.73 billion","label":"Energy contract value not yet delivered on contracts longer than one year at the end of September 2026; $4.80 billion is expected within 12 months. A contract value, not a take-or-pay floor","cites":["S2"]},{"value":"-16%","label":"Change in third-quarter 2026 energy generation and storage revenue against a year earlier, to $2,881 million, while storage deployed rose to 13.7 GWh from 12.5 GWh","cites":["S1","S2"]},{"value":"16.5%","label":"Capital expenditure as a share of revenue in the first nine months of 2026 (derived), against 8.8% a year earlier; Tesla expects capex in excess of $20 billion for the year","cites":["S1","S2"]},{"value":"$626 million","label":"Megapack revenue from SpaceX, a related party, in the first nine months of 2026: 7.4% of energy segment revenue (derived) at a 23.6% gross margin (derived)","cites":["S2"]}],"sections":[{"heading":"The order book: data centers are queuing for Megapacks","kicker":"Storage demand is at a record and increasingly tied to AI power needs, but no buyer's minimum purchase is disclosed.","paragraphs":[{"text":"Tesla's own words put data centers at the centre of its storage story. Its third-quarter 2026 update reports the highest-ever order rate and backlog for the energy storage business, calls storage \"the fastest way to add power to the existing grid\" and \"critical to data center uptime\", and says it expects rising data center demand to continue driving demand for its products. The same update says storage demand is \"increasingly aligned\" with what Tesla calls SI (super intelligence) infrastructure demand, as grid constraints and power availability open more sites for Megapack. It pitches the product for supplying large data center loads, buffering oscillating demand and helping interconnection grid-compliance, both on and off the grid, with less local fossil fuel generation.","cites":["S1"]},{"text":"The quarterly report puts a size on the book. At the end of September 2026 the transaction price allocated to unsatisfied energy performance obligations on contracts longer than one year was $10.73 billion, of which Tesla expects to recognize $4.80 billion in the next 12 months. Customer prepayments recorded as energy deferred revenue rose to $3.30 billion from $2.04 billion at the end of 2025, mainly because of contractual payment terms. Both are contract values rather than floors: Tesla warns that changes in incentives or tariffs may affect the transaction price or its ability to execute these contracts, and it discloses no minimum purchase commitment from any buyer. Set against trailing four-quarter energy revenue of $12,265 million (derived), the long-dated book covers about 0.87 years of sales (derived): large, but not a multi-year backlog.","cites":["S1","S2"]},{"text":"The clearest data center buyer sits inside the Musk group. Tesla recognized $221 million of revenue in the third quarter and $626 million in the first nine months of 2026 from SpaceX for its purchases of Megapack, against $171 million and $478 million of cost of revenues. At the end of September accounts receivable from SpaceX were $729 million, including milestone billings and capacity reservations, and Tesla carried $648 million of deferred revenue on those contracts; $588 million of the receivable related to Megapacks not yet delivered. Gross margin on the SpaceX sales was 23.6% over nine months (derived), well below the 30.2% the whole segment earned. Trade press has tracked the same buyer in the field: Canary Media counted 720 Megapack containers at the Colossus 2 data center in Memphis, and Data Center Dynamics reported $250m of Megapacks installed at the Starbase data center site in Texas.","cites":["S2","S15","S11"]},{"text":"Outside the group the evidence is secondary but points the same way. ESS News reported that Nvidia's new battery qualification program for AI data centers named just three initial suppliers: Tesla, LG and Hitachi. Tesla Energy also agreed to supply Megapacks to Zhero in Italy for projects totalling 3 GWh. None of these reports gives a price or a minimum volume, so none should be read as committed revenue; together they say Megapack is on the short list wherever a data center needs power faster than the grid can deliver it.","cites":["S14","S16"]}]},{"heading":"The numbers: volume up, dollars down","kicker":"Storage deployments grew, but segment revenue shrank as Megapack prices fell and tariff refunds were paid out.","paragraphs":[{"text":"Energy generation and storage revenue fell $534 million, or 16%, to $2,881 million in the third quarter of 2026 against a year earlier, and $506 million, or 6%, to $8,428 million over nine months. Tesla attributes the decline to tariff refunds for certain Megapack customers, a lower average selling price per Megapack unit, fewer Powerwall deployments and fewer solar retrofit cash deployments, partly offset by more Megapack deployments. Storage deployed rose to 13.7 GWh from 12.5 GWh in the quarter, and to 36.0 GWh from 32.5 GWh over nine months (derived), an increase of 10.8% (derived).","cites":["S1","S2","S4"]},{"text":"Revenue per unit of storage is where the pressure shows. Segment revenue per GWh deployed, a rough proxy because it also includes Powerwall and solar, fell to about $210.3 million in the third quarter from $273.2 million a year earlier (derived), down 23.0% (derived), and to $234.1 million from $274.9 million over nine months (derived). Costs fell faster than revenue in the quarter, helped by tariff refunds and a lower average cost per Megapack, so segment gross margin rose to 33.1% from 31.4%; over nine months it slipped to 30.2% from 30.3%. Quarterly margins have swung widely, from 39.5% in the first quarter of 2026 to 20.4% in the second (derived), which makes any single quarter a poor guide to the underlying price trend.","cites":["S1","S2","S4"]},{"text":"The rest of Tesla frames the storage numbers. Total revenue was $28,046 million in the third quarter, roughly flat on a year earlier, while income from operations fell to $718 million from $1,624 million as research and development rose 69% to $2,761 million, driven by SI and other programs such as Optimus, silicon development and battery technologies. Energy contributed 10.3% of third-quarter revenue (derived) but 17.4% of gross profit (derived), so storage remains one of the better-margin businesses Tesla runs even after a year of falling prices.","cites":["S1","S2"]}]},{"heading":"Unit economics: cheap to absorb, hard to price","kicker":"Storage needs little fixed capital; the capital Tesla is deploying goes mostly to compute and factories, and it is not yet earning a return.","paragraphs":[{"text":"Storage itself carries little fixed cost. Depreciation and amortization in energy cost of revenues was $305 million over nine months, about 5.2% of energy cost of revenues (derived), so lost volume mostly saves Tesla variable cost. Year on year, the quarter's lost revenue carried a gross margin of 22.3% (derived: $119 million less gross profit on $534 million less revenue), below the 31.4% base, which is why margin rose as revenue fell. The exposure in this business is price, not volume: the absorption scenarios below show a volume fall of a fifth trimming margin by less than a point, while a return to the second-quarter margin would cut gross profit by about a third.","cites":["S2"]},{"text":"Tesla as a whole shows negative operating leverage. Over nine months revenue rose by $8,743 million (derived) while income from operations fell by $889 million (derived), an incremental operating margin of -10.2% (derived), because operating expenses for SI, Optimus and silicon grew faster than gross profit. Capital intensity has nearly doubled: capital expenditures of $13,014 million were 16.5% of revenue over nine months (derived), against $6,134 million and 8.8% a year earlier (derived). Tesla expects capex in excess of $20 billion in 2026, driven by its SI initiatives including compute infrastructure and data centers, manufacturing and R&D lines and its fleet of company-operated SI-enabled assets. That implies at least $6,986 million in the fourth quarter (derived), and equals about 19.3% of trailing four-quarter revenue of $103,570 million (derived).","cites":["S1","S2","S3","S4"]},{"text":"The return on that new capital is negative so far. Annualizing the year-on-year fall in third-quarter operating income, taxing it at the quarter's 15.9% effective rate (derived) and dividing by the $11,140 million rise in equity plus debt over the year (derived) gives an incremental return of about -27.4% (estimate). Customers fund only a slice: energy deferred revenue rose $1.26 billion in nine months (derived), 9.7% of capex (derived). Operating cash flow of $14,897 million still covered nine-month capex 1.14 times (derived), and in September 2026 Tesla entered into three credit agreements with aggregate commitments of $30 billion, saying heightened capex will necessitate funding beyond operating cash flow.","cites":["S1","S2"]}]},{"heading":"Capacity and the value chain","kicker":"Tesla is adding storage factories faster than it fills them, and it is building its own AI training compute.","paragraphs":[{"text":"Installed Megapack capacity is now 110 GWh a year (derived): 40 GWh in California, 20 GWh in Shanghai and 50 GWh at the Texas Megafactory, which began production in the third quarter, plus more than 6 GWh of Powerwall capacity in Nevada. Trailing four-quarter deployments were 50.2 GWh (derived), about 45.6% of that Megapack capacity (derived), though Tesla cautions that installed capacity is not the current production rate and Texas has only just started. Cell supply is the constraint Tesla flags: it shipped the first Megapacks built solely with its own LFP cells from a 7 GWh early-ramp line in Nevada, and says import tariffs and the One Big Beautiful Bill Act could significantly increase battery cell expenses.","cites":["S1","S2"]},{"text":"Tesla is also a data center operator in its own right. Its Texas training clusters list installed SI training compute of more than 105 MW for Cortex 1 and more than 120 MW for Cortex 2, up from more than 90 MW and more than 115 MW a quarter earlier, and Tesla plans to reach 400 MW by the end of the year, 1.78 times the two clusters' listed total (derived). The compute trains vehicle and humanoid robot autonomy software. Tesla is also building a semiconductor fab in Austin, where it plans to start commissioning equipment in 2027. In its first-quarter update it sized Cortex 2 at more than 130k H100-equivalent GPUs, a reminder that the build is measured in Nvidia-equivalent units.","cites":["S1","S3","S4"]},{"text":"At the power train, Tesla is moving from batteries into conversion. Data Center Dynamics reported that Tesla unveiled Powercore at RE+ 2026, a medium-voltage platform combining a solid-state transformer, switchgear and inverter in one enclosure, rated 800 VDC to 2,000 VDC and delivering up to 7.4 MW in a single conversion step to data center servers, and named DG Matrix, Heron Power, Eaton and Siemens as competitors. Tesla has filed no revenue for it: it is a product announcement, and 7.4 MW is a ceiling rating, not a delivered volume.","cites":["S12"]}]},{"heading":"The wallet: where the profit sits","kicker":"","paragraphs":[{"text":"Tesla's filings size the storage wallet only through its own segment: $954 million of third-quarter energy gross profit, against $5,494 million for the whole company. Fluence, a listed storage integrator, earned gross profit of only $65.5 million (derived) on fiscal 2026 revenue of $2.3 billion, a 2.8% margin it blames on liquidated damages from project delays at its contract manufacturer and cost overruns on new products. That contrast shows how much of the storage profit pool Tesla's vertical integration keeps. Power equipment makers serving the same data centers earn more per quarter: Vertiv reported third-quarter operating profit of $984 million and Eaton's Electrical Americas segment $1.2 billion. None of these companies splits data center revenue from other storage or power sales, so these are business sizes, not data center wallets.","cites":["S1","S2","S5","S7","S8"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"Grouped by what they sell, Tesla's energy segment lags on growth. In battery storage, Tesla's energy revenue fell 16% in its third quarter and Fluence's fiscal 2026 revenue grew 3.15% (derived) to $2.3 billion, even as Fluence booked record fourth-quarter orders of $3.5 billion and ended the year with an $8.9 billion backlog. Among companies selling other ways to power a data center, Bloom Energy's revenue grew 138.1% to $1,235.8 million, Vertiv's sales 55% organically to $4,313 million, Eaton's Electrical Americas 22% organically to $4.2 billion and GE Vernova's revenue 18% organically to $12.6B, with a Gas Power equipment backlog and slot reservations of 122 GW. Storage demand is strong across the industry; what separates the companies is pricing power. The comparison is not like for like: periods, fiscal years and segment definitions differ, and no source here states market shares.","cites":["S2","S5","S6","S7","S8","S9"]}]},{"heading":"Market dynamics","kicker":"Coverage of Tesla rose sharply from June, and most of the weighted signal is operating news rather than share-price commentary.","paragraphs":[{"text":"Faraday's weighted signal for Tesla climbed from 12.25 in January to 64.90 in June and, after a summer dip, reached 65.90 in November, across 779 distinct headlines from January to November. Operating news dominated: in November operating headlines weighted 30.45 against 8.15 for market commentary. The pack held only 3 issuer or filing items at full weight, so the line is driven by trade and business publishers, with aggregators counted at a quarter weight.","cites":["S10"]},{"text":"The November stories were about power for AI: the Powercore launch and reports of Megapacks at SpaceX's Starbase data center site. Energy-Storage.news framed the third quarter as revenues falling despite the second-highest quarterly deployments, and in an earlier look at Megapack 3 noted that Tesla, a pioneer of grid-scale storage, has faced increasing competition in the past few years. That matches the filed record: demand indicators at records, price per unit down.","cites":["S10","S11","S12","S13","S17"]},{"text":"The policy backdrop cuts both ways. Tesla says import tariffs and the One Big Beautiful Bill Act could significantly increase battery cell expenses and weaken consumer demand, and third-quarter revenue already carried tariff refunds to certain Megapack customers. Against that, it sees AI-driven load growth creating openings for storage to stabilize the grid, shift energy to when it is needed most and provide additional power capacity, the same demand its order book reflects.","cites":["S2"]}]}],"figures":[{"type":"agreements_timeline","title":"Megapack buyers, stakes and financing","caption":"Each row starts in the month the purchase, agreement, investment or financing began or was reported. SpaceX values are Tesla's filed figures; the Colossus 2, Starbase and Zhero rows are trade press reports with no disclosed price or minimum volume.","cites":["S1","S2","S11","S15","S16"],"rows":[{"who":"SpaceX (related party), Megapack purchases","date":"2026-01","value":"$626 million","note":"Revenue recognized in the first nine months of 2026; $648 million of deferred revenue at the end of September","start":"2026-01","end":null,"kind":"contract"},{"who":"SpaceX common stock (formerly xAI preferred shares)","date":"2026-03","value":"$2.00 billion","note":"Ownership interest of less than 1%","start":null,"end":null,"kind":"investment"},{"who":"Colossus 2 data center, Memphis","date":"2026-07","value":"720 Megapack containers","note":"Counted in satellite imagery by Canary Media; battery size unclear","start":null,"end":null,"kind":"contract"},{"who":"Megafactory Texas","date":"2026-Q3","value":"50 GWh","note":"Planned capacity; production began in the third quarter","start":null,"end":null,"kind":"capex"},{"who":"Zhero, Italy","date":"2026-09","value":"3 GWh","note":"Megapack supply agreement reported by ESS News","start":null,"end":null,"kind":"contract"},{"who":"Three credit agreements","date":"2026-09","value":"$30 billion","note":"Aggregate commitments to support planned investments","start":null,"end":null,"kind":"financing"},{"who":"SpaceX Starbase data center site, Texas","date":"2026-11","value":"Megapacks reported worth $250m","note":"Installation reported by Data Center Dynamics","start":null,"end":null,"kind":"contract"}]},{"type":"financials","title":"Energy generation and storage revenue and gross profit, by quarter","caption":"$ millions, as printed in Tesla's quarterly updates (revenue and cost of revenues); gross profit is revenue less cost of revenues (derived), except the third quarters of 2025 and 2026, which the quarterly report prints.","labels":{"series":{"sales":"Energy generation and storage revenue","net_income":"Energy generation and storage gross profit"},"margin":"gross margin"},"cites":["S1","S2","S3","S4"],"rows":[{"period":"Q1 2025","sales":2730,"net_income":785},{"period":"Q2 2025","sales":2789,"net_income":846},{"period":"Q3 2025","sales":3415,"net_income":1073},{"period":"Q4 2025","sales":3837,"net_income":1098},{"period":"Q1 2026","sales":2408,"net_income":952},{"period":"Q2 2026","sales":3139,"net_income":640},{"period":"Q3 2026","sales":2881,"net_income":954}]},{"type":"unit_economics_bridge","title":"From margin to capital: the Tesla energy unit economics bridge","caption":"Left: energy segment gross margin in the third quarter of 2025, on the revenue lost year over year, and in the third quarter of 2026. Centre: company capital expenditure in the first nine months of 2026 against operating cash flow and the rise in energy customer prepayments. Right: trailing four-quarter energy gross profit and three scenarios (estimates).","method":"Segment revenue and cost of revenues from Tesla's quarterly updates; capex, operating cash flow and energy deferred revenue from the third-quarter 2026 quarterly report. Volume scenarios hold nine-month energy depreciation and amortization, annualized, as the only fixed cost; the price scenario applies the second-quarter 2026 segment gross margin to trailing revenue.","labels":{"funding":"Operating cash flow and energy customer prepayments","capital_head":"Capital: company capex vs funding","absorption_head":"Absorption: energy gross profit if volume or price lags","series":{"sales":"Energy generation and storage revenue","net_income":"Energy generation and storage gross profit"},"margin":"gross margin"},"cites":["S1","S2","S3","S4"],"rows":[{"panel":"margin","label":"Energy gross margin, third quarter of 2025","value":"31.4%","kind":"reported"},{"panel":"margin","label":"Margin on the revenue lost, year over year","value":"22.3%","kind":"derived"},{"panel":"margin","label":"Energy gross margin, third quarter of 2026","value":"33.1%","kind":"reported"},{"panel":"capital","role":"capex","label":"Capital expenditure, first nine months of 2026","value":"$13,014 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Net cash provided by operating activities, first nine months of 2026","value":"$14,897 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Increase in energy deferred revenue, first nine months of 2026","value":"$1.26 billion","kind":"derived"},{"panel":"absorption","label":"Trailing four quarters, actual","sales":"$12,265 million","net_income":"$3,644 million","margin":"29.7%","kind":"derived"}]},{"type":"where_they_play","title":"Where Tesla plays in an AI data center","caption":"Tesla sells on-site battery storage and has announced medium-voltage power conversion; it also owns and operates its own training clusters. Its filings describe no cooling, networking or server products.","cites":["S1","S4","S12"],"rows":[{"area":"power_train","role":"plays","label":"Megapack and Megablock battery storage","note":"Megapack capacity of 40 GWh in California, 20 GWh in Shanghai and 50 GWh in Texas"},{"area":"main_distribution","role":"plays","label":"Powercore medium-voltage solid-state transformer (announced)","note":"Up to 7.4 MW per unit; no filed revenue"},{"area":"compute","role":"plays","label":"Own AI training clusters, Cortex 1 and Cortex 2 (as operator)","note":"More than 105 MW and more than 120 MW installed; 400 MW planned by year-end"},{"area":"cooling","role":"adjacent","label":"Cooling","note":"No products in Tesla's filings"},{"area":"rack_row","role":"adjacent","label":"Servers and accelerators","note":"Not sold by Tesla; Cortex 2 sized in H100-equivalent GPUs"},{"area":"storage","role":"adjacent","label":"Data storage","note":"No products in Tesla's filings"}]},{"type":"profit_pool","title":"Where the profit sits, and what AI load growth changes","caption":"Latest reported quarter or fiscal year. Here the passive layer is battery energy storage, the active/system layer is data center power equipment and the compute layer is Tesla's own training capacity. Every company serves markets beyond data centers, so these are business sizes, not data center wallets.","method":"Tesla energy gross profit from its third-quarter 2026 quarterly report; Fluence fiscal 2026 gross profit from its results release ($ thousands, restated in millions); Vertiv and Eaton operating profit from their third-quarter releases; Tesla compute from its third-quarter update. AI load effects from Tesla's update and Data Center Dynamics.","labels":{"layers":{"passive":"Battery energy storage","active_system":"Data center power equipment","compute":"AI training compute"},"shift":"AI data center load growth","per_unit_head":"Tesla training compute (MW)"},"cites":["S1","S2","S5","S7","S8","S12"],"rows":[{"layer":"passive","item":"Tesla energy generation and storage, third-quarter gross profit","value":"$954 million","unit":"USD","kind":"reported","cpo_effect":"Tesla says storage is critical to data center uptime and expects rising data center demand to keep driving Megapack demand"},{"layer":"passive","item":"Fluence, fiscal 2026 gross profit","value":"$65.5 million","unit":"USD","kind":"derived","cpo_effect":"Record fourth-quarter orders of $3.5 billion, but liquidated damages from delays cut margins"},{"layer":"active_system","item":"Vertiv, third-quarter operating profit","value":"$984 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Eaton Electrical Americas, third-quarter operating profit","value":"$1.2 billion","unit":"USD","kind":"reported","cpo_effect":"Named by Data Center Dynamics as a competitor to Tesla's Powercore in data center power conversion"},{"layer":"active_system","item":"Tesla share of data center power and storage spend","value":"Tesla does not split Megapack revenue by end market","unit":"USD","kind":"unsized","cpo_effect":""},{"layer":"compute","item":"Tesla SI training compute, Cortex 1","value":">105","unit":"MW","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Tesla SI training compute, Cortex 2","value":">120","unit":"MW","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Tesla planned SI training compute by year-end","value":"400 (company est.)","unit":"MW","kind":"company_estimate","cpo_effect":"Tesla's own compute build drives capex in excess of $20 billion in 2026"}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter or fiscal year, year-over-year revenue growth in reporting currency, organic where the company gives it. Passive here means battery energy storage; active/system means other equipment that powers data centers. Fiscal periods and segment definitions differ, so the comparison is not like for like, and no source states market shares.","method":"Growth and revenue from each company's results release or quarterly report. Fluence growth is derived from its fiscal 2026 total revenue ($ thousands). Tesla and Bloom Energy give reported growth only.","labels":{"layers":{"passive":"Battery energy storage","active_system":"Data center power equipment"}},"cites":["S2","S5","S6","S7","S8","S9"],"rows":[{"company":"Tesla","segment":"Energy generation and storage","layer":"passive","currency":"USD","growth":-16,"growth_basis":"reported","revenue":"$2,881 million","note":"Third quarter 2026"},{"company":"Fluence","segment":"Total","layer":"passive","currency":"USD","growth":3.15,"growth_basis":"reported","revenue":"$2.3 billion","note":"Fiscal year to September 2026; derived from total revenue"},{"company":"Bloom Energy","segment":"Total","layer":"active_system","currency":"USD","growth":138.1,"growth_basis":"reported","revenue":"$1,235.8 million","note":"Third quarter 2026"},{"company":"Vertiv","segment":"Total","layer":"active_system","currency":"USD","growth":55,"growth_basis":"organic","revenue":"$4,313 million","note":"Third quarter 2026; 61% reported"},{"company":"Eaton","segment":"Electrical Americas","layer":"active_system","currency":"USD","growth":22,"growth_basis":"organic","revenue":"$4.2 billion","note":"Third quarter 2026"},{"company":"GE Vernova","segment":"Total","layer":"active_system","currency":"USD","growth":18,"growth_basis":"organic","revenue":"$12.6B","note":"Third quarter 2026; 27% reported"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (products, capacity, orders, deployments, factories, compute, contracts, results), market commentary (share price, ratings, analysts, stock moves) or other.","cites":["S10"],"rows":[{"month":"2026-01","raw":21,"weighted":12.25,"by_theme":{"operating":8.65,"market":1.8,"other":1.8}},{"month":"2026-02","raw":28,"weighted":16.45,"by_theme":{"operating":9.85,"market":1.8,"other":4.8}},{"month":"2026-03","raw":43,"weighted":25.15,"by_theme":{"operating":16.45,"market":2.9,"other":5.8}},{"month":"2026-04","raw":22,"weighted":12.85,"by_theme":{"operating":6,"market":4.45,"other":2.4}},{"month":"2026-05","raw":22,"weighted":12.15,"by_theme":{"operating":8.4,"market":1.1,"other":2.65}},{"month":"2026-06","raw":125,"weighted":64.9,"by_theme":{"operating":43.1,"market":18.05,"other":3.75}},{"month":"2026-07","raw":89,"weighted":47.45,"by_theme":{"operating":20.2,"market":9.8,"other":17.45}},{"month":"2026-08","raw":106,"weighted":58.35,"by_theme":{"operating":36.7,"market":6.4,"other":15.25}},{"month":"2026-09","raw":82,"weighted":48.5,"by_theme":{"operating":29.9,"market":1.8,"other":16.8}},{"month":"2026-10","raw":116,"weighted":65.8,"by_theme":{"operating":30.6,"market":9.4,"other":25.8}},{"month":"2026-11","raw":125,"weighted":65.9,"by_theme":{"operating":30.45,"market":8.15,"other":27.3}}]}],"take":{"position":"We think Tesla is a credible, high-margin battery supplier to AI data centers whose order book is growing faster than its revenue, inside a company spending heavily on its own AI compute. Buyers should treat Megapack as expanding capacity with falling prices; investors should judge the energy segment on revenue per GWh and margin, not on backlog.","basis":"Highest-ever storage order rate and backlog; $10.73 billion of long-dated energy contract value; energy revenue down 16% in the third quarter on lower Megapack prices and tariff refunds; segment gross margin of 33.1%; company capex at 16.5% of revenue over nine months (derived) and guided above $20 billion for 2026. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Megapack capacity is expanding as Tesla adds the 50 GWh Texas Megafactory and its own LFP cells, while unit prices are falling: segment revenue per GWh deployed dropped 23.0% year on year (derived). Negotiate on price and delivery dates, ask for the capacity-reservation terms SpaceX received, and note that Nvidia's qualified list for AI data center batteries names only Tesla, LG and Hitachi.","cites":["S1","S2","S14"]},{"persona":"institutional_investors","implication":"Backlog is not revenue here. The long-dated energy book of $10.73 billion covers about 0.87 years of trailing sales (derived), price erosion turned higher deployments into lower revenue, and the company's incremental operating margin was -10.2% over nine months (derived) as SI spending rose. Track revenue per GWh and the SpaceX share of energy revenue before paying for the data center story.","cites":["S1","S2","S3","S4"]},{"persona":"competing_vendors","implication":"Tesla competes on integration: it makes cells, packs and now medium-voltage conversion with Powercore, and earned a 33.1% energy gross margin in the third quarter while Fluence earned 2.8% for its fiscal year. Integrators without their own cells face Tesla's cost base, and power equipment vendors such as Eaton and Siemens now face it in solid-state transformers, though Powercore has no filed revenue yet.","cites":["S2","S5","S12"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Energy segment gross margin on the revenue lost, third quarter of 2026 against a year earlier","value":"22.3%","kind":"derived","formula":"(1,073 - 954) / (3,415 - 2,881); both changes are declines, against a 31.4% base margin","cites":["S2"]},{"key":"incremental_margin","label":"Company incremental operating margin, first nine months of 2026 against a year earlier","value":"-10.2%","kind":"derived","formula":"-((399 + 923 + 1,624) - (941 + 398 + 718)) / (78,669 - 69,926): operating income fell while revenue rose","cites":["S1","S2","S3","S4"]},{"key":"capex_to_sales","label":"Company capital expenditure to revenue, first nine months of 2026","value":"16.5%","kind":"derived","formula":"13,014 / 78,669; a year earlier 6,134 / 69,926 = 8.8%","cites":["S2"]},{"key":"capex_to_sales","label":"Planned 2026 capital expenditure against trailing four-quarter revenue","value":"19.3%","kind":"estimate","formula":"more than 20,000 / (24,901 + 22,387 + 28,236 + 28,046); the guidance is a floor, so the ratio is a minimum","cites":["S1","S2"]},{"key":"incremental_roic","label":"Incremental after-tax operating return on the year's rise in equity plus debt, third quarter of 2026 annualized","value":"~-27.4%","kind":"estimate","formula":"-(1,624 - 718) x 4 x (1 - 152 / 956) / ((89,289 + 1,387 + 8,136) - (79,970 + 1,924 + 5,778)); one quarter annualized, so noisy","cites":["S1"]},{"key":"customer_funding","label":"Increase in energy deferred revenue (customer prepayments), first nine months of 2026","value":"$1.26 billion","kind":"derived","formula":"3.30 - 2.04 ($ billions); equal to 9.7% of nine-month capex","cites":["S2"]},{"key":"other","label":"Long-dated energy contract value in years of trailing four-quarter energy revenue","value":"0.87","kind":"derived","formula":"10,730 / (3,837 + 2,408 + 3,139 + 2,881)","cites":["S1","S2"]},{"key":"other","label":"Gross margin on Megapack sales to SpaceX, first nine months of 2026","value":"23.6%","kind":"derived","formula":"(626 - 478) / 626","cites":["S2"]}],"absorption":[{"scenario":"Energy volume -10% from the trailing four quarters at the same price; annualized depreciation and amortization stays fixed","sales":"$11,038.5 million","net_income":"$3,238.9 million","margin":"29.3% (est.)","kind":"estimate"},{"scenario":"Energy volume -20% from the trailing four quarters, same assumption","sales":"$9,812 million","net_income":"$2,833.9 million","margin":"28.9% (est.)","kind":"estimate"},{"scenario":"Revenue holds but the segment margin settles at the second-quarter 2026 level","sales":"$12,265 million","net_income":"$2,500.7 million","margin":"20.4% (est.)","kind":"estimate"}],"verdict":"Tesla's storage business is a good-margin, low-capital franchise whose problem is price, not demand: deployments rose 10.8% over nine months (derived) while revenue fell 6%, and lost volume would cost little because depreciation is only about 5.2% of segment cost (derived). The company around it is in a heavy investment phase, with capex at 16.5% of revenue (derived) and a negative incremental return so far (estimate). With no cost of capital in the sources, the build cannot be called value-accretive; energy revenue per GWh stabilizing while deployments rise, and operating income turning up as compute reaches 400 MW, would prove it.","cites":["S1","S2","S3","S4"]},"change_view":[{"title":"Megapack prices keep falling","text":"Segment revenue per GWh deployed already fell 23.0% year on year in the third quarter (derived). If the segment gross margin settled at the second-quarter 2026 level of 20.4% on trailing revenue of $12,265 million, energy gross profit would fall to about $2,500.7 million (estimate) from $3,644 million, while a 20% volume fall would leave about $2,833.9 million (estimate). Price, not demand, is the variable to watch."},{"title":"Data center power goes elsewhere, or stays in the family","text":"Data centers can add power with gas turbines and fuel cells as well as batteries: GE Vernova's Gas Power equipment backlog and slot reservations reached 122 GW and Bloom Energy's quarterly revenue rose 138.1%. SpaceX already accounts for 7.4% of nine-month energy revenue (derived) at a 23.6% margin (derived) against 30.2% for the segment; if related-party buying grows while third-party prices fall, the mix dilutes margins further."},{"title":"The compute build does not pay back","text":"Capex in excess of $20 billion in 2026 and an incremental return of about -27.4% so far (estimate) leave the case resting on SI products that do not yet earn revenue at scale. If operating income does not rise as compute reaches 400 MW, the $30 billion of credit commitments signed in September 2026 fund the build rather than reward it, and the storage franchise becomes the cash engine for a riskier bet."}],"watch":[{"when":"Early January 2027, fourth-quarter production, deliveries and storage deployments","date":"2027-01-02","estimated":true,"trigger":"Whether fourth-quarter storage deployments beat the 14.2 GWh of the fourth quarter of 2025 as the Texas Megafactory ramps.","cites":["S1"]},{"when":"Late January 2027, fourth-quarter and full-year 2026 update and annual report","date":"2027-01-28","estimated":true,"trigger":"Actual 2026 capex against guidance of more than $20 billion, plans for 2027, and whether energy revenue per GWh stops falling.","cites":["S2"]},{"when":"Early February 2027, Fluence first-quarter fiscal 2027 results","date":"2027-02-05","estimated":true,"trigger":"Whether Fluence converts its $8.9 billion backlog at better margins than the 2.8% of fiscal 2026, a read on storage pricing across the industry.","cites":["S5"]},{"when":"Late April 2027, first-quarter 2027 update","date":"2027-04-22","estimated":true,"trigger":"Whether SI training compute reached the planned 400 MW and how much Texas Megapack output and in-house LFP cells add.","cites":["S1"]},{"when":"During 2027, Austin fab","date":"2027-12-31","estimated":true,"trigger":"Start of equipment commissioning at the Austin semiconductor fab, which Tesla plans for 2027.","cites":["S1"]}],"sources":[{"id":"S1","title":"Tesla third quarter 2026 update (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm","date":"2026-10-21","tier":"VRF","used_for":"Highlights, financial and operational summary, energy and SI compute capacity, statement of operations, balance sheet and cash flows"},{"id":"S2","title":"Tesla quarterly report for the period ended 30 September 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm","date":"2026-10-22","tier":"VRF","used_for":"Energy segment results and margins, deferred revenue and performance obligations, SpaceX Megapack sales, capex guidance, credit agreements, cash flows"},{"id":"S3","title":"Tesla second quarter 2026 update (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828026049213/exhibit991.htm","date":"2026-07-22","tier":"VRF","used_for":"Second-quarter 2025 and 2026 energy revenue and cost, compute capacity a quarter earlier"},{"id":"S4","title":"Tesla first quarter 2026 update (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828026026551/exhibit991.htm","date":"2026-04-22","tier":"VRF","used_for":"First-quarter 2025 energy revenue and cost, early-2025 storage deployments, Cortex 2 sizing"},{"id":"S5","title":"Fluence Energy fiscal 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1868941/000186894126000056/flncq4andfullfy26earningsp.htm","date":"2026-11-23","tier":"VRF","used_for":"Peer: revenue, gross profit, orders, backlog"},{"id":"S6","title":"GE Vernova third quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm","date":"2026-10-28","tier":"VRF","used_for":"Peer: revenue, organic growth, Gas Power backlog"},{"id":"S7","title":"Eaton third quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/1551182/000155118226000037/etn09302026exhibit99.htm","date":"2026-11-03","tier":"VRF","used_for":"Peer: Electrical Americas sales, organic growth and operating profit"},{"id":"S8","title":"Vertiv third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1674101/000162828026067707/q32026exhibit991vrt10282026.htm","date":"2026-10-28","tier":"VRF","used_for":"Peer: net sales, organic growth and operating profit"},{"id":"S9","title":"Bloom Energy third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1664703/000162828026066890/ex991_q326financialresults.htm","date":"2026-10-22","tier":"VRF","used_for":"Peer: revenue and growth"},{"id":"S10","title":"Faraday evidence pack for Tesla, weighted signal computation","url":"faraday:evidence-pack/f5a47c03-bd1b-4d97-bd6c-aa53f863f7ba","date":"2026-12-05","tier":"VRF","used_for":"Weighted signal velocity and headline counts"},{"id":"S11","title":"Data Center Dynamics: SpaceX installs $250m worth of Tesla Megapack batteries at Starbase data center site","url":"https://www.datacenterdynamics.com/en/news/spacex-installs-250m-worth-of-tesla-megapack-batteries-at-starbase-data-center-site-in-texas-report/","date":"2026-11-27","tier":"SRC","used_for":"Starbase Megapack installation"},{"id":"S12","title":"Data Center Dynamics: Tesla unveils Powercore solid-state transformer platform aimed at data centers","url":"https://www.datacenterdynamics.com/en/news/tesla-unveils-powercore-solid-state-transformer-platform-aimed-at-data-centers/","date":"2026-11-19","tier":"SRC","used_for":"Powercore ratings and named competitors"},{"id":"S13","title":"Energy-Storage.news: Tesla Q3 2026 energy storage revenues fall despite second-highest quarterly deployments","url":"https://www.energy-storage.news/tesla-q3-2026-energy-storage-revenues-fall-despite-second-highest-quarterly-deployments/","date":"2026-10-23","tier":"SRC","used_for":"Trade framing of the third quarter"},{"id":"S14","title":"ESS News: Nvidia launches BESS qualification program for AI data centers, names just Tesla, LG, Hitachi","url":"https://www.ess-news.com/2026/09/22/nvidia-launches-bess-qualification-program-for-ai-data-centers-names-just-tesla-lg-hitachi/","date":"2026-09-22","tier":"SRC","used_for":"Nvidia qualified battery suppliers"},{"id":"S15","title":"Canary Media: xAI has quietly built a massive battery at its Memphis data center hub","url":"https://www.canarymedia.com/articles/batteries/xai-massive-battery-memphis-data-center","date":"2026-09-11","tier":"SRC","used_for":"Megapack count at Colossus 2"},{"id":"S16","title":"ESS News: Zhero and Tesla Energy sign agreement for 3 GWh of BESS in Italy","url":"https://www.ess-news.com/2026/09/10/zhero-and-tesla-energy-sign-agreement-for-3-gwh-of-bess-in-italy/","date":"2026-09-10","tier":"SRC","used_for":"Zhero supply agreement"},{"id":"S17","title":"Energy-Storage.news: Under the hood: inside Tesla's Megapack 3 as Texas production begins","url":"https://www.energy-storage.news/under-the-hood-inside-teslas-megapack-3-as-texas-production-begins/","date":"2026-09-04","tier":"SRC","used_for":"Competition in grid-scale storage"}],"derived":[{"value":"$2,881 million","formula":"2881","inputs":[{"value":"2,881","source":"S2"}]},{"value":"$8,428 million","formula":"8428","inputs":[{"value":"8,428","source":"S2"}]},{"value":"$8,934 million","formula":"8934","inputs":[{"value":"8,934","source":"S2"}]},{"value":"$954 million","formula":"954","inputs":[{"value":"954","source":"S2"}]},{"value":"$1,073 million","formula":"1073","inputs":[{"value":"1,073","source":"S2"}]},{"value":"$28,046 million","formula":"28046","inputs":[{"value":"28,046","source":"S1"}]},{"value":"$718 million","formula":"718","inputs":[{"value":"718","source":"S1"}]},{"value":"$1,624 million","formula":"1624","inputs":[{"value":"1,624","source":"S1"}]},{"value":"$2,761 million","formula":"2761","inputs":[{"value":"2,761","source":"S2"}]},{"value":"$13,014 million","formula":"13014","inputs":[{"value":"13,014","source":"S2"}]},{"value":"$6,134 million","formula":"6134","inputs":[{"value":"6,134","source":"S2"}]},{"value":"$14,897 million","formula":"14897","inputs":[{"value":"14,897","source":"S2"}]},{"value":"$5,494 million","formula":"5494","inputs":[{"value":"5,494","source":"S1"}]},{"value":"$3,415 million","formula":"3415","inputs":[{"value":"3,415","source":"S1"}]},{"value":"785","formula":"2730 - 1945","inputs":[{"value":"2,730","source":"S4"},{"value":"1,945","source":"S4"}]},{"value":"846","formula":"2789 - 1943","inputs":[{"value":"2,789","source":"S3"},{"value":"1,943","source":"S3"}]},{"value":"1,098","formula":"3837 - 2739","inputs":[{"value":"3,837","source":"S1"},{"value":"2,739","source":"S1"}]},{"value":"952","formula":"2408 - 1456","inputs":[{"value":"2,408","source":"S1"},{"value":"1,456","source":"S1"}]},{"value":"640","formula":"3139 - 2499","inputs":[{"value":"3,139","source":"S1"},{"value":"2,499","source":"S1"}]},{"value":"$12,265 million","formula":"(3837 + 2408 + 3139 + 2881)","inputs":[{"value":"3,837","source":"S1"},{"value":"2,408","source":"S1"},{"value":"3,139","source":"S1"},{"value":"2,881","source":"S1"}]},{"value":"$3,644 million","formula":"1098 + 952 + 640 + 954","inputs":[{"value":"3,837","source":"S1"},{"value":"2,408","source":"S1"},{"value":"3,139","source":"S1"},{"value":"2,881","source":"S1"},{"value":"2,739","source":"S1"},{"value":"1,456","source":"S1"},{"value":"2,499","source":"S1"},{"value":"1,927","source":"S1"}]},{"value":"29.7%","formula":"((3837 + 2408 + 3139 + 2881) - (2739 + 1456 + 2499 + 1927)) / (3837 + 2408 + 3139 + 2881)","inputs":[{"value":"3,837","source":"S1"},{"value":"2,408","source":"S1"},{"value":"3,139","source":"S1"},{"value":"2,881","source":"S1"},{"value":"2,739","source":"S1"},{"value":"1,456","source":"S1"},{"value":"2,499","source":"S1"},{"value":"1,927","source":"S1"}]},{"value":"0.87","formula":"10730 / (3837 + 2408 + 3139 + 2881)","inputs":[{"value":"$ 10.73 billion","source":"S2"},{"value":"3,837","source":"S1"},{"value":"2,408","source":"S1"},{"value":"3,139","source":"S1"},{"value":"2,881","source":"S1"}]},{"value":"23.6%","formula":"(626 - 478) / 626","inputs":[{"value":"$ 626 million","source":"S2"},{"value":"$ 478 million","source":"S2"}]},{"value":"7.4%","formula":"626 / 8428","inputs":[{"value":"$ 626 million","source":"S2"},{"value":"8,428","source":"S2"}]},{"value":"36.0 GWh","formula":"8.8 + 13.5 + 13.7","inputs":[{"value":"8.8","source":"S1"},{"value":"13.5","source":"S1"},{"value":"13.7","source":"S1"}]},{"value":"32.5 GWh","formula":"10.4 + 9.6 + 12.5","inputs":[{"value":"10.4","source":"S4"},{"value":"9.6","source":"S4"},{"value":"12.5","source":"S1"}]},{"value":"10.8%","formula":"(8.8 + 13.5 + 13.7 - (10.4 + 9.6 + 12.5)) / (10.4 + 9.6 + 12.5)","inputs":[{"value":"8.8","source":"S1"},{"value":"13.5","source":"S1"},{"value":"13.7","source":"S1"},{"value":"10.4","source":"S4"},{"value":"9.6","source":"S4"},{"value":"12.5","source":"S1"}]},{"value":"$210.3 million","formula":"2881 / 13.7","inputs":[{"value":"2,881","source":"S1"},{"value":"13.7","source":"S1"}]},{"value":"$273.2 million","formula":"3415 / 12.5","inputs":[{"value":"3,415","source":"S1"},{"value":"12.5","source":"S1"}]},{"value":"23.0%","formula":"(3415 / 12.5 - 2881 / 13.7) / (3415 / 12.5)","inputs":[{"value":"3,415","source":"S1"},{"value":"12.5","source":"S1"},{"value":"2,881","source":"S1"},{"value":"13.7","source":"S1"}]},{"value":"$234.1 million","formula":"8428 / (8.8 + 13.5 + 13.7)","inputs":[{"value":"8,428","source":"S2"},{"value":"8.8","source":"S1"},{"value":"13.5","source":"S1"},{"value":"13.7","source":"S1"}]},{"value":"$274.9 million","formula":"8934 / (10.4 + 9.6 + 12.5)","inputs":[{"value":"8,934","source":"S2"},{"value":"10.4","source":"S4"},{"value":"9.6","source":"S4"},{"value":"12.5","source":"S1"}]},{"value":"39.5%","formula":"(2408 - 1456) / 2408","inputs":[{"value":"2,408","source":"S1"},{"value":"1,456","source":"S1"}]},{"value":"20.4%","formula":"(3139 - 2499) / 3139","inputs":[{"value":"3,139","source":"S1"},{"value":"2,499","source":"S1"}]},{"value":"10.3%","formula":"2881 / 28046","inputs":[{"value":"2,881","source":"S1"},{"value":"28,046","source":"S1"}]},{"value":"17.4%","formula":"954 / 5494","inputs":[{"value":"954","source":"S2"},{"value":"5,494","source":"S1"}]},{"value":"5.2%","formula":"305 / 5882","inputs":[{"value":"$ 305 million","source":"S2"},{"value":"5,882","source":"S2"}]},{"value":"22.3%","formula":"(1073 - 954) / (3415 - 2881)","inputs":[{"value":"1,073","source":"S2"},{"value":"954","source":"S2"},{"value":"3,415","source":"S2"},{"value":"2,881","source":"S2"}]},{"value":"$119 million","formula":"1073 - 954","inputs":[{"value":"1,073","source":"S2"},{"value":"954","source":"S2"}]},{"value":"$8,743 million","formula":"78669 - 69926","inputs":[{"value":"78,669","source":"S2"},{"value":"69,926","source":"S2"}]},{"value":"$889 million","formula":"(399 + 923 + 1624) - (941 + 398 + 718)","inputs":[{"value":"399","source":"S4"},{"value":"923","source":"S3"},{"value":"1,624","source":"S1"},{"value":"941","source":"S1"},{"value":"398","source":"S1"},{"value":"718","source":"S1"}]},{"value":"-10.2%","formula":"((399 + 923 + 1624) - (941 + 398 + 718)) / (78669 - 69926)","inputs":[{"value":"399","source":"S4"},{"value":"923","source":"S3"},{"value":"1,624","source":"S1"},{"value":"941","source":"S1"},{"value":"398","source":"S1"},{"value":"718","source":"S1"},{"value":"78,669","source":"S2"},{"value":"69,926","source":"S2"}]},{"value":"16.5%","formula":"13014 / 78669","inputs":[{"value":"13,014","source":"S2"},{"value":"78,669","source":"S2"}]},{"value":"8.8%","formula":"6134 / 69926","inputs":[{"value":"6,134","source":"S2"},{"value":"69,926","source":"S2"}]},{"value":"$6,986 million","formula":"20000 - 13014","inputs":[{"value":"$20 billion","source":"S2"},{"value":"13,014","source":"S2"}]},{"value":"$103,570 million","formula":"24901 + 22387 + 28236 + 28046","inputs":[{"value":"24,901","source":"S1"},{"value":"22,387","source":"S1"},{"value":"28,236","source":"S1"},{"value":"28,046","source":"S1"}]},{"value":"19.3%","formula":"20000 / (24901 + 22387 + 28236 + 28046)","inputs":[{"value":"$20 billion","source":"S2"},{"value":"24,901","source":"S1"},{"value":"22,387","source":"S1"},{"value":"28,236","source":"S1"},{"value":"28,046","source":"S1"}]},{"value":"15.9%","formula":"152 / 956","inputs":[{"value":"152","source":"S1"},{"value":"956","source":"S1"}]},{"value":"$11,140 million","formula":"(89289 + 1387 + 8136) - (79970 + 1924 + 5778)","inputs":[{"value":"89,289","source":"S1"},{"value":"1,387","source":"S1"},{"value":"8,136","source":"S1"},{"value":"79,970","source":"S1"},{"value":"1,924","source":"S1"},{"value":"5,778","source":"S1"}]},{"value":"~-27.4%","formula":"(1624 - 718) * 4 * (1 - 152 / 956) / ((89289 + 1387 + 8136) - (79970 + 1924 + 5778))","inputs":[{"value":"1,624","source":"S1"},{"value":"718","source":"S1"},{"value":"152","source":"S1"},{"value":"956","source":"S1"},{"value":"89,289","source":"S1"},{"value":"1,387","source":"S1"},{"value":"8,136","source":"S1"},{"value":"79,970","source":"S1"},{"value":"1,924","source":"S1"},{"value":"5,778","source":"S1"}]},{"value":"$1.26 billion","formula":"3.30 - 2.04","inputs":[{"value":"$ 3.30 billion","source":"S2"},{"value":"$ 2.04 billion","source":"S2"}]},{"value":"9.7%","formula":"1260 / 13014","inputs":[{"value":"$ 3.30 billion","source":"S2"},{"value":"$ 2.04 billion","source":"S2"},{"value":"13,014","source":"S2"}]},{"value":"1.14","formula":"14897 / 13014","inputs":[{"value":"14,897","source":"S2"},{"value":"13,014","source":"S2"}]},{"value":"110 GWh","formula":"40 + 20 + 50","inputs":[{"value":"40 GWh","source":"S1"},{"value":"20 GWh","source":"S1"},{"value":"50 GWh","source":"S1"}]},{"value":"50.2 GWh","formula":"14.2 + 8.8 + 13.5 + 13.7","inputs":[{"value":"14.2","source":"S1"},{"value":"8.8","source":"S1"},{"value":"13.5","source":"S1"},{"value":"13.7","source":"S1"}]},{"value":"45.6%","formula":"(14.2 + 8.8 + 13.5 + 13.7) / (40 + 20 + 50)","inputs":[{"value":"14.2","source":"S1"},{"value":"8.8","source":"S1"},{"value":"13.5","source":"S1"},{"value":"13.7","source":"S1"},{"value":"40 GWh","source":"S1"},{"value":"20 GWh","source":"S1"},{"value":"50 GWh","source":"S1"}]},{"value":"1.78","formula":"400 / (105 + 120)","inputs":[{"value":"400 MW","source":"S1"},{"value":"105 MW","source":"S1"},{"value":"120 MW","source":"S1"}]},{"value":"$65.5 million","formula":"65526 / 1000","inputs":[{"value":"65,526","source":"S5"}]},{"value":"3.15","formula":"(2334064 - 2262830) / 2262830 * 100","inputs":[{"value":"2,334,064","source":"S5"},{"value":"2,262,830","source":"S5"}]},{"value":"3.15%","formula":"(2334064 - 2262830) / 2262830","inputs":[{"value":"2,334,064","source":"S5"},{"value":"2,262,830","source":"S5"}]},{"value":"406.7","formula":"305 * 4 / 3","inputs":[{"value":"$ 305 million","source":"S2"}]},{"value":"$11,038.5 million","formula":"(3837 + 2408 + 3139 + 2881) * 0.9","inputs":[{"value":"3,837","source":"S1"},{"value":"2,408","source":"S1"},{"value":"3,139","source":"S1"},{"value":"2,881","source":"S1"}]},{"value":"$3,238.9 million","formula":"(3837 + 2408 + 3139 + 2881) * 0.9 - ((2739 + 1456 + 2499 + 1927) - 305 * 4 / 3) * 0.9 - 305 * 4 / 3","inputs":[{"value":"3,837","source":"S1"},{"value":"2,408","source":"S1"},{"value":"3,139","source":"S1"},{"value":"2,881","source":"S1"},{"value":"2,739","source":"S1"},{"value":"1,456","source":"S1"},{"value":"2,499","source":"S1"},{"value":"1,927","source":"S1"},{"value":"$ 305 million","source":"S2"}]},{"value":"29.3%","formula":"((3837 + 2408 + 3139 + 2881) * 0.9 - ((2739 + 1456 + 2499 + 1927) - 305 * 4 / 3) * 0.9 - 305 * 4 / 3) / ((3837 + 2408 + 3139 + 2881) * 0.9)","inputs":[{"value":"3,837","source":"S1"},{"value":"2,408","source":"S1"},{"value":"3,139","source":"S1"},{"value":"2,881","source":"S1"},{"value":"2,739","source":"S1"},{"value":"1,456","source":"S1"},{"value":"2,499","source":"S1"},{"value":"1,927","source":"S1"},{"value":"$ 305 million","source":"S2"}]},{"value":"$9,812 million","formula":"(3837 + 2408 + 3139 + 2881) * 0.8","inputs":[{"value":"3,837","source":"S1"},{"value":"2,408","source":"S1"},{"value":"3,139","source":"S1"},{"value":"2,881","source":"S1"}]},{"value":"$2,833.9 million","formula":"(3837 + 2408 + 3139 + 2881) * 0.8 - ((2739 + 1456 + 2499 + 1927) - 305 * 4 / 3) * 0.8 - 305 * 4 / 3","inputs":[{"value":"3,837","source":"S1"},{"value":"2,408","source":"S1"},{"value":"3,139","source":"S1"},{"value":"2,881","source":"S1"},{"value":"2,739","source":"S1"},{"value":"1,456","source":"S1"},{"value":"2,499","source":"S1"},{"value":"1,927","source":"S1"},{"value":"$ 305 million","source":"S2"}]},{"value":"28.9%","formula":"((3837 + 2408 + 3139 + 2881) * 0.8 - ((2739 + 1456 + 2499 + 1927) - 305 * 4 / 3) * 0.8 - 305 * 4 / 3) / ((3837 + 2408 + 3139 + 2881) * 0.8)","inputs":[{"value":"3,837","source":"S1"},{"value":"2,408","source":"S1"},{"value":"3,139","source":"S1"},{"value":"2,881","source":"S1"},{"value":"2,739","source":"S1"},{"value":"1,456","source":"S1"},{"value":"2,499","source":"S1"},{"value":"1,927","source":"S1"},{"value":"$ 305 million","source":"S2"}]},{"value":"$2,500.7 million","formula":"(3837 + 2408 + 3139 + 2881) * (3139 - 2499) / 3139","inputs":[{"value":"3,837","source":"S1"},{"value":"2,408","source":"S1"},{"value":"3,139","source":"S1"},{"value":"2,881","source":"S1"},{"value":"2,739","source":"S1"},{"value":"1,456","source":"S1"},{"value":"2,499","source":"S1"},{"value":"1,927","source":"S1"}]}],"change_log":"v1, 2026-12-05: spec written from BL4 evidence pack f5a47c03-bd1b-4d97-bd6c-aa53f863f7ba and SEC EDGAR primary documents fetched the same day; peer releases for GE Vernova, Eaton, Vertiv and Bloom Energy reused verbatim from the Eaton and Bloom Energy briefing evidence."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

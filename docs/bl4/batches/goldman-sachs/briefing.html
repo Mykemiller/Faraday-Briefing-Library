@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldman Sachs: arranging the AI build&#39;s money, and lending against it · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Goldman Sachs: arranging the AI build&#39;s money, and lending against it</h1>
+    <p class="csub">Goldman structured SpaceX&#39;s GPU lease and forecasts $545 billion of AI project finance for 2027, while its fastest-growing revenue lines are financing businesses that use its own balance sheet.</p>
+    <p class="punch">Goldman&#39;s AI exposure is a toll on other people&#39;s capital plus a growing balance-sheet bet: financing revenue is rising fastest, so a repricing of AI credit would reach its earnings before any data center sits empty.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>5 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-05</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Goldman Sachs</p>
+  <p class="thesis">Goldman Sachs earns from the AI build as an arranger and financier rather than an owner: it was sole structuring agent on SpaceX&#39;s roughly $40 billion GPU lease and priced $44 billion of notes with Apollo, while its own capital spending ran under 3% of net revenues. Nine-month net revenues rose 25%, led by financing businesses that consume balance sheet. The open question is whether AI credit is priced for its risk.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-05 · 22 sources: 11 primary, 11 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$44 billion</b><span>Senior and subordinated notes Apollo and Goldman priced to finance GPUs for SpaceX, described as the largest GPU financing to date <sup class="c"><a href="#s12">S12</a></sup></span></div>
+  <div class="tile"><b>53.0%</b><span>Incremental pre-tax margin, first nine months of 2026 against 2025 (derived; 46.1% in the third quarter) <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>96%</b><span>Growth in Equities financing net revenues, third quarter of 2026 against a year earlier, driven by prime and portfolio financing <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>2.83%</b><span>Goldman&#39;s own capital spending as a share of net revenues, first nine months of 2026 (derived) <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book: the AI financings Goldman arranged</span>Goldman sells no capacity; its demand evidence is the capital it structures and places, and in 2026 that moved from advising on AI to building the financing vehicles for it.</h2>
+  <p>The clearest disclosure is SpaceX. In October SpaceX secured a binding commitment to enter into an approximately $40 billion master finance lease for NVIDIA Vera Rubin GPUs and related equipment, with financing provided through an entity managed by Apollo Global Management. The financing parties are led by Apollo and Goldman Sachs, which served as sole structuring agent. Funds and accounts managed by BlackRock and Goldman Sachs Asset Management, together with capital accounts advised by KKR, made anchor commitments. The lease is expected to close before the end of 2026, and lease schedules are expected to commence as GPU equipment is delivered in the first half of 2027. <sup class="c"><a href="#s13">S13</a></sup></p>
+  <p>In November Apollo and Goldman Sachs priced US$ 44 billion of senior and subordinated notes to finance the GPUs and related equipment, which the companies described as the largest GPU financing to date. Treat both numbers as ceilings on Goldman&#39;s role, not as its revenue: the lease remains subject to specified closing conditions, the notes are sold to investors with asset managers as anchors, and no source gives Goldman&#39;s structuring or underwriting fee. SpaceX has not disclosed the GPU count, the data center locations or the power the deployment needs. <sup class="c"><a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s14">S14</a></sup></p>
+  <p>Goldman&#39;s own research describes the pipeline it is selling into. Its credit team raised its 2027 AI project finance forecast to $545 billion from $300 billion, allocating ~$225 billion for data center physical infrastructure and ~$320 billion for chips, and raised its 2027 hyperscaler capital spending estimate to $1.2–$1.4 trillion. Chief executive David Solomon forecast over $10 trillion in potential US data center investment through 2032, while warning that rising borrowing costs could threaten returns on individual projects. These are forecasts for the market, not commitments on Goldman&#39;s book. <sup class="c"><a href="#s15">S15</a> <a href="#s16">S16</a></sup></p>
+  <p>Goldman&#39;s filings are more guarded than its research. The quarterly report names a focus on investments related to artificial intelligence (AI) as part of the operating environment but carries no data center line. What it does show is lending growth: gross corporate loans reached $39,087 million at 30 September 2026, up 27.4% from $30,676 million at the end of 2025, and technology, media &amp; telecommunications was the largest industry concentration at 27%, up from 26%. Applying that share to gross corporate loans gives roughly $10.55 billion of technology lending (estimate; the concentration may be measured on a different basis). <sup class="c"><a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Goldman" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Goldman&#39;s AI financing and asset management moves, 2026</h3>
+    <p>Each row starts in the month or quarter it was disclosed. The SpaceX amounts are deal sizes, not Goldman revenue; no source publishes Goldman&#39;s fee or a minimum purchase. The forecast is Goldman research, a ceiling for the market.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Industry Ventures acquisition (Asset &amp; Wealth Management)</td><td>2026-Q1</td><td>$5 billion</td><td></td><td></td><td>Inflows of long-term assets under supervision in alternative investments</td></tr><tr><td>Innovator Capital Management acquisition</td><td>2026-Q2</td><td>$31 billion</td><td></td><td></td><td>Inflows in equity assets; partly offset by $15 billion of outflows from the Goldman Sachs TFI disposition</td></tr><tr><td>SpaceX GPU master finance lease, Goldman sole structuring agent</td><td>2026-10</td><td>approximately $40 billion</td><td></td><td></td><td>Binding commitment, subject to closing conditions; lessor is an Apollo-managed entity</td></tr><tr><td>Goldman Sachs Asset Management anchor commitment</td><td>2026-10</td><td>Not disclosed</td><td></td><td></td><td>Alongside BlackRock-managed funds and KKR-advised accounts</td></tr><tr><td>Goldman credit research: 2027 AI project finance forecast</td><td>2026-11</td><td>$545 billion</td><td></td><td></td><td>Raised from $300 billion</td></tr><tr><td>SpaceX senior and subordinated notes priced with Apollo</td><td>2026-11</td><td>US$ 44 billion</td><td></td><td></td><td>Described as the largest GPU financing to date</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S2, S12, S13, S15.</figcaption>
+</figure>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Goldman" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net revenues&quot;,&quot;net_income&quot;:&quot;Net earnings&quot;},&quot;margin&quot;:&quot;net earnings margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Goldman Sachs net revenues and net earnings, by quarter</h3>
+    <p>$ millions, firm total, as reported in each quarter&#39;s results release. The fourth quarter of 2025 includes markdowns on the Apple Card portfolio. The ratio printed is net earnings over net revenues.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net revenues</span><span><i style="background:var(--series-b)"></i>Net earnings</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Net revenues</th><th class="num">Net earnings</th><th class="num">Net earnings margin</th></tr></thead><tbody><tr><td>Q1 2025</td><td class="num">15062</td><td class="num">4738</td><td class="num">31.5%</td></tr><tr><td>Q2 2025</td><td class="num">14583</td><td class="num">3723</td><td class="num">25.5%</td></tr><tr><td>Q3 2025</td><td class="num">15184</td><td class="num">4098</td><td class="num">27.0%</td></tr><tr><td>Q4 2025</td><td class="num">13454</td><td class="num">4617</td><td class="num">34.3%</td></tr><tr><td>Q1 2026</td><td class="num">17227</td><td class="num">5630</td><td class="num">32.7%</td></tr><tr><td>Q2 2026</td><td class="num">20338</td><td class="num">6628</td><td class="num">32.6%</td></tr><tr><td>Q3 2026</td><td class="num">18679</td><td class="num">5294</td><td class="num">28.3%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Net revenues rose 25% to $56.24 billion in the first nine months of 2026, and Global Banking &amp; Markets, the arm that underwrites and finances the AI build, grew 34%.</h2>
+  <p>Goldman reported net revenues of $18.68 billion and net earnings of $5.29 billion for the third quarter of 2026, with diluted earnings per share of $17.01 against $12.25 a year earlier. Net revenues were 23% higher than the third quarter of 2025 and 8% lower than the second quarter. Annualized return on equity was 18.7% for the quarter and 20.7% for the first nine months, when net revenues were $56.24 billion and net earnings $17.55 billion. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Global Banking &amp; Markets produced $13.46 billion, 32% higher. Investment banking fees were $3.22 billion, up 21%, on more completed mergers, initial public and secondary offerings and investment-grade debt; the fee backlog decreased compared with the end of the second quarter. Equities net revenues were $6.44 billion, 72% higher, driven by prime financing and portfolio financing. FICC net revenues of $3.47 billion were essentially unchanged, although FICC financing was higher on mortgages and structured lending. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Asset &amp; Wealth Management, which holds Goldman&#39;s alternatives and private credit funds, produced $5.05 billion, 14% higher. Management and other fees reached $3,587 million on higher average assets under supervision and incentive fees $587 million on fund distributions. Assets under supervision reached $4,097 billion; alternative investments rose to $491 billion from $390 billion a year earlier, with $34 billion of alternatives inflows in the quarter. The second quarter added $31 billion through the acquisition of Innovator Capital Management, partly offset by $15 billion of outflows from the disposition of Goldman Sachs TFI. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a></sup></p>
+  <p>Seven quarters show a rising line with one hole. Net revenues climbed from $15,062 million in the first quarter of 2025 to $20,338 million in the second quarter of 2026, then eased to $18,679 million. The low point, $13,454 million in the fourth quarter of 2025, reflected a $2.26 billion reduction in net revenues from markdowns on the Apple Card portfolio, more than offset by a $2.48 billion reserve reduction in the provision for credit losses. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: a balance sheet for hire</span>Each extra dollar of net revenue earned 53.0 cents of pre-tax earnings over nine months, but the fastest growth came from financing lines that use Goldman&#39;s own balance sheet.</h2>
+  <p>We measure the margin as pre-tax earnings over net revenues, because a bank reports no operating margin. On that basis the incremental margin was 46.1% in the third quarter against a year earlier and 53.0% over the first nine months, when the nine-month gain in pre-tax earnings was $6,055 million. The quarter&#39;s pre-tax margin rose to 37.5% from 35.5%, and the efficiency ratio improved to 59.4% for the first nine months from 62.1%. Operating expenses still rose 20% in the quarter, led by transaction based expenses. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Goldman spends little on physical assets. Purchases of property, leasehold improvements and equipment were $1,592 million in the first nine months, 2.83% of net revenues, against $1,533 million, or 3.42%, a year earlier. Its capital is the balance sheet: total assets of $2,182 billion, of which liabilities fund 94.3% and deposits of $568 billion 26.0%. Operating cash flow is no guide here, because net cash used for operating activities of $21,582 million reflects $184,916 million of growth in trading assets; nine-month net earnings of $17,552 million covered capital spending 11.0 times. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>A rough incremental return follows. Setting the $6,055 million gain in pre-tax earnings against capital spending plus net new lending of $34,851 million, or $36,443 million in total, gives about 16.6% before tax (estimate, same-period basis; it treats net loans made as the capital deployed and ignores trading assets). Reported annualized return on equity of 20.7% for the first nine months is the firm-level check. No cost of capital appears in the sources, so neither number proves the AI financings themselves earn their keep. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>The mix is shifting toward balance sheet. FICC financing and Equities financing together earned $12,717 million in the first nine months against $8,232 million a year earlier, up 54.5%, and 30.5% of Global Banking &amp; Markets net revenues; in the third quarter they reached $4,572 million against $2,772 million, up 64.9%. Standardized risk-weighted assets rose to $817 billion from $727 billion at the end of 2025, 12.4% higher, while the CET1 ratio fell to 12.4% from 14.3%. Financing revenue scales with the balance sheet in a way advisory fees do not. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Goldman" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Net earnings, nine months 2026&quot;,&quot;capital_head&quot;:&quot;Capital: capital spending vs earnings&quot;,&quot;absorption_head&quot;:&quot;Absorption: pre-tax earnings if AI financing slows&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net revenues&quot;,&quot;net_income&quot;:&quot;Pre-tax earnings&quot;},&quot;margin&quot;:&quot;pre-tax margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to balance sheet: the unit economics bridge</h3>
+    <p>Left: pre-tax margin on the base, the increment and the blend, third quarters. Centre: Goldman&#39;s own capital spending against nine-month net earnings. Right: pre-tax earnings under three stress cases (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental pre-tax margin, Q3 2026 against Q3 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">46.1%</td><td>(7,003 - 5,392) / (18,679 - 15,184); $ millions, pre-tax earnings over net revenues</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax margin, first nine months of 2026 against 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">53.0%</td><td>(22,052 - 15,997) / (56,244 - 44,829)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Pre-tax margin, Q3 2026 (Q3 2025: 35.5%) <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">37.5%</td><td>7,003 / 18,679</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to net revenues, first nine months of 2026 (2025: 3.42%) <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">2.83%</td><td>1,592 / 56,244; purchases of property, leasehold improvements and equipment over net revenues</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental pre-tax return on capital spending plus net new lending, first nine months of 2026 <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">16.6% est.</td><td>(22,052 - 15,997) / (1,592 + 34,851); nine-month gain in pre-tax earnings over capex plus net loans made (excluding loans held for sale), same-period basis, before tax; trading assets ignored</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Share of total assets funded by liabilities rather than shareholders&#39; equity, 30 September 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">94.3%</td><td>2,057 / 2,182; total liabilities over total assets, $ billions</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Share of total assets funded by deposits, 30 September 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">26.0%</td><td>568 / 2,182</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Growth in FICC plus Equities financing net revenues, first nine months of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">54.5%</td><td>((3,485 + 9,232) - (3,165 + 5,067)) / (3,165 + 5,067)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Nine-month net earnings over capital spending <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">11.0 times</td><td>17,552 / 1,592</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Net revenues</th><th class="num">Pre-tax earnings</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Q3 2025, base</td><td class="num">35.5%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">46.1%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Q3 2026, blended</td><td class="num">37.5%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, nine months 2026</td><td class="num">$1,592 million</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Net earnings, nine months 2026</td><td class="num">$17,552 million</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Q3 2026, actual</td><td class="num">37.5%</td><td class="num">$18,679 million</td><td class="num">$7,003 million</td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Investment banking fees -25% against Q3 2026, costs held fixed</td><td class="num">34.7% (est.)</td><td class="num">$17,873 million</td><td class="num">$6,197 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>FICC and Equities financing revenues -20%, costs held fixed</td><td class="num">34.3% (est.)</td><td class="num">$17,764.6 million</td><td class="num">$6,088.6 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Net revenues -10%, compensation falls by the same 10%</td><td class="num">33.6% (est.)</td><td class="num">$16,811.1 million</td><td class="num">$5,647.3 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5. Method: Margins are pre-tax earnings over net revenues from the third-quarter 2026 release. Capital spending is purchases of property, leasehold improvements and equipment from the 10-Q cash flow statement; net earnings are for the same nine months. Absorption cuts third-quarter investment banking fees by 25% or financing revenues by 20% with costs fixed, or net revenues by 10% with compensation falling in proportion.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>The AI build looks value-accretive for Goldman&#39;s shareholders so far because it arrives as fee and financing revenue on a largely fixed cost base: extra net revenue earned 53.0 cents of pre-tax earnings over nine months and annualized return on equity reached 20.7%.</b> No cost of capital appears in the sources, so this briefing makes no accretion claim for the AI financings themselves. The proof would be financing revenues holding up while the CET1 ratio stops falling from 12.4%. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain: where Goldman plays</span>Goldman owns no data center capacity; it plays the money layer around the campus: GPU leases, project debt, equity underwriting and the funds that buy the paper.</h2>
+  <p>At the compute layer Goldman&#39;s role is the SpaceX template: an Apollo-managed entity is the lessor, Goldman structures the lease and helps place the notes, and Goldman Sachs Asset Management takes an anchor commitment. The financing commitment is distinct from completed GPU deliveries or an executed definitive lease, and the deployment also needs networking, storage, power and cooling for which SpaceX has given no specifications. Goldman can earn at three points without owning the hardware: structuring, distribution and management fees on the anchor money. <sup class="c"><a href="#s12">S12</a> <a href="#s13">S13</a></sup></p>
+  <p>At the building and power layers Goldman is an adviser and forecaster rather than a lender of record in the sources. Its investment banking report argues that power, not capital, is the primary constraint on AI progress, with hyperscalers on track to spend $1 trillion on AI by 2027, and projects $5 trillion in digital infrastructure and power funding. Its research counts US data center power capacity up 12 GW (33%) year over year as of end-October 2026 and forecasts a further 52 GW of additions by 2028, with 18 GW in 2026 and 28 GW in 2027. The report&#39;s 160% data center power growth figure differs from the research figure of 170%; both run to 2030. <sup class="c"><a href="#s17">S17</a> <a href="#s19">S19</a> <a href="#s18">S18</a> <a href="#s21">S21</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Goldman" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Goldman plays around an AI data center campus</h3>
+    <p>Goldman finances and advises; it owns no data center capacity. Gold marks a disclosed role, grey a layer where the sources show research or advice but no Goldman lending.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Goldman Sachs plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Goldman Sachs plays</h4><ol><li><span class="tag c">1</span><span><b>GPU and equipment finance.</b> Sole structuring agent on SpaceX&#39;s approximately $40 billion master finance lease for NVIDIA Vera Rubin GPUs.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Data center project debt.</b> Research allocates ~$225 billion of 2027 AI project finance to physical infrastructure; Goldman&#39;s own exposure is not disclosed.</span></li><li><span class="tag e">B</span><span><b>Power and grid.</b> Investment banking report: power, not capital, is the primary constraint; US capacity up 12 GW year over year.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>GPU and equipment finance</td><td>plays</td><td>Sole structuring agent on SpaceX&#39;s approximately $40 billion master finance lease for NVIDIA Vera Rubin GPUs.</td></tr><tr><td>Data center project debt</td><td>adjacent</td><td>Research allocates ~$225 billion of 2027 AI project finance to physical infrastructure; Goldman&#39;s own exposure is not disclosed.</td></tr><tr><td>Power and grid</td><td>adjacent</td><td>Investment banking report: power, not capital, is the primary constraint; US capacity up 12 GW year over year.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S13, S15, S17, S18.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: what each layer earns</h3>
+  <p>AI money reaches Goldman&#39;s income statement through two pools. The fee pool earned $3,224 million of investment banking fees in the third quarter, including $904 million from debt underwriting, plus $3,587 million of management and other fees and $587 million of incentive fees. The financing pool earned $3,365 million in Equities financing and $1,207 million in FICC financing. None of these lines is disclosed by industry, so Goldman&#39;s AI share of either pool is not sized; the SpaceX notes are the only AI deal with a public amount. <sup class="c"><a href="#s1">S1</a> <a href="#s12">S12</a></sup></p>
+  <p>The architecture shift is equipment-backed GPU financing. It moves chip spending off the balance sheets of AI labs and cloud builders into senior and subordinated notes backed by asset managers such as BlackRock and KKR-advised accounts, the business Goldman&#39;s research sizes at ~$320 billion of chips within its $545 billion 2027 forecast. Goldman wins twice if the channel grows, as arranger and as an asset manager that buys the paper, but in our view the structure also concentrates GPU obsolescence and lessee credit risk in a new asset class whose loss history is short. <sup class="c"><a href="#s13">S13</a> <a href="#s15">S15</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Goldman" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Fee businesses&quot;,&quot;active_system&quot;:&quot;Financing businesses&quot;,&quot;compute&quot;:&quot;AI capital demand&quot;},&quot;shift&quot;:&quot;Equipment-backed GPU financing&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,2,3,4" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where Goldman&#39;s AI money sits, and what GPU leasing changes</h3>
+    <p>USD. Quarterly revenue lines, a deal size and a forecast are shown side by side for scale only; they are different kinds of number. Goldman&#39;s AI share of its fee and financing pools is not sized: no source discloses these lines by industry.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind e">Company estimate</span><b>$545 billion (company est.)</b><span class="it">Goldman research: 2027 AI project finance · Compute</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Goldman&#39;s fee share of AI financing: Not sized: no source gives Goldman&#39;s fee on the SpaceX notes or the AI share of its financing revenues</span></div></div><ul class="cpo-key"><li><b>Investment banking fees, Q3 2026.</b> Equipment-backed GPU financing: GPU lease financings add structuring and underwriting fees without Goldman owning the hardware</li><li><b>Equities financing net revenues, Q3 2026.</b> Equipment-backed GPU financing: GPU lease notes move chip spending into credit markets, where Goldman&#39;s financing desks and funds hold part of it</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Equipment-backed GPU financing effect</th></tr></thead><tbody><tr><td>Passive</td><td>Investment banking fees, Q3 2026</td><td class="num">$3,224 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>GPU lease financings add structuring and underwriting fees without Goldman owning the hardware</td></tr><tr><td>Passive</td><td>Management and other fees, Q3 2026</td><td class="num">$3,587 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Equities financing net revenues, Q3 2026</td><td class="num">$3,365 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>GPU lease notes move chip spending into credit markets, where Goldman&#39;s financing desks and funds hold part of it</td></tr><tr><td>Active / system</td><td>FICC financing net revenues, Q3 2026</td><td class="num">$1,207 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>SpaceX GPU notes priced by Apollo and Goldman</td><td class="num">$44 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Goldman research: 2027 AI project finance</td><td class="num">$545 billion (company est.)</td><td>USD</td><td><span class="kind e">Company estimate</span></td><td></td></tr><tr><td>Compute</td><td>Goldman&#39;s fee share of AI financing</td><td class="num">Not sized: no source gives Goldman&#39;s fee on the SpaceX notes or the AI share of its financing revenues</td><td>USD</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S12, S15. Method: Revenue lines from the third-quarter 2026 release, restated from $ millions; the SpaceX deal size from a secondary publisher; the forecast is Goldman credit research reported by a secondary publisher.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Goldman grew third-quarter net revenues 23%, faster than every bank in the sources: Morgan Stanley 11.6% to $20.3 billion, JPMorgan 8% to $50.9 billion on a managed basis, Citigroup 8% to $23.8 billion and Bank of America 3.45% to $30.0 billion. Apollo, Goldman&#39;s partner on the SpaceX financing and the private credit rival it most resembles in that deal, grew fee related earnings 23.0%. The only market share figure in the sources is JPMorgan&#39;s: a #1 ranking for global investment banking fees with 9.2% wallet share year to date. Universal banks carry large consumer franchises and Apollo reports fee earnings rather than revenue, so the comparison is not like for like. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Goldman" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Universal banks&quot;,&quot;active_system&quot;:&quot;Investment banks and private credit&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:8,&quot;active_system&quot;:23}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Third quarter of 2026, year-over-year growth in US dollars. Layers: passive here means universal banks with large consumer franchises; active/system means investment banks and private credit financiers. Banks are measured on net revenue; Apollo on fee related earnings. The measures and business mixes differ, so the comparison is not like for like.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Goldman Sachs</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 8% · Active / system 23%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Active / system</td><td>Goldman Sachs</td><td>Net revenues</td><td>$18.68 billion</td><td>USD</td><td class="num">23%</td><td>reported</td><td>25% over nine months</td></tr><tr><td>Active / system</td><td>Morgan Stanley</td><td>Net revenues</td><td>$20.3 billion</td><td>USD</td><td class="num">11.6%</td><td>reported</td><td>Derived from $20,338 and $18,224 (US$ millions)</td></tr><tr><td>Active / system</td><td>Apollo</td><td>Fee related earnings</td><td>FRE $802 (US$ millions)</td><td>USD</td><td class="num">23%</td><td>reported</td><td>Co-led the SpaceX GPU financing</td></tr><tr><td>Passive</td><td>JPMorgan</td><td>Net revenue</td><td>$50.9 billion</td><td>USD</td><td class="num">8%</td><td>reported</td><td>Managed basis; 9.2% investment banking fee wallet share year to date</td></tr><tr><td>Passive</td><td>Citigroup</td><td>Revenues</td><td>$23.8 billion</td><td>USD</td><td class="num">8%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Bank of America</td><td>Total revenue, net of interest expense</td><td>$30.0 billion</td><td>USD</td><td class="num">3.45%</td><td>reported</td><td>Derived from $30.0 and $29.0 (US$ billions)</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S7, S8, S9, S10. Method: Growth as reported where the release states it (Goldman, JPMorgan managed basis, Citigroup); derived from the two quarters&#39; figures otherwise (Morgan Stanley, Bank of America, Apollo).</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage of Goldman rose from 10 distinct headlines in January to 70 in November, and operating news outweighed market commentary in every month.</h2>
+  <p>Faraday&#39;s weighted signal rose from 6.5 in January to a peak of 47.35 in October and stood at 39.1 in November. The operating strand, financings, data center research and results, reached 37 in October, against 7.55 for market commentary; commentary never exceeded the 11.75 it reached in July. The record says Goldman&#39;s story in 2026 is being written by operating news, its deals, research and results, rather than by its share price. <sup class="c"><a href="#s11">S11</a></sup></p>
+  <p>The outside read is more cautious than the deal flow. Goldman itself warned that Democratic state-level election wins are likely to trigger short-term moratoria potentially affecting about 45% of planned US data center capacity expansion. Its chief executive warned that rising borrowing costs could threaten returns on individual projects. PIMCO estimates AI capital spending will absorb ~94% of hyperscaler operating cash flow in 2026–2027, which is why the build needs outside financing at all, and why that financing carries real credit risk. <sup class="c"><a href="#s20">S20</a> <a href="#s16">S16</a> <a href="#s22">S22</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Goldman" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">10</td><td class="num">6.5</td><td class="num">3.65</td><td class="num">1.85</td><td class="num">1</td><td></td></tr><tr><td>2026-02</td><td class="num">14</td><td class="num">9.3</td><td class="num">7.85</td><td class="num">1.2</td><td class="num">0.25</td><td></td></tr><tr><td>2026-03</td><td class="num">14</td><td class="num">7.8</td><td class="num">4</td><td class="num">2.8</td><td class="num">1</td><td></td></tr><tr><td>2026-04</td><td class="num">25</td><td class="num">15.25</td><td class="num">9.65</td><td class="num">4</td><td class="num">1.6</td><td></td></tr><tr><td>2026-05</td><td class="num">51</td><td class="num">34.4</td><td class="num">26.5</td><td class="num">5.7</td><td class="num">2.2</td><td></td></tr><tr><td>2026-06</td><td class="num">55</td><td class="num">34.2</td><td class="num">25.2</td><td class="num">8</td><td class="num">1</td><td></td></tr><tr><td>2026-07</td><td class="num">71</td><td class="num">40.8</td><td class="num">23.35</td><td class="num">11.75</td><td class="num">5.7</td><td></td></tr><tr><td>2026-08</td><td class="num">64</td><td class="num">38.7</td><td class="num">28.35</td><td class="num">7.7</td><td class="num">2.65</td><td></td></tr><tr><td>2026-09</td><td class="num">75</td><td class="num">38.2</td><td class="num">27.4</td><td class="num">7.4</td><td class="num">3.4</td><td></td></tr><tr><td>2026-10</td><td class="num">80</td><td class="num">47.35</td><td class="num">37</td><td class="num">7.55</td><td class="num">2.8</td><td></td></tr><tr><td>2026-11</td><td class="num">70</td><td class="num">39.1</td><td class="num">25.25</td><td class="num">7.3</td><td class="num">6.55</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S11. Method: Each distinct headline is weighted by source tier: issuer release, SEC filing, financial filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (financings, deals, data centers, power, funds, results), market commentary (share price, ratings, analysts, stakes) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>AI credit reprices.</b> If investors demand wider spreads on GPU and data center debt, the financing businesses that drove growth slow first. Our estimate: FICC and Equities financing revenues 20% below the third-quarter level, with costs held, would cut quarterly pre-tax earnings from $7,003 million to about $6,088.6 million and the pre-tax margin from 37.5% to 34.3%.</p>
+  <p><b>The underwriting window shuts.</b> Investment banking fees of $3,224 million in the third quarter depend on open equity and debt markets, and the fee backlog already decreased against the second quarter. A 25% fall in those fees with costs held would leave pre-tax earnings near $6,197 million and the margin at 34.7% (estimate).</p>
+  <p><b>Moratoria and power stall the build.</b> Goldman itself warns that state moratoria could touch about 45% of planned US capacity expansion, and its report names power as the binding constraint. If the build slips, AI financing volumes fall across the board; net revenues 10% lower with compensation flexing in proportion would cut pre-tax earnings to about $5,647.3 million, a 33.6% margin (estimate).</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Goldman&#39;s AI business is an arranger&#39;s toll with a growing balance-sheet tail: it structures and places deals such as SpaceX&#39;s $44 billion GPU notes for fees, but its fastest-growing lines are financing businesses whose revenues rose 54.5% over nine months, so the risk is credit and market repricing, not idle buildings.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Goldman is building a channel to move GPU spending off the buyer&#39;s balance sheet: for SpaceX it acted as sole structuring agent on an approximately $40 billion master finance lease, with BlackRock, Goldman Sachs Asset Management and KKR-advised accounts as anchors, and priced $44 billion of notes with Apollo. Expect lease schedules tied to equipment delivery, as in the first half of 2027. <sup class="c"><a href="#s13">S13</a> <a href="#s12">S12</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>AI exposure reaches Goldman shareholders through fees and financing, not property: Global Banking &amp; Markets net revenues rose 34% over nine months and financing revenues 54.5%, while standardized risk-weighted assets grew to $817 billion and the CET1 ratio fell to 12.4% from 14.3% at the end of 2025. Watch whether capital keeps pace with the financing book. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>For rival banks and private credit managers the SpaceX deal sets the template: Apollo&#39;s managed entity as lessor, Goldman as structuring agent, asset managers as anchors. JPMorgan holds the #1 investment banking fee ranking with 9.2% wallet share year to date, but Goldman grew third-quarter net revenues 23% against 8% at JPMorgan and Citigroup and 11.6% at Morgan Stanley. <sup class="c"><a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s7">S7</a> <a href="#s1">S1</a> <a href="#s9">S9</a> <a href="#s6">S6</a></sup></p></div>
+  </div>
+  <p class="basis col">Third-quarter 2026 net revenues of $18.68 billion, up 23%; nine-month incremental pre-tax margin of 53.0%; FICC and Equities financing revenues of $12,717 million over nine months, up 54.5%; Goldman&#39;s role as sole structuring agent on SpaceX&#39;s approximately $40 billion GPU lease; capital spending at 2.83% of net revenues; the CET1 ratio down to 12.4% from 14.3%. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">By the end of 2026, SpaceX GPU lease closing (est.)</span><div>Whether the approximately $40 billion master finance lease closes on schedule and the $44 billion of notes settle without repricing. <sup class="c"><a href="#s13">S13</a> <a href="#s12">S12</a></sup></div></li>
+    <li><span class="when">Mid-January 2027, Goldman fourth-quarter 2026 results (est.)</span><div>Whether FICC and Equities financing keep growing and whether the investment banking fee backlog, which decreased in the third quarter, recovers. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">Late February 2027, Goldman annual report for 2026 (est.)</span><div>Whether technology, media &amp; telecommunications stays above its 27% share of corporate loans and whether any data center or AI exposure is disclosed separately. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">First half of 2027, first SpaceX lease schedules (est.)</span><div>Lease schedules are expected to commence as GPU equipment is delivered; the first test of the structure Goldman arranged. <sup class="c"><a href="#s13">S13</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/886982/000088698226000529/a3q26gsearningsresults.htm">Goldman Sachs third quarter 2026 earnings results (Form 8-K exhibit 99.1)</a></td><td>2026-10-13</td><td><span class="tier v">VRF</span></td><td>Third-quarter and nine-month results, segment net revenues, statements of earnings, balance sheet, capital ratios, assets under supervision</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/886982/000088698226000294/a2q26gsearningsresults.htm">Goldman Sachs second quarter 2026 earnings results (Form 8-K exhibit 99.1)</a></td><td>2026-07-14</td><td><span class="tier v">VRF</span></td><td>Second-quarter 2026 and 2025 results, Innovator and TFI asset flows</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/886982/000088698226000096/a1q26gsearningsresults.htm">Goldman Sachs first quarter 2026 earnings results (Form 8-K exhibit 99.1)</a></td><td>2026-04-13</td><td><span class="tier v">VRF</span></td><td>First-quarter 2026 and 2025 and fourth-quarter 2025 results, year-end 2025 capital ratios</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/886982/000088698226000008/a4q25gsearningsresults.htm">Goldman Sachs full year and fourth quarter 2025 earnings results (Form 8-K exhibit 99.1)</a></td><td>2026-01-15</td><td><span class="tier v">VRF</span></td><td>Apple Card markdowns and reserve reduction in the fourth quarter of 2025</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/886982/000088698226000532/gs-20260930.htm">Goldman Sachs quarterly report for the period ended 30 September 2026 (Form 10-Q)</a></td><td>2026-11-02</td><td><span class="tier v">VRF</span></td><td>Business environment, corporate loan concentrations, cash flow statement, private credit and investment descriptions</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/a3q26msearningsrelease.htm">Morgan Stanley third quarter 2026 earnings results (Form 8-K exhibit 99.1)</a></td><td>2026-10-14</td><td><span class="tier v">VRF</span></td><td>Peer net revenues</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/a3q26erfexhibit991narrative.htm">JPMorgan Chase third quarter 2026 earnings release (Form 8-K exhibit 99.1)</a></td><td>2026-10-13</td><td><span class="tier v">VRF</span></td><td>Peer net revenue, investment banking fee wallet share</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac09302026ex991.htm">Bank of America third quarter 2026 earnings press release (Form 8-K exhibit 99.1)</a></td><td>2026-10-14</td><td><span class="tier v">VRF</span></td><td>Peer total revenue</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/831001/000110465926115323/c-ex99d1.htm">Citigroup third quarter 2026 results (Form 8-K exhibit 99.1)</a></td><td>2026-10-13</td><td><span class="tier v">VRF</span></td><td>Peer revenues</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1858681/000185868126000063/agmearningsrelease3q2026.htm">Apollo third quarter 2026 earnings release (Form 8-K exhibit 99.2)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Peer fee related earnings</td></tr>
+    <tr id="s11"><td>S11</td><td>Faraday evidence pack: Goldman Sachs, distinct headlines per month, tier-weighted</td><td>2026-12-05</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://w.media/apollo-and-goldman-sachs-announce-pricing-of-us-44-billion-spacex-gpu-financing/">W.Media: Apollo and Goldman Sachs announce pricing of US$ 44 billion SpaceX GPU financing</a></td><td>2026-11-23</td><td><span class="tier">SRC</span></td><td>SpaceX notes priced</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://convergedigest.com/spacex-40-billion-gpu-financing-nvidia-vera-rubin/">Converge Digest: SpaceX secures $40 billion financing for NVIDIA Vera Rubin</a></td><td>2026-10-26</td><td><span class="tier">SRC</span></td><td>SpaceX lease terms, Goldman as structuring agent, anchor commitments</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.datacenterdynamics.com/en/news/apollo-and-goldman-sachs-lead-44bn-spacex-gpu-financing-deal/">DCD: Apollo and Goldman Sachs lead $44bn SpaceX GPU financing deal</a></td><td>2026-11-23</td><td><span class="tier">SRC</span></td><td>Use of proceeds (cross-check)</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://dataconomy.com/2026/11/18/goldman-sachs-raises-2027-ai-project-finance-forecast-to">Dataconomy: Goldman Sachs raises 2027 AI project finance forecast to $545 billion</a></td><td>2026-11-18</td><td><span class="tier">SRC</span></td><td>Goldman credit research forecast and hyperscaler capex estimate</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://coinpaper.com/38577/goldman-sachs-ceo-sees-10-trillion-ai-data-center-boom-despite-growing-debt-and-financing-risks">Coinpaper: Goldman Sachs CEO sees $10 trillion AI data center boom despite growing debt and financing risks</a></td><td>2026-11-09</td><td><span class="tier">SRC</span></td><td>Chief executive&#39;s forecast and warning</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://news.sulat.com/2026/12/02/goldman-powering-ai-era-report/">Sulat: Goldman Sachs&#39;s Powering the AI Era report</a></td><td>2026-12-02</td><td><span class="tier">SRC</span></td><td>Investment banking report on power as the constraint</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://cryptobriefing.com/goldman-sachs-us-data-center-power-capacity">Crypto Briefing: Goldman Sachs reports 12 GW jump in US data center power capacity</a></td><td>2026-11-29</td><td><span class="tier">SRC</span></td><td>US data center power capacity research</td></tr>
+    <tr id="s19"><td>S19</td><td><a href="https://fourweekmba.com/ai-goldman-ai-needs-5t-and-160-more-data-centre-power/">FourWeekMBA: Goldman says AI needs $5T and 160% more data-centre power</a></td><td>2026-12-01</td><td><span class="tier">SRC</span></td><td>Investment banking report funding and power projections</td></tr>
+    <tr id="s20"><td>S20</td><td><a href="https://www.bloomberg.com/news/articles/2026-11-04/ai-data-center-boom-is-set-for-upheaval-after-us-election-rout">Bloomberg: AI data center boom set for upheaval after US election rout</a></td><td>2026-11-04</td><td><span class="tier">SRC</span></td><td>Goldman warning on state moratoria</td></tr>
+    <tr id="s21"><td>S21</td><td><a href="https://finance.biggo.com/news/5ad7a65d-ca0a-467d-b980-6224b0c64adc">BigGo Finance: Goldman Sachs says AI infrastructure needs $5 trillion by 2030</a></td><td>2026-10-21</td><td><span class="tier">SRC</span></td><td>Goldman research on power demand growth</td></tr>
+    <tr id="s22"><td>S22</td><td><a href="https://valueaddvc.com/blog/big-tech-ai-capex-in-2025-microsoft-google-meta-amazon-and-the-spending-race">ValueAdd VC: AI capex 2026, hyperscalers guide to about $730B after Q3 earnings</a></td><td>2026-11-15</td><td><span class="tier">SRC</span></td><td>PIMCO estimate of AI capex share of hyperscaler operating cash flow</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>22</b><span>sources cited</span></div>
+    <div><b>11</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>529</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">46.1% = (7003 - 5392) / (18679 - 15184) (inputs: 7,003 S1, 5,392 S1, 18,679 S1, 15,184 S1); 53.0% = (22052 - 15997) / (56244 - 44829) (inputs: 22,052 S1, 15,997 S1, 56,244 S1, 44,829 S1); 37.5% = 7003 / 18679 (inputs: 7,003 S1, 18,679 S1); 35.5% = 5392 / 15184 (inputs: 5,392 S1, 15,184 S1); 2.83% = 1592 / 56244 (inputs: 1,592 S5, 56,244 S1); 3.42% = 1533 / 44829 (inputs: 1,533 S5, 44,829 S1); 16.6% = (22052 - 15997) / (1592 + 34851) (inputs: 22,052 S1, 15,997 S1, 1,592 S5, 34,851 S5); 94.3% = 2057 / 2182 (inputs: 2,057 S1, 2,182 S1); 26.0% = 568 / 2182 (inputs: 568 S1, 2,182 S1); 11.0 times = 17552 / 1592 (inputs: 17,552 S5, 1,592 S5); $6,055 million = 22052 - 15997 (inputs: 22,052 S1, 15,997 S1); $36,443 million = 1592 + 34851 (inputs: 1,592 S5, 34,851 S5); $12,717 million = 3485 + 9232 (inputs: 3,485 S1, 9,232 S1); $8,232 million = 3165 + 5067 (inputs: 3,165 S1, 5,067 S1); 54.5% = ((3485 + 9232) - (3165 + 5067)) / (3165 + 5067) (inputs: 3,485 S1, 9,232 S1, 3,165 S1, 5,067 S1); $4,572 million = 1207 + 3365 (inputs: 1,207 S1, 3,365 S1); $2,772 million = 1056 + 1716 (inputs: 1,056 S1, 1,716 S1); 64.9% = ((1207 + 3365) - (1056 + 1716)) / (1056 + 1716) (inputs: 1,207 S1, 3,365 S1, 1,056 S1, 1,716 S1); 30.5% = (3485 + 9232) / 41716 (inputs: 3,485 S1, 9,232 S1, 41,716 S1); 12.4% higher = (817 - 727) / 727 (inputs: 817 S1, 727 S3); 27.4% = (39087 - 30676) / 30676 (inputs: 39,087 S5, 30,676 S5); $10.55 billion = 39087 * 0.27 / 1000 (inputs: 39,087 S5, 27 % S5); $39.1 billion = 39087 / 1000 (inputs: 39,087 S5); $30.7 billion = 30676 / 1000 (inputs: 30,676 S5); $1,592 million = 1592 (inputs: 1,592 S5); $1,533 million = 1533 (inputs: 1,533 S5); $17,552 million = 17552 (inputs: 17,552 S5); $21,582 million = 21582 (inputs: 21,582 S5); $184,916 million = 184916 (inputs: 184,916 S5); $34,851 million = 34851 (inputs: 34,851 S5); $39,087 million = 39087 (inputs: 39,087 S5); $30,676 million = 30676 (inputs: 30,676 S5); $3,224 million = 3224 (inputs: 3,224 S1); $3,587 million = 3587 (inputs: 3,587 S1); $587 million = 587 (inputs: 587 S1); $3,365 million = 3365 (inputs: 3,365 S1); $1,207 million = 1207 (inputs: 1,207 S1); $904 million = 904 (inputs: 904 S1); $18,679 million = 18679 (inputs: 18,679 S1); $7,003 million = 7003 (inputs: 7,003 S1); $15,062 million = 15062 (inputs: 15,062 S3); $13,454 million = 13454 (inputs: 13,454 S3); $20,338 million = 20338 (inputs: 20,338 S2); $4,097 billion = 4097 (inputs: 4,097 S1); $491 billion = 491 (inputs: 491 S1); $390 billion = 390 (inputs: 390 S1); $34 billion = 34 (inputs: 34 S1); $2,182 billion = 2182 (inputs: 2,182 S1); $568 billion = 568 (inputs: 568 S1); $817 billion = 817 (inputs: 817 S1); $727 billion = 727 (inputs: 727 S3); 11.6% = (20338 - 18224) / 18224 (inputs: $20,338 S6, $18,224 S6); 3.45% = (30.0 - 29.0) / 29.0 (inputs: $30.0 S8, $29.0 S8); $30.0 billion = 30.0 (inputs: $30.0 S8); $29.0 billion = 29.0 (inputs: $29.0 S8); 23.0% = (802 - 652) / 652 (inputs: $802 S10, $652 S10); $17,873 million = 18679 - 3224 * 0.25 (inputs: 18,679 S1, 3,224 S1); $6,197 million = 7003 - 3224 * 0.25 (inputs: 7,003 S1, 3,224 S1); 34.7% = (7003 - 3224 * 0.25) / (18679 - 3224 * 0.25) (inputs: 7,003 S1, 3,224 S1, 18,679 S1); $17,764.6 million = 18679 - (1207 + 3365) * 0.2 (inputs: 18,679 S1, 1,207 S1, 3,365 S1); $6,088.6 million = 7003 - (1207 + 3365) * 0.2 (inputs: 7,003 S1, 1,207 S1, 3,365 S1); 34.3% = (7003 - (1207 + 3365) * 0.2) / (18679 - (1207 + 3365) * 0.2) (inputs: 7,003 S1, 1,207 S1, 3,365 S1, 18,679 S1); $16,811.1 million = 18679 * 0.9 (inputs: 18,679 S1); $5,647.3 million = 7003 - 18679 * 0.1 + 5122 * 0.1 (inputs: 7,003 S1, 18,679 S1, 5,122 S1); 33.6% = (7003 - 18679 * 0.1 + 5122 * 0.1) / (18679 * 0.9) (inputs: 7,003 S1, 18,679 S1, 5,122 S1).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_a2e4726b7457ff85","title":"Goldman Sachs: arranging the AI build's money, and lending against it","subtitle":"Goldman structured SpaceX's GPU lease and forecasts $545 billion of AI project finance for 2027, while its fastest-growing revenue lines are financing businesses that use its own balance sheet.","punchline":"Goldman's AI exposure is a toll on other people's capital plus a growing balance-sheet bet: financing revenue is rising fastest, so a repricing of AI credit would reach its earnings before any data center sits empty.","tier":"standard","as_of":"2026-12-05","byline":"Faraday Intelligence","thesis":"Goldman Sachs earns from the AI build as an arranger and financier rather than an owner: it was sole structuring agent on SpaceX's roughly $40 billion GPU lease and priced $44 billion of notes with Apollo, while its own capital spending ran under 3% of net revenues. Nine-month net revenues rose 25%, led by financing businesses that consume balance sheet. The open question is whether AI credit is priced for its risk.","logo":null,"tiles":[{"value":"$44 billion","label":"Senior and subordinated notes Apollo and Goldman priced to finance GPUs for SpaceX, described as the largest GPU financing to date","cites":["S12"]},{"value":"53.0%","label":"Incremental pre-tax margin, first nine months of 2026 against 2025 (derived; 46.1% in the third quarter)","cites":["S1"]},{"value":"96%","label":"Growth in Equities financing net revenues, third quarter of 2026 against a year earlier, driven by prime and portfolio financing","cites":["S1"]},{"value":"2.83%","label":"Goldman's own capital spending as a share of net revenues, first nine months of 2026 (derived)","cites":["S1","S5"]}],"sections":[{"heading":"The order book: the AI financings Goldman arranged","kicker":"Goldman sells no capacity; its demand evidence is the capital it structures and places, and in 2026 that moved from advising on AI to building the financing vehicles for it.","paragraphs":[{"text":"The clearest disclosure is SpaceX. In October SpaceX secured a binding commitment to enter into an approximately $40 billion master finance lease for NVIDIA Vera Rubin GPUs and related equipment, with financing provided through an entity managed by Apollo Global Management. The financing parties are led by Apollo and Goldman Sachs, which served as sole structuring agent. Funds and accounts managed by BlackRock and Goldman Sachs Asset Management, together with capital accounts advised by KKR, made anchor commitments. The lease is expected to close before the end of 2026, and lease schedules are expected to commence as GPU equipment is delivered in the first half of 2027.","cites":["S13"]},{"text":"In November Apollo and Goldman Sachs priced US$ 44 billion of senior and subordinated notes to finance the GPUs and related equipment, which the companies described as the largest GPU financing to date. Treat both numbers as ceilings on Goldman's role, not as its revenue: the lease remains subject to specified closing conditions, the notes are sold to investors with asset managers as anchors, and no source gives Goldman's structuring or underwriting fee. SpaceX has not disclosed the GPU count, the data center locations or the power the deployment needs.","cites":["S12","S13","S14"]},{"text":"Goldman's own research describes the pipeline it is selling into. Its credit team raised its 2027 AI project finance forecast to $545 billion from $300 billion, allocating ~$225 billion for data center physical infrastructure and ~$320 billion for chips, and raised its 2027 hyperscaler capital spending estimate to $1.2–$1.4 trillion. Chief executive David Solomon forecast over $10 trillion in potential US data center investment through 2032, while warning that rising borrowing costs could threaten returns on individual projects. These are forecasts for the market, not commitments on Goldman's book.","cites":["S15","S16"]},{"text":"Goldman's filings are more guarded than its research. The quarterly report names a focus on investments related to artificial intelligence (AI) as part of the operating environment but carries no data center line. What it does show is lending growth: gross corporate loans reached $39,087 million at 30 September 2026, up 27.4% from $30,676 million at the end of 2025, and technology, media & telecommunications was the largest industry concentration at 27%, up from 26%. Applying that share to gross corporate loans gives roughly $10.55 billion of technology lending (estimate; the concentration may be measured on a different basis).","cites":["S5"]}]},{"heading":"The numbers","kicker":"Net revenues rose 25% to $56.24 billion in the first nine months of 2026, and Global Banking & Markets, the arm that underwrites and finances the AI build, grew 34%.","paragraphs":[{"text":"Goldman reported net revenues of $18.68 billion and net earnings of $5.29 billion for the third quarter of 2026, with diluted earnings per share of $17.01 against $12.25 a year earlier. Net revenues were 23% higher than the third quarter of 2025 and 8% lower than the second quarter. Annualized return on equity was 18.7% for the quarter and 20.7% for the first nine months, when net revenues were $56.24 billion and net earnings $17.55 billion.","cites":["S1"]},{"text":"Global Banking & Markets produced $13.46 billion, 32% higher. Investment banking fees were $3.22 billion, up 21%, on more completed mergers, initial public and secondary offerings and investment-grade debt; the fee backlog decreased compared with the end of the second quarter. Equities net revenues were $6.44 billion, 72% higher, driven by prime financing and portfolio financing. FICC net revenues of $3.47 billion were essentially unchanged, although FICC financing was higher on mortgages and structured lending.","cites":["S1"]},{"text":"Asset & Wealth Management, which holds Goldman's alternatives and private credit funds, produced $5.05 billion, 14% higher. Management and other fees reached $3,587 million on higher average assets under supervision and incentive fees $587 million on fund distributions. Assets under supervision reached $4,097 billion; alternative investments rose to $491 billion from $390 billion a year earlier, with $34 billion of alternatives inflows in the quarter. The second quarter added $31 billion through the acquisition of Innovator Capital Management, partly offset by $15 billion of outflows from the disposition of Goldman Sachs TFI.","cites":["S1","S2","S5"]},{"text":"Seven quarters show a rising line with one hole. Net revenues climbed from $15,062 million in the first quarter of 2025 to $20,338 million in the second quarter of 2026, then eased to $18,679 million. The low point, $13,454 million in the fourth quarter of 2025, reflected a $2.26 billion reduction in net revenues from markdowns on the Apple Card portfolio, more than offset by a $2.48 billion reserve reduction in the provision for credit losses.","cites":["S1","S2","S3","S4"]}]},{"heading":"Unit economics: a balance sheet for hire","kicker":"Each extra dollar of net revenue earned 53.0 cents of pre-tax earnings over nine months, but the fastest growth came from financing lines that use Goldman's own balance sheet.","paragraphs":[{"text":"We measure the margin as pre-tax earnings over net revenues, because a bank reports no operating margin. On that basis the incremental margin was 46.1% in the third quarter against a year earlier and 53.0% over the first nine months, when the nine-month gain in pre-tax earnings was $6,055 million. The quarter's pre-tax margin rose to 37.5% from 35.5%, and the efficiency ratio improved to 59.4% for the first nine months from 62.1%. Operating expenses still rose 20% in the quarter, led by transaction based expenses.","cites":["S1"]},{"text":"Goldman spends little on physical assets. Purchases of property, leasehold improvements and equipment were $1,592 million in the first nine months, 2.83% of net revenues, against $1,533 million, or 3.42%, a year earlier. Its capital is the balance sheet: total assets of $2,182 billion, of which liabilities fund 94.3% and deposits of $568 billion 26.0%. Operating cash flow is no guide here, because net cash used for operating activities of $21,582 million reflects $184,916 million of growth in trading assets; nine-month net earnings of $17,552 million covered capital spending 11.0 times.","cites":["S1","S5"]},{"text":"A rough incremental return follows. Setting the $6,055 million gain in pre-tax earnings against capital spending plus net new lending of $34,851 million, or $36,443 million in total, gives about 16.6% before tax (estimate, same-period basis; it treats net loans made as the capital deployed and ignores trading assets). Reported annualized return on equity of 20.7% for the first nine months is the firm-level check. No cost of capital appears in the sources, so neither number proves the AI financings themselves earn their keep.","cites":["S1","S5"]},{"text":"The mix is shifting toward balance sheet. FICC financing and Equities financing together earned $12,717 million in the first nine months against $8,232 million a year earlier, up 54.5%, and 30.5% of Global Banking & Markets net revenues; in the third quarter they reached $4,572 million against $2,772 million, up 64.9%. Standardized risk-weighted assets rose to $817 billion from $727 billion at the end of 2025, 12.4% higher, while the CET1 ratio fell to 12.4% from 14.3%. Financing revenue scales with the balance sheet in a way advisory fees do not.","cites":["S1","S3"]}]},{"heading":"Capacity and the value chain: where Goldman plays","kicker":"Goldman owns no data center capacity; it plays the money layer around the campus: GPU leases, project debt, equity underwriting and the funds that buy the paper.","paragraphs":[{"text":"At the compute layer Goldman's role is the SpaceX template: an Apollo-managed entity is the lessor, Goldman structures the lease and helps place the notes, and Goldman Sachs Asset Management takes an anchor commitment. The financing commitment is distinct from completed GPU deliveries or an executed definitive lease, and the deployment also needs networking, storage, power and cooling for which SpaceX has given no specifications. Goldman can earn at three points without owning the hardware: structuring, distribution and management fees on the anchor money.","cites":["S12","S13"]},{"text":"At the building and power layers Goldman is an adviser and forecaster rather than a lender of record in the sources. Its investment banking report argues that power, not capital, is the primary constraint on AI progress, with hyperscalers on track to spend $1 trillion on AI by 2027, and projects $5 trillion in digital infrastructure and power funding. Its research counts US data center power capacity up 12 GW (33%) year over year as of end-October 2026 and forecasts a further 52 GW of additions by 2028, with 18 GW in 2026 and 28 GW in 2027. The report's 160% data center power growth figure differs from the research figure of 170%; both run to 2030.","cites":["S17","S19","S18","S21"]}]},{"heading":"The wallet: what each layer earns","kicker":"","paragraphs":[{"text":"AI money reaches Goldman's income statement through two pools. The fee pool earned $3,224 million of investment banking fees in the third quarter, including $904 million from debt underwriting, plus $3,587 million of management and other fees and $587 million of incentive fees. The financing pool earned $3,365 million in Equities financing and $1,207 million in FICC financing. None of these lines is disclosed by industry, so Goldman's AI share of either pool is not sized; the SpaceX notes are the only AI deal with a public amount.","cites":["S1","S12"]},{"text":"The architecture shift is equipment-backed GPU financing. It moves chip spending off the balance sheets of AI labs and cloud builders into senior and subordinated notes backed by asset managers such as BlackRock and KKR-advised accounts, the business Goldman's research sizes at ~$320 billion of chips within its $545 billion 2027 forecast. Goldman wins twice if the channel grows, as arranger and as an asset manager that buys the paper, but in our view the structure also concentrates GPU obsolescence and lessee credit risk in a new asset class whose loss history is short.","cites":["S13","S15"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"Goldman grew third-quarter net revenues 23%, faster than every bank in the sources: Morgan Stanley 11.6% to $20.3 billion, JPMorgan 8% to $50.9 billion on a managed basis, Citigroup 8% to $23.8 billion and Bank of America 3.45% to $30.0 billion. Apollo, Goldman's partner on the SpaceX financing and the private credit rival it most resembles in that deal, grew fee related earnings 23.0%. The only market share figure in the sources is JPMorgan's: a #1 ranking for global investment banking fees with 9.2% wallet share year to date. Universal banks carry large consumer franchises and Apollo reports fee earnings rather than revenue, so the comparison is not like for like.","cites":["S1","S6","S7","S8","S9","S10"]}]},{"heading":"Market dynamics","kicker":"Coverage of Goldman rose from 10 distinct headlines in January to 70 in November, and operating news outweighed market commentary in every month.","paragraphs":[{"text":"Faraday's weighted signal rose from 6.5 in January to a peak of 47.35 in October and stood at 39.1 in November. The operating strand, financings, data center research and results, reached 37 in October, against 7.55 for market commentary; commentary never exceeded the 11.75 it reached in July. The record says Goldman's story in 2026 is being written by operating news, its deals, research and results, rather than by its share price.","cites":["S11"]},{"text":"The outside read is more cautious than the deal flow. Goldman itself warned that Democratic state-level election wins are likely to trigger short-term moratoria potentially affecting about 45% of planned US data center capacity expansion. Its chief executive warned that rising borrowing costs could threaten returns on individual projects. PIMCO estimates AI capital spending will absorb ~94% of hyperscaler operating cash flow in 2026–2027, which is why the build needs outside financing at all, and why that financing carries real credit risk.","cites":["S20","S16","S22"]}]}],"figures":[{"type":"agreements_timeline","title":"Goldman's AI financing and asset management moves, 2026","caption":"Each row starts in the month or quarter it was disclosed. The SpaceX amounts are deal sizes, not Goldman revenue; no source publishes Goldman's fee or a minimum purchase. The forecast is Goldman research, a ceiling for the market.","cites":["S2","S12","S13","S15"],"rows":[{"who":"Industry Ventures acquisition (Asset & Wealth Management)","date":"2026-Q1","value":"$5 billion","note":"Inflows of long-term assets under supervision in alternative investments","start":null,"end":null,"kind":"acquisition"},{"who":"Innovator Capital Management acquisition","date":"2026-Q2","value":"$31 billion","note":"Inflows in equity assets; partly offset by $15 billion of outflows from the Goldman Sachs TFI disposition","start":null,"end":null,"kind":"acquisition"},{"who":"SpaceX GPU master finance lease, Goldman sole structuring agent","date":"2026-10","value":"approximately $40 billion","note":"Binding commitment, subject to closing conditions; lessor is an Apollo-managed entity","start":null,"end":null,"kind":"financing"},{"who":"Goldman Sachs Asset Management anchor commitment","date":"2026-10","value":"Not disclosed","note":"Alongside BlackRock-managed funds and KKR-advised accounts","start":null,"end":null,"kind":"investment"},{"who":"Goldman credit research: 2027 AI project finance forecast","date":"2026-11","value":"$545 billion","note":"Raised from $300 billion","start":null,"end":null,"kind":"forecast"},{"who":"SpaceX senior and subordinated notes priced with Apollo","date":"2026-11","value":"US$ 44 billion","note":"Described as the largest GPU financing to date","start":null,"end":null,"kind":"financing"}]},{"type":"financials","title":"Goldman Sachs net revenues and net earnings, by quarter","caption":"$ millions, firm total, as reported in each quarter's results release. The fourth quarter of 2025 includes markdowns on the Apple Card portfolio. The ratio printed is net earnings over net revenues.","labels":{"series":{"sales":"Net revenues","net_income":"Net earnings"},"margin":"net earnings margin"},"cites":["S1","S2","S3"],"rows":[{"period":"Q1 2025","sales":15062,"net_income":4738},{"period":"Q2 2025","sales":14583,"net_income":3723},{"period":"Q3 2025","sales":15184,"net_income":4098},{"period":"Q4 2025","sales":13454,"net_income":4617},{"period":"Q1 2026","sales":17227,"net_income":5630},{"period":"Q2 2026","sales":20338,"net_income":6628},{"period":"Q3 2026","sales":18679,"net_income":5294}]},{"type":"unit_economics_bridge","title":"From margin to balance sheet: the unit economics bridge","caption":"Left: pre-tax margin on the base, the increment and the blend, third quarters. Centre: Goldman's own capital spending against nine-month net earnings. Right: pre-tax earnings under three stress cases (estimates).","method":"Margins are pre-tax earnings over net revenues from the third-quarter 2026 release. Capital spending is purchases of property, leasehold improvements and equipment from the 10-Q cash flow statement; net earnings are for the same nine months. Absorption cuts third-quarter investment banking fees by 25% or financing revenues by 20% with costs fixed, or net revenues by 10% with compensation falling in proportion.","labels":{"funding":"Net earnings, nine months 2026","capital_head":"Capital: capital spending vs earnings","absorption_head":"Absorption: pre-tax earnings if AI financing slows","series":{"sales":"Net revenues","net_income":"Pre-tax earnings"},"margin":"pre-tax margin"},"cites":["S1","S5"],"rows":[{"panel":"margin","label":"Q3 2025, base","value":"35.5%","kind":"derived"},{"panel":"margin","label":"Year-over-year increment","value":"46.1%","kind":"derived"},{"panel":"margin","label":"Q3 2026, blended","value":"37.5%","kind":"derived"},{"panel":"capital","role":"capex","label":"Capital spending, nine months 2026","value":"$1,592 million","kind":"derived"},{"panel":"capital","role":"funding","label":"Net earnings, nine months 2026","value":"$17,552 million","kind":"derived"},{"panel":"absorption","label":"Q3 2026, actual","sales":"$18,679 million","net_income":"$7,003 million","margin":"37.5%","kind":"derived"}]},{"type":"where_they_play","title":"Where Goldman plays around an AI data center campus","caption":"Goldman finances and advises; it owns no data center capacity. Gold marks a disclosed role, grey a layer where the sources show research or advice but no Goldman lending.","cites":["S13","S15","S17","S18"],"rows":[{"area":"compute","role":"plays","label":"GPU and equipment finance","note":"Sole structuring agent on SpaceX's approximately $40 billion master finance lease for NVIDIA Vera Rubin GPUs."},{"area":"building_shell","role":"adjacent","label":"Data center project debt","note":"Research allocates ~$225 billion of 2027 AI project finance to physical infrastructure; Goldman's own exposure is not disclosed."},{"area":"power_train","role":"adjacent","label":"Power and grid","note":"Investment banking report: power, not capital, is the primary constraint; US capacity up 12 GW year over year."}]},{"type":"profit_pool","title":"Where Goldman's AI money sits, and what GPU leasing changes","caption":"USD. Quarterly revenue lines, a deal size and a forecast are shown side by side for scale only; they are different kinds of number. Goldman's AI share of its fee and financing pools is not sized: no source discloses these lines by industry.","method":"Revenue lines from the third-quarter 2026 release, restated from $ millions; the SpaceX deal size from a secondary publisher; the forecast is Goldman credit research reported by a secondary publisher.","labels":{"layers":{"passive":"Fee businesses","active_system":"Financing businesses","compute":"AI capital demand"},"shift":"Equipment-backed GPU financing"},"cites":["S1","S12","S15"],"rows":[{"layer":"passive","item":"Investment banking fees, Q3 2026","value":"$3,224 million","unit":"USD","kind":"reported","cpo_effect":"GPU lease financings add structuring and underwriting fees without Goldman owning the hardware"},{"layer":"passive","item":"Management and other fees, Q3 2026","value":"$3,587 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Equities financing net revenues, Q3 2026","value":"$3,365 million","unit":"USD","kind":"reported","cpo_effect":"GPU lease notes move chip spending into credit markets, where Goldman's financing desks and funds hold part of it"},{"layer":"active_system","item":"FICC financing net revenues, Q3 2026","value":"$1,207 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"SpaceX GPU notes priced by Apollo and Goldman","value":"$44 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Goldman research: 2027 AI project finance","value":"$545 billion (company est.)","unit":"USD","kind":"company_estimate","cpo_effect":""},{"layer":"compute","item":"Goldman's fee share of AI financing","value":"Not sized: no source gives Goldman's fee on the SpaceX notes or the AI share of its financing revenues","unit":"USD","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer","caption":"Third quarter of 2026, year-over-year growth in US dollars. Layers: passive here means universal banks with large consumer franchises; active/system means investment banks and private credit financiers. Banks are measured on net revenue; Apollo on fee related earnings. The measures and business mixes differ, so the comparison is not like for like.","method":"Growth as reported where the release states it (Goldman, JPMorgan managed basis, Citigroup); derived from the two quarters' figures otherwise (Morgan Stanley, Bank of America, Apollo).","labels":{"layers":{"passive":"Universal banks","active_system":"Investment banks and private credit"}},"cites":["S1","S6","S7","S8","S9","S10"],"rows":[{"company":"Goldman Sachs","segment":"Net revenues","layer":"active_system","currency":"USD","growth":23,"growth_basis":"reported","revenue":"$18.68 billion","note":"25% over nine months"},{"company":"Morgan Stanley","segment":"Net revenues","layer":"active_system","currency":"USD","growth":11.6,"growth_basis":"reported","revenue":"$20.3 billion","note":"Derived from $20,338 and $18,224 (US$ millions)"},{"company":"Apollo","segment":"Fee related earnings","layer":"active_system","currency":"USD","growth":23,"growth_basis":"reported","revenue":"FRE $802 (US$ millions)","note":"Co-led the SpaceX GPU financing"},{"company":"JPMorgan","segment":"Net revenue","layer":"passive","currency":"USD","growth":8,"growth_basis":"reported","revenue":"$50.9 billion","note":"Managed basis; 9.2% investment banking fee wallet share year to date"},{"company":"Citigroup","segment":"Revenues","layer":"passive","currency":"USD","growth":8,"growth_basis":"reported","revenue":"$23.8 billion"},{"company":"Bank of America","segment":"Total revenue, net of interest expense","layer":"passive","currency":"USD","growth":3.45,"growth_basis":"reported","revenue":"$30.0 billion","note":"Derived from $30.0 and $29.0 (US$ billions)"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer release, SEC filing, financial filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (financings, deals, data centers, power, funds, results), market commentary (share price, ratings, analysts, stakes) or other.","cites":["S11"],"rows":[{"month":"2026-01","raw":10,"weighted":6.5,"by_theme":{"operating":3.65,"market":1.85,"other":1}},{"month":"2026-02","raw":14,"weighted":9.3,"by_theme":{"operating":7.85,"market":1.2,"other":0.25}},{"month":"2026-03","raw":14,"weighted":7.8,"by_theme":{"operating":4,"market":2.8,"other":1}},{"month":"2026-04","raw":25,"weighted":15.25,"by_theme":{"operating":9.65,"market":4,"other":1.6}},{"month":"2026-05","raw":51,"weighted":34.4,"by_theme":{"operating":26.5,"market":5.7,"other":2.2}},{"month":"2026-06","raw":55,"weighted":34.2,"by_theme":{"operating":25.2,"market":8,"other":1}},{"month":"2026-07","raw":71,"weighted":40.8,"by_theme":{"operating":23.35,"market":11.75,"other":5.7}},{"month":"2026-08","raw":64,"weighted":38.7,"by_theme":{"operating":28.35,"market":7.7,"other":2.65}},{"month":"2026-09","raw":75,"weighted":38.2,"by_theme":{"operating":27.4,"market":7.4,"other":3.4}},{"month":"2026-10","raw":80,"weighted":47.35,"by_theme":{"operating":37,"market":7.55,"other":2.8}},{"month":"2026-11","raw":70,"weighted":39.1,"by_theme":{"operating":25.25,"market":7.3,"other":6.55}}]}],"take":{"position":"We think Goldman's AI business is an arranger's toll with a growing balance-sheet tail: it structures and places deals such as SpaceX's $44 billion GPU notes for fees, but its fastest-growing lines are financing businesses whose revenues rose 54.5% over nine months, so the risk is credit and market repricing, not idle buildings.","basis":"Third-quarter 2026 net revenues of $18.68 billion, up 23%; nine-month incremental pre-tax margin of 53.0%; FICC and Equities financing revenues of $12,717 million over nine months, up 54.5%; Goldman's role as sole structuring agent on SpaceX's approximately $40 billion GPU lease; capital spending at 2.83% of net revenues; the CET1 ratio down to 12.4% from 14.3%. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Goldman is building a channel to move GPU spending off the buyer's balance sheet: for SpaceX it acted as sole structuring agent on an approximately $40 billion master finance lease, with BlackRock, Goldman Sachs Asset Management and KKR-advised accounts as anchors, and priced $44 billion of notes with Apollo. Expect lease schedules tied to equipment delivery, as in the first half of 2027.","cites":["S13","S12"]},{"persona":"institutional_investors","implication":"AI exposure reaches Goldman shareholders through fees and financing, not property: Global Banking & Markets net revenues rose 34% over nine months and financing revenues 54.5%, while standardized risk-weighted assets grew to $817 billion and the CET1 ratio fell to 12.4% from 14.3% at the end of 2025. Watch whether capital keeps pace with the financing book.","cites":["S1","S3"]},{"persona":"competing_vendors","implication":"For rival banks and private credit managers the SpaceX deal sets the template: Apollo's managed entity as lessor, Goldman as structuring agent, asset managers as anchors. JPMorgan holds the #1 investment banking fee ranking with 9.2% wallet share year to date, but Goldman grew third-quarter net revenues 23% against 8% at JPMorgan and Citigroup and 11.6% at Morgan Stanley.","cites":["S12","S13","S7","S1","S9","S6"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental pre-tax margin, Q3 2026 against Q3 2025","value":"46.1%","kind":"derived","formula":"(7,003 - 5,392) / (18,679 - 15,184); $ millions, pre-tax earnings over net revenues","cites":["S1"]},{"key":"incremental_margin","label":"Incremental pre-tax margin, first nine months of 2026 against 2025","value":"53.0%","kind":"derived","formula":"(22,052 - 15,997) / (56,244 - 44,829)","cites":["S1"]},{"key":"other","label":"Pre-tax margin, Q3 2026 (Q3 2025: 35.5%)","value":"37.5%","kind":"derived","formula":"7,003 / 18,679","cites":["S1"]},{"key":"capex_to_sales","label":"Capital spending to net revenues, first nine months of 2026 (2025: 3.42%)","value":"2.83%","kind":"derived","formula":"1,592 / 56,244; purchases of property, leasehold improvements and equipment over net revenues","cites":["S1","S5"]},{"key":"incremental_roic","label":"Incremental pre-tax return on capital spending plus net new lending, first nine months of 2026","value":"16.6%","kind":"estimate","formula":"(22,052 - 15,997) / (1,592 + 34,851); nine-month gain in pre-tax earnings over capex plus net loans made (excluding loans held for sale), same-period basis, before tax; trading assets ignored","cites":["S1","S5"]},{"key":"customer_funding","label":"Share of total assets funded by liabilities rather than shareholders' equity, 30 September 2026","value":"94.3%","kind":"derived","formula":"2,057 / 2,182; total liabilities over total assets, $ billions","cites":["S1"]},{"key":"customer_funding","label":"Share of total assets funded by deposits, 30 September 2026","value":"26.0%","kind":"derived","formula":"568 / 2,182","cites":["S1"]},{"key":"other","label":"Growth in FICC plus Equities financing net revenues, first nine months of 2026","value":"54.5%","kind":"derived","formula":"((3,485 + 9,232) - (3,165 + 5,067)) / (3,165 + 5,067)","cites":["S1"]},{"key":"other","label":"Nine-month net earnings over capital spending","value":"11.0 times","kind":"derived","formula":"17,552 / 1,592","cites":["S5"]}],"absorption":[{"scenario":"Investment banking fees -25% against Q3 2026, costs held fixed","sales":"$17,873 million","net_income":"$6,197 million","margin":"34.7% (est.)","kind":"estimate"},{"scenario":"FICC and Equities financing revenues -20%, costs held fixed","sales":"$17,764.6 million","net_income":"$6,088.6 million","margin":"34.3% (est.)","kind":"estimate"},{"scenario":"Net revenues -10%, compensation falls by the same 10%","sales":"$16,811.1 million","net_income":"$5,647.3 million","margin":"33.6% (est.)","kind":"estimate"}],"verdict":"The AI build looks value-accretive for Goldman's shareholders so far because it arrives as fee and financing revenue on a largely fixed cost base: extra net revenue earned 53.0 cents of pre-tax earnings over nine months and annualized return on equity reached 20.7%. No cost of capital appears in the sources, so this briefing makes no accretion claim for the AI financings themselves. The proof would be financing revenues holding up while the CET1 ratio stops falling from 12.4%.","cites":["S1","S5"]},"change_view":[{"title":"AI credit reprices","text":"If investors demand wider spreads on GPU and data center debt, the financing businesses that drove growth slow first. Our estimate: FICC and Equities financing revenues 20% below the third-quarter level, with costs held, would cut quarterly pre-tax earnings from $7,003 million to about $6,088.6 million and the pre-tax margin from 37.5% to 34.3%."},{"title":"The underwriting window shuts","text":"Investment banking fees of $3,224 million in the third quarter depend on open equity and debt markets, and the fee backlog already decreased against the second quarter. A 25% fall in those fees with costs held would leave pre-tax earnings near $6,197 million and the margin at 34.7% (estimate)."},{"title":"Moratoria and power stall the build","text":"Goldman itself warns that state moratoria could touch about 45% of planned US capacity expansion, and its report names power as the binding constraint. If the build slips, AI financing volumes fall across the board; net revenues 10% lower with compensation flexing in proportion would cut pre-tax earnings to about $5,647.3 million, a 33.6% margin (estimate)."}],"watch":[{"when":"By the end of 2026, SpaceX GPU lease closing","date":"2026-12-31","estimated":true,"trigger":"Whether the approximately $40 billion master finance lease closes on schedule and the $44 billion of notes settle without repricing.","cites":["S13","S12"]},{"when":"Mid-January 2027, Goldman fourth-quarter 2026 results","date":"2027-01-14","estimated":true,"trigger":"Whether FICC and Equities financing keep growing and whether the investment banking fee backlog, which decreased in the third quarter, recovers.","cites":["S1"]},{"when":"Late February 2027, Goldman annual report for 2026","date":"2027-02-25","estimated":true,"trigger":"Whether technology, media & telecommunications stays above its 27% share of corporate loans and whether any data center or AI exposure is disclosed separately.","cites":["S5"]},{"when":"First half of 2027, first SpaceX lease schedules","date":"2027-06-30","estimated":true,"trigger":"Lease schedules are expected to commence as GPU equipment is delivered; the first test of the structure Goldman arranged.","cites":["S13"]}],"sources":[{"id":"S1","title":"Goldman Sachs third quarter 2026 earnings results (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/886982/000088698226000529/a3q26gsearningsresults.htm","date":"2026-10-13","tier":"VRF","used_for":"Third-quarter and nine-month results, segment net revenues, statements of earnings, balance sheet, capital ratios, assets under supervision"},{"id":"S2","title":"Goldman Sachs second quarter 2026 earnings results (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/886982/000088698226000294/a2q26gsearningsresults.htm","date":"2026-07-14","tier":"VRF","used_for":"Second-quarter 2026 and 2025 results, Innovator and TFI asset flows"},{"id":"S3","title":"Goldman Sachs first quarter 2026 earnings results (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/886982/000088698226000096/a1q26gsearningsresults.htm","date":"2026-04-13","tier":"VRF","used_for":"First-quarter 2026 and 2025 and fourth-quarter 2025 results, year-end 2025 capital ratios"},{"id":"S4","title":"Goldman Sachs full year and fourth quarter 2025 earnings results (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/886982/000088698226000008/a4q25gsearningsresults.htm","date":"2026-01-15","tier":"VRF","used_for":"Apple Card markdowns and reserve reduction in the fourth quarter of 2025"},{"id":"S5","title":"Goldman Sachs quarterly report for the period ended 30 September 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/886982/000088698226000532/gs-20260930.htm","date":"2026-11-02","tier":"VRF","used_for":"Business environment, corporate loan concentrations, cash flow statement, private credit and investment descriptions"},{"id":"S6","title":"Morgan Stanley third quarter 2026 earnings results (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/a3q26msearningsrelease.htm","date":"2026-10-14","tier":"VRF","used_for":"Peer net revenues"},{"id":"S7","title":"JPMorgan Chase third quarter 2026 earnings release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/a3q26erfexhibit991narrative.htm","date":"2026-10-13","tier":"VRF","used_for":"Peer net revenue, investment banking fee wallet share"},{"id":"S8","title":"Bank of America third quarter 2026 earnings press release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac09302026ex991.htm","date":"2026-10-14","tier":"VRF","used_for":"Peer total revenue"},{"id":"S9","title":"Citigroup third quarter 2026 results (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/831001/000110465926115323/c-ex99d1.htm","date":"2026-10-13","tier":"VRF","used_for":"Peer revenues"},{"id":"S10","title":"Apollo third quarter 2026 earnings release (Form 8-K exhibit 99.2)","url":"https://www.sec.gov/Archives/edgar/data/1858681/000185868126000063/agmearningsrelease3q2026.htm","date":"2026-11-03","tier":"VRF","used_for":"Peer fee related earnings"},{"id":"S11","title":"Faraday evidence pack: Goldman Sachs, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/f69fb214-cdcf-47a9-8899-5ce0d58b3026","date":"2026-12-05","tier":"VRF","used_for":"Weighted signal velocity"},{"id":"S12","title":"W.Media: Apollo and Goldman Sachs announce pricing of US$ 44 billion SpaceX GPU financing","url":"https://w.media/apollo-and-goldman-sachs-announce-pricing-of-us-44-billion-spacex-gpu-financing/","date":"2026-11-23","tier":"SRC","used_for":"SpaceX notes priced"},{"id":"S13","title":"Converge Digest: SpaceX secures $40 billion financing for NVIDIA Vera Rubin","url":"https://convergedigest.com/spacex-40-billion-gpu-financing-nvidia-vera-rubin/","date":"2026-10-26","tier":"SRC","used_for":"SpaceX lease terms, Goldman as structuring agent, anchor commitments"},{"id":"S14","title":"DCD: Apollo and Goldman Sachs lead $44bn SpaceX GPU financing deal","url":"https://www.datacenterdynamics.com/en/news/apollo-and-goldman-sachs-lead-44bn-spacex-gpu-financing-deal/","date":"2026-11-23","tier":"SRC","used_for":"Use of proceeds (cross-check)"},{"id":"S15","title":"Dataconomy: Goldman Sachs raises 2027 AI project finance forecast to $545 billion","url":"https://dataconomy.com/2026/11/18/goldman-sachs-raises-2027-ai-project-finance-forecast-to","date":"2026-11-18","tier":"SRC","used_for":"Goldman credit research forecast and hyperscaler capex estimate"},{"id":"S16","title":"Coinpaper: Goldman Sachs CEO sees $10 trillion AI data center boom despite growing debt and financing risks","url":"https://coinpaper.com/38577/goldman-sachs-ceo-sees-10-trillion-ai-data-center-boom-despite-growing-debt-and-financing-risks","date":"2026-11-09","tier":"SRC","used_for":"Chief executive's forecast and warning"},{"id":"S17","title":"Sulat: Goldman Sachs's Powering the AI Era report","url":"https://news.sulat.com/2026/12/02/goldman-powering-ai-era-report/","date":"2026-12-02","tier":"SRC","used_for":"Investment banking report on power as the constraint"},{"id":"S18","title":"Crypto Briefing: Goldman Sachs reports 12 GW jump in US data center power capacity","url":"https://cryptobriefing.com/goldman-sachs-us-data-center-power-capacity","date":"2026-11-29","tier":"SRC","used_for":"US data center power capacity research"},{"id":"S19","title":"FourWeekMBA: Goldman says AI needs $5T and 160% more data-centre power","url":"https://fourweekmba.com/ai-goldman-ai-needs-5t-and-160-more-data-centre-power/","date":"2026-12-01","tier":"SRC","used_for":"Investment banking report funding and power projections"},{"id":"S20","title":"Bloomberg: AI data center boom set for upheaval after US election rout","url":"https://www.bloomberg.com/news/articles/2026-11-04/ai-data-center-boom-is-set-for-upheaval-after-us-election-rout","date":"2026-11-04","tier":"SRC","used_for":"Goldman warning on state moratoria"},{"id":"S21","title":"BigGo Finance: Goldman Sachs says AI infrastructure needs $5 trillion by 2030","url":"https://finance.biggo.com/news/5ad7a65d-ca0a-467d-b980-6224b0c64adc","date":"2026-10-21","tier":"SRC","used_for":"Goldman research on power demand growth"},{"id":"S22","title":"ValueAdd VC: AI capex 2026, hyperscalers guide to about $730B after Q3 earnings","url":"https://valueaddvc.com/blog/big-tech-ai-capex-in-2025-microsoft-google-meta-amazon-and-the-spending-race","date":"2026-11-15","tier":"SRC","used_for":"PIMCO estimate of AI capex share of hyperscaler operating cash flow"}],"derived":[{"value":"46.1%","formula":"(7003 - 5392) / (18679 - 15184)","inputs":[{"value":"7,003","source":"S1"},{"value":"5,392","source":"S1"},{"value":"18,679","source":"S1"},{"value":"15,184","source":"S1"}]},{"value":"53.0%","formula":"(22052 - 15997) / (56244 - 44829)","inputs":[{"value":"22,052","source":"S1"},{"value":"15,997","source":"S1"},{"value":"56,244","source":"S1"},{"value":"44,829","source":"S1"}]},{"value":"37.5%","formula":"7003 / 18679","inputs":[{"value":"7,003","source":"S1"},{"value":"18,679","source":"S1"}]},{"value":"35.5%","formula":"5392 / 15184","inputs":[{"value":"5,392","source":"S1"},{"value":"15,184","source":"S1"}]},{"value":"2.83%","formula":"1592 / 56244","inputs":[{"value":"1,592","source":"S5"},{"value":"56,244","source":"S1"}]},{"value":"3.42%","formula":"1533 / 44829","inputs":[{"value":"1,533","source":"S5"},{"value":"44,829","source":"S1"}]},{"value":"16.6%","formula":"(22052 - 15997) / (1592 + 34851)","inputs":[{"value":"22,052","source":"S1"},{"value":"15,997","source":"S1"},{"value":"1,592","source":"S5"},{"value":"34,851","source":"S5"}]},{"value":"94.3%","formula":"2057 / 2182","inputs":[{"value":"2,057","source":"S1"},{"value":"2,182","source":"S1"}]},{"value":"26.0%","formula":"568 / 2182","inputs":[{"value":"568","source":"S1"},{"value":"2,182","source":"S1"}]},{"value":"11.0 times","formula":"17552 / 1592","inputs":[{"value":"17,552","source":"S5"},{"value":"1,592","source":"S5"}]},{"value":"$6,055 million","formula":"22052 - 15997","inputs":[{"value":"22,052","source":"S1"},{"value":"15,997","source":"S1"}]},{"value":"$36,443 million","formula":"1592 + 34851","inputs":[{"value":"1,592","source":"S5"},{"value":"34,851","source":"S5"}]},{"value":"$12,717 million","formula":"3485 + 9232","inputs":[{"value":"3,485","source":"S1"},{"value":"9,232","source":"S1"}]},{"value":"$8,232 million","formula":"3165 + 5067","inputs":[{"value":"3,165","source":"S1"},{"value":"5,067","source":"S1"}]},{"value":"54.5%","formula":"((3485 + 9232) - (3165 + 5067)) / (3165 + 5067)","inputs":[{"value":"3,485","source":"S1"},{"value":"9,232","source":"S1"},{"value":"3,165","source":"S1"},{"value":"5,067","source":"S1"}]},{"value":"$4,572 million","formula":"1207 + 3365","inputs":[{"value":"1,207","source":"S1"},{"value":"3,365","source":"S1"}]},{"value":"$2,772 million","formula":"1056 + 1716","inputs":[{"value":"1,056","source":"S1"},{"value":"1,716","source":"S1"}]},{"value":"64.9%","formula":"((1207 + 3365) - (1056 + 1716)) / (1056 + 1716)","inputs":[{"value":"1,207","source":"S1"},{"value":"3,365","source":"S1"},{"value":"1,056","source":"S1"},{"value":"1,716","source":"S1"}]},{"value":"30.5%","formula":"(3485 + 9232) / 41716","inputs":[{"value":"3,485","source":"S1"},{"value":"9,232","source":"S1"},{"value":"41,716","source":"S1"}]},{"value":"12.4% higher","formula":"(817 - 727) / 727","inputs":[{"value":"817","source":"S1"},{"value":"727","source":"S3"}]},{"value":"27.4%","formula":"(39087 - 30676) / 30676","inputs":[{"value":"39,087","source":"S5"},{"value":"30,676","source":"S5"}]},{"value":"$10.55 billion","formula":"39087 * 0.27 / 1000","inputs":[{"value":"39,087","source":"S5"},{"value":"27 %","source":"S5"}]},{"value":"$39.1 billion","formula":"39087 / 1000","inputs":[{"value":"39,087","source":"S5"}]},{"value":"$30.7 billion","formula":"30676 / 1000","inputs":[{"value":"30,676","source":"S5"}]},{"value":"$1,592 million","formula":"1592","inputs":[{"value":"1,592","source":"S5"}]},{"value":"$1,533 million","formula":"1533","inputs":[{"value":"1,533","source":"S5"}]},{"value":"$17,552 million","formula":"17552","inputs":[{"value":"17,552","source":"S5"}]},{"value":"$21,582 million","formula":"21582","inputs":[{"value":"21,582","source":"S5"}]},{"value":"$184,916 million","formula":"184916","inputs":[{"value":"184,916","source":"S5"}]},{"value":"$34,851 million","formula":"34851","inputs":[{"value":"34,851","source":"S5"}]},{"value":"$39,087 million","formula":"39087","inputs":[{"value":"39,087","source":"S5"}]},{"value":"$30,676 million","formula":"30676","inputs":[{"value":"30,676","source":"S5"}]},{"value":"$3,224 million","formula":"3224","inputs":[{"value":"3,224","source":"S1"}]},{"value":"$3,587 million","formula":"3587","inputs":[{"value":"3,587","source":"S1"}]},{"value":"$587 million","formula":"587","inputs":[{"value":"587","source":"S1"}]},{"value":"$3,365 million","formula":"3365","inputs":[{"value":"3,365","source":"S1"}]},{"value":"$1,207 million","formula":"1207","inputs":[{"value":"1,207","source":"S1"}]},{"value":"$904 million","formula":"904","inputs":[{"value":"904","source":"S1"}]},{"value":"$18,679 million","formula":"18679","inputs":[{"value":"18,679","source":"S1"}]},{"value":"$7,003 million","formula":"7003","inputs":[{"value":"7,003","source":"S1"}]},{"value":"$15,062 million","formula":"15062","inputs":[{"value":"15,062","source":"S3"}]},{"value":"$13,454 million","formula":"13454","inputs":[{"value":"13,454","source":"S3"}]},{"value":"$20,338 million","formula":"20338","inputs":[{"value":"20,338","source":"S2"}]},{"value":"$4,097 billion","formula":"4097","inputs":[{"value":"4,097","source":"S1"}]},{"value":"$491 billion","formula":"491","inputs":[{"value":"491","source":"S1"}]},{"value":"$390 billion","formula":"390","inputs":[{"value":"390","source":"S1"}]},{"value":"$34 billion","formula":"34","inputs":[{"value":"34","source":"S1"}]},{"value":"$2,182 billion","formula":"2182","inputs":[{"value":"2,182","source":"S1"}]},{"value":"$568 billion","formula":"568","inputs":[{"value":"568","source":"S1"}]},{"value":"$817 billion","formula":"817","inputs":[{"value":"817","source":"S1"}]},{"value":"$727 billion","formula":"727","inputs":[{"value":"727","source":"S3"}]},{"value":"11.6%","formula":"(20338 - 18224) / 18224","inputs":[{"value":"$20,338","source":"S6"},{"value":"$18,224","source":"S6"}]},{"value":"3.45%","formula":"(30.0 - 29.0) / 29.0","inputs":[{"value":"$30.0","source":"S8"},{"value":"$29.0","source":"S8"}]},{"value":"$30.0 billion","formula":"30.0","inputs":[{"value":"$30.0","source":"S8"}]},{"value":"$29.0 billion","formula":"29.0","inputs":[{"value":"$29.0","source":"S8"}]},{"value":"23.0%","formula":"(802 - 652) / 652","inputs":[{"value":"$802","source":"S10"},{"value":"$652","source":"S10"}]},{"value":"$17,873 million","formula":"18679 - 3224 * 0.25","inputs":[{"value":"18,679","source":"S1"},{"value":"3,224","source":"S1"}]},{"value":"$6,197 million","formula":"7003 - 3224 * 0.25","inputs":[{"value":"7,003","source":"S1"},{"value":"3,224","source":"S1"}]},{"value":"34.7%","formula":"(7003 - 3224 * 0.25) / (18679 - 3224 * 0.25)","inputs":[{"value":"7,003","source":"S1"},{"value":"3,224","source":"S1"},{"value":"18,679","source":"S1"}]},{"value":"$17,764.6 million","formula":"18679 - (1207 + 3365) * 0.2","inputs":[{"value":"18,679","source":"S1"},{"value":"1,207","source":"S1"},{"value":"3,365","source":"S1"}]},{"value":"$6,088.6 million","formula":"7003 - (1207 + 3365) * 0.2","inputs":[{"value":"7,003","source":"S1"},{"value":"1,207","source":"S1"},{"value":"3,365","source":"S1"}]},{"value":"34.3%","formula":"(7003 - (1207 + 3365) * 0.2) / (18679 - (1207 + 3365) * 0.2)","inputs":[{"value":"7,003","source":"S1"},{"value":"1,207","source":"S1"},{"value":"3,365","source":"S1"},{"value":"18,679","source":"S1"}]},{"value":"$16,811.1 million","formula":"18679 * 0.9","inputs":[{"value":"18,679","source":"S1"}]},{"value":"$5,647.3 million","formula":"7003 - 18679 * 0.1 + 5122 * 0.1","inputs":[{"value":"7,003","source":"S1"},{"value":"18,679","source":"S1"},{"value":"5,122","source":"S1"}]},{"value":"33.6%","formula":"(7003 - 18679 * 0.1 + 5122 * 0.1) / (18679 * 0.9)","inputs":[{"value":"7,003","source":"S1"},{"value":"18,679","source":"S1"},{"value":"5,122","source":"S1"}]}],"change_log":"v1, 2026-12-05: spec written from BL4 evidence pack f69fb214-cdcf-47a9-8899-5ce0d58b3026 and SEC EDGAR primary documents fetched the same day."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>
