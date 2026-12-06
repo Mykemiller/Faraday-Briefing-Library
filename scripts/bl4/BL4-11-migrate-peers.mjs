@@ -84,7 +84,7 @@ export function locateRevenue(evidence, ids, company, revenue, { titles = {}, cu
         // millions is not "¥151.5 billion", though it sits inside G1's 1% band)
         const asShown = (x.base * S) / (c.scale || 1);
         if (Number(asShown.toFixed(c.decimals ?? 0)) !== Number(c.base.toFixed(c.decimals ?? 0))) continue;
-        hits.push({ id, index: x.index, strict: false, rewrite: `${x.raw.replace(/^[$€£]\s?/, "")} (${currency || "reporting currency"} ${word})`, score: scoreOf(id, x.index) + (S === c.scale ? 0 : 1e3) });
+        hits.push({ id, index: x.index, strict: false, rewrite: `${x.raw.replace(/^[$€£¥]\s?/, "")} (${currency || "reporting currency"} ${word})`, score: scoreOf(id, x.index) + (S === c.scale ? 0 : 1e3) });
       }
     }
   }

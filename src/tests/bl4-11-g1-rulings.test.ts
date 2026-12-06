@@ -107,7 +107,7 @@ describe("P3 scaled units", () => {
     s.sections[1].paragraphs[0].text += " Widget sales were $4.321 billion.";
     expect(codes(s, e)).toEqual([]);
   });
-  it.each(["(dollars in millions)", "($ in millions)", "(Millions of dollars)", "(US$ millions)", "(in millions of U.S. dollars, except share data)"])(
+  it.each(["(dollars in millions)", "($ in millions)", "(Millions of dollars)", "(US$ millions)", "(in millions of U.S. dollars, except share data)", "（百万円 | Millions of JPY）"])(
     "the unit heading %s scales the same way",
     (heading) => {
       const s = clone();
@@ -137,6 +137,10 @@ describe("P3 scaled units", () => {
 });
 
 describe("P4 labels", () => {
+  it("a decimal before a month is a value, not a day ('52.95 of November's weight')", () => {
+    expect(extractNumbers("accounted for 52.95 of November's weight").map((n) => n.value)).toEqual([52.95]);
+    expect(extractNumbers("by November 4, then 95 of 120").map((n) => n.value)).toEqual([95, 120]);
+  });
   it("SEC form names and day-month dates without a year are labels", () => {
     expect(extractNumbers("The 10-K, the 10-Q, an 8-K, an S-1, a 20-F, a 6-K and a 424B4")).toEqual([]);
     expect(extractNumbers("filed 30 September and on October 26 and Sept. 4")).toEqual([]);
@@ -199,6 +203,16 @@ describe("P7 thesis, punchline and change_view are number-checked", () => {
     const s = clone();
     s.change_view[1].text += " A 13% fall in orders, or if sales fell 27%, would change this view.";
     expect(codes(s)).toEqual([]);
+  });
+  it("an absorption label's scenario assumption ('Sales -20%') is exempt; its results are still checked", () => {
+    expect(maskScenarios("Sales -20%, at the incremental margin").match(/\d/)).toBeNull();
+    const s = clone();
+    const bridge = figure(s, "unit_economics_bridge");
+    const row = bridge.rows.find((r: any) => r.panel === "absorption");
+    row.label = "Sales -37%, at the incremental margin";
+    expect(codes(s)).toEqual([]);
+    row.net_income = "$9,876 million";
+    expect(codes(s)).toEqual(["number_mismatch"]);
   });
   it("the proximity rule is off by default and can be trialled behind a flag", () => {
     const e = ev();

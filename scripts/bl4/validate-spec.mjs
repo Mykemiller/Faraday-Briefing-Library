@@ -77,8 +77,10 @@ const MON_ABBR = "Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec";
 const LONG_DATE_RE = new RegExp(`\\b(${MONTHS})\\s+(\\d{1,2}),\\s+(\\d{4})\\b`, "g");
 const DAY_MONTH_RE = new RegExp(`\\b\\d{1,2}\\s+(${MONTHS})\\s+\\d{4}\\b`, "g");
 // P4: day-month dates without a year ("30 September", "October 26", "Sept. 30") are labels, not figures.
-const DAY_MONTH_NOYEAR_RE = new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:${MONTHS}|(?:${MON_ABBR})\\.?)(?![A-Za-z])`, "g");
-const MONTH_DAY_NOYEAR_RE = new RegExp(`\\b(?:${MONTHS}|(?:${MON_ABBR})\\.?)\\s+\\d{1,2}(?:st|nd|rd|th)?\\b`, "g");
+// A day is 1-31 and is not the decimal part of another number ("52.95 of November's weight" is a value, not a date).
+const DAY = "(?:3[01]|[12]\\d|0?[1-9])";
+const DAY_MONTH_NOYEAR_RE = new RegExp(`(?<![\\d.,])\\b${DAY}(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:${MONTHS}|(?:${MON_ABBR})\\.?)(?![A-Za-z])`, "g");
+const MONTH_DAY_NOYEAR_RE = new RegExp(`\\b(?:${MONTHS}|(?:${MON_ABBR})\\.?)\\s+${DAY}(?:st|nd|rd|th)?\\b(?![.,]\\d)`, "g");
 // P4: SEC form names are labels.
 export const SEC_FORM_RE = /\b(?:10-[KQ]|8-K|S-1|20-F|6-K|424B\d)(?:\/A)?\b/g;
 const SUFFIX_SCALE = {
@@ -92,7 +94,7 @@ const SUFFIX_SCALE = {
 // counts only when it touches the figure ("-$5.2B", "−3%"): a hyphen after a digit, letter, % or bracket is a range or
 // label dash ("10-20"), and a spaced dash ("$4.4B - $4.6B") is a range.
 const NUM_RE =
-  /(?<![A-Za-z0-9_.,])(?:(?<![%)\]])([-−]))?([$€£]\s?)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s?(%|percent|[Tt]rillion|[Bb]illion|[Mm]illion|[Tt]housand|bn|mn|tn|B|M|K|T|k|x|×)?(?![A-Za-z0-9_])/g;
+  /(?<![A-Za-z0-9_.,])(?:(?<![%)\]])([-−]))?([$€£¥]\s?)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s?(%|percent|[Tt]rillion|[Bb]illion|[Mm]illion|[Tt]housand|bn|mn|tn|B|M|K|T|k|x|×)?(?![A-Za-z0-9_])/g;
 // P5: a positive amount stands for a negative value only when the text near it says so.
 export const NEGATIVE_WORDS_RE = /\b(?:loss|losses|declin(?:e|es|ed|ing)|down|fell|fall(?:s|ing)?|dropp?(?:s|ed)?|decreas(?:e|es|ed|ing)|negative)\b/i;
 // P5: "the text says loss, decline or down" is read within the figure's own sentence: up to 160 characters back
@@ -117,6 +119,8 @@ function negContext(src, start, end) {
 const SCENARIO_RES = [
   /\b(?:if|should|were|assuming|assume|suppose|when)\b[^.;:!?]{0,60}?\b(?:fell|fall|falls|drop|drops|dropped|declin(?:e|es|ed)|r[oi]se|rises|grew|grow|grows|slip|slips|slipped|cut|cuts|shr[ai]nk|shrinks|lag|lags|lagged|miss(?:es|ed)?|halve[sd]?)\b(?:\s+by)?\s+(?:about\s+|roughly\s+|some\s+)?[-−]?\d+(?:\.\d+)?\s?(?:%|percent)/gi,
   /\b(?:a|an|another)\s+(?:further\s+)?\d+(?:\.\d+)?\s?(?:%|percent)\s+(?:fall|drop|decline|cut|rise|increase|slowdown|shortfall|miss|reduction|haircut|slip|contraction|downturn)\b/gi,
+  // scenario labels in absorption tables: "Sales -20%", "Revenue -10% against the third quarter"
+  /\b(?:sales|revenue|revenues|volume|volumes|demand|draws?|utili[sz]ation)\s+[-−+]\s?\d+(?:\.\d+)?\s?(?:%|percent)/gi,
 ];
 
 const blank = (m) => " ".repeat(m.length);
@@ -177,9 +181,10 @@ export function extractNumbers(text, { accounting = false } = {}) {
 /** P3: numbers in a source passage governed by "(in millions)" / "(in billions)" also count at that scale. A
  *  marker governs the bare numbers after it until the next marker ("(in thousands)" stops scaling). The same unit
  *  heading written the other usual ways counts too: "(dollars in millions)", "($ in millions)", "(in millions of
- *  U.S. dollars …)", "(Millions of dollars)", "(US$ millions)". Only a bracketed heading counts, never running text. */
+ *  U.S. dollars …)", "(Millions of dollars)", "(US$ millions)", "（百万円 | Millions of JPY）". Only a bracketed heading counts, never
+ *  running text. */
 const UNIT_MARKER_RE =
-  /\((?:[^()\n]{0,40}?\s)?in\s+(millions|billions|thousands)\b|\(\s*(millions|billions|thousands)\s+of\s+[^()\n]{1,30}\)|\((?:[^()\n]{0,20}\s)?(?:US\$|NT\$|\$|€|£|¥|RMB|EUR|USD|JPY)\s?(millions?|billions?|thousands?)\s*\)/gi;
+  /[(（](?:[^()（）\n]{0,40}?\s)?in\s+(millions|billions|thousands)\b|[(（](?:[^()（）\n]{0,20}?[\s|])?\s*(millions|billions|thousands)\s+of\s+[^()（）\n]{1,30}[)）]|[(（](?:[^()（）\n]{0,20}\s)?(?:US\$|NT\$|\$|€|£|¥|RMB|EUR|USD|JPY)\s?(millions?|billions?|thousands?)\s*[)）]/gi;
 const unitScale = (m) => {
   const w = String(m[1] ?? m[2] ?? m[3] ?? "").toLowerCase().replace(/s$/, "");
   return { million: 1e6, billion: 1e9 }[w] ?? 1;
@@ -500,6 +505,10 @@ export function validateSpec(spec, evidence, { schema = loadSchema(), ...opts } 
         if (revenue != null) checkNumbers(`figures[${i}].rows[${j}].revenue`, String(revenue), Array.isArray(revenue_cites) && revenue_cites.length ? revenue_cites : f.cites);
         if (market_share != null && !NOT_DISCLOSED_RE.test(String(market_share))) checkNumbers(`figures[${i}].rows[${j}].market_share`, String(market_share), Array.isArray(share_cites) && share_cites.length ? share_cites : f.cites);
         checkNumbers(`figures[${i}].rows[${j}]`, flattenStrings(rest).join(" "), f.cites);
+      } else if (f.type === "unit_economics_bridge" && r?.panel === "absorption") {
+        // P7: the scenario assumption in an absorption label ("Sales -20%") is exempt, like the thesis's
+        const { label, ...rest } = r ?? {};
+        checkNumbers(`figures[${i}].rows[${j}]`, `${maskScenarios(String(label ?? ""))} ${flattenStrings(rest).join(" ")}`, f.cites);
       } else checkNumbers(`figures[${i}].rows[${j}]`, flattenStrings(r).join(" "), f.cites);
     }),
   );
