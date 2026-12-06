@@ -580,9 +580,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter. Layers: passive here means GPU clouds that rent dedicated accelerator capacity; active/system means full-stack hyperscale clouds. Growth is year over year in each company's reporting currency, as reported; revenue is not converted and the layers are not ranked against each other.",
-   "method": "Layer medians use reported growth; none of these companies gives organic growth for the segment shown. CoreWeave growth is Faraday arithmetic on its reported revenue. Oracle's quarter ends 31 August 2026.",
+   "title": "Comparatives by layer",
+   "caption": "Five comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "labels": {
     "layers": {
      "passive": "GPU clouds",
@@ -600,30 +600,49 @@
    "rows": [
     {
      "company": "CoreWeave",
+     "self": true,
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$3,661 million",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S1"
+     ],
+     "market": "GPU clouds",
+     "market_share": "not disclosed",
      "growth": 168.2,
-     "growth_basis": "reported",
-     "revenue": "$3,661 million"
+     "growth_basis": "reported"
     },
     {
      "company": "Nebius",
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$980.8 million",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S12"
+     ],
+     "market": "GPU clouds",
+     "market_share": "not disclosed",
      "growth": 571,
-     "growth_basis": "reported",
-     "revenue": "$980.8 million"
+     "growth_basis": "reported"
     },
     {
      "company": "Oracle",
      "segment": "Cloud infrastructure",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$7.4 billion",
+     "revenue_period": "Fiscal Q1 2027",
+     "revenue_cites": [
+      "S11"
+     ],
+     "market": "Full-stack hyperscale clouds",
+     "market_share": "not disclosed",
      "growth": 121,
      "growth_basis": "reported",
-     "revenue": "$7.4 billion",
      "note": "Quarter to 31 August 2026"
     },
     {
@@ -631,27 +650,45 @@
      "segment": "Google Cloud",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$30.7 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S10"
+     ],
+     "market": "Full-stack hyperscale clouds",
+     "market_share": "not disclosed",
      "growth": 103,
-     "growth_basis": "reported",
-     "revenue": "$30.7 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Microsoft",
      "segment": "Azure",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$33.2 billion",
+     "revenue_period": "Fiscal Q1 2027, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S8"
+     ],
+     "market": "Full-stack hyperscale clouds",
+     "market_share": "not disclosed",
      "growth": 48,
-     "growth_basis": "reported",
-     "revenue": "$33.2 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Amazon",
      "segment": "AWS",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$46.0 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S9"
+     ],
+     "market": "Full-stack hyperscale clouds",
+     "market_share": "not disclosed",
      "growth": 39,
-     "growth_basis": "reported",
-     "revenue": "$46.0 billion"
+     "growth_basis": "reported"
     }
    ]
   },
@@ -1396,8 +1433,8 @@
    ]
   },
   {
-   "value": "$159.1 million",
-   "formula": "3661 * 0.1 - 207",
+   "value": "-$159.1 million",
+   "formula": "207 - 3661 * 0.1",
    "inputs": [
     {
      "value": "3,661",
@@ -1410,8 +1447,8 @@
    ]
   },
   {
-   "value": "4.8% (est.)",
-   "formula": "(3661 * 0.1 - 207) / (3661 * 0.9)",
+   "value": "-4.8% (est.)",
+   "formula": "(207 - 3661 * 0.1) / (3661 * 0.9)",
    "inputs": [
     {
      "value": "3,661",
@@ -1434,8 +1471,8 @@
    ]
   },
   {
-   "value": "$708.25 million",
-   "formula": "3661 * 0.25 - 207",
+   "value": "-$708.25 million",
+   "formula": "207 - 3661 * 0.25",
    "inputs": [
     {
      "value": "3,661",
@@ -1448,8 +1485,8 @@
    ]
   },
   {
-   "value": "25.8% (est.)",
-   "formula": "(3661 * 0.25 - 207) / (3661 * 0.75)",
+   "value": "-25.8% (est.)",
+   "formula": "(207 - 3661 * 0.25) / (3661 * 0.75)",
    "inputs": [
     {
      "value": "3,661",
@@ -1462,8 +1499,8 @@
    ]
   },
   {
-   "value": "$289 million",
-   "formula": "1889 - 1393 - 207",
+   "value": "-$289 million",
+   "formula": "207 - (1889 - 1393)",
    "inputs": [
     {
      "value": "1,889",
@@ -1480,8 +1517,8 @@
    ]
   },
   {
-   "value": "7.9% (est.)",
-   "formula": "(1889 - 1393 - 207) / 3661",
+   "value": "-7.9% (est.)",
+   "formula": "(207 - (1889 - 1393)) / 3661",
    "inputs": [
     {
      "value": "1,889",
@@ -1994,5 +2031,5 @@
    ]
   }
  ],
- "change_log": "v1, 2026-12-02: BL4-06 day-1 spec written from BL4 evidence pack 63cb49ab-3e26-462e-9c1d-869b81d30a8d and SEC EDGAR primary documents."
+ "change_log": "v1, 2026-12-02: BL4-06 day-1 spec written from BL4 evidence pack 63cb49ab-3e26-462e-9c1d-869b81d30a8d and SEC EDGAR primary documents. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one); derived formulas now carry the sign of losses and declines."
 }

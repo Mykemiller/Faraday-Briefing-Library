@@ -190,10 +190,9 @@
    "kicker": "",
    "paragraphs": [
     {
-     "text": "Sized from named suppliers, the active and system layer captures far more of Meta's spending than the passive layer. NVIDIA's Data Center revenue was $107.6B in its fiscal third quarter, Broadcom's AI semiconductor revenue $16.7 billion, AMD's Data Center revenue $8.55 billion, Celestica's revenue $5.83 billion and Arista's $3.66 billion; Corning's Optical Communications revenue, the passive layer, was $2.38 billion. These are revenue pools across all customers, not Meta's share, which no source discloses. Meta's own spending, $34.91 billion of capital expenditure in a quarter, is the compute and facility layer that pays all of them.",
+     "text": "Sized from named suppliers, the accelerator, networking and rack-system layers are where Meta's supplier spending lands. NVIDIA's Data Center revenue was $107.6B in its fiscal third quarter, Broadcom's AI semiconductor revenue $16.7 billion, AMD's Data Center revenue $8.55 billion, Celestica's revenue $5.83 billion and Arista's $3.66 billion. These are revenue pools across all customers, not Meta's share, which no source discloses. Meta's own spending, $34.91 billion of capital expenditure in a quarter, is the compute and facility layer that pays all of them.",
      "cites": [
       "S1",
-      "S17",
       "S18",
       "S19",
       "S20",
@@ -215,9 +214,8 @@
    "kicker": "",
    "paragraphs": [
     {
-     "text": "The briefing template groups peers as passive or active and system layers, a split designed for optical suppliers. Meta has no such split, so the peer figure shows the suppliers Meta buys from, grouped by the layer they sell into, with Corning as the passive layer and NVIDIA, Broadcom, AMD, Arista and Celestica as the active and system layer. They are not substitutes for Meta, and their growth is a read-through on demand, not a valuation comparison. Growth is in each company's reporting currency, all USD.",
+     "text": "The peer figure uses layer labels that fit Meta: it shows the suppliers Meta buys from, grouped by the layer they sell into, with NVIDIA, Broadcom and AMD as accelerators and custom silicon, and Arista and Celestica as networking and rack systems. They are not substitutes for Meta, and their growth is a read-through on demand, not a valuation comparison. Growth is in each company's reporting currency, all USD.",
      "cites": [
-      "S17",
       "S18",
       "S19",
       "S20",
@@ -510,7 +508,6 @@
     "S1",
     "S11",
     "S16",
-    "S17",
     "S18",
     "S19",
     "S20",
@@ -518,14 +515,6 @@
     "S22"
    ],
    "rows": [
-    {
-     "layer": "passive",
-     "item": "Corning Optical Communications, quarter revenue",
-     "value": "$2.38 billion",
-     "unit": "USD",
-     "kind": "reported",
-     "cpo_effect": "More optical links per GPU raise fiber count; the effect on Meta's own fiber volumes is not disclosed"
-    },
     {
      "layer": "passive",
      "item": "Meta agreement with Corning, multiyear ceiling",
@@ -610,11 +599,10 @@
   },
   {
    "type": "peers",
-   "title": "Meta's suppliers by layer",
-   "caption": "Latest reported quarter. These are the companies Meta buys from, grouped by the layer they sell into; they are not substitutes for Meta. Growth is year over year in USD; revenue not converted and not ranked.",
-   "method": "Layer medians use reported growth; none of these sources gives organic growth. Broadcom's row is AI semiconductor revenue, NVIDIA's and AMD's are Data Center segments, the others whole company.",
+   "title": "Comparatives by layer",
+   "caption": "Five suppliers Meta buys from, chosen for fit and grouped by the layer they sell into; they are not substitutes for Meta. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "cites": [
-    "S17",
     "S18",
     "S19",
     "S20",
@@ -623,22 +611,19 @@
    ],
    "rows": [
     {
-     "company": "Corning",
-     "segment": "Optical Communications",
-     "layer": "passive",
-     "currency": "USD",
-     "growth": 44,
-     "growth_basis": "reported",
-     "revenue": "$2.38 billion"
-    },
-    {
      "company": "NVIDIA",
      "segment": "Data Center",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$107.6B",
+     "revenue_period": "Fiscal Q3 2027, as reported by Converge Digest",
+     "revenue_cites": [
+      "S18"
+     ],
+     "market": "Accelerators and custom silicon",
+     "market_share": "not disclosed",
      "growth": 110,
      "growth_basis": "reported",
-     "revenue": "$107.6B",
      "note": "Fiscal third quarter"
     },
     {
@@ -646,9 +631,15 @@
      "segment": "AI semiconductors",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$16.7 billion",
+     "revenue_period": "Fiscal Q3 2026, as reported by Converge Digest",
+     "revenue_cites": [
+      "S20"
+     ],
+     "market": "Accelerators and custom silicon",
+     "market_share": "not disclosed",
      "growth": 221,
      "growth_basis": "reported",
-     "revenue": "$16.7 billion",
      "note": "Fiscal third quarter"
     },
     {
@@ -656,29 +647,53 @@
      "segment": "Data Center",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$8.55 billion",
+     "revenue_period": "Q3 2026, as reported by Converge Digest",
+     "revenue_cites": [
+      "S19"
+     ],
+     "market": "Accelerators and custom silicon",
+     "market_share": "not disclosed",
      "growth": 97,
-     "growth_basis": "reported",
-     "revenue": "$8.55 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Celestica",
      "segment": "Whole company",
-     "layer": "active_system",
+     "layer": "networking",
      "currency": "USD",
+     "revenue": "$5.83 billion",
+     "revenue_period": "Q3 2026, as reported by Converge Digest",
+     "revenue_cites": [
+      "S22"
+     ],
+     "market": "Networking and rack systems",
+     "market_share": "not disclosed",
      "growth": 83,
-     "growth_basis": "reported",
-     "revenue": "$5.83 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Arista",
      "segment": "Whole company",
-     "layer": "active_system",
+     "layer": "networking",
      "currency": "USD",
+     "revenue": "$3.66 billion",
+     "revenue_period": "Q3 2026, as reported by Converge Digest",
+     "revenue_cites": [
+      "S21"
+     ],
+     "market": "Networking and rack systems",
+     "market_share": "not disclosed",
      "growth": 58.5,
-     "growth_basis": "reported",
-     "revenue": "$3.66 billion"
+     "growth_basis": "reported"
     }
-   ]
+   ],
+   "labels": {
+    "layers": {
+     "active_system": "Accelerators and custom silicon",
+     "networking": "Networking and rack systems"
+    }
+   }
   },
   {
    "type": "signal_velocity",
@@ -1161,14 +1176,6 @@
    "used_for": "Meta-Corning agreement of up to $6 billion"
   },
   {
-   "id": "S17",
-   "title": "Corning Optical Communications Revenue Surges 44% (Converge Digest)",
-   "url": "https://convergedigest.com/corning-q3-2026-optical-communications-ai-growth/",
-   "date": "2026-10-27",
-   "tier": "SRC",
-   "used_for": "Corning peer row"
-  },
-  {
    "id": "S18",
    "title": "NVIDIA Revenue Doubles to $115.8B; Q4 Outlook Reaches $130B (Converge Digest)",
    "url": "https://convergedigest.com/nvidia-q3-fy2027-earnings-115-billion-rubin-outlook/",
@@ -1243,8 +1250,8 @@
  ],
  "derived": [
   {
-   "value": "9.6%",
-   "formula": "(58531 - 54635) / (181712 - 141073)",
+   "value": "-9.6%",
+   "formula": "(54635 - 58531) / (181712 - 141073)",
    "inputs": [
     {
      "value": "54,635",
@@ -1718,5 +1725,5 @@
   }
  ],
  "logo": null,
- "change_log": "v1, 2026-12-02: BL4-05 pilot, written from BL4 evidence pack 226084cd-b230-48bc-8f53-3e1732cd65b8, Meta's SEC filings and the cited articles; peers and profit pool mapped to Meta's supplier layers."
+ "change_log": "v1, 2026-12-02: BL4-05 pilot, written from BL4 evidence pack 226084cd-b230-48bc-8f53-3e1732cd65b8, Meta's SEC filings and the cited articles; peers and profit pool mapped to Meta's supplier layers. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one); Corning removed as a comparison (Meta's own Corning agreement kept); derived formulas now carry the sign of losses and declines. | Fact check, 2026-12-05: the Corning results source, left over from when Corning was a peer, is no longer cited or listed"
 }

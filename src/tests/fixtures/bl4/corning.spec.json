@@ -673,73 +673,116 @@
     },
     {
       "type": "peers",
-      "title": "Peers by layer",
-      "caption": "Latest reported quarter. Growth in each company's reporting currency, organic where given; revenue not converted and not ranked. Margins are not comparable from the sources.",
+      "title": "Comparatives by layer",
+      "caption": "Six comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
       "rows": [
         {
           "company": "Corning",
+          "self": true,
           "segment": "Optical Communications",
           "layer": "passive",
           "currency": "USD",
+          "revenue": "$2.38B",
+          "revenue_period": "Q3 2026, quarter to 30 September",
+          "revenue_cites": [
+            "S2"
+          ],
+          "market": "Optical fiber, cable and connectivity",
+          "market_share": "not disclosed",
           "growth": 44,
-          "growth_basis": "reported",
-          "revenue": "$2.38B"
-        },
-        {
-          "company": "Lumentum",
-          "segment": "Whole company, active optics",
-          "layer": "active_system",
-          "currency": "USD",
-          "growth": 136.5,
-          "growth_basis": "reported",
-          "revenue": "$1.26B"
+          "growth_basis": "reported"
         },
         {
           "company": "Amphenol",
           "segment": "Communications Solutions",
           "layer": "passive",
           "currency": "USD",
+          "revenue": "$6.58B",
+          "revenue_period": "Q3 2026, quarter to 30 September",
+          "revenue_cites": [
+            "S16"
+          ],
+          "market": "Data center interconnect and connectivity",
+          "market_share": "not disclosed",
           "growth": 51,
           "growth_basis": "organic",
-          "revenue": "$6.58B",
           "note": "99% reported; includes CommScope connectivity"
-        },
-        {
-          "company": "Coherent",
-          "segment": "Datacenter and Communications",
-          "layer": "active_system",
-          "currency": "USD",
-          "growth": 79,
-          "growth_basis": "reported",
-          "revenue": "$1.95B"
         },
         {
           "company": "Fujikura",
           "segment": "Information and communications",
           "layer": "passive",
           "currency": "JPY",
+          "revenue": "¥264.4B",
+          "revenue_period": "April to June 2026 quarter",
+          "revenue_cites": [
+            "S19"
+          ],
+          "market": "Optical fiber and cable",
+          "market_share": "not disclosed",
           "growth": 83.9,
-          "growth_basis": "reported",
-          "revenue": "¥264.4B"
-        },
-        {
-          "company": "Ciena",
-          "segment": "Whole company, optical systems",
-          "layer": "active_system",
-          "currency": "USD",
-          "growth": 37,
-          "growth_basis": "reported",
-          "revenue": "$1.67B"
+          "growth_basis": "reported"
         },
         {
           "company": "Prysmian",
           "segment": "Digital Solutions",
           "layer": "passive",
           "currency": "EUR",
+          "revenue": "€566M",
+          "revenue_period": "Q3 2026, quarter to 30 September",
+          "revenue_cites": [
+            "S20"
+          ],
+          "market": "Optical fiber and cable",
+          "market_share": "not disclosed",
           "growth": 17.3,
           "growth_basis": "organic",
-          "revenue": "€566M",
           "note": "21.5% reported"
+        },
+        {
+          "company": "Coherent",
+          "segment": "Datacenter and Communications",
+          "layer": "active_system",
+          "currency": "USD",
+          "revenue": "$1.95B",
+          "revenue_period": "Fiscal Q1 2027, quarter to end September 2026",
+          "revenue_cites": [
+            "S17"
+          ],
+          "market": "Optical transceivers and lasers",
+          "market_share": "not disclosed",
+          "growth": 79,
+          "growth_basis": "reported"
+        },
+        {
+          "company": "Lumentum",
+          "segment": "Whole company, active optics",
+          "layer": "active_system",
+          "currency": "USD",
+          "revenue": "$1.26B",
+          "revenue_period": "Fiscal Q1 2027, quarter to end September 2026",
+          "revenue_cites": [
+            "S15"
+          ],
+          "market": "Optical transceivers and lasers",
+          "market_share": "not disclosed",
+          "growth": 136.5,
+          "growth_basis": "reported"
+        },
+        {
+          "company": "Ciena",
+          "segment": "Whole company, optical systems",
+          "layer": "active_system",
+          "currency": "USD",
+          "revenue": "$1.67B",
+          "revenue_period": "Fiscal Q3 2026, quarter to end July",
+          "revenue_cites": [
+            "S18"
+          ],
+          "market": "Optical transport systems",
+          "market_share": "not disclosed",
+          "growth": 37,
+          "growth_basis": "reported"
         }
       ],
       "cites": [
@@ -751,7 +794,7 @@
         "S19",
         "S20"
       ],
-      "method": "Layer medians use organic growth where the company gives it (Amphenol, Prysmian), reported growth otherwise. Growth is a ratio, so currency translation does not affect it; no FX rate is applied.",
+      "method": "Revenue and growth as reported in each company's latest results; growth is organic where the company gives it (Amphenol, Prysmian). No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
       "labels": {
         "layers": {
           "passive": "Passive layer: fiber, cable, connectivity",

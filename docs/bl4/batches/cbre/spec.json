@@ -544,9 +544,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter, year-over-year revenue growth in US dollars. Passive here means advisory-led real estate services; active/system means building, project and construction services. Segment definitions and fiscal periods differ, so the comparison is not like for like.",
-   "method": "Reported growth from each company's results release. CBRE's critical infrastructure growth is derived from the revenue table in its quarterly report; Jacobs' growth is gross revenue for its fiscal fourth quarter.",
+   "title": "Comparatives by layer",
+   "caption": "Four comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "labels": {
     "layers": {
      "passive": "Advisory-led real estate services",
@@ -563,23 +563,19 @@
    ],
    "rows": [
     {
-     "company": "CBRE",
-     "segment": "Advisory Services",
-     "layer": "passive",
-     "currency": "USD",
-     "growth": 11.0,
-     "growth_basis": "reported",
-     "revenue": "$2,441 million",
-     "note": "Third quarter"
-    },
-    {
      "company": "JLL",
      "segment": "Company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$7.3 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S8"
+     ],
+     "market": "Advisory-led real estate services",
+     "market_share": "not disclosed",
      "growth": 12,
      "growth_basis": "reported",
-     "revenue": "$7.3 billion",
      "note": "Third quarter; Leasing Advisory up 27% in local currency"
     },
     {
@@ -587,39 +583,32 @@
      "segment": "Company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$2,807.8 million",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S9"
+     ],
+     "market": "Advisory-led real estate services",
+     "market_share": "not disclosed",
      "growth": 8,
      "growth_basis": "reported",
-     "revenue": "$2,807.8 million",
      "note": "Third quarter; leasing up 15%"
     },
     {
      "company": "CBRE",
+     "self": true,
      "segment": "Building Operations & Experience",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$6,856 million",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S1"
+     ],
+     "market": "Building, project and construction services",
+     "market_share": "not disclosed",
      "growth": 17.4,
      "growth_basis": "reported",
-     "revenue": "$6,856 million",
-     "note": "Third quarter"
-    },
-    {
-     "company": "CBRE",
-     "segment": "Critical infrastructure (within BOE)",
-     "layer": "active_system",
-     "currency": "USD",
-     "growth": 79.7,
-     "growth_basis": "reported",
-     "revenue": "$744 million",
-     "note": "Third quarter; growth derived"
-    },
-    {
-     "company": "CBRE",
-     "segment": "Project Management",
-     "layer": "active_system",
-     "currency": "USD",
-     "growth": 2.9,
-     "growth_basis": "reported",
-     "revenue": "$2,035 million",
      "note": "Third quarter"
     },
     {
@@ -627,9 +616,15 @@
      "segment": "Company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$5.54 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S10"
+     ],
+     "market": "Building, project and construction services",
+     "market_share": "not disclosed",
      "growth": 28.8,
      "growth_basis": "reported",
-     "revenue": "$5.54 billion",
      "note": "Third quarter; organic growth 25.5%"
     },
     {
@@ -637,9 +632,15 @@
      "segment": "Company, gross revenue",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$4.7 billion",
+     "revenue_period": "Fiscal Q4 2026, quarter to 2 October 2026",
+     "revenue_cites": [
+      "S11"
+     ],
+     "market": "Building, project and construction services",
+     "market_share": "not disclosed",
      "growth": 49.4,
      "growth_basis": "reported",
-     "revenue": "$4.7 billion",
      "note": "Fiscal fourth quarter; adjusted net revenue up 15.7%"
     }
    ]
@@ -1928,5 +1929,5 @@
    ]
   }
  ],
- "change_log": "v1, 2026-12-03: spec written from BL4 evidence pack 9a996dc0-6880-41fc-be41-ba396f2b5621, SEC EDGAR primary documents and CBRE's investor-relations release fetched the same day."
+ "change_log": "v1, 2026-12-03: spec written from BL4 evidence pack 9a996dc0-6880-41fc-be41-ba396f2b5621, SEC EDGAR primary documents and CBRE's investor-relations release fetched the same day. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one)."
 }

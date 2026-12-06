@@ -25,6 +25,8 @@ export const CODES = [
   // Template v2 (FDY-577)
   "punchline_missing", "persona_take_missing", "unit_economics_missing", "estimate_unlabeled",
   "peers_ungrouped", "velocity_unweighted", "profit_pool_missing", "scaffolding_in_body",
+  // Myke's G1 rulings, 5 Dec 2026 (BL4-11): Corning is not a comparison in other companies' briefings.
+  "comparison_excluded",
 ];
 
 export const LIMITS = {
@@ -39,7 +41,24 @@ export const LIMITS = {
   personas: ["hyperscale_procurement", "institutional_investors", "competing_vendors"],
   unit_economics_keys: ["incremental_margin", "capex_to_sales", "incremental_roic"],
   absorption_rows_min: 2,
+  // Rulings 5 Dec 2026 (BL4-11)
+  peers_others: { min: 3, max: 6 },
+  layers_min: 2,
+  not_disclosed_keys: ["capex_to_sales", "incremental_roic"],
 };
+
+/** Companies that may not be used as a comparison in another company's briefing (Myke, 5 Dec 2026): peers rows
+ *  and profit pool rows of any spec whose company_uid differs. The company's own briefing is exempt, and prose
+ *  about a real supply relationship (Meta's Corning fiber agreement) is not a comparison and is not checked. */
+// A profit pool row is a comparison when it sizes the excluded company's own pool ("Corning Optical Communications,
+// quarter revenue"); a row about the subject's agreement with it ("Meta agreement with Corning") is the subject's own
+// story and stays (Myke, 5 Dec 2026, 18:51 CT: keep Meta's Corning agreement).
+export const EXCLUDED_COMPARISONS = [{ name: "Corning", company_uid: "cmp_d1659d567cb4b8ac", re: /\bCorning\b/i, pool_re: /^\s*Corning\b/i }];
+
+/** Default options. proximity is the P7 second half (values under 100 must sit within 300 characters of a unit or
+ *  keyword shared with the claim). It is OFF until Myke rules on a trial; set BL4_G1_PROXIMITY=1 or pass
+ *  {proximity: true} to try it. */
+export const DEFAULT_OPTIONS = { proximity: process.env.BL4_G1_PROXIMITY === "1", proximity_chars: 300, proximity_max: 100 };
 
 // Template scaffolding that must never reach a published page (FDY-577 critique 8).
 export const SCAFFOLDING_RE =
@@ -54,42 +73,164 @@ export function wordCount(s) {
 const ISO_DATE_RE = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
 const ISO_MONTH_RE = /\b\d{4}-\d{2}(?:-\d{2})?\b/g;
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
+const MON_ABBR = "Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec";
 const LONG_DATE_RE = new RegExp(`\\b(${MONTHS})\\s+(\\d{1,2}),\\s+(\\d{4})\\b`, "g");
 const DAY_MONTH_RE = new RegExp(`\\b\\d{1,2}\\s+(${MONTHS})\\s+\\d{4}\\b`, "g");
+// P4: day-month dates without a year ("30 September", "October 26", "Sept. 30") are labels, not figures.
+// A day is 1-31 and is not the decimal part of another number ("52.95 of November's weight" is a value, not a date).
+const DAY = "(?:3[01]|[12]\\d|0?[1-9])";
+const DAY_MONTH_NOYEAR_RE = new RegExp(`(?<![\\d.,])\\b${DAY}(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:${MONTHS}|(?:${MON_ABBR})\\.?)(?![A-Za-z])`, "g");
+const MONTH_DAY_NOYEAR_RE = new RegExp(`\\b(?:${MONTHS}|(?:${MON_ABBR})\\.?)\\s+${DAY}(?:st|nd|rd|th)?\\b(?![.,]\\d)`, "g");
+// P4: SEC form names are labels.
+export const SEC_FORM_RE = /\b(?:10-[KQ]|8-K|S-1|20-F|6-K|424B\d)(?:\/A)?\b/g;
 const SUFFIX_SCALE = {
   trillion: 1e12, Trillion: 1e12, tn: 1e12, T: 1e12,
   billion: 1e9, Billion: 1e9, bn: 1e9, B: 1e9,
   million: 1e6, Million: 1e6, mn: 1e6, M: 1e6,
   thousand: 1e3, Thousand: 1e3, k: 1e3, K: 1e3,
 };
-// A number not glued to letters/digits on either side (so "Q3", "200G", "NVL576", "B34" are labels,
-// not figures), with an optional currency sign and an optional scale/percent/multiple suffix.
+// A number not glued to letters/digits on either side (so "Q3", "200G", "NVL576", "B34" are labels, not figures),
+// with an optional minus sign (P5), an optional currency sign and an optional scale/percent/multiple suffix. A minus
+// counts only when it touches the figure ("-$5.2B", "−3%"): a hyphen after a digit, letter, % or bracket is a range or
+// label dash ("10-20"), and a spaced dash ("$4.4B - $4.6B") is a range.
+// A number may follow an ISO currency code written without a space ("RMB60,973 million"); any other letter
+// before a digit makes it a label (S7, Q3, FY27).
 const NUM_RE =
-  /(?<![A-Za-z0-9_.,])([$€£]\s?)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s?(%|percent|[Tt]rillion|[Bb]illion|[Mm]illion|[Tt]housand|bn|mn|tn|B|M|K|T|k|x|×)?(?![A-Za-z0-9_])/g;
+  /(?:(?<=(?<![A-Za-z])(?:RMB|CNY|KRW|JPY|EUR|GBP|INR|TWD|CHF|USD))|(?<![A-Za-z0-9_.,]))(?:(?<![%)\]])([-−]))?([$€£¥]\s?)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s?(%|percent|[Tt]rillion|[Bb]illion|[Mm]illion|[Tt]housand|bn|mn|tn|B|M|K|T|k|x|×)?(?![A-Za-z0-9_])/g;
+// P5: a positive amount stands for a negative value only when the text near it says so.
+export const NEGATIVE_WORDS_RE = /\b(?:loss|losses|declin(?:e|es|ed|ing)|down|fell|fall(?:s|ing)?|dropp?(?:s|ed)?|decreas(?:e|es|ed|ing)|negative)\b/i;
+// P5: "the text says loss, decline or down" is read within the figure's own sentence: up to 160 characters back
+// and 60 forward, cut at a sentence end (". ", "; ", "! ", "? " or a line break) so a loss word in a neighbouring
+// sentence never makes a positive amount negative. ("a net loss attributable to common stockholders from
+// continuing operations of $53.1 million" carries the word 75 characters before the figure.)
+const NEG_BEFORE = 160, NEG_AFTER = 60;
+const SENTENCE_END_RE = /[.;!?](?=\s)|\n/g;
+function negContext(src, start, end) {
+  let from = Math.max(0, start - NEG_BEFORE);
+  const before = src.slice(from, start);
+  let last = -1;
+  for (const m of before.matchAll(SENTENCE_END_RE)) last = m.index;
+  if (last >= 0) from += last + 1;
+  let to = Math.min(src.length, end + NEG_AFTER);
+  const after = src.slice(end, to);
+  const m = /[.;!?](?=\s)|\n/.exec(after);
+  if (m) to = end + m.index;
+  return src.slice(from, to);
+}
+// P7: a scenario assumption ("a 10% fall", "if sales fell 25%") states a hypothesis, not a fact.
+const SCENARIO_RES = [
+  /\b(?:if|should|were|assuming|assume|suppose|when)\b[^.;:!?]{0,60}?\b(?:fell|fall|falls|drop|drops|dropped|declin(?:e|es|ed)|r[oi]se|rises|grew|grow|grows|slip|slips|slipped|cut|cuts|shr[ai]nk|shrinks|lag|lags|lagged|miss(?:es|ed)?|halve[sd]?)\b(?:\s+by)?\s+(?:about\s+|roughly\s+|some\s+)?[-−]?\d+(?:\.\d+)?\s?(?:%|percent)/gi,
+  /\b(?:a|an|another)\s+(?:further\s+)?\d+(?:\.\d+)?\s?(?:%|percent)\s+(?:fall|drop|decline|cut|rise|increase|slowdown|shortfall|miss|reduction|haircut|slip|contraction|downturn)\b/gi,
+  // scenario labels in absorption tables: "Sales -20%", "Revenue -10% against the third quarter"
+  /\b(?:sales|revenue|revenues|volume|volumes|demand|draws?|utili[sz]ation)\s+[-−+]\s?\d+(?:\.\d+)?\s?(?:%|percent)/gi,
+];
+
+const blank = (m) => " ".repeat(m.length);
+/** Remove spans that are labels or dates, keeping string length so match indexes still point into the text. */
+function maskLabels(text) {
+  return String(text ?? "")
+    .replace(ISO_MONTH_RE, blank)
+    .replace(LONG_DATE_RE, blank)
+    .replace(DAY_MONTH_RE, blank)
+    .replace(SEC_FORM_RE, blank)
+    .replace(DAY_MONTH_NOYEAR_RE, blank)
+    .replace(MONTH_DAY_NOYEAR_RE, blank);
+}
+/** P7: blank scenario assumptions in thesis, punchline and change-view text before number checking. */
+export function maskScenarios(text) {
+  let s = String(text ?? "");
+  for (const re of SCENARIO_RES) s = s.replace(re, blank);
+  return s;
+}
 
 function canon(v) {
   return String(Number(v.toPrecision(6)));
 }
 
-/** Numbers in a text, normalised: thousands separators, currency signs and B/M/bn/mn suffixes removed
- *  (value scaled), percent and "x" kept as plain values. Bare years 1900–2100 and ISO dates/months are
- *  dates, not figures, and are skipped (dates are governed by future_dated). */
-export function extractNumbers(text) {
+/** Numbers in a text. Each has raw, base (absolute, unscaled), value (absolute, scaled), key (canonical absolute
+ *  value; kept for callers that compare keys), sign (-1 for an explicit minus), neg (true when the text near a
+ *  positive amount says loss, decline or down, or, with {accounting: true}, the amount sits in a bracket), cands
+ *  (the signed values it can stand for), decimals, scale and index. Thousands separators, currency signs and
+ *  B/M/bn/mn suffixes are removed (value scaled); percent and "x" are kept as plain values. Bare years 1900-2100,
+ *  ISO and written dates, day-month dates without a year and SEC form names are skipped. */
+export function extractNumbers(text, { accounting = false } = {}) {
   const out = [];
-  const s = String(text ?? "")
-    .replace(ISO_MONTH_RE, " ")
-    .replace(LONG_DATE_RE, " ")
-    .replace(DAY_MONTH_RE, " ");
+  const src = String(text ?? "");
+  const s = maskLabels(src);
   for (const m of s.matchAll(NUM_RE)) {
-    const [raw, cur, int, dec, suf] = m;
+    const [raw, minus, cur, int, dec, suf] = m;
     const base = parseFloat(int.replace(/,/g, "") + (dec ?? ""));
     if (!Number.isFinite(base)) continue;
-    if (!cur && !dec && !suf && base >= 1900 && base <= 2100) continue;
+    if (!minus && !cur && !dec && !suf && base >= 1900 && base <= 2100) continue;
     const scale = suf && SUFFIX_SCALE[suf] ? SUFFIX_SCALE[suf] : 1;
-    out.push({ raw: raw.trim(), base, value: base * scale, key: canon(base * scale) });
+    const value = base * scale;
+    const start = m.index, end = m.index + raw.length;
+    const sign = minus ? -1 : 1;
+    // An accounting bracket "(12,715)" in a source table may be a loss or just a cash-flow direction (capex paid),
+    // so it reads as either sign; only an explicit minus fixes a source figure as negative.
+    const bracket = accounting && !minus && src[start - 1] === "(" && src[end] === ")";
+    const ctx = negContext(src, start, end);
+    const neg = sign > 0 && (bracket || NEGATIVE_WORDS_RE.test(ctx));
+    const cands = sign < 0 ? [-value] : neg ? [value, -value] : [value];
+    out.push({
+      raw: raw.trim(), base, value, key: canon(value), sign, neg, cands,
+      decimals: dec ? dec.length - 1 : 0, scale, suffix: suf ?? "", index: start,
+    });
   }
   return out;
 }
+
+/** P3: numbers in a source passage governed by "(in millions)" / "(in billions)" also count at that scale. A
+ *  marker governs the bare numbers after it until the next marker ("(in thousands)" stops scaling). The same unit
+ *  heading written the other usual ways counts too: "(dollars in millions)", "($ in millions)", "(in millions of
+ *  U.S. dollars …)", "(Millions of dollars)", "(US$ millions)", "（百万円 | Millions of JPY）". Only a bracketed heading counts, never
+ *  running text. */
+const UNIT_MARKER_RE =
+  /[(（](?:[^()（）\n]{0,40}?\s)?in\s+(millions|billions|thousands)\b|[(（](?:[^()（）\n]{0,20}?[\s|])?\s*(millions|billions|thousands)\s+of\s+[^()（）\n]{1,30}[)）]|[(（](?:[^()（）\n]{0,20}\s)?(?:US\$|NT\$|\$|€|£|¥|RMB|EUR|USD|JPY)\s?(millions?|billions?|thousands?)\s*[)）]|\bin\s+(?:US\$|NT\$|\$|€|£|¥|RMB|EUR|USD|JPY)\s?(millions?|billions?|thousands?)\b/gi;
+const unitScale = (m) => {
+  const w = String(m[1] ?? m[2] ?? m[3] ?? m[4] ?? "").toLowerCase().replace(/s$/, "");
+  return { million: 1e6, billion: 1e9 }[w] ?? 1;
+};
+export function sourceNumbers(text) {
+  const t = String(text ?? "");
+  const nums = extractNumbers(t, { accounting: true });
+  const markers = [...t.matchAll(UNIT_MARKER_RE)].map((m) => ({ at: m.index, scale: unitScale(m) }));
+  if (!markers.length) return nums;
+  // Excerpts join separate passages with "[...]" or " … "; a heading never governs a later passage.
+  const breaks = [...t.matchAll(/\[(?:\.\.\.|…)\]| … /g)].map((m) => m.index);
+  const passage = (at) => breaks.filter((b) => b < at).length;
+  const scaled = [];
+  for (const n of nums) {
+    if (n.suffix) continue; // already scaled, a percent or a multiple
+    let gov = null;
+    for (const mk of markers) if (mk.at < n.index) gov = mk;
+    if (gov && passage(gov.at) !== passage(n.index)) gov = null;
+    if (!gov || gov.scale === 1) continue;
+    const value = n.base * gov.scale;
+    scaled.push({ ...n, value, key: canon(value), scale: gov.scale, cands: n.cands.map((c) => (c < 0 ? -value : value)), scaledBy: "unit_marker" });
+  }
+  return nums.concat(scaled);
+}
+
+/** P6: tolerance is the larger of 1% relative and half the claim's last displayed digit ("2.5%" covers 2.45-2.55). */
+export function tolerance(claim, target) {
+  return Math.max(0.01 * Math.abs(target), 0.5 * 10 ** -(claim.decimals ?? 0) * (claim.scale ?? 1));
+}
+/** P5 + P6: a claim matches a source number when a signed value of each agrees within tolerance. */
+export function numbersMatch(claim, src) {
+  for (const c of claim.cands) {
+    for (const v of src.cands) {
+      if (Math.sign(c) !== Math.sign(v) && !(c === 0 && v === 0)) continue;
+      if (Math.abs(c - v) <= tolerance(claim, v)) return true;
+    }
+  }
+  return false;
+}
+
+/** A market share written as "not disclosed" (any case, optional trailing words). */
+export const NOT_DISCLOSED_RE = /^not disclosed\b/i;
+/** P1: profit pool rows carry shift_effect; cpo_effect is the stored alias. */
+export const shiftEffect = (r) => (typeof r?.shift_effect === "string" ? r.shift_effect : typeof r?.cpo_effect === "string" ? r.cpo_effect : "");
 
 function flattenStrings(v, acc = []) {
   if (v == null) return acc;
@@ -209,13 +350,20 @@ function evalFormula(f) {
   }
 }
 
-function close(a, b) {
-  if (b === 0) return Math.abs(a) < 1e-9;
-  return Math.abs(a - b) / Math.abs(b) <= 0.01;
+/** Formula check (P6): the formula's result agrees with one of the value's signed readings within tolerance. */
+function formulaMatches(got, n) {
+  // Formulas work in the units the value is displayed in ("2379 * 0.9" for "$2,141 million"), so compare with the
+  // unscaled value; a ratio formula may also be read as a percent.
+  const unit = { ...n, scale: 1 };
+  return n.cands.some((c) => {
+    const v = (c / n.scale);
+    return [got, got * 100].some((g) => Math.sign(g) === Math.sign(v) && Math.abs(g - v) <= tolerance(unit, v));
+  });
 }
 
 /** Validate a spec against its evidence. Returns {result, blockers, stats}. */
-export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
+export function validateSpec(spec, evidence, { schema = loadSchema(), ...opts } = {}) {
+  const options = { ...DEFAULT_OPTIONS, ...opts };
   const blockers = [];
   const add = (code, message) => blockers.push({ code, message });
 
@@ -265,6 +413,14 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
           ...spec.unit_economics.metrics.map((m, i) => [`unit_economics.metrics[${i}]`, m.cites]),
         ]
       : []),
+    ...spec.figures.flatMap((f, i) =>
+      f.type !== "peers"
+        ? []
+        : f.rows.flatMap((r, j) => [
+            [`figures[${i}].rows[${j}].revenue_cites`, Array.isArray(r?.revenue_cites) ? r.revenue_cites : []],
+            [`figures[${i}].rows[${j}].share_cites`, Array.isArray(r?.share_cites) ? r.share_cites : []],
+          ]),
+    ),
   ];
   for (const [where, cites] of allCites) {
     for (const c of cites) if (!sourceIds.has(c)) add("cite_missing", `${where} cites ${c}, which is not in sources`);
@@ -280,14 +436,19 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
   }
 
   // number_mismatch — derived first: a derived value counts only if its inputs are in their sources
-  // and, when the formula is plain arithmetic, the formula reproduces the value.
-  const derivedKeys = new Set();
+  // and, when the formula is plain arithmetic, the formula reproduces the value (within the P6 tolerance).
+  const srcCache = new Map();
+  const numsOf = (id) => {
+    if (!srcCache.has(id)) srcCache.set(id, sourceNumbers(evidenceText(evidence, id)));
+    return srcCache.get(id);
+  };
+  const inSource = (n, id) => numsOf(id).some((x) => numbersMatch(n, x));
+  const derivedNums = [];
   spec.derived.forEach((d, i) => {
     let ok = true;
     for (const inp of d.inputs) {
-      const have = new Set(extractNumbers(evidenceText(evidence, inp.source)).map((n) => n.key));
       for (const n of extractNumbers(inp.value)) {
-        if (!have.has(n.key)) {
+        if (!inSource(n, inp.source)) {
           ok = false;
           add("number_mismatch", `derived[${i}] input ${n.raw} is not in ${inp.source}`);
         }
@@ -295,33 +456,67 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
     }
     const vals = extractNumbers(d.value);
     const got = evalFormula(d.formula);
-    if (got != null && vals.length === 1 && !(close(got, vals[0].base) || close(got * 100, vals[0].base))) {
+    if (got != null && vals.length === 1 && !formulaMatches(got, vals[0])) {
       ok = false;
       add("number_mismatch", `derived[${i}] formula ${d.formula} = ${canon(got)}, not ${d.value}`);
     }
-    if (ok) vals.forEach((n) => derivedKeys.add(n.key));
+    if (ok) derivedNums.push(...vals);
   });
 
-  const allSourceKeys = new Set(
-    spec.sources.flatMap((s) => extractNumbers(evidenceText(evidence, s.id)).map((n) => n.key)),
-  );
-  const checkNumbers = (where, text, cites) => {
+  const allIds = spec.sources.map((s) => s.id);
+  const STOP = new Set("that this with from have were been their there which about into than they them over also more most such only when what will would could under after before while where these those other between against".split(" "));
+  const keywordsNear = (text, n) => {
+    const w = String(text).slice(Math.max(0, n.index - 80), n.index + n.raw.length + 80).toLowerCase();
+    const set = new Set((w.match(/[a-z]{4,}/g) ?? []).filter((x) => !STOP.has(x)));
+    if (/%|percent/.test(n.raw)) set.add("%");
+    return set;
+  };
+  // P7 second half (OFF by default): a value under 100 must sit within N characters of a word or unit the claim
+  // shares with the source occurrence.
+  const nearShared = (claimText, n, id) => {
+    const t = evidenceText(evidence, id);
+    const kws = keywordsNear(claimText, n);
+    return numsOf(id).some((x) => {
+      if (!numbersMatch(n, x)) return false;
+      const win = t.slice(Math.max(0, x.index - options.proximity_chars), x.index + options.proximity_chars).toLowerCase();
+      for (const k of kws) if (k === "%" ? /%|percent/.test(win) : win.includes(k)) return true;
+      return false;
+    });
+  };
+  const checkNumbers = (where, text, cites, { mask = null } = {}) => {
     if (cites && cites.length === 0) return; // already a cite_missing blocker; don't double-report
-    const allowed = cites
-      ? new Set(cites.flatMap((c) => extractNumbers(evidenceText(evidence, c)).map((n) => n.key)))
-      : allSourceKeys;
-    for (const n of extractNumbers(text)) {
-      if (!allowed.has(n.key) && !derivedKeys.has(n.key)) {
+    const ids = cites ?? allIds;
+    const body = mask ? mask(text) : text;
+    for (const n of extractNumbers(body)) {
+      const sourced = ids.some((id) => inSource(n, id));
+      const derived = derivedNums.some((x) => numbersMatch(n, x));
+      if (!sourced && !derived) {
         add("number_mismatch", `${where}: ${n.raw} is not in ${cites ? cites.join(",") || "(no cites)" : "any source"} or derived`);
+      } else if (options.proximity && !derived && Math.abs(n.value) < options.proximity_max && !ids.some((id) => nearShared(body, n, id))) {
+        add("number_mismatch", `${where}: ${n.raw} is in a source but not within ${options.proximity_chars} characters of a word or unit the claim shares (proximity trial)`);
       }
     }
   };
+  const company = !spec.profile; // profile specs (BL4-10) keep their own peers contract
   spec.tiles.forEach((t, i) => checkNumbers(`tiles[${i}]`, `${t.value} ${t.label}`, t.cites));
   spec.sections.forEach((s, i) =>
     s.paragraphs.forEach((p, j) => checkNumbers(`sections[${i}].paragraphs[${j}]`, p.text, p.cites)),
   );
   spec.figures.forEach((f, i) =>
-    f.rows.forEach((r, j) => checkNumbers(`figures[${i}].rows[${j}]`, flattenStrings(r).join(" "), f.cites)),
+    f.rows.forEach((r, j) => {
+      if (company && f.type === "peers" && r && typeof r === "object") {
+        // New peer rule: revenue is checked against its own cites, market share against its own cites; the rest
+        // of the row against the figure's cites.
+        const { revenue, market_share, revenue_cites, share_cites, ...rest } = r;
+        if (revenue != null) checkNumbers(`figures[${i}].rows[${j}].revenue`, String(revenue), Array.isArray(revenue_cites) && revenue_cites.length ? revenue_cites : f.cites);
+        if (market_share != null && !NOT_DISCLOSED_RE.test(String(market_share))) checkNumbers(`figures[${i}].rows[${j}].market_share`, String(market_share), Array.isArray(share_cites) && share_cites.length ? share_cites : f.cites);
+        checkNumbers(`figures[${i}].rows[${j}]`, flattenStrings(rest).join(" "), f.cites);
+      } else if (f.type === "unit_economics_bridge" && r?.panel === "absorption") {
+        // P7: the scenario assumption in an absorption label ("Sales -20%") is exempt, like the thesis's
+        const { label, ...rest } = r ?? {};
+        checkNumbers(`figures[${i}].rows[${j}]`, `${maskScenarios(String(label ?? ""))} ${flattenStrings(rest).join(" ")}`, f.cites);
+      } else checkNumbers(`figures[${i}].rows[${j}]`, flattenStrings(r).join(" "), f.cites);
+    }),
   );
   spec.take.personas.forEach((p, i) =>
     checkNumbers(`take.personas[${i}]`, p.implication, p.cites.length ? p.cites : null),
@@ -329,9 +524,10 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
   if (spec.unit_economics) {
     const ue = spec.unit_economics;
     const ueCites = ue.cites.length ? ue.cites : null;
-    ue.metrics.forEach((m, i) =>
-      checkNumbers(`unit_economics.metrics[${i}]`, `${m.label} ${m.value}`, m.cites.length ? m.cites : ueCites),
-    );
+    ue.metrics.forEach((m, i) => {
+      const t = m.kind === "not_disclosed" ? m.label : `${m.label} ${m.value}`;
+      checkNumbers(`unit_economics.metrics[${i}]`, t, m.cites.length ? m.cites : ueCites);
+    });
     // A scenario's name states its assumption ("sales -10%"); only its outputs are checked.
     ue.absorption.forEach((r, i) =>
       checkNumbers(`unit_economics.absorption[${i}]`, `${r.sales} ${r.net_income} ${r.margin}`, ueCites),
@@ -342,6 +538,11 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
     checkNumbers(`watch[${i}]`, `${w.when} ${w.trigger}`, w.cites.length ? w.cites : null),
   );
   checkNumbers("take", `${spec.take.position} ${spec.take.basis}`, null);
+  // P7: thesis, punchline and change-view text are checked against all sources, like the Take; scenario
+  // assumptions ("a 10% fall", "if sales fell 25%") are exempt, as absorption scenario names are.
+  checkNumbers("thesis", spec.thesis, null, { mask: maskScenarios });
+  checkNumbers("punchline", spec.punchline, null, { mask: maskScenarios });
+  spec.change_view.forEach((c, i) => checkNumbers(`change_view[${i}]`, `${c.title} ${c.text}`, null, { mask: maskScenarios }));
 
   // internal_code_in_body
   const bodyParts = [
@@ -418,8 +619,23 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
     });
   }
 
-  // unit_economics_missing (standard)
+  // unit_economics_missing (standard). P2: capex_to_sales and incremental_roic may be "not_disclosed" (with a
+  // reason) only when the company files no audited statements; then at least one reported financial metric and a
+  // funding or runway line are required.
   const ue = spec.unit_economics;
+  if (ue) {
+    const nd = ue.metrics.map((m, i) => [m, i]).filter(([m]) => m.kind === "not_disclosed");
+    for (const [m, i] of nd) {
+      if (!LIMITS.not_disclosed_keys.includes(m.key)) add("unit_economics_missing", `unit_economics.metrics[${i}] (${m.key}) is not_disclosed; only ${LIMITS.not_disclosed_keys.join(" and ")} may be`);
+      if (!String(m.reason ?? "").trim()) add("unit_economics_missing", `unit_economics.metrics[${i}] is not_disclosed with no reason`);
+    }
+    if (nd.length) {
+      if (ue.audited_statements !== false) add("unit_economics_missing", "not_disclosed metrics need unit_economics.audited_statements = false (the company files no audited statements)");
+      const hasNum = (m) => extractNumbers(m.value).length > 0;
+      if (!ue.metrics.some((m) => m.kind === "reported" && hasNum(m))) add("unit_economics_missing", "with not_disclosed metrics, at least one reported financial metric is required");
+      if (!ue.metrics.some((m) => m.key === "funding_runway" && m.kind !== "not_disclosed" && hasNum(m))) add("unit_economics_missing", "with not_disclosed metrics, a funding_runway metric (funding or runway, with a number) is required");
+    }
+  }
   if (standard) {
     if (!ue) add("unit_economics_missing", "unit_economics is null");
     else {
@@ -432,10 +648,10 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
     }
   }
 
-  // estimate_unlabeled
+  // estimate_unlabeled (a not_disclosed metric carries a reason instead of a formula)
   if (ue) {
     ue.metrics.forEach((m, i) => {
-      if (m.kind !== "reported" && !m.formula.trim()) add("estimate_unlabeled", `unit_economics.metrics[${i}] is ${m.kind} with no formula`);
+      if (m.kind !== "reported" && m.kind !== "not_disclosed" && !m.formula.trim()) add("estimate_unlabeled", `unit_economics.metrics[${i}] is ${m.kind} with no formula`);
     });
     ue.absorption.forEach((r, i) => {
       if (r.kind !== "estimate") add("estimate_unlabeled", `unit_economics.absorption[${i}] is ${r.kind}, not estimate`);
@@ -450,17 +666,47 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
     });
   });
 
-  // peers_ungrouped
+  // peers_ungrouped. P1: layer is a free label and a peers figure needs at least 2 distinct layers. New peer rule
+  // (company specs): 3 to 6 other companies chosen for fit, plus at most one self row; every row carries revenue
+  // and market share, each cited, with the period and the market named ("not disclosed" when no source gives the
+  // share). growth is optional; when given it needs growth_basis.
   spec.figures.forEach((f, i) => {
     if (f.type !== "peers") return;
     f.rows.forEach((r, j) => {
       const e = rowErrs("peers_row", r);
       if (e.length) add("peers_ungrouped", `figures[${i}].rows[${j}]: ${e.slice(0, 3).join("; ")}`);
+      if (r && r.growth != null && !r.growth_basis) add("peers_ungrouped", `figures[${i}].rows[${j}] has growth but no growth_basis`);
     });
-    const layers = new Set(f.rows.map((r) => r?.layer));
-    if (!layers.has("passive") || !layers.has("active_system")) {
-      add("peers_ungrouped", `figures[${i}] needs both passive and active_system rows; has ${[...layers].join(", ") || "none"}`);
+    const layers = new Set(f.rows.map((r) => String(r?.layer ?? "").trim()).filter(Boolean));
+    if (layers.size < LIMITS.layers_min) {
+      add("peers_ungrouped", `figures[${i}] needs at least ${LIMITS.layers_min} distinct layers; has ${[...layers].join(", ") || "none"}`);
     }
+    if (!company) return;
+    const selfRows = f.rows.filter((r) => r?.self === true);
+    const others = f.rows.filter((r) => r?.self !== true);
+    const names = others.map((r) => String(r?.company ?? "").trim().toLowerCase());
+    const distinct = new Set(names);
+    if (selfRows.length > 1) add("peers_ungrouped", `figures[${i}] has ${selfRows.length} self rows; at most 1`);
+    if (distinct.size !== names.length) add("peers_ungrouped", `figures[${i}] lists a company more than once; one row per company`);
+    if (distinct.size < LIMITS.peers_others.min || distinct.size > LIMITS.peers_others.max) {
+      add("peers_ungrouped", `figures[${i}] lists ${distinct.size} other companies; needs ${LIMITS.peers_others.min}–${LIMITS.peers_others.max}`);
+    }
+    f.rows.forEach((r, j) => {
+      if (!r || typeof r !== "object") return;
+      const at = `figures[${i}].rows[${j}] (${r.company ?? "?"})`;
+      const need = (k) => typeof r[k] === "string" && r[k].trim();
+      if (!need("revenue") || !extractNumbers(r.revenue).length) add("peers_ungrouped", `${at} has no revenue figure`);
+      if (!need("revenue_period")) add("peers_ungrouped", `${at} has no revenue_period`);
+      if (!Array.isArray(r.revenue_cites) || !r.revenue_cites.length) add("peers_ungrouped", `${at} has no revenue_cites`);
+      if (!need("market")) add("peers_ungrouped", `${at} does not name the market`);
+      const share = typeof r.market_share === "string" ? r.market_share.trim() : "";
+      if (!share) add("peers_ungrouped", `${at} has no market_share (write "not disclosed" when no source gives it)`);
+      else if (!NOT_DISCLOSED_RE.test(share)) {
+        if (!extractNumbers(share).length) add("peers_ungrouped", `${at} market_share "${share}" is neither a figure nor "not disclosed"`);
+        if (!need("share_period")) add("peers_ungrouped", `${at} has a market share but no share_period`);
+        if (!Array.isArray(r.share_cites) || !r.share_cites.length) add("peers_ungrouped", `${at} has a market share but no share_cites`);
+      }
+    });
   });
 
   // velocity_unweighted
@@ -473,20 +719,35 @@ export function validateSpec(spec, evidence, { schema = loadSchema() } = {}) {
     });
   });
 
-  // profit_pool_missing (row shape is checked on every tier; presence only on standard)
+  // profit_pool_missing (row shape is checked on every tier; presence only on standard). P1: layer is a free label;
+  // cpo_effect is renamed shift_effect (cpo_effect stays valid as an alias); a standard profit pool needs at least
+  // 2 distinct layers and one row with a non-empty shift_effect.
   const pools = spec.figures.map((f, i) => [f, i]).filter(([f]) => f.type === "profit_pool");
   for (const [f, i] of pools) {
     f.rows.forEach((r, j) => {
       const e = rowErrs("profit_pool_row", r);
       if (e.length) add("profit_pool_missing", `figures[${i}].rows[${j}]: ${e.slice(0, 3).join("; ")}`);
+      if (r && typeof r === "object" && typeof r.shift_effect !== "string" && typeof r.cpo_effect !== "string") {
+        add("profit_pool_missing", `figures[${i}].rows[${j}]: missing shift_effect`);
+      }
     });
   }
   if (standard) {
     if (!pools.length) add("profit_pool_missing", "no profit_pool figure");
     for (const [f, i] of pools) {
-      if (!f.rows.some((r) => r?.layer === "passive")) add("profit_pool_missing", `figures[${i}] has no passive row`);
-      if (!f.rows.some((r) => String(r?.cpo_effect ?? "").trim())) add("profit_pool_missing", `figures[${i}] has no row with a cpo_effect`);
+      const layers = new Set(f.rows.map((r) => String(r?.layer ?? "").trim()).filter(Boolean));
+      if (layers.size < LIMITS.layers_min) add("profit_pool_missing", `figures[${i}] needs at least ${LIMITS.layers_min} distinct layers; has ${[...layers].join(", ") || "none"}`);
+      if (!f.rows.some((r) => String(shiftEffect(r)).trim())) add("profit_pool_missing", `figures[${i}] has no row with a shift_effect`);
     }
+  }
+
+  // comparison_excluded (rulings 5 Dec 2026): Corning is not a comparison in another company's briefing.
+  for (const ex of EXCLUDED_COMPARISONS) {
+    if (spec.company_uid === ex.company_uid) continue;
+    spec.figures.forEach((f, i) => {
+      if (f.type === "peers") f.rows.forEach((r, j) => { if (ex.re.test(String(r?.company ?? ""))) add("comparison_excluded", `figures[${i}].rows[${j}]: ${ex.name} is not used as a comparison in other briefings`); });
+      if (f.type === "profit_pool") f.rows.forEach((r, j) => { if ((ex.pool_re ?? ex.re).test(String(r?.item ?? ""))) add("comparison_excluded", `figures[${i}].rows[${j}]: ${ex.name} is not used as a comparison in other briefings`); });
+    });
   }
 
   // scaffolding_in_body (every string except sources[].url and sources[].title)

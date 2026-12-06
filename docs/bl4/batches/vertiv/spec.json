@@ -555,9 +555,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter. Layers: passive here means power-chain equipment; active/system means thermal and integrated systems. Growth is year over year in each company's reporting currency, organic where the company gives it; revenue is not converted and the layers are not ranked against each other.",
-   "method": "Organic growth where given; Modine's Data Centers growth is reported. Segment scope differs: Eaton, Hubbell and Modine are segments, the rest whole companies.",
+   "title": "Comparatives by layer",
+   "caption": "Six comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "labels": {
     "layers": {
      "passive": "Power-chain equipment",
@@ -576,30 +576,49 @@
    "rows": [
     {
      "company": "Vertiv",
+     "self": true,
      "segment": "Company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$4,313 million",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S1"
+     ],
+     "market": "Thermal and integrated systems",
+     "market_share": "not disclosed",
      "growth": 55,
-     "growth_basis": "organic",
-     "revenue": "$4,313 million"
+     "growth_basis": "organic"
     },
     {
      "company": "Modine",
      "segment": "Data Centers",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$439.7 million",
+     "revenue_period": "Fiscal Q2 2027, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S18"
+     ],
+     "market": "Thermal and integrated systems",
+     "market_share": "not disclosed",
      "growth": 95,
-     "growth_basis": "reported",
-     "revenue": "$439.7 million"
+     "growth_basis": "reported"
     },
     {
      "company": "Johnson Controls",
      "segment": "Company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$7.1 billion",
+     "revenue_period": "Fiscal Q4 2026",
+     "revenue_cites": [
+      "S19"
+     ],
+     "market": "Thermal and integrated systems",
+     "market_share": "not disclosed",
      "growth": 12,
      "growth_basis": "organic",
-     "revenue": "$7.1 billion",
      "note": "Fiscal fourth quarter"
     },
     {
@@ -607,36 +626,60 @@
      "segment": "Company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$1.5 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S17"
+     ],
+     "market": "Power-chain equipment",
+     "market_share": "not disclosed",
      "growth": 44,
-     "growth_basis": "organic",
-     "revenue": "$1.5 billion"
+     "growth_basis": "organic"
     },
     {
      "company": "Eaton",
      "segment": "Electrical Americas",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$4.2 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S14"
+     ],
+     "market": "Power-chain equipment",
+     "market_share": "not disclosed",
      "growth": 22,
-     "growth_basis": "organic",
-     "revenue": "$4.2 billion"
+     "growth_basis": "organic"
     },
     {
      "company": "Hubbell",
      "segment": "Electrical Solutions",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$845 million",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S16"
+     ],
+     "market": "Power-chain equipment",
+     "market_share": "not disclosed",
      "growth": 22,
-     "growth_basis": "organic",
-     "revenue": "$845 million"
+     "growth_basis": "organic"
     },
     {
      "company": "GE Vernova",
      "segment": "Company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$12.6 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S15"
+     ],
+     "market": "Power-chain equipment",
+     "market_share": "not disclosed",
      "growth": 18,
-     "growth_basis": "organic",
-     "revenue": "$12.6 billion"
+     "growth_basis": "organic"
     }
    ]
   },
@@ -1983,5 +2026,5 @@
    ]
   }
  ],
- "change_log": "v1, 2026-12-02: BL4-06 day-1 spec written from BL4 evidence pack e1716495-9c64-41b8-91bd-f5f0f9e237f4 and SEC EDGAR primary documents."
+ "change_log": "v1, 2026-12-02: BL4-06 day-1 spec written from BL4 evidence pack e1716495-9c64-41b8-91bd-f5f0f9e237f4 and SEC EDGAR primary documents. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one)."
 }

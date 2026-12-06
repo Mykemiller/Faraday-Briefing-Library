@@ -635,84 +635,118 @@
     },
     {
       "type": "peers",
-      "title": "Peers by layer",
-      "caption": "Latest reported quarter, growth year on year in each company's reporting currency (all USD). For SpaceX the passive layer is satellite connectivity and the active / system layer is AI compute sold to others; the template's optical labels do not apply. Revenue not ranked; margins are not comparable from the sources.",
-      "method": "Reported growth throughout; CoreWeave and AST SpaceMobile growth computed from reported revenue. Oracle is its cloud infrastructure line for the quarter to August 2026.",
+      "title": "Comparatives by layer",
+      "caption": "Six comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+      "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
       "rows": [
-        {
-          "company": "SpaceX",
-          "segment": "Connectivity (Starlink)",
-          "layer": "passive",
-          "currency": "USD",
-          "growth": 69,
-          "growth_basis": "reported",
-          "revenue": "$5.2 billion"
-        },
         {
           "company": "Iridium",
           "segment": "Whole company",
           "layer": "passive",
           "currency": "USD",
+          "revenue": "$245.7 million",
+          "revenue_period": "Q3 2026",
+          "revenue_cites": [
+            "S16"
+          ],
+          "market": "Satellite connectivity",
+          "market_share": "not disclosed",
           "growth": 8,
           "growth_basis": "reported",
-          "revenue": "$245.7 million",
           "note": "Includes the Aireon acquisition"
         },
         {
           "company": "Viasat",
-          "segment": "Whole company",
+          "segment": "Communication Services",
           "layer": "passive",
           "currency": "USD",
-          "growth": 3,
+          "revenue": "$815 million",
+          "revenue_period": "Fiscal Q2 2027, quarter to 30 September 2026",
+          "revenue_cites": [
+            "S17"
+          ],
+          "market": "Satellite connectivity",
+          "market_share": "not disclosed",
+          "growth": -3,
           "growth_basis": "reported",
-          "revenue": "$1.2 billion",
-          "note": "Communication Services segment declined; defense grew 20%"
+          "note": "Defense and Advanced Technologies grew 20%"
         },
         {
           "company": "AST SpaceMobile",
           "segment": "Whole company",
           "layer": "passive",
           "currency": "USD",
+          "revenue": "$42.3 million",
+          "revenue_period": "Q3 2026",
+          "revenue_cites": [
+            "S18"
+          ],
+          "market": "Satellite connectivity",
+          "market_share": "not disclosed",
           "growth": 187.1,
           "growth_basis": "reported",
-          "revenue": "$42.3 million",
           "note": "Small base"
         },
         {
           "company": "SpaceX",
+          "self": true,
           "segment": "SI (AI compute, models, X, Cursor)",
           "layer": "active_system",
           "currency": "USD",
+          "revenue": "$7.6 billion",
+          "revenue_period": "Q3 2026, quarter to 30 September 2026",
+          "revenue_cites": [
+            "S1"
+          ],
+          "market": "AI compute sold to others",
+          "market_share": "not disclosed",
           "growth": 830,
-          "growth_basis": "reported",
-          "revenue": "$7.6 billion"
+          "growth_basis": "reported"
         },
         {
           "company": "CoreWeave",
           "segment": "Whole company",
           "layer": "active_system",
           "currency": "USD",
+          "revenue": "$3,661 million",
+          "revenue_period": "Q3 2026, quarter to 30 September 2026",
+          "revenue_cites": [
+            "S13"
+          ],
+          "market": "AI compute sold to others",
+          "market_share": "not disclosed",
           "growth": 168.2,
-          "growth_basis": "reported",
-          "revenue": "$3,661 million"
+          "growth_basis": "reported"
         },
         {
           "company": "Nebius",
           "segment": "Whole company",
           "layer": "active_system",
           "currency": "USD",
+          "revenue": "$980.8 million",
+          "revenue_period": "Q3 2026",
+          "revenue_cites": [
+            "S14"
+          ],
+          "market": "AI compute sold to others",
+          "market_share": "not disclosed",
           "growth": 571,
-          "growth_basis": "reported",
-          "revenue": "$980.8 million"
+          "growth_basis": "reported"
         },
         {
           "company": "Oracle",
           "segment": "Cloud infrastructure",
           "layer": "active_system",
           "currency": "USD",
+          "revenue": "$7.4 billion",
+          "revenue_period": "Fiscal Q1 2027",
+          "revenue_cites": [
+            "S15"
+          ],
+          "market": "AI compute sold to others",
+          "market_share": "not disclosed",
           "growth": 121,
           "growth_basis": "reported",
-          "revenue": "$7.4 billion",
           "note": "Quarter to August 2026"
         }
       ],
@@ -724,7 +758,13 @@
         "S16",
         "S17",
         "S18"
-      ]
+      ],
+      "labels": {
+        "layers": {
+          "passive": "Satellite connectivity",
+          "active_system": "AI compute sold to others"
+        }
+      }
     },
     {
       "type": "signal_velocity",
@@ -2166,8 +2206,8 @@
       ]
     },
     {
-      "value": "$2,237 million",
-      "formula": "14575 * 0.345 - 2791",
+      "value": "-$2,237 million",
+      "formula": "2791 - 14575 * 0.345",
       "inputs": [
         {
           "value": "14,575",
@@ -2184,8 +2224,8 @@
       ]
     },
     {
-      "value": "23.4%",
-      "formula": "(14575 * 0.345 - 2791) / (14575 * (1 - 0.345))",
+      "value": "-23.4%",
+      "formula": "(2791 - 14575 * 0.345) / (14575 * (1 - 0.345))",
       "inputs": [
         {
           "value": "14,575",
@@ -2503,5 +2543,5 @@
     }
   ],
   "logo": null,
-  "change_log": "v1, 2026-12-02: BL4-05 pilot, generated from evidence pack 43eb80e3 and SEC filings; template v2."
+  "change_log": "v1, 2026-12-02: BL4-05 pilot, generated from evidence pack 43eb80e3 and SEC filings; template v2. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one); derived formulas now carry the sign of losses and declines. | Fact check, 2026-12-05: Viasat's row now shows its Communication Services segment, $815 million, down 3%, instead of the whole company"
 }

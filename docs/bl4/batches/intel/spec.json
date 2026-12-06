@@ -563,9 +563,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter for each company; periods differ. Growth year over year in each company's reporting currency; revenue in its own currency and not converted. Intel Foundry revenue is mostly intersegment.",
-   "method": "Growth is each company's reported year-over-year figure for the named segment. No organic figures are used because none is given.",
+   "title": "Comparatives by layer",
+   "caption": "Six comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "cites": [
     "S1",
     "S9",
@@ -583,66 +583,109 @@
    "rows": [
     {
      "company": "Intel",
+     "self": true,
      "segment": "Data Center and AI",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "7,318 (in millions)",
+     "revenue_period": "Q3 2026, quarter to 26 September 2026",
+     "revenue_cites": [
+      "S1"
+     ],
+     "market": "Compute (CPU, GPU, custom AI silicon)",
+     "market_share": "not disclosed",
      "growth": 78,
-     "growth_basis": "reported",
-     "revenue": "7,318 (in millions)"
+     "growth_basis": "reported"
     },
     {
      "company": "AMD",
      "segment": "Data Center segment",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$8.5 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S11"
+     ],
+     "market": "Compute (CPU, GPU, custom AI silicon)",
+     "market_share": "not disclosed",
      "growth": 97,
-     "growth_basis": "reported",
-     "revenue": "$8.5 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "NVIDIA",
      "segment": "Data Center",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$107.6 billion",
+     "revenue_period": "Fiscal Q3 2027, quarter to 25 October 2026",
+     "revenue_cites": [
+      "S12"
+     ],
+     "market": "Compute (CPU, GPU, custom AI silicon)",
+     "market_share": "not disclosed",
      "growth": 110,
-     "growth_basis": "reported",
-     "revenue": "$107.6 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Broadcom",
      "segment": "AI semiconductor revenue",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$16.7 billion",
+     "revenue_period": "Fiscal Q3 2026",
+     "revenue_cites": [
+      "S13"
+     ],
+     "market": "Compute (CPU, GPU, custom AI silicon)",
+     "market_share": "not disclosed",
      "growth": 221,
-     "growth_basis": "reported",
-     "revenue": "$16.7 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Intel Foundry",
      "segment": "Foundry segment, mostly intersegment",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "6,697 (in millions)",
+     "revenue_period": "Q3 2026, quarter to 26 September 2026",
+     "revenue_cites": [
+      "S1"
+     ],
+     "market": "Manufacturing (foundry)",
+     "market_share": "not disclosed",
      "growth": 58,
-     "growth_basis": "reported",
-     "revenue": "6,697 (in millions)"
+     "growth_basis": "reported"
     },
     {
      "company": "TSMC",
      "segment": "Whole company",
      "layer": "passive",
      "currency": "TWD",
+     "revenue": "NT$1,494.24 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S9"
+     ],
+     "market": "Manufacturing (foundry)",
+     "market_share": "not disclosed",
      "growth": 50.9,
-     "growth_basis": "reported",
-     "revenue": "NT$1,494.24 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "GlobalFoundries",
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$1.899 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S10"
+     ],
+     "market": "Manufacturing (foundry)",
+     "market_share": "not disclosed",
      "growth": 13,
-     "growth_basis": "reported",
-     "revenue": "$1.899 billion"
+     "growth_basis": "reported"
     }
    ]
   },
@@ -1619,5 +1662,5 @@
   }
  ],
  "logo": null,
- "change_log": "v1, 2026-12-02: BL4-06 briefing written from BL4 evidence pack 3ee9764c and Intel, peer and counterparty documents on SEC EDGAR and the Intel newsroom."
+ "change_log": "v1, 2026-12-02: BL4-06 briefing written from BL4 evidence pack 3ee9764c and Intel, peer and counterparty documents on SEC EDGAR and the Intel newsroom. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one)."
 }

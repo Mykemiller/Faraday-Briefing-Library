@@ -139,9 +139,22 @@ const median = (xs) => { const a = xs.filter((x) => typeof x === "number").sort(
 const round1 = (x) => Math.round(x * 10) / 10;
 
 /* ---------- labels ---------- */
-export const KIND_LABEL = { reported: ["r", "Reported"], derived: ["d", "Derived"], estimate: ["e", "Estimate"], company_estimate: ["e", "Company estimate"], unsized: ["u", "Not sized"] };
+export const KIND_LABEL = { reported: ["r", "Reported"], derived: ["d", "Derived"], estimate: ["e", "Estimate"], company_estimate: ["e", "Company estimate"], unsized: ["u", "Not sized"], not_disclosed: ["u", "Not disclosed"] };
 export const kindBadge = (k) => { const [c, t] = KIND_LABEL[k] ?? ["u", k ?? ""]; return `<span class="kind ${c}">${esc(t)}</span>`; };
 export const LAYER_LABEL = { passive: "Passive", active_system: "Active / system", compute: "Compute" };
+/** P1 (rulings 5 Dec 2026): layer is a free label; the three stored keys keep their display names. */
+export const layerLabel = (l) => LAYER_LABEL[l] ?? String(l ?? "");
+/** Distinct layers in row order, the stored keys first in their fixed order. */
+export function layerOrder(rows) {
+  const seen = [];
+  for (const r of rows ?? []) { const l = r?.layer; if (l != null && l !== "" && !seen.includes(l)) seen.push(l); }
+  const fixed = ["passive", "active_system", "compute"].filter((k) => seen.includes(k));
+  return fixed.concat(seen.filter((k) => !fixed.includes(k)));
+}
+/** Profit pool rows carry shift_effect; cpo_effect is the stored alias. */
+export const shiftEffect = (r) => (typeof r?.shift_effect === "string" ? r.shift_effect : typeof r?.cpo_effect === "string" ? r.cpo_effect : "");
+/** A peers figure in the 5 Dec 2026 contract carries market_share on its rows. */
+export const peersHaveShare = (rows) => (rows ?? []).some((r) => r && typeof r.market_share === "string");
 /* Figure wording comes from the spec (figures[].labels, FDY-571); these are the company-neutral defaults. */
 export const DEFAULT_LABELS = Object.freeze({
   layers: Object.freeze({ passive: "Passive layer", active_system: "Active / system layer", compute: "Compute" }),
@@ -168,7 +181,7 @@ export function figureLabels(f) {
     if (right.length) perUnit = perUnitHead(f.rows[right[0]].unit);
   }
   return {
-    layers: { passive: str(ly.passive) ?? D.layers.passive, active_system: str(ly.active_system) ?? D.layers.active_system, compute: str(ly.compute) ?? D.layers.compute },
+    layers: { ...Object.fromEntries(Object.entries(ly).filter(([, v]) => str(v)).map(([k, v]) => [k, str(v)])), passive: str(ly.passive) ?? D.layers.passive, active_system: str(ly.active_system) ?? D.layers.active_system, compute: str(ly.compute) ?? D.layers.compute },
     shift: str(l.shift) ?? D.shift,
     funding: str(l.funding) ?? D.funding,
     capital_head: str(l.capital_head) ?? D.capital_head,
@@ -189,10 +202,25 @@ const LEGENDS = {
   financials: (_n, lab = DEFAULT_LABELS) => `<span><i style="background:var(--series-a)"></i>${esc(lab.series.sales)}</span><span><i style="background:var(--series-b)"></i>${esc(lab.series.net_income)}</span>`,
   unit_economics_bridge: () => `<span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span>`,
   where_they_play: (name) => `<span><i style="background:var(--series-b)"></i>${esc(name)} plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span>`,
-  profit_pool: () => `<span><i style="background:var(--series-b)"></i>${esc(DEFAULT_LABELS.layers.passive)}</span><span><i style="background:var(--series-a)"></i>${esc(DEFAULT_LABELS.layers.active_system)}</span><span><i style="background:#C3C9BC"></i>${esc(DEFAULT_LABELS.layers.compute)}</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span>`,
-  peers: (name) => `<span><i style="background:var(--series-b)"></i>${esc(name)}</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span>`,
+  profit_pool: (_n, lab = DEFAULT_LABELS, f = null) => {
+    const layers = f ? layerOrder(f.rows) : ["passive", "active_system", "compute"];
+    const known = ["passive", "active_system", "compute"];
+    const fixed = layers.every((l) => known.includes(l));
+    const items = fixed ? known.map((k) => [k, DEFAULT_LABELS.layers[k]]) : layers.map((k) => [k, lab.layers?.[k] ?? layerLabel(k)]);
+    return items.map(([k, t], i) => `<span><i style="background:${layerColor(k, i, fixed)}"></i>${esc(t)}</span>`).join("") + `<span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span>`;
+  },
+  peers: (name, _lab, f = null) => f && peersHaveShare(f.rows)
+    ? `<span><i style="background:var(--series-b)"></i>${esc(name)}</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Share not disclosed</span><span>Bar: market share in the market named, for the period given · Right: revenue, latest reported quarter of the segment, reporting currency, not converted</span>`
+    : `<span><i style="background:var(--series-b)"></i>${esc(name)}</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span>`,
   signal_velocity: () => `<span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span>`,
 };
+
+/** Layer colour: the stored keys keep their colours; free labels take gold, green, then grey in layer order. */
+export function layerColor(layer, i, fixed = true) {
+  const C = { passive: "var(--series-b)", active_system: "var(--series-a)", compute: "#C3C9BC" };
+  if (fixed && C[layer]) return C[layer];
+  return ["var(--series-b)", "var(--series-a)", "#C3C9BC"][i] ?? "#C3C9BC";
+}
 
 /* ---------- peers: reported growth recoverable from the note ("99% reported") for the organic tick ---------- */
 export function peerReported(r) {
@@ -245,8 +273,18 @@ export function dataTable(f, spec, tables = null) {
     case "where_they_play":
       return t([["label", "Area"], ["role", "Role"], ["note", "Note"]], f.rows.map((r) => ({ label: esc(r.label), role: r.role === "plays" ? "plays" : "adjacent", note: esc(r.note) })));
     case "peers": {
+      if (peersHaveShare(f.rows)) {
+        const growth = f.rows.some((r) => r.growth != null);
+        const cols = [["layer", "Layer"], ["company", "Company"], ["segment", "Business compared"], ["market", "Market"], ["market_share", "Market share", 1], ["share_period", "Share period"], ["revenue", "Revenue", 1], ["currency", "Currency"], ["revenue_period", "Revenue period"]]
+          .concat(growth ? [["growth", "Growth YoY", 1], ["growth_basis", "Basis"]] : []).concat([["note", "Note"]]);
+        return t(cols, f.rows.map((r) => ({
+          ...E(r, ["segment", "market", "market_share", "share_period", "revenue", "currency", "revenue_period", "growth_basis", "note"]),
+          company: `${esc(r.company)}${r.self ? " (subject)" : ""}${cites([...(r.revenue_cites ?? []), ...(r.share_cites ?? [])].filter((c, i, a) => a.indexOf(c) === i))}`,
+          layer: esc(layerLabel(r.layer)), growth: r.growth != null ? `${esc(r.growth)}%` : "",
+        })));
+      }
       const tab = t([["layer", "Layer"], ["company", "Company"], ["segment", "Business compared"], ["revenue", "Revenue"], ["currency", "Currency"], ["growth", "Growth YoY", 1], ["growth_basis", "Basis"], ["note", "Note"]],
-        f.rows.map((r) => ({ ...E(r, ["company", "segment", "revenue", "currency", "growth_basis", "note"]), layer: esc(LAYER_LABEL[r.layer] ?? r.layer), growth: `${esc(r.growth)}%` })));
+        f.rows.map((r) => ({ ...E(r, ["company", "segment", "revenue", "currency", "growth_basis", "note"]), layer: esc(layerLabel(r.layer)), growth: `${esc(r.growth)}%` })));
       return tab;
     }
     case "signal_velocity":
@@ -254,7 +292,7 @@ export function dataTable(f, spec, tables = null) {
         f.rows.map((r) => ({ month: esc(r.month), raw: esc(r.raw ?? r.n), weighted: esc(r.weighted), operating: esc(r.by_theme?.operating), market: esc(r.by_theme?.market), other: esc(r.by_theme?.other), event: esc(r.event) })));
     case "profit_pool":
       return t([["layer", "Layer"], ["item", "Item"], ["value", "Value", 1], ["unit", "Unit"], ["kind", "Kind"], ["cpo_effect", `${figureLabels(f).shift} effect`]],
-        f.rows.map((r) => ({ ...E(r, ["item", "value", "unit", "cpo_effect"]), layer: esc(LAYER_LABEL[r.layer] ?? r.layer), kind: kindBadge(r.kind) })));
+        f.rows.map((r) => ({ ...E(r, ["item", "value", "unit"]), cpo_effect: esc(shiftEffect(r)), layer: esc(layerLabel(r.layer)), kind: kindBadge(r.kind) })));
     case "unit_economics_bridge": {
       const PANEL = { margin: "Margin", capital: "Capital", absorption: "Absorption" };
       const rows = f.rows.map((r) => ({ panel: PANEL[r.panel] ?? esc(r.panel), item: esc(r.label), value: esc(r.value ?? r.margin), sales: esc(r.sales), ni: esc(r.net_income), kind: kindBadge(r.kind) }))
@@ -285,7 +323,7 @@ export function ueTable(ue) {
   return `<div class="tw"><table class="ue" id="ueTable">
     <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
     <tbody>
-${(ue.metrics ?? []).map((m) => `    <tr><td>${esc(m.label)}${cites(m.cites)}</td><td class="num">${esc(m.value)}${m.kind === "estimate" && !/est/i.test(m.value) ? " est." : ""}</td><td>${esc(m.formula || "As reported")}</td><td>${kindBadge(m.kind)}</td></tr>`).join("\n")}
+${(ue.metrics ?? []).map((m) => `    <tr><td>${esc(m.label)}${cites(m.cites)}</td><td class="num">${esc(m.value)}${m.kind === "estimate" && !/est/i.test(m.value) ? " est." : ""}</td><td>${esc(m.kind === "not_disclosed" ? (m.reason || "Not disclosed") : (m.formula || "As reported"))}</td><td>${kindBadge(m.kind)}</td></tr>`).join("\n")}
     </tbody>
   </table></div>`;
 }
@@ -304,21 +342,23 @@ function poolExtras(f) {
   const { left, right, cells } = poolPartition(f.rows);
   const shift = esc(figureLabels(f).shift);
   const cell = (r) => r.kind === "unsized"
-    ? `<div class="cell unsized">${kindBadge(r.kind)}<b>Not sized</b><span class="it">${esc(r.item)}: ${esc(r.value)}</span>${r.cpo_effect ? `<span class="cpo">${esc(r.cpo_effect)}</span>` : ""}</div>`
-    : `<div class="cell">${kindBadge(r.kind)}<b>${esc(r.value)}</b><span class="it">${esc(r.item)} · ${esc(LAYER_LABEL[r.layer] ?? r.layer)}</span>${r.cpo_effect ? `<span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">${shift}:</b> ${esc(r.cpo_effect)}</span>` : ""}</div>`;
-  const key = [...left, ...right].map((i) => f.rows[i]).filter((r) => r.cpo_effect);
-  return `${cells.length ? `<div class="cells">${cells.map((i) => cell(f.rows[i])).join("")}</div>` : ""}${key.length ? `<ul class="cpo-key">${key.map((r) => `<li><b>${esc(r.item)}.</b> ${shift}: ${esc(r.cpo_effect)}</li>`).join("")}</ul>` : ""}`;
+    ? `<div class="cell unsized">${kindBadge(r.kind)}<b>Not sized</b><span class="it">${esc(r.item)}: ${esc(r.value)}</span>${shiftEffect(r) ? `<span class="cpo">${esc(shiftEffect(r))}</span>` : ""}</div>`
+    : `<div class="cell">${kindBadge(r.kind)}<b>${esc(r.value)}</b><span class="it">${esc(r.item)} · ${esc(layerLabel(r.layer))}</span>${shiftEffect(r) ? `<span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">${shift}:</b> ${esc(shiftEffect(r))}</span>` : ""}</div>`;
+  const key = [...left, ...right].map((i) => f.rows[i]).filter((r) => shiftEffect(r));
+  return `${cells.length ? `<div class="cells">${cells.map((i) => cell(f.rows[i])).join("")}</div>` : ""}${key.length ? `<ul class="cpo-key">${key.map((r) => `<li><b>${esc(r.item)}.</b> ${shift}: ${esc(shiftEffect(r))}</li>`).join("")}</ul>` : ""}`;
 }
 
 export function figureHtml(f, index, number, name, spec, pr = null) {
-  const legend = LEGENDS[f.type] ? LEGENDS[f.type](name, figureLabels(f)) : pr?.legends?.[f.type] ? profileLegend(pr.legends[f.type]) : "";
+  const legend = LEGENDS[f.type] ? LEGENDS[f.type](name, figureLabels(f), f) : pr?.legends?.[f.type] ? profileLegend(pr.legends[f.type]) : "";
   const self = name.split(/\s+/)[0];
   const labels = figureLabels(f);
   let extra = "", attrs = ` data-labels='${esc(JSON.stringify(labels))}'`;
   if (f.type === "where_they_play") extra = campusKey(f, name);
   if (f.type === "unit_economics_bridge" && spec.unit_economics) extra = ueTable(spec.unit_economics);
   if (f.type === "profit_pool") { const p = poolPartition(f.rows); attrs += ` data-pool-left="${p.left.join(",")}" data-pool-right="${p.right.join(",")}"`; extra = poolExtras(f); }
-  if (f.type === "peers") {
+  if (f.type === "peers" && peersHaveShare(f.rows)) {
+    extra = `<p class="medians">Comparatives chosen for fit. Market share is shown as cited for the market and period named, and as "not disclosed" where no source gives it; revenue is the latest reported quarter of the segment that sells into the same layer, in its reporting currency.</p>`;
+  } else if (f.type === "peers") {
     const m = layerMedians(f.rows);
     attrs += ` data-medians='${esc(JSON.stringify(m))}'`;
     extra = `<p class="medians">Layer medians, organic growth where given: ${Object.entries(m).map(([k, v]) => `${esc(LAYER_LABEL[k])} ${v}%`).join(" · ")}</p>`;

@@ -600,18 +600,25 @@
     },
     {
       "type": "peers",
-      "title": "Peers by layer",
-      "caption": "Latest reported quarter for each company; periods differ by up to two months. Growth year over year in US dollars; organic where the issuer gives it. Revenue as reported, not converted and not ranked across layers.",
-      "method": "Growth is each issuer's reported year-over-year figure, Amphenol's organic segment figure, or Faraday arithmetic on Coherent's segment revenue.",
+      "title": "Comparatives by layer",
+      "caption": "Five comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+      "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
       "rows": [
         {
           "company": "Corning",
+          "self": true,
           "segment": "Optical Communications",
           "layer": "passive",
           "currency": "USD",
+          "revenue": "$2,379 million",
+          "revenue_period": "Q3 2026, quarter to 30 September 2026",
+          "revenue_cites": [
+            "S1"
+          ],
+          "market": "Fiber, cable and connectivity",
+          "market_share": "not disclosed",
           "growth": 44,
           "growth_basis": "reported",
-          "revenue": "$2,379 million",
           "note": "Quarter to September 2026"
         },
         {
@@ -619,9 +626,15 @@
           "segment": "Communications Solutions",
           "layer": "passive",
           "currency": "USD",
+          "revenue": "$6,583.0 million",
+          "revenue_period": "Q3 2026",
+          "revenue_cites": [
+            "S15"
+          ],
+          "market": "Fiber, cable and connectivity",
+          "market_share": "not disclosed",
           "growth": 51,
           "growth_basis": "organic",
-          "revenue": "$6,583.0 million",
           "note": "99% reported, with acquisitions; mostly connectors and cable assemblies"
         },
         {
@@ -629,9 +642,15 @@
           "segment": "Company",
           "layer": "passive",
           "currency": "USD",
+          "revenue": "$39.3 million",
+          "revenue_period": "Fiscal Q4 2026",
+          "revenue_cites": [
+            "S19"
+          ],
+          "market": "Fiber, cable and connectivity",
+          "market_share": "not disclosed",
           "growth": -4,
           "growth_basis": "reported",
-          "revenue": "$39.3 million",
           "note": "Fiscal fourth quarter to September 2026; sales fell"
         },
         {
@@ -639,9 +658,15 @@
           "segment": "Datacenter and Communications",
           "layer": "active_system",
           "currency": "USD",
+          "revenue": "$1,951.7 million",
+          "revenue_period": "Fiscal Q1 2027",
+          "revenue_cites": [
+            "S16"
+          ],
+          "market": "Transceivers, lasers and optical systems",
+          "market_share": "not disclosed",
           "growth": 79.1,
           "growth_basis": "reported",
-          "revenue": "$1,951.7 million",
           "note": "Quarter to September 2026; growth is Faraday arithmetic on reported segment revenue"
         },
         {
@@ -649,9 +674,15 @@
           "segment": "Company",
           "layer": "active_system",
           "currency": "USD",
+          "revenue": "$1,262.6 million",
+          "revenue_period": "Fiscal Q1 2027, quarter to 26 September 2026",
+          "revenue_cites": [
+            "S17"
+          ],
+          "market": "Transceivers, lasers and optical systems",
+          "market_share": "not disclosed",
           "growth": 136.5,
           "growth_basis": "reported",
-          "revenue": "$1,262.6 million",
           "note": "Fiscal first quarter to September 2026"
         },
         {
@@ -659,9 +690,15 @@
           "segment": "Company",
           "layer": "active_system",
           "currency": "USD",
+          "revenue": "$1.67 billion",
+          "revenue_period": "Fiscal Q3 2026",
+          "revenue_cites": [
+            "S18"
+          ],
+          "market": "Transceivers, lasers and optical systems",
+          "market_share": "not disclosed",
           "growth": 37,
           "growth_basis": "reported",
-          "revenue": "$1.67 billion",
           "note": "Fiscal third quarter to August 2026"
         }
       ],
@@ -672,7 +709,13 @@
         "S17",
         "S18",
         "S19"
-      ]
+      ],
+      "labels": {
+        "layers": {
+          "passive": "Fiber, cable and connectivity",
+          "active_system": "Transceivers, lasers and optical systems"
+        }
+      }
     },
     {
       "type": "signal_velocity",
@@ -1841,5 +1884,5 @@
     }
   ],
   "logo": null,
-  "change_log": "v1, 2026-12-02: BL4-05 regeneration pilot, written from BL4 evidence pack d92099da and Corning, counterparty and peer documents fetched from SEC EDGAR and corning.com."
+  "change_log": "v1, 2026-12-02: BL4-05 regeneration pilot, written from BL4 evidence pack d92099da and Corning, counterparty and peer documents fetched from SEC EDGAR and corning.com. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one)."
 }

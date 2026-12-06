@@ -165,7 +165,66 @@
 
   /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
   const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  /* ---------- peers (rulings 5 Dec 2026): 3 to 6 comparatives with cited revenue and market share; grouped by layer ---------- */
+  const NOT_DISC = /^not disclosed\b/i;
+  const shareOf = (p) => { const s = String(p.market_share == null ? '' : p.market_share); if (NOT_DISC.test(s)) return null; const m = s.replace(/,/g, '').match(/-?\d+(?:\.\d+)?/); return m ? Number(m[0]) : null; };
+  function layerOrderOf(rows) {
+    const seen = []; rows.forEach((r) => { if (r.layer != null && r.layer !== '' && seen.indexOf(r.layer) < 0) seen.push(r.layer); });
+    const fixed = ['passive', 'active_system', 'compute'].filter((k) => seen.indexOf(k) >= 0);
+    return fixed.concat(seen.filter((k) => fixed.indexOf(k) < 0));
+  }
+  const LAYER_NAMES = { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' };
+  function peersShare(fig, plot, f, node) {
+    const selfName = (node.getAttribute('data-self') || '').toLowerCase();
+    const lab = labelsOf(node);
+    const d = f.rows.map((p) => Object.assign({}, p, { share: shareOf(p), isSelf: p.self === true || (p.self == null && selfName && String(p.company).toLowerCase().split(/\s+/)[0] === selfName) }));
+    const groups = layerOrderOf(d).map((k) => [k, (lab.layers && lab.layers[k]) || LAYER_NAMES[k] || k]);
+    // Revenue sits in a right column; a long period wraps onto a second line rather than running off the figure.
+    const W = 940, L = 250, R = 250, T = 30, groupH = 30, PERIOD_CHARS = 40;
+    const wrap = (t) => { const s = String(t || ''); if (s.length <= PERIOD_CHARS) return [s]; const cut = s.lastIndexOf(' ', PERIOD_CHARS); const k = cut > 10 ? cut : PERIOD_CHARS; return [s.slice(0, k), s.slice(k).trim()]; };
+    const rowH = d.some((p) => wrap(p.revenue_period).length > 1) ? 54 : 44;
+    const anyShare = d.some((p) => p.share != null);
+    const H = T + groups.length * groupH + d.length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.share || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    // no cited share at all: no share axis to read, only the per-row "not disclosed" boxes
+    if (anyShare) for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: L, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Market share, market named');
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, latest quarter, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.isSelf - a.isSelf) || ((b.share == null ? -1 : b.share) - (a.share == null ? -1 : a.share)));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, String(label).toUpperCase());
+      cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 6, h = 16, r = 4;
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.isSelf ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.market || p.segment || '');
+        let bar, txt;
+        if (p.share != null) {
+          const x1 = x(p.share);
+          bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.isSelf ? B : A }, svg);
+          bar.style.transformOrigin = L + 'px ' + ry + 'px';
+          txt = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.isSelf ? 600 : 400, fill: INK, 'font-family': MONO }, svg, String(p.market_share) + (p.share_period ? ' · ' + p.share_period : ''));
+        } else {
+          bar = el('rect', { x: L, y: ry - h / 2, width: 150, height: h, rx: r, fill: 'transparent', stroke: RULEC, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
+          txt = el('text', { x: L + 8, y: ry + 4.5, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, 'Share not disclosed');
+        }
+        const rev = String(p.revenue || '—');
+        el('text', { x: W - R + 20, y: ry - 1, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, /\b[A-Z]{3}\b/.test(rev) ? rev : rev + ' ' + (p.currency || ''));
+        wrap(p.revenue_period).forEach((line, li) => el('text', { x: W - R + 20, y: ry + 14 + li * 13, 'font-size': 10.5, fill: INK2 }, svg, line));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 4, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Market: ${esc(p.market || '')}<br>Share: ${esc(p.market_share || 'not disclosed')}${p.share_period ? ' (' + esc(p.share_period) + ')' : ''}<br>Revenue ${esc(p.revenue || '')} ${esc(p.currency || '')} (${esc(p.revenue_period || '')}, not converted)${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, txt, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
   function peers(fig, plot, f, node) {
+    if (f.rows.some((r) => typeof r.market_share === 'string')) return peersShare(fig, plot, f, node);
     const self = (node.getAttribute('data-self') || '').toLowerCase();
     let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
     const d = f.rows.map((p) => {
@@ -306,8 +365,11 @@
     const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
     const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
     const unsized = f.rows.filter((r) => r.kind === 'unsized');
-    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
-    const order = { passive: 0, active_system: 1, compute: 2 };
+    const lorder = layerOrderOf(f.rows), known = ['passive', 'active_system', 'compute'];
+    const fixedLayers = lorder.every((l) => known.indexOf(l) >= 0);
+    const colOf = (l) => fixedLayers ? (l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC') : ([B, A][lorder.indexOf(l)] || '#C3C9BC');
+    const order = {}; lorder.forEach((l, k) => { order[l] = fixedLayers ? known.indexOf(l) : k; });
+    const eff = (r) => typeof r.shift_effect === 'string' ? r.shift_effect : (r.cpo_effect || '');
     const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
     const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
     const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
@@ -322,7 +384,7 @@
         const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
         el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
         const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
-        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc((lab.layers && lab.layers[r.layer]) || LAYER_NAMES[r.layer] || r.layer)}${eff(r) ? '<br>' + esc(lab.shift) + ': ' + esc(eff(r)) : ''}`);
         anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
       });
     }
@@ -333,12 +395,12 @@
       const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
       right.forEach((r, i) => {
         const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
-        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' && fixedLayers ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
         if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
         rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
         el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
         wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
-        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${eff(r) ? '<br>' + esc(lab.shift) + ': ' + esc(eff(r)) : ''}`);
         anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
       });
     }

@@ -285,6 +285,22 @@
       "date": "2026-12-02",
       "tier": "VRF",
       "used_for": "signal velocity and market headlines"
+    },
+    {
+      "id": "S16",
+      "title": "Coherent first-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526447200/d176836dex991.htm",
+      "date": "2026-11-04",
+      "tier": "VRF",
+      "used_for": "peer: Datacenter and Communications segment"
+    },
+    {
+      "id": "S17",
+      "title": "Lumentum first-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1633978/000162828026068655/lite_ex991xq1fy27.htm",
+      "date": "2026-11-02",
+      "tier": "VRF",
+      "used_for": "peer: revenue and co-packaged optics commitments"
     }
   ],
   "derived": [
@@ -355,8 +371,58 @@
           "source": "S5"
         }
       ]
+    },
+    {
+      "value": "22.4%",
+      "formula": "532 / 2379",
+      "inputs": [
+        {
+          "value": "532",
+          "source": "S1"
+        },
+        {
+          "value": "2,379",
+          "source": "S1"
+        }
+      ]
+    },
+    {
+      "value": "19.7%",
+      "formula": "(532 - 80 * (1 - 0.21)) / 2379",
+      "inputs": [
+        {
+          "value": "532",
+          "source": "S1"
+        },
+        {
+          "value": "80",
+          "source": "S2"
+        },
+        {
+          "value": "21",
+          "source": "S2"
+        },
+        {
+          "value": "2,379",
+          "source": "S1"
+        }
+      ]
+    },
+    {
+      "value": "79.1",
+      "formula": "(1951.7 - 1090.0) / 1090.0",
+      "inputs": [
+        {
+          "value": "1,951.7",
+          "source": "S16"
+        },
+        {
+          "value": "1,090.0",
+          "source": "S16"
+        }
+      ]
     }
   ],
   "logo": null,
-  "change_log": "v1, 2026-12-02: BL4-05 regeneration pilot, written from BL4 evidence pack d92099da and Corning, counterparty and peer documents fetched from SEC EDGAR and corning.com. Profile v1, 2026-12-02: cut from the Standard spec (bl4_briefs 47a5d94f-c730-4a3c-8122-6006c783e0e4) by scripts/bl4/cut-profile.mjs; nothing added; persona cards trimmed from the Take to fit two printed pages."
+  "change_log": "v1, 2026-12-02: BL4-05 regeneration pilot, written from BL4 evidence pack d92099da and Corning, counterparty and peer documents fetched from SEC EDGAR and corning.com. Profile v1, 2026-12-02: cut from the Standard spec (bl4_briefs 47a5d94f-c730-4a3c-8122-6006c783e0e4) by scripts/bl4/cut-profile.mjs; nothing added; persona cards trimmed from the Take to fit two printed pages. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): the derived entries and sources that the thesis, punchline and change view cite are restored from the standard briefing, since G1 now checks those texts."
 }

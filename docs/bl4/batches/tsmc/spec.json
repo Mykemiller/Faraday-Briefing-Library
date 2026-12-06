@@ -516,9 +516,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter, year-over-year growth in reporting currency. Layers: passive here means mature and specialty foundry; active/system means leading-edge foundry and packaging. TSMC appears in both through its node and platform splits. Periods and currencies differ, so the comparison is directional.",
-   "method": "Reported growth from each release, or derived from reported revenue: TSMC platform and node rows from Note 20 of its third-quarter financial statements; GlobalFoundries from revenue of $1,899 million against $1,688 million.",
+   "title": "Comparatives by layer",
+   "caption": "Three comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "labels": {
     "layers": {
      "passive": "Mature and specialty foundry",
@@ -535,23 +535,19 @@
    ],
    "rows": [
     {
-     "company": "TSMC",
-     "segment": "Wafer revenue, 16-nanometer and above",
-     "layer": "passive",
-     "currency": "TWD",
-     "growth": 17.1,
-     "growth_basis": "reported",
-     "revenue": "NT$259.77 billion",
-     "note": "Third quarter of 2026; growth derived"
-    },
-    {
      "company": "UMC",
      "segment": "Company",
      "layer": "passive",
      "currency": "TWD",
+     "revenue": "NT$74.24 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S17"
+     ],
+     "market": "Mature and specialty foundry",
+     "market_share": "not disclosed",
      "growth": 25.6,
      "growth_basis": "reported",
-     "revenue": "NT$74.24 billion",
      "note": "Third quarter of 2026; operating margin 25.1%"
     },
     {
@@ -559,49 +555,48 @@
      "segment": "Company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$1.899 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S15"
+     ],
+     "market": "Mature and specialty foundry",
+     "market_share": "not disclosed",
      "growth": 12.5,
      "growth_basis": "reported",
-     "revenue": "$1.899 billion",
      "note": "Third quarter of 2026; growth derived; gross margin 30.1%"
     },
     {
      "company": "TSMC",
+     "self": true,
      "segment": "High Performance Computing",
      "layer": "active_system",
      "currency": "TWD",
+     "revenue": "NT$1,013.95 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S5"
+     ],
+     "market": "Leading-edge foundry and packaging",
+     "market_share": "not disclosed",
      "growth": 81.5,
      "growth_basis": "reported",
-     "revenue": "NT$1,013.95 billion",
      "note": "Third quarter of 2026; growth derived; 68% of revenue"
-    },
-    {
-     "company": "TSMC",
-     "segment": "Wafer revenue, 7-nanometer and below",
-     "layer": "active_system",
-     "currency": "TWD",
-     "growth": 50.2,
-     "growth_basis": "reported",
-     "revenue": "NT$960.00 billion",
-     "note": "Third quarter of 2026; growth derived"
-    },
-    {
-     "company": "TSMC",
-     "segment": "Company, US dollars",
-     "layer": "active_system",
-     "currency": "USD",
-     "growth": 41.2,
-     "growth_basis": "reported",
-     "revenue": "US$46.72 billion",
-     "note": "Third quarter of 2026; operating margin 58.7%"
     },
     {
      "company": "Intel",
      "segment": "Intel Foundry",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$6.7 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S14"
+     ],
+     "market": "Leading-edge foundry and packaging",
+     "market_share": "not disclosed",
      "growth": 58,
      "growth_basis": "reported",
-     "revenue": "$6.7 billion",
      "note": "Third quarter of 2026; mostly intersegment revenue; operating loss"
     }
    ]
@@ -2006,7 +2001,7 @@
   },
   {
    "value": "-27.7%",
-   "formula": "1853 / 6697",
+   "formula": "-1853 / 6697",
    "inputs": [
     {
      "value": "1,853",
@@ -2655,5 +2650,5 @@
    ]
   }
  ],
- "change_log": "v1, 2026-12-03: spec written from BL4 evidence pack 7652958e-4854-4664-999e-2aaab9a6d563, SEC EDGAR primary documents and TSMC investor-relations PDFs fetched the same day."
+ "change_log": "v1, 2026-12-03: spec written from BL4 evidence pack 7652958e-4854-4664-999e-2aaab9a6d563, SEC EDGAR primary documents and TSMC investor-relations PDFs fetched the same day. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one); derived formulas now carry the sign of losses and declines."
 }

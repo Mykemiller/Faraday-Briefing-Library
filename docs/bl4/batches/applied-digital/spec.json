@@ -632,9 +632,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter, year-over-year revenue growth in reporting currency. Layers: passive here means data center developers and landlords; active/system means GPU clouds that rent such capacity. Fiscal periods differ, so the comparison is not like for like.",
-   "method": "Organic or constant-currency growth where given; Equinix uses its normalized and constant currency rate. American Tower's is Data Centers cash revenue growth. CoreWeave's growth is derived from its revenue table.",
+   "title": "Comparatives by layer",
+   "caption": "Four comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "labels": {
     "layers": {
      "passive": "Data center developers and landlords",
@@ -644,22 +644,33 @@
    "rows": [
     {
      "company": "Applied Digital",
-     "segment": "Company, fiscal Q1 2027",
+     "self": true,
+     "segment": "HPC Hosting",
      "layer": "passive",
      "currency": "USD",
-     "growth": 322,
-     "growth_basis": "reported",
-     "revenue": "$341.9 million",
-     "note": "Includes tenant fit-out revenue"
+     "revenue": "$262.6 million",
+     "revenue_period": "Fiscal Q1 2027, quarter to 31 August 2026",
+     "revenue_cites": [
+      "S1"
+     ],
+     "market": "Data center developers and landlords",
+     "market_share": "not disclosed",
+     "note": "Includes $183.5 million of tenant fit-out services and $65.8 million of base rent; rental operations began in fiscal 2026, so no year-over-year figure is given; whole-company revenue of $341.9 million grew 322%"
     },
     {
      "company": "Equinix",
      "segment": "Company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$2.571 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S8"
+     ],
+     "market": "Data center developers and landlords",
+     "market_share": "not disclosed",
      "growth": 12,
      "growth_basis": "organic",
-     "revenue": "$2.571 billion",
      "note": "Normalized and constant currency; 11% as reported"
     },
     {
@@ -667,27 +678,30 @@
      "segment": "Company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$1.9 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S9"
+     ],
+     "market": "Data center developers and landlords",
+     "market_share": "not disclosed",
      "growth": 21,
-     "growth_basis": "reported",
-     "revenue": "$1.9 billion"
-    },
-    {
-     "company": "American Tower",
-     "segment": "Data Centers",
-     "layer": "passive",
-     "currency": "USD",
-     "growth": 16.3,
-     "growth_basis": "reported",
-     "note": "Cash revenue growth"
+     "growth_basis": "reported"
     },
     {
      "company": "CoreWeave",
      "segment": "Company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$3,661 million",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S10"
+     ],
+     "market": "GPU clouds: tenants and rivals",
+     "market_share": "not disclosed",
      "growth": 168.2,
      "growth_basis": "reported",
-     "revenue": "$3,661 million",
      "note": "Derived from the revenue table"
     },
     {
@@ -695,9 +709,15 @@
      "segment": "Company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$980.8 million",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S11"
+     ],
+     "market": "GPU clouds: tenants and rivals",
+     "market_share": "not disclosed",
      "growth": 571,
-     "growth_basis": "reported",
-     "revenue": "$980.8 million"
+     "growth_basis": "reported"
     }
    ],
    "cites": [
@@ -1992,8 +2012,8 @@
    ]
   },
   {
-   "value": "53.1",
-   "formula": "53076 / 1000",
+   "value": "-53.1",
+   "formula": "-53076 / 1000",
    "inputs": [
     {
      "value": "53,076",
@@ -2012,8 +2032,8 @@
    ]
   },
   {
-   "value": "18.5",
-   "formula": "18502 / 1000",
+   "value": "-18.5",
+   "formula": "-18502 / 1000",
    "inputs": [
     {
      "value": "18,502",
@@ -2032,8 +2052,8 @@
    ]
   },
   {
-   "value": "31.2",
-   "formula": "31195 / 1000",
+   "value": "-31.2",
+   "formula": "-31195 / 1000",
    "inputs": [
     {
      "value": "31,195",
@@ -2052,8 +2072,8 @@
    ]
   },
   {
-   "value": "100.9",
-   "formula": "100861 / 1000",
+   "value": "-100.9",
+   "formula": "-100861 / 1000",
    "inputs": [
     {
      "value": "100,861",
@@ -2072,8 +2092,8 @@
    ]
   },
   {
-   "value": "110.6",
-   "formula": "110560 / 1000",
+   "value": "-110.6",
+   "formula": "-110560 / 1000",
    "inputs": [
     {
      "value": "110,560",
@@ -2092,8 +2112,8 @@
    ]
   },
   {
-   "value": "221.0",
-   "formula": "221028 / 1000",
+   "value": "-221.0",
+   "formula": "-221028 / 1000",
    "inputs": [
     {
      "value": "221,028",
@@ -2102,5 +2122,5 @@
    ]
   }
  ],
- "change_log": "v1, 2026-12-03: spec written from BL4 evidence pack 22a8f5d3-93ff-40e9-9b4d-9691bcc4c5de and SEC EDGAR primary documents fetched the same day."
+ "change_log": "v1, 2026-12-03: spec written from BL4 evidence pack 22a8f5d3-93ff-40e9-9b4d-9691bcc4c5de and SEC EDGAR primary documents fetched the same day. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one); derived formulas now carry the sign of losses and declines. | Fact check, 2026-12-05: Applied Digital's row now shows its HPC Hosting segment, $262.6 million, which is the business that sells into the layer; whole-company revenue and growth move to the note"
 }
