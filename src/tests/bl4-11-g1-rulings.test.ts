@@ -107,6 +107,25 @@ describe("P3 scaled units", () => {
     s.sections[1].paragraphs[0].text += " Widget sales were $4.321 billion.";
     expect(codes(s, e)).toEqual([]);
   });
+  it.each(["(dollars in millions)", "($ in millions)", "(Millions of dollars)", "(US$ millions)", "(in millions of U.S. dollars, except share data)"])(
+    "the unit heading %s scales the same way",
+    (heading) => {
+      const s = clone();
+      const e = ev();
+      e.S10 += `\nSegment results ${heading}\nWidget sales 4,321`;
+      s.sections[1].paragraphs[0].cites = [...s.sections[1].paragraphs[0].cites, "S10"];
+      s.sections[1].paragraphs[0].text += " Widget sales were $4.321 billion.";
+      expect(codes(s, e)).toEqual([]);
+    },
+  );
+  it("running text that says 'in millions' is not a unit heading", () => {
+    const s = clone();
+    const e = ev();
+    e.S10 += "\nWe sold widgets in millions of homes. Widget sales 4,321";
+    s.sections[1].paragraphs[0].cites = [...s.sections[1].paragraphs[0].cites, "S10"];
+    s.sections[1].paragraphs[0].text += " Widget sales were $4.321 billion.";
+    expect(codes(s, e)).toEqual(["number_mismatch"]);
+  });
   it("the same bare number without a unit marker does not scale", () => {
     const s = clone();
     const e = ev();
@@ -305,6 +324,15 @@ describe("Corning is not a comparison in other companies' briefings", () => {
     figure(s, "peers").rows = figure(s, "peers").rows.filter((r: any) => !/Corning/.test(r.company));
     figure(s, "profit_pool").rows = figure(s, "profit_pool").rows.filter((r: any) => !/Corning/.test(r.item));
     expect(codes(s)).not.toContain("comparison_excluded");
+  });
+  it("a profit pool row about the subject's own Corning agreement stays", () => {
+    const s = clone();
+    s.company_uid = META_UID;
+    figure(s, "peers").rows = figure(s, "peers").rows.filter((r: any) => !/Corning/.test(r.company));
+    const pool = figure(s, "profit_pool");
+    pool.rows = pool.rows.filter((r: any) => !/Corning/.test(r.item));
+    pool.rows.push({ layer: "passive", item: "Meta agreement with Corning, multiyear ceiling", value: "up to $6 billion", unit: "USD", kind: "reported", shift_effect: "" });
+    expect(blockers(s).filter((b) => b.code === "comparison_excluded")).toEqual([]);
   });
   it("the generation brief carries the rule", () => {
     expect(agentBrief).toMatch(/Corning is not used as a comparison in other briefings/);

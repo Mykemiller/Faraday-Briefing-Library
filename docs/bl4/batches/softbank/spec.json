@@ -545,9 +545,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported period, year-over-year growth. Layers: passive here means capital and property, active/system means compute (chips, IP and cloud capacity). Periods and definitions differ, so the comparison is not like for like.",
-   "method": "Reported growth from each company's release; SoftBank's equity value growth is derived from its data sheet (Sep 2025 ¥39.87 trillion to Sep 2026 ¥71.14 trillion) and CoreWeave's from revenue of $3,661 million against $1,365 million.",
+   "title": "Comparatives by layer",
+   "caption": "6 comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Reported growth from each company's release; SoftBank's equity value growth is derived from its data sheet (Sep 2025 ¥39.87 trillion to Sep 2026 ¥71.14 trillion) and CoreWeave's from revenue of $3,661 million against $1,365 million. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "labels": {
     "layers": {
      "passive": "Capital and property",
@@ -567,33 +567,19 @@
    ],
    "rows": [
     {
-     "company": "SoftBank Group",
-     "segment": "Equity value of holdings",
-     "layer": "passive",
-     "currency": "JPY",
-     "growth": 78.4,
-     "growth_basis": "reported",
-     "revenue": "¥71.1 trillion",
-     "note": "September 2026 against September 2025; derived"
-    },
-    {
-     "company": "Blackstone",
-     "segment": "Fee related earnings",
-     "layer": "passive",
-     "currency": "USD",
-     "growth": 6,
-     "growth_basis": "reported",
-     "revenue": "$1.6 billion",
-     "note": "Third quarter of 2026"
-    },
-    {
      "company": "Equinix",
      "segment": "Revenue",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$2.571 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S7"
+     ],
+     "market": "Capital and property",
+     "market_share": "not disclosed",
      "growth": 11,
      "growth_basis": "reported",
-     "revenue": "$2.571 billion",
      "note": "Third quarter of 2026"
     },
     {
@@ -601,19 +587,32 @@
      "segment": "Revenue",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$1.9 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S8"
+     ],
+     "market": "Capital and property",
+     "market_share": "not disclosed",
      "growth": 21,
      "growth_basis": "reported",
-     "revenue": "$1.9 billion",
      "note": "Third quarter of 2026"
     },
     {
      "company": "SoftBank Group",
+     "self": true,
      "segment": "AI Computing (dollar net sales)",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$2,330 million",
+     "revenue_period": "Fiscal Q2 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S2"
+     ],
+     "market": "Compute: chips, IP and cloud capacity",
+     "market_share": "not disclosed",
      "growth": 23.7,
      "growth_basis": "reported",
-     "revenue": "$2,330 million",
      "note": "Six months to September 2026"
     },
     {
@@ -621,9 +620,15 @@
      "segment": "Company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$1,443 million",
+     "revenue_period": "Quarter to 30 September 2026, as reported by SoftBank Group",
+     "revenue_cites": [
+      "S1"
+     ],
+     "market": "Compute: chips, IP and cloud capacity",
+     "market_share": "not disclosed",
      "growth": 27,
      "growth_basis": "reported",
-     "revenue": "$1,443 million",
      "note": "Quarter to September 2026"
     },
     {
@@ -631,9 +636,15 @@
      "segment": "Cloud infrastructure",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$7.4 billion",
+     "revenue_period": "Fiscal Q1 2027, quarter to 31 August 2026",
+     "revenue_cites": [
+      "S9"
+     ],
+     "market": "Compute: chips, IP and cloud capacity",
+     "market_share": "not disclosed",
      "growth": 121,
      "growth_basis": "reported",
-     "revenue": "$7.4 billion",
      "note": "Quarter to 31 August 2026"
     },
     {
@@ -641,9 +652,15 @@
      "segment": "Company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$3,661 million",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S10"
+     ],
+     "market": "Compute: chips, IP and cloud capacity",
+     "market_share": "not disclosed",
      "growth": 168.2,
      "growth_basis": "reported",
-     "revenue": "$3,661 million",
      "note": "Third quarter of 2026; derived"
     },
     {
@@ -651,9 +668,15 @@
      "segment": "AI semiconductors",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$16.7 billion",
+     "revenue_period": "Fiscal Q3 2026",
+     "revenue_cites": [
+      "S11"
+     ],
+     "market": "Compute: chips, IP and cloud capacity",
+     "market_share": "not disclosed",
      "growth": 221,
      "growth_basis": "reported",
-     "revenue": "$16.7 billion",
      "note": "Third fiscal quarter of 2026"
     }
    ]

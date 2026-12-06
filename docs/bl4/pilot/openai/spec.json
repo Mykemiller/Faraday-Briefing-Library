@@ -504,9 +504,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter. Layers: passive here means the capacity suppliers that rent compute to model developers; active/system means model and platform providers. Growth is year over year in each company's reporting currency, as reported; revenue is not converted and the layers are not ranked against each other. OpenAI and Anthropic figures are press-reported, and their revenue bases differ.",
-   "method": "Layer medians use reported growth; no company here gives organic growth. OpenAI's growth is in annualized run rate; Anthropic's is quarterly revenue. CoreWeave growth is Faraday arithmetic on its reported revenue.",
+   "title": "Comparatives by layer",
+   "caption": "6 comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Layer medians use reported growth; no company here gives organic growth. OpenAI's growth is in annualized run rate; Anthropic's is quarterly revenue. CoreWeave growth is Faraday arithmetic on its reported revenue. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "cites": [
     "S10",
     "S11",
@@ -515,17 +515,25 @@
     "S14",
     "S17",
     "S19",
-    "S24"
+    "S24",
+    "S5"
    ],
    "rows": [
     {
      "company": "OpenAI",
+     "self": true,
      "segment": "Whole company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$10 billion",
+     "revenue_period": "Quarter to 30 September 2026",
+     "revenue_cites": [
+      "S5"
+     ],
+     "market": "Model and platform providers",
+     "market_share": "not disclosed",
      "growth": 77,
      "growth_basis": "reported",
-     "revenue": "$10 billion",
      "note": "Run-rate growth; revenue and growth as reported by the press"
     },
     {
@@ -533,28 +541,46 @@
      "segment": "Whole company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$17 billion",
+     "revenue_period": "Q3 2026, as press-reported",
+     "revenue_cites": [
+      "S17"
+     ],
+     "market": "Model and platform providers",
+     "market_share": "not disclosed",
      "growth": 1127,
      "growth_basis": "reported",
-     "revenue": "$17 billion",
-     "note": "Counts sales made by cloud partners; as reported"
+     "note": "Press-reported; revenue bases differ from OpenAI's"
     },
     {
      "company": "Alphabet",
      "segment": "Google Cloud",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$30.7 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S13"
+     ],
+     "market": "Model and platform providers",
+     "market_share": "not disclosed",
      "growth": 103,
-     "growth_basis": "reported",
-     "revenue": "$30.7 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Oracle",
      "segment": "Cloud infrastructure",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$7.4 billion",
+     "revenue_period": "Fiscal Q1 2027",
+     "revenue_cites": [
+      "S10"
+     ],
+     "market": "Capacity suppliers renting compute",
+     "market_share": "not disclosed",
      "growth": 121,
      "growth_basis": "reported",
-     "revenue": "$7.4 billion",
      "note": "Quarter to 31 August 2026"
     },
     {
@@ -562,29 +588,53 @@
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "3,661 (USD millions)",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S11"
+     ],
+     "market": "Capacity suppliers renting compute",
+     "market_share": "not disclosed",
      "growth": 168.2,
-     "growth_basis": "reported",
-     "revenue": "3,661 (USD millions)"
+     "growth_basis": "reported"
     },
     {
      "company": "Nebius",
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "980.8 (USD millions)",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S12"
+     ],
+     "market": "Capacity suppliers renting compute",
+     "market_share": "not disclosed",
      "growth": 571,
-     "growth_basis": "reported",
-     "revenue": "980.8 (USD millions)"
+     "growth_basis": "reported"
     },
     {
      "company": "Amazon",
      "segment": "AWS",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$46.0 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S14"
+     ],
+     "market": "Capacity suppliers renting compute",
+     "market_share": "not disclosed",
      "growth": 39,
-     "growth_basis": "reported",
-     "revenue": "$46.0 billion"
+     "growth_basis": "reported"
     }
-   ]
+   ],
+   "labels": {
+    "layers": {
+     "passive": "Capacity suppliers renting compute",
+     "active_system": "Model and platform providers"
+    }
+   }
   },
   {
    "type": "signal_velocity",

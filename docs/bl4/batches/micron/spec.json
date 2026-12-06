@@ -556,9 +556,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter, year-over-year revenue growth in reporting currency. Layers: passive here means storage; active/system means memory. Fiscal periods and segment definitions differ, so the comparison is not like for like.",
-   "method": "Reported growth from each company's release. Micron's Cloud Memory and Core Data Center growth is derived from the business-unit revenue table in its fourth-quarter release; Core Data Center sells both server DRAM and data center SSDs.",
+   "title": "Comparatives by layer",
+   "caption": "3 comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Reported growth from each company's release. Micron's Cloud Memory and Core Data Center growth is derived from the business-unit revenue table in its fourth-quarter release; Core Data Center sells both server DRAM and data center SSDs. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "labels": {
     "layers": {
      "passive": "Storage (SSD and hard drives)",
@@ -569,27 +569,24 @@
     "S1",
     "S2",
     "S7",
-    "S8"
+    "S8",
+    "S9"
    ],
    "rows": [
-    {
-     "company": "Micron",
-     "segment": "NAND (company total)",
-     "layer": "passive",
-     "currency": "USD",
-     "growth": 526,
-     "growth_basis": "reported",
-     "revenue": "$14.1 billion",
-     "note": "Fourth fiscal quarter"
-    },
     {
      "company": "Sandisk",
      "segment": "Company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$11.0 billion",
+     "revenue_period": "Fiscal Q1 2027",
+     "revenue_cites": [
+      "S7"
+     ],
+     "market": "Storage (SSD and hard drives)",
+     "market_share": "not disclosed",
      "growth": 378,
      "growth_basis": "reported",
-     "revenue": "$11.0 billion",
      "note": "First fiscal quarter; gross margin 85.0%"
     },
     {
@@ -597,40 +594,46 @@
      "segment": "Company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$4.38 billion",
+     "revenue_period": "Fiscal Q1 2027, quarter to 2 October 2026",
+     "revenue_cites": [
+      "S8"
+     ],
+     "market": "Storage (SSD and hard drives)",
+     "market_share": "not disclosed",
      "growth": 55,
      "growth_basis": "reported",
-     "revenue": "$4.38 billion",
      "note": "First fiscal quarter; hard drives; gross margin 57.8%"
     },
     {
      "company": "Micron",
-     "segment": "DRAM (company total)",
-     "layer": "active_system",
-     "currency": "USD",
-     "growth": 343,
-     "growth_basis": "reported",
-     "revenue": "$39.8 billion",
-     "note": "Fourth fiscal quarter"
-    },
-    {
-     "company": "Micron",
+     "self": true,
      "segment": "Cloud Memory Business Unit",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$16.3 billion",
+     "revenue_period": "Fiscal Q4 2026",
+     "revenue_cites": [
+      "S2"
+     ],
+     "market": "Memory (DRAM and HBM)",
+     "market_share": "not disclosed",
      "growth": 258.4,
      "growth_basis": "reported",
-     "revenue": "$16.3 billion",
      "note": "Fourth fiscal quarter; growth derived"
     },
     {
-     "company": "Micron",
-     "segment": "Core Data Center Business Unit",
+     "company": "Samsung Electronics",
+     "segment": "Device Solutions (DS) Division",
      "layer": "active_system",
-     "currency": "USD",
-     "growth": 1041.5,
-     "growth_basis": "reported",
-     "revenue": "$18.0 billion",
-     "note": "Fourth fiscal quarter; growth derived from a low base"
+     "currency": "KRW",
+     "revenue": "KRW 147.1 trillion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S9"
+     ],
+     "market": "Memory (DRAM and HBM)",
+     "market_share": "not disclosed"
     }
    ]
   },

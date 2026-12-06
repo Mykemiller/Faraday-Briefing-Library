@@ -1,0 +1,313 @@
+{
+  "_note": "BL4-11 peers migration decisions (Myke's rulings, 5 Dec 2026): one self row, 3 to 6 other companies chosen for fit, no company twice, at least two layers, revenue = latest reported quarter of the segment that sells into the same layer, with period and cites. Applied by scripts/bl4/BL4-11-migrate-peers.mjs. Keys of 'rows' and entries of 'drop' are 'Company' or 'Company|Segment'.",
+  "applied-digital": {
+    "drop": [
+      "American Tower"
+    ]
+  },
+  "equinix": {
+    "drop": [
+      "American Tower"
+    ]
+  },
+  "ntt": {
+    "drop": [
+      "American Tower"
+    ],
+    "rows": {
+      "NTT": {
+        "revenue_period": "Fiscal Q2 2027 (quarter to 30 September 2026), from the six-month supplementary data"
+      }
+    }
+  },
+  "blackstone": {
+    "rows": {
+      "Blackstone": {
+        "segment": "Total revenues",
+        "revenue": "3,062,888 (USD thousands)",
+        "revenue_cites": [
+          "S1"
+        ],
+        "revenue_period": "Q3 2026, quarter to 30 September 2026",
+        "note": "Fee related earnings $1.6 billion in the quarter"
+      },
+      "Apollo": {
+        "segment": "Total revenues",
+        "revenue": "4,739 (USD millions)",
+        "revenue_cites": [
+          "S7"
+        ],
+        "revenue_period": "Q3 2026, quarter to 30 September 2026",
+        "note": "Includes Retirement Services; fee related earnings $802 million"
+      },
+      "Blue Owl": {
+        "segment": "Total revenues, net",
+        "revenue": "806,531 (USD thousands)",
+        "revenue_cites": [
+          "S8"
+        ],
+        "revenue_period": "Q3 2026, quarter to 30 September 2026",
+        "note": "Fee related earnings 427,457 (USD thousands)"
+      },
+      "Equinix": {
+        "segment": "Company"
+      },
+      "Digital Realty": {
+        "segment": "Company"
+      },
+      "Iron Mountain": {
+        "segment": "Company"
+      }
+    }
+  },
+  "broadcom": {
+    "rows": {
+      "Broadcom": {
+        "revenue_period": "Fiscal Q3 2026, quarter to 2 August 2026"
+      }
+    }
+  },
+  "cbre": {
+    "drop": [
+      "CBRE|Advisory Services",
+      "CBRE|Critical infrastructure (within BOE)",
+      "CBRE|Project Management"
+    ]
+  },
+  "eaton": {
+    "drop": [
+      "Eaton|Electrical Global",
+      "Johnson Controls"
+    ]
+  },
+  "siemens": {
+    "drop": [
+      "Johnson Controls"
+    ]
+  },
+  "hpe": {
+    "drop": [
+      "HPE|Networking",
+      "HPE|Data Center Networking",
+      "HPE|Server"
+    ],
+    "rows": {
+      "HPE|Cloud & AI": {
+        "self": true,
+        "revenue_period": "Fiscal Q4 2026, quarter to 31 October 2026"
+      }
+    }
+  },
+  "ibm": {
+    "drop": [
+      "IBM|Consulting",
+      "IBM|Infrastructure"
+    ]
+  },
+  "jll": {
+    "drop": [
+      "JLL|Capital Markets Services",
+      "JLL|Real Estate Management Services",
+      "Cushman & Wakefield|Leasing",
+      "CBRE|Building Operations & Experience",
+      "CBRE|Project Management",
+      "Newmark|Management Services, Servicing Fees, and Other"
+    ]
+  },
+  "micron": {
+    "drop": [
+      "Micron|NAND (company total)",
+      "Micron|DRAM (company total)",
+      "Micron|Core Data Center Business Unit"
+    ],
+    "add": [
+      {
+        "company": "Samsung Electronics",
+        "segment": "Device Solutions (DS) Division",
+        "layer": "active_system",
+        "currency": "KRW",
+        "revenue": "KRW 147.1 trillion"
+      }
+    ]
+  },
+  "sk-hynix": {
+    "drop": [
+      "SK hynix|Company, first nine months",
+      "Micron|Core Data Center Business Unit"
+    ],
+    "add": [
+      {
+        "company": "Samsung Electronics",
+        "segment": "Device Solutions (DS) Division",
+        "layer": "active_system",
+        "currency": "KRW",
+        "revenue": "KRW 147.1 trillion"
+      }
+    ]
+  },
+  "qualcomm": {
+    "drop": [
+      "Qualcomm|QTL",
+      "Qualcomm|Nonreportable segments",
+      "Intel|Data Center and AI"
+    ]
+  },
+  "softbank": {
+    "drop": [
+      "SoftBank Group|Equity value of holdings",
+      "Blackstone"
+    ],
+    "rows": {
+      "SoftBank Group": {
+        "revenue_period": "Fiscal Q2 2026, quarter to 30 September 2026"
+      },
+      "Arm": {
+        "revenue_period": "Quarter to 30 September 2026, as reported by SoftBank Group"
+      }
+    }
+  },
+  "tsmc": {
+    "drop": [
+      "TSMC|Wafer revenue, 16-nanometer and above",
+      "TSMC|Wafer revenue, 7-nanometer and below",
+      "TSMC|Company, US dollars"
+    ]
+  },
+  "nokia": {
+    "rows": {
+      "Nokia": {
+        "revenue_period": "Q3 2026, quarter to 30 September 2026"
+      }
+    }
+  },
+  "spacex": {
+    "drop": [
+      "SpaceX|Connectivity (Starlink)"
+    ],
+    "layers": {
+      "passive": "Satellite connectivity",
+      "active_system": "AI compute sold to others"
+    }
+  },
+  "alphabet": {
+    "layers": {
+      "passive": "Supply chain: custom silicon and memory",
+      "active_system": "Cloud platforms selling AI capacity"
+    },
+    "rows": {
+      "Microsoft": {
+        "segment": "Microsoft Cloud",
+        "revenue": "$63.9 billion",
+        "note": "Azure revenue is not disclosed; Microsoft Cloud includes Azure"
+      }
+    }
+  },
+  "amazon": {
+    "layers": {
+      "passive": "GPU clouds",
+      "active_system": "Full-stack hyperscale clouds"
+    },
+    "rows": {
+      "Microsoft": {
+        "segment": "Microsoft Cloud",
+        "revenue": "$63.9 billion",
+        "note": "Azure revenue is not disclosed; Microsoft Cloud includes Azure"
+      }
+    }
+  },
+  "anthropic": {
+    "layers": {
+      "passive": "Compute supply chain",
+      "active_system": "Model and cloud platforms"
+    },
+    "rows": {
+      "Microsoft": {
+        "segment": "Microsoft Cloud",
+        "revenue": "$63.9 billion",
+        "note": "Azure revenue is not disclosed; Microsoft Cloud includes Azure"
+      },
+      "Anthropic": {
+        "revenue_period": "Quarter to 30 September 2026"
+      }
+    }
+  },
+  "openai": {
+    "layers": {
+      "passive": "Capacity suppliers renting compute",
+      "active_system": "Model and platform providers"
+    },
+    "rows": {
+      "Anthropic": {
+        "revenue_period": "Q3 2026, as press-reported",
+        "note": "Press-reported; revenue bases differ from OpenAI's"
+      },
+      "OpenAI": {
+        "revenue_period": "Quarter to 30 September 2026"
+      }
+    }
+  },
+  "microsoft": {
+    "layers": {
+      "passive": "GPU clouds",
+      "active_system": "Full-stack hyperscale clouds"
+    }
+  },
+  "meta": {
+    "layers": {
+      "active_system": "Accelerators and custom silicon",
+      "networking": "Networking and rack systems"
+    },
+    "rows": {
+      "Celestica": {
+        "layer": "networking",
+        "revenue_period": "Q3 2026, as reported by Converge Digest"
+      },
+      "Arista": {
+        "layer": "networking",
+        "revenue_period": "Q3 2026, as reported by Converge Digest"
+      },
+      "AMD": {
+        "revenue_period": "Q3 2026, as reported by Converge Digest"
+      },
+      "NVIDIA": {
+        "revenue_period": "Fiscal Q3 2027, as reported by Converge Digest"
+      },
+      "Broadcom": {
+        "revenue_period": "Fiscal Q3 2026, as reported by Converge Digest"
+      }
+    },
+    "figure": {
+      "caption": "Five suppliers Meta buys from, chosen for fit and grouped by the layer they sell into; they are not substitutes for Meta. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it."
+    }
+  },
+  "nvidia": {
+    "layers": {
+      "passive": "Supply layer: memory and interconnect",
+      "active_system": "Compute and accelerator vendors"
+    },
+    "rows": {
+      "Marvell": {
+        "segment": "Whole company",
+        "note": "Data center segment revenue is not in the cited release excerpt"
+      }
+    }
+  },
+  "amd": {
+    "layers": {
+      "passive": "Supply layer: memory and interconnect",
+      "active_system": "Compute and accelerator vendors"
+    },
+    "rows": {
+      "Marvell": {
+        "segment": "Whole company",
+        "note": "Data center segment revenue is not in the cited release excerpt"
+      }
+    }
+  },
+  "corning": {
+    "layers": {
+      "passive": "Fiber, cable and connectivity",
+      "active_system": "Transceivers, lasers and optical systems"
+    }
+  }
+}

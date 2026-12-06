@@ -50,7 +50,10 @@ export const LIMITS = {
 /** Companies that may not be used as a comparison in another company's briefing (Myke, 5 Dec 2026): peers rows
  *  and profit pool rows of any spec whose company_uid differs. The company's own briefing is exempt, and prose
  *  about a real supply relationship (Meta's Corning fiber agreement) is not a comparison and is not checked. */
-export const EXCLUDED_COMPARISONS = [{ name: "Corning", company_uid: "cmp_d1659d567cb4b8ac", re: /\bCorning\b/i }];
+// A profit pool row is a comparison when it sizes the excluded company's own pool ("Corning Optical Communications,
+// quarter revenue"); a row about the subject's agreement with it ("Meta agreement with Corning") is the subject's own
+// story and stays (Myke, 5 Dec 2026, 18:51 CT: keep Meta's Corning agreement).
+export const EXCLUDED_COMPARISONS = [{ name: "Corning", company_uid: "cmp_d1659d567cb4b8ac", re: /\bCorning\b/i, pool_re: /^\s*Corning\b/i }];
 
 /** Default options. proximity is the P7 second half (values under 100 must sit within 300 characters of a unit or
  *  keyword shared with the claim). It is OFF until Myke rules on a trial; set BL4_G1_PROXIMITY=1 or pass
@@ -172,12 +175,19 @@ export function extractNumbers(text, { accounting = false } = {}) {
 }
 
 /** P3: numbers in a source passage governed by "(in millions)" / "(in billions)" also count at that scale. A
- *  marker governs the bare numbers after it until the next marker ("(in thousands)" stops scaling). */
-const UNIT_MARKER_RE = /\(\s*in\s+(millions|billions|thousands)\b/gi;
+ *  marker governs the bare numbers after it until the next marker ("(in thousands)" stops scaling). The same unit
+ *  heading written the other usual ways counts too: "(dollars in millions)", "($ in millions)", "(in millions of
+ *  U.S. dollars …)", "(Millions of dollars)", "(US$ millions)". Only a bracketed heading counts, never running text. */
+const UNIT_MARKER_RE =
+  /\((?:[^()\n]{0,40}?\s)?in\s+(millions|billions|thousands)\b|\(\s*(millions|billions|thousands)\s+of\s+[^()\n]{1,30}\)|\((?:[^()\n]{0,20}\s)?(?:US\$|NT\$|\$|€|£|¥|RMB|EUR|USD|JPY)\s?(millions?|billions?|thousands?)\s*\)/gi;
+const unitScale = (m) => {
+  const w = String(m[1] ?? m[2] ?? m[3] ?? "").toLowerCase().replace(/s$/, "");
+  return { million: 1e6, billion: 1e9 }[w] ?? 1;
+};
 export function sourceNumbers(text) {
   const t = String(text ?? "");
   const nums = extractNumbers(t, { accounting: true });
-  const markers = [...t.matchAll(UNIT_MARKER_RE)].map((m) => ({ at: m.index, scale: { millions: 1e6, billions: 1e9 }[m[1].toLowerCase()] ?? 1 }));
+  const markers = [...t.matchAll(UNIT_MARKER_RE)].map((m) => ({ at: m.index, scale: unitScale(m) }));
   if (!markers.length) return nums;
   const scaled = [];
   for (const n of nums) {
@@ -721,7 +731,7 @@ export function validateSpec(spec, evidence, { schema = loadSchema(), ...opts } 
     if (spec.company_uid === ex.company_uid) continue;
     spec.figures.forEach((f, i) => {
       if (f.type === "peers") f.rows.forEach((r, j) => { if (ex.re.test(String(r?.company ?? ""))) add("comparison_excluded", `figures[${i}].rows[${j}]: ${ex.name} is not used as a comparison in other briefings`); });
-      if (f.type === "profit_pool") f.rows.forEach((r, j) => { if (ex.re.test(String(r?.item ?? ""))) add("comparison_excluded", `figures[${i}].rows[${j}]: ${ex.name} is not used as a comparison in other briefings`); });
+      if (f.type === "profit_pool") f.rows.forEach((r, j) => { if ((ex.pool_re ?? ex.re).test(String(r?.item ?? ""))) add("comparison_excluded", `figures[${i}].rows[${j}]: ${ex.name} is not used as a comparison in other briefings`); });
     });
   }
 

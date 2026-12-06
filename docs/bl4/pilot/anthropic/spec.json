@@ -529,18 +529,25 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter for each company; periods differ. Growth year over year in US dollars as reported; revenue not converted and not ranked. Here the active / system layer is model and cloud platforms and the passive layer is the compute supply chain Anthropic buys from.",
-   "method": "Growth is each company's reported year-over-year figure, except Anthropic, which is Faraday arithmetic on reported quarterly revenue. No organic figures are given.",
+   "title": "Comparatives by layer",
+   "caption": "6 comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Growth is each company's reported year-over-year figure, except Anthropic, which is Faraday arithmetic on reported quarterly revenue. No organic figures are given. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "rows": [
     {
      "company": "Anthropic",
+     "self": true,
      "segment": "Whole company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$17.0 billion",
+     "revenue_period": "Quarter to 30 September 2026",
+     "revenue_cites": [
+      "S1"
+     ],
+     "market": "Model and cloud platforms",
+     "market_share": "not disclosed",
      "growth": 1126.9,
      "growth_basis": "reported",
-     "revenue": "$17.0 billion",
      "note": "Smaller base; not like for like"
     },
     {
@@ -548,54 +555,91 @@
      "segment": "Google Cloud",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$30.7 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S11"
+     ],
+     "market": "Model and cloud platforms",
+     "market_share": "not disclosed",
      "growth": 103,
-     "growth_basis": "reported",
-     "revenue": "$30.7 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Microsoft",
-     "segment": "Azure",
+     "segment": "Microsoft Cloud",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$63.9 billion",
+     "revenue_period": "Fiscal Q1 2027",
+     "revenue_cites": [
+      "S12"
+     ],
+     "market": "Model and cloud platforms",
+     "market_share": "not disclosed",
      "growth": 48,
      "growth_basis": "reported",
-     "note": "Azure revenue not disclosed in the release"
+     "note": "Azure revenue is not disclosed; Microsoft Cloud includes Azure"
     },
     {
      "company": "Amazon",
      "segment": "AWS",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$46.0 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S10"
+     ],
+     "market": "Model and cloud platforms",
+     "market_share": "not disclosed",
      "growth": 39,
-     "growth_basis": "reported",
-     "revenue": "$46.0 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Broadcom",
      "segment": "AI semiconductor revenue",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$16.7 billion",
+     "revenue_period": "Fiscal Q3 2026",
+     "revenue_cites": [
+      "S9"
+     ],
+     "market": "Compute supply chain",
+     "market_share": "not disclosed",
      "growth": 221,
-     "growth_basis": "reported",
-     "revenue": "$16.7 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "NVIDIA",
      "segment": "Data Center",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$107.6 billion",
+     "revenue_period": "Fiscal Q3 2027, quarter to 25 October 2026",
+     "revenue_cites": [
+      "S7"
+     ],
+     "market": "Compute supply chain",
+     "market_share": "not disclosed",
      "growth": 110,
-     "growth_basis": "reported",
-     "revenue": "$107.6 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "AMD",
      "segment": "Data Center segment",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$8.5 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S8"
+     ],
+     "market": "Compute supply chain",
+     "market_share": "not disclosed",
      "growth": 97,
-     "growth_basis": "reported",
-     "revenue": "$8.5 billion"
+     "growth_basis": "reported"
     }
    ],
    "cites": [
@@ -606,7 +650,13 @@
     "S10",
     "S11",
     "S12"
-   ]
+   ],
+   "labels": {
+    "layers": {
+     "passive": "Compute supply chain",
+     "active_system": "Model and cloud platforms"
+    }
+   }
   },
   {
    "type": "signal_velocity",
