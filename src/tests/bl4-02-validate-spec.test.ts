@@ -92,6 +92,10 @@ const MUTATIONS: Record<string, (s: Spec) => void> = {
   scaffolding_in_body: (s) => {
     s.sections[0].kicker += " (placeholder)";
   },
+  // Rulings 5 Dec 2026 (BL4-11): the same rows in another company's briefing compare against Corning.
+  comparison_excluded: (s) => {
+    (s as { company_uid: string }).company_uid = "cmp_e9a23cbc45515895";
+  },
 };
 
 describe("BL4-02 G1 validator — one mutation per rule", () => {
@@ -127,7 +131,7 @@ describe("BL4-02 G1 validator — rule details", () => {
   });
   it("a number in the Take must be sourced or derived", () => {
     const s = clone();
-    s.take.basis += " Margin could reach 31.7%.";
+    s.take.basis += " Margin could reach 63.7%.";
     expect(codes(s)).toEqual(["number_mismatch"]);
   });
   it("a derived value whose formula does not reproduce it fails", () => {
@@ -202,9 +206,9 @@ describe("BL4-02 G1 validator — rule details", () => {
     const muts: ((s: Spec) => void)[] = [
       (s) => (figure(s, "signal_velocity").rows[0].weighted = 4.45),
       (s) => (figure(s, "peers").rows[4].growth = 85.9),
-      (s) => (figure(s, "profit_pool").rows[2].value = "$1,672 million"),
+      (s) => (figure(s, "profit_pool").rows[2].value = "$3,333 million"),
       (s) => (s.unit_economics.metrics[0].value = "33.6%"),
-      (s) => (s.unit_economics.absorption[0].sales = "$2,151 million"),
+      (s) => (s.unit_economics.absorption[0].sales = "$2,191 million"),
     ];
     for (const m of muts) {
       const s = clone();

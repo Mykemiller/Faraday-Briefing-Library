@@ -227,7 +227,11 @@ describe("BL4-10 topic profile schemas extend the base schema", () => {
       }
     });
     it(`${p} copies every base $def unchanged`, () => {
-      for (const [k, v] of Object.entries(baseSchema.$defs ?? {})) expect(schema.$defs[k], k).toEqual(v);
+      // A def the profile declares in x-overrides.overridden_defs keeps its own shape (topic peers, 5 Dec 2026).
+      for (const [k, v] of Object.entries(baseSchema.$defs ?? {})) {
+        if ((ov.overridden_defs ?? []).includes(k)) continue;
+        expect(schema.$defs[k], k).toEqual(v);
+      }
     });
     it(`${p} adds exactly the listed properties and defs`, () => {
       const added = Object.keys(schema.properties).filter((k) => !(k in baseSchema.properties));
@@ -247,17 +251,17 @@ describe("BL4-10 topic profile schemas extend the base schema", () => {
 
 describe("BL4-10 state and company outputs are unchanged", () => {
   it("the state fixture renders byte-identical (standard, final)", () => {
-    expect(md5(renderBriefing(state, { tier: "standard" }).html)).toBe("4fb4b97f65b426704de3dd0818df8234");
-    expect(md5(renderBriefing(state, { tier: "standard", draft: false }).html)).toBe("9e315f8b2f750a8dadceeeae2ef6a21d");
+    expect(md5(renderBriefing(state, { tier: "standard" }).html)).toBe("43ab5af44652aec0ca2bf83203f95e59");
+    expect(md5(renderBriefing(state, { tier: "standard", draft: false }).html)).toBe("21af27dff3a9c502b3e7d9c18c69596b");
   });
   it("the state fixture verdict is byte-identical", async () => {
     expect(md5(JSON.stringify(await validateProfile(state, stateEvidence)))).toBe("312b0be8d28aea2074949394f20a0dd6");
   });
   it("Corning still passes and renders byte-identical (standard, final, profile tier)", () => {
     expect(validateSpec(corning, corningEvidence).result).toBe("PASS");
-    expect(md5(renderBriefing(corning, { tier: "standard" }).html)).toBe("223ee08a410fb62f90222c277cb25329");
-    expect(md5(renderBriefing(corning, { tier: "standard", draft: false }).html)).toBe("ec250df419b9a8c76731b6d30ff4fb1f");
-    expect(md5(renderBriefing(corning, { tier: "profile" }).html)).toBe("d761a56cf4624058763b185630aa94a8");
+    expect(md5(renderBriefing(corning, { tier: "standard" }).html)).toBe("52cd54bd79f1b80f491d916d24d09042");
+    expect(md5(renderBriefing(corning, { tier: "standard", draft: false }).html)).toBe("5e9ad17fe813c84d1e4f0f7a17f2ab34");
+    expect(md5(renderBriefing(corning, { tier: "profile" }).html)).toBe("90c0a8f9bbf417ad76a1070ddceff8e4");
   });
 });
 

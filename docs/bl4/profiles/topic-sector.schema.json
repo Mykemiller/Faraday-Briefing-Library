@@ -492,8 +492,11 @@
       "properties": {
         "layers": {
           "type": "object",
-          "additionalProperties": false,
-          "description": "Layer headings (peers groups, profit pool tooltips). Defaults: Passive layer / Active / system layer / Compute.",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Layer headings keyed by the layer label used in the rows (peers groups, profit pool tooltips). Any key is allowed; passive / active_system / compute default to Passive layer / Active / system layer / Compute, and other layers show their own label.",
           "properties": {
             "passive": {
               "type": "string",
@@ -512,7 +515,7 @@
         "shift": {
           "type": "string",
           "minLength": 1,
-          "description": "Name of the architecture shift that profit_pool cpo_effect describes, e.g. \"Co-packaged optics\". Default: Architecture shift."
+          "description": "Name of the architecture shift that profit_pool shift_effect describes, e.g. \"Co-packaged optics\". Default: Architecture shift."
         },
         "funding": {
           "type": "string",
@@ -663,17 +666,12 @@
         "item",
         "value",
         "unit",
-        "kind",
-        "cpo_effect"
+        "kind"
       ],
       "properties": {
         "layer": {
           "type": "string",
-          "enum": [
-            "passive",
-            "active_system",
-            "compute"
-          ]
+          "minLength": 1
         },
         "item": {
           "type": "string",
@@ -697,9 +695,14 @@
           ]
         },
         "cpo_effect": {
+          "type": "string",
+          "description": "Alias of shift_effect (specs written before 5 Dec 2026)."
+        },
+        "shift_effect": {
           "type": "string"
         }
-      }
+      },
+      "description": "One profit pool row. layer is a free label (a standard profit pool needs at least 2 distinct layers). shift_effect describes the effect of the architecture shift named in labels.shift; cpo_effect is the stored alias and stays valid."
     },
     "source_kind": {
       "type": "string",
@@ -958,7 +961,11 @@
       "company_entry",
       "capital_flows_row",
       "market_size_row"
-    ]
+    ],
+    "overridden_defs": [
+      "peers_row"
+    ],
+    "overridden_defs_reason": "Topic profiles list the companies in a domain, not a subject's comparatives, so they keep the pre-5-December peers row (growth-based). The company peers contract of 5 Dec 2026 (3 to 6 comparatives with cited revenue and market share) applies to company briefings only."
   },
   "x-render": {
     "type_label": "Sector Briefing",
