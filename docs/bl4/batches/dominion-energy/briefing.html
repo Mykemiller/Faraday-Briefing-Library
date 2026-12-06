@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dominion Energy: the utility behind Loudoun County, sold mid-build · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Dominion Energy: the utility behind Loudoun County, sold mid-build</h1>
+    <p class="csub">High-load revenue up 64.8% in nine months, a 70 GW queue and a $64.7 billion plan, with a NextEra all-stock combination awaiting state approval.</p>
+    <p class="punch">Northern Virginia&#39;s data centers now drive nearly a fifth of Dominion&#39;s Virginia revenue, but the price of the NextEra sale, and who pays for the build, now sits with regulators who want large loads to carry the cost.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>5 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-05</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Dominion Energy</p>
+  <p class="thesis">Dominion Energy is the utility serving Northern Virginia&#39;s data-center cluster, and that demand now shows in its accounts: high-load revenue rose 64.8% in nine months, data centers took 28% of Virginia Power&#39;s 2025 sales, and a $64.7 billion capital plan follows. But Dominion is being sold to NextEra for 0.8138 shares apiece, and operating cash after dividends covers only 34.1% of spending, so regulators and debt markets, more than demand, now set its value.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-05 · 21 sources: 17 primary, 4 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$2,156 million</b><span>High-load (data-center class) revenue, first nine months of 2026, up 64.8% from $1,308 million <sup class="c"><a href="#s5">S5</a></sup></span></div>
+  <div class="tile"><b>28%</b><span>Data centers&#39; share of Virginia Power electricity sales in 2025, up from 26% in 2024 <sup class="c"><a href="#s6">S6</a></sup></span></div>
+  <div class="tile"><b>$64.7 billion</b><span>Capital plan for 2026 through 2030; Dominion Energy Virginia accounts for $55.8 billion <sup class="c"><a href="#s6">S6</a></sup></span></div>
+  <div class="tile"><b>0.8138</b><span>NextEra shares per Dominion share in the pending all-stock combination, about 25.5% of the combined company <sup class="c"><a href="#s7">S7</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book: contracted data-center demand</span>Northern Virginia&#39;s data centers are now Dominion&#39;s growth engine: the high-load customer class billed 64.8% more in nine months, and a queue of roughly 70 GW sits behind it.</h2>
+  <p>Dominion&#39;s demand evidence sits in one revenue line. Virginia Power reports a high-load class: customers in Virginia, including certain data centers, with actual or anticipated forecast demand of 25 MW or higher and an annual load factor of 75% or higher. That class billed $706 million in the third quarter of 2026, against $503 million a year earlier, a 40.4% rise, and $2,156 million in the first nine months against $1,308 million, up 64.8%. It is now 19.0% of Virginia Power&#39;s nine-month revenue and 14.3% of Dominion&#39;s. On the annual measure, data centers took 28% of Virginia Power&#39;s electricity sales in 2025, up from 26% in 2024, and PJM projects 5.4% average peak annual load growth over the next ten years for the zone Dominion serves. <sup class="c"><a href="#s5">S5</a> <a href="#s6">S6</a></sup></p>
+  <p>The queue behind that line is far larger than the system that must serve it. In a filing with the Virginia State Corporation Commission reported by DCD in February 2026, Dominion disclosed roughly 70 GW of large-load delivery points in its interconnection queue, nearly three times its January 2025 system peak of 24.7 GW; about 25 GW had connection dates through 2031 and another 45 GW were still under study. A secondary tally put contracted data-center capacity at 47.1 GW in October 2025, up from about 40 GW early that year. These are queue positions and contract stages, not take-or-pay volumes, and no source gives a minimum purchase for any of them. Dominion&#39;s own filings describe the protections instead: deposits for long lead-time equipment, reimbursement clauses for cancelled projects and, from January 2027 under the 2025 Biennial Review order, a 14-year contract with collateral and demand minimums for distribution, transmission and generation revenues for high-load customers at connection. <sup class="c"><a href="#s18">S18</a> <a href="#s21">S21</a> <a href="#s6">S6</a></sup></p>
+  <p>The second story is ownership. On May 18, 2026, NextEra Energy and Dominion agreed to combine in an all-stock transaction: Dominion holders receive 0.8138 NextEra shares for each share, leaving them about 25.5% of a company that would own 110 gigawatts of generation, serve about 10 million customer accounts and count more than 130 GW of large-load opportunities in its pipeline. The merger agreement adds an aggregate $360 million cash component. Dominion shareholders approved the deal on September 3, 2026, with 671,317,253 votes for and 8,566,156 against, and the Hart-Scott-Rodino waiting period expired on November 18, 2026. Approvals from FERC, the Nuclear Regulatory Commission and the Virginia, North Carolina and South Carolina commissions remain, with closing expected in the second half of 2027. <sup class="c"><a href="#s7">S7</a> <a href="#s5">S5</a> <a href="#s9">S9</a> <a href="#s10">S10</a></sup></p>
+  <p>Part of the price of approval is being moved away from data centers. The July filings proposed $2.25 billion of customer rate credits over two years, about $1.78 billion of it in Virginia. In September the companies offered Virginia an alternative that extends residential credits to four years by eliminating credits for certain large-load customers and adding about $90 million of shareholder funding, alongside $100 million more for a customer assistance program and a $100 million workforce development fund. The package reaffirms support for protecting residential and business customers from costs associated with serving data centers. For a hyperscale buyer in Loudoun County the reading is plain: the merger&#39;s customer benefits are being steered away from the class that drives the build. <sup class="c"><a href="#s5">S5</a> <a href="#s8">S8</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Dominion" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Merger, rate and build milestones, 2026 to 2033</h3>
+    <p>Each row starts in the month Dominion disclosed it. Values as disclosed; none of these is a take-or-pay commitment, and no minimum purchase is published for any data-center customer.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>NextEra Energy combination agreed</td><td>2026-05</td><td>0.8138 NextEra shares per Dominion share</td><td>2026-05</td><td>2027-11</td><td>Dominion holders about 25.5% of the combined company; outside date November 2027, extendable to August 2028</td></tr><tr><td>Virginia benefits proposal</td><td>2026-09</td><td>$2.25 billion of rate credits</td><td></td><td></td><td>About $1.78 billion in Virginia; residential credits extended to four years by eliminating credits for certain large-load customers</td></tr><tr><td>Dominion shareholder approval</td><td>2026-09</td><td>98.4% of votes cast in favour</td><td></td><td></td><td>671,317,253 for, 8,566,156 against, 2,185,104 abstained</td></tr><tr><td>Hart-Scott-Rodino waiting period expired</td><td>2026-11</td><td>Antitrust clearance</td><td></td><td></td><td>State commission, FERC and NRC approvals still required</td></tr><tr><td>2025 Biennial Review base rates</td><td>2026-01</td><td>$566 million increase</td><td>2026-01</td><td>2027-12</td><td>Further $210 million from January 2027; 9.80% return on equity</td></tr><tr><td>High-load connection contracts</td><td>2027-01</td><td>14-year contract term</td><td>2027-01</td><td></td><td>Collateral and demand minimums for distribution, transmission and generation revenues</td></tr><tr><td>Coastal Virginia offshore wind</td><td>2026-01</td><td>$11.7 billion, 2.6 GW</td><td>2026-01</td><td>2027-12</td><td>Final turbines expected by the end of 2027; Stonepeak holds 50%</td></tr><tr><td>Canadys station (with Santee Cooper)</td><td>2026-06</td><td>$5 billion, 2.2 GW</td><td>2026-06</td><td>2033</td><td>South Carolina approval in June 2026; in service 2033</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S7, S5, S9, S10, S6.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Third-quarter revenue rose 24.1% and operating earnings 23.7%; the nine-month line is the cleaner read, with operating earnings up 13.7% and guidance pointing to the top half of the 2026 range.</h2>
+  <p>Third-quarter 2026 operating revenue was $5,617 million against $4,527 million a year earlier, and operating earnings, the company&#39;s non-GAAP measure, were $1,139 million, or $1.28 per share, against $921 million, or $1.06. GAAP net income was $1.30 per share. Over nine months revenue rose 21.8% to $15,116 million and operating earnings 13.7% to $2,698 million, or $3.02 per share against $2.74. Dominion Energy Virginia did the work: its operating earnings rose 27.0% in the quarter to $862 million and 23.1% over nine months to $2,202 million, helped by $347 million of nine-month uplift from the 2025 Biennial Review and $275 million from rider equity returns. Management expects to finish in the top half of its 2026 range of $3.45 to $3.69 per share, against $3.42 in 2025, and keeps its 5% to 7% long-term growth guidance. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+  <p>GAAP results are noisier. Second-quarter GAAP earnings fell to $0.37 per share after an $820 million charge on nonregulated renewable natural gas facilities, and nine-month adjustments came to a $661 million pre-tax loss, including $95 million of offshore wind costs not expected to be recovered from customers and $39 million of merger costs. Revenue growth also flatters the economics. Electric fuel and other energy-related purchases rose to $4,524 million from $3,245 million over nine months, a cost line rather than a margin line; strip out fuel, purchased capacity and purchased gas and nine-month revenue rose $1,217 million, not $2,703 million. The quarterly chart below shows revenue climbing from $4,076 million in the first quarter of 2025 to $5,617 million while operating earnings swing with weather and the timing of rate changes. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Dominion" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Operating revenue&quot;,&quot;net_income&quot;:&quot;Operating earnings (non-GAAP)&quot;},&quot;margin&quot;:&quot;operating earnings margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Dominion Energy revenue and operating earnings, by quarter</h3>
+    <p>$ millions as reported in each quarter&#39;s results release. The second series is operating earnings (non-GAAP), the company&#39;s primary performance measure; GAAP net income differs by market and impairment items.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating revenue</span><span><i style="background:var(--series-b)"></i>Operating earnings (non-GAAP)</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Operating revenue</th><th class="num">Operating earnings (non-GAAP)</th><th class="num">Operating earnings margin</th></tr></thead><tbody><tr><td>Q1 2025</td><td class="num">$4,076 million</td><td class="num">$803 million</td><td class="num">19.7%</td></tr><tr><td>Q2 2025</td><td class="num">$3,810 million</td><td class="num">$649 million</td><td class="num">17.0%</td></tr><tr><td>Q3 2025</td><td class="num">$4,527 million</td><td class="num">$921 million</td><td class="num">20.3%</td></tr><tr><td>Q4 2025</td><td class="num">$4,093 million</td><td class="num">$593 million</td><td class="num">14.5%</td></tr><tr><td>Q1 2026</td><td class="num">$5,019 million</td><td class="num">$847 million</td><td class="num">16.9%</td></tr><tr><td>Q2 2026</td><td class="num">$4,480 million</td><td class="num">$712 million</td><td class="num">15.9%</td></tr><tr><td>Q3 2026</td><td class="num">$5,617 million</td><td class="num">$1,139 million</td><td class="num">20.3%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: a regulated return, financed by the market</span>Each extra dollar of net revenue earns 26.7% at the operating-earnings line, but capital spending runs at 56.7% of revenue and operating cash after dividends covers only 34.1% of it.</h2>
+  <p>On reported revenue the increment looks thin. Operating earnings rose $218 million on $1,090 million of extra third-quarter revenue, a 20.0% incremental margin, and $325 million on $2,703 million over nine months, 12.0%. Measured on revenue net of fuel, purchased capacity and purchased gas, the nine-month increment is 26.7% and the third-quarter increment 29.3%, which is the better guide to what a new data-center customer is worth to the utility. The blended operating-earnings margin was 20.3% in both third quarters and slipped to 17.8% over nine months from 19.1%, because the fuel line grew faster than everything else. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Capital intensity is the binding constraint. Plant construction and other property additions were $8,576 million in nine months, 56.7% of revenue, against 74.6% a year earlier, when spending was higher at $9,255 million and revenue lower. Net cash from operations was $4,688 million and common dividends $1,761 million, so operating cash after dividends covered 34.1% of the spend and left a gap of $5,649 million. Long-term debt issuance of $6,725 million filled most of it, with $506 million of contributions from Stonepeak, the 50% partner in the offshore wind project, worth 5.9% of spending. The plan only grows: $64.7 billion for 2026 through 2030, of which Dominion Energy Virginia is $55.8 billion, rising from $9.6 billion in 2026 to $13.7 billion in 2029. Dominion expects to issue $6.0 billion to $9.5 billion of long-term debt in 2026 and about $1.6 billion to $1.8 billion of equity through at-the-market programs. <sup class="c"><a href="#s5">S5</a> <a href="#s6">S6</a> <a href="#s1">S1</a></sup></p>
+  <p>The return on the increment is the weak point, and it is slow by design. Nine-month operating earnings rose $325 million against $8,576 million of nine-month spending: about 3.8% on a same-period basis, or about 5.1% annualised, after tax and with much of the spend not yet in rates (both estimates). The Virginia commission authorized a 9.80% return on equity for riders and for measuring base-rate earnings in the next review; that is an allowed return on the equity share of rate base, not a cost of capital, so this briefing makes no accretion claim. Recovery arrives in steps: the 2025 Biennial Review granted a $566 million base rate increase in January 2026 and adds $210 million in January 2027. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Customer funding, in the strict sense of cash, is not visible: the cash flow statement shows no contributions from data-center customers toward construction in the period. What Dominion has is risk transfer through contract terms, the deposits, reimbursement clauses and, from January 2027, the 14-year minimum-demand contract. Peers are moving the same way and further: AEP says it expects up to $21 billion of fixed cost offsets for residential customers from large load contracts. <sup class="c"><a href="#s5">S5</a> <a href="#s6">S6</a> <a href="#s14">S14</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Dominion" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Operating cash after dividends, plus partner cash&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Operating earnings&quot;},&quot;margin&quot;:&quot;operating earnings margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Left: operating-earnings margin on the base, on the increment and blended, first nine months. Centre: nine-month capital spending against operating cash flow left after dividends and Stonepeak&#39;s contributions. Right: operating earnings (in the net income column) under three stress cases (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental operating-earnings margin, nine months 2026 against 2025, on reported revenue <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">12.0%</td><td>(2,698 - 2,373) / (15,116 - 12,413)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental operating-earnings margin, Q3 2026 against Q3 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">20.0%</td><td>(1,139 - 921) / (5,617 - 4,527)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental margin on revenue net of fuel, purchased capacity and purchased gas, nine months <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">26.7%</td><td>(2,698 - 2,373) / ((15,116 - 4,524 - 255 - 236) - (12,413 - 3,245 - 63 - 221))</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Plant construction and other property additions to revenue, nine months 2026 <sup class="c"><a href="#s5">S5</a> <a href="#s1">S1</a></sup></td><td class="num">56.7%</td><td>8,576 / 15,116; it was 74.6% in 2025 (9,255 / 12,413)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to operating cash flow, nine months 2026 <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">1.83 times</td><td>8,576 / 4,688</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental after-tax return on capital spending, nine months 2026 <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">3.8% est.</td><td>(2,698 - 2,373) / 8,576; nine-month gain in operating earnings over nine-month capital spending, same-period basis, with much of the spend not yet in rates</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>The same, annualised <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">5.1% est.</td><td>(2,698 - 2,373) x 4/3 / 8,576</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Return on equity authorized by the Virginia commission for riders and the next review <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">9.80%</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Stonepeak contributions as a share of nine-month capital spending <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">5.9%</td><td>506 / 8,576</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>High-load contract term with collateral and demand minimums, from January 2027 <sup class="c"><a href="#s6">S6</a></sup></td><td class="num">14-year</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Operating cash flow after dividends over capital spending, nine months 2026 <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">34.1%</td><td>(4,688 - 1,761) / 8,576</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Revenue</th><th class="num">Operating earnings</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Nine months 2025, base</td><td class="num">19.1%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Increment on reported revenue</td><td class="num">12.0%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Increment on revenue net of fuel and purchased energy</td><td class="num">26.7%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Nine months 2026, blended</td><td class="num">17.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Capital spending, nine months 2026</td><td class="num">$8,576 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Operating cash flow after dividends, nine months 2026</td><td class="num">$2,927 million</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Stonepeak contributions to the offshore wind partnership</td><td class="num">$506 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Nine months 2026, actual</td><td class="num">17.8%</td><td class="num">$15,116 million</td><td class="num">$2,698 million</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>High-load revenue -20% against nine months 2026, lost at the 12.0% incremental margin</td><td class="num">18.0% (est.)</td><td class="num">$14,684.8 million</td><td class="num">$2,646.3 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>High-load revenue -20% against nine months 2026, costs held fixed</td><td class="num">15.4% (est.)</td><td class="num">$14,684.8 million</td><td class="num">$2,266.8 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Interest and related charges +10% against nine months 2026, no tax shield</td><td class="num">16.7% (est.)</td><td class="num">$15,116 million</td><td class="num">$2,524.1 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5. Method: Operating earnings (non-GAAP) and revenue from the third-quarter 2026 release; plant construction and other property additions, operating cash flow, dividends and Stonepeak contributions from the third-quarter 2026 cash flow statement. Absorption removes 20% of nine-month high-load revenue at the 12.0% incremental margin or with costs held fixed, or raises nine-month interest and related charges by 10% with no tax shield.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On the evidence the build earns its return through rate base, not through cash, and not yet at the allowed rate.</b> Operating cash after dividends covers 34.1% of capital spending, and the nine-month return on that spending is about 3.8% (estimate) against a 9.80% allowed return on equity. No cost of capital appears in the sources, so this briefing makes no accretion claim. The proof would be high-load revenue continuing to outgrow total revenue after the 14-year contracts begin in January 2027, with the next biennial review keeping the allowed return near 9.80%. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a> <a href="#s6">S6</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain: where Dominion plays</span>Dominion owns the transmission, substations and most of the generation that feed Loudoun County; the data centers own everything behind the meter.</h2>
+  <p>At the end of 2025 Dominion owned about 30.7 GW of generating capacity, 10,800 miles of transmission and 80,400 miles of distribution lines, serving about 4.1 million customers, and expected about 95% of earnings from state-regulated utilities. The build list is long. The 2.6 GW Coastal Virginia offshore wind project, estimated at $11.7 billion, is due to finish installing turbines by the end of 2027; the Chesterfield plant would add 944 MW of gas peaking capacity; and the 2.2 GW Canadys station in South Carolina, owned with Santee Cooper, carries an estimated $5 billion cost and a 2033 in-service date. <sup class="c"><a href="#s6">S6</a> <a href="#s5">S5</a></sup></p>
+  <p>Transmission is where Loudoun County&#39;s constraint shows. In February 2026 PJM approved roughly $11.8 billion of transmission and reliability projects, the largest share, roughly $4.8 billion, targeting southern Virginia to deliver 3,000 MW into Loudoun County, with many projects in service by 2031 and 2032. Who pays is contested: a Virginia commission attorney argued that there remains a glaring cross-class subsidization occurring to the benefit of new large-load customers, whatever cost allocation method is chosen. <sup class="c"><a href="#s19">S19</a> <a href="#s20">S20</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Dominion" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Dominion plays on a data center campus</h3>
+    <p>Dominion delivers power to the campus fence and builds the generation behind it; the halls, electrical rooms, cooling and compute belong to its data-center customers.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Dominion Energy plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Dominion Energy plays</h4><ol><li><span class="tag c">1</span><span><b>Transmission and substations.</b> 10,800 miles of transmission; PJM projects worth roughly $4.8 billion to deliver 3,000 MW into Loudoun County.</span></li><li><span class="tag c">2</span><span><b>Generation.</b> About 30.7 GW owned; 2.6 GW offshore wind and 944 MW of gas peaking under way.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Data-center developers.</b> Roughly 70 GW of large-load delivery points in the queue; about 25 GW with connection dates through 2031.</span></li><li><span class="tag e">B</span><span><b>Customer electrical rooms.</b> Behind the meter; the high-load class is customers with 25 MW or higher forecast demand.</span></li><li><span class="tag e">C</span><span><b>Cooling plant.</b> Owned by the customer; it shapes the 75% or higher annual load factor that defines the class.</span></li><li><span class="tag e">D</span><span><b>Hyperscale and AI tenants.</b> The end buyers whose demand fills the queue; Dominion does not own compute.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Transmission and substations</td><td>plays</td><td>10,800 miles of transmission; PJM projects worth roughly $4.8 billion to deliver 3,000 MW into Loudoun County.</td></tr><tr><td>Generation</td><td>plays</td><td>About 30.7 GW owned; 2.6 GW offshore wind and 944 MW of gas peaking under way.</td></tr><tr><td>Data-center developers</td><td>adjacent</td><td>Roughly 70 GW of large-load delivery points in the queue; about 25 GW with connection dates through 2031.</td></tr><tr><td>Customer electrical rooms</td><td>adjacent</td><td>Behind the meter; the high-load class is customers with 25 MW or higher forecast demand.</td></tr><tr><td>Cooling plant</td><td>adjacent</td><td>Owned by the customer; it shapes the 75% or higher annual load factor that defines the class.</td></tr><tr><td>Hyperscale and AI tenants</td><td>adjacent</td><td>The end buyers whose demand fills the queue; Dominion does not own compute.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S5, S6, S19, S18.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: what each layer earns</h3>
+  <p>The data-center wallet splits by who carries the capital. A delivery-focused utility such as Exelon, whose ComEd, PECO, BGE and PHI utilities reported third-quarter revenue of $7,319 million, earns on wires. Integrated utilities carry the generation as well, and that is where Dominion sits: its high-load class billed $706 million in the quarter, and Dominion Energy Virginia earned $862 million of operating earnings. Data-center operators&#39; revenue and margin per megawatt are not sized, because no source here gives them, and neither is Dominion&#39;s revenue per contracted megawatt; the inputs missing are contracted megawatts served and billed demand. The shift that matters is the large-load tariff: 14-year terms with collateral and demand minimums move stranded-asset risk from household bills to the data-center customer. <sup class="c"><a href="#s16">S16</a> <a href="#s5">S5</a> <a href="#s1">S1</a> <a href="#s6">S6</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Dominion" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Delivery-focused utilities&quot;,&quot;active_system&quot;:&quot;Integrated utilities with generation&quot;,&quot;compute&quot;:&quot;Data-center customers&quot;},&quot;shift&quot;:&quot;Large-load tariffs&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:&quot;GW per unit&quot;}' data-pool-left="0,1,2" data-pool-right="4,5,6">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the data-center power wallet sits, and what large-load tariffs change</h3>
+    <p>Latest reported quarter, USD revenue or operating earnings; queue figures in GW from a DCD report of Dominion&#39;s February 2026 filing. In this briefing the passive layer is delivery-focused utilities, active/system is integrated utilities that also build generation, and compute is the data-center customer. Operator revenue per megawatt and Dominion&#39;s revenue per contracted megawatt are not sized: no source gives contracted megawatts served or billed demand.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind e">Company estimate</span><b>up to $21 billion (company est.)</b><span class="it">AEP fixed cost offsets for residential customers from large load contracts · Active / system</span><span class="cpo"><b style="display:inline;font:600 12.5px var(--sans)">Large-load tariffs:</b> Large-load contracts carry fixed costs that households would otherwise pay</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Operator revenue or margin per megawatt: Missing inputs: contracted megawatts served and billed demand</span></div></div><ul class="cpo-key"><li><b>Dominion high-load class, third-quarter revenue.</b> Large-load tariffs: From January 2027 a 14-year contract with collateral and demand minimums at connection</li><li><b>Queue still under study.</b> Large-load tariffs: Minimum-demand terms test which requests are firm</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Large-load tariffs effect</th></tr></thead><tbody><tr><td>Passive</td><td>Exelon utilities, third-quarter revenue</td><td class="num">$7,319 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Dominion high-load class, third-quarter revenue</td><td class="num">$706 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>From January 2027 a 14-year contract with collateral and demand minimums at connection</td></tr><tr><td>Active / system</td><td>Dominion Energy Virginia, third-quarter operating earnings</td><td class="num">$862 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>AEP fixed cost offsets for residential customers from large load contracts</td><td class="num">up to $21 billion (company est.)</td><td>USD</td><td><span class="kind e">Company estimate</span></td><td>Large-load contracts carry fixed costs that households would otherwise pay</td></tr><tr><td>Compute</td><td>Large-load delivery points in Dominion&#39;s queue</td><td class="num">roughly 70 GW</td><td>GW</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Queue with connection dates through 2031</td><td class="num">about 25 GW</td><td>GW</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Queue still under study</td><td class="num">45 GW</td><td>GW</td><td><span class="kind r">Reported</span></td><td>Minimum-demand terms test which requests are firm</td></tr><tr><td>Compute</td><td>Operator revenue or margin per megawatt</td><td class="num">Missing inputs: contracted megawatts served and billed demand</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S16, S5, S1, S14, S18, S6. Method: Revenue and operating earnings from each company&#39;s third-quarter 2026 filing; AEP&#39;s offset is its own expectation.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Grouped by layer, Dominion grew third-quarter revenue fastest of the seven at 24.1%, ahead of Entergy at 14.5%, AEP at 13.7%, Southern at 13.0%, Exelon at 9.2%, Duke at 6.6% and NextEra at 1.56%. Reported revenue includes fuel, so this overstates Dominion&#39;s lead in margin terms. The capital race is the better comparison: AEP announced a $100 billion five-year plan with 13%+ rate base growth, Duke is adding 16 gigawatts of capacity by 2031, NextEra Energy Resources holds a backlog of about 36.7 gigawatts, and Entergy Arkansas expanded its service agreement with Google. Dominion&#39;s $64.7 billion plan is large against its revenue base but smaller than AEP&#39;s. No source in this briefing states market shares, so the comparison stays on revenue growth. <sup class="c"><a href="#s1">S1</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s13">S13</a> <a href="#s14">S14</a> <a href="#s15">S15</a> <a href="#s16">S16</a> <a href="#s6">S6</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Dominion" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Delivery-focused utilities&quot;,&quot;active_system&quot;:&quot;Integrated utilities with generation&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:9.2,&quot;active_system&quot;:13.4}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer: third-quarter 2026 revenue growth</h3>
+    <p>Third quarter of 2026 against the third quarter of 2025, operating revenue in reporting currency. Layers: passive here means a delivery-focused utility; active/system means integrated utilities that also own generation. Reported revenue includes fuel and purchased power, and NextEra includes its competitive generation arm, so the comparison is not like for like.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Dominion Energy</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 9.2% · Active / system 13.4%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Active / system</td><td>Dominion Energy</td><td>Company</td><td>$5,617 million</td><td>USD</td><td class="num">24.1%</td><td>reported</td><td>High-load class up 40.4%</td></tr><tr><td>Active / system</td><td>Entergy</td><td>Company</td><td>$4,365,168 thousand</td><td>USD</td><td class="num">14.5%</td><td>reported</td><td>Expanded Google service agreement in Arkansas</td></tr><tr><td>Active / system</td><td>American Electric Power</td><td>Company</td><td>$6,832 million</td><td>USD</td><td class="num">13.7%</td><td>reported</td><td>$100 billion five-year capital plan</td></tr><tr><td>Active / system</td><td>Southern Company</td><td>Company</td><td>$8,843 million</td><td>USD</td><td class="num">13%</td><td>reported</td><td>Reported increase</td></tr><tr><td>Active / system</td><td>Duke Energy</td><td>Company</td><td>$9,104 million</td><td>USD</td><td class="num">6.6%</td><td>reported</td><td>16 gigawatts of new capacity by 2031</td></tr><tr><td>Active / system</td><td>NextEra Energy</td><td>Company</td><td>$8,090 million</td><td>USD</td><td class="num">1.56%</td><td>reported</td><td>Includes competitive generation; backlog about 36.7 gigawatts</td></tr><tr><td>Passive</td><td>Exelon</td><td>Company</td><td>$7,319 million</td><td>USD</td><td class="num">9.2%</td><td>reported</td><td>Delivery utilities ComEd, PECO, BGE and PHI</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S11, S12, S13, S14, S15, S16. Method: Growth derived from each company&#39;s income statement except Southern, which reports 13.0%; Entergy&#39;s statement is in thousands of dollars.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage of Dominion rose from a handful of headlines a month to 85 in October, driven by the merger and data-center load; market commentary stayed a minor share.</h2>
+  <p>Faraday&#39;s weighted signal counts distinct headlines about Dominion and weights them by source tier. From January to November 2026 the pack holds 401 distinct headlines: 23 from issuers, filings or regulators, 310 from named trade and business publishers and 68 from aggregators and stock-commentary sites. The weighted total rose from 3.4 in January to 21.6 in May, when the NextEra combination was announced, then to 41.8 in July with the regulatory filings and 44.1 in October with third-quarter results. Operating themes dominate: in October they scored 35.05 against 6.4 for market commentary, and market commentary never exceeded 6.4 in any month. <sup class="c"><a href="#s17">S17</a></sup></p>
+  <p>The market&#39;s read and the operating record diverge in emphasis rather than direction. Commentary centres on the deal and on whether data centers pay their way; the record shows Dominion Energy Virginia earnings rising 23.1% over nine months and guidance pointing to the top half of the range. Because the exchange ratio is fixed at 0.8138, Dominion&#39;s equity now trades largely as a claim on NextEra, so its own operating news moves the price less than the approval timetable does. <sup class="c"><a href="#s17">S17</a> <a href="#s1">S1</a> <a href="#s7">S7</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Dominion" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">5</td><td class="num">3.4</td><td class="num">2.8</td><td class="num">0</td><td class="num">0.6</td><td></td></tr><tr><td>2026-02</td><td class="num">6</td><td class="num">4</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td></td></tr><tr><td>2026-03</td><td class="num">5</td><td class="num">3.4</td><td class="num">3.4</td><td class="num">0</td><td class="num">0</td><td></td></tr><tr><td>2026-04</td><td class="num">6</td><td class="num">5.2</td><td class="num">4.2</td><td class="num">0</td><td class="num">1</td><td></td></tr><tr><td>2026-05</td><td class="num">37</td><td class="num">21.6</td><td class="num">16.5</td><td class="num">4.1</td><td class="num">1</td><td></td></tr><tr><td>2026-06</td><td class="num">11</td><td class="num">6.35</td><td class="num">5.5</td><td class="num">0.85</td><td class="num">0</td><td></td></tr><tr><td>2026-07</td><td class="num">68</td><td class="num">41.8</td><td class="num">36.85</td><td class="num">3.15</td><td class="num">1.8</td><td></td></tr><tr><td>2026-08</td><td class="num">62</td><td class="num">34.8</td><td class="num">27.55</td><td class="num">6.05</td><td class="num">1.2</td><td></td></tr><tr><td>2026-09</td><td class="num">47</td><td class="num">26.2</td><td class="num">18.9</td><td class="num">4.5</td><td class="num">2.8</td><td></td></tr><tr><td>2026-10</td><td class="num">85</td><td class="num">44.1</td><td class="num">35.05</td><td class="num">6.4</td><td class="num">2.65</td><td></td></tr><tr><td>2026-11</td><td class="num">69</td><td class="num">35.15</td><td class="num">24.1</td><td class="num">5.65</td><td class="num">5.4</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S17. Method: Each distinct headline is weighted by source tier: issuer or partner release, SEC or regulatory filing, or newswire 1.0; named trade or business publisher 0.6; social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (load, capacity, contracts, rates, regulation, the merger, results), market commentary (share price, ratings, analysts, dividends, offerings) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Data-center load stalls in the queue.</b> If hyperscale demand slows or moves to self-built power, Dominion keeps a capital plan sized for a queue that does not convert. Our estimate: removing 20% of nine-month high-load revenue at the 12.0% incremental margin would cut nine-month operating earnings from $2,698 million to about $2,646.3 million; if the costs behind that revenue stayed, the figure would be about $2,266.8 million and the margin 15.4%.</p>
+  <p><b>Regulators reshape or stall the merger.</b> The combination needs Virginia, North Carolina, South Carolina, FERC and the Nuclear Regulatory Commission. If the Virginia commission demands more than the $2.25 billion of credits, or the deal misses the November 2027 outside date, extendable to August 2028, Dominion reverts to a standalone story of 5% to 7% growth with a capital plan it must finance alone.</p>
+  <p><b>Financing costs rise faster than rates.</b> Interest and related charges were $1,739 million over nine months and the long-term debt programme runs at $6.0 billion to $9.5 billion this year. Our estimate: charges 10% higher, with no tax shield, would cut nine-month operating earnings to about $2,524.1 million and the margin to 16.7%, before any rate relief.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Dominion is the most direct regulated exposure to Northern Virginia&#39;s data-center build, but its value is now set by the NextEra exchange ratio and by Virginia regulators: high-load revenue is compounding fast, while operating cash after dividends covering 34.1% of capital spending makes rate recovery and market funding the whole case.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>From January 2027 a new Dominion connection means a 14-year contract with collateral and demand minimums covering distribution, transmission and generation revenues, and the merger proposal removes rate credits for certain large-load customers. Budget for take-or-pay-like exposure, and treat the roughly 25 GW with connection dates through 2031 as the realistic near-term window. <sup class="c"><a href="#s6">S6</a> <a href="#s5">S5</a> <a href="#s18">S18</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>Dominion holders own a claim on NextEra at 0.8138 shares each, about 25.5% of the combined company, with 9%+ adjusted earnings per share growth expectations through 2032 against Dominion&#39;s standalone 5% to 7%. The standalone case rests on 2026 operating earnings landing in the top half of $3.45 to $3.69 and on a 9.80% allowed return while capital spending runs at 56.7% of revenue. <sup class="c"><a href="#s7">S7</a> <a href="#s4">S4</a> <a href="#s1">S1</a> <a href="#s5">S5</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Competing utilities and generation developers should read Dominion&#39;s queue as spill-over demand: about 45 GW of large-load requests are still under study, more than the 30.7 GW Dominion owns. AEP&#39;s $100 billion plan and Duke&#39;s 16 gigawatts of new capacity show peers racing to sign the same hyperscale buyers on large-load terms of their own. <sup class="c"><a href="#s18">S18</a> <a href="#s6">S6</a> <a href="#s14">S14</a> <a href="#s13">S13</a></sup></p></div>
+  </div>
+  <p class="basis col">High-load revenue of $2,156 million in nine months, up 64.8%; data centers at 28% of Virginia Power&#39;s 2025 electricity sales; a $64.7 billion capital plan for 2026 to 2030; nine-month capital spending of $8,576 million against $4,688 million of operating cash flow; the combination approved by shareholders and cleared under Hart-Scott-Rodino, with regulatory approvals pending. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">January 2027, new high-load contract terms and rate step</span><div><b>Virginia Power begins requiring a 14-year contract, collateral and demand minimums from high-load customers at connection, and the further $210 million base rate increase takes effect.</b> Watch whether queue requests are withdrawn. <sup class="c"><a href="#s6">S6</a> <a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">Late February 2027, fourth-quarter 2026 results (est.)</span><div>Whether 2026 operating earnings per share land in the top half of the $3.45 to $3.69 range, and whether high-load revenue keeps growing faster than total revenue. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">Mid-2027, Virginia commission ruling on the merger (est.)</span><div>Whether the commission accepts four-year residential credits funded partly by eliminating credits for certain large-load customers, or attaches conditions that change the economics. <sup class="c"><a href="#s5">S5</a> <a href="#s8">S8</a></sup></div></li>
+    <li><span class="when">November 2027, merger outside date (est.)</span><div><b>If the combination has not closed, either party may terminate, subject to extension to August 2028.</b> The offshore wind project&#39;s final turbines are due by the end of 2027. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/715957/000119312526439883/d-ex99.htm">Dominion Energy third-quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-10-30</td><td><span class="tier v">VRF</span></td><td>Third-quarter and nine-month results, income statement, segment operating earnings, guidance, quarterly operating earnings 2025-2026</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/715957/000119312526326812/d-ex99.htm">Dominion Energy second-quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-07-31</td><td><span class="tier v">VRF</span></td><td>Second-quarter revenue and GAAP earnings</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/715957/000119312526199099/d-ex99.htm">Dominion Energy first-quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-05-01</td><td><span class="tier v">VRF</span></td><td>First-quarter revenue</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/715957/000119312526062432/d-ex99.htm">Dominion Energy 2025 financial results release (Form 8-K exhibit 99)</a></td><td>2026-02-23</td><td><span class="tier v">VRF</span></td><td>Fourth-quarter 2025 revenue, 2025 operating earnings, 2026 guidance and long-term growth rate</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/715957/000119312526440697/d-20260930.htm">Dominion Energy quarterly report for the period ended September 30, 2026 (Form 10-Q)</a></td><td>2026-10-30</td><td><span class="tier v">VRF</span></td><td>Cash flow statement, high-load revenue, merger terms and filings, biennial review, offshore wind cost, Canadys, debt issuance</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/715957/000119312526063120/d-20251231.htm">Dominion Energy annual report for 2025 (Form 10-K)</a></td><td>2026-02-23</td><td><span class="tier v">VRF</span></td><td>Data-center share of sales, high-load contract terms, 2026-2030 capital plan, asset base, equity issuance</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/715957/000119312526227930/d158175dex991.htm">NextEra Energy and Dominion Energy to combine (Form 8-K exhibit 99.1)</a></td><td>2026-05-18</td><td><span class="tier v">VRF</span></td><td>Merger terms, combined company scale, growth expectations</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/715957/000119312526390654/d107020dex991.htm">NextEra Energy and Dominion Energy Virginia benefits package (Form 8-K exhibit 99.1)</a></td><td>2026-09-14</td><td><span class="tier v">VRF</span></td><td>Virginia customer and data-center cost commitments</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/715957/000119312526381919/d323818d8k.htm">Dominion Energy special meeting results (Form 8-K, Item 5.07)</a></td><td>2026-09-03</td><td><span class="tier v">VRF</span></td><td>Shareholder vote on the merger</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/715957/000119312526469339/d173220d8k.htm">Dominion Energy Hart-Scott-Rodino waiting period expiry (Form 8-K, Item 8.01)</a></td><td>2026-11-20</td><td><span class="tier v">VRF</span></td><td>Antitrust clearance</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/753308/000075330826000077/neeq32026exhibit99.htm">NextEra Energy third-quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-10-21</td><td><span class="tier v">VRF</span></td><td>Peer revenue and backlog</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/92122/000009212226000071/ex99-pressreleaseq32026.htm">Southern Company third-quarter 2026 earnings release (Form 8-K exhibit 99)</a></td><td>2026-11-05</td><td><span class="tier v">VRF</span></td><td>Peer revenue and growth</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/1326160/000132616026000048/er-20260930xearningsreleas.htm">Duke Energy third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-05</td><td><span class="tier v">VRF</span></td><td>Peer revenue and generation build</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.sec.gov/Archives/edgar/data/4904/000000490426000069/a3q20268kpressreleaseex991.htm">AEP third-quarter 2026 earnings release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Peer revenue, capital plan, large-load cost offsets</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://www.sec.gov/Archives/edgar/data/65984/000006598426000322/earningsrelease3q26_ex991.htm">Entergy third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-02</td><td><span class="tier v">VRF</span></td><td>Peer revenue and data-center agreement</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://www.sec.gov/Archives/edgar/data/1109357/000110935726000092/exc-20261030ex991.htm">Exelon third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-30</td><td><span class="tier v">VRF</span></td><td>Peer revenue</td></tr>
+    <tr id="s17"><td>S17</td><td>Faraday evidence pack: Dominion Energy, distinct headlines per month, tier-weighted</td><td>2026-12-05</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity (counts only)</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://www.datacenterdynamics.com/en/news/dominion-files-large-load-connection-queue-plan-with-state-regulators/">DCD: Dominion files large-load connection queue plan with state regulators</a></td><td>2026-02-16</td><td><span class="tier">SRC</span></td><td>Large-load queue size and connection dates</td></tr>
+    <tr id="s19"><td>S19</td><td><a href="https://www.utilitydive.com/news/pjm-rtep-transmission-expansion-plan-dominion-nextera-exelon/812311/">Utility Dive: PJM Board approves $11.8B transmission expansion plan amid data center boom</a></td><td>2026-07-05</td><td><span class="tier">SRC</span></td><td>Transmission projects into Loudoun County</td></tr>
+    <tr id="s20"><td>S20</td><td><a href="https://www.utilitydive.com/news/virginia-scc-dominion-data-center-transmission-cost-allocation/825300/">Utility Dive: Virginia SCC weighs Dominion data center transmission cost allocation</a></td><td>2026-07-15</td><td><span class="tier">SRC</span></td><td>Cost allocation dispute</td></tr>
+    <tr id="s21"><td>S21</td><td><a href="https://enkiai.com/data-center/dominion-energys-2026-pivot-taming-data-center-demand/">EnkiAI: Dominion Energy&#39;s 2026 pivot, taming data center demand</a></td><td>2026-04-06</td><td><span class="tier">SRC</span></td><td>Contracted data-center capacity, October 2025</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>21</b><span>sources cited</span></div>
+    <div><b>17</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>401</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">24.1% = (5617 - 4527) / 4527 (inputs: 5,617 S1, 4,527 S1); 23.7% = (1139 - 921) / 921 (inputs: 1,139 S1, 921 S1); 21.8% = (15116 - 12413) / 12413 (inputs: 15,116 S1, 12,413 S1); 13.7% = (2698 - 2373) / 2373 (inputs: 2,698 S1, 2,373 S1); 40.4% = (706 - 503) / 503 (inputs: 706 S5, 503 S5); 64.8% = (2156 - 1308) / 1308 (inputs: 2,156 S5, 1,308 S5); 19.0% = 2156 / 11335 (inputs: 2,156 S5, 11,335 S5); 14.3% = 2156 / 15116 (inputs: 2,156 S5, 15,116 S5); 27.0% = (862 - 679) / 679 (inputs: 862 S1, 679 S1); 23.1% = (2202 - 1789) / 1789 (inputs: 2,202 S1, 1,789 S1); 20.0% = (1139 - 921) / (5617 - 4527) (inputs: 1,139 S1, 921 S1, 5,617 S1, 4,527 S1); 12.0% = (2698 - 2373) / (15116 - 12413) (inputs: 2,698 S1, 2,373 S1, 15,116 S1, 12,413 S1); 26.7% = (2698 - 2373) / ((15116 - 4524 - 255 - 236) - (12413 - 3245 - 63 - 221)) (inputs: 2,698 S1, 2,373 S1, 15,116 S1, 4,524 S1, 255 S1, 236 S1, 12,413 S1, 3,245 S1, 63 S1, 221 S1); 29.3% = (1139 - 921) / ((5617 - 1603 - 106 - 40) - (4527 - 1337 - 36 - 31)) (inputs: 1,139 S1, 921 S1, 5,617 S1, 1,603 S1, 106 S1, 40 S1, 4,527 S1, 1,337 S1, 36 S1, 31 S1); $1,217 million = (15116 - 4524 - 255 - 236) - (12413 - 3245 - 63 - 221) (inputs: 15,116 S1, 4,524 S1, 255 S1, 236 S1, 12,413 S1, 3,245 S1, 63 S1, 221 S1); $1,090 million = 5617 - 4527 (inputs: 5,617 S1, 4,527 S1); $2,703 million = 15116 - 12413 (inputs: 15,116 S1, 12,413 S1); 20.3% = 1139 / 5617 (inputs: 1,139 S1, 5,617 S1); 17.8% = 2698 / 15116 (inputs: 2,698 S1, 15,116 S1); 19.1% = 2373 / 12413 (inputs: 2,373 S1, 12,413 S1); 56.7% = 8576 / 15116 (inputs: 8,576 S5, 15,116 S1); 74.6% = 9255 / 12413 (inputs: 9,255 S5, 12,413 S1); $2,927 million = 4688 - 1761 (inputs: 4,688 S5, 1,761 S5); 34.1% = (4688 - 1761) / 8576 (inputs: 4,688 S5, 1,761 S5, 8,576 S5); $5,649 million = 8576 - (4688 - 1761) (inputs: 8,576 S5, 4,688 S5, 1,761 S5); 1.83 times = 8576 / 4688 (inputs: 8,576 S5, 4,688 S5); 5.9% = 506 / 8576 (inputs: 506 S5, 8,576 S5); 3.8% = (2698 - 2373) / 8576 (inputs: 2,698 S1, 2,373 S1, 8,576 S5); 5.1% = (2698 - 2373) * 4 / 3 / 8576 (inputs: 2,698 S1, 2,373 S1, 8,576 S5); 98.4% = 671317253 / (671317253 + 8566156 + 2185104) (inputs: 671,317,253 S9, 8,566,156 S9, 2,185,104 S9); $14,684.8 million = 15116 - 0.2 * 2156 (inputs: 15,116 S1, 2,156 S5); $2,646.3 million = 2698 - 0.2 * 2156 * 0.12 (inputs: 2,698 S1, 2,156 S5); 18.0% = (2698 - 0.2 * 2156 * 0.12) / (15116 - 0.2 * 2156) (inputs: 2,698 S1, 2,156 S5, 15,116 S1); $2,266.8 million = 2698 - 0.2 * 2156 (inputs: 2,698 S1, 2,156 S5); 15.4% = (2698 - 0.2 * 2156) / (15116 - 0.2 * 2156) (inputs: 2,698 S1, 2,156 S5, 15,116 S1); $2,524.1 million = 2698 - 0.1 * 1739 (inputs: 2,698 S1, 1,739 S1); 16.7% = (2698 - 0.1 * 1739) / 15116 (inputs: 2,698 S1, 1,739 S1, 15,116 S1); 1.56% = (8090 - 7966) / 7966 (inputs: 8,090 S11, 7,966 S11); 6.6% = (9104 - 8542) / 8542 (inputs: 9,104 S13, 8,542 S13); 13.7% = (6832 - 6011) / 6011 (inputs: 6,832 S14, 6,011 S14); 14.5% = (4365168 - 3812019) / 3812019 (inputs: 4,365,168 S15, 3,812,019 S15); 9.2% = (7319 - 6705) / 6705 (inputs: 7,319 S16, 6,705 S16); $5,617 million = 5617 (inputs: 5,617 S1); $4,527 million = 4527 (inputs: 4,527 S1); $1,139 million = 1139 (inputs: 1,139 S1); $921 million = 921 (inputs: 921 S1); $15,116 million = 15116 (inputs: 15,116 S1); $12,413 million = 12413 (inputs: 12,413 S1); $2,698 million = 2698 (inputs: 2,698 S1); $2,373 million = 2373 (inputs: 2,373 S1); $862 million = 862 (inputs: 862 S1); $2,202 million = 2202 (inputs: 2,202 S1); $347 million = 347 (inputs: 347 S1); $275 million = 275 (inputs: 275 S1); $39 million = 39 (inputs: 39 S1); $4,524 million = 4524 (inputs: 4,524 S1); $3,245 million = 3245 (inputs: 3,245 S1); $218 million = 218 (inputs: 218 S1); $325 million = 325 (inputs: 325 S1); $1,739 million = 1739 (inputs: 1,739 S1); $5,019 million = 5019 (inputs: 5,019 S3); $4,076 million = 4076 (inputs: 4,076 S3); $4,480 million = 4480 (inputs: 4,480 S2); $3,810 million = 3810 (inputs: 3,810 S2); $4,093 million = 4093 (inputs: 4,093 S4); $803 million = 803 (inputs: 803 S1); $649 million = 649 (inputs: 649 S1); $593 million = 593 (inputs: 593 S1); $847 million = 847 (inputs: 847 S1); $712 million = 712 (inputs: 712 S1); $8,576 million = 8576 (inputs: 8,576 S5); $9,255 million = 9255 (inputs: 9,255 S5); $4,688 million = 4688 (inputs: 4,688 S5); $1,761 million = 1761 (inputs: 1,761 S5); $6,725 million = 6725 (inputs: 6,725 S5); $506 million = 506 (inputs: 506 S5); $246 million = 246 (inputs: 246 S5); $706 million = 706 (inputs: 706 S5); $503 million = 503 (inputs: 503 S5); $2,156 million = 2156 (inputs: 2,156 S5); $1,308 million = 1308 (inputs: 1,308 S5); $55.8 billion = 55.8 (inputs: 55.8 S6); $9.6 billion = 9.6 (inputs: 9.6 S6); $13.7 billion = 13.7 (inputs: 13.7 S6); $11.5 billion = 11.5 (inputs: 11.5 S6); $8,090 million = 8090 (inputs: 8,090 S11); $8,843 million = 8843 (inputs: 8,843 S12); $9,104 million = 9104 (inputs: 9,104 S13); $6,832 million = 6832 (inputs: 6,832 S14); $7,319 million = 7319 (inputs: 7,319 S16); $4,365,168 thousand = 4365168 (inputs: 4,365,168 S15).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_b5a9d868ced8db17","title":"Dominion Energy: the utility behind Loudoun County, sold mid-build","subtitle":"High-load revenue up 64.8% in nine months, a 70 GW queue and a $64.7 billion plan, with a NextEra all-stock combination awaiting state approval.","punchline":"Northern Virginia's data centers now drive nearly a fifth of Dominion's Virginia revenue, but the price of the NextEra sale, and who pays for the build, now sits with regulators who want large loads to carry the cost.","tier":"standard","as_of":"2026-12-05","byline":"Faraday Intelligence","thesis":"Dominion Energy is the utility serving Northern Virginia's data-center cluster, and that demand now shows in its accounts: high-load revenue rose 64.8% in nine months, data centers took 28% of Virginia Power's 2025 sales, and a $64.7 billion capital plan follows. But Dominion is being sold to NextEra for 0.8138 shares apiece, and operating cash after dividends covers only 34.1% of spending, so regulators and debt markets, more than demand, now set its value.","logo":null,"tiles":[{"value":"$2,156 million","label":"High-load (data-center class) revenue, first nine months of 2026, up 64.8% from $1,308 million","cites":["S5"]},{"value":"28%","label":"Data centers' share of Virginia Power electricity sales in 2025, up from 26% in 2024","cites":["S6"]},{"value":"$64.7 billion","label":"Capital plan for 2026 through 2030; Dominion Energy Virginia accounts for $55.8 billion","cites":["S6"]},{"value":"0.8138","label":"NextEra shares per Dominion share in the pending all-stock combination, about 25.5% of the combined company","cites":["S7"]}],"sections":[{"heading":"The order book: contracted data-center demand","kicker":"Northern Virginia's data centers are now Dominion's growth engine: the high-load customer class billed 64.8% more in nine months, and a queue of roughly 70 GW sits behind it.","paragraphs":[{"text":"Dominion's demand evidence sits in one revenue line. Virginia Power reports a high-load class: customers in Virginia, including certain data centers, with actual or anticipated forecast demand of 25 MW or higher and an annual load factor of 75% or higher. That class billed $706 million in the third quarter of 2026, against $503 million a year earlier, a 40.4% rise, and $2,156 million in the first nine months against $1,308 million, up 64.8%. It is now 19.0% of Virginia Power's nine-month revenue and 14.3% of Dominion's. On the annual measure, data centers took 28% of Virginia Power's electricity sales in 2025, up from 26% in 2024, and PJM projects 5.4% average peak annual load growth over the next ten years for the zone Dominion serves.","cites":["S5","S6"]},{"text":"The queue behind that line is far larger than the system that must serve it. In a filing with the Virginia State Corporation Commission reported by DCD in February 2026, Dominion disclosed roughly 70 GW of large-load delivery points in its interconnection queue, nearly three times its January 2025 system peak of 24.7 GW; about 25 GW had connection dates through 2031 and another 45 GW were still under study. A secondary tally put contracted data-center capacity at 47.1 GW in October 2025, up from about 40 GW early that year. These are queue positions and contract stages, not take-or-pay volumes, and no source gives a minimum purchase for any of them. Dominion's own filings describe the protections instead: deposits for long lead-time equipment, reimbursement clauses for cancelled projects and, from January 2027 under the 2025 Biennial Review order, a 14-year contract with collateral and demand minimums for distribution, transmission and generation revenues for high-load customers at connection.","cites":["S18","S21","S6"]},{"text":"The second story is ownership. On May 18, 2026, NextEra Energy and Dominion agreed to combine in an all-stock transaction: Dominion holders receive 0.8138 NextEra shares for each share, leaving them about 25.5% of a company that would own 110 gigawatts of generation, serve about 10 million customer accounts and count more than 130 GW of large-load opportunities in its pipeline. The merger agreement adds an aggregate $360 million cash component. Dominion shareholders approved the deal on September 3, 2026, with 671,317,253 votes for and 8,566,156 against, and the Hart-Scott-Rodino waiting period expired on November 18, 2026. Approvals from FERC, the Nuclear Regulatory Commission and the Virginia, North Carolina and South Carolina commissions remain, with closing expected in the second half of 2027.","cites":["S7","S5","S9","S10"]},{"text":"Part of the price of approval is being moved away from data centers. The July filings proposed $2.25 billion of customer rate credits over two years, about $1.78 billion of it in Virginia. In September the companies offered Virginia an alternative that extends residential credits to four years by eliminating credits for certain large-load customers and adding about $90 million of shareholder funding, alongside $100 million more for a customer assistance program and a $100 million workforce development fund. The package reaffirms support for protecting residential and business customers from costs associated with serving data centers. For a hyperscale buyer in Loudoun County the reading is plain: the merger's customer benefits are being steered away from the class that drives the build.","cites":["S5","S8"]}]},{"heading":"The numbers","kicker":"Third-quarter revenue rose 24.1% and operating earnings 23.7%; the nine-month line is the cleaner read, with operating earnings up 13.7% and guidance pointing to the top half of the 2026 range.","paragraphs":[{"text":"Third-quarter 2026 operating revenue was $5,617 million against $4,527 million a year earlier, and operating earnings, the company's non-GAAP measure, were $1,139 million, or $1.28 per share, against $921 million, or $1.06. GAAP net income was $1.30 per share. Over nine months revenue rose 21.8% to $15,116 million and operating earnings 13.7% to $2,698 million, or $3.02 per share against $2.74. Dominion Energy Virginia did the work: its operating earnings rose 27.0% in the quarter to $862 million and 23.1% over nine months to $2,202 million, helped by $347 million of nine-month uplift from the 2025 Biennial Review and $275 million from rider equity returns. Management expects to finish in the top half of its 2026 range of $3.45 to $3.69 per share, against $3.42 in 2025, and keeps its 5% to 7% long-term growth guidance.","cites":["S1","S4"]},{"text":"GAAP results are noisier. Second-quarter GAAP earnings fell to $0.37 per share after an $820 million charge on nonregulated renewable natural gas facilities, and nine-month adjustments came to a $661 million pre-tax loss, including $95 million of offshore wind costs not expected to be recovered from customers and $39 million of merger costs. Revenue growth also flatters the economics. Electric fuel and other energy-related purchases rose to $4,524 million from $3,245 million over nine months, a cost line rather than a margin line; strip out fuel, purchased capacity and purchased gas and nine-month revenue rose $1,217 million, not $2,703 million. The quarterly chart below shows revenue climbing from $4,076 million in the first quarter of 2025 to $5,617 million while operating earnings swing with weather and the timing of rate changes.","cites":["S1","S2","S3"]}]},{"heading":"Unit economics: a regulated return, financed by the market","kicker":"Each extra dollar of net revenue earns 26.7% at the operating-earnings line, but capital spending runs at 56.7% of revenue and operating cash after dividends covers only 34.1% of it.","paragraphs":[{"text":"On reported revenue the increment looks thin. Operating earnings rose $218 million on $1,090 million of extra third-quarter revenue, a 20.0% incremental margin, and $325 million on $2,703 million over nine months, 12.0%. Measured on revenue net of fuel, purchased capacity and purchased gas, the nine-month increment is 26.7% and the third-quarter increment 29.3%, which is the better guide to what a new data-center customer is worth to the utility. The blended operating-earnings margin was 20.3% in both third quarters and slipped to 17.8% over nine months from 19.1%, because the fuel line grew faster than everything else.","cites":["S1"]},{"text":"Capital intensity is the binding constraint. Plant construction and other property additions were $8,576 million in nine months, 56.7% of revenue, against 74.6% a year earlier, when spending was higher at $9,255 million and revenue lower. Net cash from operations was $4,688 million and common dividends $1,761 million, so operating cash after dividends covered 34.1% of the spend and left a gap of $5,649 million. Long-term debt issuance of $6,725 million filled most of it, with $506 million of contributions from Stonepeak, the 50% partner in the offshore wind project, worth 5.9% of spending. The plan only grows: $64.7 billion for 2026 through 2030, of which Dominion Energy Virginia is $55.8 billion, rising from $9.6 billion in 2026 to $13.7 billion in 2029. Dominion expects to issue $6.0 billion to $9.5 billion of long-term debt in 2026 and about $1.6 billion to $1.8 billion of equity through at-the-market programs.","cites":["S5","S6","S1"]},{"text":"The return on the increment is the weak point, and it is slow by design. Nine-month operating earnings rose $325 million against $8,576 million of nine-month spending: about 3.8% on a same-period basis, or about 5.1% annualised, after tax and with much of the spend not yet in rates (both estimates). The Virginia commission authorized a 9.80% return on equity for riders and for measuring base-rate earnings in the next review; that is an allowed return on the equity share of rate base, not a cost of capital, so this briefing makes no accretion claim. Recovery arrives in steps: the 2025 Biennial Review granted a $566 million base rate increase in January 2026 and adds $210 million in January 2027.","cites":["S1","S5"]},{"text":"Customer funding, in the strict sense of cash, is not visible: the cash flow statement shows no contributions from data-center customers toward construction in the period. What Dominion has is risk transfer through contract terms, the deposits, reimbursement clauses and, from January 2027, the 14-year minimum-demand contract. Peers are moving the same way and further: AEP says it expects up to $21 billion of fixed cost offsets for residential customers from large load contracts.","cites":["S5","S6","S14"]}]},{"heading":"Capacity and the value chain: where Dominion plays","kicker":"Dominion owns the transmission, substations and most of the generation that feed Loudoun County; the data centers own everything behind the meter.","paragraphs":[{"text":"At the end of 2025 Dominion owned about 30.7 GW of generating capacity, 10,800 miles of transmission and 80,400 miles of distribution lines, serving about 4.1 million customers, and expected about 95% of earnings from state-regulated utilities. The build list is long. The 2.6 GW Coastal Virginia offshore wind project, estimated at $11.7 billion, is due to finish installing turbines by the end of 2027; the Chesterfield plant would add 944 MW of gas peaking capacity; and the 2.2 GW Canadys station in South Carolina, owned with Santee Cooper, carries an estimated $5 billion cost and a 2033 in-service date.","cites":["S6","S5"]},{"text":"Transmission is where Loudoun County's constraint shows. In February 2026 PJM approved roughly $11.8 billion of transmission and reliability projects, the largest share, roughly $4.8 billion, targeting southern Virginia to deliver 3,000 MW into Loudoun County, with many projects in service by 2031 and 2032. Who pays is contested: a Virginia commission attorney argued that there remains a glaring cross-class subsidization occurring to the benefit of new large-load customers, whatever cost allocation method is chosen.","cites":["S19","S20"]}]},{"heading":"The wallet: what each layer earns","kicker":"","paragraphs":[{"text":"The data-center wallet splits by who carries the capital. A delivery-focused utility such as Exelon, whose ComEd, PECO, BGE and PHI utilities reported third-quarter revenue of $7,319 million, earns on wires. Integrated utilities carry the generation as well, and that is where Dominion sits: its high-load class billed $706 million in the quarter, and Dominion Energy Virginia earned $862 million of operating earnings. Data-center operators' revenue and margin per megawatt are not sized, because no source here gives them, and neither is Dominion's revenue per contracted megawatt; the inputs missing are contracted megawatts served and billed demand. The shift that matters is the large-load tariff: 14-year terms with collateral and demand minimums move stranded-asset risk from household bills to the data-center customer.","cites":["S16","S5","S1","S6"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"Grouped by layer, Dominion grew third-quarter revenue fastest of the seven at 24.1%, ahead of Entergy at 14.5%, AEP at 13.7%, Southern at 13.0%, Exelon at 9.2%, Duke at 6.6% and NextEra at 1.56%. Reported revenue includes fuel, so this overstates Dominion's lead in margin terms. The capital race is the better comparison: AEP announced a $100 billion five-year plan with 13%+ rate base growth, Duke is adding 16 gigawatts of capacity by 2031, NextEra Energy Resources holds a backlog of about 36.7 gigawatts, and Entergy Arkansas expanded its service agreement with Google. Dominion's $64.7 billion plan is large against its revenue base but smaller than AEP's. No source in this briefing states market shares, so the comparison stays on revenue growth.","cites":["S1","S11","S12","S13","S14","S15","S16","S6"]}]},{"heading":"Market dynamics","kicker":"Coverage of Dominion rose from a handful of headlines a month to 85 in October, driven by the merger and data-center load; market commentary stayed a minor share.","paragraphs":[{"text":"Faraday's weighted signal counts distinct headlines about Dominion and weights them by source tier. From January to November 2026 the pack holds 401 distinct headlines: 23 from issuers, filings or regulators, 310 from named trade and business publishers and 68 from aggregators and stock-commentary sites. The weighted total rose from 3.4 in January to 21.6 in May, when the NextEra combination was announced, then to 41.8 in July with the regulatory filings and 44.1 in October with third-quarter results. Operating themes dominate: in October they scored 35.05 against 6.4 for market commentary, and market commentary never exceeded 6.4 in any month.","cites":["S17"]},{"text":"The market's read and the operating record diverge in emphasis rather than direction. Commentary centres on the deal and on whether data centers pay their way; the record shows Dominion Energy Virginia earnings rising 23.1% over nine months and guidance pointing to the top half of the range. Because the exchange ratio is fixed at 0.8138, Dominion's equity now trades largely as a claim on NextEra, so its own operating news moves the price less than the approval timetable does.","cites":["S17","S1","S7"]}]}],"figures":[{"type":"agreements_timeline","title":"Merger, rate and build milestones, 2026 to 2033","caption":"Each row starts in the month Dominion disclosed it. Values as disclosed; none of these is a take-or-pay commitment, and no minimum purchase is published for any data-center customer.","cites":["S7","S5","S9","S10","S6"],"rows":[{"who":"NextEra Energy combination agreed","date":"2026-05","value":"0.8138 NextEra shares per Dominion share","note":"Dominion holders about 25.5% of the combined company; outside date November 2027, extendable to August 2028","start":"2026-05","end":"2027-11","kind":"contract"},{"who":"Virginia benefits proposal","date":"2026-09","value":"$2.25 billion of rate credits","note":"About $1.78 billion in Virginia; residential credits extended to four years by eliminating credits for certain large-load customers","start":null,"end":null,"kind":"contract"},{"who":"Dominion shareholder approval","date":"2026-09","value":"98.4% of votes cast in favour","note":"671,317,253 for, 8,566,156 against, 2,185,104 abstained","start":null,"end":null,"kind":"contract"},{"who":"Hart-Scott-Rodino waiting period expired","date":"2026-11","value":"Antitrust clearance","note":"State commission, FERC and NRC approvals still required","start":null,"end":null,"kind":"contract"},{"who":"2025 Biennial Review base rates","date":"2026-01","value":"$566 million increase","note":"Further $210 million from January 2027; 9.80% return on equity","start":"2026-01","end":"2027-12","kind":"contract"},{"who":"High-load connection contracts","date":"2027-01","value":"14-year contract term","note":"Collateral and demand minimums for distribution, transmission and generation revenues","start":"2027-01","end":null,"kind":"contract"},{"who":"Coastal Virginia offshore wind","date":"2026-01","value":"$11.7 billion, 2.6 GW","note":"Final turbines expected by the end of 2027; Stonepeak holds 50%","start":"2026-01","end":"2027-12","kind":"capex"},{"who":"Canadys station (with Santee Cooper)","date":"2026-06","value":"$5 billion, 2.2 GW","note":"South Carolina approval in June 2026; in service 2033","start":"2026-06","end":"2033","kind":"capex"}]},{"type":"financials","title":"Dominion Energy revenue and operating earnings, by quarter","caption":"$ millions as reported in each quarter's results release. The second series is operating earnings (non-GAAP), the company's primary performance measure; GAAP net income differs by market and impairment items.","labels":{"series":{"sales":"Operating revenue","net_income":"Operating earnings (non-GAAP)"},"margin":"operating earnings margin"},"cites":["S1","S2","S3","S4"],"rows":[{"period":"Q1 2025","sales":"$4,076 million","net_income":"$803 million"},{"period":"Q2 2025","sales":"$3,810 million","net_income":"$649 million"},{"period":"Q3 2025","sales":"$4,527 million","net_income":"$921 million"},{"period":"Q4 2025","sales":"$4,093 million","net_income":"$593 million"},{"period":"Q1 2026","sales":"$5,019 million","net_income":"$847 million"},{"period":"Q2 2026","sales":"$4,480 million","net_income":"$712 million"},{"period":"Q3 2026","sales":"$5,617 million","net_income":"$1,139 million"}]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: operating-earnings margin on the base, on the increment and blended, first nine months. Centre: nine-month capital spending against operating cash flow left after dividends and Stonepeak's contributions. Right: operating earnings (in the net income column) under three stress cases (estimates).","method":"Operating earnings (non-GAAP) and revenue from the third-quarter 2026 release; plant construction and other property additions, operating cash flow, dividends and Stonepeak contributions from the third-quarter 2026 cash flow statement. Absorption removes 20% of nine-month high-load revenue at the 12.0% incremental margin or with costs held fixed, or raises nine-month interest and related charges by 10% with no tax shield.","labels":{"funding":"Operating cash after dividends, plus partner cash","series":{"sales":"Revenue","net_income":"Operating earnings"},"margin":"operating earnings margin"},"cites":["S1","S5"],"rows":[{"panel":"margin","label":"Nine months 2025, base","value":"19.1%","kind":"derived"},{"panel":"margin","label":"Increment on reported revenue","value":"12.0%","kind":"derived"},{"panel":"margin","label":"Increment on revenue net of fuel and purchased energy","value":"26.7%","kind":"derived"},{"panel":"margin","label":"Nine months 2026, blended","value":"17.8%","kind":"derived"},{"panel":"capital","role":"capex","label":"Capital spending, nine months 2026","value":"$8,576 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Operating cash flow after dividends, nine months 2026","value":"$2,927 million","kind":"derived"},{"panel":"capital","role":"funding","label":"Stonepeak contributions to the offshore wind partnership","value":"$506 million","kind":"reported"},{"panel":"absorption","label":"Nine months 2026, actual","sales":"$15,116 million","net_income":"$2,698 million","margin":"17.8%","kind":"reported"}]},{"type":"where_they_play","title":"Where Dominion plays on a data center campus","caption":"Dominion delivers power to the campus fence and builds the generation behind it; the halls, electrical rooms, cooling and compute belong to its data-center customers.","cites":["S5","S6","S19","S18"],"rows":[{"area":"power_train","role":"plays","label":"Transmission and substations","note":"10,800 miles of transmission; PJM projects worth roughly $4.8 billion to deliver 3,000 MW into Loudoun County."},{"area":"power_train","role":"plays","label":"Generation","note":"About 30.7 GW owned; 2.6 GW offshore wind and 944 MW of gas peaking under way."},{"area":"building_shell","role":"adjacent","label":"Data-center developers","note":"Roughly 70 GW of large-load delivery points in the queue; about 25 GW with connection dates through 2031."},{"area":"main_distribution","role":"adjacent","label":"Customer electrical rooms","note":"Behind the meter; the high-load class is customers with 25 MW or higher forecast demand."},{"area":"cooling","role":"adjacent","label":"Cooling plant","note":"Owned by the customer; it shapes the 75% or higher annual load factor that defines the class."},{"area":"compute","role":"adjacent","label":"Hyperscale and AI tenants","note":"The end buyers whose demand fills the queue; Dominion does not own compute."}]},{"type":"profit_pool","title":"Where the data-center power wallet sits, and what large-load tariffs change","caption":"Latest reported quarter, USD revenue or operating earnings; queue figures in GW from a DCD report of Dominion's February 2026 filing. In this briefing the passive layer is delivery-focused utilities, active/system is integrated utilities that also build generation, and compute is the data-center customer. Operator revenue per megawatt and Dominion's revenue per contracted megawatt are not sized: no source gives contracted megawatts served or billed demand.","method":"Revenue and operating earnings from each company's third-quarter 2026 filing; AEP's offset is its own expectation.","labels":{"layers":{"passive":"Delivery-focused utilities","active_system":"Integrated utilities with generation","compute":"Data-center customers"},"shift":"Large-load tariffs"},"cites":["S16","S5","S1","S14","S18","S6"],"rows":[{"layer":"passive","item":"Exelon utilities, third-quarter revenue","value":"$7,319 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Dominion high-load class, third-quarter revenue","value":"$706 million","unit":"USD","kind":"reported","cpo_effect":"From January 2027 a 14-year contract with collateral and demand minimums at connection"},{"layer":"active_system","item":"Dominion Energy Virginia, third-quarter operating earnings","value":"$862 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"AEP fixed cost offsets for residential customers from large load contracts","value":"up to $21 billion (company est.)","unit":"USD","kind":"company_estimate","cpo_effect":"Large-load contracts carry fixed costs that households would otherwise pay"},{"layer":"compute","item":"Large-load delivery points in Dominion's queue","value":"roughly 70 GW","unit":"GW","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Queue with connection dates through 2031","value":"about 25 GW","unit":"GW","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Queue still under study","value":"45 GW","unit":"GW","kind":"reported","cpo_effect":"Minimum-demand terms test which requests are firm"},{"layer":"compute","item":"Operator revenue or margin per megawatt","value":"Missing inputs: contracted megawatts served and billed demand","unit":"USD per MW","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Peers by layer: third-quarter 2026 revenue growth","caption":"Third quarter of 2026 against the third quarter of 2025, operating revenue in reporting currency. Layers: passive here means a delivery-focused utility; active/system means integrated utilities that also own generation. Reported revenue includes fuel and purchased power, and NextEra includes its competitive generation arm, so the comparison is not like for like.","method":"Growth derived from each company's income statement except Southern, which reports 13.0%; Entergy's statement is in thousands of dollars.","labels":{"layers":{"passive":"Delivery-focused utilities","active_system":"Integrated utilities with generation"}},"cites":["S1","S11","S12","S13","S14","S15","S16"],"rows":[{"company":"Dominion Energy","segment":"Company","layer":"active_system","currency":"USD","growth":24.1,"growth_basis":"reported","revenue":"$5,617 million","note":"High-load class up 40.4%"},{"company":"Entergy","segment":"Company","layer":"active_system","currency":"USD","growth":14.5,"growth_basis":"reported","revenue":"$4,365,168 thousand","note":"Expanded Google service agreement in Arkansas"},{"company":"American Electric Power","segment":"Company","layer":"active_system","currency":"USD","growth":13.7,"growth_basis":"reported","revenue":"$6,832 million","note":"$100 billion five-year capital plan"},{"company":"Southern Company","segment":"Company","layer":"active_system","currency":"USD","growth":13,"growth_basis":"reported","revenue":"$8,843 million","note":"Reported increase"},{"company":"Duke Energy","segment":"Company","layer":"active_system","currency":"USD","growth":6.6,"growth_basis":"reported","revenue":"$9,104 million","note":"16 gigawatts of new capacity by 2031"},{"company":"NextEra Energy","segment":"Company","layer":"active_system","currency":"USD","growth":1.56,"growth_basis":"reported","revenue":"$8,090 million","note":"Includes competitive generation; backlog about 36.7 gigawatts"},{"company":"Exelon","segment":"Company","layer":"passive","currency":"USD","growth":9.2,"growth_basis":"reported","revenue":"$7,319 million","note":"Delivery utilities ComEd, PECO, BGE and PHI"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer or partner release, SEC or regulatory filing, or newswire 1.0; named trade or business publisher 0.6; social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (load, capacity, contracts, rates, regulation, the merger, results), market commentary (share price, ratings, analysts, dividends, offerings) or other.","cites":["S17"],"rows":[{"month":"2026-01","raw":5,"weighted":3.4,"by_theme":{"operating":2.8,"market":0,"other":0.6}},{"month":"2026-02","raw":6,"weighted":4,"by_theme":{"operating":4,"market":0,"other":0}},{"month":"2026-03","raw":5,"weighted":3.4,"by_theme":{"operating":3.4,"market":0,"other":0}},{"month":"2026-04","raw":6,"weighted":5.2,"by_theme":{"operating":4.2,"market":0,"other":1}},{"month":"2026-05","raw":37,"weighted":21.6,"by_theme":{"operating":16.5,"market":4.1,"other":1}},{"month":"2026-06","raw":11,"weighted":6.35,"by_theme":{"operating":5.5,"market":0.85,"other":0}},{"month":"2026-07","raw":68,"weighted":41.8,"by_theme":{"operating":36.85,"market":3.15,"other":1.8}},{"month":"2026-08","raw":62,"weighted":34.8,"by_theme":{"operating":27.55,"market":6.05,"other":1.2}},{"month":"2026-09","raw":47,"weighted":26.2,"by_theme":{"operating":18.9,"market":4.5,"other":2.8}},{"month":"2026-10","raw":85,"weighted":44.1,"by_theme":{"operating":35.05,"market":6.4,"other":2.65}},{"month":"2026-11","raw":69,"weighted":35.15,"by_theme":{"operating":24.1,"market":5.65,"other":5.4}}]}],"take":{"position":"We think Dominion is the most direct regulated exposure to Northern Virginia's data-center build, but its value is now set by the NextEra exchange ratio and by Virginia regulators: high-load revenue is compounding fast, while operating cash after dividends covering 34.1% of capital spending makes rate recovery and market funding the whole case.","basis":"High-load revenue of $2,156 million in nine months, up 64.8%; data centers at 28% of Virginia Power's 2025 electricity sales; a $64.7 billion capital plan for 2026 to 2030; nine-month capital spending of $8,576 million against $4,688 million of operating cash flow; the combination approved by shareholders and cleared under Hart-Scott-Rodino, with regulatory approvals pending. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"From January 2027 a new Dominion connection means a 14-year contract with collateral and demand minimums covering distribution, transmission and generation revenues, and the merger proposal removes rate credits for certain large-load customers. Budget for take-or-pay-like exposure, and treat the roughly 25 GW with connection dates through 2031 as the realistic near-term window.","cites":["S6","S5","S18"]},{"persona":"institutional_investors","implication":"Dominion holders own a claim on NextEra at 0.8138 shares each, about 25.5% of the combined company, with 9%+ adjusted earnings per share growth expectations through 2032 against Dominion's standalone 5% to 7%. The standalone case rests on 2026 operating earnings landing in the top half of $3.45 to $3.69 and on a 9.80% allowed return while capital spending runs at 56.7% of revenue.","cites":["S7","S4","S1","S5"]},{"persona":"competing_vendors","implication":"Competing utilities and generation developers should read Dominion's queue as spill-over demand: about 45 GW of large-load requests are still under study, more than the 30.7 GW Dominion owns. AEP's $100 billion plan and Duke's 16 gigawatts of new capacity show peers racing to sign the same hyperscale buyers on large-load terms of their own.","cites":["S18","S6","S14","S13"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental operating-earnings margin, nine months 2026 against 2025, on reported revenue","value":"12.0%","kind":"derived","formula":"(2,698 - 2,373) / (15,116 - 12,413)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental operating-earnings margin, Q3 2026 against Q3 2025","value":"20.0%","kind":"derived","formula":"(1,139 - 921) / (5,617 - 4,527)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental margin on revenue net of fuel, purchased capacity and purchased gas, nine months","value":"26.7%","kind":"derived","formula":"(2,698 - 2,373) / ((15,116 - 4,524 - 255 - 236) - (12,413 - 3,245 - 63 - 221))","cites":["S1"]},{"key":"capex_to_sales","label":"Plant construction and other property additions to revenue, nine months 2026","value":"56.7%","kind":"derived","formula":"8,576 / 15,116; it was 74.6% in 2025 (9,255 / 12,413)","cites":["S5","S1"]},{"key":"capex_to_sales","label":"Capital spending to operating cash flow, nine months 2026","value":"1.83 times","kind":"derived","formula":"8,576 / 4,688","cites":["S5"]},{"key":"incremental_roic","label":"Incremental after-tax return on capital spending, nine months 2026","value":"3.8%","kind":"estimate","formula":"(2,698 - 2,373) / 8,576; nine-month gain in operating earnings over nine-month capital spending, same-period basis, with much of the spend not yet in rates","cites":["S1","S5"]},{"key":"incremental_roic","label":"The same, annualised","value":"5.1%","kind":"estimate","formula":"(2,698 - 2,373) x 4/3 / 8,576","cites":["S1","S5"]},{"key":"other","label":"Return on equity authorized by the Virginia commission for riders and the next review","value":"9.80%","kind":"reported","formula":"","cites":["S5"]},{"key":"customer_funding","label":"Stonepeak contributions as a share of nine-month capital spending","value":"5.9%","kind":"derived","formula":"506 / 8,576","cites":["S5"]},{"key":"customer_funding","label":"High-load contract term with collateral and demand minimums, from January 2027","value":"14-year","kind":"reported","formula":"","cites":["S6"]},{"key":"other","label":"Operating cash flow after dividends over capital spending, nine months 2026","value":"34.1%","kind":"derived","formula":"(4,688 - 1,761) / 8,576","cites":["S5"]}],"absorption":[{"scenario":"High-load revenue -20% against nine months 2026, lost at the 12.0% incremental margin","sales":"$14,684.8 million","net_income":"$2,646.3 million","margin":"18.0% (est.)","kind":"estimate"},{"scenario":"High-load revenue -20% against nine months 2026, costs held fixed","sales":"$14,684.8 million","net_income":"$2,266.8 million","margin":"15.4% (est.)","kind":"estimate"},{"scenario":"Interest and related charges +10% against nine months 2026, no tax shield","sales":"$15,116 million","net_income":"$2,524.1 million","margin":"16.7% (est.)","kind":"estimate"}],"verdict":"On the evidence the build earns its return through rate base, not through cash, and not yet at the allowed rate. Operating cash after dividends covers 34.1% of capital spending, and the nine-month return on that spending is about 3.8% (estimate) against a 9.80% allowed return on equity. No cost of capital appears in the sources, so this briefing makes no accretion claim. The proof would be high-load revenue continuing to outgrow total revenue after the 14-year contracts begin in January 2027, with the next biennial review keeping the allowed return near 9.80%.","cites":["S1","S5","S6"]},"change_view":[{"title":"Data-center load stalls in the queue","text":"If hyperscale demand slows or moves to self-built power, Dominion keeps a capital plan sized for a queue that does not convert. Our estimate: removing 20% of nine-month high-load revenue at the 12.0% incremental margin would cut nine-month operating earnings from $2,698 million to about $2,646.3 million; if the costs behind that revenue stayed, the figure would be about $2,266.8 million and the margin 15.4%."},{"title":"Regulators reshape or stall the merger","text":"The combination needs Virginia, North Carolina, South Carolina, FERC and the Nuclear Regulatory Commission. If the Virginia commission demands more than the $2.25 billion of credits, or the deal misses the November 2027 outside date, extendable to August 2028, Dominion reverts to a standalone story of 5% to 7% growth with a capital plan it must finance alone."},{"title":"Financing costs rise faster than rates","text":"Interest and related charges were $1,739 million over nine months and the long-term debt programme runs at $6.0 billion to $9.5 billion this year. Our estimate: charges 10% higher, with no tax shield, would cut nine-month operating earnings to about $2,524.1 million and the margin to 16.7%, before any rate relief."}],"watch":[{"when":"January 2027, new high-load contract terms and rate step","date":"2027-01-01","estimated":false,"trigger":"Virginia Power begins requiring a 14-year contract, collateral and demand minimums from high-load customers at connection, and the further $210 million base rate increase takes effect. Watch whether queue requests are withdrawn.","cites":["S6","S5"]},{"when":"Late February 2027, fourth-quarter 2026 results","date":"2027-02-22","estimated":true,"trigger":"Whether 2026 operating earnings per share land in the top half of the $3.45 to $3.69 range, and whether high-load revenue keeps growing faster than total revenue.","cites":["S1","S5"]},{"when":"Mid-2027, Virginia commission ruling on the merger","date":"2027-06-30","estimated":true,"trigger":"Whether the commission accepts four-year residential credits funded partly by eliminating credits for certain large-load customers, or attaches conditions that change the economics.","cites":["S5","S8"]},{"when":"November 2027, merger outside date","date":"2027-11-30","estimated":true,"trigger":"If the combination has not closed, either party may terminate, subject to extension to August 2028. The offshore wind project's final turbines are due by the end of 2027.","cites":["S5"]}],"sources":[{"id":"S1","title":"Dominion Energy third-quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/715957/000119312526439883/d-ex99.htm","date":"2026-10-30","tier":"VRF","used_for":"Third-quarter and nine-month results, income statement, segment operating earnings, guidance, quarterly operating earnings 2025-2026"},{"id":"S2","title":"Dominion Energy second-quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/715957/000119312526326812/d-ex99.htm","date":"2026-07-31","tier":"VRF","used_for":"Second-quarter revenue and GAAP earnings"},{"id":"S3","title":"Dominion Energy first-quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/715957/000119312526199099/d-ex99.htm","date":"2026-05-01","tier":"VRF","used_for":"First-quarter revenue"},{"id":"S4","title":"Dominion Energy 2025 financial results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/715957/000119312526062432/d-ex99.htm","date":"2026-02-23","tier":"VRF","used_for":"Fourth-quarter 2025 revenue, 2025 operating earnings, 2026 guidance and long-term growth rate"},{"id":"S5","title":"Dominion Energy quarterly report for the period ended September 30, 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/715957/000119312526440697/d-20260930.htm","date":"2026-10-30","tier":"VRF","used_for":"Cash flow statement, high-load revenue, merger terms and filings, biennial review, offshore wind cost, Canadys, debt issuance"},{"id":"S6","title":"Dominion Energy annual report for 2025 (Form 10-K)","url":"https://www.sec.gov/Archives/edgar/data/715957/000119312526063120/d-20251231.htm","date":"2026-02-23","tier":"VRF","used_for":"Data-center share of sales, high-load contract terms, 2026-2030 capital plan, asset base, equity issuance"},{"id":"S7","title":"NextEra Energy and Dominion Energy to combine (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/715957/000119312526227930/d158175dex991.htm","date":"2026-05-18","tier":"VRF","used_for":"Merger terms, combined company scale, growth expectations"},{"id":"S8","title":"NextEra Energy and Dominion Energy Virginia benefits package (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/715957/000119312526390654/d107020dex991.htm","date":"2026-09-14","tier":"VRF","used_for":"Virginia customer and data-center cost commitments"},{"id":"S9","title":"Dominion Energy special meeting results (Form 8-K, Item 5.07)","url":"https://www.sec.gov/Archives/edgar/data/715957/000119312526381919/d323818d8k.htm","date":"2026-09-03","tier":"VRF","used_for":"Shareholder vote on the merger"},{"id":"S10","title":"Dominion Energy Hart-Scott-Rodino waiting period expiry (Form 8-K, Item 8.01)","url":"https://www.sec.gov/Archives/edgar/data/715957/000119312526469339/d173220d8k.htm","date":"2026-11-20","tier":"VRF","used_for":"Antitrust clearance"},{"id":"S11","title":"NextEra Energy third-quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/753308/000075330826000077/neeq32026exhibit99.htm","date":"2026-10-21","tier":"VRF","used_for":"Peer revenue and backlog"},{"id":"S12","title":"Southern Company third-quarter 2026 earnings release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/92122/000009212226000071/ex99-pressreleaseq32026.htm","date":"2026-11-05","tier":"VRF","used_for":"Peer revenue and growth"},{"id":"S13","title":"Duke Energy third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1326160/000132616026000048/er-20260930xearningsreleas.htm","date":"2026-11-05","tier":"VRF","used_for":"Peer revenue and generation build"},{"id":"S14","title":"AEP third-quarter 2026 earnings release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/4904/000000490426000069/a3q20268kpressreleaseex991.htm","date":"2026-10-28","tier":"VRF","used_for":"Peer revenue, capital plan, large-load cost offsets"},{"id":"S15","title":"Entergy third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/65984/000006598426000322/earningsrelease3q26_ex991.htm","date":"2026-11-02","tier":"VRF","used_for":"Peer revenue and data-center agreement"},{"id":"S16","title":"Exelon third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1109357/000110935726000092/exc-20261030ex991.htm","date":"2026-10-30","tier":"VRF","used_for":"Peer revenue"},{"id":"S17","title":"Faraday evidence pack: Dominion Energy, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/955835cc-3c06-43ca-8fdf-034a19015dd9","date":"2026-12-05","tier":"VRF","used_for":"Weighted signal velocity (counts only)"},{"id":"S18","title":"DCD: Dominion files large-load connection queue plan with state regulators","url":"https://www.datacenterdynamics.com/en/news/dominion-files-large-load-connection-queue-plan-with-state-regulators/","date":"2026-02-16","tier":"SRC","used_for":"Large-load queue size and connection dates"},{"id":"S19","title":"Utility Dive: PJM Board approves $11.8B transmission expansion plan amid data center boom","url":"https://www.utilitydive.com/news/pjm-rtep-transmission-expansion-plan-dominion-nextera-exelon/812311/","date":"2026-07-05","tier":"SRC","used_for":"Transmission projects into Loudoun County"},{"id":"S20","title":"Utility Dive: Virginia SCC weighs Dominion data center transmission cost allocation","url":"https://www.utilitydive.com/news/virginia-scc-dominion-data-center-transmission-cost-allocation/825300/","date":"2026-07-15","tier":"SRC","used_for":"Cost allocation dispute"},{"id":"S21","title":"EnkiAI: Dominion Energy's 2026 pivot, taming data center demand","url":"https://enkiai.com/data-center/dominion-energys-2026-pivot-taming-data-center-demand/","date":"2026-04-06","tier":"SRC","used_for":"Contracted data-center capacity, October 2025"}],"derived":[{"value":"24.1%","formula":"(5617 - 4527) / 4527","inputs":[{"value":"5,617","source":"S1"},{"value":"4,527","source":"S1"}]},{"value":"23.7%","formula":"(1139 - 921) / 921","inputs":[{"value":"1,139","source":"S1"},{"value":"921","source":"S1"}]},{"value":"21.8%","formula":"(15116 - 12413) / 12413","inputs":[{"value":"15,116","source":"S1"},{"value":"12,413","source":"S1"}]},{"value":"13.7%","formula":"(2698 - 2373) / 2373","inputs":[{"value":"2,698","source":"S1"},{"value":"2,373","source":"S1"}]},{"value":"40.4%","formula":"(706 - 503) / 503","inputs":[{"value":"706","source":"S5"},{"value":"503","source":"S5"}]},{"value":"64.8%","formula":"(2156 - 1308) / 1308","inputs":[{"value":"2,156","source":"S5"},{"value":"1,308","source":"S5"}]},{"value":"19.0%","formula":"2156 / 11335","inputs":[{"value":"2,156","source":"S5"},{"value":"11,335","source":"S5"}]},{"value":"14.3%","formula":"2156 / 15116","inputs":[{"value":"2,156","source":"S5"},{"value":"15,116","source":"S5"}]},{"value":"27.0%","formula":"(862 - 679) / 679","inputs":[{"value":"862","source":"S1"},{"value":"679","source":"S1"}]},{"value":"23.1%","formula":"(2202 - 1789) / 1789","inputs":[{"value":"2,202","source":"S1"},{"value":"1,789","source":"S1"}]},{"value":"20.0%","formula":"(1139 - 921) / (5617 - 4527)","inputs":[{"value":"1,139","source":"S1"},{"value":"921","source":"S1"},{"value":"5,617","source":"S1"},{"value":"4,527","source":"S1"}]},{"value":"12.0%","formula":"(2698 - 2373) / (15116 - 12413)","inputs":[{"value":"2,698","source":"S1"},{"value":"2,373","source":"S1"},{"value":"15,116","source":"S1"},{"value":"12,413","source":"S1"}]},{"value":"26.7%","formula":"(2698 - 2373) / ((15116 - 4524 - 255 - 236) - (12413 - 3245 - 63 - 221))","inputs":[{"value":"2,698","source":"S1"},{"value":"2,373","source":"S1"},{"value":"15,116","source":"S1"},{"value":"4,524","source":"S1"},{"value":"255","source":"S1"},{"value":"236","source":"S1"},{"value":"12,413","source":"S1"},{"value":"3,245","source":"S1"},{"value":"63","source":"S1"},{"value":"221","source":"S1"}]},{"value":"29.3%","formula":"(1139 - 921) / ((5617 - 1603 - 106 - 40) - (4527 - 1337 - 36 - 31))","inputs":[{"value":"1,139","source":"S1"},{"value":"921","source":"S1"},{"value":"5,617","source":"S1"},{"value":"1,603","source":"S1"},{"value":"106","source":"S1"},{"value":"40","source":"S1"},{"value":"4,527","source":"S1"},{"value":"1,337","source":"S1"},{"value":"36","source":"S1"},{"value":"31","source":"S1"}]},{"value":"$1,217 million","formula":"(15116 - 4524 - 255 - 236) - (12413 - 3245 - 63 - 221)","inputs":[{"value":"15,116","source":"S1"},{"value":"4,524","source":"S1"},{"value":"255","source":"S1"},{"value":"236","source":"S1"},{"value":"12,413","source":"S1"},{"value":"3,245","source":"S1"},{"value":"63","source":"S1"},{"value":"221","source":"S1"}]},{"value":"$1,090 million","formula":"5617 - 4527","inputs":[{"value":"5,617","source":"S1"},{"value":"4,527","source":"S1"}]},{"value":"$2,703 million","formula":"15116 - 12413","inputs":[{"value":"15,116","source":"S1"},{"value":"12,413","source":"S1"}]},{"value":"20.3%","formula":"1139 / 5617","inputs":[{"value":"1,139","source":"S1"},{"value":"5,617","source":"S1"}]},{"value":"17.8%","formula":"2698 / 15116","inputs":[{"value":"2,698","source":"S1"},{"value":"15,116","source":"S1"}]},{"value":"19.1%","formula":"2373 / 12413","inputs":[{"value":"2,373","source":"S1"},{"value":"12,413","source":"S1"}]},{"value":"56.7%","formula":"8576 / 15116","inputs":[{"value":"8,576","source":"S5"},{"value":"15,116","source":"S1"}]},{"value":"74.6%","formula":"9255 / 12413","inputs":[{"value":"9,255","source":"S5"},{"value":"12,413","source":"S1"}]},{"value":"$2,927 million","formula":"4688 - 1761","inputs":[{"value":"4,688","source":"S5"},{"value":"1,761","source":"S5"}]},{"value":"34.1%","formula":"(4688 - 1761) / 8576","inputs":[{"value":"4,688","source":"S5"},{"value":"1,761","source":"S5"},{"value":"8,576","source":"S5"}]},{"value":"$5,649 million","formula":"8576 - (4688 - 1761)","inputs":[{"value":"8,576","source":"S5"},{"value":"4,688","source":"S5"},{"value":"1,761","source":"S5"}]},{"value":"1.83 times","formula":"8576 / 4688","inputs":[{"value":"8,576","source":"S5"},{"value":"4,688","source":"S5"}]},{"value":"5.9%","formula":"506 / 8576","inputs":[{"value":"506","source":"S5"},{"value":"8,576","source":"S5"}]},{"value":"3.8%","formula":"(2698 - 2373) / 8576","inputs":[{"value":"2,698","source":"S1"},{"value":"2,373","source":"S1"},{"value":"8,576","source":"S5"}]},{"value":"5.1%","formula":"(2698 - 2373) * 4 / 3 / 8576","inputs":[{"value":"2,698","source":"S1"},{"value":"2,373","source":"S1"},{"value":"8,576","source":"S5"}]},{"value":"98.4%","formula":"671317253 / (671317253 + 8566156 + 2185104)","inputs":[{"value":"671,317,253","source":"S9"},{"value":"8,566,156","source":"S9"},{"value":"2,185,104","source":"S9"}]},{"value":"$14,684.8 million","formula":"15116 - 0.2 * 2156","inputs":[{"value":"15,116","source":"S1"},{"value":"2,156","source":"S5"}]},{"value":"$2,646.3 million","formula":"2698 - 0.2 * 2156 * 0.12","inputs":[{"value":"2,698","source":"S1"},{"value":"2,156","source":"S5"}]},{"value":"18.0%","formula":"(2698 - 0.2 * 2156 * 0.12) / (15116 - 0.2 * 2156)","inputs":[{"value":"2,698","source":"S1"},{"value":"2,156","source":"S5"},{"value":"15,116","source":"S1"}]},{"value":"$2,266.8 million","formula":"2698 - 0.2 * 2156","inputs":[{"value":"2,698","source":"S1"},{"value":"2,156","source":"S5"}]},{"value":"15.4%","formula":"(2698 - 0.2 * 2156) / (15116 - 0.2 * 2156)","inputs":[{"value":"2,698","source":"S1"},{"value":"2,156","source":"S5"},{"value":"15,116","source":"S1"}]},{"value":"$2,524.1 million","formula":"2698 - 0.1 * 1739","inputs":[{"value":"2,698","source":"S1"},{"value":"1,739","source":"S1"}]},{"value":"16.7%","formula":"(2698 - 0.1 * 1739) / 15116","inputs":[{"value":"2,698","source":"S1"},{"value":"1,739","source":"S1"},{"value":"15,116","source":"S1"}]},{"value":"1.56%","formula":"(8090 - 7966) / 7966","inputs":[{"value":"8,090","source":"S11"},{"value":"7,966","source":"S11"}]},{"value":"6.6%","formula":"(9104 - 8542) / 8542","inputs":[{"value":"9,104","source":"S13"},{"value":"8,542","source":"S13"}]},{"value":"13.7%","formula":"(6832 - 6011) / 6011","inputs":[{"value":"6,832","source":"S14"},{"value":"6,011","source":"S14"}]},{"value":"14.5%","formula":"(4365168 - 3812019) / 3812019","inputs":[{"value":"4,365,168","source":"S15"},{"value":"3,812,019","source":"S15"}]},{"value":"9.2%","formula":"(7319 - 6705) / 6705","inputs":[{"value":"7,319","source":"S16"},{"value":"6,705","source":"S16"}]},{"value":"$5,617 million","formula":"5617","inputs":[{"value":"5,617","source":"S1"}]},{"value":"$4,527 million","formula":"4527","inputs":[{"value":"4,527","source":"S1"}]},{"value":"$1,139 million","formula":"1139","inputs":[{"value":"1,139","source":"S1"}]},{"value":"$921 million","formula":"921","inputs":[{"value":"921","source":"S1"}]},{"value":"$15,116 million","formula":"15116","inputs":[{"value":"15,116","source":"S1"}]},{"value":"$12,413 million","formula":"12413","inputs":[{"value":"12,413","source":"S1"}]},{"value":"$2,698 million","formula":"2698","inputs":[{"value":"2,698","source":"S1"}]},{"value":"$2,373 million","formula":"2373","inputs":[{"value":"2,373","source":"S1"}]},{"value":"$862 million","formula":"862","inputs":[{"value":"862","source":"S1"}]},{"value":"$2,202 million","formula":"2202","inputs":[{"value":"2,202","source":"S1"}]},{"value":"$347 million","formula":"347","inputs":[{"value":"347","source":"S1"}]},{"value":"$275 million","formula":"275","inputs":[{"value":"275","source":"S1"}]},{"value":"$39 million","formula":"39","inputs":[{"value":"39","source":"S1"}]},{"value":"$4,524 million","formula":"4524","inputs":[{"value":"4,524","source":"S1"}]},{"value":"$3,245 million","formula":"3245","inputs":[{"value":"3,245","source":"S1"}]},{"value":"$218 million","formula":"218","inputs":[{"value":"218","source":"S1"}]},{"value":"$325 million","formula":"325","inputs":[{"value":"325","source":"S1"}]},{"value":"$1,739 million","formula":"1739","inputs":[{"value":"1,739","source":"S1"}]},{"value":"$5,019 million","formula":"5019","inputs":[{"value":"5,019","source":"S3"}]},{"value":"$4,076 million","formula":"4076","inputs":[{"value":"4,076","source":"S3"}]},{"value":"$4,480 million","formula":"4480","inputs":[{"value":"4,480","source":"S2"}]},{"value":"$3,810 million","formula":"3810","inputs":[{"value":"3,810","source":"S2"}]},{"value":"$4,093 million","formula":"4093","inputs":[{"value":"4,093","source":"S4"}]},{"value":"$803 million","formula":"803","inputs":[{"value":"803","source":"S1"}]},{"value":"$649 million","formula":"649","inputs":[{"value":"649","source":"S1"}]},{"value":"$593 million","formula":"593","inputs":[{"value":"593","source":"S1"}]},{"value":"$847 million","formula":"847","inputs":[{"value":"847","source":"S1"}]},{"value":"$712 million","formula":"712","inputs":[{"value":"712","source":"S1"}]},{"value":"$8,576 million","formula":"8576","inputs":[{"value":"8,576","source":"S5"}]},{"value":"$9,255 million","formula":"9255","inputs":[{"value":"9,255","source":"S5"}]},{"value":"$4,688 million","formula":"4688","inputs":[{"value":"4,688","source":"S5"}]},{"value":"$1,761 million","formula":"1761","inputs":[{"value":"1,761","source":"S5"}]},{"value":"$6,725 million","formula":"6725","inputs":[{"value":"6,725","source":"S5"}]},{"value":"$506 million","formula":"506","inputs":[{"value":"506","source":"S5"}]},{"value":"$246 million","formula":"246","inputs":[{"value":"246","source":"S5"}]},{"value":"$706 million","formula":"706","inputs":[{"value":"706","source":"S5"}]},{"value":"$503 million","formula":"503","inputs":[{"value":"503","source":"S5"}]},{"value":"$2,156 million","formula":"2156","inputs":[{"value":"2,156","source":"S5"}]},{"value":"$1,308 million","formula":"1308","inputs":[{"value":"1,308","source":"S5"}]},{"value":"$55.8 billion","formula":"55.8","inputs":[{"value":"55.8","source":"S6"}]},{"value":"$9.6 billion","formula":"9.6","inputs":[{"value":"9.6","source":"S6"}]},{"value":"$13.7 billion","formula":"13.7","inputs":[{"value":"13.7","source":"S6"}]},{"value":"$11.5 billion","formula":"11.5","inputs":[{"value":"11.5","source":"S6"}]},{"value":"$8,090 million","formula":"8090","inputs":[{"value":"8,090","source":"S11"}]},{"value":"$8,843 million","formula":"8843","inputs":[{"value":"8,843","source":"S12"}]},{"value":"$9,104 million","formula":"9104","inputs":[{"value":"9,104","source":"S13"}]},{"value":"$6,832 million","formula":"6832","inputs":[{"value":"6,832","source":"S14"}]},{"value":"$7,319 million","formula":"7319","inputs":[{"value":"7,319","source":"S16"}]},{"value":"$4,365,168 thousand","formula":"4365168","inputs":[{"value":"4,365,168","source":"S15"}]}],"change_log":"v1, 2026-12-05: spec written from BL4 evidence pack 955835cc-3c06-43ca-8fdf-034a19015dd9 and SEC EDGAR primary documents fetched the same day."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

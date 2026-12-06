@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GE Vernova: the turbine queue behind the AI data center · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>GE Vernova: the turbine queue behind the AI data center</h1>
+    <p class="csub">Gas turbines, grid equipment and a pre-paid order book: how data center demand is reshaping GE Vernova&#39;s economics, and what could unwind it.</p>
+    <p class="punch">Data center developers are paying GE Vernova in advance to hold turbine slots it has not yet built; that cash funds its factories, and price, not volume, is driving the margin.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>5 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-05</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · GE Vernova</p>
+  <p class="thesis">GE Vernova has become a gatekeeper for data center power. Its gas turbine backlog plus slot reservations reached 122 GW in the third quarter of 2026, total backlog reached $196.7 billion, and customers paid it $19.5 billion in advance in nine months, 13.6 times its capital spending (derived). Power earned 53.7% on each added dollar of sales (derived), mostly from price. The open question is how much of that pricing survives once its factories catch up.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-05 · 21 sources: 13 primary, 8 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$196.7 billion</b><span>Remaining performance obligation (backlog) at 30 September 2026, up 45% in a year; equipment $104,054 million, services $92,667 million. Firm, non-cancellable orders only <sup class="c"><a href="#s2">S2</a></sup></span></div>
+  <div class="tile"><b>122 GW</b><span>Gas Power equipment backlog (64 GW) plus slot reservation agreements (58 GW) at the end of the third quarter of 2026; GE Vernova expects at least 130 GW by year-end <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>53.7%</b><span>Power segment incremental EBITDA margin, third quarter of 2026 against a year earlier (derived: $646 million of added EBITDA on $1,204 million of added revenue), against a 13.4% base <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>$19.5 billion</b><span>Cash inflow from contract liabilities in the first nine months of 2026, mainly down payments on orders and slot reservation agreements; 13.6 times capital spending of $1,430 million (derived) <sup class="c"><a href="#s2">S2</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book: slots, backlog and data center orders</span>Customers are queuing for gas turbines years ahead and paying to hold their place, while grid equipment orders tied to data centers have more than doubled.</h2>
+  <p>GE Vernova&#39;s order intake has outrun its revenue all year. Third-quarter orders were $29.3 billion, up 96% organically, against revenue of $12.6 billion. Power took $21.8 billion of the orders, up 178% organically, on 55 heavy-duty gas turbines, including 21 HA turbines, and 57 aeroderivative turbines. Backlog, which GE Vernova reports as its remaining performance obligation, reached $196.7 billion at 30 September 2026, against $150 billion at the end of 2025 and $135.3 billion a year earlier. The chief executive expects it to exceed $200 billion in the fourth quarter. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a></sup></p>
+  <p>The gas business runs on two kinds of commitment. Firm orders sit in backlog; slot reservation agreements hold a place in the production queue and convert to orders later. Combined, they grew from 62 GW at the end of the third quarter of 2025 to 83 GW at year-end, 100 GW in March, 116 GW in June and 122 GW in September 2026. In the third quarter GE Vernova signed 11 GW of new contracts, 8 GW of them reservations, converted 13 GW of reservations into orders and shipped 5 GW; backlog rose from 53 to 64 GW and reservations fell from 63 to 58 GW. It now expects at least 130 GW by the end of 2026. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s4">S4</a> <a href="#s5">S5</a></sup></p>
+  <p>New gas commitments slowed in the second half. Signings were 24 GW in the fourth quarter of 2025, 21 GW in the first quarter of 2026 and 20 GW in the second, then 11 GW in the third. Gas Turbine World read the third quarter the same way: commitments grew more slowly than earlier in the year, while production climbs toward 30 GW a year by 2030. The slowdown is in signings, not in the stock of work: conversions of reservations into firm orders accelerated, from 6 GW in the first quarter to 10 GW and then 13 GW. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s4">S4</a> <a href="#s5">S5</a> <a href="#s18">S18</a></sup></p>
+  <p>Data centers are visible in both main segments. In the first quarter Electrification booked $2.4 billion of equipment orders to support data centers, more than in all of 2025, and by the end of June its data center orders exceeded $5 billion for the year, more than double the 2025 total. GE Vernova does not report data center gas turbine orders. CNBC reported that roughly 20% of the gas power order book now goes to AI and data center applications, with Amazon, Google, Microsoft and Oracle queuing for turbines; that share is a secondary report, not a company disclosure. <sup class="c"><a href="#s3">S3</a> <a href="#s4">S4</a> <a href="#s14">S14</a></sup></p>
+  <p>The counterparties are increasingly energy companies building power for data centers. Chevron signed a 20-year power purchase agreement with Microsoft in the second quarter to provide 2.67 gigawatts of behind-the-meter power for a data center in West Texas; trade reports say the plant uses GE Vernova 7HA turbines. Chevron, GE Vernova and Engine No. 1 are also developing power projects around seven 7HA turbines with a potential of up to 4 GW by 2027, a ceiling rather than a commitment. No source gives the value of any single data center turbine order. <sup class="c"><a href="#s6">S6</a> <a href="#s14">S14</a> <a href="#s15">S15</a> <a href="#s21">S21</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="GE" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Data center power agreements, acquisitions and launches</h3>
+    <p>Each row starts in the month the agreement, purchase or launch was announced or completed. Values are as disclosed; capacity potentials are ceilings, not take-or-pay commitments. Rows from trade reports are marked in the note.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Chevron and Engine No. 1 power projects for data centers</td><td>2026-02</td><td>Seven 7HA turbines; up to 4 GW potential</td><td></td><td></td><td>Deliveries beginning late 2026 (trade report)</td></tr><tr><td>Prolec GE, remaining 50% stake (transformers)</td><td>2026-02</td><td>$5.3 billion cash</td><td></td><td></td><td>Completed; reported in Electrification</td></tr><tr><td>Chevron power purchase agreement with Microsoft, West Texas data center</td><td>2026-06</td><td>2.67 gigawatts, 20 years</td><td>2028</td><td></td><td>Trade reports say the plant uses GE Vernova 7HA turbines</td></tr><tr><td>Robotech Automation (robotics and automation)</td><td>2026-07</td><td>Price not disclosed</td><td></td><td></td><td>Closed in July</td></tr><tr><td>Blue Energy gas-plus-nuclear plant, Texas</td><td>2026-08</td><td>2.5 GW</td><td></td><td></td><td>GE Vernova Hitachi Nuclear Energy; investment decision aimed for 2027 (trade report)</td></tr><tr><td>Medium-voltage UPS for data centers (launch)</td><td>2026-08</td><td>First shipments expected mid-2027</td><td></td><td></td><td>Trade report</td></tr><tr><td>Trench Group (high-voltage grid components)</td><td>2026-10</td><td>$9.0 billion</td><td></td><td></td><td>Agreement signed; close expected in late 2027</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4, S6, S15, S16, S17, S21.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Revenue is growing in the high teens organically, but adjusted EBITDA has more than doubled, and cash flow has risen far faster than both.</h2>
+  <p>Third-quarter revenue was $12,642 million, up 27%, or 18% organically, and adjusted EBITDA was $1,943 million, a 15.4% margin against 8.1% a year earlier. Net income was $1,289 million. Net income figures earlier in the year are distorted by one-off items: a $3,992 million pre-tax gain on remeasuring Prolec GE in the first quarter of 2026 and a $2.9 billion tax benefit in the fourth quarter of 2025. Adjusted EBITDA is therefore the cleaner measure of trend, and the financials figure uses it. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Power is the profit engine. In the third quarter it earned $1,297 million of segment EBITDA on $6,067 million of revenue, a 21.4% margin, up from 13.4%; GE Vernova attributes the gain mainly to favorable pricing and higher volume at Gas Power, partly offset by inflation. Electrification earned $739 million on $3,862 million, 19.1%, with revenue up 51% including Prolec GE and 16% organically. Wind earned $72 million, a 2.6% margin, after losses in the first half. Power produced 61.5% of segment EBITDA in the quarter (derived). <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Cash is arriving ahead of revenue. Operating cash flow was $16,737 million in the first nine months, against $2,508 million a year earlier, and free cash flow $15,307 million. The quarterly report attributes most of the increase to contract liabilities: down payments on orders and slot reservation agreements at Power and down payments at Electrification. Cash, cash equivalents and restricted cash rose to $16,764 million from $8,848 million at the end of 2025, even after $5,296 million of share repurchases and $4,877 million of net cash paid for businesses. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+  <p>Guidance has risen at every quarter. GE Vernova began 2026 expecting revenue of $44-$45 billion and free cash flow of $5.0-$5.5 billion; it now expects revenue of $46.5-$47.5 billion, an adjusted EBITDA margin of 13.5%-14.5% and free cash flow of $16-$17 billion. Power is guided to 19%-21% organic revenue growth with a 19%-21% segment EBITDA margin. The outlook it set in January for 2028 is revenue of $56 billion and an adjusted EBITDA margin of 20%. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="GE" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Total revenues&quot;,&quot;net_income&quot;:&quot;Adjusted EBITDA&quot;},&quot;margin&quot;:&quot;adjusted EBITDA margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Revenue and adjusted EBITDA, by quarter</h3>
+    <p>$ millions as printed in GE Vernova&#39;s results releases. Adjusted EBITDA is a non-GAAP measure; it is used because net income includes a $3,992 million Prolec GE remeasurement gain in the first quarter of 2026 and a $2.9 billion tax benefit in the fourth quarter of 2025. The 2025 quarters are the comparatives printed in the 2026 releases, except the fourth quarter.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Total revenues</span><span><i style="background:var(--series-b)"></i>Adjusted EBITDA</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Total revenues</th><th class="num">Adjusted EBITDA</th><th class="num">Adjusted EBITDA margin</th></tr></thead><tbody><tr><td>Q1 2025</td><td class="num">8032</td><td class="num">457</td><td class="num">5.7%</td></tr><tr><td>Q2 2025</td><td class="num">9111</td><td class="num">770</td><td class="num">8.5%</td></tr><tr><td>Q3 2025</td><td class="num">9969</td><td class="num">811</td><td class="num">8.1%</td></tr><tr><td>Q4 2025</td><td class="num">10956</td><td class="num">1158</td><td class="num">10.6%</td></tr><tr><td>Q1 2026</td><td class="num">9339</td><td class="num">896</td><td class="num">9.6%</td></tr><tr><td>Q2 2026</td><td class="num">11104</td><td class="num">1250</td><td class="num">11.3%</td></tr><tr><td>Q3 2026</td><td class="num">12642</td><td class="num">1943</td><td class="num">15.4%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S3, S4, S5.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: a 53.7% incremental margin in Power</span>Each added dollar of Power revenue is earning about four times the old margin, and customers are paying for the capacity before it is built.</h2>
+  <p>On GE Vernova&#39;s own segment figures, the added volume is far more profitable than the base. Power added $1,204 million of third-quarter revenue against a year earlier and $646 million of segment EBITDA, an incremental margin of 53.7% (derived), against a 13.4% margin in the third quarter of 2025. Over nine months the figure is 49.0% (derived). Electrification earned 47.7% on its added organic revenue in the quarter (derived), and the company as a whole 42.3% on adjusted EBITDA (derived). <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Increments of that size come from price rather than volume. GE Vernova shipped 5.3 gas turbine gigawatts in the third quarter against 4.0 a year earlier, while Power revenue rose 25%; it names favorable pricing first among the drivers of Power&#39;s margin. GE Vernova says equipment margin in backlog expanded six points during 2025, and CNBC reported gas turbine prices up about 300% in three years. The orders GE Vernova booked in 2025 and 2026 at those prices are what it will deliver in 2027 and 2028. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s5">S5</a> <a href="#s14">S14</a></sup></p>
+  <p>Capital intensity is low. Additions to property, plant and equipment were $1,430 million in the first nine months, 4.3% of revenue, against 2.24% a year earlier (derived), and $1,277 million in 2025, 3.35% (derived). GE Vernova has committed $6 billion of capex from 2025 through 2028, including $1 billion for Prolec GE, about $1.5 billion a year, or 2.7% of its 2028 revenue outlook (estimate). It plans to raise annual gas turbine output to 20 GW in the third quarter of 2026, 24 GW in 2028 and 30 GW in 2030. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s5">S5</a></sup></p>
+  <p>Customers are funding the build many times over. Contract liabilities produced a $19.5 billion cash inflow in the first nine months, 13.6 times capex (derived). Power&#39;s equipment and other service agreement liabilities rose to $31,173 million from $14,550 million, an increase of $16,623 million (derived). This is the clearest evidence that buyers will pay to secure turbines years ahead, and it shifts much of the working capital burden of the build from GE Vernova to its customers. <sup class="c"><a href="#s2">S2</a></sup></p>
+  <p>A rough incremental return is high on any reasonable basis. Annualizing the third-quarter rise in operating income, taxing it at the quarter&#39;s 27.7% effective rate (derived) and dividing by the nine months&#39; capex plus the $4,877 million of net cash paid for businesses gives about 47.2% (estimate). On net capital, after customer deposits, the return cannot be calculated because the capital is negative. GE Vernova&#39;s filings give no cost of capital, so this briefing makes no formal claim about value creation. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="GE" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Operating cash flow and customer down payments&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Revenue&quot;,&quot;net_income&quot;:&quot;Adjusted EBITDA&quot;},&quot;margin&quot;:&quot;adjusted EBITDA margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Left: Power segment EBITDA margin in the third quarter of 2025, on the year-over-year increment and in the third quarter of 2026. Centre: capital spending in the first nine months of 2026 against operating cash flow and the inflow from contract liabilities. Right: trailing four-quarter revenue and adjusted EBITDA and three scenarios (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Power incremental segment EBITDA margin, third quarter of 2026 against a year earlier <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">53.7%</td><td>(1,297 - 651) / (6,067 - 4,863); the third-quarter 2025 margin was 13.4%</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Power incremental segment EBITDA margin, first nine months of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">49.0%</td><td>(3,139 - 1,954) / (16,516 - 14,097)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Electrification incremental organic segment EBITDA margin, third quarter of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">47.7%</td><td>(521 - 332) / (2,914 - 2,518), organic figures excluding Prolec GE</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Company incremental adjusted EBITDA margin, third quarter of 2026 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">42.3%</td><td>(1,943 - 811) / (12,642 - 9,969)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Additions to property, plant and equipment to revenue, first nine months of 2026 <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></td><td class="num">4.3%</td><td>1,430 / 33,084; a year earlier 606 / 27,112 = 2.24%</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Additions to property, plant and equipment to revenue, 2025 <sup class="c"><a href="#s5">S5</a></sup></td><td class="num">3.35%</td><td>1,277 / 38,068</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Committed capex, 2025 to 2028, per year against the 2028 revenue outlook <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></td><td class="num">~2.7% est.</td><td>6,000 / 4 / 56,000, assuming the $6 billion commitment is spent evenly</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Incremental after-tax operating return on capital deployed in the first nine months of 2026, third quarter annualized <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">~47.2% est.</td><td>(1,394 - 366) x 4 x (1 - 493 / 1,782) / (1,430 + 4,877); capital is capex plus net cash paid for businesses, before customer deposits</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Cash inflow from contract liabilities and current deferred income, first nine months of 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">$19,511 million</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Contract liabilities inflow as a multiple of capex, first nine months of 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">13.6</td><td>19,511 / 1,430</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Rise in Power equipment and other service agreement liabilities, first nine months of 2026 <sup class="c"><a href="#s2">S2</a></sup></td><td class="num">$16,623 million</td><td>31,173 - 14,550</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Gas backlog plus slot reservations in years of the 20 GW annual output targeted for 2026 <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></td><td class="num">6.1</td><td>122 / 20</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Revenue</th><th class="num">Adjusted EBITDA</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Power, third quarter of 2025, base</td><td class="num">13.4%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Margin</td><td>Power, year-over-year increment</td><td class="num">53.7%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Power, third quarter of 2026, blended</td><td class="num">21.4%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Additions to property, plant and equipment, first nine months of 2026</td><td class="num">$1,430 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Cash from operating activities, first nine months of 2026</td><td class="num">$16,737 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Of which: inflow from contract liabilities and current deferred income</td><td class="num">$19,511 million</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Trailing four quarters, actual</td><td class="num">11.9%</td><td class="num">$44,041 million</td><td class="num">$5,247 million</td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Revenue -10% from the trailing four quarters; adjusted EBITDA falls by the 42.3% third-quarter incremental margin on the lost revenue</td><td class="num">8.5% (est.)</td><td class="num">$39,636.9 million</td><td class="num">$3,381.9 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue -20% from the trailing four quarters, with the same decremental margin</td><td class="num">4.3% (est.)</td><td class="num">$35,232.8 million</td><td class="num">$1,516.8 million</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue holds at the trailing four quarters but pricing fades and the adjusted EBITDA margin returns to the 2025 level</td><td class="num">8.4% (est.)</td><td class="num">$44,041 million</td><td class="num">$3,699.4 million</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S3, S4, S5. Method: Segment revenue and EBITDA and company adjusted EBITDA from GE Vernova&#39;s results releases; capital spending, operating cash flow and contract liabilities from the third-quarter 2026 quarterly report. Scenarios remove revenue at the third-quarter company incremental adjusted EBITDA margin of 42.3%, or hold revenue and apply the 2025 adjusted EBITDA margin of 8.4%.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>On its own figures, GE Vernova&#39;s data center build looks value-accretive in cash terms but cannot be proven so against a cost of capital: Power earned 53.7% on its added third-quarter revenue (derived), capex is only 4.3% of revenue, and customers prepaid 13.6 times that capex in nine months (derived).</b> The weakness is that the gain rests on price; if pricing faded and the adjusted EBITDA margin returned to 2025&#39;s 8.4%, trailing adjusted EBITDA would fall to about $3,699.4 million (estimate) from $5,247 million. With no cost of capital in the sources, we make no formal accretion claim; Power margins holding near 20% as output rises toward 24 GW in 2028 would prove it. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a> <a href="#s5">S5</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Where GE Vernova plays: generation, grid and the data hall</span>GE Vernova sells power plants, the grid that carries the power and, increasingly, equipment inside the data center fence, and it is buying more of the grid layer.</h2>
+  <p>GE Vernova supplies the power before it reaches the building. Power sells heavy-duty and aeroderivative gas turbines, nuclear and hydro equipment and services; Electrification sells transformers and switchgear through Power Transmission, substations and high-voltage direct current systems through Grid Systems Integration, and power conversion, storage and grid software. Its filings describe no servers, networking or cooling products. <sup class="c"><a href="#s2">S2</a></sup></p>
+  <p>Behind-the-meter generation brings the turbines onto the data center campus. A Silicon Report summary of MIT Technology Review reporting counts over 100 announced behind-the-meter gas plants with 115+ GW of planned US capacity, and says GE Vernova and Siemens Energy are supply-constrained with order books for 2026–2028 effectively sold out. GE Vernova Hitachi Nuclear Energy and Blue Energy have agreed to advance a 2.5 GW gas-plus-nuclear plant in Texas, aiming for an investment decision in 2027. <sup class="c"><a href="#s17">S17</a> <a href="#s19">S19</a></sup></p>
+  <p>GE Vernova is moving inside the fence. In August 2026 it announced a medium-voltage uninterruptible power supply that protects data center power before the step-down to low voltage; DCD reports first commercial shipments are expected in mid-2027. That puts GE Vernova into a product category held by electrical suppliers such as Eaton, Schneider Electric and Vertiv. <sup class="c"><a href="#s16">S16</a></sup></p>
+  <p>Acquisitions are deepening the grid layer. GE Vernova bought the remaining half of Prolec GE, a North American transformer maker with about 10,000 employees, for $5.2 billion in February 2026; Prolec GE added $5.0 billion of backlog. In October it agreed to buy Trench Group, a maker of bushings, instrument transformers and coils, for approximately 8.0 billion Euros, $9.0 billion, funded equally from cash and debt and expected to close in late 2027. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="GE" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where GE Vernova plays in data center power</h3>
+    <p>GE Vernova supplies generation and the grid connection, and from mid-2027 a medium-voltage UPS inside the electrical room. Its filings describe no servers, networking, storage or cooling products.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>GE Vernova plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where GE Vernova plays</h4><ol><li><span class="tag c">1</span><span><b>Transmission: HVDC systems, substations, grid automation.</b> Grid Systems Integration and Grid Automation &amp; Software, within Electrification.</span></li><li><span class="tag c">2</span><span><b>Gas turbines for grid and behind-the-meter power.</b> 122 GW of gas backlog plus slot reservations at the end of the third quarter of 2026.</span></li><li><span class="tag c">3</span><span><b>Transformers, switchgear and a medium-voltage UPS.</b> Power Transmission, including Prolec GE; the UPS ships from mid-2027.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Servers and accelerators.</b> Supplied by others.</span></li><li><span class="tag e">B</span><span><b>Cooling.</b> Supplied by others.</span></li><li><span class="tag e">C</span><span><b>Storage and networking.</b> Supplied by others.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Transmission: HVDC systems, substations, grid automation</td><td>plays</td><td>Grid Systems Integration and Grid Automation &amp; Software, within Electrification.</td></tr><tr><td>Gas turbines for grid and behind-the-meter power</td><td>plays</td><td>122 GW of gas backlog plus slot reservations at the end of the third quarter of 2026.</td></tr><tr><td>Transformers, switchgear and a medium-voltage UPS</td><td>plays</td><td>Power Transmission, including Prolec GE; the UPS ships from mid-2027.</td></tr><tr><td>Servers and accelerators</td><td>adjacent</td><td>Supplied by others.</td></tr><tr><td>Cooling</td><td>adjacent</td><td>Supplied by others.</td></tr><tr><td>Storage and networking</td><td>adjacent</td><td>Supplied by others.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S2, S16, S19.</figcaption>
+</figure>
+<section class="col">
+  <h3>The profit pool and on-site power</h3>
+  <p>GE Vernova earns more in generation than any of the peers in this briefing earn in their comparable businesses. Power&#39;s $1,297 million of third-quarter segment EBITDA compares with $582 million for Cummins Power Systems and $225.4 million of operating income at Bloom Energy. In grid equipment, Electrification&#39;s $739 million compares with €1,468 million at Siemens Smart Infrastructure and $1,243 million at Eaton&#39;s Electrical Americas. None of these businesses serves only data centers, so the figure compares business sizes, not data center wallets. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a> <a href="#s9">S9</a> <a href="#s11">S11</a> <a href="#s12">S12</a></sup></p>
+  <p>On-site power changes who buys the turbine. When a data center generates its own power, the buyer is a developer or an oil major rather than a utility, and the alternatives include engines from Caterpillar and Cummins and fuel cells from Bloom Energy as well as gas turbines. No source gives GE Vernova&#39;s equipment content per megawatt of data center capacity, so that cell is left unsized; it would need data center order value and the megawatts it serves. <sup class="c"><a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s19">S19</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="GE" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Grid and electrical equipment&quot;,&quot;active_system&quot;:&quot;Power generation&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;On-site power&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:&quot;Gas gigawatts under contract&quot;}' data-pool-left="0,1,2,3,4,5" data-pool-right="6,7">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where the profit sits, and what on-site power changes</h3>
+    <p>Latest reported quarter, segment EBITDA, segment profit or operating income as each company reports it. Here the passive layer is grid and electrical equipment and the active/system layer is power generation. Every business serves markets beyond data centers, so these are business sizes, not data center wallets. Siemens&#39;s row is in euros. Right: gas gigawatts under contract.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">GE Vernova equipment content per megawatt of data center capacity: Not disclosed: needs data center order value and megawatts served</span><span class="cpo">Would show how much of an on-site plant&#39;s cost GE Vernova captures</span></div></div><ul class="cpo-key"><li><b>GE Vernova Power, quarter segment EBITDA.</b> On-site power: On-site generation makes data center developers and energy companies direct turbine buyers, alongside utilities</li><li><b>Cummins Power Systems, quarter segment EBITDA.</b> On-site power: Engines compete with turbines for behind-the-meter power</li><li><b>Bloom Energy, quarter operating income.</b> On-site power: Fuel cells compete for the same on-site demand</li><li><b>GE Vernova Electrification, quarter segment EBITDA.</b> On-site power: On-site plants still need transformers, switchgear and substations</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>On-site power effect</th></tr></thead><tbody><tr><td>Active / system</td><td>GE Vernova Power, quarter segment EBITDA</td><td class="num">$1,297 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>On-site generation makes data center developers and energy companies direct turbine buyers, alongside utilities</td></tr><tr><td>Active / system</td><td>Cummins Power Systems, quarter segment EBITDA</td><td class="num">$582 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Engines compete with turbines for behind-the-meter power</td></tr><tr><td>Active / system</td><td>Bloom Energy, quarter operating income</td><td class="num">$225.4 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Fuel cells compete for the same on-site demand</td></tr><tr><td>Passive</td><td>GE Vernova Electrification, quarter segment EBITDA</td><td class="num">$739 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td>On-site plants still need transformers, switchgear and substations</td></tr><tr><td>Passive</td><td>Eaton Electrical Americas, quarter operating profit</td><td class="num">$1,243 million</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Siemens Smart Infrastructure, quarter profit</td><td class="num">€1,468 million</td><td>EUR</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Gas Power equipment backlog</td><td class="num">64 GW</td><td>GW</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Gas slot reservation agreements</td><td class="num">58 GW</td><td>GW</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>GE Vernova equipment content per megawatt of data center capacity</td><td class="num">Not disclosed: needs data center order value and megawatts served</td><td>USD per MW</td><td><span class="kind u">Not sized</span></td><td>Would show how much of an on-site plant&#39;s cost GE Vernova captures</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S7, S9, S11, S12, S19. Method: Third-quarter 2026 figures from the results releases of GE Vernova, Eaton, Cummins and Bloom Energy and Siemens&#39;s fourth fiscal quarter of 2026. Gigawatts from GE Vernova&#39;s third-quarter release. On-site power effects from the Silicon Report summary of MIT Technology Review reporting and the Chevron and Microsoft agreement.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Against the peer set</span>GE Vernova&#39;s organic growth sits near the middle of both layers; what sets it apart is the size of its backlog relative to sales.</h2>
+  <p>In power generation, GE Vernova&#39;s Power segment grew 25% organically in the third quarter. Caterpillar&#39;s Power &amp; Energy segment grew 18%, Cummins Power Systems 15% and Bloom Energy 138.1%, from a much smaller base. In grid and electrical equipment, Electrification grew 16% organically against 18.8% for Schneider Electric&#39;s Energy Management, 15% on a comparable basis for Siemens Smart Infrastructure and 22% organically for Eaton&#39;s Electrical Americas. <sup class="c"><a href="#s1">S1</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a></sup></p>
+  <p>The closest competitors in large gas turbines, Siemens Energy and Mitsubishi Heavy Industries, and in high-voltage grid equipment, Hitachi Energy and ABB, are not charted because their comparable figures are not in this briefing&#39;s evidence. Transformer Magazine reports that transformer, switchgear and HVDC demand supports order growth at GE Vernova, Siemens Energy, ABB and Hitachi Energy alike. GE Vernova&#39;s distinction is duration: backlog equals about 4.47 years of trailing four-quarter revenue (derived), and equipment backlog about 4.0 years of trailing equipment revenue (derived). <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s4">S4</a> <a href="#s5">S5</a> <a href="#s20">S20</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="GE" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Grid and electrical equipment&quot;,&quot;active_system&quot;:&quot;Power generation&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:18.8,&quot;active_system&quot;:18}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter, year-over-year revenue growth in reporting currency, organic where the company gives it. Passive here means grid and electrical equipment; active/system means power generation. For reference, GE Vernova&#39;s Power segment grew 25% organically and Electrification 16% in the third quarter of 2026. Fiscal periods and segment definitions differ, so the comparison is not like for like.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>GE Vernova</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 18.8% · Active / system 18%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>Schneider Electric</td><td>Energy Management</td><td>€9,615 million</td><td>EUR</td><td class="num">18.8%</td><td>organic</td><td>Third quarter 2026 revenues; 19.6% reported</td></tr><tr><td>Passive</td><td>Siemens</td><td>Smart Infrastructure</td><td>€7,239 million</td><td>EUR</td><td class="num">15%</td><td>organic</td><td>Fourth fiscal quarter 2026; 16% reported</td></tr><tr><td>Passive</td><td>Eaton</td><td>Electrical Americas</td><td>$4.2 billion</td><td>USD</td><td class="num">22%</td><td>organic</td><td>Third quarter 2026</td></tr><tr><td>Active / system</td><td>Caterpillar</td><td>Power &amp; Energy</td><td>$8,784 million</td><td>USD</td><td class="num">18%</td><td>reported</td><td>Third quarter 2026</td></tr><tr><td>Active / system</td><td>Cummins</td><td>Power Systems</td><td>$2.3 billion</td><td>USD</td><td class="num">15%</td><td>reported</td><td>Third quarter 2026</td></tr><tr><td>Active / system</td><td>Bloom Energy</td><td>Company</td><td>$1,235.8 million</td><td>USD</td><td class="num">138.1%</td><td>reported</td><td>Third quarter 2026</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S7, S8, S9, S10, S11, S12. Method: Growth and revenue from each company&#39;s results release. Siemens&#39;s growth is its comparable figure, excluding currency and portfolio effects. Caterpillar, Cummins and Bloom Energy give reported growth. Siemens Energy, Mitsubishi Heavy Industries, Hitachi Energy and ABB are not charted because their comparable figures are not in the evidence.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · Market dynamics</span>Coverage of GE Vernova rose sharply from April and peaked in August; market commentary&#39;s share of it rose with the price debate over data center spending.</h2>
+  <p>The Faraday evidence pack holds 596 distinct headlines about GE Vernova from January to November 2026, 41 of them from tier-one sources such as its own releases and SEC filings. Weighted volume rose from 8.05 in January to a peak of 60.5 in August, the month of the medium-voltage UPS launch, then eased to 39.7 in October, the month of third-quarter results and the Trench Group agreement, and 35 in November. <sup class="c"><a href="#s13">S13</a></sup></p>
+  <p>Operating news took 59.5% of the weighted total over the eleven months and market commentary 31.5% (derived). Commentary&#39;s share peaked at 43.1% in August (derived). This briefing draws no conclusion about valuation; the operating record, rising backlog, margins and cash, has not yet shown any of the weakness the commentary debates. <sup class="c"><a href="#s13">S13</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="GE" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">12</td><td class="num">8.05</td><td class="num">5.25</td><td class="num">1.6</td><td class="num">1.2</td><td>Fourth-quarter 2025 results</td></tr><tr><td>2026-02</td><td class="num">13</td><td class="num">6.1</td><td class="num">2.9</td><td class="num">1.35</td><td class="num">1.85</td><td>Prolec GE purchase closes</td></tr><tr><td>2026-03</td><td class="num">16</td><td class="num">9.6</td><td class="num">7.2</td><td class="num">1.2</td><td class="num">1.2</td><td></td></tr><tr><td>2026-04</td><td class="num">41</td><td class="num">23.35</td><td class="num">15.4</td><td class="num">5.3</td><td class="num">2.65</td><td>First-quarter results</td></tr><tr><td>2026-05</td><td class="num">39</td><td class="num">22.2</td><td class="num">13.85</td><td class="num">6.75</td><td class="num">1.6</td><td></td></tr><tr><td>2026-06</td><td class="num">63</td><td class="num">35.8</td><td class="num">18.3</td><td class="num">14.7</td><td class="num">2.8</td><td>Chevron and Microsoft power agreement</td></tr><tr><td>2026-07</td><td class="num">94</td><td class="num">52.1</td><td class="num">30.6</td><td class="num">17.6</td><td class="num">3.9</td><td>Second-quarter results</td></tr><tr><td>2026-08</td><td class="num">118</td><td class="num">60.5</td><td class="num">28.35</td><td class="num">26.1</td><td class="num">6.05</td><td>Medium-voltage UPS launch</td></tr><tr><td>2026-09</td><td class="num">56</td><td class="num">31.2</td><td class="num">21.05</td><td class="num">7.25</td><td class="num">2.9</td><td></td></tr><tr><td>2026-10</td><td class="num">78</td><td class="num">39.7</td><td class="num">27.8</td><td class="num">11.9</td><td class="num">0</td><td>Third-quarter results and Trench Group agreement</td></tr><tr><td>2026-11</td><td class="num">66</td><td class="num">35</td><td class="num">21.9</td><td class="num">8.05</td><td class="num">5.05</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S13. Method: Each distinct headline is weighted by source tier: issuer or partner release, SEC or regulatory filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (turbines, grid equipment, orders, backlog, capacity, acquisitions, contracts, results), market commentary (share price, ratings, analysts, buybacks) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">07 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Reservations stall before they convert.</b> Slot reservation agreements fell from 63 to 58 GW in the third quarter as conversions outran new signings, which slowed to 11 GW. If data center developers stopped signing and revenue fell 10% from the trailing four quarters at the third-quarter incremental margin, adjusted EBITDA would drop to about $3,381.9 million (estimate) from $5,247 million; a 20% fall would leave about $1,516.8 million.</p>
+  <p><b>Factories catch up and pricing fades.</b> GE Vernova attributes most of Power&#39;s margin gain to price. As annual output rises to 24 GW in 2028 and toward 30 GW in 2030, and as competitors add capacity, new orders may price lower than the backlog. Holding revenue flat but returning to 2025&#39;s adjusted EBITDA margin of 8.4% would cut trailing adjusted EBITDA to about $3,699.4 million (estimate).</p>
+  <p><b>Data centers choose other power.</b> On-site power can come from engines and fuel cells as well as turbines: Bloom Energy grew 138.1% and Cummins Power Systems 15% in the same quarter. If developers favour faster-to-install alternatives while turbine slots stay sold out, or if Electrification orders, down 9% organically in the third quarter on a tough comparison, keep falling, the data center premium in GE Vernova&#39;s growth would narrow.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think GE Vernova is the main bottleneck supplier of gas generation for data center power, with pricing power that its customers are paying for in advance; judge it on whether Power holds a segment EBITDA margin near 20% once annual output reaches 24 GW in 2028 and slot reservations turn into deliveries at today&#39;s prices.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Turbine capacity is rationed by queue position. Backlog plus reservations of 122 GW equals about 6.1 years of the 20 GW annual output GE Vernova targets for 2026 (derived), and reservations require down payments. Buyers who need gas generation before 2030 should secure slots now, and should treat Electrification&#39;s book-to-bill of about 1.4 as a sign that transformers and switchgear are tight too. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s3">S3</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>Margin expansion is coming from price on a pre-funded backlog: Power earned 53.7% on added third-quarter revenue (derived) and guidance for free cash flow rose to $16-$17 billion. The risks are a pause in signings, which slowed to 11 GW in the third quarter, and pricing normalizing as output rises toward 30 GW in 2030. Watch slot conversions and Power margins against the 22% outlook for 2028. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a> <a href="#s5">S5</a> <a href="#s18">S18</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>GE Vernova is extending from turbines into the grid and the data hall: Prolec GE for transformers, the $9.0 billion Trench Group deal for high-voltage components and a medium-voltage UPS from mid-2027. Vendors of switchgear and UPS should expect it to bundle power and grid equipment with turbine slots; engine and fuel cell makers gain from its sold-out queue, as Bloom Energy&#39;s 138.1% growth suggests. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a> <a href="#s12">S12</a> <a href="#s16">S16</a></sup></p></div>
+  </div>
+  <p class="basis col">Gas Power backlog plus slot reservations of 122 GW; a Power incremental EBITDA margin of 53.7% in the third quarter (derived) against a 13.4% base; a $19.5 billion contract liabilities inflow in nine months, 13.6 times capex (derived); backlog of $196.7 billion. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">08 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Late January 2027, fourth-quarter and full-year 2026 results (est.)</span><div>Whether gas backlog plus slot reservations reaches the targeted 130 GW and backlog exceeds $200 billion, and whether free cash flow lands in the guided $16-$17 billion range. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">By the end of 2026, Chevron&#39;s investment decision on Project Kilby (est.)</span><div>Chevron&#39;s final investment decision on the 2.67 GW plant serving Microsoft&#39;s West Texas data center, which trade reports say uses GE Vernova 7HA turbines, with first power targeted for 2028. <sup class="c"><a href="#s6">S6</a> <a href="#s21">S21</a></sup></div></li>
+    <li><span class="when">Mid-2027, first medium-voltage UPS shipments (est.)</span><div>First commercial shipments of GE Vernova&#39;s medium-voltage UPS, its first product inside the data center electrical room. <sup class="c"><a href="#s16">S16</a></sup></div></li>
+    <li><span class="when">Late 2027, Trench Group closing (est.)</span><div>Completion of the $9.0 billion purchase of Trench Group, subject to regulatory approvals, adding high-voltage bushings, instrument transformers and coils to Electrification. <sup class="c"><a href="#s1">S1</a> <a href="#s2">S2</a></sup></div></li>
+    <li><span class="when">Through 2028, capacity ramp (est.)</span><div>Annual gas turbine output reaching 24 GW in 2028 on the way to 30 GW in 2030, and whether Power&#39;s segment EBITDA margin reaches the 22% set in the 2028 outlook. <sup class="c"><a href="#s3">S3</a> <a href="#s5">S5</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm">GE Vernova third quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Third-quarter and nine-month results, orders, backlog, gas gigawatts, segment results, guidance, capex commitment, Trench Group</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/1996810/000199681026000163/gev-20260930.htm">GE Vernova quarterly report for the period ended 30 September 2026 (Form 10-Q)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>Backlog by segment, contract liabilities, cash flows, capex, gas turbine units and gigawatts, Prolec GE and Trench Group, segment descriptions</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/1996810/000199681026000147/gevpressrelease2q26.htm">GE Vernova second quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-07-22</td><td><span class="tier v">VRF</span></td><td>Second-quarter results, data center orders, gas gigawatts, production capacity plan, guidance</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/1996810/000199681026000063/gevpressrelease1q26.htm">GE Vernova first quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-04-22</td><td><span class="tier v">VRF</span></td><td>First-quarter results, data center equipment orders, gas gigawatts, Prolec GE completion</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/1996810/000199681026000012/gevpressrelease4q25.htm">GE Vernova fourth quarter and full year 2025 results release (Form 8-K exhibit 99)</a></td><td>2026-01-28</td><td><span class="tier v">VRF</span></td><td>Fourth-quarter and full-year 2025 results, gas gigawatts, 2025 capex, initial 2026 guidance and 2028 outlook</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/93410/000009341026000162/a06302026ex9918-k.htm">Chevron second quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-07-31</td><td><span class="tier v">VRF</span></td><td>Counterparty: 20-year power purchase agreement with Microsoft for 2.67 gigawatts</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://assets.new.siemens.com/siemens/assets/api/uuid:16651110-e5c9-4b73-91bd-e6fa7217c75f/2026-q4-earnings-release-en.pdf">Siemens earnings release, fourth quarter fiscal 2026</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>Peer: Smart Infrastructure revenue, comparable growth and profit</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.se.com/ww/en/assets/pdf/release-Q3-revenues-2026">Schneider Electric third quarter 2026 revenues release</a></td><td>2026-10-16</td><td><span class="tier v">VRF</span></td><td>Peer: Energy Management revenues and organic growth</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/1551182/000155118226000037/etn09302026exhibit99.htm">Eaton third quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Peer: Electrical Americas sales, organic growth and operating profit</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm">Caterpillar third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>Peer: Power &amp; Energy sales and growth</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/26172/000002617226000035/cmi2026q38-kex99.htm">Cummins third quarter 2026 results release (Form 8-K exhibit 99)</a></td><td>2026-11-04</td><td><span class="tier v">VRF</span></td><td>Peer: Power Systems sales, growth and segment EBITDA</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1664703/000162828026066890/ex991_q326financialresults.htm">Bloom Energy third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-22</td><td><span class="tier v">VRF</span></td><td>Peer: revenue, growth and operating income</td></tr>
+    <tr id="s13"><td>S13</td><td>Faraday evidence pack: GE Vernova, distinct headlines per month, tier-weighted</td><td>2026-12-05</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity and headline counts (counts only)</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.cnbc.com/2026/06/27/ge-vernova-gas-turbines-ai-data-centers.html">CNBC: How GE Vernova builds the massive gas turbines powering the AI data center boom</a></td><td>2026-06-27</td><td><span class="tier">SRC</span></td><td>Data center share of the gas order book, hyperscaler customers, turbine price increase</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://jpt.spe.org/chevron-partners-with-ge-vernova-and-engine-no-1-to-power-up-ai-data-centers-in-us">JPT: Chevron partners with GE Vernova and Engine No. 1 to power up AI data centers in US</a></td><td>2026-02-06</td><td><span class="tier">SRC</span></td><td>Seven 7HA turbines and the 4 GW potential of the Chevron and Engine No. 1 projects</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://www.datacenterdynamics.com/en/news/ge-vernova-announces-medium-voltage-ups-for-data-center-sector/">DCD: GE Vernova announces medium-voltage UPS for data center sector</a></td><td>2026-08-26</td><td><span class="tier">SRC</span></td><td>Medium-voltage UPS launch and first shipment timing</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.power-eng.com/nuclear/first-gas-plus-nuclear-plant-for-data-centers-advanced-manufacturing-is-closer-to-becoming-a-reality/">Power Engineering: First gas-plus-nuclear plant for data centers is closer to becoming a reality</a></td><td>2026-08-14</td><td><span class="tier">SRC</span></td><td>Blue Energy and GE Vernova Hitachi Nuclear Energy gas-plus-nuclear plant</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://gasturbineworld.com/ge-vernova-gas-contracts-reach-122-gw-as-turbine-prices-climb/">Gas Turbine World: GE Vernova gas contracts reach 122 GW as turbine prices climb</a></td><td>2026-11-18</td><td><span class="tier">SRC</span></td><td>Slower third-quarter gas commitments; production path to 30 GW a year</td></tr>
+    <tr id="s19"><td>S19</td><td><a href="https://www.siliconreport.com/data-centers-plan-115-gw-of-on-site-gas-power-mit-tech-review-reports">Silicon Report: Data centers plan 115 GW of on-site gas power, MIT Tech Review reports</a></td><td>2026-11-25</td><td><span class="tier">SRC</span></td><td>Behind-the-meter gas plants for data centers and supplier constraints</td></tr>
+    <tr id="s20"><td>S20</td><td><a href="https://transformer-magazine.com/news/grid-equipment-backlogs-grow-across-manufacturers/">Transformer Magazine: Grid equipment backlogs grow across manufacturers</a></td><td>2026-11-11</td><td><span class="tier">SRC</span></td><td>Grid equipment demand at GE Vernova, Siemens Energy, ABB and Hitachi Energy</td></tr>
+    <tr id="s21"><td>S21</td><td><a href="https://www.chevron.com/newsroom/2026/q2/chevron-signs-20-year-power-agreement-with-microsoft-for-west-texas-data-center">Chevron newsroom: Chevron signs 20-year power agreement with Microsoft for West Texas data center (stored summary)</a></td><td>2026-06-22</td><td><span class="tier">SRC</span></td><td>GE Vernova 7HA turbines at Project Kilby, investment decision and first power timing (stored summary, not the release text)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>21</b><span>sources cited</span></div>
+    <div><b>13</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>596</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">53.7% = (1297 - 651) / (6067 - 4863) (inputs: 1,297 S1, 651 S1, 6,067 S1, 4,863 S1); $646 million = 1297 - 651 (inputs: 1,297 S1, 651 S1); $1,204 million = 6067 - 4863 (inputs: 6,067 S1, 4,863 S1); 49.0% = (3139 - 1954) / (16516 - 14097) (inputs: 3,139 S1, 1,954 S1, 16,516 S1, 14,097 S1); 47.7% = (521 - 332) / (2914 - 2518) (inputs: 521 S1, 332 S1, 2,914 S1, 2,518 S1); 42.3% = ((1943 - 811) / (12642 - 9969)) (inputs: 1,943 S1, 811 S1, 12,642 S1, 9,969 S1); 61.5% = 1297 / (1297 + 739 + 72) (inputs: 1,297 S1, 739 S1, 72 S1); 4.3% = 1430 / 33084 (inputs: 1,430 S2, 33,084 S1); 2.24% = 606 / 27112 (inputs: 606 S2, 27,112 S1); 3.35% = 1277 / 38068 (inputs: 1,277 S5, 38,068 S5); 2.7% = 6000 / 4 / 56000 (inputs: $6 billion S1, $56 billion S5); $1.5 billion = 6 / 4 (inputs: $6 billion S1); 47.2% = (1394 - 366) * 4 * (1 - 493 / 1782) / (1430 + 4877) (inputs: 1,394 S2, 366 S2, 493 S2, 1,782 S2, 1,430 S2, 4,877 S2); 27.7% = 493 / 1782 (inputs: 493 S2, 1,782 S2); 13.6 = 19511 / 1430 (inputs: 19,511 S2, 1,430 S2); $16,623 million = 31173 - 14550 (inputs: 31,173 S2, 14,550 S2); 6.1 = 122 / 20 (inputs: 122 GW S1, 20 GW S3); 4.47 = 196721 / (10956 + 9339 + 11104 + 12642) (inputs: 196,721 S2, 10,956 S5, 9,339 S4, 11,104 S3, 12,642 S1); 4.0 = 104054 / (5963 + 5254 + 6459 + 8340) (inputs: 104,054 S2, 5,963 S5, 5,254 S4, 6,459 S3, 8,340 S1); $44,041 million = (10956 + 9339 + 11104 + 12642) (inputs: 10,956 S5, 1,158 S5, 9,339 S4, 896 S4, 11,104 S3, 1,250 S3, 12,642 S1, 1,943 S1); $5,247 million = (1158 + 896 + 1250 + 1943) (inputs: 10,956 S5, 1,158 S5, 9,339 S4, 896 S4, 11,104 S3, 1,250 S3, 12,642 S1, 1,943 S1); 11.9% = (1158 + 896 + 1250 + 1943) / (10956 + 9339 + 11104 + 12642) (inputs: 10,956 S5, 1,158 S5, 9,339 S4, 896 S4, 11,104 S3, 1,250 S3, 12,642 S1, 1,943 S1); $39,636.9 million = (10956 + 9339 + 11104 + 12642) * 0.9 (inputs: 10,956 S5, 1,158 S5, 9,339 S4, 896 S4, 11,104 S3, 1,250 S3, 12,642 S1, 1,943 S1); $3,381.9 million = (1158 + 896 + 1250 + 1943) - ((1943 - 811) / (12642 - 9969)) * (10956 + 9339 + 11104 + 12642) * 0.1 (inputs: 10,956 S5, 1,158 S5, 9,339 S4, 896 S4, 11,104 S3, 1,250 S3, 12,642 S1, 1,943 S1, 1,943 S1, 811 S1, 12,642 S1, 9,969 S1); 8.5% = ((1158 + 896 + 1250 + 1943) - ((1943 - 811) / (12642 - 9969)) * (10956 + 9339 + 11104 + 12642) * 0.1) / ((10956 + 9339 + 11104 + 12642) * 0.9) (inputs: 10,956 S5, 1,158 S5, 9,339 S4, 896 S4, 11,104 S3, 1,250 S3, 12,642 S1, 1,943 S1, 1,943 S1, 811 S1, 12,642 S1, 9,969 S1); $35,232.8 million = (10956 + 9339 + 11104 + 12642) * 0.8 (inputs: 10,956 S5, 1,158 S5, 9,339 S4, 896 S4, 11,104 S3, 1,250 S3, 12,642 S1, 1,943 S1); $1,516.8 million = (1158 + 896 + 1250 + 1943) - ((1943 - 811) / (12642 - 9969)) * (10956 + 9339 + 11104 + 12642) * 0.2 (inputs: 10,956 S5, 1,158 S5, 9,339 S4, 896 S4, 11,104 S3, 1,250 S3, 12,642 S1, 1,943 S1, 1,943 S1, 811 S1, 12,642 S1, 9,969 S1); 4.3% = ((1158 + 896 + 1250 + 1943) - ((1943 - 811) / (12642 - 9969)) * (10956 + 9339 + 11104 + 12642) * 0.2) / ((10956 + 9339 + 11104 + 12642) * 0.8) (inputs: 10,956 S5, 1,158 S5, 9,339 S4, 896 S4, 11,104 S3, 1,250 S3, 12,642 S1, 1,943 S1, 1,943 S1, 811 S1, 12,642 S1, 9,969 S1); $3,699.4 million = (10956 + 9339 + 11104 + 12642) * 0.084 (inputs: 10,956 S5, 1,158 S5, 9,339 S4, 896 S4, 11,104 S3, 1,250 S3, 12,642 S1, 1,943 S1, 8.4% S5); 45% = (196721 - 135269) / 135269 (inputs: 196,721 S2, 135,269 S2); 59.5% = 192.6 / 323.6 (inputs: 192.6 S13, 323.6 S13); 31.5% = 101.8 / 323.6 (inputs: 101.8 S13, 323.6 S13); 43.1% = 26.1 / 60.5 (inputs: 26.1 S13, 60.5 S13); €1,468 million = 1468 (inputs: 1,468 S7); €9,615 million = 9615 (inputs: 9,615 S8); €7,239 million = 7239 (inputs: 7,239 S7); $8,784 million = 8784 (inputs: 8,784 S10); $104,054 million = 104054 (inputs: 104,054 S2); $92,667 million = 92667 (inputs: 92,667 S2); $1,430 million = 1430 (inputs: 1,430 S1); $12,642 million = 12642 (inputs: 12,642 S1); $1,943 million = 1943 (inputs: 1,943 S1); $1,289 million = 1289 (inputs: 1,289 S1); $1,297 million = 1297 (inputs: 1,297 S1); $6,067 million = 6067 (inputs: 6,067 S1); $739 million = 739 (inputs: 739 S1); $3,862 million = 3862 (inputs: 3,862 S1); $72 million = 72 (inputs: 72 S1); $16,737 million = 16737 (inputs: 16,737 S1); $2,508 million = 2508 (inputs: 2,508 S1); $15,307 million = 15307 (inputs: 15,307 S1); $16,764 million = 16764 (inputs: 16,764 S2); $8,848 million = 8848 (inputs: 8,848 S2); $5,296 million = 5296 (inputs: 5,296 S2); $4,877 million = 4877 (inputs: 4,877 S2); $1,277 million = 1277 (inputs: 1,277 S5); $31,173 million = 31173 (inputs: 31,173 S2); $14,550 million = 14550 (inputs: 14,550 S2); $582 million = 582 (inputs: 582 S7); $1,243 million = 1243 (inputs: 1,243 S9); $19,511 million = 19511 (inputs: 19,511 S2).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_2139839d8a759c4d","title":"GE Vernova: the turbine queue behind the AI data center","subtitle":"Gas turbines, grid equipment and a pre-paid order book: how data center demand is reshaping GE Vernova's economics, and what could unwind it.","punchline":"Data center developers are paying GE Vernova in advance to hold turbine slots it has not yet built; that cash funds its factories, and price, not volume, is driving the margin.","tier":"standard","as_of":"2026-12-05","byline":"Faraday Intelligence","thesis":"GE Vernova has become a gatekeeper for data center power. Its gas turbine backlog plus slot reservations reached 122 GW in the third quarter of 2026, total backlog reached $196.7 billion, and customers paid it $19.5 billion in advance in nine months, 13.6 times its capital spending (derived). Power earned 53.7% on each added dollar of sales (derived), mostly from price. The open question is how much of that pricing survives once its factories catch up.","logo":null,"tiles":[{"value":"$196.7 billion","label":"Remaining performance obligation (backlog) at 30 September 2026, up 45% in a year; equipment $104,054 million, services $92,667 million. Firm, non-cancellable orders only","cites":["S2"]},{"value":"122 GW","label":"Gas Power equipment backlog (64 GW) plus slot reservation agreements (58 GW) at the end of the third quarter of 2026; GE Vernova expects at least 130 GW by year-end","cites":["S1"]},{"value":"53.7%","label":"Power segment incremental EBITDA margin, third quarter of 2026 against a year earlier (derived: $646 million of added EBITDA on $1,204 million of added revenue), against a 13.4% base","cites":["S1"]},{"value":"$19.5 billion","label":"Cash inflow from contract liabilities in the first nine months of 2026, mainly down payments on orders and slot reservation agreements; 13.6 times capital spending of $1,430 million (derived)","cites":["S2"]}],"sections":[{"heading":"The order book: slots, backlog and data center orders","kicker":"Customers are queuing for gas turbines years ahead and paying to hold their place, while grid equipment orders tied to data centers have more than doubled.","paragraphs":[{"text":"GE Vernova's order intake has outrun its revenue all year. Third-quarter orders were $29.3 billion, up 96% organically, against revenue of $12.6 billion. Power took $21.8 billion of the orders, up 178% organically, on 55 heavy-duty gas turbines, including 21 HA turbines, and 57 aeroderivative turbines. Backlog, which GE Vernova reports as its remaining performance obligation, reached $196.7 billion at 30 September 2026, against $150 billion at the end of 2025 and $135.3 billion a year earlier. The chief executive expects it to exceed $200 billion in the fourth quarter.","cites":["S1","S2","S5"]},{"text":"The gas business runs on two kinds of commitment. Firm orders sit in backlog; slot reservation agreements hold a place in the production queue and convert to orders later. Combined, they grew from 62 GW at the end of the third quarter of 2025 to 83 GW at year-end, 100 GW in March, 116 GW in June and 122 GW in September 2026. In the third quarter GE Vernova signed 11 GW of new contracts, 8 GW of them reservations, converted 13 GW of reservations into orders and shipped 5 GW; backlog rose from 53 to 64 GW and reservations fell from 63 to 58 GW. It now expects at least 130 GW by the end of 2026.","cites":["S1","S3","S4","S5"]},{"text":"New gas commitments slowed in the second half. Signings were 24 GW in the fourth quarter of 2025, 21 GW in the first quarter of 2026 and 20 GW in the second, then 11 GW in the third. Gas Turbine World read the third quarter the same way: commitments grew more slowly than earlier in the year, while production climbs toward 30 GW a year by 2030. The slowdown is in signings, not in the stock of work: conversions of reservations into firm orders accelerated, from 6 GW in the first quarter to 10 GW and then 13 GW.","cites":["S1","S3","S4","S5","S18"]},{"text":"Data centers are visible in both main segments. In the first quarter Electrification booked $2.4 billion of equipment orders to support data centers, more than in all of 2025, and by the end of June its data center orders exceeded $5 billion for the year, more than double the 2025 total. GE Vernova does not report data center gas turbine orders. CNBC reported that roughly 20% of the gas power order book now goes to AI and data center applications, with Amazon, Google, Microsoft and Oracle queuing for turbines; that share is a secondary report, not a company disclosure.","cites":["S3","S4","S14"]},{"text":"The counterparties are increasingly energy companies building power for data centers. Chevron signed a 20-year power purchase agreement with Microsoft in the second quarter to provide 2.67 gigawatts of behind-the-meter power for a data center in West Texas; trade reports say the plant uses GE Vernova 7HA turbines. Chevron, GE Vernova and Engine No. 1 are also developing power projects around seven 7HA turbines with a potential of up to 4 GW by 2027, a ceiling rather than a commitment. No source gives the value of any single data center turbine order.","cites":["S6","S14","S15","S21"]}]},{"heading":"The numbers","kicker":"Revenue is growing in the high teens organically, but adjusted EBITDA has more than doubled, and cash flow has risen far faster than both.","paragraphs":[{"text":"Third-quarter revenue was $12,642 million, up 27%, or 18% organically, and adjusted EBITDA was $1,943 million, a 15.4% margin against 8.1% a year earlier. Net income was $1,289 million. Net income figures earlier in the year are distorted by one-off items: a $3,992 million pre-tax gain on remeasuring Prolec GE in the first quarter of 2026 and a $2.9 billion tax benefit in the fourth quarter of 2025. Adjusted EBITDA is therefore the cleaner measure of trend, and the financials figure uses it.","cites":["S1","S5"]},{"text":"Power is the profit engine. In the third quarter it earned $1,297 million of segment EBITDA on $6,067 million of revenue, a 21.4% margin, up from 13.4%; GE Vernova attributes the gain mainly to favorable pricing and higher volume at Gas Power, partly offset by inflation. Electrification earned $739 million on $3,862 million, 19.1%, with revenue up 51% including Prolec GE and 16% organically. Wind earned $72 million, a 2.6% margin, after losses in the first half. Power produced 61.5% of segment EBITDA in the quarter (derived).","cites":["S1"]},{"text":"Cash is arriving ahead of revenue. Operating cash flow was $16,737 million in the first nine months, against $2,508 million a year earlier, and free cash flow $15,307 million. The quarterly report attributes most of the increase to contract liabilities: down payments on orders and slot reservation agreements at Power and down payments at Electrification. Cash, cash equivalents and restricted cash rose to $16,764 million from $8,848 million at the end of 2025, even after $5,296 million of share repurchases and $4,877 million of net cash paid for businesses.","cites":["S1","S2"]},{"text":"Guidance has risen at every quarter. GE Vernova began 2026 expecting revenue of $44-$45 billion and free cash flow of $5.0-$5.5 billion; it now expects revenue of $46.5-$47.5 billion, an adjusted EBITDA margin of 13.5%-14.5% and free cash flow of $16-$17 billion. Power is guided to 19%-21% organic revenue growth with a 19%-21% segment EBITDA margin. The outlook it set in January for 2028 is revenue of $56 billion and an adjusted EBITDA margin of 20%.","cites":["S1","S5"]}]},{"heading":"Unit economics: a 53.7% incremental margin in Power","kicker":"Each added dollar of Power revenue is earning about four times the old margin, and customers are paying for the capacity before it is built.","paragraphs":[{"text":"On GE Vernova's own segment figures, the added volume is far more profitable than the base. Power added $1,204 million of third-quarter revenue against a year earlier and $646 million of segment EBITDA, an incremental margin of 53.7% (derived), against a 13.4% margin in the third quarter of 2025. Over nine months the figure is 49.0% (derived). Electrification earned 47.7% on its added organic revenue in the quarter (derived), and the company as a whole 42.3% on adjusted EBITDA (derived).","cites":["S1"]},{"text":"Increments of that size come from price rather than volume. GE Vernova shipped 5.3 gas turbine gigawatts in the third quarter against 4.0 a year earlier, while Power revenue rose 25%; it names favorable pricing first among the drivers of Power's margin. GE Vernova says equipment margin in backlog expanded six points during 2025, and CNBC reported gas turbine prices up about 300% in three years. The orders GE Vernova booked in 2025 and 2026 at those prices are what it will deliver in 2027 and 2028.","cites":["S1","S2","S5","S14"]},{"text":"Capital intensity is low. Additions to property, plant and equipment were $1,430 million in the first nine months, 4.3% of revenue, against 2.24% a year earlier (derived), and $1,277 million in 2025, 3.35% (derived). GE Vernova has committed $6 billion of capex from 2025 through 2028, including $1 billion for Prolec GE, about $1.5 billion a year, or 2.7% of its 2028 revenue outlook (estimate). It plans to raise annual gas turbine output to 20 GW in the third quarter of 2026, 24 GW in 2028 and 30 GW in 2030.","cites":["S1","S2","S3","S5"]},{"text":"Customers are funding the build many times over. Contract liabilities produced a $19.5 billion cash inflow in the first nine months, 13.6 times capex (derived). Power's equipment and other service agreement liabilities rose to $31,173 million from $14,550 million, an increase of $16,623 million (derived). This is the clearest evidence that buyers will pay to secure turbines years ahead, and it shifts much of the working capital burden of the build from GE Vernova to its customers.","cites":["S2"]},{"text":"A rough incremental return is high on any reasonable basis. Annualizing the third-quarter rise in operating income, taxing it at the quarter's 27.7% effective rate (derived) and dividing by the nine months' capex plus the $4,877 million of net cash paid for businesses gives about 47.2% (estimate). On net capital, after customer deposits, the return cannot be calculated because the capital is negative. GE Vernova's filings give no cost of capital, so this briefing makes no formal claim about value creation.","cites":["S1","S2"]}]},{"heading":"Where GE Vernova plays: generation, grid and the data hall","kicker":"GE Vernova sells power plants, the grid that carries the power and, increasingly, equipment inside the data center fence, and it is buying more of the grid layer.","paragraphs":[{"text":"GE Vernova supplies the power before it reaches the building. Power sells heavy-duty and aeroderivative gas turbines, nuclear and hydro equipment and services; Electrification sells transformers and switchgear through Power Transmission, substations and high-voltage direct current systems through Grid Systems Integration, and power conversion, storage and grid software. Its filings describe no servers, networking or cooling products.","cites":["S2"]},{"text":"Behind-the-meter generation brings the turbines onto the data center campus. A Silicon Report summary of MIT Technology Review reporting counts over 100 announced behind-the-meter gas plants with 115+ GW of planned US capacity, and says GE Vernova and Siemens Energy are supply-constrained with order books for 2026–2028 effectively sold out. GE Vernova Hitachi Nuclear Energy and Blue Energy have agreed to advance a 2.5 GW gas-plus-nuclear plant in Texas, aiming for an investment decision in 2027.","cites":["S17","S19"]},{"text":"GE Vernova is moving inside the fence. In August 2026 it announced a medium-voltage uninterruptible power supply that protects data center power before the step-down to low voltage; DCD reports first commercial shipments are expected in mid-2027. That puts GE Vernova into a product category held by electrical suppliers such as Eaton, Schneider Electric and Vertiv.","cites":["S16"]},{"text":"Acquisitions are deepening the grid layer. GE Vernova bought the remaining half of Prolec GE, a North American transformer maker with about 10,000 employees, for $5.2 billion in February 2026; Prolec GE added $5.0 billion of backlog. In October it agreed to buy Trench Group, a maker of bushings, instrument transformers and coils, for approximately 8.0 billion Euros, $9.0 billion, funded equally from cash and debt and expected to close in late 2027.","cites":["S1","S2"]}]},{"heading":"The profit pool and on-site power","kicker":"","paragraphs":[{"text":"GE Vernova earns more in generation than any of the peers in this briefing earn in their comparable businesses. Power's $1,297 million of third-quarter segment EBITDA compares with $582 million for Cummins Power Systems and $225.4 million of operating income at Bloom Energy. In grid equipment, Electrification's $739 million compares with €1,468 million at Siemens Smart Infrastructure and $1,243 million at Eaton's Electrical Americas. None of these businesses serves only data centers, so the figure compares business sizes, not data center wallets.","cites":["S1","S7","S9","S11","S12"]},{"text":"On-site power changes who buys the turbine. When a data center generates its own power, the buyer is a developer or an oil major rather than a utility, and the alternatives include engines from Caterpillar and Cummins and fuel cells from Bloom Energy as well as gas turbines. No source gives GE Vernova's equipment content per megawatt of data center capacity, so that cell is left unsized; it would need data center order value and the megawatts it serves.","cites":["S10","S11","S12","S19"]}]},{"heading":"Against the peer set","kicker":"GE Vernova's organic growth sits near the middle of both layers; what sets it apart is the size of its backlog relative to sales.","paragraphs":[{"text":"In power generation, GE Vernova's Power segment grew 25% organically in the third quarter. Caterpillar's Power & Energy segment grew 18%, Cummins Power Systems 15% and Bloom Energy 138.1%, from a much smaller base. In grid and electrical equipment, Electrification grew 16% organically against 18.8% for Schneider Electric's Energy Management, 15% on a comparable basis for Siemens Smart Infrastructure and 22% organically for Eaton's Electrical Americas.","cites":["S1","S7","S8","S9","S10","S11","S12"]},{"text":"The closest competitors in large gas turbines, Siemens Energy and Mitsubishi Heavy Industries, and in high-voltage grid equipment, Hitachi Energy and ABB, are not charted because their comparable figures are not in this briefing's evidence. Transformer Magazine reports that transformer, switchgear and HVDC demand supports order growth at GE Vernova, Siemens Energy, ABB and Hitachi Energy alike. GE Vernova's distinction is duration: backlog equals about 4.47 years of trailing four-quarter revenue (derived), and equipment backlog about 4.0 years of trailing equipment revenue (derived).","cites":["S1","S2","S3","S4","S5","S20"]}]},{"heading":"Market dynamics","kicker":"Coverage of GE Vernova rose sharply from April and peaked in August; market commentary's share of it rose with the price debate over data center spending.","paragraphs":[{"text":"The Faraday evidence pack holds 596 distinct headlines about GE Vernova from January to November 2026, 41 of them from tier-one sources such as its own releases and SEC filings. Weighted volume rose from 8.05 in January to a peak of 60.5 in August, the month of the medium-voltage UPS launch, then eased to 39.7 in October, the month of third-quarter results and the Trench Group agreement, and 35 in November.","cites":["S13"]},{"text":"Operating news took 59.5% of the weighted total over the eleven months and market commentary 31.5% (derived). Commentary's share peaked at 43.1% in August (derived). This briefing draws no conclusion about valuation; the operating record, rising backlog, margins and cash, has not yet shown any of the weakness the commentary debates.","cites":["S13"]}]}],"figures":[{"type":"agreements_timeline","title":"Data center power agreements, acquisitions and launches","caption":"Each row starts in the month the agreement, purchase or launch was announced or completed. Values are as disclosed; capacity potentials are ceilings, not take-or-pay commitments. Rows from trade reports are marked in the note.","cites":["S1","S2","S3","S4","S6","S15","S16","S17","S21"],"rows":[{"who":"Chevron and Engine No. 1 power projects for data centers","date":"2026-02","value":"Seven 7HA turbines; up to 4 GW potential","note":"Deliveries beginning late 2026 (trade report)","start":null,"end":null,"kind":"supply"},{"who":"Prolec GE, remaining 50% stake (transformers)","date":"2026-02","value":"$5.3 billion cash","note":"Completed; reported in Electrification","start":null,"end":null,"kind":"acquisition"},{"who":"Chevron power purchase agreement with Microsoft, West Texas data center","date":"2026-06","value":"2.67 gigawatts, 20 years","note":"Trade reports say the plant uses GE Vernova 7HA turbines","start":"2028","end":null,"kind":"supply"},{"who":"Robotech Automation (robotics and automation)","date":"2026-07","value":"Price not disclosed","note":"Closed in July","start":null,"end":null,"kind":"acquisition"},{"who":"Blue Energy gas-plus-nuclear plant, Texas","date":"2026-08","value":"2.5 GW","note":"GE Vernova Hitachi Nuclear Energy; investment decision aimed for 2027 (trade report)","start":null,"end":null,"kind":"supply"},{"who":"Medium-voltage UPS for data centers (launch)","date":"2026-08","value":"First shipments expected mid-2027","note":"Trade report","start":null,"end":null,"kind":"product"},{"who":"Trench Group (high-voltage grid components)","date":"2026-10","value":"$9.0 billion","note":"Agreement signed; close expected in late 2027","start":null,"end":null,"kind":"acquisition"}]},{"type":"financials","title":"Revenue and adjusted EBITDA, by quarter","caption":"$ millions as printed in GE Vernova's results releases. Adjusted EBITDA is a non-GAAP measure; it is used because net income includes a $3,992 million Prolec GE remeasurement gain in the first quarter of 2026 and a $2.9 billion tax benefit in the fourth quarter of 2025. The 2025 quarters are the comparatives printed in the 2026 releases, except the fourth quarter.","labels":{"series":{"sales":"Total revenues","net_income":"Adjusted EBITDA"},"margin":"adjusted EBITDA margin"},"cites":["S1","S3","S4","S5"],"rows":[{"period":"Q1 2025","sales":8032,"net_income":457},{"period":"Q2 2025","sales":9111,"net_income":770},{"period":"Q3 2025","sales":9969,"net_income":811},{"period":"Q4 2025","sales":10956,"net_income":1158},{"period":"Q1 2026","sales":9339,"net_income":896},{"period":"Q2 2026","sales":11104,"net_income":1250},{"period":"Q3 2026","sales":12642,"net_income":1943}]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: Power segment EBITDA margin in the third quarter of 2025, on the year-over-year increment and in the third quarter of 2026. Centre: capital spending in the first nine months of 2026 against operating cash flow and the inflow from contract liabilities. Right: trailing four-quarter revenue and adjusted EBITDA and three scenarios (estimates).","method":"Segment revenue and EBITDA and company adjusted EBITDA from GE Vernova's results releases; capital spending, operating cash flow and contract liabilities from the third-quarter 2026 quarterly report. Scenarios remove revenue at the third-quarter company incremental adjusted EBITDA margin of 42.3%, or hold revenue and apply the 2025 adjusted EBITDA margin of 8.4%.","labels":{"funding":"Operating cash flow and customer down payments","series":{"sales":"Revenue","net_income":"Adjusted EBITDA"},"margin":"adjusted EBITDA margin"},"cites":["S1","S2","S3","S4","S5"],"rows":[{"panel":"margin","label":"Power, third quarter of 2025, base","value":"13.4%","kind":"reported"},{"panel":"margin","label":"Power, year-over-year increment","value":"53.7%","kind":"derived"},{"panel":"margin","label":"Power, third quarter of 2026, blended","value":"21.4%","kind":"reported"},{"panel":"capital","role":"capex","label":"Additions to property, plant and equipment, first nine months of 2026","value":"$1,430 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Cash from operating activities, first nine months of 2026","value":"$16,737 million","kind":"reported"},{"panel":"capital","role":"funding","label":"Of which: inflow from contract liabilities and current deferred income","value":"$19,511 million","kind":"reported"},{"panel":"absorption","label":"Trailing four quarters, actual","sales":"$44,041 million","net_income":"$5,247 million","margin":"11.9%","kind":"derived"}]},{"type":"where_they_play","title":"Where GE Vernova plays in data center power","caption":"GE Vernova supplies generation and the grid connection, and from mid-2027 a medium-voltage UPS inside the electrical room. Its filings describe no servers, networking, storage or cooling products.","cites":["S1","S2","S16","S19"],"rows":[{"area":"carrier_longhaul","role":"plays","label":"Transmission: HVDC systems, substations, grid automation","note":"Grid Systems Integration and Grid Automation & Software, within Electrification."},{"area":"campus_backbone","role":"plays","label":"Gas turbines for grid and behind-the-meter power","note":"122 GW of gas backlog plus slot reservations at the end of the third quarter of 2026."},{"area":"power_train","role":"plays","label":"Transformers, switchgear and a medium-voltage UPS","note":"Power Transmission, including Prolec GE; the UPS ships from mid-2027."},{"area":"compute","role":"adjacent","label":"Servers and accelerators","note":"Supplied by others."},{"area":"cooling","role":"adjacent","label":"Cooling","note":"Supplied by others."},{"area":"storage","role":"adjacent","label":"Storage and networking","note":"Supplied by others."}]},{"type":"profit_pool","title":"Where the profit sits, and what on-site power changes","caption":"Latest reported quarter, segment EBITDA, segment profit or operating income as each company reports it. Here the passive layer is grid and electrical equipment and the active/system layer is power generation. Every business serves markets beyond data centers, so these are business sizes, not data center wallets. Siemens's row is in euros. Right: gas gigawatts under contract.","method":"Third-quarter 2026 figures from the results releases of GE Vernova, Eaton, Cummins and Bloom Energy and Siemens's fourth fiscal quarter of 2026. Gigawatts from GE Vernova's third-quarter release. On-site power effects from the Silicon Report summary of MIT Technology Review reporting and the Chevron and Microsoft agreement.","labels":{"layers":{"passive":"Grid and electrical equipment","active_system":"Power generation","compute":"Compute"},"shift":"On-site power","per_unit_head":"Gas gigawatts under contract"},"cites":["S1","S6","S7","S9","S11","S12","S19"],"rows":[{"layer":"active_system","item":"GE Vernova Power, quarter segment EBITDA","value":"$1,297 million","unit":"USD","kind":"reported","cpo_effect":"On-site generation makes data center developers and energy companies direct turbine buyers, alongside utilities"},{"layer":"active_system","item":"Cummins Power Systems, quarter segment EBITDA","value":"$582 million","unit":"USD","kind":"reported","cpo_effect":"Engines compete with turbines for behind-the-meter power"},{"layer":"active_system","item":"Bloom Energy, quarter operating income","value":"$225.4 million","unit":"USD","kind":"reported","cpo_effect":"Fuel cells compete for the same on-site demand"},{"layer":"passive","item":"GE Vernova Electrification, quarter segment EBITDA","value":"$739 million","unit":"USD","kind":"reported","cpo_effect":"On-site plants still need transformers, switchgear and substations"},{"layer":"passive","item":"Eaton Electrical Americas, quarter operating profit","value":"$1,243 million","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"Siemens Smart Infrastructure, quarter profit","value":"€1,468 million","unit":"EUR","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Gas Power equipment backlog","value":"64 GW","unit":"GW","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Gas slot reservation agreements","value":"58 GW","unit":"GW","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"GE Vernova equipment content per megawatt of data center capacity","value":"Not disclosed: needs data center order value and megawatts served","unit":"USD per MW","kind":"unsized","cpo_effect":"Would show how much of an on-site plant's cost GE Vernova captures"}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter, year-over-year revenue growth in reporting currency, organic where the company gives it. Passive here means grid and electrical equipment; active/system means power generation. For reference, GE Vernova's Power segment grew 25% organically and Electrification 16% in the third quarter of 2026. Fiscal periods and segment definitions differ, so the comparison is not like for like.","method":"Growth and revenue from each company's results release. Siemens's growth is its comparable figure, excluding currency and portfolio effects. Caterpillar, Cummins and Bloom Energy give reported growth. Siemens Energy, Mitsubishi Heavy Industries, Hitachi Energy and ABB are not charted because their comparable figures are not in the evidence.","labels":{"layers":{"passive":"Grid and electrical equipment","active_system":"Power generation"}},"cites":["S1","S7","S8","S9","S10","S11","S12"],"rows":[{"company":"Schneider Electric","segment":"Energy Management","layer":"passive","currency":"EUR","growth":18.8,"growth_basis":"organic","revenue":"€9,615 million","note":"Third quarter 2026 revenues; 19.6% reported"},{"company":"Siemens","segment":"Smart Infrastructure","layer":"passive","currency":"EUR","growth":15,"growth_basis":"organic","revenue":"€7,239 million","note":"Fourth fiscal quarter 2026; 16% reported"},{"company":"Eaton","segment":"Electrical Americas","layer":"passive","currency":"USD","growth":22,"growth_basis":"organic","revenue":"$4.2 billion","note":"Third quarter 2026"},{"company":"Caterpillar","segment":"Power & Energy","layer":"active_system","currency":"USD","growth":18,"growth_basis":"reported","revenue":"$8,784 million","note":"Third quarter 2026"},{"company":"Cummins","segment":"Power Systems","layer":"active_system","currency":"USD","growth":15,"growth_basis":"reported","revenue":"$2.3 billion","note":"Third quarter 2026"},{"company":"Bloom Energy","segment":"Company","layer":"active_system","currency":"USD","growth":138.1,"growth_basis":"reported","revenue":"$1,235.8 million","note":"Third quarter 2026"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the unclassed remainder in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer or partner release, SEC or regulatory filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (turbines, grid equipment, orders, backlog, capacity, acquisitions, contracts, results), market commentary (share price, ratings, analysts, buybacks) or other.","cites":["S13"],"rows":[{"month":"2026-01","raw":12,"weighted":8.05,"by_theme":{"operating":5.25,"market":1.6,"other":1.2},"event":"Fourth-quarter 2025 results"},{"month":"2026-02","raw":13,"weighted":6.1,"by_theme":{"operating":2.9,"market":1.35,"other":1.85},"event":"Prolec GE purchase closes"},{"month":"2026-03","raw":16,"weighted":9.6,"by_theme":{"operating":7.2,"market":1.2,"other":1.2}},{"month":"2026-04","raw":41,"weighted":23.35,"by_theme":{"operating":15.4,"market":5.3,"other":2.65},"event":"First-quarter results"},{"month":"2026-05","raw":39,"weighted":22.2,"by_theme":{"operating":13.85,"market":6.75,"other":1.6}},{"month":"2026-06","raw":63,"weighted":35.8,"by_theme":{"operating":18.3,"market":14.7,"other":2.8},"event":"Chevron and Microsoft power agreement"},{"month":"2026-07","raw":94,"weighted":52.1,"by_theme":{"operating":30.6,"market":17.6,"other":3.9},"event":"Second-quarter results"},{"month":"2026-08","raw":118,"weighted":60.5,"by_theme":{"operating":28.35,"market":26.1,"other":6.05},"event":"Medium-voltage UPS launch"},{"month":"2026-09","raw":56,"weighted":31.2,"by_theme":{"operating":21.05,"market":7.25,"other":2.9}},{"month":"2026-10","raw":78,"weighted":39.7,"by_theme":{"operating":27.8,"market":11.9,"other":0},"event":"Third-quarter results and Trench Group agreement"},{"month":"2026-11","raw":66,"weighted":35,"by_theme":{"operating":21.9,"market":8.05,"other":5.05}}]}],"take":{"position":"We think GE Vernova is the main bottleneck supplier of gas generation for data center power, with pricing power that its customers are paying for in advance; judge it on whether Power holds a segment EBITDA margin near 20% once annual output reaches 24 GW in 2028 and slot reservations turn into deliveries at today's prices.","basis":"Gas Power backlog plus slot reservations of 122 GW; a Power incremental EBITDA margin of 53.7% in the third quarter (derived) against a 13.4% base; a $19.5 billion contract liabilities inflow in nine months, 13.6 times capex (derived); backlog of $196.7 billion. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Turbine capacity is rationed by queue position. Backlog plus reservations of 122 GW equals about 6.1 years of the 20 GW annual output GE Vernova targets for 2026 (derived), and reservations require down payments. Buyers who need gas generation before 2030 should secure slots now, and should treat Electrification's book-to-bill of about 1.4 as a sign that transformers and switchgear are tight too.","cites":["S1","S2","S3"]},{"persona":"institutional_investors","implication":"Margin expansion is coming from price on a pre-funded backlog: Power earned 53.7% on added third-quarter revenue (derived) and guidance for free cash flow rose to $16-$17 billion. The risks are a pause in signings, which slowed to 11 GW in the third quarter, and pricing normalizing as output rises toward 30 GW in 2030. Watch slot conversions and Power margins against the 22% outlook for 2028.","cites":["S1","S3","S5","S18"]},{"persona":"competing_vendors","implication":"GE Vernova is extending from turbines into the grid and the data hall: Prolec GE for transformers, the $9.0 billion Trench Group deal for high-voltage components and a medium-voltage UPS from mid-2027. Vendors of switchgear and UPS should expect it to bundle power and grid equipment with turbine slots; engine and fuel cell makers gain from its sold-out queue, as Bloom Energy's 138.1% growth suggests.","cites":["S1","S2","S12","S16"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Power incremental segment EBITDA margin, third quarter of 2026 against a year earlier","value":"53.7%","kind":"derived","formula":"(1,297 - 651) / (6,067 - 4,863); the third-quarter 2025 margin was 13.4%","cites":["S1"]},{"key":"incremental_margin","label":"Power incremental segment EBITDA margin, first nine months of 2026","value":"49.0%","kind":"derived","formula":"(3,139 - 1,954) / (16,516 - 14,097)","cites":["S1"]},{"key":"incremental_margin","label":"Electrification incremental organic segment EBITDA margin, third quarter of 2026","value":"47.7%","kind":"derived","formula":"(521 - 332) / (2,914 - 2,518), organic figures excluding Prolec GE","cites":["S1"]},{"key":"incremental_margin","label":"Company incremental adjusted EBITDA margin, third quarter of 2026","value":"42.3%","kind":"derived","formula":"(1,943 - 811) / (12,642 - 9,969)","cites":["S1"]},{"key":"capex_to_sales","label":"Additions to property, plant and equipment to revenue, first nine months of 2026","value":"4.3%","kind":"derived","formula":"1,430 / 33,084; a year earlier 606 / 27,112 = 2.24%","cites":["S1","S2"]},{"key":"capex_to_sales","label":"Additions to property, plant and equipment to revenue, 2025","value":"3.35%","kind":"derived","formula":"1,277 / 38,068","cites":["S5"]},{"key":"capex_to_sales","label":"Committed capex, 2025 to 2028, per year against the 2028 revenue outlook","value":"~2.7%","kind":"estimate","formula":"6,000 / 4 / 56,000, assuming the $6 billion commitment is spent evenly","cites":["S1","S5"]},{"key":"incremental_roic","label":"Incremental after-tax operating return on capital deployed in the first nine months of 2026, third quarter annualized","value":"~47.2%","kind":"estimate","formula":"(1,394 - 366) x 4 x (1 - 493 / 1,782) / (1,430 + 4,877); capital is capex plus net cash paid for businesses, before customer deposits","cites":["S2"]},{"key":"customer_funding","label":"Cash inflow from contract liabilities and current deferred income, first nine months of 2026","value":"$19,511 million","kind":"reported","formula":"","cites":["S2"]},{"key":"other","label":"Contract liabilities inflow as a multiple of capex, first nine months of 2026","value":"13.6","kind":"derived","formula":"19,511 / 1,430","cites":["S2"]},{"key":"customer_funding","label":"Rise in Power equipment and other service agreement liabilities, first nine months of 2026","value":"$16,623 million","kind":"derived","formula":"31,173 - 14,550","cites":["S2"]},{"key":"other","label":"Gas backlog plus slot reservations in years of the 20 GW annual output targeted for 2026","value":"6.1","kind":"derived","formula":"122 / 20","cites":["S1","S3"]}],"absorption":[{"scenario":"Revenue -10% from the trailing four quarters; adjusted EBITDA falls by the 42.3% third-quarter incremental margin on the lost revenue","sales":"$39,636.9 million","net_income":"$3,381.9 million","margin":"8.5% (est.)","kind":"estimate"},{"scenario":"Revenue -20% from the trailing four quarters, with the same decremental margin","sales":"$35,232.8 million","net_income":"$1,516.8 million","margin":"4.3% (est.)","kind":"estimate"},{"scenario":"Revenue holds at the trailing four quarters but pricing fades and the adjusted EBITDA margin returns to the 2025 level","sales":"$44,041 million","net_income":"$3,699.4 million","margin":"8.4% (est.)","kind":"estimate"}],"verdict":"On its own figures, GE Vernova's data center build looks value-accretive in cash terms but cannot be proven so against a cost of capital: Power earned 53.7% on its added third-quarter revenue (derived), capex is only 4.3% of revenue, and customers prepaid 13.6 times that capex in nine months (derived). The weakness is that the gain rests on price; if pricing faded and the adjusted EBITDA margin returned to 2025's 8.4%, trailing adjusted EBITDA would fall to about $3,699.4 million (estimate) from $5,247 million. With no cost of capital in the sources, we make no formal accretion claim; Power margins holding near 20% as output rises toward 24 GW in 2028 would prove it.","cites":["S1","S2","S3","S4","S5"]},"change_view":[{"title":"Reservations stall before they convert","text":"Slot reservation agreements fell from 63 to 58 GW in the third quarter as conversions outran new signings, which slowed to 11 GW. If data center developers stopped signing and revenue fell 10% from the trailing four quarters at the third-quarter incremental margin, adjusted EBITDA would drop to about $3,381.9 million (estimate) from $5,247 million; a 20% fall would leave about $1,516.8 million."},{"title":"Factories catch up and pricing fades","text":"GE Vernova attributes most of Power's margin gain to price. As annual output rises to 24 GW in 2028 and toward 30 GW in 2030, and as competitors add capacity, new orders may price lower than the backlog. Holding revenue flat but returning to 2025's adjusted EBITDA margin of 8.4% would cut trailing adjusted EBITDA to about $3,699.4 million (estimate)."},{"title":"Data centers choose other power","text":"On-site power can come from engines and fuel cells as well as turbines: Bloom Energy grew 138.1% and Cummins Power Systems 15% in the same quarter. If developers favour faster-to-install alternatives while turbine slots stay sold out, or if Electrification orders, down 9% organically in the third quarter on a tough comparison, keep falling, the data center premium in GE Vernova's growth would narrow."}],"watch":[{"when":"Late January 2027, fourth-quarter and full-year 2026 results","date":"2027-01-27","estimated":true,"trigger":"Whether gas backlog plus slot reservations reaches the targeted 130 GW and backlog exceeds $200 billion, and whether free cash flow lands in the guided $16-$17 billion range.","cites":["S1"]},{"when":"By the end of 2026, Chevron's investment decision on Project Kilby","date":"2026-12-31","estimated":true,"trigger":"Chevron's final investment decision on the 2.67 GW plant serving Microsoft's West Texas data center, which trade reports say uses GE Vernova 7HA turbines, with first power targeted for 2028.","cites":["S6","S21"]},{"when":"Mid-2027, first medium-voltage UPS shipments","date":"2027-06-30","estimated":true,"trigger":"First commercial shipments of GE Vernova's medium-voltage UPS, its first product inside the data center electrical room.","cites":["S16"]},{"when":"Late 2027, Trench Group closing","date":"2027-12-31","estimated":true,"trigger":"Completion of the $9.0 billion purchase of Trench Group, subject to regulatory approvals, adding high-voltage bushings, instrument transformers and coils to Electrification.","cites":["S1","S2"]},{"when":"Through 2028, capacity ramp","date":"2028-12-31","estimated":true,"trigger":"Annual gas turbine output reaching 24 GW in 2028 on the way to 30 GW in 2030, and whether Power's segment EBITDA margin reaches the 22% set in the 2028 outlook.","cites":["S3","S5"]}],"sources":[{"id":"S1","title":"GE Vernova third quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm","date":"2026-10-28","tier":"VRF","used_for":"Third-quarter and nine-month results, orders, backlog, gas gigawatts, segment results, guidance, capex commitment, Trench Group"},{"id":"S2","title":"GE Vernova quarterly report for the period ended 30 September 2026 (Form 10-Q)","url":"https://www.sec.gov/Archives/edgar/data/1996810/000199681026000163/gev-20260930.htm","date":"2026-10-28","tier":"VRF","used_for":"Backlog by segment, contract liabilities, cash flows, capex, gas turbine units and gigawatts, Prolec GE and Trench Group, segment descriptions"},{"id":"S3","title":"GE Vernova second quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/1996810/000199681026000147/gevpressrelease2q26.htm","date":"2026-07-22","tier":"VRF","used_for":"Second-quarter results, data center orders, gas gigawatts, production capacity plan, guidance"},{"id":"S4","title":"GE Vernova first quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/1996810/000199681026000063/gevpressrelease1q26.htm","date":"2026-04-22","tier":"VRF","used_for":"First-quarter results, data center equipment orders, gas gigawatts, Prolec GE completion"},{"id":"S5","title":"GE Vernova fourth quarter and full year 2025 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/1996810/000199681026000012/gevpressrelease4q25.htm","date":"2026-01-28","tier":"VRF","used_for":"Fourth-quarter and full-year 2025 results, gas gigawatts, 2025 capex, initial 2026 guidance and 2028 outlook"},{"id":"S6","title":"Chevron second quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/93410/000009341026000162/a06302026ex9918-k.htm","date":"2026-07-31","tier":"VRF","used_for":"Counterparty: 20-year power purchase agreement with Microsoft for 2.67 gigawatts"},{"id":"S7","title":"Siemens earnings release, fourth quarter fiscal 2026","url":"https://assets.new.siemens.com/siemens/assets/api/uuid:16651110-e5c9-4b73-91bd-e6fa7217c75f/2026-q4-earnings-release-en.pdf","date":"2026-11-12","tier":"VRF","used_for":"Peer: Smart Infrastructure revenue, comparable growth and profit"},{"id":"S8","title":"Schneider Electric third quarter 2026 revenues release","url":"https://www.se.com/ww/en/assets/pdf/release-Q3-revenues-2026","date":"2026-10-16","tier":"VRF","used_for":"Peer: Energy Management revenues and organic growth"},{"id":"S9","title":"Eaton third quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/1551182/000155118226000037/etn09302026exhibit99.htm","date":"2026-11-03","tier":"VRF","used_for":"Peer: Electrical Americas sales, organic growth and operating profit"},{"id":"S10","title":"Caterpillar third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm","date":"2026-10-29","tier":"VRF","used_for":"Peer: Power & Energy sales and growth"},{"id":"S11","title":"Cummins third quarter 2026 results release (Form 8-K exhibit 99)","url":"https://www.sec.gov/Archives/edgar/data/26172/000002617226000035/cmi2026q38-kex99.htm","date":"2026-11-04","tier":"VRF","used_for":"Peer: Power Systems sales, growth and segment EBITDA"},{"id":"S12","title":"Bloom Energy third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1664703/000162828026066890/ex991_q326financialresults.htm","date":"2026-10-22","tier":"VRF","used_for":"Peer: revenue, growth and operating income"},{"id":"S13","title":"Faraday evidence pack: GE Vernova, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/7a54448a-8b2c-49ce-9976-0712a3af2ea5","date":"2026-12-05","tier":"VRF","used_for":"Weighted signal velocity and headline counts (counts only)"},{"id":"S14","title":"CNBC: How GE Vernova builds the massive gas turbines powering the AI data center boom","url":"https://www.cnbc.com/2026/06/27/ge-vernova-gas-turbines-ai-data-centers.html","date":"2026-06-27","tier":"SRC","used_for":"Data center share of the gas order book, hyperscaler customers, turbine price increase"},{"id":"S15","title":"JPT: Chevron partners with GE Vernova and Engine No. 1 to power up AI data centers in US","url":"https://jpt.spe.org/chevron-partners-with-ge-vernova-and-engine-no-1-to-power-up-ai-data-centers-in-us","date":"2026-02-06","tier":"SRC","used_for":"Seven 7HA turbines and the 4 GW potential of the Chevron and Engine No. 1 projects"},{"id":"S16","title":"DCD: GE Vernova announces medium-voltage UPS for data center sector","url":"https://www.datacenterdynamics.com/en/news/ge-vernova-announces-medium-voltage-ups-for-data-center-sector/","date":"2026-08-26","tier":"SRC","used_for":"Medium-voltage UPS launch and first shipment timing"},{"id":"S17","title":"Power Engineering: First gas-plus-nuclear plant for data centers is closer to becoming a reality","url":"https://www.power-eng.com/nuclear/first-gas-plus-nuclear-plant-for-data-centers-advanced-manufacturing-is-closer-to-becoming-a-reality/","date":"2026-08-14","tier":"SRC","used_for":"Blue Energy and GE Vernova Hitachi Nuclear Energy gas-plus-nuclear plant"},{"id":"S18","title":"Gas Turbine World: GE Vernova gas contracts reach 122 GW as turbine prices climb","url":"https://gasturbineworld.com/ge-vernova-gas-contracts-reach-122-gw-as-turbine-prices-climb/","date":"2026-11-18","tier":"SRC","used_for":"Slower third-quarter gas commitments; production path to 30 GW a year"},{"id":"S19","title":"Silicon Report: Data centers plan 115 GW of on-site gas power, MIT Tech Review reports","url":"https://www.siliconreport.com/data-centers-plan-115-gw-of-on-site-gas-power-mit-tech-review-reports","date":"2026-11-25","tier":"SRC","used_for":"Behind-the-meter gas plants for data centers and supplier constraints"},{"id":"S20","title":"Transformer Magazine: Grid equipment backlogs grow across manufacturers","url":"https://transformer-magazine.com/news/grid-equipment-backlogs-grow-across-manufacturers/","date":"2026-11-11","tier":"SRC","used_for":"Grid equipment demand at GE Vernova, Siemens Energy, ABB and Hitachi Energy"},{"id":"S21","title":"Chevron newsroom: Chevron signs 20-year power agreement with Microsoft for West Texas data center (stored summary)","url":"https://www.chevron.com/newsroom/2026/q2/chevron-signs-20-year-power-agreement-with-microsoft-for-west-texas-data-center","date":"2026-06-22","tier":"SRC","used_for":"GE Vernova 7HA turbines at Project Kilby, investment decision and first power timing (stored summary, not the release text)"}],"derived":[{"value":"53.7%","formula":"(1297 - 651) / (6067 - 4863)","inputs":[{"value":"1,297","source":"S1"},{"value":"651","source":"S1"},{"value":"6,067","source":"S1"},{"value":"4,863","source":"S1"}]},{"value":"$646 million","formula":"1297 - 651","inputs":[{"value":"1,297","source":"S1"},{"value":"651","source":"S1"}]},{"value":"$1,204 million","formula":"6067 - 4863","inputs":[{"value":"6,067","source":"S1"},{"value":"4,863","source":"S1"}]},{"value":"49.0%","formula":"(3139 - 1954) / (16516 - 14097)","inputs":[{"value":"3,139","source":"S1"},{"value":"1,954","source":"S1"},{"value":"16,516","source":"S1"},{"value":"14,097","source":"S1"}]},{"value":"47.7%","formula":"(521 - 332) / (2914 - 2518)","inputs":[{"value":"521","source":"S1"},{"value":"332","source":"S1"},{"value":"2,914","source":"S1"},{"value":"2,518","source":"S1"}]},{"value":"42.3%","formula":"((1943 - 811) / (12642 - 9969))","inputs":[{"value":"1,943","source":"S1"},{"value":"811","source":"S1"},{"value":"12,642","source":"S1"},{"value":"9,969","source":"S1"}]},{"value":"61.5%","formula":"1297 / (1297 + 739 + 72)","inputs":[{"value":"1,297","source":"S1"},{"value":"739","source":"S1"},{"value":"72","source":"S1"}]},{"value":"4.3%","formula":"1430 / 33084","inputs":[{"value":"1,430","source":"S2"},{"value":"33,084","source":"S1"}]},{"value":"2.24%","formula":"606 / 27112","inputs":[{"value":"606","source":"S2"},{"value":"27,112","source":"S1"}]},{"value":"3.35%","formula":"1277 / 38068","inputs":[{"value":"1,277","source":"S5"},{"value":"38,068","source":"S5"}]},{"value":"2.7%","formula":"6000 / 4 / 56000","inputs":[{"value":"$6 billion","source":"S1"},{"value":"$56 billion","source":"S5"}]},{"value":"$1.5 billion","formula":"6 / 4","inputs":[{"value":"$6 billion","source":"S1"}]},{"value":"47.2%","formula":"(1394 - 366) * 4 * (1 - 493 / 1782) / (1430 + 4877)","inputs":[{"value":"1,394","source":"S2"},{"value":"366","source":"S2"},{"value":"493","source":"S2"},{"value":"1,782","source":"S2"},{"value":"1,430","source":"S2"},{"value":"4,877","source":"S2"}]},{"value":"27.7%","formula":"493 / 1782","inputs":[{"value":"493","source":"S2"},{"value":"1,782","source":"S2"}]},{"value":"13.6","formula":"19511 / 1430","inputs":[{"value":"19,511","source":"S2"},{"value":"1,430","source":"S2"}]},{"value":"$16,623 million","formula":"31173 - 14550","inputs":[{"value":"31,173","source":"S2"},{"value":"14,550","source":"S2"}]},{"value":"6.1","formula":"122 / 20","inputs":[{"value":"122 GW","source":"S1"},{"value":"20 GW","source":"S3"}]},{"value":"4.47","formula":"196721 / (10956 + 9339 + 11104 + 12642)","inputs":[{"value":"196,721","source":"S2"},{"value":"10,956","source":"S5"},{"value":"9,339","source":"S4"},{"value":"11,104","source":"S3"},{"value":"12,642","source":"S1"}]},{"value":"4.0","formula":"104054 / (5963 + 5254 + 6459 + 8340)","inputs":[{"value":"104,054","source":"S2"},{"value":"5,963","source":"S5"},{"value":"5,254","source":"S4"},{"value":"6,459","source":"S3"},{"value":"8,340","source":"S1"}]},{"value":"$44,041 million","formula":"(10956 + 9339 + 11104 + 12642)","inputs":[{"value":"10,956","source":"S5"},{"value":"1,158","source":"S5"},{"value":"9,339","source":"S4"},{"value":"896","source":"S4"},{"value":"11,104","source":"S3"},{"value":"1,250","source":"S3"},{"value":"12,642","source":"S1"},{"value":"1,943","source":"S1"}]},{"value":"$5,247 million","formula":"(1158 + 896 + 1250 + 1943)","inputs":[{"value":"10,956","source":"S5"},{"value":"1,158","source":"S5"},{"value":"9,339","source":"S4"},{"value":"896","source":"S4"},{"value":"11,104","source":"S3"},{"value":"1,250","source":"S3"},{"value":"12,642","source":"S1"},{"value":"1,943","source":"S1"}]},{"value":"11.9%","formula":"(1158 + 896 + 1250 + 1943) / (10956 + 9339 + 11104 + 12642)","inputs":[{"value":"10,956","source":"S5"},{"value":"1,158","source":"S5"},{"value":"9,339","source":"S4"},{"value":"896","source":"S4"},{"value":"11,104","source":"S3"},{"value":"1,250","source":"S3"},{"value":"12,642","source":"S1"},{"value":"1,943","source":"S1"}]},{"value":"$39,636.9 million","formula":"(10956 + 9339 + 11104 + 12642) * 0.9","inputs":[{"value":"10,956","source":"S5"},{"value":"1,158","source":"S5"},{"value":"9,339","source":"S4"},{"value":"896","source":"S4"},{"value":"11,104","source":"S3"},{"value":"1,250","source":"S3"},{"value":"12,642","source":"S1"},{"value":"1,943","source":"S1"}]},{"value":"$3,381.9 million","formula":"(1158 + 896 + 1250 + 1943) - ((1943 - 811) / (12642 - 9969)) * (10956 + 9339 + 11104 + 12642) * 0.1","inputs":[{"value":"10,956","source":"S5"},{"value":"1,158","source":"S5"},{"value":"9,339","source":"S4"},{"value":"896","source":"S4"},{"value":"11,104","source":"S3"},{"value":"1,250","source":"S3"},{"value":"12,642","source":"S1"},{"value":"1,943","source":"S1"},{"value":"1,943","source":"S1"},{"value":"811","source":"S1"},{"value":"12,642","source":"S1"},{"value":"9,969","source":"S1"}]},{"value":"8.5%","formula":"((1158 + 896 + 1250 + 1943) - ((1943 - 811) / (12642 - 9969)) * (10956 + 9339 + 11104 + 12642) * 0.1) / ((10956 + 9339 + 11104 + 12642) * 0.9)","inputs":[{"value":"10,956","source":"S5"},{"value":"1,158","source":"S5"},{"value":"9,339","source":"S4"},{"value":"896","source":"S4"},{"value":"11,104","source":"S3"},{"value":"1,250","source":"S3"},{"value":"12,642","source":"S1"},{"value":"1,943","source":"S1"},{"value":"1,943","source":"S1"},{"value":"811","source":"S1"},{"value":"12,642","source":"S1"},{"value":"9,969","source":"S1"}]},{"value":"$35,232.8 million","formula":"(10956 + 9339 + 11104 + 12642) * 0.8","inputs":[{"value":"10,956","source":"S5"},{"value":"1,158","source":"S5"},{"value":"9,339","source":"S4"},{"value":"896","source":"S4"},{"value":"11,104","source":"S3"},{"value":"1,250","source":"S3"},{"value":"12,642","source":"S1"},{"value":"1,943","source":"S1"}]},{"value":"$1,516.8 million","formula":"(1158 + 896 + 1250 + 1943) - ((1943 - 811) / (12642 - 9969)) * (10956 + 9339 + 11104 + 12642) * 0.2","inputs":[{"value":"10,956","source":"S5"},{"value":"1,158","source":"S5"},{"value":"9,339","source":"S4"},{"value":"896","source":"S4"},{"value":"11,104","source":"S3"},{"value":"1,250","source":"S3"},{"value":"12,642","source":"S1"},{"value":"1,943","source":"S1"},{"value":"1,943","source":"S1"},{"value":"811","source":"S1"},{"value":"12,642","source":"S1"},{"value":"9,969","source":"S1"}]},{"value":"4.3%","formula":"((1158 + 896 + 1250 + 1943) - ((1943 - 811) / (12642 - 9969)) * (10956 + 9339 + 11104 + 12642) * 0.2) / ((10956 + 9339 + 11104 + 12642) * 0.8)","inputs":[{"value":"10,956","source":"S5"},{"value":"1,158","source":"S5"},{"value":"9,339","source":"S4"},{"value":"896","source":"S4"},{"value":"11,104","source":"S3"},{"value":"1,250","source":"S3"},{"value":"12,642","source":"S1"},{"value":"1,943","source":"S1"},{"value":"1,943","source":"S1"},{"value":"811","source":"S1"},{"value":"12,642","source":"S1"},{"value":"9,969","source":"S1"}]},{"value":"$3,699.4 million","formula":"(10956 + 9339 + 11104 + 12642) * 0.084","inputs":[{"value":"10,956","source":"S5"},{"value":"1,158","source":"S5"},{"value":"9,339","source":"S4"},{"value":"896","source":"S4"},{"value":"11,104","source":"S3"},{"value":"1,250","source":"S3"},{"value":"12,642","source":"S1"},{"value":"1,943","source":"S1"},{"value":"8.4%","source":"S5"}]},{"value":"45%","formula":"(196721 - 135269) / 135269","inputs":[{"value":"196,721","source":"S2"},{"value":"135,269","source":"S2"}]},{"value":"59.5%","formula":"192.6 / 323.6","inputs":[{"value":"192.6","source":"S13"},{"value":"323.6","source":"S13"}]},{"value":"31.5%","formula":"101.8 / 323.6","inputs":[{"value":"101.8","source":"S13"},{"value":"323.6","source":"S13"}]},{"value":"43.1%","formula":"26.1 / 60.5","inputs":[{"value":"26.1","source":"S13"},{"value":"60.5","source":"S13"}]},{"value":"€1,468 million","formula":"1468","inputs":[{"value":"1,468","source":"S7"}]},{"value":"€9,615 million","formula":"9615","inputs":[{"value":"9,615","source":"S8"}]},{"value":"€7,239 million","formula":"7239","inputs":[{"value":"7,239","source":"S7"}]},{"value":"$8,784 million","formula":"8784","inputs":[{"value":"8,784","source":"S10"}]},{"value":"$104,054 million","formula":"104054","inputs":[{"value":"104,054","source":"S2"}]},{"value":"$92,667 million","formula":"92667","inputs":[{"value":"92,667","source":"S2"}]},{"value":"$1,430 million","formula":"1430","inputs":[{"value":"1,430","source":"S1"}]},{"value":"$12,642 million","formula":"12642","inputs":[{"value":"12,642","source":"S1"}]},{"value":"$1,943 million","formula":"1943","inputs":[{"value":"1,943","source":"S1"}]},{"value":"$1,289 million","formula":"1289","inputs":[{"value":"1,289","source":"S1"}]},{"value":"$1,297 million","formula":"1297","inputs":[{"value":"1,297","source":"S1"}]},{"value":"$6,067 million","formula":"6067","inputs":[{"value":"6,067","source":"S1"}]},{"value":"$739 million","formula":"739","inputs":[{"value":"739","source":"S1"}]},{"value":"$3,862 million","formula":"3862","inputs":[{"value":"3,862","source":"S1"}]},{"value":"$72 million","formula":"72","inputs":[{"value":"72","source":"S1"}]},{"value":"$16,737 million","formula":"16737","inputs":[{"value":"16,737","source":"S1"}]},{"value":"$2,508 million","formula":"2508","inputs":[{"value":"2,508","source":"S1"}]},{"value":"$15,307 million","formula":"15307","inputs":[{"value":"15,307","source":"S1"}]},{"value":"$16,764 million","formula":"16764","inputs":[{"value":"16,764","source":"S2"}]},{"value":"$8,848 million","formula":"8848","inputs":[{"value":"8,848","source":"S2"}]},{"value":"$5,296 million","formula":"5296","inputs":[{"value":"5,296","source":"S2"}]},{"value":"$4,877 million","formula":"4877","inputs":[{"value":"4,877","source":"S2"}]},{"value":"$1,277 million","formula":"1277","inputs":[{"value":"1,277","source":"S5"}]},{"value":"$31,173 million","formula":"31173","inputs":[{"value":"31,173","source":"S2"}]},{"value":"$14,550 million","formula":"14550","inputs":[{"value":"14,550","source":"S2"}]},{"value":"$582 million","formula":"582","inputs":[{"value":"582","source":"S7"}]},{"value":"$1,243 million","formula":"1243","inputs":[{"value":"1,243","source":"S9"}]},{"value":"$19,511 million","formula":"19511","inputs":[{"value":"19,511","source":"S2"}]}],"change_log":"v1, 2026-12-05: spec written from BL4 evidence pack 7a54448a-8b2c-49ce-9976-0712a3af2ea5 and SEC EDGAR primary documents fetched the same day; peer releases reused verbatim from the Siemens, Schneider Electric, Eaton and Bloom Energy briefing evidence."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>
