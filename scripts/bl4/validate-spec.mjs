@@ -85,13 +85,31 @@ const SUFFIX_SCALE = {
   thousand: 1e3, Thousand: 1e3, k: 1e3, K: 1e3,
 };
 // A number not glued to letters/digits on either side (so "Q3", "200G", "NVL576", "B34" are labels, not figures),
-// with an optional minus sign (P5), an optional currency sign and an optional scale/percent/multiple suffix. A
-// hyphen right after a digit or letter is a range or label dash ("10-20"), never a sign.
+// with an optional minus sign (P5), an optional currency sign and an optional scale/percent/multiple suffix. A minus
+// counts only when it touches the figure ("-$5.2B", "−3%"): a hyphen after a digit, letter, % or bracket is a range or
+// label dash ("10-20"), and a spaced dash ("$4.4B - $4.6B") is a range.
 const NUM_RE =
-  /(?<![A-Za-z0-9_.,%)\]])([-−]\s?)?([$€£]\s?)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s?(%|percent|[Tt]rillion|[Bb]illion|[Mm]illion|[Tt]housand|bn|mn|tn|B|M|K|T|k|x|×)?(?![A-Za-z0-9_])/g;
+  /(?<![A-Za-z0-9_.,])(?:(?<![%)\]])([-−]))?([$€£]\s?)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s?(%|percent|[Tt]rillion|[Bb]illion|[Mm]illion|[Tt]housand|bn|mn|tn|B|M|K|T|k|x|×)?(?![A-Za-z0-9_])/g;
 // P5: a positive amount stands for a negative value only when the text near it says so.
 export const NEGATIVE_WORDS_RE = /\b(?:loss|losses|declin(?:e|es|ed|ing)|down|fell|fall(?:s|ing)?|dropp?(?:s|ed)?|decreas(?:e|es|ed|ing)|negative)\b/i;
-const NEG_BEFORE = 60, NEG_AFTER = 40;
+// P5: "the text says loss, decline or down" is read within the figure's own sentence: up to 160 characters back
+// and 60 forward, cut at a sentence end (". ", "; ", "! ", "? " or a line break) so a loss word in a neighbouring
+// sentence never makes a positive amount negative. ("a net loss attributable to common stockholders from
+// continuing operations of $53.1 million" carries the word 75 characters before the figure.)
+const NEG_BEFORE = 160, NEG_AFTER = 60;
+const SENTENCE_END_RE = /[.;!?](?=\s)|\n/g;
+function negContext(src, start, end) {
+  let from = Math.max(0, start - NEG_BEFORE);
+  const before = src.slice(from, start);
+  let last = -1;
+  for (const m of before.matchAll(SENTENCE_END_RE)) last = m.index;
+  if (last >= 0) from += last + 1;
+  let to = Math.min(src.length, end + NEG_AFTER);
+  const after = src.slice(end, to);
+  const m = /[.;!?](?=\s)|\n/.exec(after);
+  if (m) to = end + m.index;
+  return src.slice(from, to);
+}
 // P7: a scenario assumption ("a 10% fall", "if sales fell 25%") states a hypothesis, not a fact.
 const SCENARIO_RES = [
   /\b(?:if|should|were|assuming|assume|suppose|when)\b[^.;:!?]{0,60}?\b(?:fell|fall|falls|drop|drops|dropped|declin(?:e|es|ed)|r[oi]se|rises|grew|grow|grows|slip|slips|slipped|cut|cuts|shr[ai]nk|shrinks|lag|lags|lagged|miss(?:es|ed)?|halve[sd]?)\b(?:\s+by)?\s+(?:about\s+|roughly\s+|some\s+)?[-−]?\d+(?:\.\d+)?\s?(?:%|percent)/gi,
@@ -121,8 +139,8 @@ function canon(v) {
 }
 
 /** Numbers in a text. Each has raw, base (absolute, unscaled), value (absolute, scaled), key (canonical absolute
- *  value; kept for callers that compare keys), sign (-1 for an explicit minus, or for an accounting bracket "(123)"
- *  when {accounting: true}), neg (true when the text near a positive amount says loss, decline or down), cands
+ *  value; kept for callers that compare keys), sign (-1 for an explicit minus), neg (true when the text near a
+ *  positive amount says loss, decline or down, or, with {accounting: true}, the amount sits in a bracket), cands
  *  (the signed values it can stand for), decimals, scale and index. Thousands separators, currency signs and
  *  B/M/bn/mn suffixes are removed (value scaled); percent and "x" are kept as plain values. Bare years 1900-2100,
  *  ISO and written dates, day-month dates without a year and SEC form names are skipped. */
@@ -138,10 +156,12 @@ export function extractNumbers(text, { accounting = false } = {}) {
     const scale = suf && SUFFIX_SCALE[suf] ? SUFFIX_SCALE[suf] : 1;
     const value = base * scale;
     const start = m.index, end = m.index + raw.length;
-    let sign = minus ? -1 : 1;
-    if (accounting && sign > 0 && src[start - 1] === "(" && src[end] === ")") sign = -1;
-    const ctx = src.slice(Math.max(0, start - NEG_BEFORE), Math.min(src.length, end + NEG_AFTER));
-    const neg = sign > 0 && NEGATIVE_WORDS_RE.test(ctx);
+    const sign = minus ? -1 : 1;
+    // An accounting bracket "(12,715)" in a source table may be a loss or just a cash-flow direction (capex paid),
+    // so it reads as either sign; only an explicit minus fixes a source figure as negative.
+    const bracket = accounting && !minus && src[start - 1] === "(" && src[end] === ")";
+    const ctx = negContext(src, start, end);
+    const neg = sign > 0 && (bracket || NEGATIVE_WORDS_RE.test(ctx));
     const cands = sign < 0 ? [-value] : neg ? [value, -value] : [value];
     out.push({
       raw: raw.trim(), base, value, key: canon(value), sign, neg, cands,

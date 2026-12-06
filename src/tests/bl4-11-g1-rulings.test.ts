@@ -144,9 +144,9 @@ describe("P5 signs", () => {
     s.sections[0].paragraphs[0].text = s.sections[0].paragraphs[0].text.replace("The segment result was $7.77 billion.", "The segment posted a loss of $7.77 billion.");
     expect(blockers(s, e).filter((b) => b.message.includes("7.77"))).toEqual([]);
   });
-  it("an accounting bracket in a source is negative", () => {
-    const n = extractNumbers("Operating income (1,234)", { accounting: true });
-    expect(n[0].cands).toEqual([-1234]);
+  it("an accounting bracket in a source reads as either sign; an explicit minus is negative only", () => {
+    expect(extractNumbers("Purchases of property (1,234)", { accounting: true })[0].cands).toEqual([1234, -1234]);
+    expect(extractNumbers("Net result -1,234", { accounting: true })[0].cands).toEqual([-1234]);
   });
 });
 
