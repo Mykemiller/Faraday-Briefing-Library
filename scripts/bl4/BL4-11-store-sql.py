@@ -42,10 +42,13 @@ def tokens(s):
     return [t for t in TOKEN_RE.findall(s) if t]
 
 
+AUTOJUNK = False  # --fast turns difflib's popularity heuristic on; the local replay assert still guards the result
+
+
 def hunks(a, b):
     """(old_chunk, new_chunk) replacements turning a into b; each old chunk is unique in the text at its turn."""
     ta, tb = tokens(a), tokens(b)
-    sm = difflib.SequenceMatcher(None, ta, tb, autojunk=False)
+    sm = difflib.SequenceMatcher(None, ta, tb, autojunk=AUTOJUNK)
     ops = [op for op in sm.get_opcodes() if op[0] != "equal"]
     # merge opcodes that are close together
     merged = []
@@ -54,52 +57,99 @@ def hunks(a, b):
             merged[-1] = ("replace", merged[-1][1], op[2], merged[-1][3], op[4])
         else:
             merged.append(op)
-    out, cur = [], a
+    # Widen each chunk with the CURRENT text around its position: widening by token index against the original
+    # text never terminates once an earlier replacement sits inside the widened span.
+    pref = [0]
+    for t in ta:
+        pref.append(pref[-1] + len(t))
+    out, cur, delta = [], a, 0
     for _, i1, i2, j1, j2 in merged:
-        lo, hi = i1, i2
-        while True:
-            old = "".join(ta[lo:hi])
-            new = "".join(ta[lo:i1]) + "".join(tb[j1:j2]) + "".join(ta[i2:hi])
-            if old and cur.count(old) == 1:
-                break
-            lo, hi = max(0, lo - 1), min(len(ta), hi + 1)
-        cur = cur.replace(old, new, 1)
+        pos = pref[i1] + delta
+        old, new = a[pref[i1]:pref[i2]], "".join(tb[j1:j2])
+        assert cur[pos:pos + len(old)] == old
+        while not old or cur.count(old) != 1:
+            left, right = cur[max(0, pos - 24):pos], cur[pos + len(old):pos + len(old) + 24]
+            if not left and not right:
+                raise SystemExit("cannot make a hunk unique")
+            old, new, pos = left + old + right, left + new + right, pos - len(left)
+        cur = cur[:pos] + new + cur[pos + len(old):]
+        delta += len(new) - len(old)
         out.append((old, new))
+    return out, cur
+
+
+def _widen(cur, pos, old, new, step=24):
+    """Widen (old, new) at position pos with the current text until old is unique in cur."""
+    while not old or cur.count(old) != 1:
+        left, right = cur[max(0, pos - step):pos], cur[pos + len(old):pos + len(old) + step]
+        if not left and not right:
+            raise SystemExit("cannot make a hunk unique")
+        old, new, pos = left + old + right, left + new + right, pos - len(left)
+    return pos, old, new
+
+
+def block_hunks(a, b, limit=8000):
+    """hunks() for one changed block; a long block is first diffed by comma-separated segments so the token diff
+    only runs on the segments that changed. Each returned old chunk is unique in the block at its turn."""
+    if len(a) + len(b) <= limit:
+        return hunks(a, b)
+    sa, sb = re.findall(r"[^,]*,?", a)[:-1], re.findall(r"[^,]*,?", b)[:-1]
+    assert "".join(sa) == a and "".join(sb) == b
+    pref = [0]
+    for t in sa:
+        pref.append(pref[-1] + len(t))
+    sm = difflib.SequenceMatcher(None, sa, sb, autojunk=False)
+    out, cur, delta = [], a, 0
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            continue
+        start = pref[i1] + delta
+        o_seg, n_seg = a[pref[i1]:pref[i2]], "".join(sb[j1:j2])
+        sub = hunks(o_seg, n_seg)[0] if o_seg and n_seg else [(o_seg, n_seg)]
+        seg_len = len(o_seg)
+        for so, sn in sub:
+            k = cur.find(so, start, start + seg_len) if so else start
+            assert k >= 0
+            pos, wo, wn = _widen(cur, k, so, sn)
+            cur = cur[:pos] + wn + cur[pos + len(wo):]
+            seg_len += len(sn) - len(so)
+            out.append((wo, wn))
+        delta += len(n_seg) - len(o_seg)
+    assert cur == b
     return out, cur
 
 
 def hunks_line_first(a, b):
     """Same contract as hunks(), for pages where a whole-page token diff is too slow: diff by lines first, then by
-    tokens inside each changed block of lines."""
+    tokens inside each changed block (long blocks by comma segments first). A hunk that is not unique in the page is
+    widened with the page text around its actual position, so widening always terminates."""
     la, lb = a.splitlines(keepends=True), b.splitlines(keepends=True)
     sm = difflib.SequenceMatcher(None, la, lb, autojunk=False)
     out, cur = [], a
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "equal":
             continue
+        base = len("".join(lb[:j1]))  # edits run in order, so cur = new[:base] + old[from this block on]
         oa, ob = "".join(la[i1:i2]), "".join(lb[j1:j2])
         if oa and ob:
-            hs, res = hunks(oa, ob)  # token diff inside the changed block only
+            hs, res = block_hunks(oa, ob)
             assert res == ob
-            for o, n in hs:
-                lo = 0
-                while cur.count(o) != 1:  # widen with surrounding block text until unique in the page
-                    k = oa.find(o)
-                    lo += 40
-                    o2 = oa[max(0, k - lo):k + len(o) + lo]
-                    n = o2.replace(o, n, 1) if o2.count(o) == 1 else None
-                    assert n is not None, "could not make a hunk unique"
-                    o = o2
-                cur = cur.replace(o, n, 1)
-                oa = oa.replace(o, n, 1)
-                out.append((o, n))
         else:
-            # pure insert or delete of whole lines: anchor on the previous line
-            prev = la[i1 - 1] if i1 > 0 else ""
-            o = prev + oa
-            n = prev + ob
-            assert cur.count(o) == 1, "line anchor not unique"
-            cur = cur.replace(o, n, 1)
+            hs = [(oa, ob)]
+        blk_len = len(oa)
+        for o, n in hs:
+            k = cur.find(o, base, base + blk_len) if o else 0
+            assert k >= 0, "hunk not found in its block"
+            pos = k
+            while not o or cur.count(o) != 1:  # widen 40 characters each side, from the page itself
+                left, right = cur[max(0, pos - 40):pos], cur[pos + len(o):pos + len(o) + 40]
+                if not left and not right:
+                    raise SystemExit("cannot make a hunk unique")
+                o, n, pos = left + o + right, left + n + right, pos - len(left)
+            cur = cur[:pos] + n + cur[pos + len(o):]
+            blk_len += len(n) - len(o)
+            base = min(base, pos)
+            blk_len = max(blk_len, 0) + (k - pos if pos < k else 0)
             out.append((o, n))
     return out, cur
 
@@ -115,7 +165,10 @@ def main():
     ap.add_argument("--js-literal", action="store_true")
     ap.add_argument("--no-swap", action="store_true", help="diff the inlined script too instead of swapping it in")
     ap.add_argument("--line-first", action="store_true", help="diff by lines first (for pages where the token diff is slow)")
+    ap.add_argument("--fast", action="store_true", help="let difflib skip very common tokens (much faster on large pages)")
     a = ap.parse_args()
+    global AUTOJUNK
+    AUTOJUNK = a.fast
     old, new = open(a.old, encoding="utf-8").read(), open(a.new, encoding="utf-8").read()
     os_, oe = js_block(old)
     ns, ne = js_block(new)

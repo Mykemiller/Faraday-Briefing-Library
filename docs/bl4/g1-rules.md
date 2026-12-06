@@ -119,6 +119,8 @@ Myke ruled on 5 December 2026: "Yes on All but P9. Drop Corning from all other b
 | P10 | **Issuer self-publishing inflates velocity.** Amazon's own blog items went from 8 in June to 381 in November at weight 1.0. | Cap issuer or partner items at the month's median SRC weight, or count each issuer domain once per day. | **Adopted (Myke, 5 Dec).** Built as the per-day cap in `scripts/bl4/velocity.mjs`; it applies to briefings built from now on. |
 | P11 | **Continuation-section mismatch.** The schema requires a heading, but render.md says a continuation section has an empty kicker; this cost SpaceX an attempt. | Docs fix: a continuation section has a heading and an empty kicker. No rule change. | **Adopted (Myke, 5 Dec).** Docs fixed. |
 
+Run results, the flips table, the stored rows and the open "Questions for Myke" (each with its default applied) are in `docs/bl4/BL4-11/run-report.md`.
+
 ### Data and queue findings (not G1 rules)
 
 - **Filings not loaded.** The thin rule counts filings loaded in `sec_filings`, not filings that exist. The queue
