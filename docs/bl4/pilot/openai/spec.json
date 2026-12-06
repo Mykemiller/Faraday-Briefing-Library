@@ -505,8 +505,8 @@
   {
    "type": "peers",
    "title": "Comparatives by layer",
-   "caption": "6 comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
-   "method": "Layer medians use reported growth; no company here gives organic growth. OpenAI's growth is in annualized run rate; Anthropic's is quarterly revenue. CoreWeave growth is Faraday arithmetic on its reported revenue. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
+   "caption": "Six comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "cites": [
     "S10",
     "S11",
@@ -796,6 +796,7 @@
   ]
  },
  "unit_economics": {
+  "audited_statements": false,
   "metrics": [
    {
     "key": "incremental_margin",
@@ -803,6 +804,29 @@
     "value": "-25.8%",
     "kind": "derived",
     "formula": "(1.09 x 10 - 1.50 x 6.7) / (10 - 6.7): change in adjusted operating loss over change in revenue, $ billions, losses implied by the reported margins",
+    "cites": [
+     "S17"
+    ]
+   },
+   {
+    "key": "capex_to_sales",
+    "label": "Capital spending to sales",
+    "value": "Not disclosed",
+    "kind": "not_disclosed",
+    "formula": "",
+    "reason": "OpenAI is private and files no audited statements; it reports no capital spending, and partners build, lease and guarantee most of the capacity it uses.",
+    "cites": [
+     "S17",
+     "S7"
+    ]
+   },
+   {
+    "key": "incremental_roic",
+    "label": "Incremental return on capital",
+    "value": "Not disclosed",
+    "kind": "not_disclosed",
+    "formula": "",
+    "reason": "OpenAI discloses no invested capital or cost of capital, so a return on the capital behind its growth cannot be computed from public sources.",
     "cites": [
      "S17"
     ]
@@ -828,7 +852,7 @@
     ]
    },
    {
-    "key": "other",
+    "key": "funding_runway",
     "label": "Equity raised in the March 2026 round",
     "value": "$122 billion",
     "kind": "reported",
@@ -1125,7 +1149,7 @@
    "formula": "1.50 * 6.7",
    "inputs": [
     {
-     "value": "150%",
+     "value": "-150%",
      "source": "S17"
     },
     {
@@ -1139,7 +1163,7 @@
    "formula": "1.09 * 10",
    "inputs": [
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     },
     {
@@ -1150,10 +1174,10 @@
   },
   {
    "value": "-25.8%",
-   "formula": "(1.09 * 10 - 1.50 * 6.7) / (10 - 6.7)",
+   "formula": "(-1.09 * 10 + 1.50 * 6.7) / (10 - 6.7)",
    "inputs": [
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     },
     {
@@ -1161,7 +1185,7 @@
      "source": "S17"
     },
     {
-     "value": "150%",
+     "value": "-150%",
      "source": "S17"
     },
     {
@@ -1207,7 +1231,7 @@
      "source": "S17"
     },
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     }
    ]
@@ -1231,21 +1255,21 @@
      "source": "S17"
     },
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     }
    ]
   },
   {
    "value": "-132.2%",
-   "formula": "(10 * 2.09 - 10 * 0.9) / (10 * 0.9)",
+   "formula": "(10 * 0.9 - 10 * 2.09) / (10 * 0.9)",
    "inputs": [
     {
      "value": "$10 billion",
      "source": "S17"
     },
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     }
    ]
@@ -1269,21 +1293,21 @@
      "source": "S17"
     },
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     }
    ]
   },
   {
    "value": "-67.2%",
-   "formula": "(10 * 2.09 - 10 * 1.25) / (10 * 1.25)",
+   "formula": "(10 * 1.25 - 10 * 2.09) / (10 * 1.25)",
    "inputs": [
     {
      "value": "$10 billion",
      "source": "S17"
     },
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     }
    ]
@@ -1431,6 +1455,62 @@
     {
      "value": "8",
      "source": "S8"
+    }
+   ]
+  },
+  {
+   "value": "-$10.05 billion",
+   "formula": "-1.50 * 6.7",
+   "inputs": [
+    {
+     "value": "-150%",
+     "source": "S17"
+    },
+    {
+     "value": "$6.7 billion",
+     "source": "S17"
+    }
+   ]
+  },
+  {
+   "value": "-$10.9 billion",
+   "formula": "-1.09 * 10",
+   "inputs": [
+    {
+     "value": "-109%",
+     "source": "S17"
+    },
+    {
+     "value": "$10 billion",
+     "source": "S17"
+    }
+   ]
+  },
+  {
+   "value": "-$11.9 billion",
+   "formula": "10 * 0.9 - 10 * 2.09",
+   "inputs": [
+    {
+     "value": "$10 billion",
+     "source": "S17"
+    },
+    {
+     "value": "-109%",
+     "source": "S17"
+    }
+   ]
+  },
+  {
+   "value": "-$8.4 billion",
+   "formula": "10 * 1.25 - 10 * 2.09",
+   "inputs": [
+    {
+     "value": "$10 billion",
+     "source": "S17"
+    },
+    {
+     "value": "-109%",
+     "source": "S17"
     }
    ]
   }

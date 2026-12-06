@@ -251,17 +251,17 @@ describe("BL4-10 topic profile schemas extend the base schema", () => {
 
 describe("BL4-10 state and company outputs are unchanged", () => {
   it("the state fixture renders byte-identical (standard, final)", () => {
-    expect(md5(renderBriefing(state, { tier: "standard" }).html)).toBe("43ab5af44652aec0ca2bf83203f95e59");
-    expect(md5(renderBriefing(state, { tier: "standard", draft: false }).html)).toBe("21af27dff3a9c502b3e7d9c18c69596b");
+    expect(md5(renderBriefing(state, { tier: "standard" }).html)).toBe("b491426716a554daf1703219b36688f3");
+    expect(md5(renderBriefing(state, { tier: "standard", draft: false }).html)).toBe("84e26058638724c1d88b7d38665a81f9");
   });
   it("the state fixture verdict is byte-identical", async () => {
     expect(md5(JSON.stringify(await validateProfile(state, stateEvidence)))).toBe("312b0be8d28aea2074949394f20a0dd6");
   });
   it("Corning still passes and renders byte-identical (standard, final, profile tier)", () => {
     expect(validateSpec(corning, corningEvidence).result).toBe("PASS");
-    expect(md5(renderBriefing(corning, { tier: "standard" }).html)).toBe("52cd54bd79f1b80f491d916d24d09042");
-    expect(md5(renderBriefing(corning, { tier: "standard", draft: false }).html)).toBe("5e9ad17fe813c84d1e4f0f7a17f2ab34");
-    expect(md5(renderBriefing(corning, { tier: "profile" }).html)).toBe("90c0a8f9bbf417ad76a1070ddceff8e4");
+    expect(md5(renderBriefing(corning, { tier: "standard" }).html)).toBe("07820887af03d4fa556fb7b1da470498");
+    expect(md5(renderBriefing(corning, { tier: "standard", draft: false }).html)).toBe("3f2806131b3d2be04b2cbba43b43fd10");
+    expect(md5(renderBriefing(corning, { tier: "profile" }).html)).toBe("73602e1f47fea6498c63484eb3970146");
   });
 });
 

@@ -166,9 +166,9 @@ describe("BL4-10 company specs are unchanged", () => {
   // before render.mjs became profile-aware. The company path must stay byte-identical between intended changes.
   const md5 = (s: string) => createHash("md5").update(s).digest("hex");
   it("Corning renders byte-identical (standard, final, profile tier)", () => {
-    expect(md5(renderBriefing(corning, { tier: "standard" }).html)).toBe("52cd54bd79f1b80f491d916d24d09042");
-    expect(md5(renderBriefing(corning, { tier: "standard", draft: false }).html)).toBe("5e9ad17fe813c84d1e4f0f7a17f2ab34");
-    expect(md5(renderBriefing(corning, { tier: "profile" }).html)).toBe("90c0a8f9bbf417ad76a1070ddceff8e4");
+    expect(md5(renderBriefing(corning, { tier: "standard" }).html)).toBe("07820887af03d4fa556fb7b1da470498");
+    expect(md5(renderBriefing(corning, { tier: "standard", draft: false }).html)).toBe("3f2806131b3d2be04b2cbba43b43fd10");
+    expect(md5(renderBriefing(corning, { tier: "profile" }).html)).toBe("73602e1f47fea6498c63484eb3970146");
   });
 });
 

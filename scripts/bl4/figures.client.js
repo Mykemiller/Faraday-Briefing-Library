@@ -179,12 +179,17 @@
     const lab = labelsOf(node);
     const d = f.rows.map((p) => Object.assign({}, p, { share: shareOf(p), isSelf: p.self === true || (p.self == null && selfName && String(p.company).toLowerCase().split(/\s+/)[0] === selfName) }));
     const groups = layerOrderOf(d).map((k) => [k, (lab.layers && lab.layers[k]) || LAYER_NAMES[k] || k]);
-    const W = 940, L = 250, R = 230, T = 30, rowH = 44, groupH = 30;
+    // Revenue sits in a right column; a long period wraps onto a second line rather than running off the figure.
+    const W = 940, L = 250, R = 250, T = 30, groupH = 30, PERIOD_CHARS = 40;
+    const wrap = (t) => { const s = String(t || ''); if (s.length <= PERIOD_CHARS) return [s]; const cut = s.lastIndexOf(' ', PERIOD_CHARS); const k = cut > 10 ? cut : PERIOD_CHARS; return [s.slice(0, k), s.slice(k).trim()]; };
+    const rowH = d.some((p) => wrap(p.revenue_period).length > 1) ? 54 : 44;
+    const anyShare = d.some((p) => p.share != null);
     const H = T + groups.length * groupH + d.length * rowH + 30;
     const top = Math.max(10, ...d.map((p) => p.share || 0)), step = niceMax(top, 4) / 4, max = step * 4;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
     const x = (v) => L + Math.max(0, v) / max * (W - L - R);
-    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    // no cited share at all: no share axis to read, only the per-row "not disclosed" boxes
+    if (anyShare) for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
     el('text', { x: L, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Market share, market named');
     el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, latest quarter, own currency');
     let cy = T, i = 0;
@@ -203,11 +208,12 @@
           bar.style.transformOrigin = L + 'px ' + ry + 'px';
           txt = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.isSelf ? 600 : 400, fill: INK, 'font-family': MONO }, svg, String(p.market_share) + (p.share_period ? ' · ' + p.share_period : ''));
         } else {
-          bar = el('rect', { x: L, y: ry - h / 2, width: 120, height: h, rx: r, fill: 'transparent', stroke: RULEC, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
+          bar = el('rect', { x: L, y: ry - h / 2, width: 150, height: h, rx: r, fill: 'transparent', stroke: RULEC, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
           txt = el('text', { x: L + 8, y: ry + 4.5, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, 'Share not disclosed');
         }
-        el('text', { x: W - R + 20, y: ry - 1, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
-        el('text', { x: W - R + 20, y: ry + 14, 'font-size': 10.5, fill: INK2 }, svg, p.revenue_period || '');
+        const rev = String(p.revenue || '—');
+        el('text', { x: W - R + 20, y: ry - 1, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, /\b[A-Z]{3}\b/.test(rev) ? rev : rev + ' ' + (p.currency || ''));
+        wrap(p.revenue_period).forEach((line, li) => el('text', { x: W - R + 20, y: ry + 14 + li * 13, 'font-size': 10.5, fill: INK2 }, svg, line));
         const hit = el('rect', { x: 0, y: ry - rowH / 2 + 4, width: W, height: rowH - 4, fill: 'transparent' }, svg);
         hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Market: ${esc(p.market || '')}<br>Share: ${esc(p.market_share || 'not disclosed')}${p.share_period ? ' (' + esc(p.share_period) + ')' : ''}<br>Revenue ${esc(p.revenue || '')} ${esc(p.currency || '')} (${esc(p.revenue_period || '')}, not converted)${p.note ? '<br>' + esc(p.note) : ''}`);
         anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });

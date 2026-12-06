@@ -29,6 +29,12 @@ const PERIOD_RES = [
 ];
 
 export const NEW_TITLE = "Comparatives by layer";
+const WORDS = { 3: "Three", 4: "Four", 5: "Five", 6: "Six" };
+export const METHOD =
+  "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, " +
+  "otherwise the whole company, as each row states. ";
+const SHARE_GIVEN = "Shares are as the cited source states them, for the market and period given.";
+const SHARE_NONE = "No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.";
 
 const digits = (raw) => String(raw).replace(/[^0-9.]/g, "").replace(/^\.+|\.+$/g, "");
 /** The source occurrence of a claimed amount: G1's matcher AND the same digits as written ("$46.0 billion" must
@@ -205,14 +211,10 @@ export function migratePeers(spec, evidence, ov = {}) {
     ...(nextLabels ? { labels: nextLabels } : {}),
     title: NEW_TITLE,
     caption:
-      `${others} comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the ` +
+      `${WORDS[others] ?? others} comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the ` +
       "segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; " +
       "market share is shown where a cited source gives it.",
-    method:
-      `${fig.method ? String(fig.method).replace(/\s*$/, "") + " " : ""}` +
-      (shareCount
-        ? "Shares are as the cited source states them, for the market and period given."
-        : "No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate."),
+    method: METHOD + (shareCount ? SHARE_GIVEN : SHARE_NONE),
     cites: [...new Set([...(fig.cites ?? []), ...rows.flatMap((r) => [...r.revenue_cites, ...(r.share_cites ?? [])])])],
     rows,
     ...(ov.figure ?? {}),
