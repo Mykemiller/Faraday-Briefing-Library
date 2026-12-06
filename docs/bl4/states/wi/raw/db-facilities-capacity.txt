@@ -1,0 +1,9 @@
+SOURCE: Faraday database — data center facility inventory for Wisconsin (jw_facilities capacity view; dc_facilities counts), queried 2026-12-03
+METHOD: read-only SQL via the Supabase MCP. capacity_mw is operator-reported; operational year from operational_date. dc_facilities counts exclude superseded rows.
+---
+Query result, 3 December 2026 (Wisconsin, jw_facilities by status): acquisition 2 sites, no MW recorded; construction 3 sites, 410 MW; operational 3 sites, 75 MW; permitted 3 sites, 220 MW.
+Facilities with a cancelled status: 0 rows.
+Operational: Equinix MKE-1, Milwaukee, 18 MW, operational 2016; CyrusOne MKE-1, Milwaukee, 35 MW, operational 2020; DataBank MKE-1, Milwaukee, 22 MW, operational 2022. Cumulative operating MW by year: 2016: 18; 2020: 53; 2022: 75.
+Under construction: Microsoft Milwaukee (UC), Oak Creek, 200 MW; Google Milwaukee (UC), Oak Creek, 150 MW; Microsoft Milwaukee WI, Milwaukee, 60 MW.
+Permitted: Google Milwaukee WI, Franklin, 80 MW; Google Waukesha WI, Waukesha, 80 MW; Amazon Oak Creek WI, Oak Creek, 60 MW.
+dc_facilities (Wisconsin, not superseded): 71 sites in total, 28 publishable; by status: unknown 60, permitted 4, operational 3, construction 3, announced 1. First seen: 2022: 1 site; 2026: 70 sites. Port Washington (Vantage), Mount Pleasant and Beaver Dam campuses appear only as status-unknown rows with no MW recorded.
