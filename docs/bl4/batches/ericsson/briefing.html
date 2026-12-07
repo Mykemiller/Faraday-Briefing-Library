@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ericsson: AI makes its radios smarter and its chips dearer · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>Ericsson: AI makes its radios smarter and its chips dearer</h1>
+    <p class="csub">Networks grew 9% organically in the third quarter of 2026 on operator modernization, while AI-driven semiconductor prices pushed inventories to SEK 35,404 m. and cloud next year&#39;s gross margin.</p>
+    <p class="punch">Ericsson sells AI as software that lets operators carry more traffic on radios they already own. <b>Until that efficiency turns into new hardware orders, the AI build shows up chiefly as higher chip costs in its inventory.</b></p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>5 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-05</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · Ericsson</p>
+  <p class="thesis">Faraday&#39;s view: Ericsson is a cash-rich radio vendor for which AI has so far been a cost before it is a customer. Networks grew 9% organically in the third quarter of 2026 on modernization projects in Asia and the Middle East, not on data-center demand. Meanwhile semiconductor prices, pushed up partly by AI, lifted inventories by 51% in nine months, and management calls component costs a gross-margin headwind for next year. Its AI products make existing spectrum work harder, which can defer new radio spending.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-05 · 17 sources: 10 primary, 7 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>SEK 38.7 b.</b><span>Networks sales, third quarter of 2026, up 9% year over year and 9% organically <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>47.7%</b><span>Adjusted gross margin, third quarter of 2026, against 48.1% a year earlier <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>51%</b><span>Rise in inventories in nine months, to SEK 35,404 m. at the end of September 2026 <sup class="c"><a href="#s1">S1</a></sup></span></div>
+  <div class="tile"><b>1.9%</b><span>Plant and capitalized development spending as a share of net sales, last four quarters <sup class="c"><a href="#s1">S1</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book: operators modernizing, not data centers buying</span>Ericsson&#39;s demand comes from mobile operators upgrading radio and core networks; none of its segment reporting shows a data-center customer line.</h2>
+  <p>Third-quarter 2026 sales were SEK 59.5 b., up 6% reported and 7% organically. Networks, the radio business, rose 9% to SEK 38.7 b. The growth came from the timing of project deliveries in Japan and India and from network modernization and expansion in the Middle East: South East Asia, Oceania and India grew 25% organically and North East Asia 22%, while Europe, Middle East and Africa grew 4% and the Americas fell 1%. Inside Networks, product sales rose 17% to SEK 30,956 m. while services fell 13%. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The named wins are operator contracts. In the third quarter Ericsson announced a multi-year 5G expansion agreement with stc in Saudi Arabia, began rolling out a next-generation 5G Core with VodafoneThree in the UK, was selected by NTT DOCOMO for its next-generation RAN Compute platform and won the first stage of Queensland&#39;s rail communications network. In the first quarter it extended its role as Virgin Media O2&#39;s primary RAN partner for five years and signed multi-year agreements with SoftBank and Far EasTone. Ericsson disclosed no contract values, so none of these can be sized, and none is described as a minimum purchase commitment. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+  <p>North America is the soft spot. Networks sales there fell in the first quarter because operators had accelerated purchases a year earlier, partly on tariff uncertainty, and because spending was reallocated after operator consolidation. The USA accounted for 39% of sales in the first nine months of 2026, against 43% a year earlier. In the third quarter the Americas were down 1% organically, as slight growth in North America was offset by Latin America. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+  <p>The wider market is stabilizing rather than growing. Dell&#39;Oro estimates that worldwide RAN revenue rose at a mid-single-digit rate in the third quarter of 2026, the strongest growth in nearly five years, and that the top five suppliers took 97% of revenue. It estimates that Ericsson&#39;s RAN revenue share rose about one percentage point in the first three quarters against 2025 while Samsung&#39;s fell, but it still projects a broadly flat market in 2027, with a low-single-digit decline. <sup class="c"><a href="#s11">S11</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="Ericsson" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Named operator agreements and AI network programmes, 2026</h3>
+    <p>Each row starts in the period Ericsson or its customer announced it. Ericsson discloses no contract values; no row is a minimum purchase commitment and no end date is shown because none is stated.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Virgin Media O2 (UK)</td><td>2026-Q1</td><td>Primary RAN partner, five-year extension; value not disclosed</td><td></td><td></td><td>Powers the majority of its nationwide mobile network</td></tr><tr><td>SoftBank (Japan)</td><td>2026-Q1</td><td>Multi-year next-generation core agreement; value not disclosed</td><td></td><td></td><td>Cloud Software and Services</td></tr><tr><td>Far EasTone (Taiwan)</td><td>2026-Q1</td><td>Multi-year RAN and core modernization; value not disclosed</td><td></td><td></td><td>AI-native, 5G Advanced and 6G-ready networks</td></tr><tr><td>SK Telecom consortium (Korea)</td><td>2026-08</td><td>Sole global network vendor in a national AI-RAN pilot</td><td></td><td></td><td>Phase two planned at a manufacturing plant</td></tr><tr><td>stc (Saudi Arabia)</td><td>2026-Q3</td><td>Multi-year 5G expansion agreement; value not disclosed</td><td></td><td></td><td>Middle East modernization drove regional growth</td></tr><tr><td>NTT DOCOMO (Japan)</td><td>2026-Q3</td><td>Next-generation RAN Compute platform selected and deploying</td><td></td><td></td><td>For 5G Advanced and AI-driven network capabilities</td></tr><tr><td>Verizon (US)</td><td>2026-11</td><td>Nationwide Ericsson Intelligent Controller rollout planned</td><td></td><td></td><td>Platform for AI-native rApps; gains of up to 8.9% in downlink throughput in field use</td></tr><tr><td>BT / EE (UK)</td><td>2026-11</td><td>AI-native link adaptation across London</td><td></td><td></td><td>26% higher average download throughput; no hardware change</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S3, S14, S15, S16.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Reported sales have shrunk with currency and a divestment, but underlying growth and margins held; every comparison with the third quarter of 2025 carries a one-off gain.</h2>
+  <p>Quarterly sales over the last seven quarters ranged from SEK 49,332 m. in the first quarter of 2026 to SEK 69,285 m. in the seasonally strong fourth quarter of 2025. Full-year 2025 sales were SEK 236.7 b., down 5% reported but up 2% organically, after a currency hit of SEK 13.9 b. In the first nine months of 2026 sales fell 4% to SEK 161.5 b., including a currency hit of SEK 9.6 b., while organic sales rose 4%. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+  <p>Profit comparisons need care. Third-quarter adjusted EBITA was SEK 10.1 b., a 17.0% margin, against SEK 15.8 b. and 28.1% a year earlier, but the prior-year figure contains a SEK 7.6 b. capital gain on the sale of iconectiv. Excluding it, adjusted EBITA rose from SEK 8,219 m. to SEK 10,121 m. Group adjusted gross margin slipped to 47.7% from 48.1%, while Networks&#39; adjusted gross margin was 50.3% and its adjusted EBITA margin rose to 23.1% from 20.3%, helped by retroactive licensing revenue. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Restructuring is heavy. Charges reached SEK 5.3 b. in the first nine months, against SEK 1.2 b. a year earlier, driven in the first quarter by headcount reduction plans in Sweden. Employees fell to 85,417 at the end of September from 89,898 a year earlier. Net income for the nine months was SEK 10.8 b., against SEK 20.1 b. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+  <p>Cash is the strength. Free cash flow before M&amp;A was SEK 11.2 b. in the first nine months, net cash stood at SEK 60.7 b. at the end of September, and Ericsson had bought back SEK 8.1 b. of shares this year under a programme of up to SEK 15 b., while paying a dividend of SEK 3.00 per share for 2025. Annualized recurring licensing revenue is about SEK 13.5 b. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="Ericsson" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Adjusted EBITA&quot;},&quot;margin&quot;:&quot;adjusted EBITA margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. Ericsson net sales and adjusted EBITA by quarter</h3>
+    <p>SEK million, isolated quarters from the third quarter 2026 report. Adjusted EBITA excludes restructuring charges; the third quarter of 2025 includes a SEK 7.6 b. capital gain on the sale of iconectiv, and the fourth quarter is seasonally the largest.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Adjusted EBITA</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Net sales</th><th class="num">Adjusted EBITA</th><th class="num">Adjusted EBITA margin</th></tr></thead><tbody><tr><td>Q1 2025</td><td class="num">SEK 55,025 m.</td><td class="num">SEK 6,933 m.</td><td class="num">12.6%</td></tr><tr><td>Q2 2025</td><td class="num">SEK 56,132 m.</td><td class="num">SEK 7,419 m.</td><td class="num">13.2%</td></tr><tr><td>Q3 2025</td><td class="num">SEK 56,239 m.</td><td class="num">SEK 15,819 m.</td><td class="num">28.1%</td></tr><tr><td>Q4 2025</td><td class="num">SEK 69,285 m.</td><td class="num">SEK 12,698 m.</td><td class="num">18.3%</td></tr><tr><td>Q1 2026</td><td class="num">SEK 49,332 m.</td><td class="num">SEK 5,556 m.</td><td class="num">11.3%</td></tr><tr><td>Q2 2026</td><td class="num">SEK 52,691 m.</td><td class="num">SEK 6,878 m.</td><td class="num">13.1%</td></tr><tr><td>Q3 2026</td><td class="num">SEK 59,478 m.</td><td class="num">SEK 10,121 m.</td><td class="num">17.0%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: light on plant, now heavy on inventory</span>Extra Networks sales turned into profit at more than half their value in the third quarter; the strain sits in working capital and component prices, not in plant.</h2>
+  <p>Ericsson needs little plant. Investment in property, plant and equipment plus capitalized development came to SEK 4,357 m. over the last four quarters, 1.9% of sales of SEK 230,785 m. The real fixed cost is research: R&amp;D expenses were SEK 48,908 m. over the same quarters, 21.2% of sales. That makes the business one of high operating leverage. When Networks sales rose by SEK 3,272 m. year over year in the third quarter, its adjusted EBITA rose by SEK 1,776 m., an incremental margin of 54.3%. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>The group picture is less generous. Group adjusted gross income rose by SEK 1,303 m. on SEK 3,239 m. of extra sales, an incremental gross margin of 40.2%, below the 47.7% average, because the sale of iconectiv removed high-margin Enterprise revenue and component costs rose. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Working capital is where the AI build shows up. Inventories rose from SEK 23,451 m. at the end of 2025 to SEK 35,404 m. at the end of September 2026, up 51%, and absorbed SEK 10,438 m. of cash in nine months, 93.1% of the SEK 11,207 m. of free cash flow before M&amp;A. Ericsson attributes the third-quarter increase to the timing of project deliveries and higher component prices; in April it said input costs, especially semiconductors, were rising, &quot;caused in part by AI demand&quot;. Inventory turnover lengthened to 87 days from 79 at the end of 2025. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></p>
+  <p>Customers still fund much of the balance sheet. Contract liabilities, which arise when customers pay ahead of delivery, stood at SEK 40,548 m. at the end of September, 9.3x the last four quarters&#39; plant and development spending, although they fell by SEK 5,399 m. in the third quarter. Over the last four quarters operating cash flow was SEK 32,311 m. <sup class="c"><a href="#s1">S1</a></sup></p>
+  <p>Returns are high because so little capital is needed. On our estimate, adjusted EBITA over the last four quarters, set against the prior four quarters excluding the iconectiv gain, rose by SEK 2,482 m., while average capital employed rose by SEK 8,583 m.: a pre-tax incremental return of about 28.9%. Ericsson&#39;s own return on capital employed was 16.5% for the period to the third quarter, down from 22.5% a year earlier, when the gain flattered it. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="Ericsson" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Operating cash flow&quot;,&quot;capital_head&quot;:&quot;Capital: plant and development vs operating cash&quot;,&quot;absorption_head&quot;:&quot;Absorption: adjusted EBITA if margin or sales slip&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Adjusted EBITA&quot;},&quot;margin&quot;:&quot;adjusted EBITA margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. From margin to capital: the unit economics bridge</h3>
+    <p>Left: Networks adjusted EBITA margin on the base, on the increment and blended, third quarters. Centre: plant and capitalized development spending against operating cash flow, last four quarters. Right: group adjusted EBITA (in the net income column) under three scenarios (estimates).</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental adjusted EBITA margin, Networks, Q3 2026 against Q3 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">54.3%</td><td>(8,951 - 7,175) / (38,696 - 35,424)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Incremental adjusted gross margin, group, Q3 2026 against Q3 2025 <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">40.2%</td><td>(28,351 - 27,048) / (59,478 - 56,239)</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Plant and capitalized development spending to net sales, last four quarters <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">1.9%</td><td>(846 + 637 + 620 + 849 + 291 + 384 + 378 + 352) / 230,785</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Pre-tax gain in adjusted EBITA over the gain in average capital employed, last four quarters against the prior four <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></td><td class="num">~28.9% est.</td><td>((12,698 + 5,556 + 6,878 + 10,121) - (10,200 + 30,171 - 7,600)) / (165,735 - 157,152); prior four quarters exclude the iconectiv gain; pre-tax; capital employed is the rolling five-quarter average</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Contract liabilities at the end of September 2026 over last-four-quarter plant and development spending <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">9.3x</td><td>40,548 / 4,357</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>R&amp;D expenses to net sales, last four quarters <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">21.2%</td><td>(11,841 + 10,480 + 13,489 + 13,098) / 230,785</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Cash absorbed by inventories in nine months as a share of free cash flow before M&amp;A <sup class="c"><a href="#s1">S1</a></sup></td><td class="num">93.1%</td><td>10,438 / 11,207</td><td><span class="kind d">Derived</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Net sales</th><th class="num">Adjusted EBITA</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Networks Q3 2025, base</td><td class="num">20.3%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Margin</td><td>Year-over-year increment</td><td class="num">54.3%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Margin</td><td>Networks Q3 2026, blended</td><td class="num">23.1%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Capital</td><td>Plant and capitalized development, last four quarters</td><td class="num">SEK 4,357 m.</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Operating cash flow, last four quarters</td><td class="num">SEK 32,311 m.</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Q3 2026, actual</td><td class="num">17.0%</td><td class="num">SEK 59,478 m.</td><td class="num">SEK 10,121 m.</td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Adjusted gross margin 1 point lower on Q3 2026 sales, operating costs held</td><td class="num">16.0% (est.)</td><td class="num">SEK 59,478 m.</td><td class="num">SEK 9,526 m.</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Adjusted gross margin 2 points lower on Q3 2026 sales, operating costs held</td><td class="num">15.0% (est.)</td><td class="num">SEK 59,478 m.</td><td class="num">SEK 8,931 m.</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Sales -10% against Q3 2026, lost sales at the 47.7% adjusted gross margin, costs held</td><td class="num">13.6% (est.)</td><td class="num">SEK 53,530 m.</td><td class="num">SEK 7,284 m.</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1. Method: Segment and group figures from the Q3 2026 report. Capital spending is investment in property, plant and equipment plus capitalized product development, Q4 2025 to Q3 2026; funding is cash flow from operating activities over the same quarters. Absorption cuts the adjusted gross margin by one or two points on Q3 2026 sales, or cuts sales 10% with the lost sales carrying the 47.7% adjusted gross margin, operating costs held in each case.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>Ericsson turns extra sales into profit efficiently and needs little plant, so the open question has moved from capital to gross margin.</b> It spends 1.9% of sales on plant and capitalized development, earned an incremental adjusted EBITA margin of 54.3% in Networks in the third quarter, and on our estimate made a pre-tax return of about 28.9% on the extra capital employed. The risk is the cost line: each point of adjusted gross margin lost to component prices would cut quarterly adjusted EBITA by about SEK 595 m. on third-quarter sales, and inventories have already absorbed 93.1% of nine-month free cash flow. No cost of capital appears in the sources, so this briefing makes no accretion claim; a stable gross margin through 2027 alongside a falling inventory would prove the case. <sup class="c"><a href="#s1">S1</a> <a href="#s4">S4</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain: where Ericsson plays</span>Ericsson sells the mobile network between the handset and the operator&#39;s core; the data-center interconnect and AI fabrics lifting its networking peers are not in its segment reporting.</h2>
+  <p>Ericsson reports four segments: Networks (radio products and services, SEK 38.7 b. in the third quarter), Cloud Software and Services (SEK 15.8 b.), Enterprise (SEK 4.6 b., a communications platform for CPaaS and network APIs plus enterprise wireless) and Other. From the start of next year it will move its neutral-host and private 5G products into Business Area Networks and combine its two Asian market areas into one Asia-Pacific unit. <sup class="c"><a href="#s1">S1</a> <a href="#s5">S5</a></sup></p>
+  <p>Its AI exposure is mostly inside the network. Ericsson builds AI into radios, baseband compute and automation software and sells it as features on hardware operators already own. BT enabled an AI-native link-adaptation scheduler remotely on existing Ericsson RAN Compute across London, with no hardware changes or site visits, and reported a 26% increase in average download throughput and more than 13% better spectral efficiency. Verizon plans a nationwide rollout of the Ericsson Intelligent Controller, and one of Ericsson&#39;s rApps delivered gains of up to 8.9% in downlink throughput in its network. <sup class="c"><a href="#s14">S14</a> <a href="#s15">S15</a></sup></p>
+  <p>That product cuts both ways. Efficiency sold as software is good for margin, but it also lets operators carry more traffic on the spectrum and sites they already have. Light Reading put the risk plainly: &quot;If AI&#39;s main impact on telecom is to make networks more spectrally efficient while traffic growth is slowing, parts of the industry have a big problem.&quot; AI is also raising the price of the servers that run mobile cores: Dell&#39;Oro says higher server costs are causing operators to delay projects and keep 4G cores in service longer, even as Huawei, Ericsson and Nokia gained six percentage points of combined share. <sup class="c"><a href="#s12">S12</a> <a href="#s17">S17</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="Ericsson" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 4. Where Ericsson plays, and where the AI data-center build happens</h3>
+    <p>Ericsson&#39;s products sit at operator sites and in operators&#39; core networks; inside the data center it is a bystander. Adjacent areas name the peers whose growth is coming from them.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Ericsson plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where Ericsson plays</h4><ol><li><span class="tag c">1</span><span><b>Radio access networks.</b> Networks: SEK 38.7 b. of third-quarter sales, up 9%; radios, baseband and RAN Compute at operator sites.</span></li><li><span class="tag c">2</span><span><b>Mobile core and automation software.</b> Cloud Software and Services: SEK 15.8 b. of third-quarter sales, up 3%; runs on operators&#39; servers.</span></li><li><span class="tag c">3</span><span><b>Private 5G and indoor coverage.</b> Neutral Host and Ericsson Private 5G move into Business Area Networks from the start of next year.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Optical data-center interconnect.</b> Not an Ericsson segment; Ciena revenue rose 37% and Nokia Optical Networks 18% at constant currency.</span></li><li><span class="tag e">B</span><span><b>IP routing.</b> Not an Ericsson segment; Nokia IP Networks grew 43% at constant currency.</span></li><li><span class="tag e">C</span><span><b>AI cluster switching.</b> Not an Ericsson segment; Arista revenue grew 58.5% and Cisco networking product revenue 43%.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Radio access networks</td><td>plays</td><td>Networks: SEK 38.7 b. of third-quarter sales, up 9%; radios, baseband and RAN Compute at operator sites.</td></tr><tr><td>Mobile core and automation software</td><td>plays</td><td>Cloud Software and Services: SEK 15.8 b. of third-quarter sales, up 3%; runs on operators&#39; servers.</td></tr><tr><td>Private 5G and indoor coverage</td><td>plays</td><td>Neutral Host and Ericsson Private 5G move into Business Area Networks from the start of next year.</td></tr><tr><td>Optical data-center interconnect</td><td>adjacent</td><td>Not an Ericsson segment; Ciena revenue rose 37% and Nokia Optical Networks 18% at constant currency.</td></tr><tr><td>IP routing</td><td>adjacent</td><td>Not an Ericsson segment; Nokia IP Networks grew 43% at constant currency.</td></tr><tr><td>AI cluster switching</td><td>adjacent</td><td>Not an Ericsson segment; Arista revenue grew 58.5% and Cisco networking product revenue 43%.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S5, S6, S7, S8, S9.</figcaption>
+</figure>
+<section class="col">
+  <h3>The wallet: where Ericsson&#39;s revenue sits</h3>
+  <p>Ericsson&#39;s third-quarter sales show where its money comes from: Networks products SEK 30,956 m., Networks services SEK 7,740 m., Cloud Software and Services SEK 15,829 m., of which services SEK 9,853 m., and Enterprise SEK 4,560 m. Licensing revenue of SEK 3,891 m. sits inside the two network segments. The layer that captures the AI data-center build, interconnect and switching, is empty: Ericsson does not report one, whereas Nokia&#39;s Network Infrastructure, which sells optical and IP networks to AI and cloud customers, grew 17% to EUR 2,158 million in the same quarter. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="Ericsson" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Radio and transport products&quot;,&quot;active_system&quot;:&quot;Software and services&quot;,&quot;compute&quot;:&quot;Licensing and enterprise&quot;},&quot;shift&quot;:&quot;AI in the network&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,2,3,4" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 5. Where Ericsson&#39;s revenue sits, and what AI in the network changes</h3>
+    <p>Ericsson&#39;s own third-quarter 2026 sales by segment and type, SEK million; not a market size. Passive here is radio and transport products, active/system is software and services, and the grey layer is licensing and enterprise.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">Data-center interconnect and AI fabric switching: Not reported by Ericsson</span><span class="cpo">The layer where Nokia, Cisco, Arista and Ciena are growing fastest</span></div></div><ul class="cpo-key"><li><b>Networks products, third-quarter sales.</b> AI in the network: AI features run on installed radios and baseband and can be switched on remotely, which raises capacity per site and can defer new radio volume</li><li><b>Cloud Software and Services, third-quarter sales.</b> AI in the network: Automation platforms and rApps are sold as software, while higher server costs are delaying some mobile core upgrades</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>AI in the network effect</th></tr></thead><tbody><tr><td>Passive</td><td>Networks products, third-quarter sales</td><td class="num">SEK 30,956 m.</td><td>SEK</td><td><span class="kind r">Reported</span></td><td>AI features run on installed radios and baseband and can be switched on remotely, which raises capacity per site and can defer new radio volume</td></tr><tr><td>Active / system</td><td>Networks services, third-quarter sales</td><td class="num">SEK 7,740 m.</td><td>SEK</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Cloud Software and Services, third-quarter sales</td><td class="num">SEK 15,829 m.</td><td>SEK</td><td><span class="kind r">Reported</span></td><td>Automation platforms and rApps are sold as software, while higher server costs are delaying some mobile core upgrades</td></tr><tr><td>Compute</td><td>Licensing revenue, third quarter</td><td class="num">SEK 3,891 m.</td><td>SEK</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Enterprise, third-quarter sales</td><td class="num">SEK 4,560 m.</td><td>SEK</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>Data-center interconnect and AI fabric switching</td><td class="num">Not reported by Ericsson</td><td>SEK</td><td><span class="kind u">Not sized</span></td><td>The layer where Nokia, Cisco, Arista and Ciena are growing fastest</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S12, S15. Method: Segment net sales and the products/services split from note 2 of the Q3 2026 report. Licensing revenue is booked inside Networks and Cloud Software and Services, so that row overlaps the segment rows. The data-center networking row is left unsized because Ericsson reports no such revenue.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>Grouped by layer, the split is stark. Among mobile network vendors, Ericsson&#39;s Networks grew 9% in the third quarter and Nokia&#39;s Mobile Infrastructure 5%, in a RAN market that Dell&#39;Oro sees as broadly flat and where Ericsson gained about a point of share. In data-center, IP and optical networking, Nokia&#39;s Network Infrastructure grew 17%, Ciena 37%, Cisco&#39;s networking products 43% and Arista 58.5%. Nokia sells into both layers, and its sales to AI and cloud customers grew 123% at constant currency; Ericsson has no equivalent business line. <sup class="c"><a href="#s1">S1</a> <a href="#s6">S6</a> <a href="#s7">S7</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s11">S11</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="Ericsson" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Mobile network vendors&quot;,&quot;active_system&quot;:&quot;Data-center, IP and optical networking&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-medians='{&quot;passive&quot;:7,&quot;active_system&quot;:40}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Peers by layer</h3>
+    <p>Latest reported quarter. Layers: mobile network vendors versus data-center, IP and optical networking. Growth is year over year in each company&#39;s reporting currency, as reported; segments and fiscal periods differ, so the comparison is not like for like.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Ericsson</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:var(--ink)"></i>Organic growth</span><span><i style="background:transparent;border-top:2px dashed var(--forest);height:0"></i>Layer median</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Layer medians, organic growth where given: Passive 7% · Active / system 40%</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Revenue</th><th>Currency</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Passive</td><td>Ericsson</td><td>Networks</td><td>SEK 38,696 m.</td><td>SEK</td><td class="num">9%</td><td>reported</td><td>Third quarter 2026</td></tr><tr><td>Passive</td><td>Nokia</td><td>Mobile Infrastructure</td><td>EUR 2,902 million</td><td>EUR</td><td class="num">5%</td><td>reported</td><td>Third quarter 2026</td></tr><tr><td>Active / system</td><td>Nokia</td><td>Network Infrastructure</td><td>EUR 2,158 million</td><td>EUR</td><td class="num">17%</td><td>reported</td><td>Third quarter 2026</td></tr><tr><td>Active / system</td><td>Ciena</td><td>Whole company</td><td>$1.67 billion</td><td>USD</td><td class="num">37%</td><td>reported</td><td>Fiscal third quarter 2026</td></tr><tr><td>Active / system</td><td>Cisco</td><td>Networking product revenue</td><td>$11,132 million</td><td>USD</td><td class="num">43%</td><td>reported</td><td>First quarter fiscal 2027</td></tr><tr><td>Active / system</td><td>Arista Networks</td><td>Whole company</td><td>$3.66 billion</td><td>USD</td><td class="num">58.5%</td><td>reported</td><td>Third quarter 2026</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S1, S6, S7, S8, S9. Method: Reported growth throughout. Ericsson&#39;s Networks organic growth was also 9%. Nokia appears once per segment. Revenue is shown in its own currency and not converted.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Coverage of Ericsson climbed steeply through the year, almost all of it operating news about AI in the network rather than share-price commentary.</h2>
+  <p>Faraday&#39;s evidence pack holds 476 distinct headlines on Ericsson from January to November 2026. Weighted by source tier, the monthly signal rose from 5.40 in January to 78.50 in November, with the steepest climb from July. Operating news accounted for 200.25 of the 285.05 weighted total, or 70.3%, and market commentary for only 11.20, or 3.9%. The coverage is about deployments, AI-RAN results and 6G trials, and it says little about how investors read the shift. <sup class="c"><a href="#s10">S10</a></sup></p>
+  <p>Two corporate events framed the year. In June Ericsson named Per Narvinger chief executive as Börje Ekholm stepped down, and in October, alongside third-quarter results, it announced a simpler group structure and a leaner executive team. The November peak followed a run of operator AI announcements, from Verizon&#39;s nationwide controller rollout to BT&#39;s London scheduler. <sup class="c"><a href="#s2">S2</a> <a href="#s5">S5</a> <a href="#s10">S10</a> <a href="#s14">S14</a> <a href="#s15">S15</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="Ericsson" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds only its first days.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">9</td><td class="num">5.4</td><td class="num">4.2</td><td class="num">0</td><td class="num">1.2</td><td></td></tr><tr><td>2026-02</td><td class="num">17</td><td class="num">10.2</td><td class="num">9.6</td><td class="num">0.6</td><td class="num">0</td><td></td></tr><tr><td>2026-03</td><td class="num">26</td><td class="num">15.6</td><td class="num">14.4</td><td class="num">0.6</td><td class="num">0.6</td><td></td></tr><tr><td>2026-04</td><td class="num">10</td><td class="num">5.7</td><td class="num">4.6</td><td class="num">0.5</td><td class="num">0.6</td><td></td></tr><tr><td>2026-05</td><td class="num">15</td><td class="num">8.65</td><td class="num">7.45</td><td class="num">0.6</td><td class="num">0.6</td><td></td></tr><tr><td>2026-06</td><td class="num">25</td><td class="num">15</td><td class="num">12</td><td class="num">0.6</td><td class="num">2.4</td><td></td></tr><tr><td>2026-07</td><td class="num">47</td><td class="num">28.2</td><td class="num">16.8</td><td class="num">1.2</td><td class="num">10.2</td><td></td></tr><tr><td>2026-08</td><td class="num">44</td><td class="num">26.4</td><td class="num">18.6</td><td class="num">0.6</td><td class="num">7.2</td><td></td></tr><tr><td>2026-09</td><td class="num">67</td><td class="num">40.6</td><td class="num">27</td><td class="num">1.8</td><td class="num">11.8</td><td></td></tr><tr><td>2026-10</td><td class="num">84</td><td class="num">50.8</td><td class="num">33.4</td><td class="num">2.4</td><td class="num">15</td><td></td></tr><tr><td>2026-11</td><td class="num">132</td><td class="num">78.5</td><td class="num">52.2</td><td class="num">2.3</td><td class="num">24</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S10. Method: Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (networks, radio, AI-RAN, contracts, products, results), market commentary (share price, ratings, analysts) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Component inflation outruns pricing.</b> Management calls component costs a headwind to gross margin next year and plans pricing and efficiency actions to offset them. On our estimate each point of adjusted gross margin lost on third-quarter sales costs about SEK 595 m. of quarterly adjusted EBITA, taking the margin from 17.0% to 16.0%; two points take it to 15.0%.</p>
+  <p><b>AI efficiency defers radio spending.</b> If operators use AI features to squeeze more capacity from installed radios while traffic growth slows, Dell&#39;Oro&#39;s flat-to-down RAN outlook for 2027 becomes the ceiling rather than the floor. On our estimate a 10% fall in quarterly sales, with the lost sales carrying the 47.7% adjusted gross margin, would cut the adjusted EBITA margin to about 13.6%.</p>
+  <p><b>The inventory does not turn.</b> Inventories rose 51% in nine months to SEK 35,404 m. If project deliveries slip or component prices fall back, Ericsson would carry stock bought near peak prices, and free cash flow before M&amp;A, SEK 11.2 b. in nine months, would weaken just as the share buyback draws on cash.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think Ericsson is a well-financed, high-return supplier of mobile networks whose AI exposure is real but indirect: AI makes its software more valuable to operators and its components more expensive, and so far the second effect is the larger one in its accounts.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Ericsson is not a data-center networking supplier in its own reporting, so cloud buyers will meet it mainly through their mobile operators and through private 5G for large sites. Buyers of private or campus 5G should expect some of Ericsson&#39;s component inflation to reach their quotes, since it has said it will pursue internal measures and pricing actions to help offset that inflation. <sup class="c"><a href="#s2">S2</a> <a href="#s5">S5</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>The test for next year is gross margin, not demand. Ericsson guided the fourth-quarter Networks adjusted gross margin to 49% to 51%, against 50.3% in the third quarter; holding that range while component costs rise, and turning the 51% inventory build back into cash, would show the pricing power that its high returns depend on. <sup class="c"><a href="#s1">S1</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>Ericsson gained about one point of RAN share this year and is pressing AI-RAN with Verizon, BT and SK Telecom as reference customers. Rivals selling new AI-RAN hardware or data-center networking should expect Ericsson to compete with software switched on in radios already installed, rather than with new hardware. <sup class="c"><a href="#s11">S11</a> <a href="#s14">S14</a> <a href="#s15">S15</a> <a href="#s16">S16</a></sup></p></div>
+  </div>
+  <p class="basis col">Networks organic growth of 9% in the third quarter on operator modernization; group adjusted gross margin of 47.7% against 48.1%; inventories up 51% in nine months, with component costs flagged as a gross-margin headwind for next year; no data-center revenue line; net cash of SEK 60.7 b. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">End of 2026, Verizon controller rollout</span><div>Verizon&#39;s planned nationwide rollout of the Ericsson Intelligent Controller by the end of 2026, the largest public test of Ericsson&#39;s AI-RAN software at scale. <sup class="c"><a href="#s14">S14</a></sup></div></li>
+    <li><span class="when">Start of 2027, new group structure</span><div>Market Area Asia-Pacific begins operating and Neutral Host and Ericsson Private 5G move into Business Area Networks; watch for any change in segment reporting. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">22 January 2027, fourth-quarter and full-year 2026 report</span><div>Whether the Networks adjusted gross margin lands inside the guided 49% to 51% range, and what management says about component costs, restructuring and capital returns for 2027. <sup class="c"><a href="#s1">S1</a></sup></div></li>
+    <li><span class="when">February 2027 (est.), Dell&#39;Oro fourth-quarter RAN report</span><div>Whether the third quarter&#39;s mid-single-digit RAN growth carried into the fourth quarter and whether Ericsson&#39;s share gain held. <sup class="c"><a href="#s11">S11</a></sup></div></li>
+    <li><span class="when">Mid-April 2027 (est.), first-quarter 2027 report</span><div>The first full quarter of component-cost pressure: adjusted gross margin against 48.1% in the first quarter of 2026, and inventories against SEK 35,404 m. <sup class="c"><a href="#s1">S1</a> <a href="#s3">S3</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://www.sec.gov/Archives/edgar/data/717826/000162828026065962/a2026q3forfiling.htm">Ericsson third quarter report 2026 (Form 6-K exhibit 99.1)</a></td><td>2026-10-15</td><td><span class="tier v">VRF</span></td><td>Q3 2026 group, segment and market-area results; isolated quarters Q1 2025 to Q3 2026; cash flow, investments, working capital, capital employed; Q4 2026 outlook</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://www.sec.gov/Archives/edgar/data/717826/000162828026048088/a26q2report.htm">Ericsson second quarter report 2026 (Form 6-K exhibit 99.1)</a></td><td>2026-07-14</td><td><span class="tier v">VRF</span></td><td>Q2 2026 results, component-cost actions, CEO change</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://www.sec.gov/Archives/edgar/data/717826/000119312526161693/d119138d6k.htm">Ericsson first quarter report 2026 (Form 6-K)</a></td><td>2026-04-17</td><td><span class="tier v">VRF</span></td><td>Q1 2026 results, semiconductor input costs, restructuring, named operator agreements</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://www.sec.gov/Archives/edgar/data/717826/000119312526021153/d52056d6k.htm">Ericsson fourth quarter and full-year report 2025 (Form 6-K)</a></td><td>2026-01-23</td><td><span class="tier v">VRF</span></td><td>Full-year 2025 results, Q4 2024 comparatives, dividend and buyback proposal</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/717826/000162828026065959/ericssonannouncessimplific.htm">Ericsson announces simplification of Group structure and changes to the Executive Team (Form 6-K exhibit 99.1)</a></td><td>2026-10-15</td><td><span class="tier v">VRF</span></td><td>New Asia-Pacific market area and enterprise wireless reorganization</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/924613/000110465926117972/tm2628115d1_6k.htm">Nokia interim report for Q3 2026 (Form 6-K)</a></td><td>2026-10-22</td><td><span class="tier v">VRF</span></td><td>Peer: Mobile Infrastructure and Network Infrastructure sales and growth, AI &amp; Cloud sales</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/858877/000085887726000170/exhibit991pressrelease-q1f.htm">Cisco first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>Peer: networking product revenue and growth</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/1596532/000159653226000252/ex991q326-earningsrelease.htm">Arista Networks third quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-03</td><td><span class="tier v">VRF</span></td><td>Peer: revenue and growth</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/936395/000162828026060245/ex9912026q3earningspressre.htm">Ciena fiscal third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-03</td><td><span class="tier v">VRF</span></td><td>Peer: revenue and growth</td></tr>
+    <tr id="s10"><td>S10</td><td>Faraday evidence pack: Ericsson, distinct headlines per month, tier-weighted</td><td>2026-12-05</td><td><span class="tier v">VRF</span></td><td>Weighted signal velocity (counts only)</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://convergedigest.com/delloro-ran-3q-2026-strongest-growth-five-years/">Converge Digest: Dell&#39;Oro says RAN posted its strongest growth in nearly five years in 3Q26</a></td><td>2026-11-19</td><td><span class="tier">SRC</span></td><td>RAN market growth, supplier concentration, Ericsson share gain, 2027 outlook</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://convergedigest.com/delloro-mobile-core-server-costs-q3-2026/">Converge Digest: Dell&#39;Oro says higher server costs slow mobile core growth</a></td><td>2026-11-22</td><td><span class="tier">SRC</span></td><td>Mobile core spending, server costs, vendor share</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://convergedigest.com/ericsson-q3-2026-networks-sales-ai-automation/">Converge Digest: Ericsson Q3 2026 revenue rises 6% as Networks business delivers</a></td><td>2026-10-15</td><td><span class="tier">SRC</span></td><td>Secondary read of the third-quarter results</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://convergedigest.com/verizon-ericsson-ai-native-ran-automation/">Converge Digest: Verizon and Ericsson report 8.9% throughput gain with AI-native RAN automation</a></td><td>2026-11-04</td><td><span class="tier">SRC</span></td><td>Verizon nationwide controller rollout and rApp results</td></tr>
+    <tr id="s15"><td>S15</td><td><a href="https://convergedigest.com/bt-ericsson-ee-london-5g-ai-link-adaptation/">Converge Digest: BT and Ericsson boost EE&#39;s London 5G speeds by 26%</a></td><td>2026-11-29</td><td><span class="tier">SRC</span></td><td>AI-native link adaptation enabled on installed hardware</td></tr>
+    <tr id="s16"><td>S16</td><td><a href="https://convergedigest.com/ericsson-sk-telecom-hyper-ai-network-ai-ran/">Converge Digest: Ericsson joins SK Telecom-led Hyper-AI RAN project</a></td><td>2026-08-10</td><td><span class="tier">SRC</span></td><td>Korean AI-RAN pilot role</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://www.lightreading.com/5g/ericsson-was-wrong-about-5g-traffic-and-ai-is-making-things-worse">Light Reading: Ericsson was wrong about 5G traffic and AI is making things worse</a></td><td>2026-12-02</td><td><span class="tier">SRC</span></td><td>Argument that AI-driven efficiency and slow traffic growth threaten equipment demand</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>17</b><span>sources cited</span></div>
+    <div><b>10</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>476</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">SEK 8,219 m. = 15819 - 7600 (inputs: 15,819 S1, 7.6 S1); SEK 1,902 m. = 10121 - (15819 - 7600) (inputs: 10,121 S1, 15,819 S1, 7.6 S1); SEK 3,272 m. = 38696 - 35424 (inputs: 38,696 S1, 35,424 S1); SEK 1,776 m. = 8951 - 7175 (inputs: 8,951 S1, 7,175 S1); 54.3% = (8951 - 7175) / (38696 - 35424) (inputs: 8,951 S1, 7,175 S1, 38,696 S1, 35,424 S1); SEK 1,303 m. = 28351 - 27048 (inputs: 28,351 S1, 27,048 S1); SEK 3,239 m. = 59478 - 56239 (inputs: 59,478 S1, 56,239 S1); 40.2% = (28351 - 27048) / (59478 - 56239) (inputs: 28,351 S1, 27,048 S1, 59,478 S1, 56,239 S1); SEK 4,357 m. = 846 + 637 + 620 + 849 + 291 + 384 + 378 + 352 (inputs: 846 S1, 637 S1, 620 S1, 849 S1, 291 S1, 384 S1, 378 S1, 352 S1); 1.9% = (846 + 637 + 620 + 849 + 291 + 384 + 378 + 352) / 230785 (inputs: 846 S1, 637 S1, 620 S1, 849 S1, 291 S1, 384 S1, 378 S1, 352 S1, 230,785 S1); SEK 48,908 m. = 11841 + 10480 + 13489 + 13098 (inputs: 11,841 S1, 10,480 S1, 13,489 S1, 13,098 S1); 21.2% = (11841 + 10480 + 13489 + 13098) / 230785 (inputs: 11,841 S1, 10,480 S1, 13,489 S1, 13,098 S1, 230,785 S1); SEK 2,482 m. = (12698 + 5556 + 6878 + 10121) - (10200 + 30171 - 7600) (inputs: 12,698 S1, 5,556 S1, 6,878 S1, 10,121 S1, 10.2 S4, 30,171 S1, 7.6 S1); SEK 8,583 m. = 165735 - 157152 (inputs: 165,735 S1, 157,152 S1); 28.9% = ((12698 + 5556 + 6878 + 10121) - (10200 + 30171 - 7600)) / (165735 - 157152) (inputs: 12,698 S1, 5,556 S1, 6,878 S1, 10,121 S1, 10.2 S4, 30,171 S1, 7.6 S1, 165,735 S1, 157,152 S1); 9.3x = 40548 / (846 + 637 + 620 + 849 + 291 + 384 + 378 + 352) (inputs: 40,548 S1, 846 S1, 637 S1, 620 S1, 849 S1, 291 S1, 384 S1, 378 S1, 352 S1); SEK 32,311 m. = 6469 + 1932 + 7403 + 16507 (inputs: 6,469 S1, 1,932 S1, 7,403 S1, 16,507 S1); 51% = (35404 - 23451) / 23451 (inputs: 35,404 S1, 23,451 S1); 93.1% = 10438 / 11207 (inputs: 10,438 S1, 11,207 S1); SEK 9,526 m. = 10121 - 0.01 * 59478 (inputs: 10,121 S1, 59,478 S1); 16.0% = (10121 - 0.01 * 59478) / 59478 (inputs: 10,121 S1, 59,478 S1); SEK 8,931 m. = 10121 - 0.02 * 59478 (inputs: 10,121 S1, 59,478 S1); 15.0% = (10121 - 0.02 * 59478) / 59478 (inputs: 10,121 S1, 59,478 S1); SEK 53,530 m. = 59478 * 0.9 (inputs: 59,478 S1); SEK 7,284 m. = 10121 - 0.477 * 59478 * 0.1 (inputs: 10,121 S1, 47.7 S1, 59,478 S1); 13.6% = (10121 - 0.477 * 59478 * 0.1) / (59478 * 0.9) (inputs: 10,121 S1, 47.7 S1, 59,478 S1); SEK 595 m. = 0.01 * 59478 (inputs: 59,478 S1); EUR 2,158 million = 2158 (inputs: 2 158 S6); EUR 2,902 million = 2902 (inputs: 2 902 S6); $11,132 million = 11132 (inputs: 11,132 S7); 70.3% = 200.25 / 285.05 (inputs: 200.25 S10, 285.05 S10); 3.9% = 11.20 / 285.05 (inputs: 11.20 S10, 285.05 S10).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_430a4200e0c68f33","title":"Ericsson: AI makes its radios smarter and its chips dearer","subtitle":"Networks grew 9% organically in the third quarter of 2026 on operator modernization, while AI-driven semiconductor prices pushed inventories to SEK 35,404 m. and cloud next year's gross margin.","punchline":"Ericsson sells AI as software that lets operators carry more traffic on radios they already own. Until that efficiency turns into new hardware orders, the AI build shows up chiefly as higher chip costs in its inventory.","tier":"standard","as_of":"2026-12-05","byline":"Faraday Intelligence","thesis":"Faraday's view: Ericsson is a cash-rich radio vendor for which AI has so far been a cost before it is a customer. Networks grew 9% organically in the third quarter of 2026 on modernization projects in Asia and the Middle East, not on data-center demand. Meanwhile semiconductor prices, pushed up partly by AI, lifted inventories by 51% in nine months, and management calls component costs a gross-margin headwind for next year. Its AI products make existing spectrum work harder, which can defer new radio spending.","logo":null,"tiles":[{"value":"SEK 38.7 b.","label":"Networks sales, third quarter of 2026, up 9% year over year and 9% organically","cites":["S1"]},{"value":"47.7%","label":"Adjusted gross margin, third quarter of 2026, against 48.1% a year earlier","cites":["S1"]},{"value":"51%","label":"Rise in inventories in nine months, to SEK 35,404 m. at the end of September 2026","cites":["S1"]},{"value":"1.9%","label":"Plant and capitalized development spending as a share of net sales, last four quarters","cites":["S1"]}],"sections":[{"heading":"The order book: operators modernizing, not data centers buying","kicker":"Ericsson's demand comes from mobile operators upgrading radio and core networks; none of its segment reporting shows a data-center customer line.","paragraphs":[{"text":"Third-quarter 2026 sales were SEK 59.5 b., up 6% reported and 7% organically. Networks, the radio business, rose 9% to SEK 38.7 b. The growth came from the timing of project deliveries in Japan and India and from network modernization and expansion in the Middle East: South East Asia, Oceania and India grew 25% organically and North East Asia 22%, while Europe, Middle East and Africa grew 4% and the Americas fell 1%. Inside Networks, product sales rose 17% to SEK 30,956 m. while services fell 13%.","cites":["S1"]},{"text":"The named wins are operator contracts. In the third quarter Ericsson announced a multi-year 5G expansion agreement with stc in Saudi Arabia, began rolling out a next-generation 5G Core with VodafoneThree in the UK, was selected by NTT DOCOMO for its next-generation RAN Compute platform and won the first stage of Queensland's rail communications network. In the first quarter it extended its role as Virgin Media O2's primary RAN partner for five years and signed multi-year agreements with SoftBank and Far EasTone. Ericsson disclosed no contract values, so none of these can be sized, and none is described as a minimum purchase commitment.","cites":["S1","S3"]},{"text":"North America is the soft spot. Networks sales there fell in the first quarter because operators had accelerated purchases a year earlier, partly on tariff uncertainty, and because spending was reallocated after operator consolidation. The USA accounted for 39% of sales in the first nine months of 2026, against 43% a year earlier. In the third quarter the Americas were down 1% organically, as slight growth in North America was offset by Latin America.","cites":["S1","S3"]},{"text":"The wider market is stabilizing rather than growing. Dell'Oro estimates that worldwide RAN revenue rose at a mid-single-digit rate in the third quarter of 2026, the strongest growth in nearly five years, and that the top five suppliers took 97% of revenue. It estimates that Ericsson's RAN revenue share rose about one percentage point in the first three quarters against 2025 while Samsung's fell, but it still projects a broadly flat market in 2027, with a low-single-digit decline.","cites":["S11"]}]},{"heading":"The numbers","kicker":"Reported sales have shrunk with currency and a divestment, but underlying growth and margins held; every comparison with the third quarter of 2025 carries a one-off gain.","paragraphs":[{"text":"Quarterly sales over the last seven quarters ranged from SEK 49,332 m. in the first quarter of 2026 to SEK 69,285 m. in the seasonally strong fourth quarter of 2025. Full-year 2025 sales were SEK 236.7 b., down 5% reported but up 2% organically, after a currency hit of SEK 13.9 b. In the first nine months of 2026 sales fell 4% to SEK 161.5 b., including a currency hit of SEK 9.6 b., while organic sales rose 4%.","cites":["S1","S4"]},{"text":"Profit comparisons need care. Third-quarter adjusted EBITA was SEK 10.1 b., a 17.0% margin, against SEK 15.8 b. and 28.1% a year earlier, but the prior-year figure contains a SEK 7.6 b. capital gain on the sale of iconectiv. Excluding it, adjusted EBITA rose from SEK 8,219 m. to SEK 10,121 m. Group adjusted gross margin slipped to 47.7% from 48.1%, while Networks' adjusted gross margin was 50.3% and its adjusted EBITA margin rose to 23.1% from 20.3%, helped by retroactive licensing revenue.","cites":["S1"]},{"text":"Restructuring is heavy. Charges reached SEK 5.3 b. in the first nine months, against SEK 1.2 b. a year earlier, driven in the first quarter by headcount reduction plans in Sweden. Employees fell to 85,417 at the end of September from 89,898 a year earlier. Net income for the nine months was SEK 10.8 b., against SEK 20.1 b.","cites":["S1","S3"]},{"text":"Cash is the strength. Free cash flow before M&A was SEK 11.2 b. in the first nine months, net cash stood at SEK 60.7 b. at the end of September, and Ericsson had bought back SEK 8.1 b. of shares this year under a programme of up to SEK 15 b., while paying a dividend of SEK 3.00 per share for 2025. Annualized recurring licensing revenue is about SEK 13.5 b.","cites":["S1","S3"]}]},{"heading":"Unit economics: light on plant, now heavy on inventory","kicker":"Extra Networks sales turned into profit at more than half their value in the third quarter; the strain sits in working capital and component prices, not in plant.","paragraphs":[{"text":"Ericsson needs little plant. Investment in property, plant and equipment plus capitalized development came to SEK 4,357 m. over the last four quarters, 1.9% of sales of SEK 230,785 m. The real fixed cost is research: R&D expenses were SEK 48,908 m. over the same quarters, 21.2% of sales. That makes the business one of high operating leverage. When Networks sales rose by SEK 3,272 m. year over year in the third quarter, its adjusted EBITA rose by SEK 1,776 m., an incremental margin of 54.3%.","cites":["S1"]},{"text":"The group picture is less generous. Group adjusted gross income rose by SEK 1,303 m. on SEK 3,239 m. of extra sales, an incremental gross margin of 40.2%, below the 47.7% average, because the sale of iconectiv removed high-margin Enterprise revenue and component costs rose.","cites":["S1"]},{"text":"Working capital is where the AI build shows up. Inventories rose from SEK 23,451 m. at the end of 2025 to SEK 35,404 m. at the end of September 2026, up 51%, and absorbed SEK 10,438 m. of cash in nine months, 93.1% of the SEK 11,207 m. of free cash flow before M&A. Ericsson attributes the third-quarter increase to the timing of project deliveries and higher component prices; in April it said input costs, especially semiconductors, were rising, \"caused in part by AI demand\". Inventory turnover lengthened to 87 days from 79 at the end of 2025.","cites":["S1","S3"]},{"text":"Customers still fund much of the balance sheet. Contract liabilities, which arise when customers pay ahead of delivery, stood at SEK 40,548 m. at the end of September, 9.3x the last four quarters' plant and development spending, although they fell by SEK 5,399 m. in the third quarter. Over the last four quarters operating cash flow was SEK 32,311 m.","cites":["S1"]},{"text":"Returns are high because so little capital is needed. On our estimate, adjusted EBITA over the last four quarters, set against the prior four quarters excluding the iconectiv gain, rose by SEK 2,482 m., while average capital employed rose by SEK 8,583 m.: a pre-tax incremental return of about 28.9%. Ericsson's own return on capital employed was 16.5% for the period to the third quarter, down from 22.5% a year earlier, when the gain flattered it.","cites":["S1","S4"]}]},{"heading":"Capacity and the value chain: where Ericsson plays","kicker":"Ericsson sells the mobile network between the handset and the operator's core; the data-center interconnect and AI fabrics lifting its networking peers are not in its segment reporting.","paragraphs":[{"text":"Ericsson reports four segments: Networks (radio products and services, SEK 38.7 b. in the third quarter), Cloud Software and Services (SEK 15.8 b.), Enterprise (SEK 4.6 b., a communications platform for CPaaS and network APIs plus enterprise wireless) and Other. From the start of next year it will move its neutral-host and private 5G products into Business Area Networks and combine its two Asian market areas into one Asia-Pacific unit.","cites":["S1","S5"]},{"text":"Its AI exposure is mostly inside the network. Ericsson builds AI into radios, baseband compute and automation software and sells it as features on hardware operators already own. BT enabled an AI-native link-adaptation scheduler remotely on existing Ericsson RAN Compute across London, with no hardware changes or site visits, and reported a 26% increase in average download throughput and more than 13% better spectral efficiency. Verizon plans a nationwide rollout of the Ericsson Intelligent Controller, and one of Ericsson's rApps delivered gains of up to 8.9% in downlink throughput in its network.","cites":["S14","S15"]},{"text":"That product cuts both ways. Efficiency sold as software is good for margin, but it also lets operators carry more traffic on the spectrum and sites they already have. Light Reading put the risk plainly: \"If AI's main impact on telecom is to make networks more spectrally efficient while traffic growth is slowing, parts of the industry have a big problem.\" AI is also raising the price of the servers that run mobile cores: Dell'Oro says higher server costs are causing operators to delay projects and keep 4G cores in service longer, even as Huawei, Ericsson and Nokia gained six percentage points of combined share.","cites":["S12","S17"]}]},{"heading":"The wallet: where Ericsson's revenue sits","kicker":"","paragraphs":[{"text":"Ericsson's third-quarter sales show where its money comes from: Networks products SEK 30,956 m., Networks services SEK 7,740 m., Cloud Software and Services SEK 15,829 m., of which services SEK 9,853 m., and Enterprise SEK 4,560 m. Licensing revenue of SEK 3,891 m. sits inside the two network segments. The layer that captures the AI data-center build, interconnect and switching, is empty: Ericsson does not report one, whereas Nokia's Network Infrastructure, which sells optical and IP networks to AI and cloud customers, grew 17% to EUR 2,158 million in the same quarter.","cites":["S1","S6"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"Grouped by layer, the split is stark. Among mobile network vendors, Ericsson's Networks grew 9% in the third quarter and Nokia's Mobile Infrastructure 5%, in a RAN market that Dell'Oro sees as broadly flat and where Ericsson gained about a point of share. In data-center, IP and optical networking, Nokia's Network Infrastructure grew 17%, Ciena 37%, Cisco's networking products 43% and Arista 58.5%. Nokia sells into both layers, and its sales to AI and cloud customers grew 123% at constant currency; Ericsson has no equivalent business line.","cites":["S1","S6","S7","S8","S9","S11"]}]},{"heading":"Market dynamics","kicker":"Coverage of Ericsson climbed steeply through the year, almost all of it operating news about AI in the network rather than share-price commentary.","paragraphs":[{"text":"Faraday's evidence pack holds 476 distinct headlines on Ericsson from January to November 2026. Weighted by source tier, the monthly signal rose from 5.40 in January to 78.50 in November, with the steepest climb from July. Operating news accounted for 200.25 of the 285.05 weighted total, or 70.3%, and market commentary for only 11.20, or 3.9%. The coverage is about deployments, AI-RAN results and 6G trials, and it says little about how investors read the shift.","cites":["S10"]},{"text":"Two corporate events framed the year. In June Ericsson named Per Narvinger chief executive as Börje Ekholm stepped down, and in October, alongside third-quarter results, it announced a simpler group structure and a leaner executive team. The November peak followed a run of operator AI announcements, from Verizon's nationwide controller rollout to BT's London scheduler.","cites":["S2","S5","S10","S14","S15"]}]}],"figures":[{"type":"agreements_timeline","title":"Named operator agreements and AI network programmes, 2026","caption":"Each row starts in the period Ericsson or its customer announced it. Ericsson discloses no contract values; no row is a minimum purchase commitment and no end date is shown because none is stated.","cites":["S1","S3","S14","S15","S16"],"rows":[{"who":"Virgin Media O2 (UK)","date":"2026-Q1","value":"Primary RAN partner, five-year extension; value not disclosed","note":"Powers the majority of its nationwide mobile network","start":null,"end":null,"kind":"contract"},{"who":"SoftBank (Japan)","date":"2026-Q1","value":"Multi-year next-generation core agreement; value not disclosed","note":"Cloud Software and Services","start":null,"end":null,"kind":"contract"},{"who":"Far EasTone (Taiwan)","date":"2026-Q1","value":"Multi-year RAN and core modernization; value not disclosed","note":"AI-native, 5G Advanced and 6G-ready networks","start":null,"end":null,"kind":"contract"},{"who":"SK Telecom consortium (Korea)","date":"2026-08","value":"Sole global network vendor in a national AI-RAN pilot","note":"Phase two planned at a manufacturing plant","start":null,"end":null,"kind":"program"},{"who":"stc (Saudi Arabia)","date":"2026-Q3","value":"Multi-year 5G expansion agreement; value not disclosed","note":"Middle East modernization drove regional growth","start":null,"end":null,"kind":"contract"},{"who":"NTT DOCOMO (Japan)","date":"2026-Q3","value":"Next-generation RAN Compute platform selected and deploying","note":"For 5G Advanced and AI-driven network capabilities","start":null,"end":null,"kind":"contract"},{"who":"Verizon (US)","date":"2026-11","value":"Nationwide Ericsson Intelligent Controller rollout planned","note":"Platform for AI-native rApps; gains of up to 8.9% in downlink throughput in field use","start":null,"end":null,"kind":"program"},{"who":"BT / EE (UK)","date":"2026-11","value":"AI-native link adaptation across London","note":"26% higher average download throughput; no hardware change","start":null,"end":null,"kind":"program"}]},{"type":"financials","title":"Ericsson net sales and adjusted EBITA by quarter","caption":"SEK million, isolated quarters from the third quarter 2026 report. Adjusted EBITA excludes restructuring charges; the third quarter of 2025 includes a SEK 7.6 b. capital gain on the sale of iconectiv, and the fourth quarter is seasonally the largest.","labels":{"series":{"sales":"Net sales","net_income":"Adjusted EBITA"},"margin":"adjusted EBITA margin"},"cites":["S1"],"rows":[{"period":"Q1 2025","sales":"SEK 55,025 m.","net_income":"SEK 6,933 m."},{"period":"Q2 2025","sales":"SEK 56,132 m.","net_income":"SEK 7,419 m."},{"period":"Q3 2025","sales":"SEK 56,239 m.","net_income":"SEK 15,819 m."},{"period":"Q4 2025","sales":"SEK 69,285 m.","net_income":"SEK 12,698 m."},{"period":"Q1 2026","sales":"SEK 49,332 m.","net_income":"SEK 5,556 m."},{"period":"Q2 2026","sales":"SEK 52,691 m.","net_income":"SEK 6,878 m."},{"period":"Q3 2026","sales":"SEK 59,478 m.","net_income":"SEK 10,121 m."}]},{"type":"unit_economics_bridge","title":"From margin to capital: the unit economics bridge","caption":"Left: Networks adjusted EBITA margin on the base, on the increment and blended, third quarters. Centre: plant and capitalized development spending against operating cash flow, last four quarters. Right: group adjusted EBITA (in the net income column) under three scenarios (estimates).","method":"Segment and group figures from the Q3 2026 report. Capital spending is investment in property, plant and equipment plus capitalized product development, Q4 2025 to Q3 2026; funding is cash flow from operating activities over the same quarters. Absorption cuts the adjusted gross margin by one or two points on Q3 2026 sales, or cuts sales 10% with the lost sales carrying the 47.7% adjusted gross margin, operating costs held in each case.","labels":{"funding":"Operating cash flow","series":{"sales":"Net sales","net_income":"Adjusted EBITA"},"margin":"adjusted EBITA margin","capital_head":"Capital: plant and development vs operating cash","absorption_head":"Absorption: adjusted EBITA if margin or sales slip"},"cites":["S1"],"rows":[{"panel":"margin","label":"Networks Q3 2025, base","value":"20.3%","kind":"reported"},{"panel":"margin","label":"Year-over-year increment","value":"54.3%","kind":"derived"},{"panel":"margin","label":"Networks Q3 2026, blended","value":"23.1%","kind":"reported"},{"panel":"capital","role":"capex","label":"Plant and capitalized development, last four quarters","value":"SEK 4,357 m.","kind":"derived"},{"panel":"capital","role":"funding","label":"Operating cash flow, last four quarters","value":"SEK 32,311 m.","kind":"derived"},{"panel":"absorption","label":"Q3 2026, actual","sales":"SEK 59,478 m.","net_income":"SEK 10,121 m.","margin":"17.0%","kind":"reported"}]},{"type":"where_they_play","title":"Where Ericsson plays, and where the AI data-center build happens","caption":"Ericsson's products sit at operator sites and in operators' core networks; inside the data center it is a bystander. Adjacent areas name the peers whose growth is coming from them.","cites":["S1","S5","S6","S7","S8","S9"],"rows":[{"area":"carrier_longhaul","role":"plays","label":"Radio access networks","note":"Networks: SEK 38.7 b. of third-quarter sales, up 9%; radios, baseband and RAN Compute at operator sites."},{"area":"compute","role":"plays","label":"Mobile core and automation software","note":"Cloud Software and Services: SEK 15.8 b. of third-quarter sales, up 3%; runs on operators' servers."},{"area":"building_shell","role":"plays","label":"Private 5G and indoor coverage","note":"Neutral Host and Ericsson Private 5G move into Business Area Networks from the start of next year."},{"area":"campus_backbone","role":"adjacent","label":"Optical data-center interconnect","note":"Not an Ericsson segment; Ciena revenue rose 37% and Nokia Optical Networks 18% at constant currency."},{"area":"meet_me","role":"adjacent","label":"IP routing","note":"Not an Ericsson segment; Nokia IP Networks grew 43% at constant currency."},{"area":"rack_row","role":"adjacent","label":"AI cluster switching","note":"Not an Ericsson segment; Arista revenue grew 58.5% and Cisco networking product revenue 43%."}]},{"type":"profit_pool","title":"Where Ericsson's revenue sits, and what AI in the network changes","caption":"Ericsson's own third-quarter 2026 sales by segment and type, SEK million; not a market size. Passive here is radio and transport products, active/system is software and services, and the grey layer is licensing and enterprise.","method":"Segment net sales and the products/services split from note 2 of the Q3 2026 report. Licensing revenue is booked inside Networks and Cloud Software and Services, so that row overlaps the segment rows. The data-center networking row is left unsized because Ericsson reports no such revenue.","labels":{"layers":{"passive":"Radio and transport products","active_system":"Software and services","compute":"Licensing and enterprise"},"shift":"AI in the network"},"cites":["S1","S6","S12","S15"],"rows":[{"layer":"passive","item":"Networks products, third-quarter sales","value":"SEK 30,956 m.","unit":"SEK","kind":"reported","cpo_effect":"AI features run on installed radios and baseband and can be switched on remotely, which raises capacity per site and can defer new radio volume"},{"layer":"active_system","item":"Networks services, third-quarter sales","value":"SEK 7,740 m.","unit":"SEK","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Cloud Software and Services, third-quarter sales","value":"SEK 15,829 m.","unit":"SEK","kind":"reported","cpo_effect":"Automation platforms and rApps are sold as software, while higher server costs are delaying some mobile core upgrades"},{"layer":"compute","item":"Licensing revenue, third quarter","value":"SEK 3,891 m.","unit":"SEK","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Enterprise, third-quarter sales","value":"SEK 4,560 m.","unit":"SEK","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"Data-center interconnect and AI fabric switching","value":"Not reported by Ericsson","unit":"SEK","kind":"unsized","cpo_effect":"The layer where Nokia, Cisco, Arista and Ciena are growing fastest"}]},{"type":"peers","title":"Peers by layer","caption":"Latest reported quarter. Layers: mobile network vendors versus data-center, IP and optical networking. Growth is year over year in each company's reporting currency, as reported; segments and fiscal periods differ, so the comparison is not like for like.","method":"Reported growth throughout. Ericsson's Networks organic growth was also 9%. Nokia appears once per segment. Revenue is shown in its own currency and not converted.","labels":{"layers":{"passive":"Mobile network vendors","active_system":"Data-center, IP and optical networking"}},"cites":["S1","S6","S7","S8","S9"],"rows":[{"company":"Ericsson","segment":"Networks","layer":"passive","currency":"SEK","growth":9,"growth_basis":"reported","revenue":"SEK 38,696 m.","note":"Third quarter 2026"},{"company":"Nokia","segment":"Mobile Infrastructure","layer":"passive","currency":"EUR","growth":5,"growth_basis":"reported","revenue":"EUR 2,902 million","note":"Third quarter 2026"},{"company":"Nokia","segment":"Network Infrastructure","layer":"active_system","currency":"EUR","growth":17,"growth_basis":"reported","revenue":"EUR 2,158 million","note":"Third quarter 2026"},{"company":"Ciena","segment":"Whole company","layer":"active_system","currency":"USD","growth":37,"growth_basis":"reported","revenue":"$1.67 billion","note":"Fiscal third quarter 2026"},{"company":"Cisco","segment":"Networking product revenue","layer":"active_system","currency":"USD","growth":43,"growth_basis":"reported","revenue":"$11,132 million","note":"First quarter fiscal 2027"},{"company":"Arista Networks","segment":"Whole company","layer":"active_system","currency":"USD","growth":58.5,"growth_basis":"reported","revenue":"$3.66 billion","note":"Third quarter 2026"}]},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts in the data table. December is excluded because the window holds only its first days.","method":"Each distinct headline is weighted by source tier: issuer or partner release, SEC filing or newswire 1.0, named trade or business publisher 0.6, social, aggregator or stock-commentary site 0.25. Each is classed by theme from its headline: operating (networks, radio, AI-RAN, contracts, products, results), market commentary (share price, ratings, analysts) or other.","cites":["S10"],"rows":[{"month":"2026-01","raw":9,"weighted":5.4,"by_theme":{"operating":4.2,"market":0,"other":1.2}},{"month":"2026-02","raw":17,"weighted":10.2,"by_theme":{"operating":9.6,"market":0.6,"other":0}},{"month":"2026-03","raw":26,"weighted":15.6,"by_theme":{"operating":14.4,"market":0.6,"other":0.6}},{"month":"2026-04","raw":10,"weighted":5.7,"by_theme":{"operating":4.6,"market":0.5,"other":0.6}},{"month":"2026-05","raw":15,"weighted":8.65,"by_theme":{"operating":7.45,"market":0.6,"other":0.6}},{"month":"2026-06","raw":25,"weighted":15,"by_theme":{"operating":12,"market":0.6,"other":2.4}},{"month":"2026-07","raw":47,"weighted":28.2,"by_theme":{"operating":16.8,"market":1.2,"other":10.2}},{"month":"2026-08","raw":44,"weighted":26.4,"by_theme":{"operating":18.6,"market":0.6,"other":7.2}},{"month":"2026-09","raw":67,"weighted":40.6,"by_theme":{"operating":27,"market":1.8,"other":11.8}},{"month":"2026-10","raw":84,"weighted":50.8,"by_theme":{"operating":33.4,"market":2.4,"other":15}},{"month":"2026-11","raw":132,"weighted":78.5,"by_theme":{"operating":52.2,"market":2.3,"other":24}}]}],"take":{"position":"We think Ericsson is a well-financed, high-return supplier of mobile networks whose AI exposure is real but indirect: AI makes its software more valuable to operators and its components more expensive, and so far the second effect is the larger one in its accounts.","basis":"Networks organic growth of 9% in the third quarter on operator modernization; group adjusted gross margin of 47.7% against 48.1%; inventories up 51% in nine months, with component costs flagged as a gross-margin headwind for next year; no data-center revenue line; net cash of SEK 60.7 b. This is market intelligence, not investment advice.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Ericsson is not a data-center networking supplier in its own reporting, so cloud buyers will meet it mainly through their mobile operators and through private 5G for large sites. Buyers of private or campus 5G should expect some of Ericsson's component inflation to reach their quotes, since it has said it will pursue internal measures and pricing actions to help offset that inflation.","cites":["S2","S5"]},{"persona":"institutional_investors","implication":"The test for next year is gross margin, not demand. Ericsson guided the fourth-quarter Networks adjusted gross margin to 49% to 51%, against 50.3% in the third quarter; holding that range while component costs rise, and turning the 51% inventory build back into cash, would show the pricing power that its high returns depend on.","cites":["S1"]},{"persona":"competing_vendors","implication":"Ericsson gained about one point of RAN share this year and is pressing AI-RAN with Verizon, BT and SK Telecom as reference customers. Rivals selling new AI-RAN hardware or data-center networking should expect Ericsson to compete with software switched on in radios already installed, rather than with new hardware.","cites":["S11","S14","S15","S16"]}]},"unit_economics":{"metrics":[{"key":"incremental_margin","label":"Incremental adjusted EBITA margin, Networks, Q3 2026 against Q3 2025","value":"54.3%","kind":"derived","formula":"(8,951 - 7,175) / (38,696 - 35,424)","cites":["S1"]},{"key":"incremental_margin","label":"Incremental adjusted gross margin, group, Q3 2026 against Q3 2025","value":"40.2%","kind":"derived","formula":"(28,351 - 27,048) / (59,478 - 56,239)","cites":["S1"]},{"key":"capex_to_sales","label":"Plant and capitalized development spending to net sales, last four quarters","value":"1.9%","kind":"derived","formula":"(846 + 637 + 620 + 849 + 291 + 384 + 378 + 352) / 230,785","cites":["S1"]},{"key":"incremental_roic","label":"Pre-tax gain in adjusted EBITA over the gain in average capital employed, last four quarters against the prior four","value":"~28.9%","kind":"estimate","formula":"((12,698 + 5,556 + 6,878 + 10,121) - (10,200 + 30,171 - 7,600)) / (165,735 - 157,152); prior four quarters exclude the iconectiv gain; pre-tax; capital employed is the rolling five-quarter average","cites":["S1","S4"]},{"key":"customer_funding","label":"Contract liabilities at the end of September 2026 over last-four-quarter plant and development spending","value":"9.3x","kind":"derived","formula":"40,548 / 4,357","cites":["S1"]},{"key":"other","label":"R&D expenses to net sales, last four quarters","value":"21.2%","kind":"derived","formula":"(11,841 + 10,480 + 13,489 + 13,098) / 230,785","cites":["S1"]},{"key":"other","label":"Cash absorbed by inventories in nine months as a share of free cash flow before M&A","value":"93.1%","kind":"derived","formula":"10,438 / 11,207","cites":["S1"]}],"absorption":[{"scenario":"Adjusted gross margin 1 point lower on Q3 2026 sales, operating costs held","sales":"SEK 59,478 m.","net_income":"SEK 9,526 m.","margin":"16.0% (est.)","kind":"estimate"},{"scenario":"Adjusted gross margin 2 points lower on Q3 2026 sales, operating costs held","sales":"SEK 59,478 m.","net_income":"SEK 8,931 m.","margin":"15.0% (est.)","kind":"estimate"},{"scenario":"Sales -10% against Q3 2026, lost sales at the 47.7% adjusted gross margin, costs held","sales":"SEK 53,530 m.","net_income":"SEK 7,284 m.","margin":"13.6% (est.)","kind":"estimate"}],"verdict":"Ericsson turns extra sales into profit efficiently and needs little plant, so the open question has moved from capital to gross margin. It spends 1.9% of sales on plant and capitalized development, earned an incremental adjusted EBITA margin of 54.3% in Networks in the third quarter, and on our estimate made a pre-tax return of about 28.9% on the extra capital employed. The risk is the cost line: each point of adjusted gross margin lost to component prices would cut quarterly adjusted EBITA by about SEK 595 m. on third-quarter sales, and inventories have already absorbed 93.1% of nine-month free cash flow. No cost of capital appears in the sources, so this briefing makes no accretion claim; a stable gross margin through 2027 alongside a falling inventory would prove the case.","cites":["S1","S4"]},"change_view":[{"title":"Component inflation outruns pricing","text":"Management calls component costs a headwind to gross margin next year and plans pricing and efficiency actions to offset them. On our estimate each point of adjusted gross margin lost on third-quarter sales costs about SEK 595 m. of quarterly adjusted EBITA, taking the margin from 17.0% to 16.0%; two points take it to 15.0%."},{"title":"AI efficiency defers radio spending","text":"If operators use AI features to squeeze more capacity from installed radios while traffic growth slows, Dell'Oro's flat-to-down RAN outlook for 2027 becomes the ceiling rather than the floor. On our estimate a 10% fall in quarterly sales, with the lost sales carrying the 47.7% adjusted gross margin, would cut the adjusted EBITA margin to about 13.6%."},{"title":"The inventory does not turn","text":"Inventories rose 51% in nine months to SEK 35,404 m. If project deliveries slip or component prices fall back, Ericsson would carry stock bought near peak prices, and free cash flow before M&A, SEK 11.2 b. in nine months, would weaken just as the share buyback draws on cash."}],"watch":[{"when":"End of 2026, Verizon controller rollout","date":"2026-12-31","estimated":false,"trigger":"Verizon's planned nationwide rollout of the Ericsson Intelligent Controller by the end of 2026, the largest public test of Ericsson's AI-RAN software at scale.","cites":["S14"]},{"when":"Start of 2027, new group structure","date":"2027-01-01","estimated":false,"trigger":"Market Area Asia-Pacific begins operating and Neutral Host and Ericsson Private 5G move into Business Area Networks; watch for any change in segment reporting.","cites":["S5"]},{"when":"22 January 2027, fourth-quarter and full-year 2026 report","date":"2027-01-22","estimated":false,"trigger":"Whether the Networks adjusted gross margin lands inside the guided 49% to 51% range, and what management says about component costs, restructuring and capital returns for 2027.","cites":["S1"]},{"when":"February 2027 (est.), Dell'Oro fourth-quarter RAN report","date":"2027-02-20","estimated":true,"trigger":"Whether the third quarter's mid-single-digit RAN growth carried into the fourth quarter and whether Ericsson's share gain held.","cites":["S11"]},{"when":"Mid-April 2027 (est.), first-quarter 2027 report","date":"2027-04-16","estimated":true,"trigger":"The first full quarter of component-cost pressure: adjusted gross margin against 48.1% in the first quarter of 2026, and inventories against SEK 35,404 m.","cites":["S1","S3"]}],"sources":[{"id":"S1","title":"Ericsson third quarter report 2026 (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/717826/000162828026065962/a2026q3forfiling.htm","date":"2026-10-15","tier":"VRF","used_for":"Q3 2026 group, segment and market-area results; isolated quarters Q1 2025 to Q3 2026; cash flow, investments, working capital, capital employed; Q4 2026 outlook"},{"id":"S2","title":"Ericsson second quarter report 2026 (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/717826/000162828026048088/a26q2report.htm","date":"2026-07-14","tier":"VRF","used_for":"Q2 2026 results, component-cost actions, CEO change"},{"id":"S3","title":"Ericsson first quarter report 2026 (Form 6-K)","url":"https://www.sec.gov/Archives/edgar/data/717826/000119312526161693/d119138d6k.htm","date":"2026-04-17","tier":"VRF","used_for":"Q1 2026 results, semiconductor input costs, restructuring, named operator agreements"},{"id":"S4","title":"Ericsson fourth quarter and full-year report 2025 (Form 6-K)","url":"https://www.sec.gov/Archives/edgar/data/717826/000119312526021153/d52056d6k.htm","date":"2026-01-23","tier":"VRF","used_for":"Full-year 2025 results, Q4 2024 comparatives, dividend and buyback proposal"},{"id":"S5","title":"Ericsson announces simplification of Group structure and changes to the Executive Team (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/717826/000162828026065959/ericssonannouncessimplific.htm","date":"2026-10-15","tier":"VRF","used_for":"New Asia-Pacific market area and enterprise wireless reorganization"},{"id":"S6","title":"Nokia interim report for Q3 2026 (Form 6-K)","url":"https://www.sec.gov/Archives/edgar/data/924613/000110465926117972/tm2628115d1_6k.htm","date":"2026-10-22","tier":"VRF","used_for":"Peer: Mobile Infrastructure and Network Infrastructure sales and growth, AI & Cloud sales"},{"id":"S7","title":"Cisco first quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/858877/000085887726000170/exhibit991pressrelease-q1f.htm","date":"2026-11-12","tier":"VRF","used_for":"Peer: networking product revenue and growth"},{"id":"S8","title":"Arista Networks third quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1596532/000159653226000252/ex991q326-earningsrelease.htm","date":"2026-11-03","tier":"VRF","used_for":"Peer: revenue and growth"},{"id":"S9","title":"Ciena fiscal third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/936395/000162828026060245/ex9912026q3earningspressre.htm","date":"2026-09-03","tier":"VRF","used_for":"Peer: revenue and growth"},{"id":"S10","title":"Faraday evidence pack: Ericsson, distinct headlines per month, tier-weighted","url":"faraday:evidence-pack/1b822cb2-94cc-4240-a158-fc2abd3bcf94","date":"2026-12-05","tier":"VRF","used_for":"Weighted signal velocity (counts only)"},{"id":"S11","title":"Converge Digest: Dell'Oro says RAN posted its strongest growth in nearly five years in 3Q26","url":"https://convergedigest.com/delloro-ran-3q-2026-strongest-growth-five-years/","date":"2026-11-19","tier":"SRC","used_for":"RAN market growth, supplier concentration, Ericsson share gain, 2027 outlook"},{"id":"S12","title":"Converge Digest: Dell'Oro says higher server costs slow mobile core growth","url":"https://convergedigest.com/delloro-mobile-core-server-costs-q3-2026/","date":"2026-11-22","tier":"SRC","used_for":"Mobile core spending, server costs, vendor share"},{"id":"S13","title":"Converge Digest: Ericsson Q3 2026 revenue rises 6% as Networks business delivers","url":"https://convergedigest.com/ericsson-q3-2026-networks-sales-ai-automation/","date":"2026-10-15","tier":"SRC","used_for":"Secondary read of the third-quarter results"},{"id":"S14","title":"Converge Digest: Verizon and Ericsson report 8.9% throughput gain with AI-native RAN automation","url":"https://convergedigest.com/verizon-ericsson-ai-native-ran-automation/","date":"2026-11-04","tier":"SRC","used_for":"Verizon nationwide controller rollout and rApp results"},{"id":"S15","title":"Converge Digest: BT and Ericsson boost EE's London 5G speeds by 26%","url":"https://convergedigest.com/bt-ericsson-ee-london-5g-ai-link-adaptation/","date":"2026-11-29","tier":"SRC","used_for":"AI-native link adaptation enabled on installed hardware"},{"id":"S16","title":"Converge Digest: Ericsson joins SK Telecom-led Hyper-AI RAN project","url":"https://convergedigest.com/ericsson-sk-telecom-hyper-ai-network-ai-ran/","date":"2026-08-10","tier":"SRC","used_for":"Korean AI-RAN pilot role"},{"id":"S17","title":"Light Reading: Ericsson was wrong about 5G traffic and AI is making things worse","url":"https://www.lightreading.com/5g/ericsson-was-wrong-about-5g-traffic-and-ai-is-making-things-worse","date":"2026-12-02","tier":"SRC","used_for":"Argument that AI-driven efficiency and slow traffic growth threaten equipment demand"}],"derived":[{"value":"SEK 8,219 m.","formula":"15819 - 7600","inputs":[{"value":"15,819","source":"S1"},{"value":"7.6","source":"S1"}]},{"value":"SEK 1,902 m.","formula":"10121 - (15819 - 7600)","inputs":[{"value":"10,121","source":"S1"},{"value":"15,819","source":"S1"},{"value":"7.6","source":"S1"}]},{"value":"SEK 3,272 m.","formula":"38696 - 35424","inputs":[{"value":"38,696","source":"S1"},{"value":"35,424","source":"S1"}]},{"value":"SEK 1,776 m.","formula":"8951 - 7175","inputs":[{"value":"8,951","source":"S1"},{"value":"7,175","source":"S1"}]},{"value":"54.3%","formula":"(8951 - 7175) / (38696 - 35424)","inputs":[{"value":"8,951","source":"S1"},{"value":"7,175","source":"S1"},{"value":"38,696","source":"S1"},{"value":"35,424","source":"S1"}]},{"value":"SEK 1,303 m.","formula":"28351 - 27048","inputs":[{"value":"28,351","source":"S1"},{"value":"27,048","source":"S1"}]},{"value":"SEK 3,239 m.","formula":"59478 - 56239","inputs":[{"value":"59,478","source":"S1"},{"value":"56,239","source":"S1"}]},{"value":"40.2%","formula":"(28351 - 27048) / (59478 - 56239)","inputs":[{"value":"28,351","source":"S1"},{"value":"27,048","source":"S1"},{"value":"59,478","source":"S1"},{"value":"56,239","source":"S1"}]},{"value":"SEK 4,357 m.","formula":"846 + 637 + 620 + 849 + 291 + 384 + 378 + 352","inputs":[{"value":"846","source":"S1"},{"value":"637","source":"S1"},{"value":"620","source":"S1"},{"value":"849","source":"S1"},{"value":"291","source":"S1"},{"value":"384","source":"S1"},{"value":"378","source":"S1"},{"value":"352","source":"S1"}]},{"value":"1.9%","formula":"(846 + 637 + 620 + 849 + 291 + 384 + 378 + 352) / 230785","inputs":[{"value":"846","source":"S1"},{"value":"637","source":"S1"},{"value":"620","source":"S1"},{"value":"849","source":"S1"},{"value":"291","source":"S1"},{"value":"384","source":"S1"},{"value":"378","source":"S1"},{"value":"352","source":"S1"},{"value":"230,785","source":"S1"}]},{"value":"SEK 48,908 m.","formula":"11841 + 10480 + 13489 + 13098","inputs":[{"value":"11,841","source":"S1"},{"value":"10,480","source":"S1"},{"value":"13,489","source":"S1"},{"value":"13,098","source":"S1"}]},{"value":"21.2%","formula":"(11841 + 10480 + 13489 + 13098) / 230785","inputs":[{"value":"11,841","source":"S1"},{"value":"10,480","source":"S1"},{"value":"13,489","source":"S1"},{"value":"13,098","source":"S1"},{"value":"230,785","source":"S1"}]},{"value":"SEK 2,482 m.","formula":"(12698 + 5556 + 6878 + 10121) - (10200 + 30171 - 7600)","inputs":[{"value":"12,698","source":"S1"},{"value":"5,556","source":"S1"},{"value":"6,878","source":"S1"},{"value":"10,121","source":"S1"},{"value":"10.2","source":"S4"},{"value":"30,171","source":"S1"},{"value":"7.6","source":"S1"}]},{"value":"SEK 8,583 m.","formula":"165735 - 157152","inputs":[{"value":"165,735","source":"S1"},{"value":"157,152","source":"S1"}]},{"value":"28.9%","formula":"((12698 + 5556 + 6878 + 10121) - (10200 + 30171 - 7600)) / (165735 - 157152)","inputs":[{"value":"12,698","source":"S1"},{"value":"5,556","source":"S1"},{"value":"6,878","source":"S1"},{"value":"10,121","source":"S1"},{"value":"10.2","source":"S4"},{"value":"30,171","source":"S1"},{"value":"7.6","source":"S1"},{"value":"165,735","source":"S1"},{"value":"157,152","source":"S1"}]},{"value":"9.3x","formula":"40548 / (846 + 637 + 620 + 849 + 291 + 384 + 378 + 352)","inputs":[{"value":"40,548","source":"S1"},{"value":"846","source":"S1"},{"value":"637","source":"S1"},{"value":"620","source":"S1"},{"value":"849","source":"S1"},{"value":"291","source":"S1"},{"value":"384","source":"S1"},{"value":"378","source":"S1"},{"value":"352","source":"S1"}]},{"value":"SEK 32,311 m.","formula":"6469 + 1932 + 7403 + 16507","inputs":[{"value":"6,469","source":"S1"},{"value":"1,932","source":"S1"},{"value":"7,403","source":"S1"},{"value":"16,507","source":"S1"}]},{"value":"51%","formula":"(35404 - 23451) / 23451","inputs":[{"value":"35,404","source":"S1"},{"value":"23,451","source":"S1"}]},{"value":"93.1%","formula":"10438 / 11207","inputs":[{"value":"10,438","source":"S1"},{"value":"11,207","source":"S1"}]},{"value":"SEK 9,526 m.","formula":"10121 - 0.01 * 59478","inputs":[{"value":"10,121","source":"S1"},{"value":"59,478","source":"S1"}]},{"value":"16.0%","formula":"(10121 - 0.01 * 59478) / 59478","inputs":[{"value":"10,121","source":"S1"},{"value":"59,478","source":"S1"}]},{"value":"SEK 8,931 m.","formula":"10121 - 0.02 * 59478","inputs":[{"value":"10,121","source":"S1"},{"value":"59,478","source":"S1"}]},{"value":"15.0%","formula":"(10121 - 0.02 * 59478) / 59478","inputs":[{"value":"10,121","source":"S1"},{"value":"59,478","source":"S1"}]},{"value":"SEK 53,530 m.","formula":"59478 * 0.9","inputs":[{"value":"59,478","source":"S1"}]},{"value":"SEK 7,284 m.","formula":"10121 - 0.477 * 59478 * 0.1","inputs":[{"value":"10,121","source":"S1"},{"value":"47.7","source":"S1"},{"value":"59,478","source":"S1"}]},{"value":"13.6%","formula":"(10121 - 0.477 * 59478 * 0.1) / (59478 * 0.9)","inputs":[{"value":"10,121","source":"S1"},{"value":"47.7","source":"S1"},{"value":"59,478","source":"S1"}]},{"value":"SEK 595 m.","formula":"0.01 * 59478","inputs":[{"value":"59,478","source":"S1"}]},{"value":"EUR 2,158 million","formula":"2158","inputs":[{"value":"2 158","source":"S6"}]},{"value":"EUR 2,902 million","formula":"2902","inputs":[{"value":"2 902","source":"S6"}]},{"value":"$11,132 million","formula":"11132","inputs":[{"value":"11,132","source":"S7"}]},{"value":"70.3%","formula":"200.25 / 285.05","inputs":[{"value":"200.25","source":"S10"},{"value":"285.05","source":"S10"}]},{"value":"3.9%","formula":"11.20 / 285.05","inputs":[{"value":"11.20","source":"S10"},{"value":"285.05","source":"S10"}]}],"change_log":"v1, 2026-12-05: spec written from BL4 evidence pack 1b822cb2-94cc-4240-a158-fc2abd3bcf94 and SEC EDGAR Form 6-K documents fetched 2026-12-05."}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  function peers(fig, plot, f, node) {
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const colOf = (l) => l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC';
+    const order = { passive: 0, active_system: 1, compute: 2 };
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc(lab.layers[r.layer] || r.layer)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${r.cpo_effect ? '<br>' + esc(lab.shift) + ': ' + esc(r.cpo_effect) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>
