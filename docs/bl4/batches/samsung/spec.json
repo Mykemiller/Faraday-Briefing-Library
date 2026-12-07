@@ -544,9 +544,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter for each company; periods differ. Growth year over year in each company's reporting currency; revenue in its own currency and not converted. Samsung is shown as a whole company; its semiconductor division is 75.3% of revenue. Intel Foundry revenue is mostly intersegment.",
-   "method": "Growth is each company's reported year-over-year figure, or Faraday's arithmetic on the two reported quarters where no percentage is printed (Samsung, Micron). No organic figures are given.",
+   "title": "Comparatives by layer",
+   "caption": "Five comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "cites": [
     "S4",
     "S5",
@@ -565,57 +565,94 @@
    "rows": [
     {
      "company": "Samsung Electronics",
-     "segment": "Whole company",
+     "self": true,
+     "segment": "Device Solutions (DS) Division",
      "layer": "passive",
      "currency": "KRW",
-     "growth": 126.9,
-     "growth_basis": "reported",
-     "revenue": "KRW 195.3 trillion"
+     "revenue": "KRW 147.1 trillion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S5",
+      "S4"
+     ],
+     "market": "Memory and storage",
+     "market_share": "not disclosed",
+     "note": "DS year-ago revenue is not in the cited releases; whole-company revenue of KRW 195.3 trillion grew 126.9%"
     },
     {
      "company": "Micron",
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$54.23 billion",
+     "revenue_period": "Fiscal Q4 2026",
+     "revenue_cites": [
+      "S6"
+     ],
+     "market": "Memory and storage",
+     "market_share": "not disclosed",
      "growth": 379.3,
-     "growth_basis": "reported",
-     "revenue": "$54.23 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Sandisk",
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$11.0 billion",
+     "revenue_period": "Fiscal Q1 2027",
+     "revenue_cites": [
+      "S7"
+     ],
+     "market": "Memory and storage",
+     "market_share": "not disclosed",
      "growth": 378,
-     "growth_basis": "reported",
-     "revenue": "$11.0 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "TSMC",
      "segment": "Whole company",
      "layer": "active_system",
      "currency": "TWD",
+     "revenue": "NT$1,494.24 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S8"
+     ],
+     "market": "Foundry and logic",
+     "market_share": "not disclosed",
      "growth": 50.9,
-     "growth_basis": "reported",
-     "revenue": "NT$1,494.24 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Intel Foundry",
      "segment": "Foundry segment, mostly intersegment",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "6,697 (in millions)",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S10"
+     ],
+     "market": "Foundry and logic",
+     "market_share": "not disclosed",
      "growth": 58,
-     "growth_basis": "reported",
-     "revenue": "6,697 (in millions)"
+     "growth_basis": "reported"
     },
     {
      "company": "GlobalFoundries",
      "segment": "Whole company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$1.899 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S9"
+     ],
+     "market": "Foundry and logic",
+     "market_share": "not disclosed",
      "growth": 13,
-     "growth_basis": "reported",
-     "revenue": "$1.899 billion"
+     "growth_basis": "reported"
     }
    ]
   },
@@ -1866,5 +1903,5 @@
   }
  ],
  "logo": null,
- "change_log": "v1, 2026-12-02: BL4-06 briefing written from BL4 evidence pack a217863e, Samsung Electronics' issuer releases and peer documents on SEC EDGAR."
+ "change_log": "v1, 2026-12-02: BL4-06 briefing written from BL4 evidence pack a217863e, Samsung Electronics' issuer releases and peer documents on SEC EDGAR. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one). | Fact check, 2026-12-05: Samsung's own row now shows its Device Solutions Division, KRW 147.1 trillion, the part that sells into memory; whole-company growth moves to the row's note"
 }

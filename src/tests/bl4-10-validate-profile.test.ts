@@ -137,7 +137,11 @@ describe("BL4-10 profile schema extends the base schema", () => {
     }
   });
   it("copies every base $def unchanged", () => {
-    for (const [k, v] of Object.entries(baseSchema.$defs ?? {})) expect(profileSchema.$defs[k], k).toEqual(v);
+    // A def the profile declares in x-overrides.overridden_defs keeps its own shape (topic peers, 5 Dec 2026).
+    for (const [k, v] of Object.entries(baseSchema.$defs ?? {})) {
+      if ((ov.overridden_defs ?? []).includes(k)) continue;
+      expect(profileSchema.$defs[k], k).toEqual(v);
+    }
   });
   it("adds exactly the listed properties and defs", () => {
     const added = Object.keys(profileSchema.properties).filter((k) => !(k in baseSchema.properties));
@@ -158,12 +162,13 @@ describe("BL4-10 company specs are unchanged", () => {
     expect(v.blockers).toEqual([]);
     expect(v.result).toBe("PASS");
   });
-  // md5s captured before render.mjs became profile-aware; the company path must stay byte-identical.
+  // md5s re-pinned 5 Dec 2026 (BL4-11 G1 rulings: new peers contract and figure client); before that, captured
+  // before render.mjs became profile-aware. The company path must stay byte-identical between intended changes.
   const md5 = (s: string) => createHash("md5").update(s).digest("hex");
   it("Corning renders byte-identical (standard, final, profile tier)", () => {
-    expect(md5(renderBriefing(corning, { tier: "standard" }).html)).toBe("223ee08a410fb62f90222c277cb25329");
-    expect(md5(renderBriefing(corning, { tier: "standard", draft: false }).html)).toBe("ec250df419b9a8c76731b6d30ff4fb1f");
-    expect(md5(renderBriefing(corning, { tier: "profile" }).html)).toBe("d761a56cf4624058763b185630aa94a8");
+    expect(md5(renderBriefing(corning, { tier: "standard" }).html)).toBe("07820887af03d4fa556fb7b1da470498");
+    expect(md5(renderBriefing(corning, { tier: "standard", draft: false }).html)).toBe("3f2806131b3d2be04b2cbba43b43fd10");
+    expect(md5(renderBriefing(corning, { tier: "profile" }).html)).toBe("73602e1f47fea6498c63484eb3970146");
   });
 });
 

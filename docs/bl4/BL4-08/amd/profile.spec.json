@@ -309,6 +309,14 @@
       "date": "2026-12-02",
       "tier": "VRF",
       "used_for": "signal velocity"
+    },
+    {
+      "id": "S11",
+      "title": "NVIDIA third-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+      "date": "2026-11-17",
+      "tier": "VRF",
+      "used_for": "peer: Data Center revenue and growth, operating income"
     }
   ],
   "derived": [
@@ -439,8 +447,60 @@
           "source": "S19"
         }
       ]
+    },
+    {
+      "value": "70.6%",
+      "formula": "(77.5 - 36.0) / (115.8 - 57.0)",
+      "inputs": [
+        {
+          "value": "$77.5",
+          "source": "S11"
+        },
+        {
+          "value": "$36.0",
+          "source": "S11"
+        },
+        {
+          "value": "$115.8",
+          "source": "S11"
+        },
+        {
+          "value": "$57.0",
+          "source": "S11"
+        }
+      ]
+    },
+    {
+      "value": "14.78%",
+      "formula": "(2832 - 13377 * 0.25 * (6298 - 1942) / (35166 - 24369)) / (13377 * 0.75)",
+      "inputs": [
+        {
+          "value": "2,832",
+          "source": "S1"
+        },
+        {
+          "value": "13,377",
+          "source": "S1"
+        },
+        {
+          "value": "6,298",
+          "source": "S1"
+        },
+        {
+          "value": "1,942",
+          "source": "S1"
+        },
+        {
+          "value": "35,166",
+          "source": "S1"
+        },
+        {
+          "value": "24,369",
+          "source": "S1"
+        }
+      ]
     }
   ],
   "logo": null,
-  "change_log": "v1, 2026-12-02: BL4-05 pilot briefing written from BL4 evidence pack e1b5d905 and AMD, peer and counterparty filings on SEC EDGAR. Profile v1, 2026-12-02: cut from the Standard spec (bl4_briefs 0cf176fe-5c0a-42ec-ad09-db55775e0a43) by scripts/bl4/cut-profile.mjs; nothing added; persona cards trimmed from the Take to fit two printed pages."
+  "change_log": "v1, 2026-12-02: BL4-05 pilot briefing written from BL4 evidence pack e1b5d905 and AMD, peer and counterparty filings on SEC EDGAR. Profile v1, 2026-12-02: cut from the Standard spec (bl4_briefs 0cf176fe-5c0a-42ec-ad09-db55775e0a43) by scripts/bl4/cut-profile.mjs; nothing added; persona cards trimmed from the Take to fit two printed pages. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): the derived entries and sources that the thesis, punchline and change view cite are restored from the standard briefing, since G1 now checks those texts."
 }

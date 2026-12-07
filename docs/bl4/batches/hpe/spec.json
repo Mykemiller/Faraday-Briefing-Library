@@ -533,9 +533,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter, year-over-year growth in reporting currency. Layers: passive here means networking; active/system means AI and enterprise systems. Fiscal periods and segment definitions differ, so the comparison is not like for like.",
-   "method": "Reported growth from each company's release. HPE rows are its Networking and Cloud & AI segments and two product lines; Dell is its Infrastructure Solutions Group and AI-Optimized Servers line; Supermicro's growth is derived from net sales of $19.9 billion against $5.0 billion a year earlier.",
+   "title": "Comparatives by layer",
+   "caption": "Four comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "labels": {
     "layers": {
      "passive": "Networking",
@@ -552,33 +552,19 @@
    ],
    "rows": [
     {
-     "company": "HPE",
-     "segment": "Networking",
-     "layer": "passive",
-     "currency": "USD",
-     "growth": 12.3,
-     "growth_basis": "reported",
-     "revenue": "$3.1 billion",
-     "note": "Fourth fiscal quarter; approximately 10% on a normalized basis including Juniper in both periods"
-    },
-    {
-     "company": "HPE",
-     "segment": "Data Center Networking",
-     "layer": "passive",
-     "currency": "USD",
-     "growth": 12.1,
-     "growth_basis": "reported",
-     "revenue": "$397 million",
-     "note": "Fourth fiscal quarter"
-    },
-    {
      "company": "Arista",
      "segment": "Company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$3.66 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S9"
+     ],
+     "market": "Networking",
+     "market_share": "not disclosed",
      "growth": 58.5,
      "growth_basis": "reported",
-     "revenue": "$3.66 billion",
      "note": "Third quarter of 2026; GAAP operating margin 44.9%"
     },
     {
@@ -586,29 +572,32 @@
      "segment": "Company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$18.5 billion",
+     "revenue_period": "Fiscal Q1 2027, quarter to 24 October 2026",
+     "revenue_cites": [
+      "S8"
+     ],
+     "market": "Networking",
+     "market_share": "not disclosed",
      "growth": 24,
      "growth_basis": "reported",
-     "revenue": "$18.5 billion",
      "note": "First fiscal quarter; Networking product revenue up 43%"
     },
     {
      "company": "HPE",
+     "self": true,
      "segment": "Cloud & AI",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$11.3 billion",
+     "revenue_period": "Fiscal Q4 2026, quarter to 31 October 2026",
+     "revenue_cites": [
+      "S12"
+     ],
+     "market": "AI and enterprise systems",
+     "market_share": "not disclosed",
      "growth": 68.6,
      "growth_basis": "reported",
-     "revenue": "$11.3 billion",
-     "note": "Fourth fiscal quarter"
-    },
-    {
-     "company": "HPE",
-     "segment": "Server",
-     "layer": "active_system",
-     "currency": "USD",
-     "growth": 94.7,
-     "growth_basis": "reported",
-     "revenue": "$8.8 billion",
      "note": "Fourth fiscal quarter"
     },
     {
@@ -616,9 +605,15 @@
      "segment": "Infrastructure Solutions Group",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$42.0 billion",
+     "revenue_period": "Fiscal Q3 2027, quarter to 30 October 2026",
+     "revenue_cites": [
+      "S7"
+     ],
+     "market": "AI and enterprise systems",
+     "market_share": "not disclosed",
      "growth": 198,
      "growth_basis": "reported",
-     "revenue": "$42.0 billion",
      "note": "Third fiscal quarter; AI-Optimized Servers up 291%"
     },
     {
@@ -626,9 +621,15 @@
      "segment": "Company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$19.9 billion",
+     "revenue_period": "Fiscal Q1 2027, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S10"
+     ],
+     "market": "AI and enterprise systems",
+     "market_share": "not disclosed",
      "growth": 298,
      "growth_basis": "reported",
-     "revenue": "$19.9 billion",
      "note": "First fiscal quarter; growth derived; gross margin 12.7%"
     }
    ]
@@ -2453,5 +2454,5 @@
    ]
   }
  ],
- "change_log": "v1, 2026-12-03: spec written from BL4 evidence pack aeb52329-e957-4cab-b15a-2fd0085d93dd and SEC EDGAR primary documents fetched the same day."
+ "change_log": "v1, 2026-12-03: spec written from BL4 evidence pack aeb52329-e957-4cab-b15a-2fd0085d93dd and SEC EDGAR primary documents fetched the same day. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one)."
 }

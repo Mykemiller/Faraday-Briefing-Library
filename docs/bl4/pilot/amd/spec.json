@@ -600,9 +600,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter for each company; periods differ. Growth year over year in US dollars as reported; revenue not converted and not ranked. Here the passive layer is the supply layer (memory, interconnect) and the active / system layer is compute and accelerator vendors.",
-   "method": "Growth is each company's reported year-over-year figure, or Faraday arithmetic on reported segment revenue for Micron and Amphenol. No organic figures are used because none is given at segment level.",
+   "title": "Comparatives by layer",
+   "caption": "Six comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "cites": [
     "S1",
     "S11",
@@ -615,68 +615,116 @@
    "rows": [
     {
      "company": "AMD",
+     "self": true,
      "segment": "Data Center segment",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$8.5 billion",
+     "revenue_period": "Q3 2026, quarter to 26 September 2026",
+     "revenue_cites": [
+      "S1"
+     ],
+     "market": "Compute and accelerator vendors",
+     "market_share": "not disclosed",
      "growth": 97,
-     "growth_basis": "reported",
-     "revenue": "$8.5 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "NVIDIA",
      "segment": "Data Center",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$107.6 billion",
+     "revenue_period": "Fiscal Q3 2027, quarter to 25 October 2026",
+     "revenue_cites": [
+      "S11"
+     ],
+     "market": "Compute and accelerator vendors",
+     "market_share": "not disclosed",
      "growth": 110,
-     "growth_basis": "reported",
-     "revenue": "$107.6 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Broadcom",
      "segment": "AI semiconductor revenue",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$16.7 billion",
+     "revenue_period": "Fiscal Q3 2026",
+     "revenue_cites": [
+      "S12"
+     ],
+     "market": "Compute and accelerator vendors",
+     "market_share": "not disclosed",
      "growth": 221,
-     "growth_basis": "reported",
-     "revenue": "$16.7 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Intel",
      "segment": "Data Center and AI",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$7.3 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S14"
+     ],
+     "market": "Compute and accelerator vendors",
+     "market_share": "not disclosed",
      "growth": 78,
-     "growth_basis": "reported",
-     "revenue": "$7.3 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Marvell",
-     "segment": "Data Center growth; revenue is whole company",
+     "segment": "Whole company",
      "layer": "active_system",
      "currency": "USD",
-     "growth": 75,
-     "growth_basis": "reported",
-     "revenue": "$3.155 billion"
+     "revenue": "$3.155 billion",
+     "revenue_period": "Fiscal Q3 2027",
+     "revenue_cites": [
+      "S13"
+     ],
+     "market": "Compute and accelerator vendors",
+     "market_share": "not disclosed",
+     "note": "Data center revenue grew 75% year over year; data center segment revenue is not in the cited release excerpt"
     },
     {
      "company": "Micron",
      "segment": "Cloud Memory business unit",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$16.3 billion",
+     "revenue_period": "Fiscal Q4 2026",
+     "revenue_cites": [
+      "S15"
+     ],
+     "market": "Supply layer: memory and interconnect",
+     "market_share": "not disclosed",
      "growth": 258.4,
-     "growth_basis": "reported",
-     "revenue": "$16.3 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Amphenol",
      "segment": "Communications Solutions",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$6.58 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S16"
+     ],
+     "market": "Supply layer: memory and interconnect",
+     "market_share": "not disclosed",
      "growth": 98.9,
-     "growth_basis": "reported",
-     "revenue": "$6.58 billion"
+     "growth_basis": "reported"
     }
-   ]
+   ],
+   "labels": {
+    "layers": {
+     "passive": "Supply layer: memory and interconnect",
+     "active_system": "Compute and accelerator vendors"
+    }
+   }
   },
   {
    "type": "signal_velocity",
@@ -1998,5 +2046,5 @@
   }
  ],
  "logo": null,
- "change_log": "v1, 2026-12-02: BL4-05 pilot briefing written from BL4 evidence pack e1b5d905 and AMD, peer and counterparty filings on SEC EDGAR."
+ "change_log": "v1, 2026-12-02: BL4-05 pilot briefing written from BL4 evidence pack e1b5d905 and AMD, peer and counterparty filings on SEC EDGAR. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one); Marvell's 75% is data center growth, so it now sits in the row's note rather than beside whole-company revenue."
 }

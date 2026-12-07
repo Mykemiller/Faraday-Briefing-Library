@@ -104,7 +104,8 @@
             "minLength": 1
           },
           "kicker": {
-            "type": "string"
+            "type": "string",
+            "description": "Empty string makes this a continuation section (rendered as an unnumbered sub-heading); the heading is still required."
           },
           "paragraphs": {
             "type": "array",
@@ -127,7 +128,8 @@
               }
             }
           }
-        }
+        },
+        "description": "A section. A continuation section (a sub-heading inside the previous numbered section) has a heading and an empty kicker; the heading is never empty."
       }
     },
     "figures": {
@@ -274,6 +276,7 @@
                   "capex_to_sales",
                   "incremental_roic",
                   "customer_funding",
+                  "funding_runway",
                   "other"
                 ]
               },
@@ -290,15 +293,20 @@
                 "enum": [
                   "reported",
                   "derived",
-                  "estimate"
+                  "estimate",
+                  "not_disclosed"
                 ]
               },
               "formula": {
                 "type": "string",
-                "description": "Required non-empty when kind is not reported (G1 estimate_unlabeled); may be empty when reported."
+                "description": "Required non-empty when kind is derived or estimate (G1 estimate_unlabeled); may be empty when reported or not_disclosed."
               },
               "cites": {
                 "$ref": "#/$defs/cites"
+              },
+              "reason": {
+                "type": "string",
+                "description": "Why the metric is not disclosed; required when kind is not_disclosed (only capex_to_sales and incremental_roic, only when audited_statements is false)."
               }
             }
           }
@@ -350,6 +358,10 @@
         },
         "cites": {
           "$ref": "#/$defs/cites"
+        },
+        "audited_statements": {
+          "type": "boolean",
+          "description": "false when the company files no audited statements; required for not_disclosed metrics (P2)."
         }
       }
     },
@@ -533,29 +545,71 @@
       "properties": {
         "layers": {
           "type": "object",
-          "additionalProperties": false,
-          "description": "Layer headings (peers groups, profit pool tooltips). Defaults: Passive layer / Active / system layer / Compute.",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Layer headings keyed by the layer label used in the rows (peers groups, profit pool tooltips). Any key is allowed; passive / active_system / compute default to Passive layer / Active / system layer / Compute, and other layers show their own label.",
           "properties": {
-            "passive": { "type": "string", "minLength": 1 },
-            "active_system": { "type": "string", "minLength": 1 },
-            "compute": { "type": "string", "minLength": 1 }
+            "passive": {
+              "type": "string",
+              "minLength": 1
+            },
+            "active_system": {
+              "type": "string",
+              "minLength": 1
+            },
+            "compute": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
-        "shift": { "type": "string", "minLength": 1, "description": "Name of the architecture shift that profit_pool cpo_effect describes, e.g. \"Co-packaged optics\". Default: Architecture shift." },
-        "funding": { "type": "string", "minLength": 1, "description": "Label of the unit_economics_bridge funding bar, e.g. \"Customer cash\". Default: Funding." },
-        "capital_head": { "type": "string", "minLength": 1, "description": "Bridge capital panel heading. Default: Capital: capex vs funding." },
-        "absorption_head": { "type": "string", "minLength": 1, "description": "Bridge absorption panel heading. Default: Absorption: margin if demand lags." },
-        "per_unit_head": { "type": "string", "minLength": 1, "description": "Profit pool per-unit panel heading. Default: <Unit> per unit." },
+        "shift": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the architecture shift that profit_pool shift_effect describes, e.g. \"Co-packaged optics\". Default: Architecture shift."
+        },
+        "funding": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Label of the unit_economics_bridge funding bar, e.g. \"Customer cash\". Default: Funding."
+        },
+        "capital_head": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bridge capital panel heading. Default: Capital: capex vs funding."
+        },
+        "absorption_head": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bridge absorption panel heading. Default: Absorption: margin if demand lags."
+        },
+        "per_unit_head": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Profit pool per-unit panel heading. Default: <Unit> per unit."
+        },
         "series": {
           "type": "object",
           "additionalProperties": false,
           "description": "Series names for financials (legend, table headers, tooltips) and the bridge tables/tooltips, e.g. net_income: \"Google Cloud operating income\" when the net_income field carries operating income. Defaults: Net sales / Net income.",
           "properties": {
-            "sales": { "type": "string", "minLength": 1 },
-            "net_income": { "type": "string", "minLength": 1 }
+            "sales": {
+              "type": "string",
+              "minLength": 1
+            },
+            "net_income": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
-        "margin": { "type": "string", "minLength": 1, "description": "Margin row label (financials margin row, table header, tooltips; bridge margin tooltip). Default: net income margin." }
+        "margin": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Margin row label (financials margin row, table header, tooltips; bridge margin tooltip). Default: net income margin."
+        }
       }
     },
     "cites": {
@@ -568,31 +622,68 @@
     "peers_row": {
       "type": "object",
       "additionalProperties": false,
+      "description": "One company in a peers figure (rulings 5 Dec 2026). A company briefing lists 3 to 6 other companies chosen for fit, plus at most one self row (self: true). Every row carries revenue and market share, each cited, with the period and the market named; market_share is \"not disclosed\" when no cited source gives it (never estimated). Revenue is the latest reported quarter of the segment that sells into the same layer, in reporting currency, not converted. layer is a free label (at least 2 distinct layers per figure); growth is optional.",
       "required": [
         "company",
         "layer",
         "currency",
-        "growth",
-        "growth_basis"
+        "revenue",
+        "revenue_period",
+        "revenue_cites",
+        "market",
+        "market_share"
       ],
       "properties": {
         "company": {
           "type": "string",
           "minLength": 1
         },
+        "self": {
+          "type": "boolean",
+          "description": "true on the subject company's own row (at most one)."
+        },
         "segment": {
           "type": "string"
         },
         "layer": {
           "type": "string",
-          "enum": [
-            "passive",
-            "active_system"
-          ]
+          "minLength": 1,
+          "description": "Free label for the layer the company sells into, e.g. \"Passive optics\" or \"GPU and accelerators\". passive / active_system remain valid."
         },
         "currency": {
           "type": "string",
           "pattern": "^[A-Z]{3}$"
+        },
+        "revenue": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Segment revenue as written in the source, e.g. \"$2.38B\"."
+        },
+        "revenue_period": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The reporting period of the revenue, e.g. \"Q3 2026 (quarter to 30 September)\"."
+        },
+        "revenue_cites": {
+          "$ref": "#/$defs/cites"
+        },
+        "market": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The market the share is measured in, e.g. \"Data center Ethernet switching\"."
+        },
+        "market_share": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Share as cited, e.g. \"19%\", or \"not disclosed\"."
+        },
+        "share_period": {
+          "type": "string",
+          "description": "Period of the share; required when market_share is a figure."
+        },
+        "share_cites": {
+          "$ref": "#/$defs/cites",
+          "description": "Required (non-empty) when market_share is a figure."
         },
         "growth": {
           "type": "number"
@@ -603,9 +694,6 @@
             "reported",
             "organic"
           ]
-        },
-        "revenue": {
-          "type": "string"
         },
         "note": {
           "type": "string"
@@ -665,17 +753,12 @@
         "item",
         "value",
         "unit",
-        "kind",
-        "cpo_effect"
+        "kind"
       ],
       "properties": {
         "layer": {
           "type": "string",
-          "enum": [
-            "passive",
-            "active_system",
-            "compute"
-          ]
+          "minLength": 1
         },
         "item": {
           "type": "string",
@@ -699,9 +782,14 @@
           ]
         },
         "cpo_effect": {
+          "type": "string",
+          "description": "Alias of shift_effect (specs written before 5 Dec 2026)."
+        },
+        "shift_effect": {
           "type": "string"
         }
-      }
+      },
+      "description": "One profit pool row. layer is a free label (a standard profit pool needs at least 2 distinct layers). shift_effect describes the effect of the architecture shift named in labels.shift; cpo_effect is the stored alias and stays valid."
     }
   }
 }

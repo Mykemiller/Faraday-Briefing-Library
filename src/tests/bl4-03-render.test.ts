@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { renderBriefing, selectFigures, templateAssets, esc, layerMedians, poolPartition, figureLabels, scaled, unitLabel, DEFAULT_LABELS, CLIENT_PATH } from "../../scripts/bl4/render.mjs";
+import { renderBriefing, selectFigures, templateAssets, esc, layerMedians, poolPartition, figureLabels, scaled, unitLabel, DEFAULT_LABELS, CLIENT_PATH, peersHaveShare } from "../../scripts/bl4/render.mjs";
 import { extractNumbers, validateSpec, schemaErrors, loadSchema } from "../../scripts/bl4/validate-spec.mjs";
 
 const FIX = resolve(__dirname, "fixtures/bl4");
@@ -89,13 +89,22 @@ for (const [label, spec] of [["Corning G1 fixture", corning], ["template reprodu
       expect(take.indexOf('<div class="personas">')).toBeLessThan(take.indexOf('<p class="basis col">'));
     });
 
-    it("groups peers by layer and prints the organic-where-given medians", () => {
+    it("draws peers by layer: cited market share and revenue (5 Dec 2026 contract), else growth with medians", () => {
       const fig = page.match(/<figure[^>]*data-fig-type="peers"[\s\S]*?<\/figure>/)![0];
       expect(fig).toContain("<td>Passive</td>");
       expect(fig).toContain("<td>Active / system</td>");
-      expect(fig).toContain("Passive 47.5%");
-      expect(fig).toContain("Active / system 79%");
       expect(fig).toMatch(/<td>JPY<\/td>/);
+      if (peersHaveShare(spec.figures.find((f: { type: string }) => f.type === "peers").rows)) {
+        expect(fig).toContain('<th class="num">Market share</th>');
+        expect(fig).toContain("<th>Revenue period</th>");
+        expect(fig).toContain('<td class="num">not disclosed</td>');
+        expect(fig).toContain("Corning (subject)");
+        expect(fig).toContain("Share not disclosed");
+        expect(fig).not.toContain("Layer medians");
+      } else {
+        expect(fig).toContain("Passive 47.5%");
+        expect(fig).toContain("Active / system 79%");
+      }
     });
 
     it("prints the velocity method weights in the caption, raw counts and other in the table", () => {

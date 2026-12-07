@@ -504,9 +504,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter. Layers: passive here means the capacity suppliers that rent compute to model developers; active/system means model and platform providers. Growth is year over year in each company's reporting currency, as reported; revenue is not converted and the layers are not ranked against each other. OpenAI and Anthropic figures are press-reported, and their revenue bases differ.",
-   "method": "Layer medians use reported growth; no company here gives organic growth. OpenAI's growth is in annualized run rate; Anthropic's is quarterly revenue. CoreWeave growth is Faraday arithmetic on its reported revenue.",
+   "title": "Comparatives by layer",
+   "caption": "Six comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "cites": [
     "S10",
     "S11",
@@ -520,41 +520,65 @@
    "rows": [
     {
      "company": "OpenAI",
+     "self": true,
      "segment": "Whole company",
      "layer": "active_system",
      "currency": "USD",
-     "growth": 77,
-     "growth_basis": "reported",
      "revenue": "$10 billion",
-     "note": "Run-rate growth; revenue and growth as reported by the press"
+     "revenue_period": "Q3 2026, as press-reported (Bloomberg)",
+     "revenue_cites": [
+      "S17"
+     ],
+     "market": "Model and platform providers",
+     "market_share": "not disclosed",
+     "note": "Press-reported; almost 50% above the $6.7 billion reported for the second quarter. No year-over-year quarterly growth is reported"
     },
     {
      "company": "Anthropic",
      "segment": "Whole company",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$17 billion",
+     "revenue_period": "Q3 2026, as press-reported",
+     "revenue_cites": [
+      "S17",
+      "S24"
+     ],
+     "market": "Model and platform providers",
+     "market_share": "not disclosed",
      "growth": 1127,
      "growth_basis": "reported",
-     "revenue": "$17 billion",
-     "note": "Counts sales made by cloud partners; as reported"
+     "note": "Press-reported; revenue bases differ from OpenAI's"
     },
     {
      "company": "Alphabet",
      "segment": "Google Cloud",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$30.7 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S13"
+     ],
+     "market": "Model and platform providers",
+     "market_share": "not disclosed",
      "growth": 103,
-     "growth_basis": "reported",
-     "revenue": "$30.7 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Oracle",
      "segment": "Cloud infrastructure",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$7.4 billion",
+     "revenue_period": "Fiscal Q1 2027",
+     "revenue_cites": [
+      "S10"
+     ],
+     "market": "Capacity suppliers renting compute",
+     "market_share": "not disclosed",
      "growth": 121,
      "growth_basis": "reported",
-     "revenue": "$7.4 billion",
      "note": "Quarter to 31 August 2026"
     },
     {
@@ -562,29 +586,53 @@
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "3,661 (USD millions)",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S11"
+     ],
+     "market": "Capacity suppliers renting compute",
+     "market_share": "not disclosed",
      "growth": 168.2,
-     "growth_basis": "reported",
-     "revenue": "3,661 (USD millions)"
+     "growth_basis": "reported"
     },
     {
      "company": "Nebius",
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "980.8 (USD millions)",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S12"
+     ],
+     "market": "Capacity suppliers renting compute",
+     "market_share": "not disclosed",
      "growth": 571,
-     "growth_basis": "reported",
-     "revenue": "980.8 (USD millions)"
+     "growth_basis": "reported"
     },
     {
      "company": "Amazon",
      "segment": "AWS",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$46.0 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S14"
+     ],
+     "market": "Capacity suppliers renting compute",
+     "market_share": "not disclosed",
      "growth": 39,
-     "growth_basis": "reported",
-     "revenue": "$46.0 billion"
+     "growth_basis": "reported"
     }
-   ]
+   ],
+   "labels": {
+    "layers": {
+     "passive": "Capacity suppliers renting compute",
+     "active_system": "Model and platform providers"
+    }
+   }
   },
   {
    "type": "signal_velocity",
@@ -746,13 +794,37 @@
   ]
  },
  "unit_economics": {
+  "audited_statements": false,
   "metrics": [
    {
     "key": "incremental_margin",
     "label": "Incremental adjusted operating margin, second to third quarter 2026",
     "value": "-25.8%",
     "kind": "derived",
-    "formula": "(1.09 x 10 - 1.50 x 6.7) / (10 - 6.7): change in adjusted operating loss over change in revenue, $ billions, losses implied by the reported margins",
+    "formula": "-(1.09 x 10 - 1.50 x 6.7) / (10 - 6.7): change in adjusted operating loss over change in revenue, $ billions, losses implied by the reported margins",
+    "cites": [
+     "S17"
+    ]
+   },
+   {
+    "key": "capex_to_sales",
+    "label": "Capital spending to sales",
+    "value": "Not disclosed",
+    "kind": "not_disclosed",
+    "formula": "",
+    "reason": "OpenAI is private and files no audited statements; it reports no capital spending, and partners build, lease and guarantee most of the capacity it uses.",
+    "cites": [
+     "S17",
+     "S7"
+    ]
+   },
+   {
+    "key": "incremental_roic",
+    "label": "Incremental return on capital",
+    "value": "Not disclosed",
+    "kind": "not_disclosed",
+    "formula": "",
+    "reason": "OpenAI discloses no invested capital or cost of capital, so a return on the capital behind its growth cannot be computed from public sources.",
     "cites": [
      "S17"
     ]
@@ -778,13 +850,14 @@
     ]
    },
    {
-    "key": "other",
-    "label": "Equity raised in the March 2026 round",
+    "key": "funding_runway",
+    "label": "Equity raised in the March 2026 round; the FT reports OpenAI's model shows it could be depleted in 2028",
     "value": "$122 billion",
     "kind": "reported",
     "formula": "",
     "cites": [
-     "S18"
+     "S18",
+     "S22"
     ]
    }
   ],
@@ -1075,7 +1148,7 @@
    "formula": "1.50 * 6.7",
    "inputs": [
     {
-     "value": "150%",
+     "value": "-150%",
      "source": "S17"
     },
     {
@@ -1089,7 +1162,7 @@
    "formula": "1.09 * 10",
    "inputs": [
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     },
     {
@@ -1100,10 +1173,10 @@
   },
   {
    "value": "-25.8%",
-   "formula": "(1.09 * 10 - 1.50 * 6.7) / (10 - 6.7)",
+   "formula": "(-1.09 * 10 + 1.50 * 6.7) / (10 - 6.7)",
    "inputs": [
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     },
     {
@@ -1111,7 +1184,7 @@
      "source": "S17"
     },
     {
-     "value": "150%",
+     "value": "-150%",
      "source": "S17"
     },
     {
@@ -1157,7 +1230,7 @@
      "source": "S17"
     },
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     }
    ]
@@ -1181,21 +1254,21 @@
      "source": "S17"
     },
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     }
    ]
   },
   {
    "value": "-132.2%",
-   "formula": "(10 * 2.09 - 10 * 0.9) / (10 * 0.9)",
+   "formula": "(10 * 0.9 - 10 * 2.09) / (10 * 0.9)",
    "inputs": [
     {
      "value": "$10 billion",
      "source": "S17"
     },
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     }
    ]
@@ -1219,21 +1292,21 @@
      "source": "S17"
     },
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     }
    ]
   },
   {
    "value": "-67.2%",
-   "formula": "(10 * 2.09 - 10 * 1.25) / (10 * 1.25)",
+   "formula": "(10 * 1.25 - 10 * 2.09) / (10 * 1.25)",
    "inputs": [
     {
      "value": "$10 billion",
      "source": "S17"
     },
     {
-     "value": "109%",
+     "value": "-109%",
      "source": "S17"
     }
    ]
@@ -1383,8 +1456,64 @@
      "source": "S8"
     }
    ]
+  },
+  {
+   "value": "-$10.05 billion",
+   "formula": "-1.50 * 6.7",
+   "inputs": [
+    {
+     "value": "-150%",
+     "source": "S17"
+    },
+    {
+     "value": "$6.7 billion",
+     "source": "S17"
+    }
+   ]
+  },
+  {
+   "value": "-$10.9 billion",
+   "formula": "-1.09 * 10",
+   "inputs": [
+    {
+     "value": "-109%",
+     "source": "S17"
+    },
+    {
+     "value": "$10 billion",
+     "source": "S17"
+    }
+   ]
+  },
+  {
+   "value": "-$11.9 billion",
+   "formula": "10 * 0.9 - 10 * 2.09",
+   "inputs": [
+    {
+     "value": "$10 billion",
+     "source": "S17"
+    },
+    {
+     "value": "-109%",
+     "source": "S17"
+    }
+   ]
+  },
+  {
+   "value": "-$8.4 billion",
+   "formula": "10 * 1.25 - 10 * 2.09",
+   "inputs": [
+    {
+     "value": "$10 billion",
+     "source": "S17"
+    },
+    {
+     "value": "-109%",
+     "source": "S17"
+    }
+   ]
   }
  ],
  "logo": null,
- "change_log": "v1, 2026-12-02: BL4-05 pilot (FDY-573), private-company run; template v2."
+ "change_log": "v1, 2026-12-02: BL4-05 pilot (FDY-573), private-company run; template v2. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one); derived formulas now carry the sign of losses and declines; private-company unit economics: capital intensity and incremental return marked not disclosed with reasons, funding line added. | Fact check, 2026-12-05: OpenAI's own revenue now cites the press report of its revenue (S17) rather than Microsoft's revenue from OpenAI, and the 77% run-rate growth no longer sits beside quarterly revenue; the funding line notes the FT report that the March money could be depleted in 2028"
 }

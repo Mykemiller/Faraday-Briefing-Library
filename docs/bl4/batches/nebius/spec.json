@@ -607,9 +607,9 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter. Layers: passive here means GPU clouds that rent dedicated accelerator capacity; active/system means full-stack hyperscale clouds. Growth is year over year in each company's reporting currency, as reported; segments and fiscal periods differ, so the comparison is not like for like.",
-   "method": "Reported growth throughout; none of these companies gives organic growth for the segment shown. CoreWeave growth is Faraday arithmetic on its reported revenue. Oracle's and Applied Digital's quarters end 31 August 2026.",
+   "title": "Comparatives by layer",
+   "caption": "Six comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "labels": {
     "layers": {
      "passive": "GPU clouds",
@@ -629,68 +629,110 @@
    "rows": [
     {
      "company": "Nebius",
+     "self": true,
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$980.8 million",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S1",
+      "S2"
+     ],
+     "market": "GPU clouds",
+     "market_share": "not disclosed",
      "growth": 571,
      "growth_basis": "reported",
-     "revenue": "$980.8 million",
      "note": "Includes approximately $325 million of non-recurring revenue"
     },
     {
      "company": "Applied Digital",
-     "segment": "Whole company",
+     "segment": "HPC Hosting",
      "layer": "passive",
      "currency": "USD",
-     "growth": 322,
-     "growth_basis": "reported",
-     "revenue": "$341.9 million",
-     "note": "Fiscal first quarter 2027"
+     "revenue": "$262.6 million",
+     "revenue_period": "Fiscal Q1 2027, quarter to 31 August 2026",
+     "revenue_cites": [
+      "S17"
+     ],
+     "market": "GPU clouds",
+     "market_share": "not disclosed",
+     "note": "Includes $183.5 million of tenant fit-out services and $65.8 million of base rent; rental operations began in fiscal 2026, so no year-over-year figure is given; whole-company revenue of $341.9 million grew 322%"
     },
     {
      "company": "CoreWeave",
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$3,661 million",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S12"
+     ],
+     "market": "GPU clouds",
+     "market_share": "not disclosed",
      "growth": 168.2,
-     "growth_basis": "reported",
-     "revenue": "$3,661 million"
+     "growth_basis": "reported"
     },
     {
      "company": "Oracle",
      "segment": "Cloud infrastructure",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$7.4 billion",
+     "revenue_period": "Fiscal Q1 2027",
+     "revenue_cites": [
+      "S16"
+     ],
+     "market": "Full-stack hyperscale clouds",
+     "market_share": "not disclosed",
      "growth": 121,
-     "growth_basis": "reported",
-     "revenue": "$7.4 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Alphabet",
      "segment": "Google Cloud",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$30.7 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S15"
+     ],
+     "market": "Full-stack hyperscale clouds",
+     "market_share": "not disclosed",
      "growth": 103,
-     "growth_basis": "reported",
-     "revenue": "$30.7 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Microsoft",
      "segment": "Azure",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$33.2 billion",
+     "revenue_period": "Fiscal Q1 2027, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S13"
+     ],
+     "market": "Full-stack hyperscale clouds",
+     "market_share": "not disclosed",
      "growth": 48,
-     "growth_basis": "reported",
-     "revenue": "$33.2 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Amazon",
      "segment": "AWS",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$46.0 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S14"
+     ],
+     "market": "Full-stack hyperscale clouds",
+     "market_share": "not disclosed",
      "growth": 39,
-     "growth_basis": "reported",
-     "revenue": "$46.0 billion"
+     "growth_basis": "reported"
     }
    ]
   },
@@ -1370,7 +1412,7 @@
   },
   {
    "value": "-89.1%",
-   "formula": "130.2 / 146.1",
+   "formula": "-130.2 / 146.1",
    "inputs": [
     {
      "value": "130.2",
@@ -1384,7 +1426,7 @@
   },
   {
    "value": "-30.2%",
-   "formula": "175.9 / 582.3",
+   "formula": "-175.9 / 582.3",
    "inputs": [
     {
      "value": "175.9",
@@ -1773,8 +1815,8 @@
    ]
   },
   {
-   "value": "$47.7 million",
-   "formula": "980.8 * 0.1 - 50.4",
+   "value": "-$47.7 million",
+   "formula": "50.4 - 980.8 * 0.1",
    "inputs": [
     {
      "value": "980.8",
@@ -1787,8 +1829,8 @@
    ]
   },
   {
-   "value": "5.4%",
-   "formula": "(980.8 * 0.1 - 50.4) / (980.8 * 0.9)",
+   "value": "-5.4%",
+   "formula": "(50.4 - 980.8 * 0.1) / (980.8 * 0.9)",
    "inputs": [
     {
      "value": "980.8",
@@ -2049,5 +2091,5 @@
    ]
   }
  ],
- "change_log": "v1, 2026-12-03: spec written from BL4 evidence pack d9c28d9c-c56a-410f-86da-d38e2970b064 and SEC EDGAR primary documents fetched 2026-12-02 and 2026-12-03."
+ "change_log": "v1, 2026-12-03: spec written from BL4 evidence pack d9c28d9c-c56a-410f-86da-d38e2970b064 and SEC EDGAR primary documents fetched 2026-12-02 and 2026-12-03. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one); derived formulas now carry the sign of losses and declines. | Fact check, 2026-12-05: Applied Digital's row now shows its HPC Hosting segment, $262.6 million, which is the business that sells into the layer; whole-company revenue and growth move to the note; Nebius's own row also cites S2, which gives the non-recurring revenue in its note"
 }

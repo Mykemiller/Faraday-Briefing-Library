@@ -28,9 +28,9 @@ cover (no "draft" wording, hidden in print). `--final` drops it; use it only aft
    evidence cut-off. The logo container `#cover-logo` is rendered `hidden` and empty when `logo` is
    null; a `data:image/` logo is rendered as an `<img>` server-side. No placeholder text anywhere.
 2. **Lead.** Kicker, thesis, byline with source counts. **Tiles** (four).
-3. **Sections**, numbered 01…n with forest-over-gold double rules. A section with an **empty
-   `kicker`** is a continuation: it renders as an unnumbered `<h3>` sub-heading inside the previous
-   section (no rule, no number). This is how the template's sub-headings ("Where Corning plays",
+3. **Sections**, numbered 01…n with forest-over-gold double rules. A continuation section has a
+   heading and an empty `kicker`: it renders as an unnumbered `<h3>` sub-heading (the heading) inside the
+   previous section (no rule, no number). The heading is never empty; the schema requires it (P11, 5 Dec 2026). This is how the template's sub-headings ("Where Corning plays",
    "Against the peer set") are expressed in a spec.
 4. **Figures** follow the section they belong to (see placement below), numbered in page order.
 5. **Unit economics.** The section whose heading contains "unit economics" (or, if none, a generated
@@ -75,8 +75,8 @@ data table prints them exactly as written, which is what G1 checks. `peers`, `si
 | `financials` | `period, sales, net_income` | $ millions or money strings. Net income inside the sales bar on one axis; margin printed under each period and in the table. |
 | `unit_economics_bridge` | `panel` (`margin` \| `capital` \| `absorption`), `label`, `kind`; `margin`: `value` (%); `capital`: `value` (money), `role` (`capex` or funding); `absorption`: `sales, net_income, margin` | Three panels: margin bars (base vs increment); capex bar against the stacked funding (label: `labels.funding`), labelled with funding ÷ capex; absorption bars = the figure's `absorption` rows (e.g. the reported actual) followed by `unit_economics.absorption`. Estimates are amber and dashed. The `.ue` metrics table sits under the chart. |
 | `where_they_play` | `area, role, label, note` | Isometric campus. `role` `plays` (gold, numbered) or `adjacent` (grey, lettered). Areas: `rack_row`, `indoor_trunks`, `meet_me`, `campus_backbone`, `carrier_longhaul`, `compute`, `main_distribution`, `storage`, `power_train`, `cooling`, `building_shell`. Numbered key under the drawing. |
-| `profit_pool` | `layer, item, value, unit, kind, cpo_effect` | Left: `reported` rows whose `unit` is a currency code, bars by layer (passive gold, active/system green, compute grey). Right: the largest group of rows sharing a non-currency count unit (e.g. `fibers`), as bars labelled with the value as written. Every other row is a static cell with its kind badge; a row of kind `unsized` is a **dashed empty cell** reading "Not sized" with its `value` text as the note (and a dashed box in the chart). `cpo_effect` texts are listed under the chart and in the table. |
-| `peers` | `company, layer, currency, growth, growth_basis`, optional `segment, revenue, note` | Grouped by layer (Passive, then Active / system), sorted by `growth` within each. A dashed **median per layer** of `growth` (organic where `growth_basis` is `organic`), also printed under the chart. Where the basis is organic and the note carries "NN% reported", the bar is the reported growth with an **organic tick**; revenue is printed with its currency code, never converted. The company's own row (first word of the title) is gold. |
+| `profit_pool` | `layer, item, value, unit, kind, shift_effect` (`cpo_effect` is the stored alias) | Left: `reported` rows whose `unit` is a currency code, bars by layer (passive gold, active/system green, compute grey; free layer labels take gold, green, then grey in layer order). Right: the largest group of rows sharing a non-currency count unit (e.g. `fibers`), as bars labelled with the value as written. Every other row is a static cell with its kind badge; a row of kind `unsized` is a **dashed empty cell** reading "Not sized" with its `value` text as the note (and a dashed box in the chart). `shift_effect` texts are listed under the chart and in the table. |
+| `peers` | `company, layer, currency, revenue, revenue_period, revenue_cites, market, market_share`, optional `self, segment, share_period, share_cites, growth, growth_basis, note` (5 Dec 2026 contract) | 3 to 6 comparatives chosen for fit plus an optional self row. Grouped by layer (a free label; passive and active/system first), self row first, then by share. The **bar is the market share** in the market named, labelled with the share and its period; a share of "not disclosed" is a **dashed empty bar** reading "Share not disclosed". The right column prints revenue with its currency code (never converted) and the revenue period under it. The `self: true` row (else the first word of the title) is gold. Legend: subject, peers, share not disclosed, and the line "Bar: market share in the market named, for the period given · Right: revenue, latest reported quarter of the segment, reporting currency, not converted". The data table adds Market, Market share, Share period, Revenue period and the row cites; Growth columns appear only when a row has growth. A peers figure with no `market_share` on any row (specs before 5 Dec 2026) still draws the old growth bars with layer medians. |
 | `signal_velocity` | `month, raw, weighted, by_theme{operating, market, other}`, optional `event` | Two lines: operating (green) and market commentary (amber), weighted. Raw counts, the weighted total and "other" go in the table only. The figure's `method` (the weights) is printed in the caption. |
 
 Every figure's caption reads "Sources: …" followed by "Method: …" when the figure has a `method`.
@@ -90,8 +90,8 @@ client on each figure as `data-labels`, so the static HTML and the SVG use the s
 
 | Key | Used in | Default |
 |---|---|---|
-| `layers.passive` / `layers.active_system` / `layers.compute` | peers group headings, profit pool tooltips | `Passive layer` / `Active / system layer` / `Compute` |
-| `shift` | profit pool: table header "`<shift>` effect", cell and key prefixes "`<shift>:`", tooltips (it names what `cpo_effect` describes) | `Architecture shift` |
+| `layers.<label>` | peers group headings, profit pool legend and tooltips; any layer label may be a key (P1) | `Passive layer` / `Active / system layer` / `Compute` for the stored keys; other labels show themselves |
+| `shift` | profit pool: table header "`<shift>` effect", cell and key prefixes "`<shift>:`", tooltips (it names what `shift_effect` describes) | `Architecture shift` |
 | `funding` | unit_economics_bridge: label under the funding bar | `Funding` |
 | `capital_head` | unit_economics_bridge: capital panel heading | `Capital: capex vs funding` |
 | `absorption_head` | unit_economics_bridge: absorption panel heading | `Absorption: margin if demand lags` |
@@ -111,6 +111,8 @@ Other spec-driven text rules:
 - **Per-unit values** keep their scale words (`thousand`/`million`/`billion`/`trillion`, `k`/`m`/`mn`/`bn`/`b`/`t`/`tn`):
   `"~1 million (company est.)"` plots as 1,000,000 and its bar is labelled `~1 million` (the value as
   written, minus a trailing parenthetical).
+- **Unit economics:** a metric of kind `not_disclosed` (P2, private companies) shows a "Not disclosed" badge and its
+  `reason` in the "How it is worked out" column.
 - The financials axis widens its left margin to fit its longest tick label (e.g. `100,000`).
 
 ## Storage

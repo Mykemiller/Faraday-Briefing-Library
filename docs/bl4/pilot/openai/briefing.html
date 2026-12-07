@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI: the demand that partners are financing · Faraday Briefing Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Faraday Brand Bible 5.0 locked palette. Layout: one reading column (68ch) with figures breaking wider; forest masthead framed by gold rules. Single light theme by choice. */
+  --forest:#1C3424; --forest-mid:#244228; --forest-light:#325638;
+  --gold:#C4922A; --gold-light:#DAB050;
+  --surface:#F8F5F0; --cream:#EEE6DA;
+  --ink:#141210; --ink-2:#4A4740; --sage:#5E7A5C; --rule:#B2A898; --hair:#DDD5C8;
+  --amber:#B8710A;
+  --series-a:#2A7A50; --series-b:#C4922A;
+  --serif:"Newsreader","Tiempos Headline","Freight Display",Georgia,serif;
+  --sans:"Inter","Söhne",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--forest-light);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.cover{background:var(--forest);color:var(--surface);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);min-height:100vh;display:flex}
+.cover-in{max-width:1000px;width:100%;margin:0 auto;padding:30px 20px 34px;display:grid;grid-template-rows:auto 1fr auto;gap:40px}
+.cover-top{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(218,176,80,.45);padding-bottom:14px}
+.cover-top .wordmark{font-size:26px}
+.cover-top .lib{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.cover-main{display:grid;grid-template-columns:1fr;gap:56px;align-content:center}
+.cover h1{color:var(--surface);font-size:clamp(36px,6vw,62px);margin:10px 0 16px}
+.cover .ctype{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D6C7;margin:0}
+.cover .punch{font:500 24px/1.4 var(--serif);color:#F3EEDF;margin:0;max-width:40ch;border-left:3px solid var(--gold);padding-left:16px}
+.cover .punch b{color:var(--gold-light);font-weight:600}
+.logo-slot{width:3.5in;height:1.75in;max-width:100%;display:grid;place-items:center start}
+.logo-slot[hidden]{display:none}
+.logo-slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cover-foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid rgba(218,176,80,.45);padding-top:14px;font:500 12.5px/1.5 var(--mono);letter-spacing:.05em;color:#C9D6C7}
+.cover-foot b{color:var(--surface);font-weight:500}
+@media (max-width:640px){.cover-main{grid-template-columns:1fr}.cover-in{gap:36px}}
+@media print{.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh;break-after:page}}
+.mast{background:var(--forest);color:var(--surface);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.mast-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wordmark{font:600 22px/1 var(--serif);letter-spacing:.14em}
+.wordmark span{color:var(--gold-light)}
+.mast-meta{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#C9D6C7}
+
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.col{max-width:68ch}
+header.lead{padding:44px 0 8px}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.08 var(--serif);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font:400 21px/1.5 var(--serif);margin:0 0 18px;max-width:62ch}
+.byline{font:400 13px/1.5 var(--sans);color:var(--ink-2);margin:0}
+.dbl{height:6px;border-top:2px solid var(--forest);border-bottom:2px solid var(--gold);margin:44px 0 30px}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2 .n{font:500 12px/1 var(--mono);color:var(--sage);letter-spacing:.08em;display:block;margin-bottom:10px;text-transform:uppercase}
+h3{font:600 15px/1.4 var(--sans);margin:26px 0 6px}
+p{margin:0 0 14px}
+sup.c{font:500 10.5px/1 var(--mono);vertical-align:super}
+sup.c a{text-decoration:none;color:var(--sage);padding:0 1px}
+.tier{font:500 10.5px/1 var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 5px;color:var(--ink-2);white-space:nowrap}
+.tier.v{border-color:var(--forest-light);color:var(--forest-light)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:30px 0 4px}
+.tile{background:var(--surface);padding:16px 16px 14px}
+.tile b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 13px/1.45 var(--sans);color:var(--ink-2);margin-top:6px}
+
+figure{margin:28px 0 30px;padding:20px 20px 14px;background:#FCFAF6;border:1px solid var(--hair);border-left:3px solid var(--forest)}
+.fig-head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.fig-head h3{margin:0;font:600 18px/1.3 var(--serif)}
+.fig-head p{margin:4px 0 0;font-size:13px;color:var(--ink-2);max-width:60ch}
+button.play{font:500 12px/1 var(--mono);letter-spacing:.04em;background:var(--forest);color:var(--surface);border:0;border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+button.play:hover{background:var(--forest-light)}
+.plot{overflow-x:auto}
+.plot svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--forest-light);font-weight:500}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+
+.take{background:var(--cream);padding:22px 24px;margin:8px 0 0;position:relative;border-left:4px solid var(--forest);box-shadow:inset 3px 0 0 var(--gold)}
+.take h2{font-size:22px;margin-bottom:8px}
+.take p{font:italic 400 19px/1.55 var(--serif);margin:0 0 12px;max-width:62ch}
+.take .basis{font:400 13px/1.5 var(--sans);font-style:normal;color:var(--ink-2);margin:0}
+
+.watch{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.watch li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.watch time,.watch .when{font:500 12.5px/1.5 var(--mono);color:var(--forest-light)}
+.watch b{font-weight:600}
+@media (max-width:560px){.watch li{grid-template-columns:1fr}}
+
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:14px 0 6px}
+.built div b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.built div span{font-size:12.5px;color:var(--ink-2)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;margin:12px 0 2px;font-size:13.5px}
+.key h4{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.key ol{list-style:none;margin:0;padding:0}
+.key li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--hair)}
+.key .tag{width:20px;height:20px;border-radius:50%;font:600 11px/20px var(--mono);text-align:center;margin-top:1px}
+.key .tag.c{background:var(--gold);color:var(--ink)}
+.key .tag.e{background:#C3C9BC;color:var(--ink)}
+.kind{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.kind.r{background:#E3EADF;color:var(--forest)}.kind.d{background:#F1E6CC;color:#6B4E10}.kind.e{background:#F3DDC7;color:#7A3E06}.kind.u{background:#E7E3DC;color:var(--ink-2)}
+.ue td:first-child{width:38%}
+.verdict{border-left:3px solid var(--gold);padding:10px 14px;background:#FCFAF6;margin:18px 0}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0 14px}
+.persona{background:var(--surface);border:1px solid var(--hair);border-top:3px solid var(--forest);padding:14px 16px}
+.persona h3{margin:0 0 6px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.persona p{font:400 15px/1.55 var(--sans);margin:0}
+footer{font-size:12.5px;color:var(--ink-2);margin-top:40px;border-top:1px solid var(--hair);padding-top:14px;max-width:80ch}
+
+#tip{position:fixed;pointer-events:none;background:var(--forest);color:var(--surface);font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:4px;max-width:280px;opacity:0;transition:opacity .12s;z-index:5}
+#tip b{font-weight:600}
+.hit{cursor:default}
+@media print{.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}button.play,#tip{display:none}figure{break-inside:avoid}}
+
+.logo-slot[hidden]{display:none}
+.cover .csub{font:400 15px/1.45 var(--sans);color:#C9D6C7;margin:0 0 18px;max-width:52ch}
+.signoff{background:var(--cream);border-bottom:1px solid var(--hair);font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.signoff div{max-width:1000px;margin:0 auto;padding:7px 20px}
+.profile .tiles{margin-top:22px}
+.thin{font:400 13px/1.5 var(--sans);color:var(--ink-2)}
+.fig-skip{font-size:13px;color:var(--ink-2);border:1px dashed var(--rule);padding:10px 12px;margin:20px 0}
+.medians{font:500 12px/1.5 var(--mono);color:var(--forest);margin:6px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.cell{border:1px solid var(--hair);background:var(--surface);padding:10px 12px;font-size:13px}
+.cell b{display:block;font:600 17px/1.25 var(--serif);margin:6px 0 2px}
+.cell span.it{display:block;color:var(--ink-2)}
+.cell span.cpo{display:block;margin-top:6px;font-size:12.5px}
+.cell.unsized{background:transparent;border:1.5px dashed var(--rule)}
+.cell.unsized b{color:var(--ink-2);font-style:italic}
+.cpo-key{font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.cpo-key li{padding:4px 0;border-top:1px solid var(--hair)}
+@media print{.profile main{padding-bottom:0}.signoff{display:none}}
+/* BL4-08: a Profile prints as a two-page teaser. The cover becomes a band instead of a full page, and the
+   body is set tighter. Standard-tier print is unchanged (every rule is scoped to .profile). */
+@media print{
+.profile .cover{min-height:0;break-after:auto}
+.profile .cover-in{gap:8px;padding:10px 20px 12px}
+.profile .cover-main{gap:8px}
+.profile .cover h1{font-size:26px;margin:2px 0 6px}
+.profile .cover .csub{font-size:12px;margin:0 0 6px}
+.profile .punch{font-size:13.5px;line-height:1.35;padding-left:12px}
+.profile main{zoom:.7}
+.profile .lead{padding:16px 0 4px}
+.profile .tiles{margin:12px 0 2px}
+.profile .dbl{margin:16px 0 12px}
+.profile figure{margin:12px 0;padding:12px 14px 8px}
+.profile .plot svg{min-width:0;width:78%;margin:0 auto}
+.profile figure details{display:none}
+.profile #sources th,.profile #sources td{padding:3px 8px 3px 0;line-height:1.35}
+}
+</style>
+</head>
+<body class="standard">
+
+<section class="cover" aria-label="Cover">
+ <div class="cover-in">
+  <div class="cover-top"><div class="wordmark"><span>F</span>ARADAY</div><div class="lib">Briefing Library</div></div>
+  <div class="cover-main">
+   <div>
+    <p class="ctype">Company Briefing · Standard tier</p>
+    <h1>OpenAI: the demand that partners are financing</h1>
+    <p class="csub">The largest buyer of AI capacity, growing again, still loss-making and still private</p>
+    <p class="punch">Suppliers are financing OpenAI&#39;s capacity on the strength of its demand, not its profits; until it publishes audited numbers, every backlog tied to it carries a private company&#39;s credit risk.</p>
+   </div>
+   <div class="logo-slot" id="cover-logo" hidden></div>
+  </div>
+  <div class="cover-foot"><span><b>2 December 2026</b></span><span>Faraday Intelligence, LLC</span><span>Evidence cut-off 2026-12-02</span></div>
+ </div>
+</section>
+<div class="signoff"><div>Not yet signed off · not for distribution</div></div>
+<main>
+
+<header class="lead col">
+  <p class="kicker">Company Briefing · OpenAI</p>
+  <p class="thesis">OpenAI has become the largest single buyer of AI data center capacity without owning most of what it uses: partners build, lease and even guarantee the campuses, while OpenAI supplies the demand. Revenue is now growing fast again, but the third quarter still lost more than a dollar for every dollar sold, so the durability of every supplier&#39;s backlog rests on a private company&#39;s ability to keep raising capital.</p>
+  <p class="byline">Faraday Intelligence · Evidence cut-off 2026-12-02 · 24 sources: 15 primary, 9 secondary · Estimates are labelled</p>
+</header>
+
+<section class="tiles" aria-label="At a glance">
+  <div class="tile"><b>$10 billion</b><span>Third-quarter 2026 revenue, the first quarter above that level, as reported by Bloomberg <sup class="c"><a href="#s17">S17</a></sup></span></div>
+  <div class="tile"><b>-109%</b><span>Adjusted operating margin, third quarter 2026, as reported; -150% in the second quarter <sup class="c"><a href="#s17">S17</a></sup></span></div>
+  <div class="tile"><b>up to $105 billion</b><span>NVIDIA&#39;s maximum guarantee on OpenAI&#39;s Ohio leases, a ceiling that builds as buildings open <sup class="c"><a href="#s7">S7</a></sup></span></div>
+  <div class="tile"><b>$856 billion</b><span>Compute and infrastructure spending OpenAI projects for 2026 to 2030, as reported <sup class="c"><a href="#s22">S22</a></sup></span></div>
+</section>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">01 · The order book: capacity OpenAI has signed for</span>OpenAI buys capacity years ahead, and partners carry much of the balance sheet.</h2>
+  <p>OpenAI does not publish an order book, so the record comes from its counterparties. The largest disclosed commitment sits in Ohio. NVIDIA has entered into residual value guaranties with SB Energy covering leases for approximately 4.25 gigawatts of IT load at the PORTS-Pike campus, where an affiliate of OpenAI will be the tenant. SB Energy will build, own and operate the data center under a 20-year lease to OpenAI, and OpenAI will be the customer for the full 8 IT-GW the site is planned to reach. <sup class="c"><a href="#s6">S6</a> <a href="#s8">S8</a></sup></p>
+  <p>The structure matters more than the size. NVIDIA&#39;s exposure builds as each building is completed and ready for service, up to a maximum of $105 billion, and then declines over each 20-year lease term as OpenAI makes lease payments. The first guarantee is expected to take effect in NVIDIA&#39;s fiscal 2029, and NVIDIA has made no payments so far. NVIDIA pays only if OpenAI becomes insolvent or fails to pay, and OpenAI has agreed to reimburse it. The $105 billion is a ceiling on credit support, not a purchase floor, and it works out to about $24.7 billion of guarantee per gigawatt at full build. <sup class="c"><a href="#s6">S6</a> <a href="#s7">S7</a></sup></p>
+  <p>OpenAI is also contracting power directly. For Project Camellia in Effingham County, Georgia, it is contracting with Georgia Power for 3.2 gigawatts, delivered in phases between 2028 and 2032, and says it will pay the full cost of the infrastructure and electric service so that existing ratepayers do not. Together with the Ohio campus, that is 11.2 gigawatts of named sites, before any capacity held through cloud providers. <sup class="c"><a href="#s2">S2</a> <a href="#s8">S8</a></sup></p>
+  <p>The chip layer shows the same pattern of long commitments. Cerebras disclosed a multi-year deal with OpenAI valued at more than $20 billion for 750 megawatts of inference compute over the next several years, about $26.7 million per megawatt on the disclosed floor, and noted a $1 billion working capital loan from OpenAI in January. OpenAI and Broadcom have unveiled Jalapeño, OpenAI&#39;s first inference processor, which they say will be deployed at gigawatt scale over multiple generations. No price or volume has been published for it. <sup class="c"><a href="#s9">S9</a> <a href="#s3">S3</a></sup></p>
+  <p>The cloud contracts complete the picture. TechCrunch reports that OpenAI committed to buy an additional $250 billion of Azure services under its October 2025 agreement with Microsoft, and OpenAI announced an expanded partnership with AWS on the first day of December. Amazon lists OpenAI among the new AWS agreements signed in its third quarter. None of these agreements publishes a minimum annual purchase, so every headline value here should be read as a ceiling or a framework rather than contracted revenue. <sup class="c"><a href="#s21">S21</a> <a href="#s4">S4</a> <a href="#s14">S14</a></sup></p>
+</section>
+<figure id="fig-0" data-fig-index="0" data-fig-type="agreements_timeline" data-self="OpenAI" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 1. Capacity and supply commitments tied to OpenAI</h3>
+    <p>Each row starts at the announcement. Values are ceilings or frameworks: no agreement here publishes a minimum annual purchase. Solid bars show a disclosed term.</p></div>
+    <button class="play" type="button" data-fig="0">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Customer agreement</span><span><i style="background:var(--series-b)"></i>Company's own capital</span><span><i style="background:linear-gradient(90deg,var(--series-a),transparent)"></i>Term not disclosed</span></div>
+  <div class="plot" id="plot-0"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Counterparty</th><th>Announced</th><th>Headline value</th><th>Term start</th><th>Term end</th><th>Note</th></tr></thead><tbody><tr><td>Microsoft (Azure)</td><td>2025-10</td><td>$250 billion of Azure services (as reported)</td><td></td><td></td><td>Additional commitment in the October 2025 agreement; reported by TechCrunch</td></tr><tr><td>Cerebras</td><td>2026-Q1</td><td>more than $20 billion</td><td></td><td></td><td>750 megawatts of inference compute over the next several years</td></tr><tr><td>Broadcom</td><td>2026-06</td><td>not disclosed</td><td></td><td></td><td>Jalapeño inference chip, to be deployed at gigawatt scale over multiple generations</td></tr><tr><td>Georgia Power</td><td>2026-07</td><td>3.2 GW of power</td><td>2028</td><td>2032</td><td>Project Camellia, Effingham County; OpenAI pays the full infrastructure cost</td></tr><tr><td>NVIDIA and SB Energy</td><td>2026-08</td><td>up to $105 billion guarantee</td><td>2028</td><td></td><td>4.25 GW at PORTS-Pike, Ohio, under 20-year leases; first guarantee expected in NVIDIA fiscal 2029</td></tr><tr><td>AWS</td><td>2026-12</td><td>not disclosed</td><td></td><td></td><td>Expanded partnership; up to $25 million in OpenAI-funded AWS credits</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S2, S3, S4, S6, S7, S8, S9, S21.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">02 · The numbers</span>Growth reaccelerated in the third quarter; the loss narrowed as a share of sales but not in dollars.</h2>
+  <p>OpenAI is private and publishes no audited results. What is known comes from investor materials reported by named publishers, and every figure in this section carries that caveat. Bloomberg, as reported by TechCrunch, put third-quarter revenue above $10 billion for the first time, against $6.7 billion in the second quarter and $5.7 billion in the first. That is 49.3% growth quarter on quarter after 17.5% in the quarter before, a clear reacceleration. <sup class="c"><a href="#s17">S17</a></sup></p>
+  <p>The same report gives the adjusted operating margin as -150% in the second quarter and -109% in the third. Applied to revenue, that implies an adjusted operating loss of about $10.05 billion in the second quarter and about $10.9 billion in the third. The margin improved, but the dollar loss grew. SiliconANGLE separately reported a second-quarter operating loss of $12.3 billion, a different basis from the adjusted figure, which shows how much the definition matters when the company does not publish its own. <sup class="c"><a href="#s17">S17</a> <a href="#s23">S23</a></sup></p>
+  <p>Run-rate figures need the same care. The Financial Times reported that OpenAI told investors its annualized revenue was approaching $50 billion, far below the $68 billion figure that had circulated two months earlier. The higher figure included gross revenue from partners to compare with Anthropic; the lower one is net. OpenAI also cited 77% growth in its annual run rate during the third quarter and 107% growth for its enterprise business. Third-quarter revenue alone annualizes to $40 billion, so the $50 billion run rate assumes the exit pace of the quarter, not its average. <sup class="c"><a href="#s19">S19</a> <a href="#s17">S17</a></sup></p>
+  <p>Other lines are growing too. OpenAI says ChatGPT reaches 1.2 billion people each week, and SiliconANGLE reports that the new advertising business crossed a $1 billion annualized run rate within its first months, against a target of $2.5 billion by the end of the year. Advertising is still a small part of revenue; the growth case rests on subscriptions, enterprise and the developer platform. <sup class="c"><a href="#s1">S1</a> <a href="#s23">S23</a></sup></p>
+</section>
+<figure id="fig-1" data-fig-index="1" data-fig-type="financials" data-self="OpenAI" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 2. OpenAI quarterly revenue and adjusted operating result, as reported by the press</h3>
+    <p>USD. Revenue as reported by Bloomberg via TechCrunch; OpenAI publishes no audited results. The second figure is the adjusted operating result implied by the reported margins (Faraday arithmetic), not net income, which is not disclosed. First-quarter margin was not reported.</p></div>
+    <button class="play" type="button" data-fig="1">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Net sales</span><span><i style="background:var(--series-b)"></i>Net income</span></div>
+  <div class="plot" id="plot-1"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Period</th><th class="num">Net sales</th><th class="num">Net income</th><th class="num">Net income margin</th></tr></thead><tbody><tr><td>Q1 2026</td><td class="num">$5.7 billion</td><td class="num"></td><td class="num"></td></tr><tr><td>Q2 2026</td><td class="num">$6.7 billion</td><td class="num">-$10.05 billion</td><td class="num">150.0%</td></tr><tr><td>Q3 2026</td><td class="num">$10 billion</td><td class="num">-$10.9 billion</td><td class="num">109.0%</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S17.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">03 · Unit economics: what can and cannot be measured</span>The increment is still loss-making, and the capital side of the equation is not disclosed.</h2>
+  <p>The one incremental measure the reported figures support is margin. Between the second and third quarters revenue rose by $3.3 billion while the adjusted operating loss grew from about $10.05 billion to about $10.9 billion, an incremental adjusted operating margin of -25.8%. Each extra dollar of revenue still came with more than a dollar of extra cost, though far less than the base business, which ran at -150% in the second quarter. <sup class="c"><a href="#s17">S17</a></sup></p>
+  <p>Capital intensity cannot be measured in the usual way. OpenAI does not report capital spending, and most of its capacity is leased from partners or bought as cloud services, so its costs sit in operating expense rather than on its own balance sheet. The nearest available ratio is the company&#39;s own projection: about $856 billion of compute and infrastructure spending against $840 billion of revenue from 2026 to 2030, or 101.9% of revenue on the same cumulative basis. That is a projection reported by the Financial Times, not a measured ratio, and it includes leased capacity. <sup class="c"><a href="#s22">S22</a></sup></p>
+  <p>An incremental return on capital cannot be computed at all. There is no invested capital figure, no cash flow statement and no cost of capital in any source. The proxies point the same way: the company projects cumulative negative free cash flow of $278 billion from 2026 to 2030, an improvement on the $305 billion projected in May, and it raised $122 billion in its March round. Faraday makes no accretion claim, and the metrics table leaves capital spending to sales and incremental return on capital empty rather than fill them with a proxy. <sup class="c"><a href="#s22">S22</a> <a href="#s18">S18</a></sup></p>
+  <p>Fixed-cost absorption gives a sense of operating leverage. Third-quarter revenue of $10 billion and an adjusted operating loss of about $10.9 billion imply an adjusted cost base of about $20.9 billion. If those costs were held flat, a fall of one tenth in revenue would widen the loss to about $11.9 billion, a margin of about -132.2%, while a rise of one quarter would narrow it to about $8.4 billion, a margin of about -67.2%. These are estimates under a stated assumption, not forecasts; the real cost base moves with capacity. <sup class="c"><a href="#s17">S17</a></sup></p>
+</section>
+<figure id="fig-2" data-fig-index="2" data-fig-type="unit_economics_bridge" data-self="OpenAI" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 3. Unit economics: margin on the increment, projected spend and absorption</h3>
+    <p>Left: adjusted operating margin, second and third quarters, and on the increment. Centre: projected compute and infrastructure spend against NVIDIA&#39;s maximum lease guarantee; not capital spending. Right: adjusted operating result if costs stay flat and revenue moves.</p></div>
+    <button class="play" type="button" data-fig="2">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Reported</span><span><i style="background:var(--series-b)"></i>Derived</span><span><i style="background:var(--amber);outline:1px dashed var(--ink-2)"></i>Estimate</span></div>
+  <div class="plot" id="plot-2"></div>
+  <div class="tw"><table class="ue" id="ueTable">
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>How it is worked out</th><th>Kind</th></tr></thead>
+    <tbody>
+    <tr><td>Incremental adjusted operating margin, second to third quarter 2026 <sup class="c"><a href="#s17">S17</a></sup></td><td class="num">-25.8%</td><td>-(1.09 x 10 - 1.50 x 6.7) / (10 - 6.7): change in adjusted operating loss over change in revenue, $ billions, losses implied by the reported margins</td><td><span class="kind d">Derived</span></td></tr>
+    <tr><td>Capital spending to sales <sup class="c"><a href="#s17">S17</a> <a href="#s7">S7</a></sup></td><td class="num">Not disclosed</td><td>OpenAI is private and files no audited statements; it reports no capital spending, and partners build, lease and guarantee most of the capacity it uses.</td><td><span class="kind u">Not disclosed</span></td></tr>
+    <tr><td>Incremental return on capital <sup class="c"><a href="#s17">S17</a></sup></td><td class="num">Not disclosed</td><td>OpenAI discloses no invested capital or cost of capital, so a return on the capital behind its growth cannot be computed from public sources.</td><td><span class="kind u">Not disclosed</span></td></tr>
+    <tr><td>Projected compute and infrastructure spend to projected revenue, 2026 to 2030 cumulative (not capital spending) <sup class="c"><a href="#s22">S22</a></sup></td><td class="num">101.9% (est.)</td><td>856 / 840, company projection as reported; includes leased capacity</td><td><span class="kind e">Estimate</span></td></tr>
+    <tr><td>Partner credit support for OpenAI&#39;s leased capacity: NVIDIA guarantees, maximum <sup class="c"><a href="#s7">S7</a></sup></td><td class="num">up to $105 billion</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    <tr><td>Equity raised in the March 2026 round; the FT reports OpenAI&#39;s model shows it could be depleted in 2028 <sup class="c"><a href="#s18">S18</a> <a href="#s22">S22</a></sup></td><td class="num">$122 billion</td><td>As reported</td><td><span class="kind r">Reported</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Panel</th><th>Item</th><th class="num">Value</th><th class="num">Net sales</th><th class="num">Net income</th><th>Kind</th></tr></thead><tbody><tr><td>Margin</td><td>Q2 2026, adjusted</td><td class="num">-150%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Margin</td><td>Q3 2026, adjusted</td><td class="num">-109%</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Margin</td><td>Increment, Q2 to Q3</td><td class="num">-25.8%</td><td class="num"></td><td class="num"></td><td><span class="kind d">Derived</span></td></tr><tr><td>Capital</td><td>Projected compute and infrastructure spend, 2026 to 2030 (company est.)</td><td class="num">$856 billion</td><td class="num"></td><td class="num"></td><td><span class="kind e">Estimate</span></td></tr><tr><td>Capital</td><td>NVIDIA lease guarantees, maximum</td><td class="num">$105 billion</td><td class="num"></td><td class="num"></td><td><span class="kind r">Reported</span></td></tr><tr><td>Absorption</td><td>Q3 2026, implied</td><td class="num">-109%</td><td class="num">$10 billion</td><td class="num">-$10.9 billion</td><td><span class="kind d">Derived</span></td></tr><tr><td>Absorption</td><td>Revenue -10% against the third-quarter 2026 level, adjusted costs held flat</td><td class="num">-132.2% (est.)</td><td class="num">$9 billion</td><td class="num">-$11.9 billion</td><td><span class="kind e">Estimate</span></td></tr><tr><td>Absorption</td><td>Revenue +25% against the third-quarter 2026 level, adjusted costs held flat</td><td class="num">-67.2% (est.)</td><td class="num">$12.5 billion</td><td class="num">-$8.4 billion</td><td><span class="kind e">Estimate</span></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S17, S22, S7.</figcaption>
+</figure>
+<section class="col">
+  <p class="verdict"><b>Public sources cannot show whether OpenAI&#39;s build is value-accretive.</b> The increment is still loss-making at -25.8%, the company&#39;s own projection has compute and infrastructure spending at 101.9% of revenue through 2030, and OpenAI discloses no capital spending, invested capital or cost of capital, so capital intensity and incremental return on capital are left unmeasured rather than estimated. What would prove it is an audited income statement and cash flow statement, which the planned listing would provide, showing the incremental margin turning positive while partners&#39; guarantees stay undrawn. <sup class="c"><a href="#s17">S17</a> <a href="#s22">S22</a> <a href="#s7">S7</a> <a href="#s18">S18</a></sup></p>
+</section>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">04 · Capacity and the value chain</span>OpenAI sits at the top of the stack and pushes the capital down to its partners.</h2>
+  <p>OpenAI&#39;s place in the data center is unusual for a buyer of its size. It designs an inference chip with Broadcom, buys systems from NVIDIA and Cerebras, contracts power in its own name in Georgia and specifies the cooling, committing to a closed-loop water system at Project Camellia. But the land, shell and long-lived assets at the Ohio campus belong to SB Energy, with NVIDIA standing behind the leases, and much of the rest of its compute arrives as cloud services from Microsoft, Oracle, AWS and CoreWeave. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s8">S8</a> <a href="#s9">S9</a> <a href="#s14">S14</a></sup></p>
+  <p>The wallet follows the same split. Microsoft recorded $10.0 billion of revenue from commercial arrangements with OpenAI in its quarter to 30 September 2026, inclusive of revenue-sharing payments, and its receivables from OpenAI rose from $6.0 billion to $7.2 billion over the quarter, an increase of $1.2 billion. Microsoft&#39;s revenue from OpenAI was about 100% of the revenue OpenAI itself is reported to have earned in the same quarter. The two figures are on different bases, Azure compute and revenue sharing on one side and net revenue on the other, but the comparison shows how much of OpenAI&#39;s sales flow straight back to its suppliers. <sup class="c"><a href="#s5">S5</a> <a href="#s17">S17</a></sup></p>
+</section>
+<figure id="fig-4" data-fig-index="4" data-fig-type="profit_pool" data-self="OpenAI" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}' data-pool-left="0,1,2,3,4,5" data-pool-right="">
+  <div class="fig-head">
+    <div><h3>Figure 4. Where the dollars tied to OpenAI sit, and what custom silicon does to them</h3>
+    <p>USD, latest disclosed figures; not a market size and not additive. In this briefing the passive layer is the capacity suppliers that lease compute to OpenAI, active/system is OpenAI&#39;s own platform and compute is the chip layer. Oracle&#39;s and CoreWeave&#39;s backlogs cover all customers. Margin per gigawatt is not sized: no source gives OpenAI&#39;s revenue or cost per gigawatt.</p></div>
+    <button class="play" type="button" data-fig="4">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>Passive layer</span><span><i style="background:var(--series-a)"></i>Active / system layer</span><span><i style="background:#C3C9BC"></i>Compute</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Not sized</span></div>
+  <div class="plot" id="plot-4"></div>
+  <div class="cells"><div class="cell"><span class="kind e">Company estimate</span><b>$856 billion (company est., as reported)</b><span class="it">OpenAI projected compute and infrastructure spend, 2026 to 2030 · Active / system</span></div><div class="cell unsized"><span class="kind u">Not sized</span><b>Not sized</b><span class="it">OpenAI margin per gigawatt: no source gives revenue or cost per gigawatt</span></div></div><ul class="cpo-key"><li><b>Cerebras inference deal, 750 megawatts.</b> Architecture shift: Specialist and custom inference silicon (Cerebras, Broadcom-built Jalapeño) takes part of the accelerator dollar from merchant GPUs</li><li><b>OpenAI revenue, third quarter 2026.</b> Architecture shift: If Jalapeño&#39;s performance per watt holds, OpenAI&#39;s cost per token served falls; no cost figure is published</li></ul>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Item</th><th class="num">Value</th><th>Unit</th><th>Kind</th><th>Architecture shift effect</th></tr></thead><tbody><tr><td>Passive</td><td>Microsoft revenue from OpenAI, quarter to 30 September 2026</td><td class="num">$ 10.0 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>Oracle remaining performance obligations, all customers</td><td class="num">$664 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Passive</td><td>CoreWeave revenue backlog, all customers</td><td class="num">$132.5 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Compute</td><td>Cerebras inference deal, 750 megawatts</td><td class="num">more than $20 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>Specialist and custom inference silicon (Cerebras, Broadcom-built Jalapeño) takes part of the accelerator dollar from merchant GPUs</td></tr><tr><td>Compute</td><td>NVIDIA guarantees on OpenAI&#39;s Ohio leases, maximum</td><td class="num">up to $105 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td></td></tr><tr><td>Active / system</td><td>OpenAI revenue, third quarter 2026</td><td class="num">$10 billion</td><td>USD</td><td><span class="kind r">Reported</span></td><td>If Jalapeño&#39;s performance per watt holds, OpenAI&#39;s cost per token served falls; no cost figure is published</td></tr><tr><td>Active / system</td><td>OpenAI projected compute and infrastructure spend, 2026 to 2030</td><td class="num">$856 billion (company est., as reported)</td><td>USD</td><td><span class="kind e">Company estimate</span></td><td></td></tr><tr><td>Active / system</td><td>OpenAI margin per gigawatt</td><td class="num">no source gives revenue or cost per gigawatt</td><td>USD per GW</td><td><span class="kind u">Not sized</span></td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S3, S5, S7, S9, S10, S11, S17, S22. Method: Reported values from each company&#39;s filing or release, except OpenAI revenue (Bloomberg via TechCrunch) and the spending projection (Financial Times via Tom&#39;s Hardware).</figcaption>
+</figure>
+<section class="col">
+  <h3>Where OpenAI plays</h3>
+  <p>On a campus, OpenAI plays in the compute rows, the power contract and the cooling design, and sits next to the shell and land, which partners build and own. The architecture shift that matters here is not optical: it is custom inference silicon. OpenAI and Broadcom say early testing shows Jalapeño delivering performance per watt substantially better than the current state of the art; if that holds, part of the accelerator dollar moves from merchant GPUs to chips OpenAI designs, and the power it has contracted serves more tokens. No cost or performance figure has been published yet. <sup class="c"><a href="#s2">S2</a> <a href="#s3">S3</a> <a href="#s8">S8</a></sup></p>
+</section>
+<figure id="fig-3" data-fig-index="3" data-fig-type="where_they_play" data-self="OpenAI" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 5. Where OpenAI plays on a data center campus</h3>
+    <p>OpenAI is the tenant and the demand: it plays in compute, power and cooling, while partners build and own the shell.</p></div>
+    <button class="play" type="button" data-fig="3">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>OpenAI plays here</span><span><i style="background:#C3C9BC"></i>Other vendors</span></div>
+  <div class="plot" id="plot-3"></div>
+  <div class="key"><div><h4>Where OpenAI plays</h4><ol><li><span class="tag c">1</span><span><b>Accelerators and AI systems.</b> Buys NVIDIA and Cerebras systems and designs its own inference chip, Jalapeño, with Broadcom.</span></li><li><span class="tag c">2</span><span><b>Power contract.</b> Contracting with Georgia Power for 3.2 gigawatts at Project Camellia, delivered in phases between 2028 and 2032.</span></li><li><span class="tag c">3</span><span><b>Cooling design.</b> Closed-loop water system committed at Project Camellia.</span></li></ol></div><div><h4>What sits around it</h4><ol><li><span class="tag e">A</span><span><b>Land, power and shell.</b> SB Energy builds, owns and operates PORTS-Pike under a 20-year lease to OpenAI.</span></li></ol></div></div>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Area</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>Accelerators and AI systems</td><td>plays</td><td>Buys NVIDIA and Cerebras systems and designs its own inference chip, Jalapeño, with Broadcom.</td></tr><tr><td>Power contract</td><td>plays</td><td>Contracting with Georgia Power for 3.2 gigawatts at Project Camellia, delivered in phases between 2028 and 2032.</td></tr><tr><td>Cooling design</td><td>plays</td><td>Closed-loop water system committed at Project Camellia.</td></tr><tr><td>Land, power and shell</td><td>adjacent</td><td>SB Energy builds, owns and operates PORTS-Pike under a 20-year lease to OpenAI.</td></tr></tbody></table></div></details>
+  <figcaption>Sources: S2, S3, S8, S9.</figcaption>
+</figure>
+<section class="col">
+  <h3>Against the peer set</h3>
+  <p>The peer set splits into two layers that are not substitutes. The capacity layer rents compute to model developers: Oracle&#39;s cloud infrastructure revenue grew 121% to $7.4 billion, CoreWeave&#39;s revenue grew 168.2% to $3,661 million, Nebius grew 571% and AWS grew 39% to $46.0 billion. Several of these backlogs lean on OpenAI: Oracle&#39;s remaining performance obligations reached $664 billion and CoreWeave&#39;s revenue backlog about $132.5 billion, and neither company splits them by customer. <sup class="c"><a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s12">S12</a> <a href="#s14">S14</a></sup></p>
+  <p>The model and platform layer is where OpenAI competes. Anthropic&#39;s IPO filing showed quarterly revenue up 1,127% year over year, and it reported third-quarter revenue of $17 billion, ahead of OpenAI&#39;s $10 billion; Google Cloud grew 103% to $30.7 billion. OpenAI&#39;s 77% run-rate growth is the slowest in this layer on the reported numbers. The bases differ: Anthropic counts sales made by its cloud partners and OpenAI does not, so the gap in revenue is smaller than the headline numbers suggest, but the gap in growth is not explained by accounting alone. <sup class="c"><a href="#s24">S24</a> <a href="#s17">S17</a> <a href="#s13">S13</a> <a href="#s19">S19</a></sup></p>
+</section>
+<figure id="fig-5" data-fig-index="5" data-fig-type="peers" data-self="OpenAI" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Capacity suppliers renting compute&quot;,&quot;active_system&quot;:&quot;Model and platform providers&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 6. Comparatives by layer</h3>
+    <p>Six comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company&#39;s reporting currency and not converted; market share is shown where a cited source gives it.</p></div>
+    <button class="play" type="button" data-fig="5">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-b)"></i>OpenAI</span><span><i style="background:var(--series-a)"></i>Peers</span><span><i style="background:transparent;outline:1.5px dashed var(--rule)"></i>Share not disclosed</span><span>Bar: market share in the market named, for the period given · Right: revenue, latest reported quarter of the segment, reporting currency, not converted</span></div>
+  <div class="plot" id="plot-5"></div>
+  <p class="medians">Comparatives chosen for fit. Market share is shown as cited for the market and period named, and as "not disclosed" where no source gives it; revenue is the latest reported quarter of the segment that sells into the same layer, in its reporting currency.</p>
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Layer</th><th>Company</th><th>Business compared</th><th>Market</th><th class="num">Market share</th><th>Share period</th><th class="num">Revenue</th><th>Currency</th><th>Revenue period</th><th class="num">Growth YoY</th><th>Basis</th><th>Note</th></tr></thead><tbody><tr><td>Active / system</td><td>OpenAI (subject) <sup class="c"><a href="#s17">S17</a></sup></td><td>Whole company</td><td>Model and platform providers</td><td class="num">not disclosed</td><td></td><td class="num">$10 billion</td><td>USD</td><td>Q3 2026, as press-reported (Bloomberg)</td><td class="num"></td><td></td><td>Press-reported; almost 50% above the $6.7 billion reported for the second quarter. No year-over-year quarterly growth is reported</td></tr><tr><td>Active / system</td><td>Anthropic <sup class="c"><a href="#s17">S17</a> <a href="#s24">S24</a></sup></td><td>Whole company</td><td>Model and platform providers</td><td class="num">not disclosed</td><td></td><td class="num">$17 billion</td><td>USD</td><td>Q3 2026, as press-reported</td><td class="num">1127%</td><td>reported</td><td>Press-reported; revenue bases differ from OpenAI&#39;s</td></tr><tr><td>Active / system</td><td>Alphabet <sup class="c"><a href="#s13">S13</a></sup></td><td>Google Cloud</td><td>Model and platform providers</td><td class="num">not disclosed</td><td></td><td class="num">$30.7 billion</td><td>USD</td><td>Q3 2026</td><td class="num">103%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Oracle <sup class="c"><a href="#s10">S10</a></sup></td><td>Cloud infrastructure</td><td>Capacity suppliers renting compute</td><td class="num">not disclosed</td><td></td><td class="num">$7.4 billion</td><td>USD</td><td>Fiscal Q1 2027</td><td class="num">121%</td><td>reported</td><td>Quarter to 31 August 2026</td></tr><tr><td>Passive</td><td>CoreWeave <sup class="c"><a href="#s11">S11</a></sup></td><td>Whole company</td><td>Capacity suppliers renting compute</td><td class="num">not disclosed</td><td></td><td class="num">3,661 (USD millions)</td><td>USD</td><td>Q3 2026, quarter to 30 September 2026</td><td class="num">168.2%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Nebius <sup class="c"><a href="#s12">S12</a></sup></td><td>Whole company</td><td>Capacity suppliers renting compute</td><td class="num">not disclosed</td><td></td><td class="num">980.8 (USD millions)</td><td>USD</td><td>Q3 2026</td><td class="num">571%</td><td>reported</td><td></td></tr><tr><td>Passive</td><td>Amazon <sup class="c"><a href="#s14">S14</a></sup></td><td>AWS</td><td>Capacity suppliers renting compute</td><td class="num">not disclosed</td><td></td><td class="num">$46.0 billion</td><td>USD</td><td>Q3 2026</td><td class="num">39%</td><td>reported</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S10, S11, S12, S13, S14, S17, S19, S24. Method: Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.</figcaption>
+</figure>
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">05 · Market dynamics</span>Public markets trade OpenAI&#39;s numbers through its suppliers.</h2>
+  <p>OpenAI has no share price, so its results move other companies&#39; stocks. When the Financial Times reported the lower run rate, Oracle fell 5.5% that day, alongside declines in other AI infrastructure names. The private market is also cooling at the margin: OpenAI has reportedly raised $11 billion of a round that could total about $20 billion at a $1.25 trillion valuation, well short of the $30 billion reported as the target in late September. <sup class="c"><a href="#s19">S19</a> <a href="#s20">S20</a></sup></p>
+  <p>Faraday&#39;s weighted signal shows the attention building through the year. Distinct headlines naming OpenAI rose from 63 in January to a peak of 710 in September and 618 in November. Weighted by source tier, operating news (contracts, capacity, results, launches) outweighed market commentary in every month, which fits a company whose public record is made of announcements rather than filings. Much of the volume falls into neither theme, so the theme split should be read as indicative. <sup class="c"><a href="#s16">S16</a></sup></p>
+  <p>The record the market can check is thin. OpenAI filed confidential IPO paperwork in June, after its March round valued it at $852 billion post-money, and the listing has since been pushed to early 2027. Until a public prospectus appears, the counterparties&#39; filings are the only audited window onto OpenAI, which is why NVIDIA&#39;s guarantee disclosures and Microsoft&#39;s related-party note carry so much weight in this briefing. <sup class="c"><a href="#s25">S25</a> <a href="#s18">S18</a> <a href="#s5">S5</a> <a href="#s7">S7</a></sup></p>
+</section>
+<figure id="fig-6" data-fig-index="6" data-fig-type="signal_velocity" data-self="OpenAI" data-labels='{&quot;layers&quot;:{&quot;passive&quot;:&quot;Passive layer&quot;,&quot;active_system&quot;:&quot;Active / system layer&quot;,&quot;compute&quot;:&quot;Compute&quot;},&quot;shift&quot;:&quot;Architecture shift&quot;,&quot;funding&quot;:&quot;Funding&quot;,&quot;capital_head&quot;:&quot;Capital: capex vs funding&quot;,&quot;absorption_head&quot;:&quot;Absorption: margin if demand lags&quot;,&quot;series&quot;:{&quot;sales&quot;:&quot;Net sales&quot;,&quot;net_income&quot;:&quot;Net income&quot;},&quot;margin&quot;:&quot;net income margin&quot;,&quot;per_unit_head&quot;:null}'>
+  <div class="fig-head">
+    <div><h3>Figure 7. Signal velocity, weighted</h3>
+    <p>Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the &#39;other&#39; theme in the data table. December is excluded as a partial month.</p></div>
+    <button class="play" type="button" data-fig="6">▶ Replay motion</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--series-a)"></i>Operating news, weighted</span><span><i style="background:var(--amber)"></i>Market commentary, weighted</span></div>
+  <div class="plot" id="plot-6"></div>
+  
+  <details><summary>View data table</summary><div class="tw"><table><thead><tr><th>Month</th><th class="num">Raw headlines</th><th class="num">Weighted total</th><th class="num">Operating, weighted</th><th class="num">Market, weighted</th><th class="num">Other, weighted</th><th>Event</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">63</td><td class="num">40.75</td><td class="num">19.5</td><td class="num">3.6</td><td class="num">17.65</td><td></td></tr><tr><td>2026-02</td><td class="num">54</td><td class="num">31.05</td><td class="num">14.95</td><td class="num">5.05</td><td class="num">11.05</td><td></td></tr><tr><td>2026-03</td><td class="num">90</td><td class="num">54.55</td><td class="num">30.05</td><td class="num">7.4</td><td class="num">17.1</td><td></td></tr><tr><td>2026-04</td><td class="num">136</td><td class="num">74.7</td><td class="num">38.05</td><td class="num">5.4</td><td class="num">31.25</td><td></td></tr><tr><td>2026-05</td><td class="num">133</td><td class="num">76.9</td><td class="num">43.35</td><td class="num">5.4</td><td class="num">28.15</td><td></td></tr><tr><td>2026-06</td><td class="num">201</td><td class="num">131.3</td><td class="num">77.25</td><td class="num">8.45</td><td class="num">45.6</td><td></td></tr><tr><td>2026-07</td><td class="num">490</td><td class="num">294.55</td><td class="num">160.3</td><td class="num">15.65</td><td class="num">118.6</td><td></td></tr><tr><td>2026-08</td><td class="num">490</td><td class="num">300</td><td class="num">187.85</td><td class="num">13.5</td><td class="num">98.65</td><td></td></tr><tr><td>2026-09</td><td class="num">710</td><td class="num">433.15</td><td class="num">184.45</td><td class="num">22.05</td><td class="num">226.65</td><td></td></tr><tr><td>2026-10</td><td class="num">585</td><td class="num">358.15</td><td class="num">153.1</td><td class="num">14.7</td><td class="num">190.35</td><td></td></tr><tr><td>2026-11</td><td class="num">618</td><td class="num">378.4</td><td class="num">210.6</td><td class="num">11</td><td class="num">156.8</td><td></td></tr></tbody></table></div></details>
+  <figcaption>Sources: S16. Method: Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator, stock-commentary or social site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (valuation, funding, share price, ratings) or other.</figcaption>
+</figure>
+
+<div class="dbl"></div>
+<section class="col">
+  <h2><span class="n">06 · What would change this view</span>Three ways the thesis fails</h2>
+  <p><b>Revenue growth stalls before the listing.</b> If quarterly revenue falls back toward the second-quarter pace, the cost base does not shrink with it: on the absorption arithmetic a revenue shortfall of one tenth widens the adjusted loss to about $11.9 billion, and the funding need rises just as the private market cools.</p>
+  <p><b>The funding round closes small or on worse terms.</b> A round well below the $20 billion now reported, or a lower valuation, would test suppliers&#39; backlogs directly, since much of Oracle&#39;s, CoreWeave&#39;s and Cerebras&#39;s growth is tied to OpenAI&#39;s ability to pay over many years.</p>
+  <p><b>Audited numbers differ from the reported ones.</b> Every OpenAI figure here is press-reported or projected. A public prospectus that shows different revenue recognition, a weaker margin or larger commitments would change the view, in either direction, more than any single contract.</p>
+</section>
+
+<div class="dbl"></div>
+<section class="take">
+  <h2>Faraday's Take</h2>
+  <p class="col">We think OpenAI&#39;s demand is real and growing again, but the capacity built for it is underwritten by partners&#39; balance sheets rather than OpenAI&#39;s earnings. Buyers and suppliers should treat OpenAI-linked commitments as framework demand from a well-funded but loss-making private counterparty until audited accounts appear.</p>
+  <div class="personas">
+    <div class="persona" id="take-procurement" data-persona="hyperscale_procurement"><h3>Hyperscale procurement</h3><p>Expect OpenAI to keep absorbing large blocks of power, shell and accelerators years ahead: it has 11.2 gigawatts at two named campuses alone and contracts power in its own name. Where OpenAI is the anchor tenant, ask who guarantees the lease, as NVIDIA does in Ohio, and price the risk that phased capacity slips. <sup class="c"><a href="#s2">S2</a> <a href="#s7">S7</a> <a href="#s8">S8</a></sup></p></div>
+    <div class="persona" id="take-investors" data-persona="institutional_investors"><h3>Institutional investors</h3><p>Exposure to OpenAI runs through listed suppliers: Microsoft&#39;s $10.0 billion of quarterly revenue from OpenAI, Oracle&#39;s $664 billion obligation backlog, CoreWeave&#39;s backlog and NVIDIA&#39;s guarantee ceiling. Read their disclosures as credit exposure to a private company whose adjusted operating margin was -109% last quarter, not as contracted, risk-free revenue. <sup class="c"><a href="#s5">S5</a> <a href="#s10">S10</a> <a href="#s11">S11</a> <a href="#s7">S7</a> <a href="#s17">S17</a></sup></p></div>
+    <div class="persona" id="take-vendors" data-persona="competing_vendors"><h3>Competing equipment and cable vendors</h3><p>OpenAI is diversifying its suppliers rather than consolidating them: NVIDIA, Cerebras, a Broadcom-built custom chip, and clouds from Microsoft, Oracle, AWS and CoreWeave. Vendors without a guarantee or financing offer start at a disadvantage, and custom inference silicon will compete for the same power OpenAI has already contracted. <sup class="c"><a href="#s3">S3</a> <a href="#s9">S9</a> <a href="#s7">S7</a> <a href="#s14">S14</a></sup></p></div>
+  </div>
+  <p class="basis col">Third-quarter revenue reached $10 billion with an adjusted operating margin of -109%; NVIDIA&#39;s guarantee on the Ohio leases reaches up to $105 billion; OpenAI projects $856 billion of compute and infrastructure spending through 2030 and cumulative negative free cash flow of $278 billion; no agreement publishes a minimum purchase. Confidence: moderate. This is market intelligence, not investment advice.</p>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">07 · What to watch</span>Dated triggers</h2>
+  <ul class="watch">
+    <li><span class="when">Mid-December 2026, Oracle second-quarter fiscal 2027 results (est.)</span><div>Oracle&#39;s remaining performance obligations and cloud infrastructure growth against $664 billion and 121%, the clearest public read on OpenAI-linked backlog. <sup class="c"><a href="#s10">S10</a></sup></div></li>
+    <li><span class="when">By the end of December 2026 (est.)</span><div>Whether OpenAI&#39;s current funding round closes near the $20 billion reported, and at what valuation. <sup class="c"><a href="#s20">S20</a></sup></div></li>
+    <li><span class="when">Late January 2027, Microsoft quarterly report (est.)</span><div>Microsoft&#39;s revenue from OpenAI against $10.0 billion and receivables against $7.2 billion; a rising receivable would be an early stress signal. <sup class="c"><a href="#s5">S5</a></sup></div></li>
+    <li><span class="when">Early 2027 (est.)</span><div>A public prospectus for the planned listing, the first audited view of OpenAI&#39;s revenue, costs and commitments. <sup class="c"><a href="#s18">S18</a> <a href="#s25">S25</a></sup></div></li>
+    <li><span class="when">2028 (est.)</span><div>First phased power deliveries for Project Camellia and the first leases at PORTS-Pike, when commitments start to become fixed costs. <sup class="c"><a href="#s2">S2</a> <a href="#s6">S6</a></sup></div></li>
+  </ul>
+</section>
+
+<div class="dbl"></div>
+<section>
+  <h2 class="col"><span class="n">Sources &amp; method</span>Every figure, traced</h2>
+  <p class="col">Tiers follow Faraday convention. <span class="tier v">VRF</span> means checked against the issuer's own filing or release. <span class="tier">SRC</span> means sourced to a named secondary publisher and not independently verified.</p>
+  <div class="tw"><table id="sources">
+    <thead><tr><th>ID</th><th>Source</th><th>Date</th><th>Tier</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr id="s1"><td>S1</td><td><a href="https://openai.com/index/new-chatgpt-ads-format-and-measurement">OpenAI: Building advertising for the way people use AI</a></td><td>2026-10-05</td><td><span class="tier v">VRF</span></td><td>weekly reach, advertising</td></tr>
+    <tr id="s2"><td>S2</td><td><a href="https://openai.com/index/building-ai-infrastructure-with-the-effingham-county-community">OpenAI: Building AI infrastructure with the Effingham County community (Project Camellia)</a></td><td>2026-07-22</td><td><span class="tier v">VRF</span></td><td>Georgia campus, power contract, commitments</td></tr>
+    <tr id="s3"><td>S3</td><td><a href="https://openai.com/index/openai-broadcom-jalapeno-inference-chip">OpenAI and Broadcom unveil Jalapeño, OpenAI&#39;s first inference processor</a></td><td>2026-06-24</td><td><span class="tier v">VRF</span></td><td>custom inference chip</td></tr>
+    <tr id="s4"><td>S4</td><td><a href="https://openai.com/index/openai-aws-reinvent-2026">OpenAI: OpenAI and AWS expand partnership at re:Invent</a></td><td>2026-12-01</td><td><span class="tier v">VRF</span></td><td>AWS partnership</td></tr>
+    <tr id="s5"><td>S5</td><td><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm">Microsoft quarterly report on Form 10-Q, quarter ended 30 September 2026 (OpenAI related-party disclosure)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>revenue from OpenAI, receivables, stake, funding commitments</td></tr>
+    <tr id="s6"><td>S6</td><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm">NVIDIA current report on Form 8-K: residual value guaranties with SB Energy</a></td><td>2026-08-17</td><td><span class="tier v">VRF</span></td><td>Ohio lease guarantees, OpenAI as tenant</td></tr>
+    <tr id="s7"><td>S7</td><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">NVIDIA CFO commentary on third-quarter fiscal 2027 results (Form 8-K exhibit 99.2)</a></td><td>2026-11-19</td><td><span class="tier v">VRF</span></td><td>guarantee ceiling and timing</td></tr>
+    <tr id="s8"><td>S8</td><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/sbeoainvidia-portsrelease.htm">NVIDIA release: PORTS-Pike Technology Campus to host NVIDIA AI compute for OpenAI (Form 8-K exhibit 99.1)</a></td><td>2026-08-17</td><td><span class="tier v">VRF</span></td><td>Ohio campus scale and lease</td></tr>
+    <tr id="s9"><td>S9</td><td><a href="https://www.sec.gov/Archives/edgar/data/0002021728/000162828026044941/cbrsannouncesfinancialresu.htm">Cerebras first-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-06-23</td><td><span class="tier v">VRF</span></td><td>OpenAI inference deal, OpenAI loan</td></tr>
+    <tr id="s10"><td>S10</td><td><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm">Oracle first-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)</a></td><td>2026-09-10</td><td><span class="tier v">VRF</span></td><td>peer: cloud infrastructure, backlog</td></tr>
+    <tr id="s11"><td>S11</td><td><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm">CoreWeave third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-11-05</td><td><span class="tier v">VRF</span></td><td>peer: GPU cloud revenue, backlog</td></tr>
+    <tr id="s12"><td>S12</td><td><a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm">Nebius third-quarter 2026 results release (Form 6-K exhibit 99.1)</a></td><td>2026-11-12</td><td><span class="tier v">VRF</span></td><td>peer: GPU cloud revenue</td></tr>
+    <tr id="s13"><td>S13</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm">Alphabet third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-28</td><td><span class="tier v">VRF</span></td><td>peer: Google Cloud</td></tr>
+    <tr id="s14"><td>S14</td><td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm">Amazon third-quarter 2026 results release (Form 8-K exhibit 99.1)</a></td><td>2026-10-29</td><td><span class="tier v">VRF</span></td><td>peer: AWS; OpenAI agreement</td></tr>
+    <tr id="s16"><td>S16</td><td>Faraday evidence pack: OpenAI, distinct headlines per month, weighted</td><td>2026-12-02</td><td><span class="tier v">VRF</span></td><td>signal velocity</td></tr>
+    <tr id="s17"><td>S17</td><td><a href="https://techcrunch.com/2026/11/11/openais-quarterly-revenue-reportedly-crosses-10b-for-the-first-time/">OpenAI&#39;s quarterly revenue reportedly crosses $10B for the first time (TechCrunch, citing Bloomberg)</a></td><td>2026-11-11</td><td><span class="tier">SRC</span></td><td>quarterly revenue, adjusted operating margin, run rate</td></tr>
+    <tr id="s18"><td>S18</td><td><a href="https://techcrunch.com/2026/10/08/openais-revenue-is-reportedly-20-billion-less-than-previously-projected/">OpenAI&#39;s revenue is reportedly $20 billion less than previously projected (TechCrunch, citing the Financial Times)</a></td><td>2026-10-08</td><td><span class="tier">SRC</span></td><td>run-rate restatement, March round, IPO timing</td></tr>
+    <tr id="s19"><td>S19</td><td><a href="https://siliconangle.com/2026/10/08/ai-stocks-crumble-on-report-that-openais-annualized-revenue-is-much-lower-than-previously-believed/">AI stocks crumble on report that OpenAI&#39;s annualized revenue is much lower than believed (SiliconANGLE)</a></td><td>2026-10-08</td><td><span class="tier">SRC</span></td><td>net vs gross run rate, growth, market reaction</td></tr>
+    <tr id="s20"><td>S20</td><td><a href="https://techcrunch.com/2026/11/06/openai-reportedly-raises-an-additional-11-billion-at-a-1-25-trillion-valuation/">OpenAI reportedly raises an additional $11 billion at a $1.25 trillion valuation (TechCrunch, citing Bloomberg)</a></td><td>2026-11-06</td><td><span class="tier">SRC</span></td><td>current funding round</td></tr>
+    <tr id="s21"><td>S21</td><td><a href="https://techcrunch.com/2026/10/28/microsoft-recorded-10-billion-in-revenue-from-openai/">Microsoft recorded $10 billion in revenue from OpenAI (TechCrunch)</a></td><td>2026-10-28</td><td><span class="tier">SRC</span></td><td>revenue share, Azure commitment</td></tr>
+    <tr id="s22"><td>S22</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-projections-point-to-a-massive-usd278-billion-cash-burn-through-2030-that-exceeds-the-national-budgets-of-indonesia-and-norway-usd856-billion-compute-tab-outpaces-tenfold-revenue-surge">OpenAI projections point to a $278 billion cash burn through 2030 (Tom&#39;s Hardware, citing the Financial Times)</a></td><td>2026-09-21</td><td><span class="tier">SRC</span></td><td>company projections 2026 to 2030</td></tr>
+    <tr id="s23"><td>S23</td><td><a href="https://siliconangle.com/2026/08/31/openai-says-its-ad-business-has-already-hit-1b-in-annualized-revenue/">OpenAI says its ad business has already hit $1B in annualized revenue (SiliconANGLE)</a></td><td>2026-08-31</td><td><span class="tier">SRC</span></td><td>advertising run rate, second-quarter operating loss</td></tr>
+    <tr id="s24"><td>S24</td><td><a href="https://siliconangle.com/2026/11/06/openai-reportedly-raises-11b-in-new-funding-at-1-25t-valuation/">OpenAI reportedly raises $11B in new funding at $1.25T valuation (SiliconANGLE)</a></td><td>2026-11-06</td><td><span class="tier">SRC</span></td><td>run-rate growth; Anthropic growth</td></tr>
+    <tr id="s25"><td>S25</td><td><a href="https://techcrunch.com/2026/10/22/openai-working-on-new-30b-raise-at-1-25t-valuation-ahead-of-ipo/">OpenAI working on new $30B raise at $1.25T valuation ahead of IPO (TechCrunch, citing CNBC)</a></td><td>2026-10-22</td><td><span class="tier">SRC</span></td><td>round terms, March valuation, IPO filing</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Method</h3>
+  <div class="built">
+    <div><b>24</b><span>sources cited</span></div>
+    <div><b>15</b><span>primary releases and filings (VRF)</span></div>
+    <div><b>3570</b><span>distinct headlines, 2026-01 to 2026-11, weighted by source tier</span></div>
+    <div><b>7</b><span>figures drawn by code from the data embedded in this page</span></div>
+  </div>
+  <p class="col thin">Figures marked <span class="kind d">Derived</span> are Faraday arithmetic on reported numbers, with the formula shown. Figures marked <span class="kind e">Estimate</span> rest on a stated assumption as well as arithmetic. "Up to" values are ceilings, not take-or-pay floors.</p>
+  <details class="col"><summary>Calculated figures</summary><p class="thin">$10.05 billion = 1.50 * 6.7 (inputs: -150% S17, $6.7 billion S17); $10.9 billion = 1.09 * 10 (inputs: -109% S17, $10 billion S17); -25.8% = (-1.09 * 10 + 1.50 * 6.7) / (10 - 6.7) (inputs: -109% S17, $10 billion S17, -150% S17, $6.7 billion S17); 49.3% = (10 - 6.7) / 6.7 (inputs: $10 billion S17, $6.7 billion S17); 17.5% = (6.7 - 5.7) / 5.7 (inputs: $6.7 billion S17, $5.7 billion S17); $20.9 billion = 10 * (1 + 1.09) (inputs: $10 billion S17, -109% S17); $9 billion = 10 * 0.9 (inputs: $10 billion S17); $11.9 billion = 10 * 2.09 - 10 * 0.9 (inputs: $10 billion S17, -109% S17); -132.2% = (10 * 0.9 - 10 * 2.09) / (10 * 0.9) (inputs: $10 billion S17, -109% S17); $12.5 billion = 10 * 1.25 (inputs: $10 billion S17); $8.4 billion = 10 * 2.09 - 10 * 1.25 (inputs: $10 billion S17, -109% S17); -67.2% = (10 * 1.25 - 10 * 2.09) / (10 * 1.25) (inputs: $10 billion S17, -109% S17); 101.9% = 856 / 840 (inputs: $856 billion S22, $840 billion S22); about 100% = 10.0 / 10 (inputs: $ 10.0 billion S5, $10 billion S17); $3.3 billion = 10 - 6.7 (inputs: $10 billion S17, $6.7 billion S17); $3,661 million = 3661 (inputs: $ 3,661 S11); $1.2 billion = 7.2 - 6.0 (inputs: $ 7.2 billion S5, $ 6.0 billion S5); 168.2 = (3661 - 1365) / 1365 (inputs: $ 3,661 S11, $ 1,365 S11); 9.7 times = 350 / 36 (inputs: $350 billion S22, $36 billion S22); $40 billion = 10 * 4 (inputs: $10 billion S17); $24.7 billion = 105 / 4.25 (inputs: $105 billion S7, 4.25 gigawatts S7); $26.7 million = 20000 / 750 (inputs: $20 billion S9, 750 megawatts S9); 11.2 gigawatts = 3.2 + 8 (inputs: 3.2 gigawatts S2, 8 S8); -$10.05 billion = -1.50 * 6.7 (inputs: -150% S17, $6.7 billion S17); -$10.9 billion = -1.09 * 10 (inputs: -109% S17, $10 billion S17); -$11.9 billion = 10 * 0.9 - 10 * 2.09 (inputs: $10 billion S17, -109% S17); -$8.4 billion = 10 * 1.25 - 10 * 2.09 (inputs: $10 billion S17, -109% S17).</p></details>
+</section>
+<footer>Faraday Intelligence, LLC. Figures are as reported by the issuers and publishers named; forward-looking items are those parties' statements or Faraday estimates marked "est." Not investment advice.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="brief-spec">{"company_uid":"cmp_2c6ee24b09816a6f","title":"OpenAI: the demand that partners are financing","subtitle":"The largest buyer of AI capacity, growing again, still loss-making and still private","punchline":"Suppliers are financing OpenAI's capacity on the strength of its demand, not its profits; until it publishes audited numbers, every backlog tied to it carries a private company's credit risk.","tier":"standard","as_of":"2026-12-02","byline":"Faraday Intelligence","thesis":"OpenAI has become the largest single buyer of AI data center capacity without owning most of what it uses: partners build, lease and even guarantee the campuses, while OpenAI supplies the demand. Revenue is now growing fast again, but the third quarter still lost more than a dollar for every dollar sold, so the durability of every supplier's backlog rests on a private company's ability to keep raising capital.","tiles":[{"value":"$10 billion","label":"Third-quarter 2026 revenue, the first quarter above that level, as reported by Bloomberg","cites":["S17"]},{"value":"-109%","label":"Adjusted operating margin, third quarter 2026, as reported; -150% in the second quarter","cites":["S17"]},{"value":"up to $105 billion","label":"NVIDIA's maximum guarantee on OpenAI's Ohio leases, a ceiling that builds as buildings open","cites":["S7"]},{"value":"$856 billion","label":"Compute and infrastructure spending OpenAI projects for 2026 to 2030, as reported","cites":["S22"]}],"sections":[{"heading":"The order book: capacity OpenAI has signed for","kicker":"OpenAI buys capacity years ahead, and partners carry much of the balance sheet.","paragraphs":[{"text":"OpenAI does not publish an order book, so the record comes from its counterparties. The largest disclosed commitment sits in Ohio. NVIDIA has entered into residual value guaranties with SB Energy covering leases for approximately 4.25 gigawatts of IT load at the PORTS-Pike campus, where an affiliate of OpenAI will be the tenant. SB Energy will build, own and operate the data center under a 20-year lease to OpenAI, and OpenAI will be the customer for the full 8 IT-GW the site is planned to reach.","cites":["S6","S8"]},{"text":"The structure matters more than the size. NVIDIA's exposure builds as each building is completed and ready for service, up to a maximum of $105 billion, and then declines over each 20-year lease term as OpenAI makes lease payments. The first guarantee is expected to take effect in NVIDIA's fiscal 2029, and NVIDIA has made no payments so far. NVIDIA pays only if OpenAI becomes insolvent or fails to pay, and OpenAI has agreed to reimburse it. The $105 billion is a ceiling on credit support, not a purchase floor, and it works out to about $24.7 billion of guarantee per gigawatt at full build.","cites":["S6","S7"]},{"text":"OpenAI is also contracting power directly. For Project Camellia in Effingham County, Georgia, it is contracting with Georgia Power for 3.2 gigawatts, delivered in phases between 2028 and 2032, and says it will pay the full cost of the infrastructure and electric service so that existing ratepayers do not. Together with the Ohio campus, that is 11.2 gigawatts of named sites, before any capacity held through cloud providers.","cites":["S2","S8"]},{"text":"The chip layer shows the same pattern of long commitments. Cerebras disclosed a multi-year deal with OpenAI valued at more than $20 billion for 750 megawatts of inference compute over the next several years, about $26.7 million per megawatt on the disclosed floor, and noted a $1 billion working capital loan from OpenAI in January. OpenAI and Broadcom have unveiled Jalapeño, OpenAI's first inference processor, which they say will be deployed at gigawatt scale over multiple generations. No price or volume has been published for it.","cites":["S9","S3"]},{"text":"The cloud contracts complete the picture. TechCrunch reports that OpenAI committed to buy an additional $250 billion of Azure services under its October 2025 agreement with Microsoft, and OpenAI announced an expanded partnership with AWS on the first day of December. Amazon lists OpenAI among the new AWS agreements signed in its third quarter. None of these agreements publishes a minimum annual purchase, so every headline value here should be read as a ceiling or a framework rather than contracted revenue.","cites":["S21","S4","S14"]}]},{"heading":"The numbers","kicker":"Growth reaccelerated in the third quarter; the loss narrowed as a share of sales but not in dollars.","paragraphs":[{"text":"OpenAI is private and publishes no audited results. What is known comes from investor materials reported by named publishers, and every figure in this section carries that caveat. Bloomberg, as reported by TechCrunch, put third-quarter revenue above $10 billion for the first time, against $6.7 billion in the second quarter and $5.7 billion in the first. That is 49.3% growth quarter on quarter after 17.5% in the quarter before, a clear reacceleration.","cites":["S17"]},{"text":"The same report gives the adjusted operating margin as -150% in the second quarter and -109% in the third. Applied to revenue, that implies an adjusted operating loss of about $10.05 billion in the second quarter and about $10.9 billion in the third. The margin improved, but the dollar loss grew. SiliconANGLE separately reported a second-quarter operating loss of $12.3 billion, a different basis from the adjusted figure, which shows how much the definition matters when the company does not publish its own.","cites":["S17","S23"]},{"text":"Run-rate figures need the same care. The Financial Times reported that OpenAI told investors its annualized revenue was approaching $50 billion, far below the $68 billion figure that had circulated two months earlier. The higher figure included gross revenue from partners to compare with Anthropic; the lower one is net. OpenAI also cited 77% growth in its annual run rate during the third quarter and 107% growth for its enterprise business. Third-quarter revenue alone annualizes to $40 billion, so the $50 billion run rate assumes the exit pace of the quarter, not its average.","cites":["S19","S17"]},{"text":"Other lines are growing too. OpenAI says ChatGPT reaches 1.2 billion people each week, and SiliconANGLE reports that the new advertising business crossed a $1 billion annualized run rate within its first months, against a target of $2.5 billion by the end of the year. Advertising is still a small part of revenue; the growth case rests on subscriptions, enterprise and the developer platform.","cites":["S1","S23"]}]},{"heading":"Unit economics: what can and cannot be measured","kicker":"The increment is still loss-making, and the capital side of the equation is not disclosed.","paragraphs":[{"text":"The one incremental measure the reported figures support is margin. Between the second and third quarters revenue rose by $3.3 billion while the adjusted operating loss grew from about $10.05 billion to about $10.9 billion, an incremental adjusted operating margin of -25.8%. Each extra dollar of revenue still came with more than a dollar of extra cost, though far less than the base business, which ran at -150% in the second quarter.","cites":["S17"]},{"text":"Capital intensity cannot be measured in the usual way. OpenAI does not report capital spending, and most of its capacity is leased from partners or bought as cloud services, so its costs sit in operating expense rather than on its own balance sheet. The nearest available ratio is the company's own projection: about $856 billion of compute and infrastructure spending against $840 billion of revenue from 2026 to 2030, or 101.9% of revenue on the same cumulative basis. That is a projection reported by the Financial Times, not a measured ratio, and it includes leased capacity.","cites":["S22"]},{"text":"An incremental return on capital cannot be computed at all. There is no invested capital figure, no cash flow statement and no cost of capital in any source. The proxies point the same way: the company projects cumulative negative free cash flow of $278 billion from 2026 to 2030, an improvement on the $305 billion projected in May, and it raised $122 billion in its March round. Faraday makes no accretion claim, and the metrics table leaves capital spending to sales and incremental return on capital empty rather than fill them with a proxy.","cites":["S22","S18"]},{"text":"Fixed-cost absorption gives a sense of operating leverage. Third-quarter revenue of $10 billion and an adjusted operating loss of about $10.9 billion imply an adjusted cost base of about $20.9 billion. If those costs were held flat, a fall of one tenth in revenue would widen the loss to about $11.9 billion, a margin of about -132.2%, while a rise of one quarter would narrow it to about $8.4 billion, a margin of about -67.2%. These are estimates under a stated assumption, not forecasts; the real cost base moves with capacity.","cites":["S17"]}]},{"heading":"Capacity and the value chain","kicker":"OpenAI sits at the top of the stack and pushes the capital down to its partners.","paragraphs":[{"text":"OpenAI's place in the data center is unusual for a buyer of its size. It designs an inference chip with Broadcom, buys systems from NVIDIA and Cerebras, contracts power in its own name in Georgia and specifies the cooling, committing to a closed-loop water system at Project Camellia. But the land, shell and long-lived assets at the Ohio campus belong to SB Energy, with NVIDIA standing behind the leases, and much of the rest of its compute arrives as cloud services from Microsoft, Oracle, AWS and CoreWeave.","cites":["S2","S3","S8","S9","S14"]},{"text":"The wallet follows the same split. Microsoft recorded $10.0 billion of revenue from commercial arrangements with OpenAI in its quarter to 30 September 2026, inclusive of revenue-sharing payments, and its receivables from OpenAI rose from $6.0 billion to $7.2 billion over the quarter, an increase of $1.2 billion. Microsoft's revenue from OpenAI was about 100% of the revenue OpenAI itself is reported to have earned in the same quarter. The two figures are on different bases, Azure compute and revenue sharing on one side and net revenue on the other, but the comparison shows how much of OpenAI's sales flow straight back to its suppliers.","cites":["S5","S17"]}]},{"heading":"Where OpenAI plays","kicker":"","paragraphs":[{"text":"On a campus, OpenAI plays in the compute rows, the power contract and the cooling design, and sits next to the shell and land, which partners build and own. The architecture shift that matters here is not optical: it is custom inference silicon. OpenAI and Broadcom say early testing shows Jalapeño delivering performance per watt substantially better than the current state of the art; if that holds, part of the accelerator dollar moves from merchant GPUs to chips OpenAI designs, and the power it has contracted serves more tokens. No cost or performance figure has been published yet.","cites":["S2","S3","S8"]}]},{"heading":"Against the peer set","kicker":"","paragraphs":[{"text":"The peer set splits into two layers that are not substitutes. The capacity layer rents compute to model developers: Oracle's cloud infrastructure revenue grew 121% to $7.4 billion, CoreWeave's revenue grew 168.2% to $3,661 million, Nebius grew 571% and AWS grew 39% to $46.0 billion. Several of these backlogs lean on OpenAI: Oracle's remaining performance obligations reached $664 billion and CoreWeave's revenue backlog about $132.5 billion, and neither company splits them by customer.","cites":["S10","S11","S12","S14"]},{"text":"The model and platform layer is where OpenAI competes. Anthropic's IPO filing showed quarterly revenue up 1,127% year over year, and it reported third-quarter revenue of $17 billion, ahead of OpenAI's $10 billion; Google Cloud grew 103% to $30.7 billion. OpenAI's 77% run-rate growth is the slowest in this layer on the reported numbers. The bases differ: Anthropic counts sales made by its cloud partners and OpenAI does not, so the gap in revenue is smaller than the headline numbers suggest, but the gap in growth is not explained by accounting alone.","cites":["S24","S17","S13","S19"]}]},{"heading":"Market dynamics","kicker":"Public markets trade OpenAI's numbers through its suppliers.","paragraphs":[{"text":"OpenAI has no share price, so its results move other companies' stocks. When the Financial Times reported the lower run rate, Oracle fell 5.5% that day, alongside declines in other AI infrastructure names. The private market is also cooling at the margin: OpenAI has reportedly raised $11 billion of a round that could total about $20 billion at a $1.25 trillion valuation, well short of the $30 billion reported as the target in late September.","cites":["S19","S20"]},{"text":"Faraday's weighted signal shows the attention building through the year. Distinct headlines naming OpenAI rose from 63 in January to a peak of 710 in September and 618 in November. Weighted by source tier, operating news (contracts, capacity, results, launches) outweighed market commentary in every month, which fits a company whose public record is made of announcements rather than filings. Much of the volume falls into neither theme, so the theme split should be read as indicative.","cites":["S16"]},{"text":"The record the market can check is thin. OpenAI filed confidential IPO paperwork in June, after its March round valued it at $852 billion post-money, and the listing has since been pushed to early 2027. Until a public prospectus appears, the counterparties' filings are the only audited window onto OpenAI, which is why NVIDIA's guarantee disclosures and Microsoft's related-party note carry so much weight in this briefing.","cites":["S25","S18","S5","S7"]}]}],"figures":[{"type":"agreements_timeline","title":"Capacity and supply commitments tied to OpenAI","caption":"Each row starts at the announcement. Values are ceilings or frameworks: no agreement here publishes a minimum annual purchase. Solid bars show a disclosed term.","cites":["S2","S3","S4","S6","S7","S8","S9","S21"],"rows":[{"who":"Microsoft (Azure)","date":"2025-10","value":"$250 billion of Azure services (as reported)","note":"Additional commitment in the October 2025 agreement; reported by TechCrunch","start":null,"end":null,"kind":"customer"},{"who":"Cerebras","date":"2026-Q1","value":"more than $20 billion","note":"750 megawatts of inference compute over the next several years","start":null,"end":null,"kind":"customer"},{"who":"Broadcom","date":"2026-06","value":"not disclosed","note":"Jalapeño inference chip, to be deployed at gigawatt scale over multiple generations","start":null,"end":null,"kind":"customer"},{"who":"Georgia Power","date":"2026-07","value":"3.2 GW of power","note":"Project Camellia, Effingham County; OpenAI pays the full infrastructure cost","start":"2028","end":"2032","kind":"capex"},{"who":"NVIDIA and SB Energy","date":"2026-08","value":"up to $105 billion guarantee","note":"4.25 GW at PORTS-Pike, Ohio, under 20-year leases; first guarantee expected in NVIDIA fiscal 2029","start":"2028","end":null,"kind":"customer"},{"who":"AWS","date":"2026-12","value":"not disclosed","note":"Expanded partnership; up to $25 million in OpenAI-funded AWS credits","start":null,"end":null,"kind":"customer"}]},{"type":"financials","title":"OpenAI quarterly revenue and adjusted operating result, as reported by the press","caption":"USD. Revenue as reported by Bloomberg via TechCrunch; OpenAI publishes no audited results. The second figure is the adjusted operating result implied by the reported margins (Faraday arithmetic), not net income, which is not disclosed. First-quarter margin was not reported.","cites":["S17"],"rows":[{"period":"Q1 2026","sales":"$5.7 billion","net_income":null},{"period":"Q2 2026","sales":"$6.7 billion","net_income":"-$10.05 billion"},{"period":"Q3 2026","sales":"$10 billion","net_income":"-$10.9 billion"}]},{"type":"unit_economics_bridge","title":"Unit economics: margin on the increment, projected spend and absorption","caption":"Left: adjusted operating margin, second and third quarters, and on the increment. Centre: projected compute and infrastructure spend against NVIDIA's maximum lease guarantee; not capital spending. Right: adjusted operating result if costs stay flat and revenue moves.","cites":["S17","S22","S7"],"rows":[{"panel":"margin","label":"Q2 2026, adjusted","value":"-150%","kind":"reported"},{"panel":"margin","label":"Q3 2026, adjusted","value":"-109%","kind":"reported"},{"panel":"margin","label":"Increment, Q2 to Q3","value":"-25.8%","kind":"derived"},{"panel":"capital","label":"Projected compute and infrastructure spend, 2026 to 2030 (company est.)","value":"$856 billion","role":"capex","kind":"estimate"},{"panel":"capital","label":"NVIDIA lease guarantees, maximum","value":"$105 billion","role":"partner_guarantee","kind":"reported"},{"panel":"absorption","label":"Q3 2026, implied","sales":"$10 billion","net_income":"-$10.9 billion","margin":"-109%","kind":"derived"}]},{"type":"where_they_play","title":"Where OpenAI plays on a data center campus","caption":"OpenAI is the tenant and the demand: it plays in compute, power and cooling, while partners build and own the shell.","cites":["S2","S3","S8","S9"],"rows":[{"area":"compute","role":"plays","label":"Accelerators and AI systems","note":"Buys NVIDIA and Cerebras systems and designs its own inference chip, Jalapeño, with Broadcom."},{"area":"power_train","role":"plays","label":"Power contract","note":"Contracting with Georgia Power for 3.2 gigawatts at Project Camellia, delivered in phases between 2028 and 2032."},{"area":"cooling","role":"plays","label":"Cooling design","note":"Closed-loop water system committed at Project Camellia."},{"area":"building_shell","role":"adjacent","label":"Land, power and shell","note":"SB Energy builds, owns and operates PORTS-Pike under a 20-year lease to OpenAI."}]},{"type":"profit_pool","title":"Where the dollars tied to OpenAI sit, and what custom silicon does to them","caption":"USD, latest disclosed figures; not a market size and not additive. In this briefing the passive layer is the capacity suppliers that lease compute to OpenAI, active/system is OpenAI's own platform and compute is the chip layer. Oracle's and CoreWeave's backlogs cover all customers. Margin per gigawatt is not sized: no source gives OpenAI's revenue or cost per gigawatt.","method":"Reported values from each company's filing or release, except OpenAI revenue (Bloomberg via TechCrunch) and the spending projection (Financial Times via Tom's Hardware).","cites":["S3","S5","S7","S9","S10","S11","S17","S22"],"rows":[{"layer":"passive","item":"Microsoft revenue from OpenAI, quarter to 30 September 2026","value":"$ 10.0 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"Oracle remaining performance obligations, all customers","value":"$664 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"passive","item":"CoreWeave revenue backlog, all customers","value":"$132.5 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"compute","item":"Cerebras inference deal, 750 megawatts","value":"more than $20 billion","unit":"USD","kind":"reported","cpo_effect":"Specialist and custom inference silicon (Cerebras, Broadcom-built Jalapeño) takes part of the accelerator dollar from merchant GPUs"},{"layer":"compute","item":"NVIDIA guarantees on OpenAI's Ohio leases, maximum","value":"up to $105 billion","unit":"USD","kind":"reported","cpo_effect":""},{"layer":"active_system","item":"OpenAI revenue, third quarter 2026","value":"$10 billion","unit":"USD","kind":"reported","cpo_effect":"If Jalapeño's performance per watt holds, OpenAI's cost per token served falls; no cost figure is published"},{"layer":"active_system","item":"OpenAI projected compute and infrastructure spend, 2026 to 2030","value":"$856 billion (company est., as reported)","unit":"USD","kind":"company_estimate","cpo_effect":""},{"layer":"active_system","item":"OpenAI margin per gigawatt","value":"no source gives revenue or cost per gigawatt","unit":"USD per GW","kind":"unsized","cpo_effect":""}]},{"type":"peers","title":"Comparatives by layer","caption":"Six comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.","method":"Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.","cites":["S10","S11","S12","S13","S14","S17","S19","S24"],"rows":[{"company":"OpenAI","self":true,"segment":"Whole company","layer":"active_system","currency":"USD","revenue":"$10 billion","revenue_period":"Q3 2026, as press-reported (Bloomberg)","revenue_cites":["S17"],"market":"Model and platform providers","market_share":"not disclosed","note":"Press-reported; almost 50% above the $6.7 billion reported for the second quarter. No year-over-year quarterly growth is reported"},{"company":"Anthropic","segment":"Whole company","layer":"active_system","currency":"USD","revenue":"$17 billion","revenue_period":"Q3 2026, as press-reported","revenue_cites":["S17","S24"],"market":"Model and platform providers","market_share":"not disclosed","growth":1127,"growth_basis":"reported","note":"Press-reported; revenue bases differ from OpenAI's"},{"company":"Alphabet","segment":"Google Cloud","layer":"active_system","currency":"USD","revenue":"$30.7 billion","revenue_period":"Q3 2026","revenue_cites":["S13"],"market":"Model and platform providers","market_share":"not disclosed","growth":103,"growth_basis":"reported"},{"company":"Oracle","segment":"Cloud infrastructure","layer":"passive","currency":"USD","revenue":"$7.4 billion","revenue_period":"Fiscal Q1 2027","revenue_cites":["S10"],"market":"Capacity suppliers renting compute","market_share":"not disclosed","growth":121,"growth_basis":"reported","note":"Quarter to 31 August 2026"},{"company":"CoreWeave","segment":"Whole company","layer":"passive","currency":"USD","revenue":"3,661 (USD millions)","revenue_period":"Q3 2026, quarter to 30 September 2026","revenue_cites":["S11"],"market":"Capacity suppliers renting compute","market_share":"not disclosed","growth":168.2,"growth_basis":"reported"},{"company":"Nebius","segment":"Whole company","layer":"passive","currency":"USD","revenue":"980.8 (USD millions)","revenue_period":"Q3 2026","revenue_cites":["S12"],"market":"Capacity suppliers renting compute","market_share":"not disclosed","growth":571,"growth_basis":"reported"},{"company":"Amazon","segment":"AWS","layer":"passive","currency":"USD","revenue":"$46.0 billion","revenue_period":"Q3 2026","revenue_cites":["S14"],"market":"Capacity suppliers renting compute","market_share":"not disclosed","growth":39,"growth_basis":"reported"}],"labels":{"layers":{"passive":"Capacity suppliers renting compute","active_system":"Model and platform providers"}}},{"type":"signal_velocity","title":"Signal velocity, weighted","caption":"Tier-weighted operating signal against tier-weighted market commentary, per month, January to November 2026; raw distinct-headline counts and the 'other' theme in the data table. December is excluded as a partial month.","method":"Each distinct headline is weighted by source tier: issuer or partner release or filing 1.0, named trade or business publisher 0.6, aggregator, stock-commentary or social site 0.25. Each is classed by theme from its headline: operating (contracts, capacity, products, results), market commentary (valuation, funding, share price, ratings) or other.","cites":["S16"],"rows":[{"month":"2026-01","raw":63,"weighted":40.75,"by_theme":{"operating":19.5,"market":3.6,"other":17.65}},{"month":"2026-02","raw":54,"weighted":31.05,"by_theme":{"operating":14.95,"market":5.05,"other":11.05}},{"month":"2026-03","raw":90,"weighted":54.55,"by_theme":{"operating":30.05,"market":7.4,"other":17.1}},{"month":"2026-04","raw":136,"weighted":74.7,"by_theme":{"operating":38.05,"market":5.4,"other":31.25}},{"month":"2026-05","raw":133,"weighted":76.9,"by_theme":{"operating":43.35,"market":5.4,"other":28.15}},{"month":"2026-06","raw":201,"weighted":131.3,"by_theme":{"operating":77.25,"market":8.45,"other":45.6}},{"month":"2026-07","raw":490,"weighted":294.55,"by_theme":{"operating":160.3,"market":15.65,"other":118.6}},{"month":"2026-08","raw":490,"weighted":300,"by_theme":{"operating":187.85,"market":13.5,"other":98.65}},{"month":"2026-09","raw":710,"weighted":433.15,"by_theme":{"operating":184.45,"market":22.05,"other":226.65}},{"month":"2026-10","raw":585,"weighted":358.15,"by_theme":{"operating":153.1,"market":14.7,"other":190.35}},{"month":"2026-11","raw":618,"weighted":378.4,"by_theme":{"operating":210.6,"market":11,"other":156.8}}]}],"take":{"position":"We think OpenAI's demand is real and growing again, but the capacity built for it is underwritten by partners' balance sheets rather than OpenAI's earnings. Buyers and suppliers should treat OpenAI-linked commitments as framework demand from a well-funded but loss-making private counterparty until audited accounts appear.","basis":"Third-quarter revenue reached $10 billion with an adjusted operating margin of -109%; NVIDIA's guarantee on the Ohio leases reaches up to $105 billion; OpenAI projects $856 billion of compute and infrastructure spending through 2030 and cumulative negative free cash flow of $278 billion; no agreement publishes a minimum purchase.","confidence":"moderate","personas":[{"persona":"hyperscale_procurement","implication":"Expect OpenAI to keep absorbing large blocks of power, shell and accelerators years ahead: it has 11.2 gigawatts at two named campuses alone and contracts power in its own name. Where OpenAI is the anchor tenant, ask who guarantees the lease, as NVIDIA does in Ohio, and price the risk that phased capacity slips.","cites":["S2","S7","S8"]},{"persona":"institutional_investors","implication":"Exposure to OpenAI runs through listed suppliers: Microsoft's $10.0 billion of quarterly revenue from OpenAI, Oracle's $664 billion obligation backlog, CoreWeave's backlog and NVIDIA's guarantee ceiling. Read their disclosures as credit exposure to a private company whose adjusted operating margin was -109% last quarter, not as contracted, risk-free revenue.","cites":["S5","S10","S11","S7","S17"]},{"persona":"competing_vendors","implication":"OpenAI is diversifying its suppliers rather than consolidating them: NVIDIA, Cerebras, a Broadcom-built custom chip, and clouds from Microsoft, Oracle, AWS and CoreWeave. Vendors without a guarantee or financing offer start at a disadvantage, and custom inference silicon will compete for the same power OpenAI has already contracted.","cites":["S3","S9","S7","S14"]}]},"unit_economics":{"audited_statements":false,"metrics":[{"key":"incremental_margin","label":"Incremental adjusted operating margin, second to third quarter 2026","value":"-25.8%","kind":"derived","formula":"-(1.09 x 10 - 1.50 x 6.7) / (10 - 6.7): change in adjusted operating loss over change in revenue, $ billions, losses implied by the reported margins","cites":["S17"]},{"key":"capex_to_sales","label":"Capital spending to sales","value":"Not disclosed","kind":"not_disclosed","formula":"","reason":"OpenAI is private and files no audited statements; it reports no capital spending, and partners build, lease and guarantee most of the capacity it uses.","cites":["S17","S7"]},{"key":"incremental_roic","label":"Incremental return on capital","value":"Not disclosed","kind":"not_disclosed","formula":"","reason":"OpenAI discloses no invested capital or cost of capital, so a return on the capital behind its growth cannot be computed from public sources.","cites":["S17"]},{"key":"other","label":"Projected compute and infrastructure spend to projected revenue, 2026 to 2030 cumulative (not capital spending)","value":"101.9% (est.)","kind":"estimate","formula":"856 / 840, company projection as reported; includes leased capacity","cites":["S22"]},{"key":"customer_funding","label":"Partner credit support for OpenAI's leased capacity: NVIDIA guarantees, maximum","value":"up to $105 billion","kind":"reported","formula":"","cites":["S7"]},{"key":"funding_runway","label":"Equity raised in the March 2026 round; the FT reports OpenAI's model shows it could be depleted in 2028","value":"$122 billion","kind":"reported","formula":"","cites":["S18","S22"]}],"absorption":[{"scenario":"Revenue -10% against the third-quarter 2026 level, adjusted costs held flat","sales":"$9 billion","net_income":"-$11.9 billion","margin":"-132.2% (est.)","kind":"estimate"},{"scenario":"Revenue +25% against the third-quarter 2026 level, adjusted costs held flat","sales":"$12.5 billion","net_income":"-$8.4 billion","margin":"-67.2% (est.)","kind":"estimate"}],"verdict":"Public sources cannot show whether OpenAI's build is value-accretive. The increment is still loss-making at -25.8%, the company's own projection has compute and infrastructure spending at 101.9% of revenue through 2030, and OpenAI discloses no capital spending, invested capital or cost of capital, so capital intensity and incremental return on capital are left unmeasured rather than estimated. What would prove it is an audited income statement and cash flow statement, which the planned listing would provide, showing the incremental margin turning positive while partners' guarantees stay undrawn.","cites":["S17","S22","S7","S18"]},"change_view":[{"title":"Revenue growth stalls before the listing","text":"If quarterly revenue falls back toward the second-quarter pace, the cost base does not shrink with it: on the absorption arithmetic a revenue shortfall of one tenth widens the adjusted loss to about $11.9 billion, and the funding need rises just as the private market cools."},{"title":"The funding round closes small or on worse terms","text":"A round well below the $20 billion now reported, or a lower valuation, would test suppliers' backlogs directly, since much of Oracle's, CoreWeave's and Cerebras's growth is tied to OpenAI's ability to pay over many years."},{"title":"Audited numbers differ from the reported ones","text":"Every OpenAI figure here is press-reported or projected. A public prospectus that shows different revenue recognition, a weaker margin or larger commitments would change the view, in either direction, more than any single contract."}],"watch":[{"when":"Mid-December 2026, Oracle second-quarter fiscal 2027 results","date":"2026-12-10","estimated":true,"trigger":"Oracle's remaining performance obligations and cloud infrastructure growth against $664 billion and 121%, the clearest public read on OpenAI-linked backlog.","cites":["S10"]},{"when":"By the end of December 2026","date":"2026-12-31","estimated":true,"trigger":"Whether OpenAI's current funding round closes near the $20 billion reported, and at what valuation.","cites":["S20"]},{"when":"Late January 2027, Microsoft quarterly report","date":"2027-01-28","estimated":true,"trigger":"Microsoft's revenue from OpenAI against $10.0 billion and receivables against $7.2 billion; a rising receivable would be an early stress signal.","cites":["S5"]},{"when":"Early 2027","date":"2027-03-31","estimated":true,"trigger":"A public prospectus for the planned listing, the first audited view of OpenAI's revenue, costs and commitments.","cites":["S18","S25"]},{"when":"2028","date":"2028-01-01","estimated":true,"trigger":"First phased power deliveries for Project Camellia and the first leases at PORTS-Pike, when commitments start to become fixed costs.","cites":["S2","S6"]}],"sources":[{"id":"S1","title":"OpenAI: Building advertising for the way people use AI","url":"https://openai.com/index/new-chatgpt-ads-format-and-measurement","date":"2026-10-05","tier":"VRF","used_for":"weekly reach, advertising"},{"id":"S2","title":"OpenAI: Building AI infrastructure with the Effingham County community (Project Camellia)","url":"https://openai.com/index/building-ai-infrastructure-with-the-effingham-county-community","date":"2026-07-22","tier":"VRF","used_for":"Georgia campus, power contract, commitments"},{"id":"S3","title":"OpenAI and Broadcom unveil Jalapeño, OpenAI's first inference processor","url":"https://openai.com/index/openai-broadcom-jalapeno-inference-chip","date":"2026-06-24","tier":"VRF","used_for":"custom inference chip"},{"id":"S4","title":"OpenAI: OpenAI and AWS expand partnership at re:Invent","url":"https://openai.com/index/openai-aws-reinvent-2026","date":"2026-12-01","tier":"VRF","used_for":"AWS partnership"},{"id":"S5","title":"Microsoft quarterly report on Form 10-Q, quarter ended 30 September 2026 (OpenAI related-party disclosure)","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm","date":"2026-10-28","tier":"VRF","used_for":"revenue from OpenAI, receivables, stake, funding commitments"},{"id":"S6","title":"NVIDIA current report on Form 8-K: residual value guaranties with SB Energy","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm","date":"2026-08-17","tier":"VRF","used_for":"Ohio lease guarantees, OpenAI as tenant"},{"id":"S7","title":"NVIDIA CFO commentary on third-quarter fiscal 2027 results (Form 8-K exhibit 99.2)","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm","date":"2026-11-19","tier":"VRF","used_for":"guarantee ceiling and timing"},{"id":"S8","title":"NVIDIA release: PORTS-Pike Technology Campus to host NVIDIA AI compute for OpenAI (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/sbeoainvidia-portsrelease.htm","date":"2026-08-17","tier":"VRF","used_for":"Ohio campus scale and lease"},{"id":"S9","title":"Cerebras first-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/0002021728/000162828026044941/cbrsannouncesfinancialresu.htm","date":"2026-06-23","tier":"VRF","used_for":"OpenAI inference deal, OpenAI loan"},{"id":"S10","title":"Oracle first-quarter fiscal 2027 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm","date":"2026-09-10","tier":"VRF","used_for":"peer: cloud infrastructure, backlog"},{"id":"S11","title":"CoreWeave third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm","date":"2026-11-05","tier":"VRF","used_for":"peer: GPU cloud revenue, backlog"},{"id":"S12","title":"Nebius third-quarter 2026 results release (Form 6-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm","date":"2026-11-12","tier":"VRF","used_for":"peer: GPU cloud revenue"},{"id":"S13","title":"Alphabet third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm","date":"2026-10-28","tier":"VRF","used_for":"peer: Google Cloud"},{"id":"S14","title":"Amazon third-quarter 2026 results release (Form 8-K exhibit 99.1)","url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm","date":"2026-10-29","tier":"VRF","used_for":"peer: AWS; OpenAI agreement"},{"id":"S16","title":"Faraday evidence pack: OpenAI, distinct headlines per month, weighted","url":"faraday:evidence-pack/cac9118f-32cb-4244-99ac-c88c772ba82c","date":"2026-12-02","tier":"VRF","used_for":"signal velocity"},{"id":"S17","title":"OpenAI's quarterly revenue reportedly crosses $10B for the first time (TechCrunch, citing Bloomberg)","url":"https://techcrunch.com/2026/11/11/openais-quarterly-revenue-reportedly-crosses-10b-for-the-first-time/","date":"2026-11-11","tier":"SRC","used_for":"quarterly revenue, adjusted operating margin, run rate"},{"id":"S18","title":"OpenAI's revenue is reportedly $20 billion less than previously projected (TechCrunch, citing the Financial Times)","url":"https://techcrunch.com/2026/10/08/openais-revenue-is-reportedly-20-billion-less-than-previously-projected/","date":"2026-10-08","tier":"SRC","used_for":"run-rate restatement, March round, IPO timing"},{"id":"S19","title":"AI stocks crumble on report that OpenAI's annualized revenue is much lower than believed (SiliconANGLE)","url":"https://siliconangle.com/2026/10/08/ai-stocks-crumble-on-report-that-openais-annualized-revenue-is-much-lower-than-previously-believed/","date":"2026-10-08","tier":"SRC","used_for":"net vs gross run rate, growth, market reaction"},{"id":"S20","title":"OpenAI reportedly raises an additional $11 billion at a $1.25 trillion valuation (TechCrunch, citing Bloomberg)","url":"https://techcrunch.com/2026/11/06/openai-reportedly-raises-an-additional-11-billion-at-a-1-25-trillion-valuation/","date":"2026-11-06","tier":"SRC","used_for":"current funding round"},{"id":"S21","title":"Microsoft recorded $10 billion in revenue from OpenAI (TechCrunch)","url":"https://techcrunch.com/2026/10/28/microsoft-recorded-10-billion-in-revenue-from-openai/","date":"2026-10-28","tier":"SRC","used_for":"revenue share, Azure commitment"},{"id":"S22","title":"OpenAI projections point to a $278 billion cash burn through 2030 (Tom's Hardware, citing the Financial Times)","url":"https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-projections-point-to-a-massive-usd278-billion-cash-burn-through-2030-that-exceeds-the-national-budgets-of-indonesia-and-norway-usd856-billion-compute-tab-outpaces-tenfold-revenue-surge","date":"2026-09-21","tier":"SRC","used_for":"company projections 2026 to 2030"},{"id":"S23","title":"OpenAI says its ad business has already hit $1B in annualized revenue (SiliconANGLE)","url":"https://siliconangle.com/2026/08/31/openai-says-its-ad-business-has-already-hit-1b-in-annualized-revenue/","date":"2026-08-31","tier":"SRC","used_for":"advertising run rate, second-quarter operating loss"},{"id":"S24","title":"OpenAI reportedly raises $11B in new funding at $1.25T valuation (SiliconANGLE)","url":"https://siliconangle.com/2026/11/06/openai-reportedly-raises-11b-in-new-funding-at-1-25t-valuation/","date":"2026-11-06","tier":"SRC","used_for":"run-rate growth; Anthropic growth"},{"id":"S25","title":"OpenAI working on new $30B raise at $1.25T valuation ahead of IPO (TechCrunch, citing CNBC)","url":"https://techcrunch.com/2026/10/22/openai-working-on-new-30b-raise-at-1-25t-valuation-ahead-of-ipo/","date":"2026-10-22","tier":"SRC","used_for":"round terms, March valuation, IPO filing"}],"derived":[{"value":"$10.05 billion","formula":"1.50 * 6.7","inputs":[{"value":"-150%","source":"S17"},{"value":"$6.7 billion","source":"S17"}]},{"value":"$10.9 billion","formula":"1.09 * 10","inputs":[{"value":"-109%","source":"S17"},{"value":"$10 billion","source":"S17"}]},{"value":"-25.8%","formula":"(-1.09 * 10 + 1.50 * 6.7) / (10 - 6.7)","inputs":[{"value":"-109%","source":"S17"},{"value":"$10 billion","source":"S17"},{"value":"-150%","source":"S17"},{"value":"$6.7 billion","source":"S17"}]},{"value":"49.3%","formula":"(10 - 6.7) / 6.7","inputs":[{"value":"$10 billion","source":"S17"},{"value":"$6.7 billion","source":"S17"}]},{"value":"17.5%","formula":"(6.7 - 5.7) / 5.7","inputs":[{"value":"$6.7 billion","source":"S17"},{"value":"$5.7 billion","source":"S17"}]},{"value":"$20.9 billion","formula":"10 * (1 + 1.09)","inputs":[{"value":"$10 billion","source":"S17"},{"value":"-109%","source":"S17"}]},{"value":"$9 billion","formula":"10 * 0.9","inputs":[{"value":"$10 billion","source":"S17"}]},{"value":"$11.9 billion","formula":"10 * 2.09 - 10 * 0.9","inputs":[{"value":"$10 billion","source":"S17"},{"value":"-109%","source":"S17"}]},{"value":"-132.2%","formula":"(10 * 0.9 - 10 * 2.09) / (10 * 0.9)","inputs":[{"value":"$10 billion","source":"S17"},{"value":"-109%","source":"S17"}]},{"value":"$12.5 billion","formula":"10 * 1.25","inputs":[{"value":"$10 billion","source":"S17"}]},{"value":"$8.4 billion","formula":"10 * 2.09 - 10 * 1.25","inputs":[{"value":"$10 billion","source":"S17"},{"value":"-109%","source":"S17"}]},{"value":"-67.2%","formula":"(10 * 1.25 - 10 * 2.09) / (10 * 1.25)","inputs":[{"value":"$10 billion","source":"S17"},{"value":"-109%","source":"S17"}]},{"value":"101.9%","formula":"856 / 840","inputs":[{"value":"$856 billion","source":"S22"},{"value":"$840 billion","source":"S22"}]},{"value":"about 100%","formula":"10.0 / 10","inputs":[{"value":"$ 10.0 billion","source":"S5"},{"value":"$10 billion","source":"S17"}]},{"value":"$3.3 billion","formula":"10 - 6.7","inputs":[{"value":"$10 billion","source":"S17"},{"value":"$6.7 billion","source":"S17"}]},{"value":"$3,661 million","formula":"3661","inputs":[{"value":"$ 3,661","source":"S11"}]},{"value":"$1.2 billion","formula":"7.2 - 6.0","inputs":[{"value":"$ 7.2 billion","source":"S5"},{"value":"$ 6.0 billion","source":"S5"}]},{"value":"168.2","formula":"(3661 - 1365) / 1365","inputs":[{"value":"$ 3,661","source":"S11"},{"value":"$ 1,365","source":"S11"}]},{"value":"9.7 times","formula":"350 / 36","inputs":[{"value":"$350 billion","source":"S22"},{"value":"$36 billion","source":"S22"}]},{"value":"$40 billion","formula":"10 * 4","inputs":[{"value":"$10 billion","source":"S17"}]},{"value":"$24.7 billion","formula":"105 / 4.25","inputs":[{"value":"$105 billion","source":"S7"},{"value":"4.25 gigawatts","source":"S7"}]},{"value":"$26.7 million","formula":"20000 / 750","inputs":[{"value":"$20 billion","source":"S9"},{"value":"750 megawatts","source":"S9"}]},{"value":"11.2 gigawatts","formula":"3.2 + 8","inputs":[{"value":"3.2 gigawatts","source":"S2"},{"value":"8","source":"S8"}]},{"value":"-$10.05 billion","formula":"-1.50 * 6.7","inputs":[{"value":"-150%","source":"S17"},{"value":"$6.7 billion","source":"S17"}]},{"value":"-$10.9 billion","formula":"-1.09 * 10","inputs":[{"value":"-109%","source":"S17"},{"value":"$10 billion","source":"S17"}]},{"value":"-$11.9 billion","formula":"10 * 0.9 - 10 * 2.09","inputs":[{"value":"$10 billion","source":"S17"},{"value":"-109%","source":"S17"}]},{"value":"-$8.4 billion","formula":"10 * 1.25 - 10 * 2.09","inputs":[{"value":"$10 billion","source":"S17"},{"value":"-109%","source":"S17"}]}],"logo":null,"change_log":"v1, 2026-12-02: BL4-05 pilot (FDY-573), private-company run; template v2. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one); derived formulas now carry the sign of losses and declines; private-company unit economics: capital intensity and incremental return marked not disclosed with reasons, funding line added. | Fact check, 2026-12-05: OpenAI's own revenue now cites the press report of its revenue (S17) rather than Microsoft's revenue from OpenAI, and the 77% run-rate growth no longer sits beside quarterly revenue; the funding line notes the FT report that the March money could be depleted in 2028"}</script>
+<script>
+/* BL4-03 (FDY-571) figure library. Inlined into every rendered briefing by scripts/bl4/render.mjs.
+   Ported from the approved Corning Optical template (docs/bl4/template/corning-optical.index.html):
+   same geometry, colours, motion and tooltips, generalised to read spec.figures[].rows (template v2: seven
+   figure types incl. unit_economics_bridge and profit_pool; the cover logo is rendered server-side).
+   Browser-only, no dependencies, no network. Reads <script type="application/json" id="brief-spec">. */
+(function () {
+  const spec = JSON.parse(document.getElementById('brief-spec').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const A = css('--series-a'), B = css('--series-b'), INK = css('--ink'), INK2 = css('--ink-2'), HAIR = css('--hair'),
+    SURF = '#FCFAF6', FOREST = css('--forest'), RULEC = css('--rule'), AMBER = css('--amber');
+  const MONO = 'IBM Plex Mono, monospace';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const tip = document.getElementById('tip');
+  function hover(node, html) {
+    node.classList.add('hit'); node.setAttribute('tabindex', '0');
+    const show = (ev) => {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = node.getBoundingClientRect();
+      const x = (ev && ev.clientX) || r.left + r.width / 2, y = (ev && ev.clientY) || r.top;
+      tip.style.left = Math.max(8, Math.min(innerWidth - 290, x + 12)) + 'px';
+      tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => { tip.style.opacity = 0; };
+    node.addEventListener('mousemove', show); node.addEventListener('mouseleave', hide);
+    node.addEventListener('focus', () => show()); node.addEventListener('blur', hide);
+  }
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const anims = {};
+  const anim = (fig, node, frames, opts) => { (anims[fig] = anims[fig] || []).push({ node, frames, opts }); };
+  function play(fig) {
+    if (reduce) return;
+    (anims[fig] || []).forEach((a) => { if (a.node.animate) a.node.animate(a.frames, Object.assign({ easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }, a.opts)); });
+  }
+
+  /* ---------- value parsing (rows may hold numbers or sourced strings such as "$2.38 billion") ---------- */
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+  /** Money in $ millions: "$2.38 billion" -> 2380, "$532 million" -> 532, 1355 -> 1355. */
+  function money(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).toLowerCase(), n = num(s);
+    if (n == null) return null;
+    if (/\b(trillion|tn)\b|\dt\b/.test(s)) return n * 1e6;
+    if (/billion|\bbn\b|\db\b/.test(s)) return n * 1000;
+    if (/thousand|\dk\b/.test(s)) return n / 1000;
+    return n;
+  }
+  /** A count with an optional scale word: "~1 million" -> 1000000, "2.5k" -> 2500 (mirrors render.mjs scaled()). */
+  function scaled(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/,/g, '');
+    const m = s.match(/(-?\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand)\b/i) || s.match(/(-?\d+(?:\.\d+)?)(tn|bn|mn|k|m|b|t)\b/i);
+    if (!m) return num(s);
+    const f = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }[m[2].toLowerCase()];
+    return Number(m[1]) * f;
+  }
+  const unitLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)\s*$/, '').trim() || String(v == null ? '' : v);
+  /* Figure wording: resolved server-side from spec figures[].labels over neutral defaults (data-labels). */
+  const DEFAULT_LABELS = { layers: { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' }, shift: 'Architecture shift', funding: 'Funding', capital_head: 'Capital: capex vs funding', absorption_head: 'Absorption: margin if demand lags', series: { sales: 'Net sales', net_income: 'Net income' }, margin: 'net income margin', per_unit_head: null };
+  const cap1 = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
+  function labelsOf(node) {
+    let l = {}; try { l = JSON.parse(node.getAttribute('data-labels') || '{}') || {}; } catch (e) { l = {}; }
+    return Object.assign({}, DEFAULT_LABELS, l, { layers: Object.assign({}, DEFAULT_LABELS.layers, l.layers || {}), series: Object.assign({}, DEFAULT_LABELS.series, l.series || {}) });
+  }
+  /** Decimal year from "YYYY-MM-DD", "YYYY-MM", "YYYY-Qn" or "YYYY"; edge 'start'|'mid'|'end'. */
+  function yr(s, edge) {
+    if (s == null || s === '') return null;
+    const t = String(s);
+    let m;
+    const frac = (y, a, b) => { const A0 = Date.UTC(y, 0, 1), B0 = Date.UTC(y + 1, 0, 1); return y + (a - A0) / (B0 - A0) + (b || 0); };
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})/))) return frac(+m[1], Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if ((m = t.match(/^(\d{4})-(\d{2})$/))) { const y = +m[1], mo = +m[2] - 1; const a = Date.UTC(y, mo, 1), b = Date.UTC(y, mo + 1, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})-Q([1-4])$/i))) { const y = +m[1], q = +m[2] - 1; const a = Date.UTC(y, q * 3, 1), b = Date.UTC(y, q * 3 + 3, 1); return frac(y, edge === 'start' ? a : edge === 'end' ? b : (a + b) / 2); }
+    if ((m = t.match(/^(\d{4})$/))) { const y = +m[1]; return edge === 'start' ? y : edge === 'end' ? y + 1 : y + 0.5; }
+    return null;
+  }
+  const niceMax = (v, steps) => { const raw = v / steps, p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw) * p; return f * steps; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = (m) => { const x = String(m).match(/^\d{4}-(\d{2})/); return x ? MONTHS[+x[1] - 1] : String(m); };
+
+  /* ---------- agreements_timeline: {who, date, value, note, start, end, kind} ---------- */
+  function agreements(fig, plot, f) {
+    const rowsIn = f.rows, W = 940, L = 150, R = 24, T = 34, rowH = 46, H = T + rowsIn.length * rowH + 16;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const defs = el('defs', {}, svg);
+    const g1 = el('linearGradient', { id: 'fade-' + fig, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    el('stop', { offset: '0', 'stop-color': A, 'stop-opacity': 0.9 }, g1); el('stop', { offset: '1', 'stop-color': A, 'stop-opacity': 0 }, g1);
+    const asOf = yr(spec.as_of);
+    const starts = rowsIn.map((d) => yr(d.date)).filter((v) => v != null);
+    const ends = rowsIn.map((d) => yr(d.end, 'end')).filter((v) => v != null);
+    const x0 = Math.floor(Math.min(asOf, ...starts)), x1 = Math.max(x0 + 7, Math.ceil(Math.max(asOf, ...ends)));
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    for (let y = x0; y <= x1; y++) {
+      el('line', { x1: x(y), x2: x(y), y1: T - 6, y2: H - 12, stroke: HAIR, 'stroke-width': 1 }, svg);
+      if (y < x1) el('text', { x: x(y) + 4, y: T - 12, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, String(y));
+    }
+    el('line', { x1: x(asOf), x2: x(asOf), y1: T - 6, y2: H - 12, stroke: FOREST, 'stroke-width': 1.5 }, svg);
+    el('text', { x: x(asOf) + 5, y: H - 2, 'font-size': 11, fill: INK2 }, svg, 'Evidence cut-off');
+    rowsIn.forEach((d, i) => {
+      const cy = T + i * rowH + rowH / 2 - 4, a = yr(d.date) ?? asOf, col = d.kind === 'capex' ? B : A;
+      el('text', { x: 0, y: cy - 2, 'font-size': 14, 'font-weight': 600, fill: INK }, svg, d.who);
+      el('text', { x: 0, y: cy + 14, 'font-size': 11.5, fill: INK2 }, svg, d.value || '');
+      const s = d.start ? yr(d.start, 'start') : a, known = d.end != null && d.end !== '', e = known ? yr(d.end, 'end') : Math.min(a + 2.2, x1);
+      if (d.start && s > a) el('line', { x1: x(a), x2: x(s), y1: cy, y2: cy, stroke: col, 'stroke-width': 2 }, svg);
+      const bar = el('rect', { x: x(s), y: cy - 7, width: Math.max(2, x(e) - x(s)), height: 14, rx: 4, fill: known ? col : `url(#fade-${fig})` }, svg);
+      bar.style.transformOrigin = x(s) + 'px ' + cy + 'px';
+      const dot = el('circle', { cx: x(a), cy, r: 6, fill: col, stroke: SURF, 'stroke-width': 2 }, svg);
+      dot.style.transformOrigin = x(a) + 'px ' + cy + 'px';
+      const endYear = known ? String(d.end).slice(0, 4) : '';
+      const inside = known && x(e) > W - R - 110;
+      const lab = el('text', { x: x(e) + (inside ? -8 : 8), y: cy + 4, 'font-size': 11.5, fill: inside ? '#fff' : INK2, 'text-anchor': inside ? 'end' : 'start' }, svg,
+        known ? (d.kind === 'capex' ? 'programme to ' + endYear : 'through ' + endYear) : 'term not disclosed');
+      const hit = el('rect', { x: L - 4, y: cy - 20, width: W - L - R + 8, height: 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.who)}</b> · announced ${esc(d.date)}<br>${esc(d.value)}${d.note ? '<br>' + esc(d.note) : ''}`);
+      const delay = 250 + i * 380;
+      anim(fig, dot, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 350, delay });
+      anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: delay + 150 });
+      anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + 800 });
+    });
+  }
+
+  /* ---------- financials: {period, sales, net_income} in $ millions or sourced strings ---------- */
+  function financials(fig, plot, f, node) {
+    const lab = labelsOf(node), mLines = wrap(lab.margin, 12).slice(0, 2);
+    const q = f.rows.map((d) => ({ p: d.period, s: money(d.sales), n: money(d.net_income) }));
+    const W = 940, H = 380, R = 16, T = 26, Bm = 64, max = niceMax(Math.max(...q.map((d) => d.s || 0)) * 1.05, 5);
+    const L = Math.max(52, 16 + Math.max(...[0, 1, 2, 3, 4, 5].map((k) => fmt(Math.round(max / 5 * k)).length)) * 7.2, 14 + Math.max(...mLines.map((s) => s.length)) * 6);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (v) => T + (1 - v / max) * (H - T - Bm), base = y(0), band = (W - L - R) / q.length;
+    for (let k = 0; k <= 5; k++) { const t = max / 5 * k; el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, fmt(Math.round(t))); }
+    q.forEach((d, i) => {
+      const cx = L + band * i + band / 2, w = Math.min(24, band * 0.5), m = d.s && d.n != null ? (d.n / d.s * 100).toFixed(1) : null;
+      const path = (v, ww) => { const top = y(v), x0 = cx - ww / 2, r = 4; return `M${x0},${base}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + ww - r}Q${x0 + ww},${top} ${x0 + ww},${top + r}V${base}Z`; };
+      const s = el('path', { d: path(d.s || 0, w), fill: A }, svg);
+      const nodes = [s];
+      if (d.n != null) nodes.push(el('path', { d: path(d.n, w - 10), fill: B, stroke: SURF, 'stroke-width': 2 }, svg));
+      nodes.forEach((p) => { p.style.transformOrigin = cx + 'px ' + base + 'px'; });
+      const strong = i === 0 || i === q.length - 1;
+      const val = el('text', { x: cx, y: y(d.s || 0) - 8, 'font-size': 12.5, 'font-weight': strong ? 600 : 400, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, fmt(Math.round(d.s || 0)));
+      el('text', { x: cx, y: base + 18, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.p);
+      el('text', { x: cx, y: base + 36, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, m != null ? m + '%' : '');
+      const hit = el('rect', { x: cx - band / 2 + 4, y: T, width: band - 8, height: H - T - Bm + 40, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.p)}</b><br>${esc(lab.series.sales)} $${fmt(Math.round(d.s || 0))}M${d.n != null ? `<br>${esc(lab.series.net_income)} $${fmt(Math.round(d.n))}M<br>${esc(cap1(lab.margin))} ${m}%` : ''}`);
+      anim(fig, s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 });
+      if (nodes[1]) anim(fig, nodes[1], [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: i * 110 + 250 });
+      anim(fig, val, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 700 });
+    });
+    mLines.forEach((ln, li) => el('text', { x: L - 8, y: base + 36 + li * 12, 'font-size': 11, fill: INK2, 'text-anchor': 'end' }, svg, ln));
+  }
+
+  /* ---------- peers (v2): {company, segment, layer, currency, growth, growth_basis, revenue, note}; grouped by layer ---------- */
+  const reportedOf = (p) => { if (p.growth_basis !== 'organic') return num(p.growth); const m = String(p.note || '').match(/(-?\d+(?:\.\d+)?)%\s*reported/i); return m ? Number(m[1]) : null; };
+  /* ---------- peers (rulings 5 Dec 2026): 3 to 6 comparatives with cited revenue and market share; grouped by layer ---------- */
+  const NOT_DISC = /^not disclosed\b/i;
+  const shareOf = (p) => { const s = String(p.market_share == null ? '' : p.market_share); if (NOT_DISC.test(s)) return null; const m = s.replace(/,/g, '').match(/-?\d+(?:\.\d+)?/); return m ? Number(m[0]) : null; };
+  function layerOrderOf(rows) {
+    const seen = []; rows.forEach((r) => { if (r.layer != null && r.layer !== '' && seen.indexOf(r.layer) < 0) seen.push(r.layer); });
+    const fixed = ['passive', 'active_system', 'compute'].filter((k) => seen.indexOf(k) >= 0);
+    return fixed.concat(seen.filter((k) => fixed.indexOf(k) < 0));
+  }
+  const LAYER_NAMES = { passive: 'Passive layer', active_system: 'Active / system layer', compute: 'Compute' };
+  function peersShare(fig, plot, f, node) {
+    const selfName = (node.getAttribute('data-self') || '').toLowerCase();
+    const lab = labelsOf(node);
+    const d = f.rows.map((p) => Object.assign({}, p, { share: shareOf(p), isSelf: p.self === true || (p.self == null && selfName && String(p.company).toLowerCase().split(/\s+/)[0] === selfName) }));
+    const groups = layerOrderOf(d).map((k) => [k, (lab.layers && lab.layers[k]) || LAYER_NAMES[k] || k]);
+    // Revenue sits in a right column; a long period wraps onto a second line rather than running off the figure.
+    const W = 940, L = 250, R = 250, T = 30, groupH = 30, PERIOD_CHARS = 40;
+    const wrap = (t) => { const s = String(t || ''); if (s.length <= PERIOD_CHARS) return [s]; const cut = s.lastIndexOf(' ', PERIOD_CHARS); const k = cut > 10 ? cut : PERIOD_CHARS; return [s.slice(0, k), s.slice(k).trim()]; };
+    const rowH = d.some((p) => wrap(p.revenue_period).length > 1) ? 54 : 44;
+    const anyShare = d.some((p) => p.share != null);
+    const H = T + groups.length * groupH + d.length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.share || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    // no cited share at all: no share axis to read, only the per-row "not disclosed" boxes
+    if (anyShare) for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: L, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Market share, market named');
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, latest quarter, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.isSelf - a.isSelf) || ((b.share == null ? -1 : b.share) - (a.share == null ? -1 : a.share)));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, String(label).toUpperCase());
+      cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 6, h = 16, r = 4;
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.isSelf ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.market || p.segment || '');
+        let bar, txt;
+        if (p.share != null) {
+          const x1 = x(p.share);
+          bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.isSelf ? B : A }, svg);
+          bar.style.transformOrigin = L + 'px ' + ry + 'px';
+          txt = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.isSelf ? 600 : 400, fill: INK, 'font-family': MONO }, svg, String(p.market_share) + (p.share_period ? ' · ' + p.share_period : ''));
+        } else {
+          bar = el('rect', { x: L, y: ry - h / 2, width: 150, height: h, rx: r, fill: 'transparent', stroke: RULEC, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
+          txt = el('text', { x: L + 8, y: ry + 4.5, 'font-size': 11.5, fill: INK2, 'font-family': MONO }, svg, 'Share not disclosed');
+        }
+        const rev = String(p.revenue || '—');
+        el('text', { x: W - R + 20, y: ry - 1, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, /\b[A-Z]{3}\b/.test(rev) ? rev : rev + ' ' + (p.currency || ''));
+        wrap(p.revenue_period).forEach((line, li) => el('text', { x: W - R + 20, y: ry + 14 + li * 13, 'font-size': 10.5, fill: INK2 }, svg, line));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 4, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Market: ${esc(p.market || '')}<br>Share: ${esc(p.market_share || 'not disclosed')}${p.share_period ? ' (' + esc(p.share_period) + ')' : ''}<br>Revenue ${esc(p.revenue || '')} ${esc(p.currency || '')} (${esc(p.revenue_period || '')}, not converted)${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, txt, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+  function peers(fig, plot, f, node) {
+    if (f.rows.some((r) => typeof r.market_share === 'string')) return peersShare(fig, plot, f, node);
+    const self = (node.getAttribute('data-self') || '').toLowerCase();
+    let medians = {}; try { medians = JSON.parse(node.getAttribute('data-medians') || '{}'); } catch (e) { medians = {}; }
+    const d = f.rows.map((p) => {
+      const g = num(p.growth), rep = reportedOf(p);
+      return Object.assign({}, p, { g, organic: p.growth_basis === 'organic' ? g : null, bar: rep != null ? rep : g, self: self && String(p.company).toLowerCase().split(/\s+/)[0] === self });
+    });
+    const lab = labelsOf(node);
+    const groups = [['passive', lab.layers.passive], ['active_system', lab.layers.active_system]].filter(([k]) => d.some((p) => p.layer === k));
+    const W = 940, L = 250, R = 190, T = 30, rowH = 40, groupH = 30;
+    const H = T + groups.length * groupH + d.filter((p) => groups.some(([k]) => k === p.layer)).length * rowH + 30;
+    const top = Math.max(10, ...d.map((p) => p.bar || 0)), step = niceMax(top, 4) / 4, max = step * 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const x = (v) => L + Math.max(0, v) / max * (W - L - R);
+    for (let k = 0; k <= 4; k++) { const t = step * k; el('line', { x1: x(t), x2: x(t), y1: T - 4, y2: H - 26, stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: x(t), y: H - 10, 'font-size': 11.5, fill: INK2, 'text-anchor': 'middle', 'font-family': MONO }, svg, Math.round(t) + '%'); }
+    el('text', { x: W - R + 20, y: T - 10, 'font-size': 11, fill: INK2 }, svg, 'Revenue, own currency');
+    let cy = T, i = 0;
+    groups.forEach(([key, label]) => {
+      const rows = d.filter((p) => p.layer === key).sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity));
+      el('text', { x: 0, y: cy + 18, 'font-size': 11.5, 'font-weight': 600, fill: FOREST, 'font-family': MONO, 'letter-spacing': '.04em' }, svg, label.toUpperCase());
+      const top0 = cy + groupH - 6; cy += groupH;
+      rows.forEach((p) => {
+        const ry = cy + rowH / 2 - 4, h = 16, r = 4, x1 = x(p.bar ?? 0);
+        el('text', { x: 0, y: ry - 1, 'font-size': 14, 'font-weight': p.self ? 700 : 600, fill: INK }, svg, p.company);
+        el('text', { x: 0, y: ry + 14, 'font-size': 11.5, fill: INK2 }, svg, p.segment || '');
+        const bar = el('path', { d: `M${L},${ry - h / 2}H${x1 - r}Q${x1},${ry - h / 2} ${x1},${ry - h / 2 + r}V${ry + h / 2 - r}Q${x1},${ry + h / 2} ${x1 - r},${ry + h / 2}H${L}Z`, fill: p.self ? B : A }, svg);
+        bar.style.transformOrigin = L + 'px ' + ry + 'px';
+        if (p.organic != null) el('line', { x1: x(p.organic), x2: x(p.organic), y1: ry - h / 2 - 3, y2: ry + h / 2 + 3, stroke: INK, 'stroke-width': 2.5 }, svg);
+        const txt = p.organic != null ? (p.bar !== p.organic ? `+${p.bar}% (org. ${p.organic}%)` : `+${p.organic}% organic`) : `+${p.g}%`;
+        const lab = el('text', { x: x1 + 8, y: ry + 4.5, 'font-size': 12.5, 'font-weight': p.self ? 600 : 400, fill: INK, 'font-family': MONO }, svg, txt);
+        el('text', { x: W - R + 20, y: ry + 4.5, 'font-size': 12.5, fill: INK, 'font-family': MONO }, svg, (p.revenue || '—') + ' ' + (p.currency || ''));
+        const hit = el('rect', { x: 0, y: ry - rowH / 2 + 2, width: W, height: rowH - 4, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(p.company)}</b>${p.segment ? ' · ' + esc(p.segment) : ''}<br>Revenue ${esc(p.revenue || 'not reported')} (${esc(p.currency)}, not converted)<br>Growth ${esc(p.growth)}% year over year, ${esc(p.growth_basis)}${p.note ? '<br>' + esc(p.note) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, delay: i * 110 });
+        anim(fig, lab, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 110 + 650 });
+        cy += rowH; i++;
+      });
+      const med = medians[key];
+      if (med != null) {
+        el('line', { x1: x(med), x2: x(med), y1: top0, y2: cy - 4, stroke: FOREST, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+        el('text', { x: x(med) + 4, y: top0 + 10, 'font-size': 10.5, fill: FOREST, 'font-family': MONO }, svg, 'median ' + med + '%');
+      }
+    });
+    el('line', { x1: L, x2: L, y1: T - 4, y2: H - 26, stroke: RULEC, 'stroke-width': 1 }, svg);
+  }
+
+  /* ---------- signal_velocity (v2): {month, raw, weighted, by_theme{operating, market, other}, event} ---------- */
+  function velocity(fig, plot, f) {
+    const v = f.rows.map((d) => ({ m: monthLabel(d.month), raw: d.month, n: num(d.raw != null ? d.raw : d.n), op: num(d.by_theme ? d.by_theme.operating : d.n) || 0, mkt: num(d.by_theme ? d.by_theme.market : 0) || 0, oth: d.by_theme ? num(d.by_theme.other) : null, ev: d.event || '' }));
+    const peak = Math.max(1, ...v.map((d) => Math.max(d.op, d.mkt))), max = Math.ceil(peak * 1.15 / 2) * 2;
+    const W = 940, H = 340, L = 44, R = 20, T = 58, Bm = 40;
+    const tickStep = (() => { const raw = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 4, 5, 10].find((k) => k * p10 >= raw) * p10; })();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const y = (n) => T + (1 - n / max) * (H - T - Bm), step = (W - L - R) / Math.max(1, v.length - 1), x = (i) => L + i * step;
+    for (let t = 0; t <= max + 1e-9; t += tickStep) { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: HAIR, 'stroke-width': 1 }, svg); el('text', { x: L - 8, y: y(t) + 4, 'font-size': 11.5, fill: INK2, 'text-anchor': 'end', 'font-family': MONO }, svg, Math.round(t * 10) / 10); }
+    el('text', { x: L - 8, y: T - 14, 'font-size': 10.5, fill: INK2, 'text-anchor': 'start' }, svg, 'weighted headlines');
+    function series(key, col, width, delay) {
+      const pts = v.map((d, i) => [x(i), y(d[key])]);
+      const path = el('path', { d: 'M' + pts.map((p) => p.join(',')).join('L'), fill: 'none', stroke: col, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      const len = path.getTotalLength ? path.getTotalLength() : 2000; path.setAttribute('stroke-dasharray', len);
+      anim(fig, path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 2200, delay, easing: 'linear' });
+      v.forEach((d, i) => { const c = el('circle', { cx: x(i), cy: y(d[key]), r: 3.5, fill: col, stroke: SURF, 'stroke-width': 2 }, svg); c.style.transformOrigin = x(i) + 'px ' + y(d[key]) + 'px'; anim(fig, c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: delay + i * 200 }); });
+    }
+    series('op', A, 2.5, 0); series('mkt', AMBER, 2, 300);
+    v.forEach((d, i) => {
+      el('text', { x: x(i), y: H - Bm + 20, 'font-size': 12, fill: INK, 'text-anchor': 'middle' }, svg, d.m);
+      if (d.ev) {
+        const last = i === v.length - 1, first = i === 0, yy = Math.min(y(d.op), y(d.mkt));
+        const t = el('text', { x: last || first ? x(i) - 6 : x(i), y: Math.max(12, yy - 12), 'font-size': 11.5, fill: INK2, 'text-anchor': last ? 'end' : first ? 'start' : 'middle' }, svg, d.ev);
+        anim(fig, t, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: i * 200 + 400 });
+      }
+      const hit = el('rect', { x: x(i) - step / 2, y: T - 20, width: step, height: H - T - Bm + 24, fill: 'transparent' }, svg);
+      hover(hit, `<b>${esc(d.raw)}</b><br>Operating news ${d.op.toFixed(2)} · market commentary ${d.mkt.toFixed(2)} (weighted)${d.oth != null ? '<br>Other ' + d.oth.toFixed(2) : ''}${d.n != null ? '<br>' + d.n + ' distinct headlines, unweighted' : ''}${d.ev ? '<br>' + esc(d.ev) : ''}`);
+    });
+  }
+
+  /* ---------- word wrap for SVG labels ---------- */
+  const wrap = (s, n) => String(s || '').split(/\s+/).reduce((lines, w) => { const l = lines[lines.length - 1]; if ((l + ' ' + w).trim().length > n && l) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); return lines; }, ['']);
+
+  /* ---------- unit_economics_bridge: rows {panel: margin|capital|absorption, label, value|margin, kind, role}; absorption panel adds spec.unit_economics.absorption ---------- */
+  function bridge(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const W = 940, H = 340, T = 40, Bm = 66, pw = 280, gap = 50, base = H - Bm;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const panelX = (i) => i * (pw + gap);
+    const head = (i, t) => el('text', { x: panelX(i), y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, t);
+    head(0, 'Margin: base vs increment'); head(1, lab.capital_head); head(2, lab.absorption_head);
+    const kindFill = (k) => k === 'estimate' ? AMBER : k === 'reported' ? A : B;
+    const margin = f.rows.filter((r) => r.panel === 'margin').map((r) => ({ k: r.label, v: num(r.value), kind: r.kind }));
+    const absorption = f.rows.filter((r) => r.panel === 'absorption').map((r) => ({ k: r.label, v: num(r.margin != null ? r.margin : r.value), kind: r.kind, ni: r.net_income, sales: r.sales }))
+      .concat(((spec.unit_economics && spec.unit_economics.absorption) || []).map((a) => ({ k: a.scenario, v: num(a.margin), kind: a.kind, ni: a.net_income, sales: a.sales })));
+    const pmax = niceMax(Math.max(10, ...margin.concat(absorption).map((r) => r.v || 0)) * 1.1, 2);
+    function bars(i, rows) {
+      const y = (v) => base - (v / pmax) * (base - T), step = pw / Math.max(1, rows.length), bw = Math.min(56, step * 0.7);
+      [0, pmax / 2, pmax].forEach((t) => el('line', { x1: panelX(i), x2: panelX(i) + pw, y1: y(t), y2: y(t), stroke: HAIR }, svg));
+      rows.forEach((r, j) => {
+        const cx = panelX(i) + step * j + step / 2, top = y(r.v || 0);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: base - top, rx: 3, fill: kindFill(r.kind), opacity: r.kind === 'estimate' ? 0.85 : 1 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + base + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, r.v + '%' + (r.kind === 'estimate' ? ' est.' : ''));
+        const short = String(r.k).replace(/:.*$/, '');
+        wrap(short, Math.max(10, Math.floor(step / 7))).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: base + 16 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        const hit = el('rect', { x: cx - step / 2, y: T, width: step, height: base - T, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.k)}</b><br>${r.v}% ${esc(lab.margin)}${r.ni ? `<br>${esc(lab.series.net_income)} ${esc(r.ni)} on ${esc(lab.series.sales.toLowerCase())} ${esc(r.sales)}` : ''}<br><span style="opacity:.75">${r.kind === 'estimate' ? 'Faraday estimate' : r.kind === 'derived' ? 'Derived' : 'Reported'}</span>`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: i * 500 + j * 140 });
+      });
+    }
+    bars(0, margin); bars(2, absorption);
+    const cap = f.rows.filter((r) => r.panel === 'capital');
+    const capex = cap.filter((r) => r.role === 'capex'), fund = cap.filter((r) => r.role !== 'capex');
+    const capexV = capex.reduce((a, r) => a + (money(r.value) || 0), 0), fundV = fund.reduce((a, r) => a + (money(r.value) || 0), 0);
+    if (capex.length || fund.length) {
+      const cmax = niceMax(Math.max(capexV, fundV) * 1.05, 2), y2 = (v) => base - (v / cmax) * (base - T), x0 = panelX(1), bw = 70;
+      [0, cmax / 2, cmax].forEach((t) => el('line', { x1: x0, x2: x0 + pw, y1: y2(t), y2: y2(t), stroke: HAIR }, svg));
+      const capR = el('rect', { x: x0 + 40, y: y2(capexV), width: bw, height: base - y2(capexV), rx: 3, fill: B }, svg); capR.style.transformOrigin = (x0 + 40) + 'px ' + base + 'px';
+      el('text', { x: x0 + 40 + bw / 2, y: y2(capexV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, '$' + fmt(Math.round(capexV)) + 'M');
+      el('text', { x: x0 + 40 + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, 'Capex');
+      hover(capR, capex.map((r) => `<b>${esc(r.label)}</b><br>${esc(r.value)}`).join('<br>'));
+      anim(fig, capR, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, delay: 600 });
+      const fx = x0 + 150; let acc = 0;
+      fund.forEach((r, j) => {
+        const v = money(r.value) || 0, y0 = y2(acc), y1 = y2(acc + v);
+        const rr = el('rect', { x: fx, y: y1, width: bw, height: y0 - y1, rx: 3, fill: A, opacity: j ? 0.6 : 1 }, svg); rr.style.transformOrigin = fx + 'px ' + base + 'px';
+        el('text', { x: fx + bw + 6, y: (y0 + y1) / 2 + 4, 'font-size': 10.5, fill: INK2 }, svg, '$' + fmt(Math.round(v)) + 'M');
+        hover(rr, `<b>${esc(r.label)}</b><br>${esc(r.value)}`);
+        anim(fig, rr, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 800 + j * 400 });
+        acc += v;
+      });
+      if (capexV && fund.length) el('text', { x: fx + bw / 2, y: y2(fundV) - 7, 'font-size': 13, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, (fundV / capexV * 100).toFixed(1) + '%');
+      el('text', { x: fx + bw / 2, y: base + 16, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, lab.funding);
+    }
+    el('text', { x: panelX(2), y: H - 6, 'font-size': 10.5, fill: INK2 }, svg, 'Dashed bars are Faraday estimates.');
+  }
+
+  /* ---------- profit_pool: rows {layer, item, value, unit, kind, cpo_effect}; left = reported currency pools by layer, right = per-unit content ---------- */
+  function pool(fig, plot, f, node) {
+    const lab = labelsOf(node);
+    const idx = (a) => (node.getAttribute(a) || '').split(',').filter((s) => s !== '').map(Number);
+    const left = idx('data-pool-left').map((i) => f.rows[i]), right = idx('data-pool-right').map((i) => f.rows[i]);
+    const unsized = f.rows.filter((r) => r.kind === 'unsized');
+    const lorder = layerOrderOf(f.rows), known = ['passive', 'active_system', 'compute'];
+    const fixedLayers = lorder.every((l) => known.indexOf(l) >= 0);
+    const colOf = (l) => fixedLayers ? (l === 'passive' ? B : l === 'active_system' ? A : '#C3C9BC') : ([B, A][lorder.indexOf(l)] || '#C3C9BC');
+    const order = {}; lorder.forEach((l, k) => { order[l] = fixedLayers ? known.indexOf(l) : k; });
+    const eff = (r) => typeof r.shift_effect === 'string' ? r.shift_effect : (r.cpo_effect || '');
+    const L1 = left.slice().sort((a, b) => (order[a.layer] - order[b.layer]) || (money(b.value) - money(a.value)));
+    const rowH = 40, T = 36, H = Math.max(T + 18 + L1.length * rowH, 300);
+    const svg = el('svg', { viewBox: `0 0 940 ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const Wl = right.length || unsized.length ? 540 : 900;
+    if (L1.length) {
+      const unit = L1[0].unit || 'USD';
+      el('text', { x: 0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, `Revenue pools, ${unit} billions (named companies only)`);
+      const vmax = niceMax(Math.max(...L1.map((r) => money(r.value) / 1000)) * 1.08, 4), Lx = 0, x = (v) => Lx + v / vmax * (Wl - 90);
+      L1.forEach((r, i) => {
+        const cy = T + 18 + i * rowH, v = money(r.value) / 1000, self = (node.getAttribute('data-self') || '').toLowerCase();
+        el('text', { x: 0, y: cy - 6, 'font-size': 12.5, 'font-weight': self && r.item.toLowerCase().startsWith(self) ? 700 : 500, fill: INK }, svg, r.item.length > 70 ? r.item.slice(0, 68) + '…' : r.item);
+        const bar = el('rect', { x: Lx, y: cy, width: Math.max(2, x(v) - Lx), height: 14, rx: 3, fill: colOf(r.layer) }, svg); bar.style.transformOrigin = Lx + 'px ' + cy + 'px';
+        el('text', { x: x(v) + 6, y: cy + 11, 'font-size': 12, fill: INK, 'font-family': MONO }, svg, r.value);
+        const hit = el('rect', { x: 0, y: cy - rowH + 16, width: Wl, height: rowH, fill: 'transparent' }, svg);
+        hover(hit, `<b>${esc(r.item)}</b><br>${esc(r.value)} · ${esc((lab.layers && lab.layers[r.layer]) || LAYER_NAMES[r.layer] || r.layer)}${eff(r) ? '<br>' + esc(lab.shift) + ': ' + esc(eff(r)) : ''}`);
+        anim(fig, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: i * 120 });
+      });
+    }
+    const X0 = 600;
+    if (right.length) {
+      const unit = right[0].unit;
+      el('text', { x: X0, y: 16, 'font-size': 12.5, 'font-weight': 600, fill: INK }, svg, lab.per_unit_head || (unit ? unit.charAt(0).toUpperCase() + unit.slice(1) + ' per unit' : 'Per unit'));
+      const vmax = Math.max(...right.map((r) => scaled(r.value))) * 1.06, yv = (v) => H - 50 - (v / vmax) * (H - 50 - T - 30), bw = 64;
+      right.forEach((r, i) => {
+        const cx = X0 + 62 + i * 115, v = scaled(r.value), top = yv(v);
+        const rect = el('rect', { x: cx - bw / 2, y: top, width: bw, height: H - 50 - top, rx: 3, fill: colOf(r.layer === 'compute' && fixedLayers ? 'passive' : r.layer), opacity: i ? 1 : 0.7 }, svg);
+        if (r.kind === 'estimate') { rect.setAttribute('stroke-dasharray', '4 3'); rect.setAttribute('stroke', INK2); }
+        rect.style.transformOrigin = cx + 'px ' + (H - 50) + 'px';
+        el('text', { x: cx, y: top - 7, 'font-size': 14, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, svg, unitLabel(r.value));
+        wrap(r.item, 18).slice(0, 3).forEach((ln, li) => el('text', { x: cx, y: H - 34 + li * 13, 'font-size': 11, fill: INK2, 'text-anchor': 'middle' }, svg, ln));
+        hover(rect, `<b>${esc(r.value)}</b><br>${esc(r.item)}${eff(r) ? '<br>' + esc(lab.shift) + ': ' + esc(eff(r)) : ''}`);
+        anim(fig, rect, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 800, delay: 500 + i * 300 });
+      });
+    }
+    unsized.slice(0, 2).forEach((r, i) => {
+      const bx = Math.min(X0 + 32 + right.length * 115 + i * 132, 940 - 128), by = T + 8;
+      const g = el('g', {}, svg);
+      el('rect', { x: bx, y: by, width: 126, height: 62, rx: 4, fill: 'none', stroke: RULEC, 'stroke-dasharray': '4 3' }, g);
+      el('text', { x: bx + 10, y: by + 20, 'font-size': 11.5, 'font-weight': 600, fill: INK2 }, g, r.item.length > 19 ? r.item.slice(0, 18) + '…' : r.item);
+      wrap('not sized' + (r.value && !/^not sized$/i.test(r.value) ? ': ' + r.value.replace(/^not sized:?\s*/i, '') : ''), 20).slice(0, 2).forEach((ln, li) => el('text', { x: bx + 10, y: by + 36 + li * 13, 'font-size': 11, fill: INK2 }, g, ln));
+    });
+  }
+
+
+  /* ---------- where_they_play: isometric campus; rows {area, role, label, note} ---------- */
+  function campus(fig, plot, f) {
+    const W = 940, H = 535, ox = 350, oy = 186, cx = 22.5, cy = 13, cz = 26, GOLD = B, GREY = '#C3C9BC';
+    const rows = f.rows;
+    const roleOf = (area) => { const r = rows.find((d) => d.area === area); return r ? r.role : null; };
+    const has = (area) => roleOf(area) != null;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': f.title }, plot);
+    const P = (x, y, z) => [ox + (x - y) * cx, oy + (x + y) * cy - (z || 0) * cz];
+    const pts = (a) => a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const poly = (a, attrs) => el('polygon', Object.assign({ points: pts(a) }, attrs), svg);
+    function box(x0, y0, x1, y1, z0, z1, c, o) {
+      o = o || {};
+      const st = { stroke: o.stroke || 'none', 'stroke-width': 1, 'fill-opacity': o.op || 1 };
+      poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], Object.assign({ fill: c[1] }, st));
+      poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]], Object.assign({ fill: c[2] }, st));
+      poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Object.assign({ fill: c[0] }, st));
+    }
+    const fibers = [];
+    function fiber(a, w, dash, plays) {
+      const colr = plays ? GOLD : GREY;
+      const d = 'M' + a.map((p) => P(p[0], p[1], p[2]).map((n) => n.toFixed(1)).join(',')).join('L');
+      const baseP = el('path', { d, fill: 'none', stroke: colr, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (dash) baseP.setAttribute('stroke-dasharray', dash);
+      const glow = plays ? el('path', { d, fill: 'none', stroke: '#FFF8E6', 'stroke-width': Math.max(1, w - 1.5), 'stroke-linecap': 'round', 'stroke-dasharray': '2 26', opacity: reduce ? 0 : 0.95 }, svg) : null;
+      fibers.push({ base: baseP, glow });
+      return baseP;
+    }
+    const EQ = ['#DADED4', '#B7BEAF', '#A2AA9A'], EQG = [GOLD, '#B08224', '#9C7420'], HALL = ['#325638', '#325638', '#325638'];
+    const eq = (area) => roleOf(area) === 'plays' ? EQG : EQ;
+    const text = (p, t, o) => el('text', Object.assign({ x: p[0], y: p[1], 'font-size': 12, 'font-weight': 600, fill: INK, 'text-anchor': 'middle' }, o || {}), svg, t);
+    const plays = (area) => roleOf(area) === 'plays';
+
+    /* remote halls (campus context) */
+    [[-7.5, 2.75, 'DC2'], [-2, -7.5, 'DC3'], [8.5, -8, 'DC4']].forEach((h) => {
+      box(h[0], h[1], h[0] + 5, h[1] + 3.5, 0, 1.2, HALL, { op: 0.14, stroke: '#325638' });
+      const p = P(h[0] + 2.5, h[1] + 1.75, 1.2); text([p[0], p[1] + 4], h[2]);
+    });
+    if (has('campus_backbone')) {
+      fiber([[16, 6.25, 0], [16, -2.5, 0], [-1, -2.5, 0], [-1, 4.5, 0], [-2.5, 4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[11, -2.5, 0], [11, -4.5, 0]], 4, null, plays('campus_backbone'));
+      fiber([[0.5, -2.5, 0], [0.5, -4, 0]], 4, null, plays('campus_backbone'));
+    }
+    if (has('carrier_longhaul')) {
+      fiber([[16, 2, 0], [21, 2, 0]], 4, '10 6', plays('carrier_longhaul'));
+      const a = P(21, 2, 0); el('path', { d: `M${a[0] + 12},${a[1] + 7}l-14,-1.5l5.5,-9.5z`, fill: plays('carrier_longhaul') ? GOLD : GREY }, svg);
+      text([a[0] + 18, a[1] + 3], 'Carrier and', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+      text([a[0] + 18, a[1] + 18], 'long-haul networks', { 'text-anchor': 'start', 'font-weight': 400, fill: INK2 });
+    }
+    if (has('power_train')) { box(15, 8.5, 17, 10, 0, 1, eq('power_train')); text(P(16, 10.6, 0), 'Power', { 'font-weight': 400, fill: INK2 }); }
+
+    /* DC1 cutaway: back walls and floor (building shell) */
+    const shell = plays('building_shell');
+    poly([[0, 0, 1], [14, 0, 1], [14, 0, 0], [0, 0, 0]], { fill: shell ? '#E8D29E' : '#E6DFD2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 1], [0, 9, 1], [0, 9, 0], [0, 0, 0]], { fill: shell ? '#DDC388' : '#DCD4C5', stroke: shell ? GOLD : RULEC, 'stroke-width': 1 });
+    poly([[0, 0, 0], [14, 0, 0], [14, 9, 0], [0, 9, 0]], { fill: '#F1ECE2', stroke: shell ? GOLD : RULEC, 'stroke-width': 1.25 });
+    if (has('cooling')) { box(1, -1.6, 4, -0.4, 0, 1.4, eq('cooling')); text(P(2.5, -2.2, 1.4), 'Cooling', { 'font-weight': 400, fill: INK2 }); }
+
+    /* equipment, back to front */
+    function rackRow(x0, y0, n, wd, c) {
+      box(x0, y0, x0 + n * wd, y0 + 0.9, 0, 2, c);
+      for (let i = 1; i < n; i++) { const xx = x0 + i * wd; el('polyline', { points: pts([[xx, y0, 2], [xx, y0 + 0.9, 2], [xx, y0 + 0.9, 0]]), fill: 'none', stroke: '#8E9787', 'stroke-width': 0.8 }, svg); }
+    }
+    const computeRows = has('compute') || has('rack_row');
+    if (computeRows) { rackRow(1, 1, 6, 0.75, eq('compute')); rackRow(1, 3, 6, 0.75, eq('compute')); rackRow(1, 5, 6, 0.75, eq('compute')); }
+    if (has('storage')) { rackRow(8.6, 1.2, 4, 0.7, eq('storage')); rackRow(8.6, 3.2, 4, 0.7, eq('storage')); }
+    const mda = has('main_distribution') || has('indoor_trunks');
+    if (mda) rackRow(6.8, 7.2, 2, 0.9, eq('main_distribution'));
+    if (has('meet_me')) {
+      const mm = rows.some((d) => d.area === 'meet_me' && d.role === 'plays');
+      box(13, 6, 13.5, 6.5, 0, 1.2, mm ? EQG : EQ);
+      box(11.4, 5.6, 14, 9, 0, 2.4, mm ? [GOLD, GOLD, GOLD] : EQ, { op: 0.13, stroke: mm ? GOLD : '#8E9787' });
+    }
+    /* overhead fiber inside the hall */
+    const rowY = [1, 3, 5];
+    if (has('rack_row')) rowY.forEach((yy) => fiber([[1.3, yy + 0.45, 2.03], [5.3, yy + 0.45, 2.03]], 2, null, plays('rack_row')));
+    if (has('indoor_trunks')) {
+      const p = plays('indoor_trunks');
+      if (computeRows) { fiber([[7.25, 7.65, 2], [7.25, 7.65, 2.4], [7.25, 6.5, 2.4], [6.2, 6.5, 2.4], [6.2, 1.45, 2.4]], 3, null, p); rowY.forEach((yy) => fiber([[6.2, yy + 0.45, 2.4], [5.5, yy + 0.45, 2.4], [5.3, yy + 0.45, 2.03]], 3, null, p)); }
+      if (has('storage')) { fiber([[8.15, 7.65, 2], [8.15, 7.65, 2.4], [8.15, 6.5, 2.4], [10, 6.5, 2.4], [10, 1.65, 2.4]], 3, null, p); fiber([[10, 3.65, 2.4], [10, 3.65, 2.03]], 3, null, p); fiber([[10, 1.65, 2.4], [10, 1.65, 2.03]], 3, null, p); }
+      if (has('meet_me')) fiber([[8.6, 7.9, 2], [8.9, 7.9, 2.4], [13.25, 7.9, 2.4], [13.25, 6.25, 2.4], [13.25, 6.25, 1.2]], 3, null, p);
+    }
+    if (has('meet_me') && has('campus_backbone')) fiber([[13.5, 6.25, 0.6], [14, 6.25, 0.6], [16, 6.25, 0]], 4, null, plays('campus_backbone'));
+    const d1 = P(9.9, 8.5, 0); text([d1[0], d1[1]], 'DC1');
+
+    /* numbered tags: plays 1..n, adjacent A..; order follows rows */
+    const POS = {
+      'rack_row:plays': [3.4, 3.45, 2.03], 'rack_row:adjacent': [3.4, 3.45, 2.03],
+      'indoor_trunks:plays': [6.2, 4.6, 2.4], 'indoor_trunks:adjacent': [6.2, 4.6, 2.4],
+      'meet_me:plays': [13.25, 6.25, 1.95], 'meet_me:adjacent': [12.6, 9, 1.2],
+      'campus_backbone:plays': [6.5, -2.5, 0], 'campus_backbone:adjacent': [6.5, -2.5, 0],
+      'carrier_longhaul:plays': [18.6, 2, 0], 'carrier_longhaul:adjacent': [18.6, 2, 0],
+      'compute:plays': [1.7, 5.45, 2.03], 'compute:adjacent': [1.7, 5.45, 2.03],
+      'main_distribution:plays': [7.7, 8.1, 1], 'main_distribution:adjacent': [7.7, 8.1, 1],
+      'storage:plays': [11.4, 3.65, 1], 'storage:adjacent': [11.4, 3.65, 1],
+      'power_train:plays': [16, 9.25, 1], 'power_train:adjacent': [16, 9.25, 1],
+      'cooling:plays': [2.5, -1, 1.4], 'cooling:adjacent': [2.5, -1, 1.4],
+      'building_shell:plays': [0, 4.5, 1], 'building_shell:adjacent': [0, 4.5, 1],
+    };
+    const tags = [];
+    let np = 0, na = 0;
+    rows.forEach((r) => {
+      const p = POS[r.area + ':' + r.role];
+      if (!p) return;
+      const isPlay = r.role === 'plays';
+      const label = isPlay ? String(++np) : String.fromCharCode(65 + na++);
+      const g = el('g', {}, svg), q = P(p[0], p[1], p[2]);
+      el('circle', { cx: q[0], cy: q[1], r: 10, fill: isPlay ? GOLD : GREY, stroke: SURF, 'stroke-width': 2 }, g);
+      el('text', { x: q[0], y: q[1] + 4, 'font-size': 11.5, 'font-weight': 600, fill: INK, 'text-anchor': 'middle', 'font-family': MONO }, g, label);
+      const hit = el('circle', { cx: q[0], cy: q[1], r: 16, fill: 'transparent' }, g);
+      hover(hit, `<b>${esc(r.label)}</b>${r.note ? '<br>' + esc(r.note) : ''}`);
+      g.style.transformOrigin = q[0] + 'px ' + q[1] + 'px';
+      tags.push(g);
+    });
+    if (!reduce) fibers.forEach((fb) => { if (fb.glow && fb.glow.animate) fb.glow.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: 0 }], { duration: 1100, iterations: Infinity, easing: 'linear' }); });
+    fibers.forEach((fb, i) => {
+      const len = fb.base.getTotalLength ? fb.base.getTotalLength() : 400;
+      if (!fb.base.getAttribute('stroke-dasharray')) anim(fig, fb.base, [{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 900, delay: 120 + i * 90, easing: 'ease-out' });
+    });
+    tags.forEach((g, i) => anim(fig, g, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 300, delay: 600 + i * 120 }));
+  }
+
+  const DRAW = { agreements_timeline: agreements, financials, peers, signal_velocity: velocity, where_they_play: campus, unit_economics_bridge: bridge, profit_pool: pool };
+  document.querySelectorAll('figure[data-fig-index]').forEach((node) => {
+    const i = node.getAttribute('data-fig-index'), f = spec.figures[+i], plot = node.querySelector('.plot');
+    if (!f || !DRAW[f.type] || !plot) return;
+    try { DRAW[f.type](i, plot, f, node); } catch (e) { console.warn('BL4 figure ' + f.type + ' failed: ' + e.message); }
+  });
+  document.querySelectorAll('button.play').forEach((b) => b.addEventListener('click', () => play(b.dataset.fig)));
+  if ('IntersectionObserver' in window && !reduce) {
+    const seen = {};
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const fi = e.target.getAttribute('data-fig-index'); if (e.isIntersecting && !seen[fi]) { seen[fi] = 1; play(fi); } }), { threshold: 0.35 });
+    document.querySelectorAll('figure[data-fig-index]').forEach((n) => io.observe(n));
+  }
+  if (reduce) document.querySelectorAll('button.play').forEach((b) => { b.hidden = true; });
+})();
+
+</script>
+</body>
+</html>

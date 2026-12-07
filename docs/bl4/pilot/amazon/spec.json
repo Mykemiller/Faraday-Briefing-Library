@@ -617,24 +617,38 @@
   },
   {
    "type": "peers",
-   "title": "Peers by layer",
-   "caption": "Latest reported quarter. Layers: passive here means GPU clouds that rent dedicated accelerator capacity; active/system means full-stack hyperscale clouds. Growth is year over year in each company's reporting currency, as reported; revenue is not converted and the layers are not ranked against each other.",
-   "method": "Layer medians use reported growth; none of these companies gives organic growth for the segment shown. CoreWeave growth is Faraday arithmetic on its reported revenue. Microsoft does not state Azure revenue in its release, so no revenue is shown for it.",
+   "title": "Comparatives by layer",
+   "caption": "Five comparatives chosen for fit, grouped by the layer they sell into. Revenue is the latest reported quarter of the segment that sells into the same layer, period stated per row, in each company's reporting currency and not converted; market share is shown where a cited source gives it.",
+   "method": "Revenue as each company reports it for its latest quarter: the segment that sells into the layer where the company reports one, otherwise the whole company, as each row states. No cited source gives a market share for these segments, so each share reads not disclosed rather than an estimate.",
    "rows": [
     {
      "company": "Amazon",
+     "self": true,
      "segment": "AWS",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$46.0 billion",
+     "revenue_period": "Q3 2026, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S1"
+     ],
+     "market": "Full-stack hyperscale clouds",
+     "market_share": "not disclosed",
      "growth": 39,
-     "growth_basis": "reported",
-     "revenue": "$46.0 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Microsoft",
      "segment": "Azure",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$33,165 million",
+     "revenue_period": "Fiscal Q1 2027, quarter to 30 September 2026",
+     "revenue_cites": [
+      "S7"
+     ],
+     "market": "Full-stack hyperscale clouds",
+     "market_share": "not disclosed",
      "growth": 48,
      "growth_basis": "reported"
     },
@@ -643,18 +657,30 @@
      "segment": "Google Cloud",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$30.7 billion",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S8"
+     ],
+     "market": "Full-stack hyperscale clouds",
+     "market_share": "not disclosed",
      "growth": 103,
-     "growth_basis": "reported",
-     "revenue": "$30.7 billion"
+     "growth_basis": "reported"
     },
     {
      "company": "Oracle",
      "segment": "Cloud infrastructure",
      "layer": "active_system",
      "currency": "USD",
+     "revenue": "$7.4 billion",
+     "revenue_period": "Fiscal Q1 2027",
+     "revenue_cites": [
+      "S9"
+     ],
+     "market": "Full-stack hyperscale clouds",
+     "market_share": "not disclosed",
      "growth": 121,
      "growth_basis": "reported",
-     "revenue": "$7.4 billion",
      "note": "Quarter to 31 August 2026"
     },
     {
@@ -662,18 +688,30 @@
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$3,661 million",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S10"
+     ],
+     "market": "GPU clouds",
+     "market_share": "not disclosed",
      "growth": 168.2,
-     "growth_basis": "reported",
-     "revenue": "$3,661 million"
+     "growth_basis": "reported"
     },
     {
      "company": "Nebius",
      "segment": "Whole company",
      "layer": "passive",
      "currency": "USD",
+     "revenue": "$980.8 million",
+     "revenue_period": "Q3 2026",
+     "revenue_cites": [
+      "S11"
+     ],
+     "market": "GPU clouds",
+     "market_share": "not disclosed",
      "growth": 571,
-     "growth_basis": "reported",
-     "revenue": "$980.8 million"
+     "growth_basis": "reported"
     }
    ],
    "cites": [
@@ -683,7 +721,13 @@
     "S9",
     "S10",
     "S11"
-   ]
+   ],
+   "labels": {
+    "layers": {
+     "passive": "GPU clouds",
+     "active_system": "Full-stack hyperscale clouds"
+    }
+   }
   },
   {
    "type": "signal_velocity",
@@ -1708,5 +1752,5 @@
   }
  ],
  "logo": null,
- "change_log": "v1, 2026-12-02: BL4-05 pilot briefing written from BL4 evidence pack ba36e9f7-f435-49e2-a3e9-eb437b39eb51, Amazon's SEC filings, peer releases on SEC EDGAR and the cited articles; peers and profit pool mapped to cloud layers."
+ "change_log": "v1, 2026-12-02: BL4-05 pilot briefing written from BL4 evidence pack ba36e9f7-f435-49e2-a3e9-eb437b39eb51, Amazon's SEC filings, peer releases on SEC EDGAR and the cited articles; peers and profit pool mapped to cloud layers. | v2, 2026-12-05: BL4-11 (Myke's G1 rulings of 5 Dec 2026): peers rebuilt as 3 to 6 comparatives chosen for fit, each with cited revenue (latest reported quarter of the segment), its period, the market named and market share ('not disclosed' where no cited source gives one); Microsoft's 48% is Azure growth, so it now sits in the row's note rather than beside Microsoft Cloud revenue. | Fact check, 2026-12-05: Microsoft's row now shows Azure revenue of $33,165 million, which the cited release does disclose, with its 48% growth; the earlier 'Azure revenue is not disclosed' note was wrong"
 }
