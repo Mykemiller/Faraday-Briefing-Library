@@ -7,7 +7,21 @@
 //   bl_director_feedback_add (FDY-579) stores a comment; open feedback = "changes requested"
 //   bl_director_is_reviewer  (FDY-579) the allow-list (estate owner or product_access role 'director')
 
-export type DirectorState = "ready" | "awaiting_fact_check" | "fact_check_failed" | "changes_requested" | "published";
+export type DirectorState =
+  | "ready"
+  | "awaiting_fact_check"
+  | "fact_check_failed"
+  | "fact_check_error" // FDY-594: the G3 watchdog gave up after one re-queue
+  | "changes_requested"
+  | "superseded" // FDY-594: a newer version is the live row; this one can never publish
+  | "not_in_library" // FDY-594: G3 PASS but the library row is not at this version
+  | "published";
+
+/** The newer bl4_briefs row a superseded item points to (FDY-594). */
+export interface SupersededBy {
+  bl4BriefId: string;
+  version: number;
+}
 
 export interface QueueItem {
   bl4BriefId: string;
@@ -20,13 +34,17 @@ export interface QueueItem {
   source: "engine" | "template" | string;
   g1Result: string | null;
   g1PassedAt: string | null;
-  g3Result: string; // PASS | FAIL | running
+  g3Result: string; // PASS | FAIL | ERROR | running
   openFindings: number;
   signed: boolean;
   signedBy: string | null;
   cardReady: boolean;
   htmlReady: boolean;
   liveStatus: string | null;
+  /** The live briefings.version (null when there is no library row). */
+  liveVersion: number | null;
+  /** Set by the store when state is "superseded" and the live version's bl4 row is known. */
+  supersededBy: SupersededBy | null;
   publishedAt: string | null;
   openFeedback: number;
   totalFeedback: number;
@@ -71,9 +89,24 @@ export const STATE_LABEL: Record<DirectorState, string> = {
   ready: "Ready to publish",
   awaiting_fact_check: "Fact check running",
   fact_check_failed: "Fact check failed",
+  fact_check_error: "Fact check error",
   changes_requested: "Changes requested",
+  superseded: "Superseded",
+  not_in_library: "Not in the library at this version",
   published: "Published",
 };
+
+/** Queue summary order (FDY-594 adds error, superseded and not_in_library). */
+export const STATE_ORDER: DirectorState[] = [
+  "ready",
+  "awaiting_fact_check",
+  "fact_check_failed",
+  "fact_check_error",
+  "changes_requested",
+  "not_in_library",
+  "superseded",
+  "published",
+];
 
 /** Plain-English text for every refusal reason the RPCs (or the service layer) can return. */
 export function reasonText(reason: string): string {
@@ -87,6 +120,8 @@ export function reasonText(reason: string): string {
     changes_requested: "Open feedback is waiting on this version; it cannot be published until the pipeline addresses it.",
     g3_fail: "The fact check failed for this version, so it cannot be published.",
     g3_running: "The fact check has not finished yet.",
+    g3_error: "The fact check stalled and was stopped by the watchdog. Run it again; a new verdict replaces the error.",
+    superseded: "A newer version of this briefing is in the library. Open the newer version to publish.",
     version_mismatch: "The version you read is no longer the version in the library.",
     version_already_signed: "Another copy of this briefing version has already been signed.",
     empty_comment: "Write the feedback before sending it.",
@@ -99,18 +134,49 @@ export function reasonText(reason: string): string {
 }
 
 /** Why the Publish button is disabled for this item, or null when it may be pressed. */
-export function publishBlocker(item: Pick<QueueItem, "state">): string | null {
+export function publishBlocker(item: Pick<QueueItem, "state"> & Partial<Pick<QueueItem, "liveVersion">>): string | null {
   switch (item.state) {
     case "ready": return null;
     case "published": return reasonText("already_published");
+    case "superseded": return supersededText(item);
+    case "not_in_library": return reasonText("version_mismatch");
     case "changes_requested": return reasonText("changes_requested");
     case "fact_check_failed": return reasonText("g3_fail");
+    case "fact_check_error": return reasonText("g3_error");
     default: return reasonText("g3_running");
   }
 }
 
-/** Items still awaiting a decision (everything not yet published), queue order preserved. */
-export const awaiting = (items: QueueItem[]) => items.filter((i) => i.state !== "published");
+/** "Superseded by vN" (FDY-594); falls back to a version-less line when the live version is unknown. */
+export function supersededText(item: Partial<Pick<QueueItem, "liveVersion">>): string {
+  return item.liveVersion ? `Superseded by v${item.liveVersion}` : "Superseded by a newer version";
+}
+
+/** Link target for "open vN", or null when the newer bl4 row is not known. */
+export function supersededHref(item: Pick<QueueItem, "supersededBy">): string | null {
+  return item.supersededBy ? `/library/director/${item.supersededBy.bl4BriefId}` : null;
+}
+
+/**
+ * Fill supersededBy for every superseded item from the rows themselves: the newest row of the same
+ * briefing at its live version. Rows are in queue order; the later g1 pass wins on a tie.
+ */
+export function linkSuperseded(items: QueueItem[]): QueueItem[] {
+  const live = new Map<string, QueueItem>();
+  for (const i of items) {
+    if (!i.briefingId || i.liveVersion == null || i.version !== i.liveVersion) continue;
+    const prev = live.get(i.briefingId);
+    if (!prev || String(i.g1PassedAt ?? "") > String(prev.g1PassedAt ?? "")) live.set(i.briefingId, i);
+  }
+  return items.map((i) => {
+    if (i.state !== "superseded" || !i.briefingId) return i;
+    const t = live.get(i.briefingId);
+    return t ? { ...i, supersededBy: { bl4BriefId: t.bl4BriefId, version: t.version } } : i;
+  });
+}
+
+/** Items still awaiting a decision: not published, not superseded. Queue order preserved. */
+export const awaiting = (items: QueueItem[]) => items.filter((i) => i.state !== "published" && i.state !== "superseded");
 
 /** Map one v_bl_director_queue row to a QueueItem. */
 export function rowToItem(r: Record<string, any>): QueueItem {
@@ -132,6 +198,8 @@ export function rowToItem(r: Record<string, any>): QueueItem {
     cardReady: Boolean(r.card_ready),
     htmlReady: Boolean(r.html_ready),
     liveStatus: r.live_status ?? null,
+    liveVersion: r.live_version == null ? null : Number(r.live_version),
+    supersededBy: null,
     publishedAt: r.published_at ?? null,
     openFeedback: Number(r.open_feedback ?? 0),
     totalFeedback: Number(r.total_feedback ?? 0),

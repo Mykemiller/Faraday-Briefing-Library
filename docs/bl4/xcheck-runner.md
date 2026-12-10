@@ -11,6 +11,12 @@ Database objects (migration `20261202210708_bl4_07_review_queue.sql`, applied 20
 
 ## 1. Check one briefing (a fresh session, not the one that wrote the spec)
 
+**Which briefing next (FDY-594).** Take the top row of `select * from public.v_bl4_g3_pending`. It lists current
+versions (not superseded, not published) that have no G3 row yet, re-queued ones (`attempt = 2`) first.
+The `bl4-g3-watchdog` pg_cron job (every 15 min) re-queues a brief once after 60 minutes with no verdict.
+60 minutes after that it records `ERROR` (reviewer `bl4-g3-watchdog`), which the Director Room shows as
+"Fact check error". Running G3 and recording a PASS or FAIL replaces the ERROR row.
+
 1. Export the row: `select to_jsonb(b) - 'html' - 'card_html' from bl4_briefs b where id = '<id>'` → `brief.json`.
 2. List the claims: `node scripts/bl4/xcheck.mjs claims brief.json` (SRC-only claims with their sources) and
    `node scripts/bl4/xcheck.mjs sources brief.json` (the URLs to read).
