@@ -49,6 +49,7 @@ export function fixtureItems(): FixtureItem[] {
     cardReady: true,
     htmlReady: true,
     liveStatus: "planned",
+    liveVersion: 1,
     publishedAt: null,
     html: null,
     cardHtml: null,
@@ -79,6 +80,15 @@ export function fixtureItems(): FixtureItem[] {
     base(6, "AMD", "AMD", {
       g3Result: "running", html: pilotHtml("amd"),
       cardHtml: card({ title: "AMD", g1: "PASS", g3: "running", findings: 0, sources: 15, notes: ["Fact checker has not written its verdict yet."] }),
+    }),
+    // FDY-594: Intel v1 passed G3 but the library row is already at v2 — superseded, points at v2.
+    base(7, "Intel", "Intel: a priced CPU shortage, funded by shareholders", {
+      briefingId: UID(107), version: 1, liveVersion: 2, html: null,
+      cardHtml: card({ title: "Intel v1", g1: "PASS", g3: "PASS", findings: 0, sources: 14, notes: ["Superseded by v2."] }),
+    }),
+    base(8, "Intel", "Intel: a priced CPU shortage, funded by shareholders", {
+      briefingId: UID(107), version: 2, liveVersion: 2, g1PassedAt: "2026-12-06T02:20:46Z", html: null,
+      cardHtml: card({ title: "Intel v2", g1: "PASS", g3: "PASS", findings: 0, sources: 14, notes: ["The live version."] }),
     }),
   ];
 }

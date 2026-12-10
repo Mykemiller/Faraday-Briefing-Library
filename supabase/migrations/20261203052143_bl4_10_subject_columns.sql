@@ -123,8 +123,9 @@ create index if not exists bl4_evidence_packs_subject_idx
 
 -- ───────────────────────────── §5 views: append subject columns ─────────────────────────────
 -- v_bl4_signoff_queue: body identical to 20261202210708 §2 (deployed md5 179bbe07bff017986b5eef57297bac8f)
--- with three columns appended. v_bl_director_queue: body identical to 20261203011710 §5 (deployed md5
--- aac9ee5166bd805e1d673747493f25de) with three columns appended.
+-- with three columns appended. v_bl_director_queue: body identical to 20261210150705 (FDY-594, deployed md5
+-- 9ecce0dd539512b5d7f32cf3d3a63fcf; FDY-579's aac9ee5166bd805e1d673747493f25de before it) with three columns
+-- appended. FDY-594 updated this section on 2026-12-10 so applying BL4-10 does not revert director_state.
 do $$
 declare
   v_sq_has boolean := exists (select 1 from information_schema.columns where table_schema = 'public'
@@ -203,8 +204,11 @@ $v$;
   end if;
 
   if not v_dq_has then
-    if md5(pg_get_viewdef('public.v_bl_director_queue'::regclass)) <> 'aac9ee5166bd805e1d673747493f25de' then
-      raise exception 'BL4-10: v_bl_director_queue drifted from the audited FDY-579 body';
+    -- FDY-594 (2026-12-10): the deployed body is now 20261210150705_fdy594_director_superseded.sql
+    -- (md5 9ecce0dd539512b5d7f32cf3d3a63fcf); the FDY-579 md5 is still accepted for a fresh database.
+    if md5(pg_get_viewdef('public.v_bl_director_queue'::regclass))
+         not in ('aac9ee5166bd805e1d673747493f25de', '9ecce0dd539512b5d7f32cf3d3a63fcf') then
+      raise exception 'BL4-10: v_bl_director_queue drifted from the audited FDY-579/FDY-594 body';
     end if;
     execute $v$
 create or replace view public.v_bl_director_queue
@@ -238,9 +242,12 @@ select
   fb.last_feedback_at,
   case
     when l.status = 'published' and l.version >= q.version then 'published'
+    when l.version is not null and q.version < l.version     then 'superseded'
     when coalesce(fb.open_count, 0) > 0                     then 'changes_requested'
-    when q.g3_result = 'PASS'                               then 'ready'
+    when q.g3_result = 'PASS' and q.version = l.version     then 'ready'
+    when q.g3_result = 'PASS'                               then 'not_in_library'
     when q.g3_result = 'FAIL'                               then 'fact_check_failed'
+    when q.g3_result = 'ERROR'                              then 'fact_check_error'
     else 'awaiting_fact_check'
   end                                                as director_state,
   q.subject_type,

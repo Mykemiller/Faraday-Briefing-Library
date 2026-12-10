@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { unstable_noStore as noStore } from "next/cache";
 import type { Metadata } from "next";
 import { requireDirector } from "@/lib/director/context";
-import { STATE_LABEL, UUID_RE, publishBlocker } from "@/lib/director/model";
+import { STATE_LABEL, UUID_RE, publishBlocker, supersededHref, supersededText } from "@/lib/director/model";
 import { DirectorControls } from "../DirectorControls";
 
 export const dynamic = "force-dynamic";
@@ -19,6 +19,8 @@ export default async function DirectorReaderPage({ params }: { params: { id: str
   if (!UUID_RE.test(params.id)) notFound();
   const item = await ctx.store.getItem(params.id);
   if (!item) notFound();
+  const superseded = item.state === "superseded";
+  const newer = supersededHref(item);
 
   return (
     <main id="main" className="block max-w-[1400px] mx-auto px-4 py-6">
@@ -33,6 +35,18 @@ export default async function DirectorReaderPage({ params }: { params: { id: str
         </span>
       </div>
       <div className="double-rule mt-2 mb-4" />
+      {superseded ? (
+        <p role="note" className="mb-4 border border-gold/60 bg-cream-dark rounded-sm px-3 py-2 text-sm" data-testid="superseded-banner">
+          <strong>{supersededText(item)}</strong>
+          {newer ? (
+            <>
+              {" — "}
+              <a href={newer} className="underline text-forest font-semibold" data-testid="superseded-link">open v{item.supersededBy?.version}</a>
+            </>
+          ) : null}
+          . This version can no longer be published.
+        </p>
+      ) : null}
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-5">
         <section aria-label="Staged briefing" className="min-w-0">
@@ -76,6 +90,7 @@ export default async function DirectorReaderPage({ params }: { params: { id: str
             title={item.title}
             publishBlockedReason={publishBlocker(item)}
             published={item.state === "published"}
+            superseded={superseded}
           />
 
           <section aria-label="Feedback history">

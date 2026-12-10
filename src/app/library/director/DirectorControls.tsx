@@ -9,7 +9,7 @@ import { feedbackAction, publishAction, type ActionOutcome } from "./actions";
 
 const newKey = () => (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
-export function DirectorControls(props: { bl4BriefId: string; title: string; publishBlockedReason: string | null; published: boolean }) {
+export function DirectorControls(props: { bl4BriefId: string; title: string; publishBlockedReason: string | null; published: boolean; superseded?: boolean }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [confirming, setConfirming] = useState(false);
@@ -45,15 +45,18 @@ export function DirectorControls(props: { bl4BriefId: string; title: string; pub
 
       {!confirming ? (
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => { setOutcome(null); setConfirming(true); }}
-            disabled={pending || Boolean(blocked)}
-            className="bg-forest text-warm-white font-semibold text-sm px-4 py-2 rounded-sm disabled:opacity-40 disabled:cursor-not-allowed"
-            data-testid="publish-button"
-          >
-            Publish
-          </button>
+          {/* FDY-594: a superseded version has no Publish button at all (the RPC refuses it anyway). */}
+          {!props.superseded ? (
+            <button
+              type="button"
+              onClick={() => { setOutcome(null); setConfirming(true); }}
+              disabled={pending || Boolean(blocked)}
+              className="bg-forest text-warm-white font-semibold text-sm px-4 py-2 rounded-sm disabled:opacity-40 disabled:cursor-not-allowed"
+              data-testid="publish-button"
+            >
+              Publish
+            </button>
+          ) : null}
           {!props.published ? (
             <button
               type="button"

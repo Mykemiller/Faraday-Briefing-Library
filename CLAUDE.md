@@ -137,6 +137,8 @@ Build Plan v2.0*. Next.js (App Router) · Clerk · Supabase · Stripe · Gamma.
   `bl_director_feedback_add` (pipeline reads `bl_director_feedback` where `status='open'`). Closed (404)
   unless `DIRECTOR_ROOM=1` (Myke's switch) and `bl_director_is_reviewer(verified email)`. No runner calls
   either RPC. Fixtures only off production. Runbook: `docs/bl4/FDY-579/README.md`.
+  Only the bl4 row at the live `briefings.version` can be `ready`; lower versions are `superseded` with no
+  Publish (FDY-594). G3 work comes from `v_bl4_g3_pending`; cron `bl4-g3-watchdog` re-queues once, then writes `ERROR`.
 - **Read-only storefront (`storefront/`, BL-12 → BL2-07):** filters are `?type=` (five public
   shelves) · `?tier=` · `?jurisdiction=US-XX|CC` read from `briefings.jurisdiction_id`; no title
   inference. Fixtures render only locally or on a Vercel *preview* that opts in; never production.
